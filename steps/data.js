@@ -594,5 +594,101 @@ const STEPS=[
   "Inhalers: move suitable patients from pMDIs to DPIs; improve control",
   "Cyber: report phishing; DSPT yearly; never share smartcards",
   "AI tools: DPIA, DCB0160 safety case; the clinician owns the note",
-  "Teams: forming, storming, norming, performing; Kotter starts with urgency"]}
+  "Teams: forming, storming, norming, performing; Kotter starts with urgency"]},
+ {id:"cmodels",kw:"consultation models Calgary-Cambridge Neighbour Pendleton Stott Davis Helman Balint Heron SCA domains 12 minutes",cat:"consulting",topic:"Consultation models and the SCA",src:"RCGP SCA",url:"https://www.rcgp.org.uk/mrcgp-exams/simulated-consultation-assessment",lesson:"../consulting/consultation-models.html",steps:[
+  "Calgary–Cambridge: initiate, gather, examine, explain and plan, close",
+  "Neighbour: connect, summarise, hand over, safety net, housekeep",
+  "Stott and Davis: presenting, continuing, help-seeking, health promotion",
+  "SCA: 12 cases × 12 minutes; three domains",
+  "Finish data gathering by 6–7 minutes"]},
+ {id:"cgather",kw:"ICE ideas concerns expectations cues open questions closed questions leading signposting summarising red flags Murtagh masquerades hidden agenda",cat:"consulting",topic:"Gathering information: ICE, cues and red flags",src:"Calgary–Cambridge",url:"https://www.rcgp.org.uk/mrcgp-exams/simulated-consultation-assessment",lesson:"../consulting/gathering-information.html",steps:[
+  "Open questions first; let the patient talk",
+  "Explore ideas, concerns, expectations and impact",
+  "Pick up verbal and non-verbal cues",
+  "Screen red flags aloud; ask discriminating questions",
+  "Summarise, then move to the plan"]},
+ {id:"csdm",kw:"shared decision making NICE NG197 three-talk team option decision teach-back chunk and check decision aids BRAN Ask 3 Questions Montgomery",cat:"consulting",topic:"Explaining, planning and shared decision making",src:"NICE NG197",url:"https://www.nice.org.uk/guidance/ng197",lesson:"../consulting/shared-decision-making.html",steps:[
+  "Find out what the patient knows first",
+  "Chunk and check; plain language",
+  "Team talk, option talk (including doing nothing), decision talk",
+  "Use decision aids; respect informed choices",
+  "Teach-back; specific plan with follow-up and safety net"]},
+ {id:"crisk",kw:"risk communication absolute risk relative risk natural frequencies same denominator framing icon array very common common uncommon rare NNT",cat:"consulting",topic:"Communicating risk",src:"NICE NG197",url:"https://www.nice.org.uk/guidance/ng197",lesson:"../consulting/communicating-risk.html",steps:[
+  "Use absolute risks and natural frequencies (X in 100)",
+  "Same denominator, time frame and baseline",
+  "Give both positive and negative frames",
+  "Use icon arrays; describe the whole 100",
+  "Common 1/100–1/10; rare 1/10,000–1/1,000"]},
+ {id:"cremote",kw:"telephone video remote consultation identity privacy callback GMC remote prescribing controlled drugs records intimate images safety netting",cat:"consulting",topic:"Telephone, video and online consultations",src:"GMC",url:"https://www.gmc-uk.org/professional-standards/ethical-hub/remote-consultations",lesson:"../consulting/remote-consulting.html",steps:[
+  "Confirm identity, privacy and a callback number",
+  "Listen for tone, pauses and breathing; check them out",
+  "Use home observations and guided self-examination",
+  "Convert to face to face if an exam would change management",
+  "GMC: no remote CDs without records; specific safety net; document"]},
+ {id:"cbadnews",kw:"breaking bad news SPIKES setting perception invitation knowledge emotions strategy warning shot collusion prognosis serious harm",cat:"consulting",topic:"Breaking bad news",src:"SPIKES · GMC",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/decision-making-and-consent",lesson:"../consulting/breaking-bad-news.html",steps:[
+  "Setting: private, time, support person",
+  "Perception and invitation: what they know, how much they want",
+  "Knowledge: warning shot, then plain words",
+  "Emotions: silence, acknowledge, explore",
+  "Strategy: next steps, contact, follow-up; collusion handled honestly"]},
+ {id:"cchallenge",kw:"angry patient de-escalation antibiotics request back-up prescription FeverPAIN illness duration heartsink transactional analysis apology",cat:"consulting",topic:"Challenging consultations",src:"NICE NG15 · NG84",url:"https://www.nice.org.uk/guidance/ng84",lesson:"../consulting/challenging-consultations.html",steps:[
+  "Let anger out; acknowledge the feeling; apologise for the experience",
+  "Explore why the request matters",
+  "Explain honestly why it isn't best",
+  "Offer what will help; back-up prescription if criteria met",
+  "Stay safe: end the consultation if threatened"]},
+ {id:"cthird",kw:"interpreter professional children chaperone GMC intimate examination carer carer's assessment relative consent LPA accompanied consultation",cat:"consulting",topic:"Third parties, interpreters and chaperones",src:"NHS England · GMC",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/intimate-examinations-and-chaperones",lesson:"../consulting/third-parties-interpreters.html",steps:[
+  "Address the patient first; check consent for companions",
+  "Offer time alone where needed",
+  "Professional interpreters; never children",
+  "Offer chaperones for intimate exams; record offer and name",
+  "Listen to relatives; share only with consent; support carers"]},
+ {id:"ckids",kw:"children young people HEADSSS Gillick Fraser confidentiality time alone under 13 safeguarding triadic consultation parental concern",cat:"consulting",topic:"Consulting with children and young people",src:"GMC 0–18",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/0-18-years",lesson:"../consulting/children-young-people.html",steps:[
+  "Greet and involve the child; parents are experts",
+  "See teenagers alone; explain confidentiality and its limits",
+  "HEADSSS psychosocial screen",
+  "Gillick for treatment; Fraser for contraception; 16–17 presumed capacity",
+  "Under 13 sexual activity: always safeguarding"]},
+ {id:"cmental",kw:"suicide risk self-harm NICE NG225 risk tools safety plan means restriction Samaritans depression NG222 protective factors",cat:"consulting",topic:"Mental health consultations and suicide risk",src:"NICE NG225",url:"https://www.nice.org.uk/guidance/ng225",lesson:"../consulting/mental-health-suicide.html",steps:[
+  "Ask about suicide directly; it doesn't increase risk",
+  "Plans, means, intent, past attempts, protective factors",
+  "Don't use risk tools or low/medium/high labels to predict",
+  "Collaborative safety plan; restrict means; limited prescriptions",
+  "Match urgency; document the formulation"]},
+ {id:"cbehaviour",kw:"behaviour change motivational interviewing OARS stages of change precontemplation contemplation very brief advice Ask Advise Act alcohol 14 units physical activity 150 minutes",cat:"consulting",topic:"Behaviour change and health promotion",src:"NICE PH49",url:"https://www.nice.org.uk/guidance/ph49",lesson:"../consulting/behaviour-change.html",steps:[
+  "Ask permission to raise lifestyle",
+  "Judge the stage of change",
+  "MI: open questions, affirm, reflect, summarise",
+  "Importance and confidence rulers; elicit change talk",
+  "VBA smoking: Ask, Advise, Act; 14 units; 150 minutes"]},
+ {id:"cuncertain",kw:"uncertainty safety netting time diagnostic tool persistent physical symptoms medically unexplained IBS positive explanation continuity tests NG206",cat:"consulting",topic:"Uncertainty and persistent physical symptoms",src:"Almond 2009 · NICE NG206",url:"https://www.nice.org.uk/guidance/ng206",lesson:"../consulting/uncertainty-persistent-symptoms.html",steps:[
+  "Think probable and must-not-miss",
+  "Use time as a diagnostic tool when safe",
+  "Specific safety net: what, when, how; document it",
+  "PPS: validate, explain positively, continuity",
+  "Tests only if they'd change management"]},
+ {id:"cmultimorb",kw:"multimorbidity NICE NG56 treatment burden polypharmacy adherence CG76 compliance aids concordance frailty eFI STOPP START deprescribing",cat:"consulting",topic:"Multimorbidity, frailty and medicines conversations",src:"NICE NG56 · CG76",url:"https://www.nice.org.uk/guidance/ng56",lesson:"../consulting/multimorbidity-medicines.html",steps:[
+  "Establish treatment burden and the person's goals",
+  "Review medicines: stop those with little benefit",
+  "Ask about adherence non-judgementally",
+  "Compliance aids only for practical problems",
+  "One change at a time; coordinate and review"]},
+ {id:"cbeliefs",kw:"health belief model locus of control Rotter sick role Parsons illness behaviour Mechanic inverse care law Tudor Hart self-efficacy Bandura culture Ramadan",cat:"consulting",topic:"Health beliefs, illness behaviour and culture",src:"Consultation theory",url:"https://www.rcgp.org.uk/mrcgp-exams/simulated-consultation-assessment",lesson:"../consulting/health-beliefs-culture.html",steps:[
+  "Health belief model: susceptibility, severity, benefits, barriers, cues, self-efficacy",
+  "Locus of control (Rotter): internal vs external",
+  "Sick role (Parsons); illness behaviour (Mechanic)",
+  "Inverse care law (Tudor Hart)",
+  "Ask about beliefs and culture; adapt the plan"]},
+ {id:"cdilemma",kw:"professional dilemmas fit note holiday gifts recording consultation second opinion conscientious objection social media prescribing for relatives honesty",cat:"consulting",topic:"Professional dilemmas in the consultation",src:"GMC GMP 2024",url:"https://www.gmc-uk.org/professional-standards/good-medical-practice-2024",lesson:"../consulting/professional-dilemmas.html",steps:[
+  "Explore the need behind the request",
+  "Identify the principle: honesty, safety, fairness, autonomy",
+  "Decline clearly and kindly when needed",
+  "Offer a real alternative",
+  "Escalate safety concerns; document"]},
+ {id:"cclosing",kw:"closing safety netting doorknob by the way agenda setting prioritising records contemporaneous amendments teach-back follow-up results",cat:"consulting",topic:"Closing well: safety netting, records and time",src:"Neighbour · GMC",url:"https://www.gmc-uk.org/professional-standards/good-medical-practice-2024",lesson:"../consulting/closing-safety-netting.html",steps:[
+  "Set the agenda early and prioritise together",
+  "Doorknob problems: check urgency before deferring",
+  "Summary and teach-back",
+  "Specific safety net and follow-up; close results loops",
+  "Contemporaneous records; corrections dated, never altered"]}
 ];

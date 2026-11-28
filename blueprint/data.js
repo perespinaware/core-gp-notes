@@ -115,7 +115,7 @@ const AKT_AREAS=[
   ["en-obes","Obesity and weight management",2,{}]]},
  {area:"Mental health and substance misuse",domain:"Clinical",flag:"Antidepressant interactions and psychiatric drug monitoring flagged under prescribing",topics:[
   ["mh-dep","Depression and anxiety, including antidepressant safety",1,{}],
-  ["mh-risk","Self-harm and suicide risk",1,{}],
+  ["mh-risk","Self-harm and suicide risk",1,{notes:1,lesson:1,case:"cmental"}],
   ["mh-psych","Psychosis, bipolar, lithium and antipsychotics",1,{}],
   ["mh-alcohol","Alcohol and substance misuse",1,{}],
   ["mh-dementia","Dementia and delirium",1,{}],
@@ -123,7 +123,7 @@ const AKT_AREAS=[
   ["mh-nd","ADHD, autism and learning disability",2,{}]]},
  {area:"Older adults and end of life",domain:"Clinical",flag:"Palliative symptom control flagged in AKT 58 and 3 sittings over 5 years",topics:[
   ["ol-pall","Palliative symptom control",1,{}],
-  ["ol-frail","Falls, frailty and polypharmacy",1,{}],
+  ["ol-frail","Falls, frailty and polypharmacy",1,{notes:1,lesson:1,case:"cmultimorb"}],
   ["ol-eol","End-of-life ethics, DNACPR and ReSPECT",2,{notes:1,lesson:1,bank:["Ethics and the law at the end of life"],case:"aethics"}]]},
  {area:"Gastroenterology and liver",domain:"Clinical",flag:"Flagged in 3 sittings",topics:[
   ["gi-ibs","IBS and inflammatory bowel disease",1,{}],
