@@ -318,5 +318,107 @@ const STEPS=[
   "EC: levonorgestrel 72 h; ulipristal 120 h (wait 5 days to start hormones); Cu-IUD 120 h",
   "Extra precautions: COC 7 days, POP 2 days, implant/injection/IUS 7; desogestrel late at 12 h",
   "Babies: 8, 12, 16 weeks; 1 year (MMRV); 18 months (6-in-1, MMRV); cervical 5-yearly if HPV −",
-  "DVLA car: PCI and pacemaker 1 week; TIA 1 month; first seizure 6 months; epilepsy 12"]}
+  "DVLA car: PCI and pacemaker 1 week; TIA 1 month; first seizure 6 months; epilepsy 12"]},
+ {id:"dsteroids",kw:"topical steroid potency hydrocortisone clobetasone betamethasone mometasone clobetasol fingertip unit emollient quantity fire risk steroid withdrawal tacrolimus",cat:"dermatology",topic:"Topical steroids and emollients",src:"NICE CKS · TA81 · BNF · MHRA",url:"https://cks.nice.org.uk/topics/corticosteroids-topical-skin-nose-eyes/",lesson:"../dermatology/topical-steroids-emollients.html",steps:[
+  "Potency: hydrocortisone mild; clobetasone moderate; Betnovate, Elocon potent; clobetasol very potent",
+  "Site: mild on face and flexures; potent or very potent on palms and soles",
+  "Dose: 1 FTU = 0.5 g; steroid once daily; emollient 250–500 g a week for adults",
+  "Safety: fire risk with all emollients; topical steroid withdrawal; tinea incognito",
+  "Second line: calcineurin inhibitors for face; refer if uncontrolled"]},
+ {id:"dmelanoma",kw:"melanoma mole weighted 7-point checklist ABCDE nodular amelanotic Hutchinson nail suspected cancer pathway Breslow dermoscopy sun protection",cat:"dermatology",topic:"Melanoma and pigmented lesions",src:"NICE NG12 · NG14 · QS130",url:"https://www.nice.org.uk/guidance/ng12",lesson:"../dermatology/melanoma-pigmented-lesions.html",steps:[
+  "Score: size, shape, colour 2 each; 7 mm, inflammation, oozing, sensation 1 each",
+  "Refer on the suspected cancer pathway at 3 or more",
+  "Refer anyway: nodular (EFG), amelanotic, new nail streak with Hutchinson's sign",
+  "Don't excise in primary care; specialist sets margins",
+  "After diagnosis: Breslow thickness, vitamin D, self-examination, sun safety"]},
+ {id:"dbccscc",kw:"basal cell carcinoma squamous cell carcinoma actinic keratosis Bowen's keratoacanthoma 5-fluorouracil imiquimod diclofenac transplant",cat:"dermatology",topic:"BCC, SCC and actinic keratosis",src:"NICE NG12 · CKS · BAD",url:"https://cks.nice.org.uk/topics/skin-cancers-recognition-referral/",lesson:"../dermatology/bcc-scc-actinic-keratosis.html",steps:[
+  "BCC: pearly, rolled edge, telangiectasia; slow; doesn't spread",
+  "SCC: tender, keratotic, growing over weeks; can spread; keratoacanthoma = SCC",
+  "SCC: suspected cancer pathway; BCC: routine unless delay harmful",
+  "AK and Bowen's: 5-FU, imiquimod, diclofenac 60–90 days, cryotherapy",
+  "High risk: transplant recipients; sun protection for all"]},
+ {id:"dbenign",kw:"seborrhoeic keratosis dermatofibroma epidermoid cyst lipoma pyogenic granuloma skin tag sarcoma ultrasound Leser-Trelat cosmetic removal",cat:"dermatology",topic:"Benign skin lesions",src:"NICE CKS · NG12 · EBI",url:"https://cks.nice.org.uk/topics/seborrhoeic-keratosis/",lesson:"../dermatology/benign-skin-lesions.html",steps:[
+  "Stuck-on: seborrhoeic keratosis; dimple: dermatofibroma; punctum: epidermoid cyst",
+  "Growing soft tissue lump: urgent ultrasound within 2 weeks",
+  "Bleeding fast-growing red lesion: pyogenic granuloma; remove with histology",
+  "Inflamed cyst: drain first, excise later; antibiotics only if spreading",
+  "No NHS cosmetic removal; remove for symptoms or diagnostic doubt"]},
+ {id:"dbacterial",kw:"impetigo hydrogen peroxide fusidic acid cellulitis erysipelas flucloxacillin Eron necrotising fasciitis cat bite co-amoxiclav PVL boils",cat:"dermatology",topic:"Bacterial skin infections",src:"NICE NG153 · NG141 · NG184",url:"https://www.nice.org.uk/guidance/ng141",lesson:"../dermatology/bacterial-skin-infections.html",steps:[
+  "Localised impetigo: hydrogen peroxide 1% for 5 days; fusidic acid if unsuitable",
+  "Exclusion: until crusted, or 48 hours after antibiotics",
+  "Cellulitis: flucloxacillin 5–7 days; clarithromycin or doxycycline if allergic",
+  "Admit: sepsis, necrotising fasciitis (pain ≫ signs), orbital cellulitis",
+  "Bites: co-amoxiclav prophylaxis for cat bites; recurrent boils: swab for PVL"]},
+ {id:"dfungal",kw:"tinea corporis cruris pedis capitis kerion onychomycosis terbinafine amorolfine pityriasis versicolor ketoconazole candida miconazole warfarin",cat:"dermatology",topic:"Fungal skin and nail infections",src:"NICE CKS",url:"https://cks.nice.org.uk/topics/fungal-nail-infection/",lesson:"../dermatology/fungal-infections.html",steps:[
+  "Body, groin, feet: topical terbinafine or imidazole",
+  "Scalp: oral antifungal (specialist advice); kerion urgent",
+  "Sample nails and skin before oral antifungals",
+  "Terbinafine: fingernails 6 weeks–3 months; toenails 3–6 months; check LFTs",
+  "Versicolor: ketoconazole shampoo; avoid miconazole with warfarin"]},
+ {id:"dviral",kw:"shingles herpes zoster aciclovir 72 hours Hutchinson's sign Ramsay Hunt postherpetic neuralgia cold sores warts molluscum hand foot mouth pregnancy chickenpox exposure",cat:"dermatology",topic:"Viral skin infections",src:"NICE CKS · CG173 · UKHSA",url:"https://cks.nice.org.uk/topics/shingles/",lesson:"../dermatology/viral-skin-infections.html",steps:[
+  "Shingles antiviral within 72 h if 50+, immunocompromised, non-truncal or severe",
+  "Aciclovir 800 mg five times daily for 7 days",
+  "Same day: Hutchinson's sign (eye), Ramsay Hunt, eczema herpeticum",
+  "Warts, molluscum, HFMD: self-limiting; no exclusion",
+  "Pregnant non-immune contact: oral antivirals days 7–14; PHN: amitriptyline etc."]},
+ {id:"durticaria",kw:"urticaria wheals chronic spontaneous antihistamine four times dose omalizumab angioedema ACE inhibitor hereditary angioedema C4 urticarial vasculitis",cat:"dermatology",topic:"Urticaria and angioedema",src:"NICE CKS · BSACI · TA339",url:"https://cks.nice.org.uk/topics/urticaria/",lesson:"../dermatology/urticaria-angioedema.html",steps:[
+  "Acute under 6 weeks; chronic 6 weeks or more; wheals fade within 24 hours",
+  "Regular non-sedating antihistamine, up to four times the dose",
+  "Not controlled: refer (omalizumab); minimal tests in chronic spontaneous",
+  "Angioedema without wheals: stop ACE inhibitor; check C4 for hereditary",
+  "Wheals over 24 hours with bruising: urticarial vasculitis, biopsy"]},
+ {id:"dsebderm",kw:"seborrhoeic dermatitis ketoconazole cradle cap HIV Parkinson's pityriasis rosea herald patch Christmas tree syphilis pregnancy",cat:"dermatology",topic:"Seborrhoeic dermatitis and pityriasis rosea",src:"NICE CKS",url:"https://cks.nice.org.uk/topics/seborrhoeic-dermatitis/",lesson:"../dermatology/seb-derm-pityriasis-rosea.html",steps:[
+  "Seb derm: greasy scale on scalp, eyebrows, nasolabial folds",
+  "Treat with ketoconazole 2% shampoo and cream; steroids only briefly",
+  "Severe adult seb derm: test for HIV; consider Parkinson's",
+  "Rosea: herald patch, Christmas tree, settles in 6–12 weeks",
+  "Rosea mimic: secondary syphilis if palms, soles or mucosa involved"]},
+ {id:"dhair",kw:"alopecia areata exclamation mark telogen effluvium androgenetic minoxidil finasteride scarring alopecia ferritin thyroid traction",cat:"dermatology",topic:"Hair loss",src:"NICE CKS · MHRA",url:"https://cks.nice.org.uk/topics/alopecia-areata/",lesson:"../dermatology/hair-loss.html",steps:[
+  "Patchy with exclamation-mark hairs: alopecia areata",
+  "Diffuse shedding 2–3 months after a trigger: telogen effluvium",
+  "Diffuse loss: FBC, ferritin, TFTs; androgen excess: testosterone, SHBG",
+  "Scarring alopecia: urgent dermatology",
+  "Finasteride: MHRA warnings on mood and sexual function"]},
+ {id:"dnails",kw:"paronychia acute chronic herpetic whitlow ingrowing toenail subungual haematoma clubbing koilonychia pitting half-and-half Hutchinson",cat:"dermatology",topic:"Nail disorders",src:"NICE CKS · NG12",url:"https://cks.nice.org.uk/topics/paronychia-acute/",lesson:"../dermatology/nail-disorders.html",steps:[
+  "Acute paronychia: drain pus; antibiotics only if spreading",
+  "Chronic paronychia: wet work; keep hands dry; imidazole or steroid",
+  "Herpetic whitlow: don't incise",
+  "Nail signs: koilonychia iron; clubbing CXR; pitting psoriasis; half-and-half CKD",
+  "New pigmented streak with Hutchinson's sign: suspected cancer pathway"]},
+ {id:"dhs",kw:"hidradenitis suppurativa Hurley axilla groin lymecycline doxycycline 12 weeks adalimumab smoking obesity Crohn's",cat:"dermatology",topic:"Hidradenitis suppurativa",src:"NICE CKS · BAD · TA392",url:"https://cks.nice.org.uk/topics/hidradenitis-suppurativa/",lesson:"../dermatology/hidradenitis-suppurativa.html",steps:[
+  "Recurrent painful nodules, tracts and scarring in axillae, groin, under breasts",
+  "Stage with Hurley I–III; screen mood and metabolic risk",
+  "Everyone: stop smoking, lose weight; topical clindamycin for mild",
+  "Oral lymecycline or doxycycline for 12 weeks",
+  "Refer if no response or Hurley II–III: biologics"]},
+ {id:"demergency",kw:"Stevens-Johnson syndrome toxic epidermal necrolysis DRESS erythroderma eczema herpeticum allopurinol carbamazepine lamotrigine HLA-B*1502 fixed drug eruption photosensitivity Yellow Card",cat:"dermatology",topic:"Skin emergencies and drug eruptions",src:"BAD · NICE CG183",url:"https://cks.nice.org.uk/topics/stevens-johnson-syndrome/",lesson:"../dermatology/skin-emergencies-drug-eruptions.html",steps:[
+  "SJS/TEN: mucosa, painful peeling skin, drug started 4–28 days ago",
+  "DRESS: 2–8 weeks; fever, facial swelling, eosinophilia, LFTs",
+  "Stop the drug and admit; erythroderma and eczema herpeticum also urgent",
+  "HLA-B*1502 before carbamazepine in Han Chinese or Thai",
+  "Document allergy (drug, reaction, severity, date); Yellow Card"]},
+ {id:"dblister",kw:"bullous pemphigoid pemphigus vulgaris dermatitis herpetiformis coeliac Nikolsky gliptin sitagliptin clobetasol dapsone G6PD",cat:"dermatology",topic:"Blistering disorders",src:"NICE CKS · BAD",url:"https://cks.nice.org.uk/topics/bullous-pemphigoid/",lesson:"../dermatology/blistering-disorders.html",steps:[
+  "Pemphigoid: over 70, tense itchy blisters, mucosa spared",
+  "Pemphigus: flaccid blisters, mouth first, Nikolsky positive",
+  "Dermatitis herpetiformis: itchy vesicles on elbows and knees; coeliac",
+  "Pemphigoid triggers: gliptins; first line very potent topical steroid",
+  "DH: gluten-free diet; dapsone after G6PD check"]},
+ {id:"dsystemic",kw:"erythema nodosum sarcoidosis Lofgren erythema multiforme herpes pyoderma gangrenosum IBD acanthosis nigricans necrobiosis lipoidica dermatomyositis itch without rash",cat:"dermatology",topic:"Skin signs of systemic disease and itch",src:"NICE CKS · NG12",url:"https://cks.nice.org.uk/topics/erythema-nodosum/",lesson:"../dermatology/skin-signs-systemic-disease.html",steps:[
+  "Erythema nodosum: strep, sarcoid, IBD, TB, pregnancy, pill; do a CXR",
+  "Erythema multiforme: target lesions on hands; usually herpes",
+  "Pyoderma gangrenosum: undermined violet ulcer, IBD; don't debride",
+  "Acanthosis nigricans: insulin resistance; sudden in older person: GI cancer",
+  "Itch without rash: FBC, ferritin, U&E, LFTs, TFTs, HbA1c, ESR"]},
+ {id:"dpigment",kw:"vitiligo thyroid tacrolimus ruxolitinib cream melasma hydroquinone pityriasis alba cafe-au-lait neurofibromatosis Addison's",cat:"dermatology",topic:"Pigmentation disorders",src:"NICE CKS · BAD · TA1140",url:"https://cks.nice.org.uk/topics/vitiligo/",lesson:"../dermatology/pigmentation-disorders.html",steps:[
+  "Vitiligo: milk-white, sharp, symmetrical patches; check TFTs",
+  "Sun protection and camouflage for all",
+  "Potent steroid for limited body patches; calcineurin inhibitor for face",
+  "Specialist: phototherapy; ruxolitinib cream 12+ with facial vitiligo",
+  "Melasma: pregnancy, pill, sun; no hydroquinone in pregnancy"]},
+ {id:"dchildrash",kw:"measles Koplik chickenpox slapped cheek parvovirus roseola scarlet fever Kawasaki HSP exclusion notifiable head lice dimeticone nappy rash candida",cat:"dermatology",topic:"Childhood rashes and head lice",src:"UKHSA · NICE NG143 · CKS",url:"https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities",lesson:"../dermatology/childhood-rashes-head-lice.html",steps:[
+  "Recognise: Koplik spots (measles); rash after fever (roseola); strawberry tongue (scarlet fever)",
+  "Exclusion: measles 4 days from rash; chickenpox until crusted; scarlet fever 24 h after antibiotics",
+  "Fever 5 days with red eyes and lips: Kawasaki, same day; HSP: urine and BP",
+  "Pregnant contacts: parvovirus test; no NSAIDs in chickenpox",
+  "Head lice: treat only live lice; wet combing or dimeticone; no exclusion"]}
 ];
