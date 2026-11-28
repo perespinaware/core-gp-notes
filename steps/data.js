@@ -882,5 +882,53 @@ const STEPS=[
   "You stay responsible for the decision to delegate",
   "Physician assistants: no triage or undifferentiated patients in GP (Leng)",
   "CNSGP covers NHS negligence; MDO for the rest",
-  "Safe workload and psychological safety"]}
+  "Safe workload and psychological safety"]},
+ {id:"lstyles",kw:"leadership styles Goleman coercive authoritative affiliative democratic pacesetting coaching transformational transactional situational Hersey Blanchard servant emotional intelligence Healthcare Leadership Model MLCF Kotter",cat:"leadership",topic:"Leadership: models, styles and frameworks",src:"NHS Leadership Academy",url:"https://www.leadershipacademy.nhs.uk/",lesson:"../leadership/leadership-styles.html",steps:[
+  "Goleman's six styles: match style to situation",
+  "Transformational (vision) and transactional (rewards)",
+  "Situational: direct, coach, support, delegate",
+  "Emotional intelligence: five components",
+  "NHS frameworks: HLM (9), MLCF (5)"]},
+ {id:"lteams",kw:"teams motivation Belbin team roles plant shaper completer finisher co-ordinator Adair task team individual Herzberg hygiene motivators Maslow McGregor Theory X Y Lencioni trust",cat:"leadership",topic:"Teams and motivation",src:"Belbin",url:"https://www.belbin.com/",lesson:"../leadership/teams-motivation.html",steps:[
+  "Belbin: nine roles in action, people and thinking groups",
+  "Adair: balance task, team and individual",
+  "Herzberg: fix hygiene factors, then use motivators",
+  "Maslow and McGregor X/Y shape how you lead",
+  "Lencioni: build trust first"]},
+ {id:"lchange",kw:"change management Lewin unfreeze refreeze force field Kotter eight steps urgency short-term wins Rogers diffusion innovators early adopters laggards SWOT PESTLE stakeholder power interest Bridges",cat:"leadership",topic:"Leading change",src:"Kotter, Leading Change",url:"https://www.kotterinc.com/",lesson:"../leadership/leading-change.html",steps:[
+  "Lewin: unfreeze, change, refreeze",
+  "Kotter: start with urgency; end by anchoring in culture",
+  "Rogers: win early adopters (13.5%)",
+  "Plan with SWOT, PESTLE and force field analysis",
+  "Map stakeholders by power and interest"]},
+ {id:"lconflict",kw:"conflict Thomas Kilmann competing collaborating compromising avoiding accommodating negotiation Fisher Ury interests BATNA Karpman drama triangle transactional analysis struggling colleague Practitioner Performance Advice performers list whistleblowing PIDA",cat:"leadership",topic:"Conflict, negotiation and concerns about colleagues",src:"NHS Resolution",url:"https://resolution.nhs.uk/services/practitioner-performance-advice/",lesson:"../leadership/conflict-colleagues.html",steps:[
+  "Choose a conflict mode to fit the situation",
+  "Negotiate on interests; know your BATNA",
+  "Step out of the drama triangle; aim for adult-to-adult",
+  "Immediate risk from a colleague: act now",
+  "Seek advice: Practitioner Performance Advice, RO, GMC"]},
+ {id:"lbusiness",kw:"partnership Act 1890 partnership at will joint and several liability salaried GP BMA model contract global sum Carr-Hill QOF enhanced services premises notional rent private fees dispensing 1.6 km NHS pension 2015 CARE 1/54 McCloud annual allowance lifetime allowance",cat:"leadership",topic:"The business of general practice: partnerships, income and pensions",src:"NHS Business Services Authority",url:"https://www.nhsbsa.nhs.uk/",lesson:"../leadership/practice-business.html",steps:[
+  "Partnerships: Partnership Act 1890; get a written agreement",
+  "Partners have joint and several liability",
+  "Income: global sum (Carr–Hill), QOF, enhanced services, PCN, premises",
+  "Private fees only for non-NHS work; dispensing over 1.6 km from a pharmacy",
+  "NHS pension: 2015 CARE scheme; annual allowance £60,000"]},
+ {id:"lemploy",kw:"employment law right to work DBS written statement day one Working Time Regulations 48 hours 5.6 weeks statutory sick pay day one 2026 unfair dismissal 6 months 2027 tribunal time limit fair reasons Acas Code accompanied TUPE",cat:"leadership",topic:"Employment law and HR in a practice",src:"Acas",url:"https://www.acas.org.uk/employment-rights-act-2025",lesson:"../leadership/employment-law.html",steps:[
+  "Check right to work before day one; DBS and registration",
+  "Written statement on or before day one",
+  "Working time: 48-hour average; 5.6 weeks' holiday",
+  "SSP from day one (April 2026)",
+  "Unfair dismissal after 6 months (January 2027); follow the Acas Code"]},
+ {id:"lsafety",kw:"health and safety HSWA 1974 Management Regulations risk assessment 5 employees RIDDOR over 7 days HSE COSHH fire safety order sharps clinical waste HTM 07-01 yellow orange purple tiger blue cold chain 2-8 business continuity",cat:"leadership",topic:"Health and safety, premises and clinical waste",src:"HSE",url:"https://www.hse.gov.uk/riddor/",lesson:"../leadership/health-safety-waste.html",steps:[
+  "HSWA 1974: protect staff and others so far as reasonably practicable",
+  "Record risk assessments if 5 or more employees",
+  "RIDDOR: over-7-day injuries within 15 days, to the HSE",
+  "Waste: purple cytotoxic; orange lid no medicines; yellow lid medicines; tiger offensive",
+  "Cold chain 2–8 °C; business continuity plan"]},
+ {id:"lgovern",kw:"clinical governance Scally Donaldson 1998 components risk management risk matrix likelihood consequence 25 four Ts treat tolerate transfer terminate risk register Caldicott guardian 8 principles DPO SIRO controlled drugs accountable officer",cat:"leadership",topic:"Clinical governance, risk management and practice roles",src:"UK Caldicott Guardian Council",url:"https://www.ukcgc.uk/",lesson:"../leadership/governance-risk.html",steps:[
+  "Clinical governance: accountable for improving quality (1998)",
+  "Risk score = likelihood × consequence (1–25)",
+  "Respond with the four Ts",
+  "Keep a risk register with owners and review dates",
+  "Named roles: Caldicott guardian, DPO, SIRO, leads"]}
 ];
