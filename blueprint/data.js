@@ -16,14 +16,14 @@ const AKT_AREAS=[
   ["rx-antidep","Antidepressants and serotonin syndrome",2,{notes:1,lesson:1,bank:["Antidepressants and serious interactions"],case:"rxantidep"}],
   ["rx-deprescribe","Polypharmacy and deprescribing",2,{notes:1,lesson:1,bank:["Deprescribing and polypharmacy"],case:"rxdeprescribe"}]]},
  {area:"Leadership, management and administration",domain:"Admin",flag:"Flagged in 10 sittings; confidentiality and data protection in 2 of AKTs 57–60",topics:[
-  ["ad-conf","Confidentiality, data protection and access to records",1,{}],
+  ["ad-conf","Confidentiality, data protection and access to records",1,{notes:1,lesson:1,bank:["Confidentiality and disclosure","Medical records, reports and data protection"],case:"aconf"}],
   ["ad-capacity","Mental capacity and consent in adults",1,{notes:1,lesson:1,bank:["Consent and capacity"],case:"consent"}],
-  ["ad-death","Death certification, coroner referral and cremation",1,{}],
-  ["ad-dvla","Fitness to drive (non-cardiac) and fit notes",1,{}],
+  ["ad-death","Death certification, coroner referral and cremation",1,{notes:1,lesson:1,bank:["Death certification, the coroner and cremation"],case:"adeath"}],
+  ["ad-dvla","Fitness to drive (non-cardiac) and fit notes",1,{notes:1,lesson:1,bank:["Fitness to drive and the DVLA","Fit notes, certificates and benefits"],case:"adrive"}],
   ["ad-contract","The GP contract and QOF",2,{notes:1,lesson:1,bank:["The GP contract and QOF"],case:"qof"}],
-  ["ad-sea","Significant events, complaints and quality improvement",2,{notes:1,lesson:1,bank:["Audit, quality improvement and research governance"],case:"saudit"}],
-  ["ad-prof","Social media, GMC duties and professional boundaries",2,{}],
-  ["ad-occ","Staff vaccination and occupational health",2,{}]]},
+  ["ad-sea","Significant events, complaints and quality improvement",2,{notes:1,lesson:1,bank:["Audit, quality improvement and research governance","Complaints, claims and patient safety systems"],case:"acomplaints"}],
+  ["ad-prof","Social media, GMC duties and professional boundaries",2,{notes:1,lesson:1,bank:["GMC duties, revalidation and professional regulation"],case:"agmc"}],
+  ["ad-occ","Staff vaccination and occupational health",2,{notes:1,lesson:1,bank:["Notifiable diseases, infection control and occupational health"],case:"anotify"}]]},
  {area:"Evidence, statistics and data interpretation",domain:"Evidence",flag:"Chart interpretation and study design flagged in 2 of AKTs 55–58; risk communication tested",topics:[
   ["st-sens","Sensitivity and specificity",1,{notes:1,lesson:1,bank:["Sensitivity and specificity"],case:"sens"}],
   ["st-ppv","Positive and negative predictive value",1,{notes:1,lesson:1,bank:["Positive and negative predictive value"],case:"ppv"}],
@@ -34,7 +34,7 @@ const AKT_AREAS=[
   ["st-screen","Screening programmes and screening criteria",2,{notes:1,lesson:1,bank:["Screening programmes and screening bias","The 2×2 table"],case:"sscreen"}]]},
  {area:"Children and young people",domain:"Clinical",flag:"Flagged in 9 sittings; in 3 of AKTs 57–60 (acute illness, safeguarding, joints, cancer, urology)",topics:[
   ["ch-fever","Acute illness and fever in children (traffic light)",1,{}],
-  ["ch-safe","Safeguarding and non-accidental injury",1,{}],
+  ["ch-safe","Safeguarding and non-accidental injury",1,{notes:1,lesson:1,bank:["Safeguarding children and adults"],case:"asafe"}],
   ["ch-dev","Developmental milestones and faltering growth",1,{}],
   ["ch-cancer","Childhood cancer red flags",1,{}],
   ["ch-joint","Limp and joint problems in children",1,{}],
@@ -124,7 +124,7 @@ const AKT_AREAS=[
  {area:"Older adults and end of life",domain:"Clinical",flag:"Palliative symptom control flagged in AKT 58 and 3 sittings over 5 years",topics:[
   ["ol-pall","Palliative symptom control",1,{}],
   ["ol-frail","Falls, frailty and polypharmacy",1,{}],
-  ["ol-eol","End-of-life ethics, DNACPR and ReSPECT",2,{}]]},
+  ["ol-eol","End-of-life ethics, DNACPR and ReSPECT",2,{notes:1,lesson:1,bank:["Ethics and the law at the end of life"],case:"aethics"}]]},
  {area:"Gastroenterology and liver",domain:"Clinical",flag:"Flagged in 3 sittings",topics:[
   ["gi-ibs","IBS and inflammatory bowel disease",1,{}],
   ["gi-cancer","GI cancer referral and FIT",1,{}],

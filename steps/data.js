@@ -510,5 +510,89 @@ const STEPS=[
   "Prevalence ≈ incidence × duration; longer survival raises prevalence",
   "SMR = observed ÷ expected × 100; 100 = as expected; check the CI",
   "Run chart: shift = 6+ points one side of median; trend = 5+ rising or falling",
-  "SPC limits ±3 SD flag special causes; funnel plots show outlying practices"]}
+  "SPC limits ±3 SD flag special causes; funnel plots show outlying practices"]},
+ {id:"aconf",kw:"confidentiality disclosure consent public interest notifiable disease FGM police DVLA Caldicott court order HIV partner deceased",cat:"admin",topic:"Confidentiality and disclosure",src:"GMC 2017",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/confidentiality",lesson:"../admin/confidentiality-disclosure.html",steps:[
+  "Three routes: consent, required by law, public interest",
+  "Must: notifiable diseases on suspicion, FGM under 18 to police, court orders",
+  "May: serious harm or serious crime; DVLA as a last resort",
+  "Police have no general right; relatives need the patient's consent",
+  "Disclose the minimum, tell the patient, record it; the duty survives death"]},
+ {id:"adeath",kw:"death certification MCCD medical examiner coroner attending practitioner 28 days cremation pacemaker registration 5 days stillbirth",cat:"admin",topic:"Death certification, the coroner and cremation",src:"2024 reforms",url:"https://www.gov.uk/government/publications/changes-to-the-death-certification-process/an-overview-of-the-death-certification-reforms",lesson:"../admin/death-certification.html",steps:[
+  "Any doctor who attended the patient in life can write the MCCD",
+  "Every non-coronial death is scrutinised by a medical examiner",
+  "Coroner: unnatural, violent, poisoning, industrial disease, state detention, unknown cause",
+  "Registration within 5 days of the registrar receiving the MCCD",
+  "Cremation 4 has gone: list devices on the MCCD; pacemakers removed"]},
+ {id:"adrive",kw:"DVLA driving seizure epilepsy TIA stroke angioplasty CABG pacemaker hypoglycaemia insulin five to drive sleep apnoea vision Group 2",cat:"admin",topic:"Fitness to drive and the DVLA",src:"DVLA medical standards",url:"https://www.gov.uk/government/publications/assessing-fitness-to-drive-a-guide-for-medical-professionals",lesson:"../admin/fitness-to-drive.html",steps:[
+  "The licence holder tells the DVLA; the doctor advises and records",
+  "First unprovoked seizure 6 months; epilepsy 12 months seizure-free",
+  "TIA or stroke 1 month (tell DVLA only if deficit persists); PCI 1 week",
+  "Insulin: tell DVLA; more than 1 severe hypo awake in 12 months stops driving; five to drive",
+  "Group 2 (lorry, bus) is far stricter: first seizure 5 years"]},
+ {id:"afitnote",kw:"fit note Med3 self-certification 7 days may be fit phased return SR1 DS1500 MATB1 statutory sick pay PIP Attendance Allowance certificates fees",cat:"admin",topic:"Fit notes, certificates and benefits",src:"DWP · Employment Rights Act 2025",url:"https://www.gov.uk/government/collections/fit-note",lesson:"../admin/fit-notes-certificates.html",steps:[
+  "Self-certify for 7 days; fit note after that",
+  "Doctors, nurses, pharmacists, OTs and physios can issue fit notes",
+  "Not fit, or may be fit with adjustments; there's no fit-for-work box",
+  "SR1 for life expectancy of 12 months or less; MATB1 from 20 weeks before EWC; both free",
+  "SSP payable from day one since April 2026"]},
+ {id:"asafe",kw:"safeguarding child protection section 47 Care Act section 42 MARAC DASH LADO Prevent FGM modern slavery non-mobile bruise under 13 information sharing",cat:"admin",topic:"Safeguarding children and adults",src:"Working Together 2023 · Care Act",url:"https://www.gov.uk/government/publications/working-together-to-safeguard-children--2",lesson:"../admin/safeguarding.html",steps:[
+  "Children: Children Acts, section 47; adults with care needs: Care Act, section 42",
+  "Child at risk: refer without needing parental consent",
+  "Non-mobile baby bruise or under-13 sexual activity: always refer",
+  "High-risk domestic abuse (DASH): MARAC; allegations against staff: LADO",
+  "Data protection doesn't block safeguarding sharing; record decisions"]},
+ {id:"amha",kw:"Mental Health Act section 2 section 3 section 4 section 5(2) 5(4) 135 136 AMHP section 12 nearest relative nominated person 117 aftercare CTO MHA 2025",cat:"admin",topic:"The Mental Health Act in practice",src:"MHA 1983 · MHA 2025",url:"https://www.legislation.gov.uk/ukpga/1983/20/contents",lesson:"../admin/mental-health-act.html",steps:[
+  "Section 2: assessment, 28 days; section 3: treatment, 6 months, renewable",
+  "Section 4: emergency, one doctor, 72 hours; 5(2) inpatients 72 h; 5(4) nurse 6 h",
+  "Section 136 from a public place; section 135 warrant to enter a home",
+  "AMHP applies with two doctors; dependence on alcohol or drugs alone isn't grounds",
+  "MCA for physical illness; MHA 2025 brings a nominated person, phased in"]},
+ {id:"arecords",kw:"subject access request SAR one month free Access to Health Records Act deceased Access to Medical Reports Act 21 days third party serious harm ICO breach 72 hours retention",cat:"admin",topic:"Medical records, reports and data protection",src:"UK GDPR · AHRA · AMRA",url:"https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/subject-access-requests/",lesson:"../admin/records-data-protection.html",steps:[
+  "Living patient: subject access request, 1 month, usually free",
+  "Deceased patient: Access to Health Records Act 1990, for people with a claim",
+  "Employer or insurer report: patient can see it first, 21 days; copy kept 6 months",
+  "Withhold serious-harm and third-party information; don't delete opinions",
+  "Report serious data breaches to the ICO within 72 hours"]},
+ {id:"agmc",kw:"GMC Good medical practice 2024 appraisal revalidation responsible officer MPTS undertakings conditions suspension erasure raising concerns conscientious objection physician associates",cat:"admin",topic:"GMC duties, revalidation and professional regulation",src:"GMP 2024",url:"https://www.gmc-uk.org/professional-standards/good-medical-practice-2024",lesson:"../admin/gmc-revalidation.html",steps:[
+  "Good medical practice 2024: four domains, new duties on harassment and culture",
+  "Annual appraisal; revalidation every 5 years on the RO's recommendation",
+  "MPTS hearings: warnings, undertakings, conditions, suspension, erasure",
+  "Avoid treating family; conscientious objection never in emergencies",
+  "Raise concerns locally, then the GMC; self-report charges"]},
+ {id:"acomplaints",kw:"complaints 12 months 3 working days PHSO ombudsman negligence Bolam Bolitho Montgomery limitation 3 years Yellow Card black triangle apology NHS Resolution",cat:"admin",topic:"Complaints, claims and patient safety systems",src:"NHS Complaints Regs 2009",url:"https://www.ombudsman.org.uk/",lesson:"../admin/complaints-claims-safety.html",steps:[
+  "Complain within 12 months of the event or of becoming aware",
+  "Acknowledge within 3 working days; to the practice or the ICB, not both",
+  "Unresolved: Parliamentary and Health Service Ombudsman",
+  "Negligence: duty, breach (Bolam/Bolitho), causation, harm; claim within 3 years",
+  "Yellow Card: all reactions to black triangle drugs and in children"]},
+ {id:"aequality",kw:"Equality Act protected characteristics reasonable adjustments Accessible Information Standard interpreters registration without ID asylum seekers removal violent patient Special Allocation Scheme learning disability health check",cat:"admin",topic:"Equality, access and the doctor–patient relationship",src:"Equality Act 2010 · GMS regs",url:"https://www.equalityhumanrights.com/equality/equality-act-2010",lesson:"../admin/equality-access.html",steps:[
+  "Nine protected characteristics; direct and indirect discrimination",
+  "Reasonable adjustments are anticipatory; Accessible Information Standard",
+  "Anyone can register: no ID, address or immigration proof needed",
+  "Professional interpreters, never children; LD health checks from 14",
+  "Violence: police report, immediate removal, Special Allocation Scheme"]},
+ {id:"anotify",kw:"notifiable diseases UKHSA suspicion needlestick PEP 72 hours hepatitis B staff immunisation vaccine fridge 2-8 RIDDOR COSHH waste purple orange",cat:"admin",topic:"Notifiable diseases, infection control and occupational health",src:"UKHSA · RIDDOR",url:"https://www.gov.uk/guidance/notifiable-diseases-and-how-to-report-them",lesson:"../admin/notifiable-infection-occupational.html",steps:[
+  "Notify on suspicion within 3 days; phone urgent cases",
+  "Scarlet fever, measles, whooping cough yes; chickenpox, HIV, chlamydia no",
+  "Needlestick: bleed, wash, report; HIV PEP ASAP within 72 h; no hep C PEP",
+  "Staff: hepatitis B, MMR, varicella; vaccines at 2–8 °C, checked daily",
+  "RIDDOR: over-7-day injuries and known blood-borne virus sharps; purple bins for cytotoxics"]},
+ {id:"anhs",kw:"NHS structure ICB ICS ICP PCN ARRS local authority public health CQC NICE MHRA UKHSA NHS England abolition DHSC continuing healthcare 10 Year Health Plan",cat:"admin",topic:"NHS structure, commissioning and regulators",src:"Health and Care Act 2022 · Health Bill",url:"https://www.gov.uk/government/publications/health-bill-role-and-functions-of-the-restructured-dhsc-fact-sheet/health-bill-role-and-functions-of-the-restructured-dhsc-fact-sheet",lesson:"../admin/nhs-structure.html",steps:[
+  "ICBs commission GP services; ICS = ICB + ICP + providers",
+  "PCNs: 30,000–50,000 patients, ARRS roles, enhanced access",
+  "Local authorities: public health and social care",
+  "CQC rates practices on five key questions; MHRA, NICE, UKHSA roles",
+  "NHS England is being abolished and merged into DHSC"]},
+ {id:"aethics",kw:"ethics four principles autonomy beneficence double effect euthanasia assisted dying bill DNACPR Tracey CPR ReSPECT advance decision CANH abortion HSA4 organ donation opt-out",cat:"admin",topic:"Ethics and the law at the end of life",src:"GMC 2022 · case law",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/treatment-and-care-towards-the-end-of-life",lesson:"../admin/end-of-life-ethics.html",steps:[
+  "Four principles: autonomy, beneficence, non-maleficence, justice",
+  "Euthanasia and assisted suicide are illegal; the 2024–26 bill fell in April 2026",
+  "Withholding and withdrawing are equivalent; double effect covers symptom relief",
+  "DNACPR: discuss unless harmful (Tracey); CPR can't be demanded",
+  "Abortion: two doctors, HSA4 in 14 days; organ donation opt-out since 2020"]},
+ {id:"alead",kw:"leadership Tuckman Kotter net zero 2040 2045 inhalers carbon footprint cyber security phishing DSPT Cyber Essentials DCB0160 AI scribe SNOMED CT",cat:"admin",topic:"Leadership, digital practice and sustainability",src:"Greener NHS · DSPT · DCB0160",url:"https://www.england.nhs.uk/greenernhs/a-net-zero-nhs/",lesson:"../admin/leadership-digital-sustainability.html",steps:[
+  "NHS net zero: 2040 direct emissions, 2045 including supply chain",
+  "Inhalers: move suitable patients from pMDIs to DPIs; improve control",
+  "Cyber: report phishing; DSPT yearly; never share smartcards",
+  "AI tools: DPIA, DCB0160 safety case; the clinician owns the note",
+  "Teams: forming, storming, norming, performing; Kotter starts with urgency"]}
 ];
