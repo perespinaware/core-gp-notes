@@ -930,5 +930,53 @@ const STEPS=[
   "Risk score = likelihood × consequence (1–25)",
   "Respond with the four Ts",
   "Keep a risk register with owners and review dates",
-  "Named roles: Caldicott guardian, DPO, SIRO, leads"]}
+  "Named roles: Caldicott guardian, DPO, SIRO, leads"]},
+ {id:"phprev",kw:"public health prevention primordial primary secondary tertiary quaternary Rose prevention paradox population strategy high-risk Dahlgren Whitehead Bradshaw need health needs assessment JSNA Health and Wellbeing Board Ottawa Charter Nuffield ladder Acheson",cat:"population",topic:"Public health principles: prevention and populations",src:"Faculty of Public Health",url:"https://www.fph.org.uk/",lesson:"../population/public-health-prevention.html",steps:[
+  "Know the three domains: improvement, protection, healthcare public health",
+  "Place each intervention on the five levels of prevention",
+  "Choose population or high-risk strategy (Rose)",
+  "Assess need: Bradshaw's four types and the JSNA",
+  "Use the system: local authority, UKHSA, ICB, JCVI, UK NSC"]},
+ {id:"pchildimm",kw:"childhood immunisation schedule 2026 6-in-1 hexavalent MenB rotavirus PCV MMRV 18 months Hib/MenC removed pre-school booster HPV single dose Td/IPV MenACWY pertussis pregnancy RSV pregnancy BCG hepatitis B prematurity",cat:"population",topic:"The routine childhood and pregnancy immunisation schedule",src:"UKHSA, Routine childhood immunisation schedule",url:"https://www.gov.uk/government/publications/routine-childhood-immunisation-schedule",lesson:"../population/childhood-immunisation.html",steps:[
+  "8 and 12 weeks: 6-in-1, MenB, rotavirus",
+  "16 weeks: 6-in-1 and PCV",
+  "1 year: PCV, MMRV and MenB boosters",
+  "18 months: 6-in-1 and MMRV; 3 years 4 months: 4-in-1",
+  "Pregnancy: pertussis from 16 weeks, RSV from 28 weeks"]},
+ {id:"padultimm",kw:"adult immunisation flu eligibility 65 clinical risk PCV20 pneumococcal shingles Shingrix immunosuppressed 18 RSV 75 80 care home 65 to 74 asplenia LAIV Zostavax 4CMenB gonorrhoea HPV GBMSM",cat:"population",topic:"Adult and at-risk immunisation",src:"UKHSA, Complete routine immunisation schedule",url:"https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule",lesson:"../population/adult-immunisation.html",steps:[
+  "Flu: 65+, risk groups, pregnancy, carers, staff",
+  "Pneumococcal: PCV20 at 65 and for risk groups",
+  "Shingles: Shingrix at 65 or 70; immunosuppressed from 18",
+  "RSV: turning 75, all 80+, care homes, some 65–74",
+  "Asplenia and targeted groups: MenB, MenACWY, HPV, hepatitis B"]},
+ {id:"pvaccine",kw:"vaccine principles live attenuated inactivated conjugate herd immunity R0 threshold contraindications anaphylaxis immunosuppression pregnancy egg allergy intervals catch-up uncertain status consent Gillick hesitancy confidence complacency convenience Yellow Card black triangle",cat:"population",topic:"Vaccine principles, herd immunity and vaccine hesitancy",src:"UKHSA, the Green Book",url:"https://www.gov.uk/government/collections/immunisation-against-infectious-disease-the-green-book",lesson:"../population/vaccine-principles.html",steps:[
+  "Know which vaccines are live",
+  "Herd immunity threshold = 1 − 1/R0",
+  "Check true contraindications; ignore false ones",
+  "Never restart; unknown status means unvaccinated",
+  "Explore hesitancy: confidence, complacency, convenience"]},
+ {id:"pprotect",kw:"health protection school exclusion chickenpox measles mumps scarlet fever whooping cough diarrhoea impetigo slapped cheek post-exposure prophylaxis VZV pregnancy aciclovir MMR 72 hours immunoglobulin travel health malaria ABCD atovaquone proguanil doxycycline yellow fever typhoid hepatitis A",cat:"population",topic:"Health protection: exclusion, contacts and travel health",src:"UKHSA, Health protection in children and young people settings",url:"https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities",lesson:"../population/health-protection-travel.html",steps:[
+  "Advise exclusion using the UKHSA table",
+  "Manage exposures in pregnancy and immunosuppression",
+  "Take a structured travel history",
+  "Give NHS-free travel vaccines; refer for yellow fever",
+  "Malaria: ABCD and the right regimen"]},
+ {id:"ptobacco",kw:"tobacco vaping alcohol policy Tobacco and Vapes Act 2026 smoke-free generation 2009 disposable vape ban MPOWER varenicline cytisine NRT very brief advice pregnancy CO 14 units AUDIT-C minimum unit pricing 65p Scotland Wales",cat:"population",topic:"Tobacco, vaping and alcohol: policy and prevention",src:"NICE NG209 Tobacco",url:"https://www.nice.org.uk/guidance/ng209",lesson:"../population/tobacco-alcohol-policy.html",steps:[
+  "Know the law: smoke-free generation and vape rules",
+  "Use MPOWER to name the policy lever",
+  "Offer support plus medication to every smoker",
+  "Count units and screen with AUDIT-C",
+  "Know where minimum unit pricing applies"]},
+ {id:"pobesity",kw:"obesity diet physical activity sugar levy SDIL 2028 milk HFSS location volume promotions advertising 9pm online January 2026 free school meals CMO guidelines 150 minutes 75 strength children 60 minutes under-5s 180 Eatwell salt fibre BMI 27.5 waist-to-height NCMP tiers tirzepatide",cat:"population",topic:"Obesity, diet and physical activity: population action",src:"UK Chief Medical Officers' physical activity guidelines",url:"https://www.gov.uk/government/publications/physical-activity-guidelines-uk-chief-medical-officers-report",lesson:"../population/obesity-activity-policy.html",steps:[
+  "Change the environment: levy, HFSS rules, ad limits",
+  "Give age-specific activity advice",
+  "Use the Eatwell numbers",
+  "Measure BMI and waist with the right thresholds",
+  "Offer support by tier"]},
+ {id:"pclimate",kw:"climate change planetary health heat-health alert cold-health alert yellow amber red heat stroke medicines diuretics anticholinergics lithium air pollution PM2.5 NO2 DAQI Ella Adoo-Kissi-Debrah damp mould Awaab's Law flooding carbon monoxide vector-borne West Nile One Health co-benefits",cat:"population",topic:"Climate change, air pollution and planetary health",src:"UKHSA, Adverse Weather and Health Plan",url:"https://www.gov.uk/government/publications/adverse-weather-and-health-plan",lesson:"../population/climate-planetary-health.html",steps:[
+  "Know the health pathways of climate change",
+  "Act on heat and cold alerts",
+  "Review heat-sensitive medicines",
+  "Advise on air quality, damp and mould",
+  "Promote co-benefits"]}
 ];

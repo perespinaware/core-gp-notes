@@ -40,7 +40,7 @@ const AKT_AREAS=[
   ["ch-joint","Limp and joint problems in children",1,{}],
   ["ch-uro","Paediatric urology: UTI, testes, enuresis",1,{}],
   ["ch-consent","Consent and capacity in young people (Gillick, Fraser)",1,{notes:1,lesson:1,bank:["Consent and capacity"],case:"consent"}],
-  ["ch-imm","Immunisation: indications, contraindications, PGDs",1,{}],
+  ["ch-imm","Immunisation: indications, contraindications, PGDs",1,{notes:1,lesson:1,case:"pchildimm"}],
   ["ch-neo","Neonatal problems: jaundice, feeding, rashes",2,{}]]},
  {area:"Neurology",domain:"Clinical",flag:"Most persistent weak area: flagged in 7 sittings and in every report from AKT 55 to 58, again in AKT 60",topics:[
   ["ne-headache","Headache and migraine",1,{}],
@@ -156,8 +156,8 @@ const AKT_AREAS=[
   ["hc-cancer","Suspected cancer recognition and referral (NG12)",1,{}],
   ["hc-sepsis","Sepsis, meningitis and emergency drug treatment",1,{}],
   ["hc-haemmal","Bruising and haematological cancer",2,{}],
-  ["hc-travel","Travel health and notifiable diseases",2,{}],
-  ["hc-smoke","Smoking cessation and health promotion",2,{}],
+  ["hc-travel","Travel health and notifiable diseases",2,{notes:1,lesson:1,case:"pprotect"}],
+  ["hc-smoke","Smoking cessation and health promotion",2,{notes:1,lesson:1,case:"ptobacco"}],
   ["hc-trans","Care for transgender people",2,{notes:1,lesson:1,case:"etrans"}],
   ["hc-gen","Genetic conditions and inheritance",3,{}]]}
 ];

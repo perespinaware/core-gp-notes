@@ -30,7 +30,7 @@ def sorter(ch, h, opts, data, say="Sort each one, then press next."):
 
 def intro(n, title, items):
     return dict(kind="intro", h="What the exam tests", items=items,
-                say=[f"Evidence and Learning topic {n}: {title.lower()}."] + [plain(i).rstrip(".") + "." for i in items])
+                say=[f"Leadership and Management topic {n}: {title.lower()}."] + [plain(i).rstrip(".") + "." for i in items])
 
 def trap(data):
     return sorter(4, "True, or exam trap?", TRAP, data, "True, or a trap? Then press next.")
