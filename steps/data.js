@@ -978,5 +978,65 @@ const STEPS=[
   "Act on heat and cold alerts",
   "Review heat-sensitive medicines",
   "Advise on air quality, damp and mould",
-  "Promote co-benefits"]}
+  "Promote co-benefits"]},
+ {id:"cfever",kw:"fever child under 5 traffic light NICE NG143 red amber green sepsis meningococcal non-blanching rash benzylpenicillin febrile seizure antipyretic safety net",cat:"children",topic:"The feverish child: traffic lights, sepsis and meningitis",src:"NICE NG143",url:"https://www.nice.org.uk/guidance/ng143",lesson:"../children/feverish-child.html",steps:[
+  "Measure temperature, HR, RR, CRT (and sats)",
+  "Apply the traffic lights, including age thresholds",
+  "Look for a focus; test urine if none",
+  "Suspected meningococcal disease: benzylpenicillin then 999",
+  "Safety-net clearly; antipyretics for distress only"]},
+ {id:"cbreath",kw:"bronchiolitis croup epiglottitis wheeze asthma children NG9 dexamethasone 0.15 FeNO 35 MART paediatric low-dose ICS acute asthma silent chest prednisolone",cat:"children",topic:"Breathing problems: bronchiolitis, croup, wheeze and asthma",src:"BTS/NICE/SIGN NG245",url:"https://www.nice.org.uk/guidance/ng245",lesson:"../children/breathing-asthma.html",steps:[
+  "Distinguish bronchiolitis, croup, wheeze, asthma, epiglottitis",
+  "Bronchiolitis: supportive; know the referral criteria",
+  "Croup: single dose of dexamethasone",
+  "Asthma 5–11: FeNO, then ICS, then MART",
+  "Grade acute attacks and act"]},
+ {id:"cinfect",kw:"otitis media sore throat FeverPAIN phenoxymethylpenicillin scarlet fever glue ear urinary tract infection children NG224 dipstick imaging DMSA MCUG atypical",cat:"children",topic:"Common infections: ears, throats and urinary tract infection",src:"NICE NG224",url:"https://www.nice.org.uk/guidance/ng224",lesson:"../children/ears-throats-uti.html",steps:[
+  "AOM: analgesia; antibiotics for exceptions",
+  "Sore throat: FeverPAIN guides antibiotics",
+  "Glue ear and scarlet fever",
+  "UTI: test and treat by age",
+  "Image the right children"]},
+ {id:"cnewborn",kw:"neonatal jaundice prolonged biliary atresia pale stools NIPE red reflex DDH breech hip ultrasound undescended testis heel prick reflux colic cow's milk protein allergy pyloric stenosis bilious vomiting haemangioma",cat:"children",topic:"The newborn and young infant: jaundice, checks and feeding",src:"NICE CG98",url:"https://www.nice.org.uk/guidance/cg98",lesson:"../children/newborn-infant.html",steps:[
+  "Jaundice: first 24 h and pale stools are red flags",
+  "NIPE: eyes, heart, hips, testes",
+  "Know the DDH risk factors",
+  "Tell reflux, colic and CMPA apart",
+  "Bilious or projectile vomiting needs surgery"]},
+ {id:"cgrowth",kw:"milestones developmental delay red flags walking 18 months speech hearing regression hand preference faltering growth centiles short stature mid-parental height Turner precocious delayed puberty",cat:"children",topic:"Growth, development and puberty",src:"NICE NG75",url:"https://www.nice.org.uk/guidance/ng75",lesson:"../children/growth-development.html",steps:[
+  "Know median milestones",
+  "Know the red flags",
+  "Plot growth and spot faltering",
+  "Assess short stature",
+  "Time puberty"]},
+ {id:"climp",kw:"limp child transient synovitis Perthes slipped capital femoral epiphysis SUFE septic arthritis Kocher JIA growing pains Osgood-Schlatter bone tumour non-accidental injury fractures",cat:"children",topic:"The limping child, joints and bones",src:"NICE CKS Acute childhood limp",url:"https://cks.nice.org.uk/topics/acute-childhood-limp/",lesson:"../children/limp-joints.html",steps:[
+  "Think by age",
+  "Fever plus limp: septic arthritis",
+  "Same-day for under 3s and painful hips over 9",
+  "Recognise benign causes",
+  "Suspect non-accidental injury"]},
+ {id:"ctummy",kw:"gastroenteritis dehydration oral rehydration solution 50 ml/kg constipation polyethylene glycol Movicol disimpaction Hirschsprung intussusception malrotation appendicitis coeliac functional abdominal pain",cat:"children",topic:"Tummies: gastroenteritis, constipation and abdominal pain",src:"NICE CG99",url:"https://www.nice.org.uk/guidance/cg99",lesson:"../children/tummies-gastro.html",steps:[
+  "Grade dehydration",
+  "Rehydrate with ORS",
+  "Treat constipation properly",
+  "Spot red flags for constipation",
+  "Don't miss surgical causes"]},
+ {id:"crashes",kw:"childhood rashes exanthem measles Koplik roseola parvovirus slapped cheek hand foot mouth rubella chickenpox NSAIDs Kawasaki HSP IgA vasculitis ITP eczema emollient topical steroid eczema herpeticum",cat:"children",topic:"Rashes and childhood infections",src:"NICE CG57",url:"https://www.nice.org.uk/guidance/cg57",lesson:"../children/rashes-infections.html",steps:[
+  "Recognise the exanthems",
+  "Spot Kawasaki disease",
+  "Investigate a non-blanching rash",
+  "Manage HSP",
+  "Treat eczema step by step"]},
+ {id:"cflags",kw:"childhood cancer NG12 leukaemia petechiae hepatosplenomegaly FBC 48 hours abdominal mass Wilms neuroblastoma retinoblastoma red reflex brain tumour headache HeadSmart undescended testis torsion hernia hydrocele foreskin hypospadias bedwetting enuresis alarm desmopressin",cat:"children",topic:"Childhood cancer red flags, headaches and genitourinary problems",src:"NICE NG12",url:"https://www.nice.org.uk/guidance/ng12",lesson:"../children/cancer-headache-gu.html",steps:[
+  "Use the NG12 routes for children",
+  "Know the headache red flags",
+  "Manage testes, hernias and torsion",
+  "Leave normal foreskins alone",
+  "Treat bedwetting"]},
+ {id:"cteen",kw:"young people adolescent Gillick Fraser confidentiality under 13 sexual offences HEEADSSS depression NG134 fluoxetine self-harm NG225 risk tools eating disorders SCOFF MEED CAMHS",cat:"children",topic:"Young people: confidentiality, sexual health and mental health",src:"GMC 0–18 years",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/0-18-years",lesson:"../children/young-people.html",steps:[
+  "Explain confidentiality and its limits",
+  "Assess Gillick and Fraser",
+  "Under 13: always safeguard",
+  "Use HEEADSSS; step up depression care",
+  "Self-harm and eating disorders: assess and refer"]}
 ];
