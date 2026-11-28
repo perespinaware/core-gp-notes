@@ -834,5 +834,53 @@ const STEPS=[
   "Schön: reflection in and on action",
   "Appraisal yearly; revalidation every 5 years via the RO",
   "Six types of supporting information",
-  "Recognise burnout; seek confidential help"]}
+  "Recognise burnout; seek confidential help"]},
+ {id:"qcont",kw:"continuity of care relational informational management Haggerty mortality Pereira Gray UPC SLICC named GP risk stratification 2026/27 contract",cat:"quality",topic:"Continuity of care",src:"RCGP continuity toolkit",url:"https://www.rcgp.org.uk/",lesson:"../quality/continuity-of-care.html",steps:[
+  "Three types: relational, informational, management",
+  "Relational continuity is linked to lower mortality",
+  "Measure it: UPC, COC, SLICC",
+  "Prioritise patients who benefit most",
+  "2026/27: PCNs risk-stratify cohorts for continuity"]},
+ {id:"qquality",kw:"quality Donabedian structure process outcome IOM six aims STEEEP Maxwell six dimensions Darzi CQC five key questions ratings duty of candour regulation 20 GP Patient Survey QOF gaming",cat:"quality",topic:"What is quality? Frameworks, measures and the CQC",src:"CQC",url:"https://www.cqc.org.uk/",lesson:"../quality/quality-frameworks-cqc.html",steps:[
+  "Donabedian: structure, process, outcome",
+  "IOM six aims; Maxwell six dimensions; Darzi three",
+  "CQC: safe, effective, caring, responsive, well-led",
+  "Four ratings; fundamental standards incl. candour (reg 20)",
+  "Measure wisely: beware gaming"]},
+ {id:"qsafety",kw:"patient safety human factors Reason slip lapse mistake violation Swiss cheese latent conditions active failures just culture substitution test Safety-II Hollnagel LFPSE NRLS PSIRF SEIPS SBAR HALT",cat:"quality",topic:"Patient safety science: human factors, error and just culture",src:"NHS England patient safety",url:"https://www.england.nhs.uk/patient-safety/",lesson:"../quality/patient-safety-science.html",steps:[
+  "Error types: slip, lapse, mistake, violation",
+  "Swiss cheese: latent conditions plus active failures",
+  "Just culture: substitution test",
+  "Safety-II: learn from what goes right",
+  "Report on LFPSE; respond with PSIRF principles"]},
+ {id:"qdiag",kw:"diagnostic error cognitive bias System 1 System 2 anchoring availability premature closure confirmation search satisficing diagnosis momentum framing time-out test results responsibility safety netting claims",cat:"quality",topic:"Diagnostic error, cognitive bias and test results",src:"Croskerry 2003",url:"https://pubmed.ncbi.nlm.nih.gov/12915363/",lesson:"../quality/diagnostic-error-results.html",steps:[
+  "System 1 fast, System 2 slow",
+  "Know the biases: anchoring, availability, premature closure",
+  "Debias: time-out, must-not-miss list, red flags",
+  "The requester is responsible for results",
+  "Never rely on “no news is good news”"]},
+ {id:"qinterface",kw:"interface referral discharge summary 24 hours hospital results onward referral fit notes shared care prescriber responsibility red amber green medicines reconciliation 1 week Faster Diagnosis Standard 28 days Advice and Guidance SBAR",cat:"quality",topic:"The primary–secondary care interface: referrals, discharge and shared care",src:"NHS Standard Contract",url:"https://www.england.nhs.uk/nhs-standard-contract/26-27/",lesson:"../quality/interface-shared-care.html",steps:[
+  "Hospitals send discharge summaries within 24 hours",
+  "Hospitals tell patients their own results and refer onward",
+  "Shared care: the prescriber who signs is responsible",
+  "Reconcile medicines within 1 week, before prescribing",
+  "Faster Diagnosis Standard: 28 days"]},
+ {id:"qrxsys",kw:"prescribing errors PRACtICe 1 in 20 PINCER pharmacist IT intervention repeat prescribing authorisation review date monitoring eRD EPS structured medication review alert fatigue Yellow Card",cat:"quality",topic:"Safe prescribing systems: repeats, errors and reviews",src:"PRACtICe study (GMC)",url:"https://www.gmc-uk.org/",lesson:"../quality/prescribing-systems.html",steps:[
+  "About 1 in 20 prescription items has an error",
+  "PINCER: pharmacist-led IT searches",
+  "Repeats: prescriber authorises, review dates, linked monitoring",
+  "eRD for stable patients; SMR for high-risk",
+  "The signer is responsible for every item"]},
+ {id:"qqi",kw:"quality improvement Model for Improvement three questions PDSA plan do study act measures outcome process balancing run chart shift 6 trend 5 SPC common cause special cause fishbone Ishikawa Pareto process map driver diagram Lean Six Sigma",cat:"quality",topic:"Quality improvement tools in practice",src:"IHI",url:"https://www.ihi.org/",lesson:"../quality/qi-tools.html",steps:[
+  "Model for Improvement: aim, measures, changes",
+  "Test with small, fast PDSA cycles",
+  "Outcome, process and balancing measures",
+  "Run charts: shift 6, trend 5; SPC: common vs special cause",
+  "Tools: process map, fishbone, Pareto, driver diagram"]},
+ {id:"qteam",kw:"teams delegation GMC responsibility supervision ARRS roles physician assistants Leng review undifferentiated triage CNSGP NHS Resolution indemnity MDO safe workload 25 contacts psychological safety locum induction",cat:"quality",topic:"Teams, delegation and safe workload",src:"GMC Good medical practice",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/good-medical-practice",lesson:"../quality/teams-delegation.html",steps:[
+  "Delegate only to competent, informed, supervised colleagues",
+  "You stay responsible for the decision to delegate",
+  "Physician assistants: no triage or undifferentiated patients in GP (Leng)",
+  "CNSGP covers NHS negligence; MDO for the rest",
+  "Safe workload and psychological safety"]}
 ];

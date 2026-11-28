@@ -177,7 +177,7 @@ const CURRIC=[
 const GUIDE_TOPICS={4:["Safe prescribing and controlled drugs","Interactions and MHRA alerts","Medicines monitoring and blood results","Side effects of long-term condition drugs","Antimicrobial stewardship","Antidepressants and serious interactions","Renal, hepatic impairment and older people","Pregnancy and breastfeeding","Drug dose calculations","Deprescribing and polypharmacy","Drug doses and volumes","Opioid and steroid conversions","Kidney numbers"],13:["Rosacea","Psoriasis","Lichen simplex, planus and sclerosus","Scabies","Acne vulgaris","Atopic eczema","Contact dermatitis"],3:["Sensitivity and specificity","Positive and negative predictive value","Calculations (new numbers every time)","The 2×2 table","Likelihood ratios and post-test probability","Risk and treatment effect","Distributions and data"],5:["The GP contract and QOF","Consent and capacity"],
  8:["Heart failure","QRISK, lipids and statins","Atrial fibrillation"],12:["QRISK, lipids and statins","Atrial fibrillation","Bradycardia and heart block","Tachyarrhythmias","Acute coronary syndrome and myocardial infarction","Cardiac arrest and CPR","Heart failure","Heart valve disease","Cardiomyopathy","Syncope and collapse","Peripheral arterial disease","Venous thromboembolism: DVT and PE","Infective endocarditis","Pericarditis","Rheumatic fever and rheumatic heart disease","TIA and stroke recognition","Pacemaker and ICD problems","Stable angina","Varicose veins and venous leg ulcers","Cardiovascular numbers"],
  29:["Venous thromboembolism: DVT and PE"],32:["Acute coronary syndrome and myocardial infarction","Cardiac arrest and CPR","Syncope and collapse","Venous thromboembolism: DVT and PE","Clinical scores and risk tools","Drug doses and volumes"],6:["Dates and intervals"],10:["Opioid and steroid conversions"],22:["Dates and intervals"],23:["Clinical scores and risk tools"],28:["Kidney numbers"],31:["Lifestyle numbers"]};
-const CAT_GUIDE={cardiology:12,dermatology:13,statistics:3,admin:5,prescribing:4,consulting:1,equality:2,evidence:3};
+const CAT_GUIDE={cardiology:12,dermatology:13,statistics:3,admin:5,prescribing:4,consulting:1,equality:2,evidence:3,quality:4};
 /* Which lesson pages and practice topics count for each statistics/admin stream topic. Topics with no lesson yet use the study timer. */
 const STREAM_MAP={
  "Sensitivity and specificity":{pages:["/statistics/sensitivity-specificity.html","/calculations/two-by-two-table.html"],themes:["Sensitivity and specificity","The 2×2 table"]},
@@ -190,7 +190,7 @@ const STREAM_MAP={
  "Likelihood ratios":{pages:["/calculations/likelihood-ratios.html","/statistics/likelihood-ratios-roc.html"],themes:["Likelihood ratios and post-test probability","Diagnostic studies: likelihood ratios and ROC curves"]},
  "Odds ratios":{pages:["/calculations/risk-treatment-effect.html","/statistics/effect-measures-survival.html"],themes:["Risk and treatment effect","Measures of effect and survival analysis"]},
  "Prevalence and incidence":{pages:["/calculations/distributions-data.html","/statistics/charts-practice-data.html"],themes:["Distributions and data","Reading charts and practice data"]},
-  "Audit and quality improvement ★":{pages:["/statistics/audit-quality-improvement.html"],themes:["Audit, quality improvement and research governance"]},
+  "Audit and quality improvement ★":{pages:["/statistics/audit-quality-improvement.html","/quality/qi-tools.html"],themes:["Audit, quality improvement and research governance"]},
  "Public health law and screening governance":{pages:["/statistics/screening.html"],themes:["Screening programmes and screening bias"]},
  "Confidentiality and required disclosures ★★":{pages:["/admin/confidentiality-disclosure.html"],themes:["Confidentiality and disclosure"]},
  "Death certification and the coroner ★★":{pages:["/admin/death-certification.html"],themes:["Death certification, the coroner and cremation"]},
@@ -201,8 +201,9 @@ const STREAM_MAP={
  "Doctor-patient relationship and removal from the list ★":{pages:["/admin/equality-access.html"],themes:["Equality, access and the doctor–patient relationship"]},
  "Fitness to work and fitness to drive":{pages:["/admin/fitness-to-drive.html", "/admin/fit-notes-certificates.html"],themes:["Fitness to drive and the DVLA", "Fit notes, certificates and benefits"]},
  "Safeguarding law and process":{pages:["/admin/safeguarding.html"],themes:["Safeguarding children and adults"]},
- "Complaints and significant events":{pages:["/admin/complaints-claims-safety.html"],themes:["Complaints, claims and patient safety systems"]},
- "Patient safety systems: Yellow Card, MHRA alerts":{pages:["/admin/complaints-claims-safety.html"],themes:["Complaints, claims and patient safety systems"]},
+ "Complaints and significant events":{pages:["/admin/complaints-claims-safety.html","/quality/patient-safety-science.html"],themes:["Complaints, claims and patient safety systems"]},
+ "Patient safety systems: Yellow Card, MHRA alerts":{pages:["/admin/complaints-claims-safety.html","/quality/patient-safety-science.html"],themes:["Complaints, claims and patient safety systems"]},
+ "Prescribing systems and governance":{pages:["/quality/prescribing-systems.html"],themes:["Safe prescribing systems: repeats, errors and reviews"]},
  "Mental Health Act in practice":{pages:["/admin/mental-health-act.html"],themes:["The Mental Health Act in practice"]},
  "Ethics and the law":{pages:["/admin/end-of-life-ethics.html"],themes:["Ethics and the law at the end of life"]},
  "Equality and inclusion":{pages:["/admin/equality-access.html","/equality/equality-act.html","/equality/discrimination-adjustments.html","/equality/health-inequalities.html"],themes:["Equality, access and the doctor–patient relationship"]},
