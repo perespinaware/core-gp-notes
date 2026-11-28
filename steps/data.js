@@ -786,5 +786,53 @@ const STEPS=[
   "Sexual harassment: all reasonable steps from 30 October 2026",
   "WRES (race, 2015) and WDES (disability, 2019)",
   "Differential attainment: support, feedback, BAPIO (2014)",
-  "Flexible working: day-one right to request"]}
+  "Flexible working: day-one right to request"]},
+ {id:"vebp",kw:"evidence-based practice EBM Sackett 5 As ask acquire appraise apply assess PICO 6S pyramid POEMs DOEs information mastery usefulness Cochrane CKS",cat:"evidence",topic:"Evidence-based practice: asking and finding answers",src:"Sackett, BMJ 1996",url:"https://www.bmj.com/content/312/7023/71",lesson:"../evidence/evidence-based-practice.html",steps:[
+  "EBP: research evidence + clinical expertise + patient values",
+  "Ask a PICO question",
+  "Acquire from the top of the 6S pyramid",
+  "Prefer POEMs to DOEs",
+  "Apply with the patient, then assess"]},
+ {id:"vgrade",kw:"levels of evidence hierarchy GRADE high moderate low very low risk of bias inconsistency indirectness imprecision publication bias NICE wording offer consider technology appraisal 3 months AGREE II",cat:"evidence",topic:"Levels of evidence, GRADE and how guidelines are made",src:"GRADE Working Group",url:"https://www.gradeworkinggroup.org/",lesson:"../evidence/grade-guidelines.html",steps:[
+  "Match design to question: RCT for treatment, cohort for prognosis",
+  "GRADE: high, moderate, low, very low",
+  "Rate down: bias, inconsistency, indirectness, imprecision, publication bias",
+  "NICE: “offer” strong, “consider” weaker",
+  "Technology appraisals must be funded, usually within 3 months"]},
+ {id:"vappraise",kw:"critical appraisal CASP reporting checklists CONSORT PRISMA STROBE STARD COREQ SRQR CHEERS SPIRIT TRIPOD CARE SQUIRE EQUATOR RoB 2 QUADAS-2 AMSTAR 2 publication bias outcome switching",cat:"evidence",topic:"Critical appraisal tools and reporting checklists",src:"EQUATOR Network",url:"https://www.equator-network.org/",lesson:"../evidence/appraisal-checklists.html",steps:[
+  "Ask: valid? results? applicable?",
+  "CONSORT for RCTs; PRISMA for reviews",
+  "STROBE observational; STARD diagnostic",
+  "RoB 2, QUADAS-2, AMSTAR 2 judge quality",
+  "Watch for outcome switching and publication bias"]},
+ {id:"vwisely",kw:"evidence practice gap 17 years implementation audit feedback overdiagnosis overtreatment quaternary prevention Choosing Wisely BRAN medical reversal conflicts of interest ABPI PMCPA Disclosure UK",cat:"evidence",topic:"Using evidence wisely: implementation, overdiagnosis and conflicts of interest",src:"Choosing Wisely UK",url:"https://www.aomrc.org.uk/choosing-wisely/",lesson:"../evidence/using-evidence-wisely.html",steps:[
+  "Research takes about 17 years to reach practice",
+  "Close gaps with audit and feedback, prompts, outreach",
+  "Avoid overdiagnosis: quaternary prevention",
+  "Read headlines for absolute risk",
+  "Declare and manage conflicts of interest"]},
+ {id:"vethics",kw:"research ethics Nuremberg Code Declaration of Helsinki 2024 Belmont GCP ICH E6 R3 HRA REC MHRA CTIMP audit service evaluation consent withdraw Mental Capacity Act 30-34 consultee section 251 misconduct fabrication falsification plagiarism equipoise",cat:"evidence",topic:"Research ethics, governance and consent",src:"Health Research Authority",url:"https://www.hra.nhs.uk/",lesson:"../evidence/research-ethics.html",steps:[
+  "Nuremberg (1947): consent essential; Helsinki (1964, revised 2024)",
+  "Research needs REC and HRA approval; audit doesn't",
+  "Drug trials (CTIMPs) also need the MHRA",
+  "Consent: informed, written, free to withdraw",
+  "Misconduct: fabrication, falsification, plagiarism"]},
+ {id:"vlearn",kw:"learning theories andragogy Knowles Kolb cycle Honey Mumford learning styles Vygotsky zone of proximal development Dreyfus conscious competence Miller pyramid Bloom taxonomy formative summative validity reliability",cat:"evidence",topic:"How doctors learn: learning theories and assessment",src:"Educational theory",url:"https://www.rcgp.org.uk/mrcgp-exams",lesson:"../evidence/learning-theories.html",steps:[
+  "Adults learn best when self-directed and problem-centred (Knowles)",
+  "Kolb: experience → reflect → conceptualise → experiment",
+  "Scaffold within the zone of proximal development (Vygotsky)",
+  "Miller: knows, knows how, shows how, does",
+  "Assessment: formative vs summative; valid vs reliable"]},
+ {id:"vteach",kw:"teaching feedback Pendleton SET-GO ALOBA one-minute preceptor microskills SNAPPS Peyton four steps Tuckman forming storming norming performing Johari window PUNs DENs educational supervisor",cat:"evidence",topic:"Teaching methods, feedback and supervision",src:"RCGP",url:"https://www.rcgp.org.uk/mrcgp-exams/wpba",lesson:"../evidence/teaching-feedback.html",steps:[
+  "Pendleton: learner says what went well first",
+  "SET-GO: saw, else, think, goal, offer",
+  "One-minute preceptor: get a commitment first",
+  "Peyton: demonstrate, deconstruct, comprehend, perform",
+  "PUNs and DENs find learning needs"]},
+ {id:"vreflect",kw:"reflection Gibbs Schön reflection in action on action Rolfe Driscoll what so what now what appraisal revalidation 5 years responsible officer six types supporting information CPD credits burnout Maslach Practitioner Health",cat:"evidence",topic:"Reflection, appraisal and lifelong learning",src:"GMC",url:"https://www.gmc-uk.org/registration-and-licensing/managing-your-registration/revalidation",lesson:"../evidence/reflection-appraisal.html",steps:[
+  "Gibbs: description, feelings, evaluation, analysis, conclusion, action plan",
+  "Schön: reflection in and on action",
+  "Appraisal yearly; revalidation every 5 years via the RO",
+  "Six types of supporting information",
+  "Recognise burnout; seek confidential help"]}
 ];

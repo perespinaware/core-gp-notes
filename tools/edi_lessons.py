@@ -5,7 +5,7 @@ import sys, re, importlib, json
 sys.path.insert(0, "tools"); sys.path.insert(0, "/home/claude/af")
 from make_lesson import build
 
-COMMON = dict(cat_name="Equality and inclusion", guide="Core Equality, Diversity and Inclusion for General Practice",
+COMMON = dict(cat_name="Equality and Inclusion", guide="Core Equality, Diversity and Inclusion for General Practice",
               pdf="Core_Equality_Diversity_and_Inclusion_for_General_Practice.pdf")
 TAG = {1: "STEP 1 · THE RULE", 2: "STEP 2 · THE EVIDENCE", 3: "STEP 3 · IN PRACTICE", 4: "STEP 4 · TRAPS AND AKT FACTS"}
 TRAP = ["True", "Trap"]
