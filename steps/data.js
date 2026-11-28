@@ -420,5 +420,95 @@ const STEPS=[
   "Exclusion: measles 4 days from rash; chickenpox until crusted; scarlet fever 24 h after antibiotics",
   "Fever 5 days with red eyes and lips: Kawasaki, same day; HSP: urine and BP",
   "Pregnant contacts: parvovirus test; no NSAIDs in chickenpox",
-  "Head lice: treat only live lice; wet combing or dimeticone; no exclusion"]}
+  "Head lice: treat only live lice; wet combing or dimeticone; no exclusion"]},
+ {id:"sdesign",kw:"study design RCT cohort case-control cross-sectional ecological crossover cluster hierarchy of evidence GRADE phase I II III IV",cat:"statistics",topic:"Study designs and the hierarchy of evidence",src:"CEBM · GRADE",url:"https://www.cebm.ox.ac.uk/resources/levels-of-evidence/ocebm-levels-of-evidence",lesson:"../statistics/study-designs.html",steps:[
+  "RCT: random allocation balances known and unknown confounders",
+  "Cohort starts with exposure (incidence, RR); case-control starts with outcome (OR)",
+  "Cross-sectional gives prevalence; ecological uses group data (ecological fallacy)",
+  "Prognosis → cohort; rare disease → case-control; treatment → RCT",
+  "Top of the hierarchy: systematic review of RCTs; phase IV = post-marketing"]},
+ {id:"sbias",kw:"bias confounding selection recall observer attrition Hawthorne healthy worker publication confounder randomisation matching stratification Bradford Hill reverse causation validity",cat:"statistics",topic:"Bias and confounding",src:"Catalogue of Bias",url:"https://catalogofbias.org/",lesson:"../statistics/bias-confounding.html",steps:[
+  "Bias = systematic error; chance = random error; a bigger sample fixes only chance",
+  "Recall bias (case-control), observer bias (no blinding), attrition, Hawthorne",
+  "Confounder: linked to exposure, causes outcome, not on the causal path",
+  "Randomisation is the only fix for unknown confounders; else match, restrict, stratify, adjust",
+  "Bradford Hill: temporality is essential; watch for reverse causation"]},
+ {id:"shypo",kw:"p value null hypothesis type I error type II error alpha beta power sample size Bonferroni multiple comparisons subgroup one-tailed two-tailed significance",cat:"statistics",topic:"Hypothesis testing: p values, errors and power",src:"BMJ Statistics at Square One",url:"https://www.bmj.com/about-bmj/resources-readers/publications/statistics-square-one",lesson:"../statistics/hypothesis-testing.html",steps:[
+  "p value: chance of data this extreme if the null hypothesis is true",
+  "p under 0.05 is significant; it says nothing about effect size",
+  "Type I = false positive (α, 5%); type II = false negative (β)",
+  "Power = 1 − β (80–90%); rises with sample size, effect size, less variability",
+  "Many tests → chance findings; Bonferroni divides α by the number of tests"]},
+ {id:"sci",kw:"confidence interval 95% CI line of no effect standard error standard deviation 1.96 precision sample size width 99% non-inferiority margin clinical significance",cat:"statistics",topic:"Confidence intervals and statistical significance",src:"BMJ Statistics at Square One",url:"https://www.bmj.com/about-bmj/resources-readers/publications/statistics-square-one",lesson:"../statistics/confidence-intervals.html",steps:[
+  "95% CI: range likely to contain the true value; narrow = precise",
+  "No effect is 1 for ratios and 0 for differences; crossing it = not significant",
+  "95% CI = mean ± 1.96 × SE; SE = SD ÷ √n",
+  "4 × the sample halves the width; 99% CI is wider than 95%",
+  "Judge importance from the CI ends; non-inferiority: whole CI within the margin"]},
+ {id:"stests",kw:"nominal ordinal continuous parametric non-parametric t-test paired unpaired Mann-Whitney Wilcoxon ANOVA Kruskal-Wallis chi-squared Fisher McNemar Pearson Spearman skew",cat:"statistics",topic:"Types of data and choosing a statistical test",src:"BMJ Statistics at Square One",url:"https://www.bmj.com/about-bmj/resources-readers/publications/statistics-square-one",lesson:"../statistics/choosing-a-test.html",steps:[
+  "Ask: data type? paired or independent? normal or skewed?",
+  "Continuous, normal: unpaired t (two groups), paired t, ANOVA (3+)",
+  "Skewed or ordinal: Mann–Whitney, Wilcoxon signed-rank, Kruskal–Wallis",
+  "Proportions: chi-squared; Fisher's exact if small counts; McNemar if paired",
+  "Correlation: Pearson (normal) or Spearman (ranks); right skew: mean > median"]},
+ {id:"scorr",kw:"correlation coefficient r r squared coefficient of determination Pearson Spearman scatter plot regression linear logistic Cox y = a + bx slope intercept causation",cat:"statistics",topic:"Correlation and regression",src:"BMJ Statistics at Square One",url:"https://www.bmj.com/about-bmj/resources-readers/publications/statistics-square-one",lesson:"../statistics/correlation-regression.html",steps:[
+  "r runs from −1 to +1: strength and direction of a linear link",
+  "r² = proportion of variation explained (r 0.6 → 36%)",
+  "Correlation isn't causation: confounding and reverse causation",
+  "Regression y = a + bx: b is the change in y per unit of x",
+  "Continuous → linear; binary → logistic (OR); time to event → Cox (HR)"]},
+ {id:"seffect",kw:"relative risk absolute risk reduction relative risk reduction NNT NNH odds ratio hazard ratio Kaplan-Meier censoring median survival log-rank baseline risk",cat:"statistics",topic:"Measures of effect and survival analysis",src:"BMJ Statistics at Square One",url:"https://www.bmj.com/about-bmj/resources-readers/publications/statistics-square-one",lesson:"../statistics/effect-measures-survival.html",steps:[
+  "RR 0.75 = 25% relative reduction; ARR = control risk − treated risk",
+  "NNT = 1 ÷ ARR, round up, always with a time period",
+  "Same RRR, bigger absolute benefit when baseline risk is higher",
+  "OR approximates RR only for rare outcomes; exaggerates for common ones",
+  "Kaplan–Meier: steps = events, ticks = censored, median at 50%; HR from Cox"]},
+ {id:"smeta",kw:"systematic review meta-analysis forest plot funnel plot heterogeneity I squared publication bias fixed effect random effects PRISMA Cochrane sensitivity analysis",cat:"statistics",topic:"Systematic reviews and meta-analysis",src:"Cochrane Handbook · PRISMA 2020",url:"https://training.cochrane.org/handbook",lesson:"../statistics/meta-analysis.html",steps:[
+  "Systematic review: focused question, full search, quality appraisal (PRISMA)",
+  "Forest plot: square = weight, line = CI, diamond = pooled result",
+  "Diamond crossing the line of no effect = not significant",
+  "I² = % variation from real differences; high → random effects or don't pool",
+  "Asymmetric funnel plot suggests publication bias"]},
+ {id:"sscreen",kw:"screening Wilson Jungner UK NSC lead-time bias length-time bias overdiagnosis bowel FIT breast mammography cervical HPV AAA diabetic eye lung prostate BRCA2",cat:"statistics",topic:"Screening programmes and screening bias",src:"UK NSC · NHS England",url:"https://www.gov.uk/government/organisations/uk-national-screening-committee",lesson:"../statistics/screening.html",steps:[
+  "Screening tests well people; a positive screen needs a diagnostic test",
+  "Wilson–Jungner: important condition, early stage, good test, effective early treatment",
+  "Lead time, length time, overdiagnosis and volunteer bias flatter screening",
+  "Proof of benefit: lower mortality in an RCT of invitation",
+  "England: bowel FIT 50–74 2-yearly; breast 50–71 3-yearly; cervical HPV− 5-yearly; AAA men at 65"]},
+ {id:"strial",kw:"randomisation allocation concealment blinding intention to treat per-protocol loss to follow-up surrogate outcome composite outcome non-inferiority CONSORT CASP subgroup",cat:"statistics",topic:"Critical appraisal of randomised trials",src:"CONSORT · CASP",url:"https://www.equator-network.org/reporting-guidelines/consort/",lesson:"../statistics/appraising-trials.html",steps:[
+  "Concealment (before allocation) stops selection bias; blinding stops observer bias",
+  "Quasi-random allocation (dates, alternation) can be predicted",
+  "ITT analyses everyone as randomised; per-protocol overestimates benefit",
+  "Surrogate outcomes may not translate into fewer events; check composites",
+  "Non-inferiority: margin set in advance; report ITT and per-protocol"]},
+ {id:"sdiag",kw:"likelihood ratio LR+ LR- pre-test probability post-test probability odds Fagan nomogram ROC curve area under the curve AUC cut-off spectrum bias verification bias STARD",cat:"statistics",topic:"Diagnostic studies: likelihood ratios and ROC curves",src:"STARD 2015 · QUADAS-2",url:"https://www.equator-network.org/reporting-guidelines/stard/",lesson:"../statistics/likelihood-ratios-roc.html",steps:[
+  "LR+ = sensitivity ÷ (1 − specificity); LR− = (1 − sensitivity) ÷ specificity",
+  "LR over 10 rules in; under 0.1 rules out; LR 1 is useless",
+  "Post-test odds = pre-test odds × LR; odds = p ÷ (1 − p)",
+  "ROC: sensitivity vs 1 − specificity; AUC 0.5 chance, 1.0 perfect",
+  "Spectrum and verification bias inflate accuracy"]},
+ {id:"squal",kw:"qualitative research interviews focus groups observation purposive sampling snowball saturation thematic analysis grounded theory triangulation reflexivity respondent validation COREQ",cat:"statistics",topic:"Qualitative research",src:"COREQ · CASP",url:"https://www.equator-network.org/reporting-guidelines/coreq/",lesson:"../statistics/qualitative-research.html",steps:[
+  "Qualitative research answers why and how: experiences, beliefs, barriers",
+  "Methods: semi-structured interviews, focus groups (6–10), observation",
+  "Purposive sampling; snowball for hard-to-reach groups; stop at saturation",
+  "Analysis: thematic analysis, grounded theory (constant comparison)",
+  "Rigour: triangulation, respondent validation, reflexivity; report with COREQ"]},
+ {id:"saudit",kw:"clinical audit audit cycle criterion standard re-audit research service evaluation REC HRA PDSA Model for Improvement significant event analysis duty of candour balancing measure",cat:"statistics",topic:"Audit, quality improvement and research governance",src:"HRA · NHS England · CQC",url:"https://www.hra-decisiontools.org.uk/research/",lesson:"../statistics/audit-quality-improvement.html",steps:[
+  "Audit compares practice with a standard; research generates new knowledge",
+  "Research needs REC approval via the HRA; audit and service evaluation don't",
+  "Audit cycle: topic → standards → data → compare → change → re-audit",
+  "PDSA: small rapid tests of change; outcome, process and balancing measures",
+  "SEA: team learning, no blame; statutory candour: tell, apologise, write"]},
+ {id:"secon",kw:"health economics QALY ICER cost per QALY NICE threshold 25000 35000 cost-effectiveness cost-utility cost-minimisation cost-benefit EQ-5D opportunity cost dominant sensitivity analysis",cat:"statistics",topic:"Health economics: QALYs, ICERs and NICE thresholds",src:"NICE PMG36 · thresholds 2026",url:"https://www.nice.org.uk/news/articles/changes-to-nice-s-cost-effectiveness-thresholds-confirmed",lesson:"../statistics/health-economics.html",steps:[
+  "Cost-minimisation (equal outcomes), effectiveness (natural units), utility (QALYs), benefit (money)",
+  "QALY = years × utility (1 = perfect health, 0 = dead); utility from EQ-5D",
+  "ICER = extra cost ÷ extra QALYs",
+  "NICE threshold from April 2026: £25,000–£35,000 per QALY",
+  "Dominant = cheaper and better; opportunity cost = benefit given up"]},
+ {id:"scharts",kw:"incidence prevalence crude rate age-standardised SMR standardised mortality ratio run chart shift trend SPC control limits common cause special cause funnel plot box plot histogram",cat:"statistics",topic:"Reading charts and practice data",src:"NHS England Making Data Count",url:"https://www.england.nhs.uk/publication/making-data-count/",lesson:"../statistics/charts-practice-data.html",steps:[
+  "Incidence = new cases over time; prevalence = existing cases at a point",
+  "Prevalence ≈ incidence × duration; longer survival raises prevalence",
+  "SMR = observed ÷ expected × 100; 100 = as expected; check the CI",
+  "Run chart: shift = 6+ points one side of median; trend = 5+ rising or falling",
+  "SPC limits ±3 SD flag special causes; funnel plots show outlying practices"]}
 ];
