@@ -120,7 +120,7 @@ const AKT_AREAS=[
   ["mh-alcohol","Alcohol and substance misuse",1,{}],
   ["mh-dementia","Dementia and delirium",1,{}],
   ["mh-ed","Eating disorders",2,{}],
-  ["mh-nd","ADHD, autism and learning disability",2,{}]]},
+  ["mh-nd","ADHD, autism and learning disability",2,{notes:1,lesson:1,case:"eld"}]]},
  {area:"Older adults and end of life",domain:"Clinical",flag:"Palliative symptom control flagged in AKT 58 and 3 sittings over 5 years",topics:[
   ["ol-pall","Palliative symptom control",1,{}],
   ["ol-frail","Falls, frailty and polypharmacy",1,{notes:1,lesson:1,case:"cmultimorb"}],
@@ -158,7 +158,7 @@ const AKT_AREAS=[
   ["hc-haemmal","Bruising and haematological cancer",2,{}],
   ["hc-travel","Travel health and notifiable diseases",2,{}],
   ["hc-smoke","Smoking cessation and health promotion",2,{}],
-  ["hc-trans","Care for transgender people",2,{}],
+  ["hc-trans","Care for transgender people",2,{notes:1,lesson:1,case:"etrans"}],
   ["hc-gen","Genetic conditions and inheritance",3,{}]]}
 ];
 /* SCA: 12 clinical experience groups (RCGP blueprint). Each pattern is a case type worth practising.

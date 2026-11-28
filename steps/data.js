@@ -690,5 +690,101 @@ const STEPS=[
   "Doorknob problems: check urgency before deferring",
   "Summary and teach-back",
   "Specific safety net and follow-up; close results loops",
-  "Contemporaneous records; corrections dated, never altered"]}
+  "Contemporaneous records; corrections dated, never altered"]},
+ {id:"eact",kw:"Equality Act 2010 protected characteristics nine disability definition long-term substantial PSED public sector equality duty positive action biological sex Supreme Court",cat:"equality",topic:"The Equality Act 2010 and the protected characteristics",src:"Equality Act 2010",url:"https://www.legislation.gov.uk/ukpga/2010/15/contents",lesson:"../equality/equality-act.html",steps:[
+  "Nine protected characteristics; marriage only at work",
+  "Age in services protects adults 18 and over",
+  "Disability: substantial, long-term (12 months), judged without treatment",
+  "Cancer, HIV and MS count from diagnosis",
+  "Public bodies: public sector equality duty (s149)"]},
+ {id:"ediscrim",kw:"direct indirect discrimination association perception arising from disability reasonable adjustments harassment victimisation vicarious liability anticipatory duty BSL interpreter",cat:"equality",topic:"Discrimination, harassment and reasonable adjustments",src:"Equality Act 2010",url:"https://www.legislation.gov.uk/ukpga/2010/15/contents",lesson:"../equality/discrimination-adjustments.html",steps:[
+  "Direct discrimination: never justified (except age)",
+  "Indirect: neutral rule with unequal effect; can be justified",
+  "Reasonable adjustments: practice, physical features, auxiliary aids",
+  "Never charge for adjustments; services duty is anticipatory",
+  "Harassment and victimisation; employer vicariously liable"]},
+ {id:"eineq",kw:"health inequalities inverse care law Tudor Hart Marmot proportionate universalism prevention paradox Rose Dahlgren Whitehead social gradient Black Report Acheson IMD deprivation intersectionality",cat:"equality",topic:"Health inequalities: causes, models and evidence",src:"Marmot Review",url:"https://www.instituteofhealthequity.org/resources-reports/marmot-review-10-years-on",lesson:"../equality/health-inequalities.html",steps:[
+  "Inequity: unfair and avoidable differences",
+  "Inverse care law: Tudor Hart, 1971",
+  "Marmot: proportionate universalism; 2020: progress stalled",
+  "Rose: prevention paradox; Dahlgren and Whitehead: rainbow",
+  "IMD: seven domains by small area"]},
+ {id:"ecore20",kw:"Core20PLUS5 most deprived 20% PLUS groups maternity SMI chronic respiratory early cancer hypertension children asthma diabetes epilepsy oral health registration digital exclusion online access GP contract",cat:"equality",topic:"Reducing inequalities in practice: Core20PLUS5 and fair access",src:"NHS England",url:"https://www.england.nhs.uk/about/equality/equality-hub/national-healthcare-inequalities-improvement-programme/core20plus5/",lesson:"../equality/core20plus5-access.html",steps:[
+  "Core20: most deprived 20% nationally (IMD)",
+  "PLUS: groups chosen locally by ICBs",
+  "Adult 5: maternity, SMI, respiratory, early cancer, hypertension",
+  "Register without ID, address or immigration status",
+  "Keep online, phone and walk-in access equal"]},
+ {id:"eethnic",kw:"ethnicity hypertension calcium channel blocker ARB Black African Caribbean eGFR race adjustment NG203 BMI 23 27.5 South Asian diabetes risk 25 pulse oximetry skin of colour thalassaemia G6PD sickle cell vitamin D latent TB",cat:"equality",topic:"Ethnicity in clinical practice",src:"NICE NG136",url:"https://www.nice.org.uk/guidance/ng136",lesson:"../equality/ethnicity-clinical-practice.html",steps:[
+  "Black African or Caribbean, no diabetes: CCB first; then ARB",
+  "eGFR: no ethnicity adjustment",
+  "BMI 23 overweight, 27.5 obesity in higher-risk groups",
+  "Diabetes risk assessment from 25 in South Asian and Chinese adults",
+  "Darker skin: check mucosa; oximeters may read high"]},
+ {id:"ebias",kw:"implicit bias unconscious bias stereotyping diagnostic overshadowing institutional racism Macpherson cultural safety humility Kleinman explanatory model LEARN MBRRACE maternal deaths Black women Mental Health Act detention PCREF",cat:"equality",topic:"Bias, racism and cultural safety in the consultation",src:"MBRRACE-UK",url:"https://www.npeu.ox.ac.uk/mbrrace-uk",lesson:"../equality/bias-racism-cultural-safety.html",steps:[
+  "Notice implicit bias and avoid stereotypes",
+  "Institutional racism (Macpherson, 1999)",
+  "Evidence: maternal deaths and MHA detentions",
+  "Ask the explanatory model (Kleinman); use LEARN",
+  "Protect staff from racist abuse"]},
+ {id:"eld",kw:"learning disability autism annual health check 14 health action plan LeDeR avoidable deaths median age STOMP STAMP Oliver McGowan training Down syndrome thyroid aspiration pneumonia DNACPR reasonable adjustments",cat:"equality",topic:"Learning disability and autism",src:"LeDeR",url:"https://www.kcl.ac.uk/research/leder",lesson:"../equality/learning-disability-autism.html",steps:[
+  "Definition: impaired intelligence and social functioning, from childhood",
+  "Annual health check and action plan from 14",
+  "LeDeR: median death about 19 years earlier; 39% avoidable",
+  "STOMP: review psychotropics used for behaviour",
+  "Adjust, assume capacity, look for pain behind behaviour"]},
+ {id:"eaccess",kw:"Accessible Information Standard six steps identify record flag share meet review BSL interpreter British Sign Language Act 2022 social model of disability health literacy teach-back Certificate of Vision Impairment Charles Bonnet",cat:"equality",topic:"Physical and sensory disability, and accessible information",src:"NHS England",url:"https://www.england.nhs.uk/accessible-information-standard/",lesson:"../equality/sensory-disability-accessible-information.html",steps:[
+  "AIS: identify, record, flag, share, meet, review",
+  "Social model: remove barriers",
+  "Professional interpreters, never children; BSL Act 2022",
+  "Health literacy: plain English and teach-back",
+  "Sight loss: CVI by ophthalmologist; local authority registration"]},
+ {id:"etrans",kw:"gender identity trans transgender gender reassignment Supreme Court biological sex EHRC code Gender Recognition Certificate new NHS number screening cervical AAA puberty blockers Cass PATHWAYS testosterone contraception bridging GMC",cat:"equality",topic:"Sex, gender identity and trans health",src:"UKHSA screening guidance",url:"https://www.gov.uk/government/publications/nhs-population-screening-information-for-transgender-people",lesson:"../equality/sex-gender-trans-health.html",steps:[
+  "Gender reassignment protected without treatment",
+  "Equality Act sex = biological sex (2025); EHRC code 2026",
+  "Changing the marker: new NHS number; explain effects",
+  "Screening follows recorded gender: check organs",
+  "Puberty blockers for under-18s: research only"]},
+ {id:"elgbt",kw:"sexual orientation LGBTQ gay lesbian bisexual GBMSM PrEP HIV testing NG60 U=U HPV vaccine 45 hepatitis mpox chemsex GHB cervical screening women who have sex with women FAIR blood donation conversion therapy",cat:"equality",topic:"Sexual orientation and LGBTQ+ health",src:"NICE NG60",url:"https://www.nice.org.uk/guidance/ng60",lesson:"../equality/lgbtq-health.html",steps:[
+  "Ask about behaviour neutrally; record orientation only with consent (16+)",
+  "HIV test at registration where prevalence is 2 per 1,000 or more",
+  "PrEP via sexual health services; U = U",
+  "GBMSM vaccines: HPV to 45, hepatitis A and B, mpox",
+  "Women who have sex with women still need smears"]},
+ {id:"ebelief",kw:"religion belief culture GMC personal beliefs conscientious objection porcine gelatin nasal flu Priorix MMR Ramadan fasting diabetes hypoglycaemia sulfonylurea Jehovah's Witness blood refusal advance decision burial 24 hours medical examiner",cat:"equality",topic:"Religion, belief and culture in healthcare",src:"GMC",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/personal-beliefs-and-medical-practice",lesson:"../equality/religion-belief-culture.html",steps:[
+  "GMC: may object to some procedures; tell, ensure access, never in emergencies",
+  "Nasal flu vaccine has porcine gelatin: offer injectable",
+  "Gelatin-free MMR: Priorix",
+  "Ramadan: break fast below 3.9 or above 16.7; reduce sulfonylureas",
+  "JW refusal of blood: written, signed, witnessed, “even if life is at risk”"]},
+ {id:"emigrant",kw:"migrants refugees asylum seekers undocumented registration no ID charging regulations overseas visitors exemptions TB HIV STI latent TB 16-35 catch-up vaccines strongyloides eosinophilia malaria PTSD EMDR trafficking NRM HC2",cat:"equality",topic:"Migrants, refugees and asylum seekers",src:"UKHSA migrant health guide",url:"https://www.gov.uk/guidance/nhs-entitlements-migrant-health-guide",lesson:"../equality/migrants-refugees.html",steps:[
+  "Anyone can register with a GP free; no ID or status needed",
+  "Free: primary care, A&E, family planning, listed infections, STIs",
+  "New arrivals: latent TB, BBVs, catch-up vaccines",
+  "Eosinophilia: strongyloides before steroids; fever: same-day malaria films",
+  "Trafficking: see alone; adult NRM needs consent"]},
+ {id:"einclusion",kw:"inclusion health homelessness rough sleeping tri-morbidity average age death 45 Homelessness Reduction Act duty to refer Gypsy Roma Traveller ethnic group sex workers prison release overdose naloxone NICE NG214",cat:"equality",topic:"Inclusion health: homelessness, Travellers, sex workers and prison leavers",src:"NICE NG214",url:"https://www.nice.org.uk/guidance/ng214",lesson:"../equality/inclusion-health.html",steps:[
+  "Inclusion health groups have the worst outcomes",
+  "Register at the practice or hostel address",
+  "Duty to refer (with consent): A&E, hospitals, prisons; not GPs",
+  "Prison release: overdose risk first 2 weeks; naloxone",
+  "Gypsy, Roma and Irish Travellers are protected ethnic groups"]},
+ {id:"ecarers",kw:"age discrimination 2012 ageism older people capacity carers Care Act 2014 carer's assessment young carers Children and Families Act Carer's Leave Act 2023 Carer's Allowance 35 hours veterans Op COURAGE Op RESTORE Armed Forces Covenant Defence Medical Services",cat:"equality",topic:"Age, carers and armed forces veterans",src:"Care Act 2014",url:"https://www.legislation.gov.uk/ukpga/2014/23/contents",lesson:"../equality/age-carers-veterans.html",steps:[
+  "Age discrimination in services unlawful for adults since 2012",
+  "Carer's assessment regardless of finances or hours",
+  "Young carers: needs assessment",
+  "Carer's Leave: 1 week unpaid a year from day one",
+  "Veterans: Op COURAGE (mental), Op RESTORE (physical)"]},
+ {id:"efgm",kw:"FGM female genital mutilation types infibulation mandatory reporting under 18 police 101 Serious Crime Act 2015 FGM Act 2003 daughters risk FGM-IS MBRRACE maternal deaths Black women thrombosis menopause NG23 endometriosis Women's Health Strategy MATB1",cat:"equality",topic:"Sex equity: women's health, maternity and FGM",src:"Home Office FGM guidance",url:"https://www.gov.uk/government/publications/mandatory-reporting-of-female-genital-mutilation-procedural-information",lesson:"../equality/womens-health-fgm.html",steps:[
+  "FGM types 1–4; type 3 is infibulation",
+  "Known FGM under 18: report to police (101) yourself",
+  "Adults: record, assess risk to daughters, offer support",
+  "MBRRACE: Black women nearly 3× maternal death rate",
+  "Listen: endometriosis delay, menopause diagnosed clinically"]},
+ {id:"eworkplace",kw:"workplace EDI GMP 2024 bullying harassment sexual harassment all reasonable steps Employment Rights Act 2025 Worker Protection Act third-party harassment WRES WDES gender pay gap differential attainment BAPIO flexible working Freedom to Speak Up active bystander",cat:"equality",topic:"EDI in the workplace and in training",src:"GMC Good medical practice",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/good-medical-practice",lesson:"../equality/workplace-edi.html",steps:[
+  "GMP 2024: act on bullying, harassment, discrimination",
+  "Sexual harassment: all reasonable steps from 30 October 2026",
+  "WRES (race, 2015) and WDES (disability, 2019)",
+  "Differential attainment: support, feedback, BAPIO (2014)",
+  "Flexible working: day-one right to request"]}
 ];
