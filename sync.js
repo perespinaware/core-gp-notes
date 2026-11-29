@@ -49,7 +49,8 @@ const MERGE={
   for(const k in sets)if(del["set:"+k]&&del["set:"+k]>=(sets[k].imported||0))delete sets[k];
   const p={...(a.p||{})};for(const k in (b.p||{}))p[k]=!p[k]||(b.p[k].n||0)>(p[k].n||0)||((b.p[k].n||0)===(p[k].n||0)&&(b.p[k].due||0)>(p[k].due||0))?b.p[k]:p[k];
   const da=a.day,db=b.day,day=!da?db:!db?da:da.date!==db.date?(da.date>db.date?da:db):((db.done||0)>=(da.done||0)?db:da);
-  return {v:1,pts,sets,del,p,...(day?{day}:{})}},
+  const ex={...(a.ex||{})};for(const k in (b.ex||{}))ex[k]=!ex[k]||(b.ex[k].at||0)>=(ex[k].at||0)?b.ex[k]:ex[k];for(const k in ex)if(!pts[k])delete ex[k];
+  return {v:1,pts,sets,del,p,ex,...(day?{day}:{})}},
  "cgn-mybank":(a,b)=>{const del={...(a.del||{})};for(const k in (b.del||{}))del[k]=Math.max(del[k]||0,b.del[k]);
   const q={...(a.q||{})};for(const k in (b.q||{}))q[k]=!q[k]||(b.q[k].it||0)>=(q[k].it||0)?b.q[k]:q[k];
   const batches={...(a.batches||{})};for(const k in (b.batches||{}))batches[k]=!batches[k]||(b.batches[k].imported||0)>=(batches[k].imported||0)?b.batches[k]:batches[k];

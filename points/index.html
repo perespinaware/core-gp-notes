@@ -28,6 +28,8 @@
 .lp p{font-size:19px;line-height:1.55;margin:0}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 0 14px}.bar i{display:block;height:100%;background:var(--c)}
 .note{color:var(--mut);font-size:14px}
+.exbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:16px;line-height:1.55}.exbox p{font-size:16px!important;margin:0 0 8px}.exbox ul{margin:0 0 8px;padding-left:20px}
+.lnk{background:none;border:0;padding:0;color:var(--c);font:inherit;text-decoration:underline;cursor:pointer}
 .kb{text-align:left;font:inherit;color:inherit;cursor:pointer}.kb:hover{border-color:var(--c)}
 </style>
 <script src="/sync.js"></script>
@@ -95,9 +97,37 @@ function listView(which,q){document.onkeydown=null;const d=load(),want=which==="
  <p class="note" style="margin-top:0">${want?"These are tested in review sessions 5 and 6. Move one back if you're no longer confident.":"Study these in your own time. When you're satisfied you know one, press <b>I know this now</b> and it joins your Sure pool."}</p>
  <input id="lq" type="search" placeholder="Search these points" value="${esc(q)}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:12px;background:var(--card);color:var(--ink)">
  ${L.length?L.map(p=>{const c=d.p[p.id];return `<div class="lp" style="min-height:0;padding:16px 18px"><div class="meta"><span class="tag">Source ${esc(p.bank)}</span><span>${esc(p.area)}</span>${c.miss&&!c.sure?`<span class="tag" style="color:var(--bad);border-color:var(--bad)">Missed in review</span>`:""}</div><h2 style="font-size:18px">${esc(p.topic)}</h2><p style="font-size:17px">${esc(p.t)}</p>
-  <div class="row" style="margin-top:12px">${want?`<button class="btn ghost" data-mv="${esc(p.id)}">Not sure any more</button>`:`<button class="btn ok" data-mv="${esc(p.id)}">I know this now</button>`}<a class="btn ghost" target="_blank" rel="noopener" href="https://www.nice.org.uk/search?q=${encodeURIComponent(p.topic)}">Look it up on NICE ↗</a></div></div>`}).join(""):`<div class="card">${t?"No points match your search.":want?"No Sure points yet.":"Nothing here: every point you've reviewed is in your Sure pool."}</div>`}`;
+  <div class="row" style="margin-top:12px">${want?`<button class="btn ghost" data-mv="${esc(p.id)}">Not sure any more</button>`:`<button class="btn ok" data-mv="${esc(p.id)}">I know this now</button>`}<button class="btn ghost" data-ex="${esc(p.id)}">${(d.ex||{})[p.id]?"Show explanation":"Explain with NICE guidance"}</button></div><div class="exp" id="ex-${esc(p.id)}"></div></div>`}).join(""):`<div class="card">${t?"No points match your search.":want?"No Sure points yet.":"Nothing here: every point you've reviewed is in your Sure pool."}</div>`}`;
  $("bk").onclick=home;$("lq").oninput=e=>{const pos=e.target.selectionStart;listView(which,e.target.value);const i=$("lq");i.focus();i.setSelectionRange(pos,pos)};
+ document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>explain(b.dataset.ex,b));
  document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{setSure(b.dataset.mv,!want);const card=b.closest(".lp");card.style.opacity=".4";b.disabled=true;b.textContent=want?"Moved to Not sure":"Moved to Sure ✓";setTimeout(()=>listView(which,$("lq")?$("lq").value:""),700)})}
+/* Explanations from Claude through your own connector (api.pinaware.com, same passcode as SCA Live). Saved in cgn-points.ex so each one is only asked for once. */
+const EP=()=>{try{return localStorage.getItem("sca-ep")||"https://api.pinaware.com/sca-proxy.php"}catch(e){return "https://api.pinaware.com/sca-proxy.php"}};
+const PASS=()=>{try{return localStorage.getItem("sca-pass")||""}catch(e){return ""}};
+const fmt=t=>esc(t).split(/\n{2,}/).map(p=>/^\s*[-•]/m.test(p)?`<ul>${p.split(/\n/).filter(x=>x.trim()).map(x=>`<li>${x.replace(/^\s*[-•]\s*/,"").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</li>`).join("")}</ul>`:`<p>${p.replace(/\n/g,"<br>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#+\s*/,"")}</p>`).join("");
+function showEx(id,box,t,at,btn){box.innerHTML=`<div class="exbox">${fmt(t)}<p class="note" style="margin:10px 0 0">Written by Claude from UK guidance as it understood it (saved ${new Date(at).toLocaleDateString("en-GB")}). It can't check NICE live, so confirm anything important on NICE or CKS. <button class="lnk" data-re="1">Ask again</button> · <button class="lnk" data-hide="1">Hide</button></p></div>`;
+ box.querySelector("[data-re]").onclick=()=>explain(id,btn,true);box.querySelector("[data-hide]").onclick=()=>{box.innerHTML="";btn.textContent="Show explanation"};btn.textContent="Explanation below"}
+async function explain(id,btn,again){const d=load(),p=d.pts[id],box=$("ex-"+id);if(!p||!box)return;
+ const have=(d.ex||{})[id];if(have&&!again){showEx(id,box,have.t,have.at,btn);return}
+ if(!PASS()){box.innerHTML=`<div class="exbox">Explanations use your own Claude connector, and its passcode isn't set on this device. Set it once in the <a href="../sca/live.html">SCA Live</a> or <a href="../group/">Study room</a> settings, then try again.</div>`;return}
+ btn.disabled=true;btn.textContent="Asking Claude…";box.innerHTML=`<div class="exbox note">Writing an explanation (about 10–20 seconds)…</div>`;
+ const prompt=`You are an experienced UK GP trainer helping a GP specialty registrar revise for the MRCGP AKT.
+Explain this learning point using current UK guidance (NICE guidelines and NICE CKS first; then BNF, MHRA, UKHSA Green Book, SIGN, BTS/SIGN, RCGP, GMC, DVLA or other UK national guidance where those are the relevant source).
+
+Topic: ${p.topic}
+Area: ${p.area}
+Learning point: "${p.t}"
+
+Write about 200–300 words in plain British English, in this order, using short paragraphs or short bullet lists:
+1. **What the guidance says** — the key recommendation(s), naming the guideline (e.g. "NICE NG136") but no URLs.
+2. **Why** — the reasoning or mechanism in one or two sentences.
+3. **How the AKT tests it** — the typical stem and the classic wrong answers.
+4. **Check** — if any part of the learning point looks wrong or out of date against current guidance, say so clearly and give the correct version; otherwise write "The point matches current guidance."
+Don't invent guideline numbers or figures you aren't sure of; say when something varies locally.`;
+ try{const r=await fetch(EP(),{method:"POST",headers:{"Content-Type":"application/json","X-SCA-Pass":PASS()},body:JSON.stringify({mode:"examiner",prompt})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:r.status===401?"pass":r.status===429?"limit":"err",msg:j.error||""};
+  const t=String(j.text||"").trim();if(!t)throw {code:"err"};const d2=load();d2.ex=d2.ex||{};d2.ex[id]={t,at:Date.now()};save(d2);if(window.RTGSync)RTGSync.now();btn.disabled=false;showEx(id,box,t,Date.now(),btn)}
+ catch(e){btn.disabled=false;btn.textContent="Explain with NICE guidance";box.innerHTML=`<div class="exbox">${e&&e.code==="pass"?"The connector passcode on this device is wrong. Update it in the SCA Live or Study room settings.":e&&e.code==="limit"?"Your connector's usage limit has been reached for now. Try again later.":"Couldn't reach your connector just now. Check your connection and try again."}</div>`}}
 function run(ids,daily,offset){S={ids,i:0,daily,offset,again:[],total:ids.length};show()}
 function show(){const P=load().pts;if(S.i>=S.ids.length){if(S.again.length){S.ids=S.ids.concat(S.again);S.again=[]}else return end()}
  const id=S.ids[S.i],p=P[id];if(!p){S.i++;return show()}
