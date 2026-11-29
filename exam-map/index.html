@@ -16,7 +16,9 @@
 @media(max-width:900px){.cols{grid-template-columns:1fr}}
 .col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top:6px solid var(--k)}
 .col h2{font:800 20px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 2px}.col .pc{color:var(--mut);font-size:14px;margin:0 0 10px}
-.g{margin:12px 0 0}.g h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 4px}
+.g{border-top:1px solid var(--line)}.g summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 2px;font-weight:700;font-size:15.5px}
+.g summary::-webkit-details-marker{display:none}.g summary::before{content:"▸";color:var(--k);margin-right:6px;transition:transform .15s}.g[open] summary::before{transform:rotate(90deg)}
+.g summary .nm{flex:1}.g summary .ct{color:var(--mut);font-weight:400;font-size:13px;white-space:nowrap}.g .items{padding:0 0 8px 18px}
 .g a{display:flex;gap:8px;align-items:baseline;padding:4px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);font-size:15px}
 .g a:hover{color:var(--k)}.g a .ok{color:#0b8577;font-weight:800;width:14px;flex:none}.g a .no{width:14px;flex:none;color:var(--line)}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.bar input{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
@@ -39,13 +41,14 @@
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const COLS=[["clin","Clinical knowledge","About 80% of the exam","#0b8577"],["ebp","Statistics and evidence","About 10%: evidence-based practice","#1f6fb2"],["org","Admin and management","About 10%: organisation and management","#9a5b00"]];
-const STU=window.RTG_STUDIED;
+const STU=window.RTG_STUDIED;let OPEN=new Set();try{OPEN=new Set(JSON.parse(sessionStorage.getItem("rtg-map-open"))||[])}catch(e){}
 function draw(){const t=$("q").value.trim().toLowerCase(),by={clin:[],ebp:[],org:[]};
  (CATS||[]).filter(c=>c.id!=="sca").forEach(c=>c.lessons.forEach((l,i)=>{if(!l[2]||/^https?:/.test(l[2]))return;const d=RTG_DOMAIN(c.id,l[2]);by[d].push({cat:c,name:l[0],file:l[2],i})}));
  $("app").innerHTML=`<div class="cols">${COLS.map(([k,h,pc,col])=>{let L=by[k];if(t)L=L.filter(x=>(x.name+" "+x.cat.name).toLowerCase().includes(t));
   const g={};L.forEach(x=>(g[x.cat.id]=g[x.cat.id]||{cat:x.cat,items:[]}).items.push(x));const nS=L.filter(x=>STU&&STU.is(x.name)).length;
-  return `<div class="col" style="--k:${col}"><h2>${h}</h2><p class="pc">${pc} · ${L.length} topics · ${nS} studied</p>${Object.values(g).map(gr=>`<div class="g"><h3>${esc(gr.cat.name)}</h3>${gr.items.map(x=>`<a href="../${gr.cat.id}/${esc(x.file)}">${STU&&STU.is(x.name)?'<span class="ok">✓</span>':'<span class="no">·</span>'}<span>${esc(x.name)}</span></a>`).join("")}</div>`).join("")||'<p class="note">No topics match.</p>'}</div>`}).join("")}</div>`}
+  return `<div class="col" style="--k:${col}"><h2>${h}</h2><p class="pc">${pc} · ${L.length} topics · ${nS} studied</p>${Object.values(g).sort((a,b)=>a.cat.name.localeCompare(b.cat.name)).map(gr=>{const key=k+"/"+gr.cat.id,ns=gr.items.filter(x=>STU&&STU.is(x.name)).length;return `<details class="g" data-k="${key}" ${t||OPEN.has(key)?"open":""}><summary><span class="nm">${esc(gr.cat.name)}</span><span class="ct">${ns}/${gr.items.length} studied</span></summary><div class="items">${gr.items.map(x=>`<a href="../${gr.cat.id}/${esc(x.file)}">${STU&&STU.is(x.name)?'<span class="ok">✓</span>':'<span class="no">·</span>'}<span>${esc(x.name)}</span></a>`).join("")}</div></details>`}).join("")||'<p class="note">No topics match.</p>'}</div>`}).join("")}</div>`}
 $("q").oninput=draw;draw();
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches("details.g")||$("q").value.trim())return;d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k);try{sessionStorage.setItem("rtg-map-open",JSON.stringify([...OPEN]))}catch(x){}},true);
 }
 </script>
 <script src="/time.js" defer></script>
