@@ -35,44 +35,56 @@
 <header class="band cat" style="--c:#6b4fb3"><div class="in">
 <a class="back" href="../">← Home</a>
 <h1>Learning points</h1>
-<p class="lead">The key points from your private question banks, 10 a day. Read each one and say whether you knew it: ones you knew come back later, ones you didn't come back soon.</p>
+<p class="lead">Your private learning points bank, 10 a day. Read each one and say whether you knew it: ones you knew come back later, ones you didn't come back soon.</p>
 </div></header>
 <main><div class="in" id="app"></div></main>
 <script>
 {
-/* Learning points live in cgn-mybank.lp (private, synced). Review progress uses cgn-v1.q with the point's id (ids start "lp-"),
-   so it merges across devices like question progress. Today's set is cgn-v1.lpDay = {date, ids, done}. */
-const $=id=>document.getElementById(id),DAY=864e5,GAPS=[0,1,3,7,14,30,60],N=10;
+/* Learning points are a separate private bank, not part of My bank: stored in cgn-points (synced privately).
+   cgn-points = {v, pts:{id:{id,bank,area,topic,t,set,it}}, sets:{key:{label,n,imported}}, del:{}, p:{id:{box,due,n,ok}}, day:{date,ids,done}} */
+const $=id=>document.getElementById(id),K="cgn-points",DAY=864e5,GAPS=[0,1,3,7,14,30,60],N=10;
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
-const V=()=>{const v=getJ("cgn-v1");return v&&typeof v==="object"?Object.assign({q:{},log:[],cases:{}},v):{q:{},log:[],cases:{}}};
-const saveV=v=>{try{localStorage.setItem("cgn-v1",JSON.stringify(v))}catch(e){}};
-const LP=()=>{const b=getJ("cgn-mybank");return (b&&b.lp)||{}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.pts)return Object.assign({sets:{},del:{},p:{}},d)}catch(e){}return {v:1,pts:{},sets:{},del:{},p:{}}};
+const save=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
 const dk=t=>{const d=t?new Date(t):new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function pick(n,skip){const P=LP(),v=V(),now=Date.now(),all=Object.values(P).filter(p=>!(skip&&skip.has(p.id)));
- const due=all.filter(p=>v.q[p.id]&&v.q[p.id].due<=now).sort((a,b)=>v.q[a.id].due-v.q[b.id].due);
- const fresh=all.filter(p=>!v.q[p.id]),A=shuffle(fresh.filter(p=>p.bank==="A")),B=shuffle(fresh.filter(p=>p.bank!=="A")),mix=[];
+let MSG="";
+function importText(t){let j;try{j=JSON.parse(t)}catch(e){return [false,"That file isn't a learning points file."]}
+ if(!j||j.type!=="rtg-points"||!Array.isArray(j.points))return [false,"That isn't a learning points file."];
+ const d=load(),now=Date.now();let added=0,updated=0;
+ j.points.forEach(p=>{if(!p||typeof p.id!=="string"||typeof p.t!=="string")return;d.pts[p.id]?updated++:added++;d.pts[p.id]={id:p.id,bank:p.bank==="B"?"B":"A",area:p.area||"",topic:p.topic||"",t:p.t,set:j.set||"",it:now};delete d.del[p.id]});
+ if(j.set){d.sets[j.set]={label:j.label||j.set,n:j.points.length,imported:now};delete d.del["set:"+j.set]}
+ save(d);return [true,`${added} learning point${added!==1?"s":""} added${updated?`, ${updated} updated`:""}.`]}
+function pick(n,skip){const d=load(),now=Date.now(),all=Object.values(d.pts).filter(p=>!(skip&&skip.has(p.id))),P=d.p;
+ const due=all.filter(p=>P[p.id]&&P[p.id].due<=now).sort((a,b)=>P[a.id].due-P[b.id].due);
+ const fresh=all.filter(p=>!P[p.id]),A=shuffle(fresh.filter(p=>p.bank==="A")),B=shuffle(fresh.filter(p=>p.bank!=="A")),mix=[];
  while(A.length||B.length){if(A.length)mix.push(A.shift());if(B.length)mix.push(B.shift())}
- const later=all.filter(p=>v.q[p.id]&&v.q[p.id].due>now).sort((a,b)=>v.q[a.id].due-v.q[b.id].due);
+ const later=all.filter(p=>P[p.id]&&P[p.id].due>now).sort((a,b)=>P[a.id].due-P[b.id].due);
  return [...due,...mix,...later].slice(0,n).map(p=>p.id)}
-function plan(){const v=V();let p=v.lpDay;if(!p||p.date!==dk()){p={date:dk(),ids:pick(N),done:0};v.lpDay=p;saveV(v)}return p}
+function plan(){const d=load();let p=d.day;if(!p||p.date!==dk()){p={date:dk(),ids:pick(N),done:0};d.day=p;save(d)}return p}
 let S=null;
-function rate(id,knew){const v=V(),c=v.q[id]||{box:0,due:0,n:0,ok:0};c.n++;if(knew){c.ok++;c.box=Math.min(GAPS.length-1,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+DAY}
- v.q[id]=c;if(S.daily&&v.lpDay&&v.lpDay.date===dk())v.lpDay.done=Math.max(v.lpDay.done||0,S.i+1);saveV(v)}
-function home(){const P=LP(),n=Object.keys(P).length,v=V(),now=Date.now();
- if(!n){$("app").innerHTML=`<div class="card"><h2>No learning points yet</h2><p style="margin:0">They come with your private question files. Import the latest files on the <a href="../mybank/">My bank</a> page and they'll appear here.</p></div>`;return}
- const p=plan(),left=p.ids.length-(p.done||0),due=Object.keys(P).filter(id=>v.q[id]&&v.q[id].due<=now).length,seen=Object.keys(P).filter(id=>v.q[id]).length,sec=Object.keys(P).filter(id=>v.q[id]&&v.q[id].box>=5).length;
+function rate(id,knew){const d=load(),c=d.p[id]||{box:0,due:0,n:0,ok:0};c.n++;if(knew){c.ok++;c.box=Math.min(GAPS.length-1,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+DAY}
+ d.p[id]=c;if(S.daily&&d.day&&d.day.date===dk())d.day.done=Math.max(d.day.done||0,S.offset+S.i+1);save(d)}
+function home(){document.onkeydown=null;const d=load(),P=d.pts,n=Object.keys(P).length,now=Date.now();
+ const imp=`<div class="card"><h2>Add learning points</h2><p style="margin-top:0">Import the learning points file Claude sends you. Importing the same file again just updates it.</p><div class="row"><label class="btn" for="imp">Import a learning points file</label><input id="imp" type="file" accept=".json" multiple style="display:none"></div>${MSG?`<p style="font-weight:700;color:${MSG[0]?"var(--ok)":"var(--bad)"}">${esc(MSG[1])}</p>`:""}</div>`;
+ const sets=Object.entries(d.sets).sort((a,b)=>b[1].imported-a[1].imported);
+ const setsHtml=sets.length?`<div class="card"><h2>Sets</h2>${sets.map(([k,x])=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:8px 0"><span>${esc(x.label)} <span class="note">· ${Object.values(P).filter(p=>p.set===k).length} points</span></span><button class="btn ghost" data-del="${esc(k)}" style="padding:6px 12px">Delete</button></div>`).join("")}</div>`:"";
+ if(!n){$("app").innerHTML=imp+`<p class="note">Private, like My bank: kept in this browser and your private sync, never on the public site.</p>`;wire();return}
+ const p=plan(),left=p.ids.length-(p.done||0),due=Object.keys(P).filter(id=>d.p[id]&&d.p[id].due<=now).length,seen=Object.keys(P).filter(id=>d.p[id]).length,sec=Object.keys(P).filter(id=>d.p[id]&&d.p[id].box>=5).length;
  const nA=Object.values(P).filter(x=>x.bank==="A").length;
  $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${n}</b><span>learning points (A ${nA} · B ${n-nA})</span></div><div class="kpi"><b>${seen}</b><span>read at least once</span></div><div class="kpi"><b>${due}</b><span>due again</span></div><div class="kpi"><b>${sec}</b><span>secured (30 days or more)</span></div></div>
  <div class="card"><h2>Today's 10</h2>${left>0?`<p style="margin-top:0">${p.done?`${p.done} done, ${left} to go.`:"Due points first, then new ones from Source A and Source B in turn."} About 5 minutes.</p><button class="btn" id="go">${p.done?"Carry on":"Start today's 10"}</button>`:`<p style="margin-top:0">✓ Today's 10 are done. Tomorrow's set will be ready in the morning.</p><button class="btn ghost" id="more">10 more</button>`}</div>
- <p class="note">These are private, like My bank: kept in this browser and your private sync, never on the public site.</p>`;
+ ${imp}${setsHtml}<p class="note">Private, like My bank: kept in this browser and your private sync, never on the public site.</p>`;
  if($("go"))$("go").onclick=()=>run(p.ids.slice(p.done||0),true,p.done||0);
- if($("more"))$("more").onclick=()=>run(pick(N,new Set(p.ids)),false,0)}
+ if($("more"))$("more").onclick=()=>run(pick(N,new Set(p.ids)),false,0);
+ wire()}
+function wire(){$("imp").onchange=e=>{const fs=[...e.target.files];Promise.all(fs.map(f=>f.text())).then(ts=>{const r=ts.map(importText);MSG=[r.every(x=>x[0]),r.map(x=>x[1]).join(" ")];home();if(window.RTGSync)RTGSync.now()});e.target.value=""};
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const k=b.dataset.del,d=load(),ids=Object.values(d.pts).filter(p=>p.set===k).map(p=>p.id);if(!confirm(`Delete this set (${ids.length} learning points) from every device?`))return;
+  const t=Date.now();ids.forEach(id=>{delete d.pts[id];d.del[id]=t});delete d.sets[k];d.del["set:"+k]=t;if(d.day)d.day.ids=d.day.ids.filter(id=>d.pts[id]);save(d);MSG=[true,"Set deleted."];home();if(window.RTGSync)RTGSync.now()})}
 function run(ids,daily,offset){S={ids,i:0,daily,offset,again:[],total:ids.length};show()}
-function show(){const P=LP();if(S.i>=S.ids.length){if(S.again.length){S.ids=S.ids.concat(S.again);S.again=[];S.redo=true}else return end()}
+function show(){const P=load().pts;if(S.i>=S.ids.length){if(S.again.length){S.ids=S.ids.concat(S.again);S.again=[]}else return end()}
  const id=S.ids[S.i],p=P[id];if(!p){S.i++;return show()}
- const k=Math.min(S.i,S.total-1),pos=S.offset+k+1,tot=S.offset+S.total;
+ const tot=S.offset+S.total,pos=S.offset+Math.min(S.i,S.total-1)+1;
  $("app").innerHTML=`<div class="bar"><i style="width:${(S.offset+Math.min(S.i,S.total))/tot*100}%"></i></div>
  <p class="note" style="margin:0 0 8px">${S.i<S.total?`${pos} of ${tot}`:"One more look"}</p>
  <div class="lp"><div class="meta"><span class="tag">Source ${esc(p.bank)}</span><span>${esc(p.area)}</span></div><h2>${esc(p.topic)}</h2><p>${esc(p.t)}</p></div>

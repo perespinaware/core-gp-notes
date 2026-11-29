@@ -34,10 +34,11 @@ function all(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},m=mode(k),out=[];
  /* 3. Review: 30 questions in 6 sessions of 5 (4 from your guides, then My bank Source A and Source B). Minimum day: the first session */
  const dp=v.daily&&v.daily.date===k?v.daily:null,dl=dp?dp.done.filter(Boolean).length:0,tot=dp&&dp.v2?dp.done.length:6,need=m==="min"?1:tot;
  out.push({id:"review",label:m==="min"?"Review: one session":`Review: ${tot*5} questions`,detail:!studied?"Study a topic first to unlock questions":dl>=need?(dl>=tot?`All ${tot} sessions done`:"Today's session done"):`Session ${dl+1} of ${need} · 5 questions`,href:"/akt/",done:studied>0&&dl>=need,prog:[Math.min(dl,need),need]});
- /* 3b. Learning points from My bank: 10 a day (only when there are learning points) */
- const mbk=get("cgn-mybank"),nlp=mbk&&mbk.lp?Object.keys(mbk.lp).length:0;
- if(nlp){const ld=v.lpDay&&v.lpDay.date===k?(v.lpDay.done||0):0,lt=v.lpDay&&v.lpDay.date===k?v.lpDay.ids.length:Math.min(10,nlp);
-  out.push({id:"lp",label:`Learning points: ${lt}`,detail:ld>=lt?"Today's points done":ld?`${ld} of ${lt} read`:"From your private banks, about 5 minutes",href:"/points/",done:ld>=lt,prog:[Math.min(ld,lt),lt]})}
+ /* 3b. Learning points (separate private bank in cgn-points): 10 a day */
+ const lpb=get("cgn-points"),nlp=lpb&&lpb.pts?Object.keys(lpb.pts).length:0;
+ if(!nlp)out.push({id:"lp",label:"Learning points: 10",detail:"Import your learning points file to start",href:"/points/",done:false});
+ else{const dy=lpb.day&&lpb.day.date===k?lpb.day:null,lt=dy?dy.ids.length:Math.min(10,nlp),ld=dy?(dy.done||0):0;
+  out.push({id:"lp",label:`Learning points: ${lt}`,detail:ld>=lt?"Today's points done":ld?`${ld} of ${lt} read`:"About 5 minutes",href:"/points/",done:ld>=lt,prog:[Math.min(ld,lt),lt]})}
  /* 4. NICE in 5 Steps */
  const st=get("cgn-steps")||{},sd=((st.days||{})[k]||0)>0;
  out.push({id:"steps",label:"NICE in 5 Steps",detail:sd?"Today's topic done":"Today's topic: one case per step",href:"/steps/",done:sd});
