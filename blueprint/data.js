@@ -47,7 +47,7 @@ const AKT_AREAS=[
   ["ne-cranial","Cranial nerve lesions and facial palsy",1,{}],
   ["ne-gait","Gait disturbance and Parkinson's disease",1,{}],
   ["ne-stroke","Stroke and TIA",1,{notes:1,lesson:1,bank:["TIA and stroke recognition"],case:"tia"}],
-  ["ne-epilepsy","Epilepsy and first seizure",1,{}],
+  ["ne-epilepsy","Epilepsy and first seizure",1,{notes:1,lesson:1,case:"ltneuro"}],
   ["ne-rare","Rare but important: MS, MND, myasthenia, cord compression",1,{}],
   ["ne-neuro","Peripheral neuropathy and medically unexplained symptoms",2,{}]]},
  {area:"Cardiovascular health",domain:"Clinical",flag:"Flagged in 4 sittings (BP, ECG interpretation)",topics:[
@@ -76,7 +76,7 @@ const AKT_AREAS=[
   ["cv-veins","Varicose veins and venous leg ulcers",2,{notes:1,lesson:1,bank:["Varicose veins and venous leg ulcers"],case:"veins"}]]},
  {area:"Respiratory health",domain:"Clinical",flag:"Flagged in 5 sittings; diagnosis and management in AKT 60",topics:[
   ["re-asthma","Asthma in adults and children",1,{}],
-  ["re-copd","COPD",1,{}],
+  ["re-copd","COPD",1,{notes:1,lesson:1,case:"ltcopd"}],
   ["re-spiro","Spirometry and peak flow interpretation",1,{}],
   ["re-lrti","Chest infections and pneumonia (CRB-65)",2,{}],
   ["re-cancer","Lung cancer and suspected cancer referral",2,{}],
@@ -106,12 +106,12 @@ const AKT_AREAS=[
   ["de-scabies","Scabies and infestations",3,{notes:1,lesson:1,bank:["Scabies"],case:"scabies"}],
   ["de-hair","Hair and nail disorders",3,{notes:1,lesson:1,bank:["Hair loss","Nail disorders"],case:"dhair"}]]},
  {area:"Metabolic and endocrine",domain:"Clinical",flag:"Diabetes flagged repeatedly; result interpretation in AKT 58",topics:[
-  ["en-t2","Type 2 diabetes: diagnosis and drugs",1,{}],
-  ["en-t1","Insulin, type 1 diabetes and sick-day rules",1,{}],
-  ["en-thyroid","Thyroid disease",1,{}],
+  ["en-t2","Type 2 diabetes: diagnosis and drugs",1,{notes:1,lesson:1,case:"ltdm"}],
+  ["en-t1","Insulin, type 1 diabetes and sick-day rules",1,{notes:1,lesson:1,case:"ltdcare"}],
+  ["en-thyroid","Thyroid disease",1,{notes:1,lesson:1,case:"ltthyroid"}],
   ["en-bio","Biochemistry results: sodium, potassium, calcium, LFTs",1,{}],
   ["en-rare","Adrenal, pituitary and rare endocrine",2,{}],
-  ["en-bone","Osteoporosis and bone health",2,{}],
+  ["en-bone","Osteoporosis and bone health",2,{notes:1,lesson:1,case:"ltbone"}],
   ["en-obes","Obesity and weight management",2,{}]]},
  {area:"Mental health and substance misuse",domain:"Clinical",flag:"Antidepressant interactions and psychiatric drug monitoring flagged under prescribing",topics:[
   ["mh-dep","Depression and anxiety, including antidepressant safety",1,{}],
@@ -122,7 +122,7 @@ const AKT_AREAS=[
   ["mh-ed","Eating disorders",2,{}],
   ["mh-nd","ADHD, autism and learning disability",2,{notes:1,lesson:1,case:"eld"}]]},
  {area:"Older adults and end of life",domain:"Clinical",flag:"Palliative symptom control flagged in AKT 58 and 3 sittings over 5 years",topics:[
-  ["ol-pall","Palliative symptom control",1,{}],
+  ["ol-pall","Palliative symptom control",1,{notes:1,lesson:1,case:"ltpall"}],
   ["ol-frail","Falls, frailty and polypharmacy",1,{notes:1,lesson:1,case:"cmultimorb"}],
   ["ol-eol","End-of-life ethics, DNACPR and ReSPECT",2,{notes:1,lesson:1,bank:["Ethics and the law at the end of life"],case:"aethics"}]]},
  {area:"Gastroenterology and liver",domain:"Clinical",flag:"Flagged in 3 sittings",topics:[
@@ -139,9 +139,9 @@ const AKT_AREAS=[
   ["ku-haem","Haematuria and urological cancers",2,{}]]},
  {area:"Musculoskeletal health",domain:"Clinical",flag:"Flagged in 2 sittings; DMARD monitoring flagged under prescribing",topics:[
   ["ms-back","Back pain and red flags",1,{}],
-  ["ms-ra","Inflammatory arthritis",1,{}],
-  ["ms-pmr","Polymyalgia and giant cell arteritis",1,{}],
-  ["ms-gout","Gout and osteoarthritis",2,{}],
+  ["ms-ra","Inflammatory arthritis",1,{notes:1,lesson:1,case:"ltarth"}],
+  ["ms-pmr","Polymyalgia and giant cell arteritis",1,{notes:1,lesson:1,case:"ltarth"}],
+  ["ms-gout","Gout and osteoarthritis",2,{notes:1,lesson:1,case:"ltarth"}],
   ["ms-joint","Shoulder, knee and hip problems",2,{}]]},
  {area:"Eyes and ENT",domain:"Clinical",flag:"Eyes flagged in AKT 58 (diagnosis) and AKT 57 (eye signs); hearing loss flagged",topics:[
   ["ey-red","Red eye",1,{}],
@@ -153,7 +153,7 @@ const AKT_AREAS=[
   ["en-hn","Head and neck cancer red flags",2,{}]]},
  {area:"Haematology, cancer, infection and urgent care",domain:"Clinical",flag:"Anaemia, cancer diagnosis, infection tests and emergencies each flagged",topics:[
   ["hc-anaemia","Anaemia and FBC interpretation",1,{}],
-  ["hc-cancer","Suspected cancer recognition and referral (NG12)",1,{}],
+  ["hc-cancer","Suspected cancer recognition and referral (NG12)",1,{notes:1,lesson:1,case:"ltcancer"}],
   ["hc-sepsis","Sepsis, meningitis and emergency drug treatment",1,{}],
   ["hc-haemmal","Bruising and haematological cancer",2,{}],
   ["hc-travel","Travel health and notifiable diseases",2,{notes:1,lesson:1,case:"pprotect"}],

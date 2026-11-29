@@ -1038,5 +1038,77 @@ const STEPS=[
   "Assess Gillick and Fraser",
   "Under 13: always safeguard",
   "Use HEEADSSS; step up depression care",
-  "Self-harm and eating disorders: assess and refer"]}
+  "Self-harm and eating disorders: assess and refer"]},
+ {id:"ltdm",kw:"type 2 diabetes diagnosis HbA1c 48 prediabetes 42 NG28 2026 metformin SGLT-2 inhibitor semaglutide GLP-1 tirzepatide gliclazide pioglitazone DPP-4 euglycaemic DKA Fournier B12",cat:"longterm",topic:"Type 2 diabetes: diagnosis and medicines",src:"NICE NG28",url:"https://www.nice.org.uk/guidance/ng28",lesson:"../longterm/type2-diabetes-medicines.html",steps:[
+  "Confirm the diagnosis and type",
+  "Know when HbA1c is unreliable",
+  "Start metformin MR + SGLT-2 inhibitor for most",
+  "Tailor to comorbidity: ASCVD, HF, CKD, early onset, frailty",
+  "Know each class's harms"]},
+ {id:"ltdcare",kw:"diabetes annual review care processes targets retinopathy screening foot risk Charcot hypoglycaemia glucagon sick day rules SADMANS type 1 CGM hybrid closed loop pregnancy frailty",cat:"longterm",topic:"Diabetes care: reviews, complications, hypos and sick days",src:"NICE NG19",url:"https://www.nice.org.uk/guidance/ng19",lesson:"../longterm/diabetes-care.html",steps:[
+  "Complete the care processes",
+  "Set individual targets",
+  "Classify foot risk and act on active disease",
+  "Treat hypos and teach sick day rules",
+  "Use technology in type 1"]},
+ {id:"ltckd",kw:"chronic kidney disease eGFR ACR G3a A2 KFRE referral 5% ACE inhibitor ARB SGLT-2 dapagliflozin creatinine rise 30% potassium 6 atorvastatin 20 BP 130/80",cat:"longterm",topic:"Chronic kidney disease",src:"NICE NG203",url:"https://www.nice.org.uk/guidance/ng203",lesson:"../longterm/chronic-kidney-disease.html",steps:[
+  "Test those at risk with eGFR and ACR",
+  "Confirm and stage by G and A",
+  "Refer by KFRE and criteria",
+  "Protect kidneys: ACEi/ARB, SGLT-2i, BP",
+  "Monitor safely after starting ACEi/ARB"]},
+ {id:"ltcopd",kw:"COPD spirometry FEV1/FVC 0.7 severity MRC dyspnoea pulmonary rehabilitation LABA LAMA ICS triple therapy eosinophils exacerbation prednisolone 30 mg LTOT 7.3 kPa azithromycin alpha-1 antitrypsin",cat:"longterm",topic:"Chronic obstructive pulmonary disease",src:"NICE NG115",url:"https://www.nice.org.uk/guidance/ng115",lesson:"../longterm/copd.html",steps:[
+  "Confirm with post-bronchodilator spirometry",
+  "Do the fundamentals first",
+  "Choose inhalers by asthmatic features",
+  "Treat exacerbations",
+  "Rehab and oxygen for the right people"]},
+ {id:"ltthyroid",kw:"thyroid function tests hypothyroidism levothyroxine 1.6 subclinical TSH 10 pregnancy Graves carbimazole agranulocytosis radioiodine thyroiditis amiodarone adrenal insufficiency steroid emergency card sick day hydrocortisone",cat:"longterm",topic:"Thyroid disease and adrenal insufficiency",src:"NICE NG145",url:"https://www.nice.org.uk/guidance/ng145",lesson:"../longterm/thyroid-adrenal.html",steps:[
+  "Read the TFT pattern",
+  "Dose levothyroxine correctly",
+  "Know when to treat subclinical disease",
+  "Refer hyperthyroidism; know carbimazole safety",
+  "Protect steroid users from adrenal crisis"]},
+ {id:"ltbone",kw:"osteoporosis FRAX QFracture NOGG DEXA T-score alendronate denosumab zoledronate drug holiday atypical femoral fracture osteonecrosis jaw glucocorticoid bone protection falls NG249 strength balance",cat:"longterm",topic:"Osteoporosis, fragility fractures and falls",src:"NICE NG249",url:"https://www.nice.org.uk/guidance/ng249",lesson:"../longterm/osteoporosis-falls.html",steps:[
+  "Assess fracture risk",
+  "Use DEXA where it changes the decision",
+  "Start the right treatment safely",
+  "Protect bones on steroids",
+  "Assess and prevent falls"]},
+ {id:"ltarth",kw:"rheumatoid arthritis synovitis anti-CCP methotrexate weekly trimethoprim gout urate 360 allopurinol febuxostat colchicine osteoarthritis NG226 exercise polymyalgia rheumatica giant cell arteritis jaw claudication axial spondyloarthritis",cat:"longterm",topic:"Arthritis: rheumatoid, gout, osteoarthritis, PMR and GCA",src:"NICE NG219",url:"https://www.nice.org.uk/guidance/ng219",lesson:"../longterm/arthritis.html",steps:[
+  "Refer persistent synovitis urgently",
+  "Use methotrexate safely",
+  "Treat gout to target",
+  "Manage OA with exercise first",
+  "Treat GCA as an emergency"]},
+ {id:"ltneuro",kw:"epilepsy first seizure lamotrigine levetiracetam valproate two specialists pregnancy prevention enzyme inducers contraception Parkinson's levodopa dopamine agonist impulse control domperidone metoclopramide multiple sclerosis relapse methylprednisolone MND riluzole",cat:"longterm",topic:"Neurological conditions: epilepsy, Parkinson's, MS and MND",src:"NICE NG217",url:"https://www.nice.org.uk/guidance/ng217",lesson:"../longterm/neurological-conditions.html",steps:[
+  "Refer first seizures; advise on driving",
+  "Know valproate and contraception rules",
+  "Refer suspected Parkinson's untreated",
+  "Use Parkinson's drugs safely",
+  "Recognise MS relapses and MND"]},
+ {id:"ltcancer",kw:"suspected cancer NG12 adults FIT 10 dysphagia haemoptysis breast lump 30 haematuria 45 PSA CA125 age-based pancreatic CT weight loss 60 5% myeloma non-specific symptoms pathway faster diagnosis standard 28 days",cat:"longterm",topic:"Suspected cancer in adults: recognition and referral",src:"NICE NG12",url:"https://www.nice.org.uk/guidance/ng12",lesson:"../longterm/suspected-cancer.html",steps:[
+  "Know the site-specific rules and ages",
+  "Use FIT for bowel symptoms",
+  "Use the non-specific symptoms pathway",
+  "Explain and safety-net every referral",
+  "Track outcomes"]},
+ {id:"ltsurv",kw:"living with and beyond cancer cancer care review holistic needs assessment treatment summary late effects tamoxifen paroxetine aromatase inhibitor bone loss neutropenic sepsis spinal cord compression hypercalcaemia SVC obstruction immunotherapy colitis",cat:"longterm",topic:"Living with and beyond cancer, and oncological emergencies",src:"NICE NG234",url:"https://www.nice.org.uk/guidance/ng234",lesson:"../longterm/cancer-survivorship.html",steps:[
+  "Offer personalised care and a cancer care review",
+  "Watch for late effects",
+  "Manage hormone therapy side effects",
+  "Recognise oncological emergencies",
+  "Use the 24-hour helpline route"]},
+ {id:"ltpall",kw:"palliative care surprise question SPICT advance care planning ReSPECT SR1 morphine breakthrough one sixth subcutaneous conversion antiemetic haloperidol metoclopramide cyclizine levomepromazine anticipatory medicines midazolam glycopyrronium syringe driver last days",cat:"longterm",topic:"Palliative care: identifying, planning and controlling symptoms",src:"NICE NG31",url:"https://www.nice.org.uk/guidance/ng31",lesson:"../longterm/palliative-care.html",steps:[
+  "Identify people in their last year",
+  "Plan ahead with them",
+  "Start and titrate opioids safely",
+  "Choose antiemetics by cause",
+  "Prepare for the last days"]},
+ {id:"ltpain",kw:"chronic pain NG193 chronic primary pain fibromyalgia exercise ACT CBT acupuncture antidepressant duloxetine amitriptyline don't start opioids gabapentinoids NSAIDs neuropathic pain pregabalin gabapentin trigeminal carbamazepine tapering opioids aware 120 mg sciatica",cat:"longterm",topic:"Chronic pain: primary, secondary and neuropathic",src:"NICE NG193",url:"https://www.nice.org.uk/guidance/ng193",lesson:"../longterm/chronic-pain.html",steps:[
+  "Decide primary or secondary pain",
+  "Offer exercise and psychological therapy",
+  "Consider an antidepressant; don't start the harmful drugs",
+  "Treat neuropathic pain with the four first-line drugs",
+  "Taper unhelpful opioids safely"]}
 ];
