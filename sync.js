@@ -45,8 +45,9 @@ const MERGE={
  "cgn-mybank":(a,b)=>{const del={...(a.del||{})};for(const k in (b.del||{}))del[k]=Math.max(del[k]||0,b.del[k]);
   const q={...(a.q||{})};for(const k in (b.q||{}))q[k]=!q[k]||(b.q[k].it||0)>=(q[k].it||0)?b.q[k]:q[k];
   const batches={...(a.batches||{})};for(const k in (b.batches||{}))batches[k]=!batches[k]||(b.batches[k].imported||0)>=(batches[k].imported||0)?b.batches[k]:batches[k];
+  const lp={...(a.lp||{})};for(const k in (b.lp||{}))lp[k]=!lp[k]||(b.lp[k].it||0)>=(lp[k].it||0)?b.lp[k]:lp[k];for(const id in lp)if(del[id]&&del[id]>=(lp[id].it||0))delete lp[id];
   for(const id in q)if(del[id]&&del[id]>=(q[id].it||0))delete q[id];for(const k in batches)if(del["batch:"+k]&&del["batch:"+k]>=(batches[k].imported||0))delete batches[k];
-  return {v:1,q,del,batches}}};
+  return {v:1,q,lp,del,batches}}};
 function mergeKey(k,lv,rv,lt,rt){if(lv==null)return rv;if(rv==null)return lv;if(lv===rv)return lv;
  const f=MERGE[k];if(f){const a=P(lv),b=P(rv);if(a&&b){try{return JSON.stringify(f(a,b))}catch(e){}}}
  return (rt||0)>(lt||0)?rv:lv}

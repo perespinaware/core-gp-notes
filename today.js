@@ -1,5 +1,5 @@
 /* Road to GP · the daily routine: the same six items every day, in this order.
-   1 Study room · 2 Programme of the week · 3 Review (30 questions) · 4 NICE in 5 Steps · 5 AKT case · 6 SCA (clinic / live weeks).
+   1 Study room · 2 Programme of the week · 3 Review (30 questions) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT case · 6 SCA (clinic / live weeks).
    A minimum day (one tap, per date, saved in cgn-v1.dayMode so it syncs) keeps only items 2, 3 (first session) and 5; the rest show as optional.
    Nothing carries over: every day starts fresh. The 3-hour study target is shown separately, as time engaged on the site and the study timer.
    Ticks are worked out from progress the site already saves. */
@@ -34,6 +34,10 @@ function all(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},m=mode(k),out=[];
  /* 3. Review: 30 questions in 6 sessions of 5 (4 from your guides, then My bank Source A and Source B). Minimum day: the first session */
  const dp=v.daily&&v.daily.date===k?v.daily:null,dl=dp?dp.done.filter(Boolean).length:0,tot=dp&&dp.v2?dp.done.length:6,need=m==="min"?1:tot;
  out.push({id:"review",label:m==="min"?"Review: one session":`Review: ${tot*5} questions`,detail:!studied?"Study a topic first to unlock questions":dl>=need?(dl>=tot?`All ${tot} sessions done`:"Today's session done"):`Session ${dl+1} of ${need} · 5 questions`,href:"/akt/",done:studied>0&&dl>=need,prog:[Math.min(dl,need),need]});
+ /* 3b. Learning points from My bank: 10 a day (only when there are learning points) */
+ const mbk=get("cgn-mybank"),nlp=mbk&&mbk.lp?Object.keys(mbk.lp).length:0;
+ if(nlp){const ld=v.lpDay&&v.lpDay.date===k?(v.lpDay.done||0):0,lt=v.lpDay&&v.lpDay.date===k?v.lpDay.ids.length:Math.min(10,nlp);
+  out.push({id:"lp",label:`Learning points: ${lt}`,detail:ld>=lt?"Today's points done":ld?`${ld} of ${lt} read`:"From your private banks, about 5 minutes",href:"/points/",done:ld>=lt,prog:[Math.min(ld,lt),lt]})}
  /* 4. NICE in 5 Steps */
  const st=get("cgn-steps")||{},sd=((st.days||{})[k]||0)>0;
  out.push({id:"steps",label:"NICE in 5 Steps",detail:sd?"Today's topic done":"Today's topic: one case per step",href:"/steps/",done:sd});
