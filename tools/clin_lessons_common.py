@@ -6,6 +6,9 @@ from make_lesson import build
 TAG = {1: "STEP 1 · RECOGNISE", 2: "STEP 2 · DIAGNOSE", 3: "STEP 3 · MANAGE", 4: "STEP 4 · PRESCRIBE / REFER"}
 TRAP = ["True", "Trap"]
 CH = 'const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];'
+# non-clinical topics in a mixed guide (set Gen.nonclin = {topic numbers})
+TAG2 = {1: "STEP 1 · THE IDEA", 2: "STEP 2 · THE DETAIL", 3: "STEP 3 · IN PRACTICE", 4: "STEP 4 · TRAPS"}
+CH2 = 'const CH=["Intro","1 The idea","2 The detail","3 In practice","4 Traps","5 Quiz","Recap"];'
 plain = lambda s: re.sub(r"<[^>]+>", "", s).replace("&amp;", "and").replace("&lt;", "under ").replace("&gt;", "over ")
 
 class Gen:
@@ -13,6 +16,7 @@ class Gen:
         self.prefix, self.folder, self.cat_id, self.short, self.tagword = prefix, folder, cat_id, short, tagword
         self.common = dict(cat_name=cat_name, guide=guide, pdf=pdf)
         self.SPEC = {}
+        self.nonclin = set()
     def qs(self, n):
         T = importlib.import_module(f"{self.prefix}{n:02d}")
         return [{"s": q[0], "o": q[1], "a": "ABCDE".index(a[0]), "e": a[1].rstrip(".") + ". " + a[2]} for q, a in zip(T.Q, T.A)]
@@ -28,7 +32,8 @@ class Gen:
     def topic(self, n, file, title, sources, items, scenes):
         scenes = [self.intro(n, title, items)] + scenes
         for sc in scenes:
-            if sc.get("ch") in TAG: sc["tag"] = TAG[sc["ch"]]
+            tg = TAG2 if n in self.nonclin else TAG
+            if sc.get("ch") in tg: sc["tag"] = tg[sc["ch"]]
         self.SPEC[n] = dict(self.common, file=f"{self.folder}/{file}", num=n, title=title, sources=sources, qs=self.qs(n),
                             scenes=scenes + [dict(kind="quiz"), self.recap(n)])
     def run(self, argv):
@@ -39,7 +44,7 @@ class Gen:
             spec["scenes"].sort(key=lambda x: order.get(x["kind"], x.get("ch", 0)))
             out = build(spec, spec["file"])
             h = open(out).read()
-            h = re.sub(r'const CH=\[[^\]]*\];', CH, h, count=1)
+            h = re.sub(r'const CH=\[[^\]]*\];', (CH2 if n in self.nonclin else CH), h, count=1)
             h = h.replace(f'tag:"TOPIC {spec["num"]}"', f'tag:"{self.tagword} {spec["num"]:02d}"')
             open(out, "w").write(h)
             print("built", out)
