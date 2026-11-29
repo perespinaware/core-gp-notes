@@ -28,6 +28,7 @@
 .lp p{font-size:19px;line-height:1.55;margin:0}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 0 14px}.bar i{display:block;height:100%;background:var(--c)}
 .note{color:var(--mut);font-size:14px}
+.kb{text-align:left;font:inherit;color:inherit;cursor:pointer}.kb:hover{border-color:var(--c)}
 </style>
 <script src="/sync.js"></script>
 </head>
@@ -72,15 +73,31 @@ function home(){document.onkeydown=null;const d=load(),P=d.pts,n=Object.keys(P).
  if(!n){$("app").innerHTML=imp+`<p class="note">Private, like My bank: kept in this browser and your private sync, never on the public site.</p>`;wire();return}
  const p=plan(),left=p.ids.length-(p.done||0),ids=Object.keys(P),sure=ids.filter(id=>d.p[id]&&d.p[id].sure).length,unsure=ids.filter(id=>d.p[id]&&!d.p[id].sure).length,fresh=ids.length-sure-unsure,miss=ids.filter(id=>d.p[id]&&!d.p[id].sure&&d.p[id].miss).length;
  const nA=Object.values(P).filter(x=>x.bank==="A").length;
- $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${n}</b><span>learning points (A ${nA} · B ${n-nA})</span></div><div class="kpi"><b style="color:var(--ok)">${sure}</b><span>Sure: tested in review sessions 5 and 6</span></div><div class="kpi"><b style="color:var(--bad)">${unsure}</b><span>Not sure${miss?` (${miss} missed in review)`:""}</span></div><div class="kpi"><b>${fresh}</b><span>not reviewed yet</span></div></div>
+ $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${n}</b><span>learning points (A ${nA} · B ${n-nA})</span></div><button class="kpi kb" data-list="sure"><b style="color:var(--ok)">${sure}</b><span>Sure: tested in review sessions 5 and 6 · <u>see list</u></span></button><button class="kpi kb" data-list="unsure"><b style="color:var(--bad)">${unsure}</b><span>Not sure${miss?` (${miss} missed in review)`:""} · <u>see list</u></span></button><div class="kpi"><b>${fresh}</b><span>not reviewed yet</span></div></div>
  <div class="card"><h2>Today's 10</h2>${left>0?`<p style="margin-top:0">${p.done?`${p.done} done, ${left} to go.`:"Due points first, then new ones from Source A and Source B in turn."} About 5 minutes.</p><button class="btn" id="go">${p.done?"Carry on":"Start today's 10"}</button>`:`<p style="margin-top:0">✓ Today's 10 are done. Tomorrow's set will be ready in the morning.</p><button class="btn ghost" id="more">10 more</button>`}</div>
  ${imp}${setsHtml}<p class="note">Private, like My bank: kept in this browser and your private sync, never on the public site.</p>`;
+ document.querySelectorAll("[data-list]").forEach(b=>b.onclick=()=>listView(b.dataset.list,""));
  if($("go"))$("go").onclick=()=>run(p.ids.slice(p.done||0),true,p.done||0);
  if($("more"))$("more").onclick=()=>run(pick(N,new Set(p.ids)),false,0);
  wire()}
 function wire(){$("imp").onchange=e=>{const fs=[...e.target.files];Promise.all(fs.map(f=>f.text())).then(ts=>{const r=ts.map(importText);MSG=[r.every(x=>x[0]),r.map(x=>x[1]).join(" ")];home();if(window.RTGSync)RTGSync.now()});e.target.value=""};
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const k=b.dataset.del,d=load(),ids=Object.values(d.pts).filter(p=>p.set===k).map(p=>p.id);if(!confirm(`Delete this set (${ids.length} learning points) from every device?`))return;
   const t=Date.now();ids.forEach(id=>{delete d.pts[id];d.del[id]=t});delete d.sets[k];d.del["set:"+k]=t;if(d.day)d.day.ids=d.day.ids.filter(id=>d.pts[id]);save(d);MSG=[true,"Set deleted."];home();if(window.RTGSync)RTGSync.now()})}
+/* Sure / Not sure lists: study a point in your own time, then move it between pools by hand */
+function setSure(id,sure){const d=load(),c=d.p[id]||{box:0,due:0,n:0,ok:0};c.n=(c.n||0)+1;
+ if(sure){c.sure=1;c.box=Math.max(1,c.box||0);c.due=Date.now()+GAPS[c.box]*DAY;c.ok=(c.ok||0)+1}else{c.sure=0;c.box=0;c.due=Date.now()+DAY}
+ d.p[id]=c;save(d);if(window.RTGSync)RTGSync.now()}
+function listView(which,q){document.onkeydown=null;const d=load(),want=which==="sure";
+ let L=Object.values(d.pts).filter(p=>d.p[p.id]&&!!d.p[p.id].sure===want);
+ const t=q.trim().toLowerCase();if(t)L=L.filter(p=>(p.topic+" "+p.area+" "+p.t).toLowerCase().includes(t));
+ L.sort((a,b)=>((d.p[b.id].miss||0)-(d.p[a.id].miss||0))||a.area.localeCompare(b.area)||a.topic.localeCompare(b.topic));
+ $("app").innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font:800 24px 'Bricolage Grotesque',sans-serif;margin:0">${want?"Sure":"Not sure"} <span class="note">(${L.length})</span></h2><button class="btn ghost" id="bk">← Learning points</button></div>
+ <p class="note" style="margin-top:0">${want?"These are tested in review sessions 5 and 6. Move one back if you're no longer confident.":"Study these in your own time. When you're satisfied you know one, press <b>I know this now</b> and it joins your Sure pool."}</p>
+ <input id="lq" type="search" placeholder="Search these points" value="${esc(q)}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:12px;background:var(--card);color:var(--ink)">
+ ${L.length?L.map(p=>{const c=d.p[p.id];return `<div class="lp" style="min-height:0;padding:16px 18px"><div class="meta"><span class="tag">Source ${esc(p.bank)}</span><span>${esc(p.area)}</span>${c.miss&&!c.sure?`<span class="tag" style="color:var(--bad);border-color:var(--bad)">Missed in review</span>`:""}</div><h2 style="font-size:18px">${esc(p.topic)}</h2><p style="font-size:17px">${esc(p.t)}</p>
+  <div class="row" style="margin-top:12px">${want?`<button class="btn ghost" data-mv="${esc(p.id)}">Not sure any more</button>`:`<button class="btn ok" data-mv="${esc(p.id)}">I know this now</button>`}<a class="btn ghost" target="_blank" rel="noopener" href="https://www.nice.org.uk/search?q=${encodeURIComponent(p.topic)}">Look it up on NICE ↗</a></div></div>`}).join(""):`<div class="card">${t?"No points match your search.":want?"No Sure points yet.":"Nothing here: every point you've reviewed is in your Sure pool."}</div>`}`;
+ $("bk").onclick=home;$("lq").oninput=e=>{const pos=e.target.selectionStart;listView(which,e.target.value);const i=$("lq");i.focus();i.setSelectionRange(pos,pos)};
+ document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{setSure(b.dataset.mv,!want);const card=b.closest(".lp");card.style.opacity=".4";b.disabled=true;b.textContent=want?"Moved to Not sure":"Moved to Sure ✓";setTimeout(()=>listView(which,$("lq")?$("lq").value:""),700)})}
 function run(ids,daily,offset){S={ids,i:0,daily,offset,again:[],total:ids.length};show()}
 function show(){const P=load().pts;if(S.i>=S.ids.length){if(S.again.length){S.ids=S.ids.concat(S.again);S.again=[]}else return end()}
  const id=S.ids[S.i],p=P[id];if(!p){S.i++;return show()}
