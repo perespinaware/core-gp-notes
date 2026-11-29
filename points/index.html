@@ -110,7 +110,7 @@ function showEx(id,box,t,at,btn){box.innerHTML=`<div class="exbox">${fmt(t)}<p c
 async function explain(id,btn,again){const d=load(),p=d.pts[id],box=$("ex-"+id);if(!p||!box)return;
  const have=(d.ex||{})[id];if(have&&!again){showEx(id,box,have.t,have.at,btn);return}
  if(!PASS()){box.innerHTML=`<div class="exbox">Explanations use your own Claude connector, and its passcode isn't set on this device. Set it once in the <a href="../sca/live.html">SCA Live</a> or <a href="../group/">Study room</a> settings, then try again.</div>`;return}
- btn.disabled=true;btn.textContent="Asking Claude…";box.innerHTML=`<div class="exbox note">Writing a short explanation (about 5–10 seconds)…</div>`;
+ btn.disabled=true;btn.textContent="Asking Claude…";box.innerHTML=`<div class="exbox note">Writing a short explanation (a few seconds)…</div>`;
  const prompt=`You are an experienced UK GP trainer helping a GP specialty registrar revise for the MRCGP AKT.
 Explain this learning point using current UK guidance (NICE guidelines and NICE CKS first; then BNF, MHRA, UKHSA Green Book, SIGN, BTS/SIGN, RCGP, GMC, DVLA or other UK national guidance where those are the relevant source).
 
@@ -118,11 +118,10 @@ Topic: ${p.topic}
 Area: ${p.area}
 Learning point: "${p.t}"
 
-Be brief: 100–150 words in total, plain British English, no preamble, using exactly these four bold headings, each followed by one or two short lines:
-**Guidance:** the key recommendation, naming the guideline (e.g. "NICE NG136"), no URLs.
-**Why:** one sentence.
-**AKT trap:** the classic wrong answer in one line.
-**Check:** "Matches current guidance." or the corrected point in one line.
+Answer in at most 60 words, as exactly three short lines and nothing else (no introduction, no extra headings, no closing remarks):
+**Guidance:** the key recommendation in one sentence, naming the guideline (e.g. NICE NG136).
+**AKT trap:** the classic wrong answer, in one short sentence.
+**Check:** "Matches current guidance." or the corrected point in one short sentence.
 Don't invent guideline numbers or figures you aren't sure of.`;
  try{const r=await fetch(EP(),{method:"POST",headers:{"Content-Type":"application/json","X-SCA-Pass":PASS()},body:JSON.stringify({mode:"examiner",prompt})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:r.status===401?"pass":r.status===429?"limit":"err",msg:j.error||""};
