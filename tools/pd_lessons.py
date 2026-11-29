@@ -108,6 +108,9 @@ T(10, "newborn-check.html", "The newborn and the 6–8 week check", "Hips · hea
  sorter(2, "Hip ultrasound by 6 weeks?", ["Yes", "No"], [["Breech at 36 weeks", "Yes", ""], ["First-degree family history", "Yes", ""], ["Clicky hip only", "No", "Clicks alone aren't DDH"]]),
  cards(3, "Act on findings", [("Absent red reflex", ["Urgent ophthalmology"], "red"), ("Weak femorals", ["Same day: coarctation"], "red"),
    ("Unstable hip", ["Orthopaedics"]), ("Undescended testis", ["Refer at 3 months"], "teal")]),
+ sorter(1, "Skin and navel: what is it?", ["Salmon patch", "Erythema toxicum", "Umbilical hernia", "Port-wine stain"], [["Pink forehead patch, fading by 1 year", "Salmon patch", "Reassure"],
+   ["Day 3: red blotches with pale papules, baby well", "Erythema toxicum", "Gone within 2 weeks"], ["Soft swelling at the navel, bigger when crying", "Umbilical hernia", "Most close by 4–5"],
+   ["Permanent purple patch over forehead and eyelid", "Port-wine stain", "Refer: Sturge–Weber"]]),
  trap([["The 6–8 week check is a repeat screen", "True", ""], ["A soft innocent murmur needs urgent echo", "Trap", "If well"], ["Vitamin K is given at birth", "True", ""], ["Bilateral impalpable testes can wait", "Trap", "Same day"]])])
 
 T(11, "infant-feeding.html", "Infant feeding: reflux, colic, vomiting and cow's milk allergy", "GORD · CMPA formulas · red flags",

@@ -259,6 +259,10 @@ L.append(dict(COMMON, file="cardiology/hypertension.html", num=1, title="Hyperte
    ["Clinic 186/112", "Severe", "180 or 120: decide today"],
    ["HBPM 147/92", "Stage 1", "Below 150/95"]],
    say="Stage each reading, then press next. Clinic readings of one forty over ninety or more are confirmed with ambulatory or home monitoring."),
+ dict(kind="cards", ch=1, h="Recording the clinic BP", grid="g2", cards=[
+   ("Rule", ["First reading 140/90 or more: take a second", "If they differ a lot, take a third", "Record the <b>lower of the last two</b>"], "red"),
+   ("Example", ["160/90, then 140/80, then 146/84", "Clinic BP = <b>146/84</b>"])],
+   say=["Recording the clinic reading. If the first is one forty over ninety or more, take a second, and a third if they differ.", "Record the lower of the last two. So one sixty over ninety, one forty over eighty, then one forty-six over eighty-four gives one forty-six over eighty-four."]),
  dict(kind="cards", ch=1, h="When to think secondary", grid="g2", cards=[
    ("Primary aldosteronism", ["<b>Low K⁺</b> without a diuretic, high-normal Na⁺", "Commonest secondary cause", "Aldosterone:renin ratio"], "red"),
    ("Renal artery stenosis", ["Creatinine up <b>30% or more</b> after ACE inhibitor", "Flash pulmonary oedema, widespread atheroma"]),
