@@ -302,5 +302,15 @@ opcapacity:["Unwise ≠ incapable.", "Understand, retain, weigh, communicate.", 
 opethics:["Unless it would cause harm.", "They can't demand futile CPR.", "Share across settings.", "CANH: court only if dispute (Re Y).", "Explore requests to die."],
 opacp:["12 months.", "GSF meeting.", "Statement, ADRT, LPA, ReSPECT.", "SR1: 12 months.", "Care Act carer's assessment; EPaCCS."],
 opdeath:["Doctor, nurse or paramedic.", "Any doctor who attended in life.", "Registration within 5 days.", "Injury, industrial, unnatural, unknown.", "Prolonged grief 6+ months."],
-opsafeguard:["Injuries, fear, money changes.", "Six principles.", "Share if others at risk.", "S42 if needs + risk + can't protect.", "OPG for attorney misuse."]
+opsafeguard:["Injuries, fear, money changes.", "Six principles.", "Share if others at risk.", "S42 if needs + risk + can't protect.", "OPG for attorney misuse."],
+alganaph:["Skin changes may be absent.", "Adult 500, 6–12 y 300, under 6 y 150 micrograms.", "Refractory: specialist help.", "Soon after, 1–2 h, and baseline.", "Carry both at all times."],
+algurt:["Inducible: scratch, cold, pressure.", "Wheal over 24 h: think vasculitis.", "Daily, not when needed.", "Omalizumab in secondary care.", "Bradykinin: adrenaline won't help."],
+algfood:["What, how much, how fast.", "Patterns: pollen food, alpha-gal, exercise.", "Never IgG or kinesiology.", "14 allergens; Natasha's Law.", "AAI if high risk."],
+algdrug:["Diarrhoea is a side effect.", "Share with the patient.", "SJS/TEN, DRESS.", "Doxycycline or clarithromycin.", "Most labels are wrong."],
+algrhin:["Unilateral, bloody: ENT.", "Oral or nasal.", "Start 2 weeks before season.", "No depot steroid.", "Immunotherapy in secondary care."],
+algven:["Large local: over 10 cm, days.", "No AAI needed.", "Allergy clinic.", "Specialist.", "Latex–fruit syndrome."],
+algtest:["Sensitisation is not allergy.", "Stop antihistamines before SPT.", "Dermatology.", "Timed samples.", "Coeliac: total IgA."],
+algimmune:["4+ antibiotic courses a year.", "Plus U&E, albumin, urine protein.", "Drugs, HIV, CLL, myeloma, protein loss.", "Neisseria: complement.", "Infant: same-day paediatrics."],
+algspleen:["Sickle cell counts.", "Pneumo, MenACWY, MenB, Hib, flu.", "Malaria, dog bites.", "Pred over 20 mg for over 14 days.", "UKHSA 2023."],
+algabs:["ANA is sensitive, not specific.", "dsDNA SLE; centromere CREST.", "Common in healthy people.", "Gluten 6 weeks first.", "Vasculitis."]
 };

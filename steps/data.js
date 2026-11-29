@@ -1332,5 +1332,65 @@ const STEPS=[
   "Ask what they want (Making Safeguarding Personal)",
   "Assess capacity; act on immediate risk",
   "Raise a concern with the local authority",
-  "Record, share appropriately, review"]}
+  "Record, share appropriately, review"]},
+ {id:"alganaph",kw:"anaphylaxis adrenaline auto-injector EpiPen NG258 tryptase biphasic Resuscitation Council anaphylactic shock",cat:"allergy",topic:"Anaphylaxis",src:"NICE NG258 · Resuscitation Council UK",url:"https://www.nice.org.uk/guidance/ng258",lesson:"../allergy/anaphylaxis.html",steps:[
+  "Recognise sudden airway, breathing or circulation problems",
+  "Give IM adrenaline into the thigh at once",
+  "Repeat after 5 minutes if no better; fluids",
+  "Tryptase timings; observe in hospital",
+  "Two auto-injectors, a plan and allergy referral"]},
+ {id:"algurt",kw:"urticaria hives wheals angioedema chronic spontaneous urticaria antihistamine up-dosing omalizumab hereditary angioedema C4 C1 inhibitor ACE inhibitor",cat:"allergy",topic:"Urticaria and angioedema",src:"NICE CKS Urticaria · Angio-oedema",url:"https://cks.nice.org.uk/topics/urticaria/",lesson:"../allergy/urticaria-angioedema.html",steps:[
+  "Acute (under 6 weeks) or chronic; any trigger?",
+  "No allergy tests for chronic spontaneous urticaria",
+  "Regular non-sedating antihistamine",
+  "Up-dose to 4 times; then specialist",
+  "Angioedema without wheals: ACE inhibitor or C4"]},
+ {id:"algfood",kw:"food allergy CG116 pollen food syndrome oral allergy syndrome alpha-gal red meat exercise wheat nut allergy Natasha's Law 14 allergens IgG testing",cat:"allergy",topic:"Food allergy in adults and older children",src:"NICE CG116 · BSACI",url:"https://www.nice.org.uk/guidance/cg116",lesson:"../allergy/food-allergy.html",steps:[
+  "Take an allergy-focused history",
+  "IgE (fast) or non-IgE (delayed)?",
+  "Test only the suspected food (SPT or sIgE)",
+  "Avoid, read labels, written plan",
+  "Refer systemic reactions and diagnostic doubt"]},
+ {id:"algdrug",kw:"drug allergy CG183 penicillin allergy label de-labelling Stevens-Johnson TEN DRESS HLA-B*1502 carbamazepine abacavir HLA-B*5701 cephalosporin",cat:"allergy",topic:"Drug allergy and penicillin labels",src:"NICE CG183",url:"https://www.nice.org.uk/guidance/cg183",lesson:"../allergy/drug-allergy.html",steps:[
+  "Allergy or side effect?",
+  "Record drug, reaction, date and certainty",
+  "Severe skin reaction: stop and admit",
+  "Choose a safe alternative",
+  "Refer when the label limits care"]},
+ {id:"algrhin",kw:"allergic rhinitis hay fever conjunctivitis nasal steroid fluticasone mometasone azelastine Dymista Kenalog depot decongestant xylometazoline montelukast immunotherapy",cat:"allergy",topic:"Allergic rhinitis and conjunctivitis",src:"NICE CKS · BSACI",url:"https://cks.nice.org.uk/topics/allergic-rhinitis/",lesson:"../allergy/allergic-rhinitis.html",steps:[
+  "Seasonal or perennial? Any red flags?",
+  "Mild: antihistamine",
+  "Moderate–severe: regular nasal steroid",
+  "Still poor: azelastine–fluticasone",
+  "Refer severe or unilateral"]},
+ {id:"algven",kw:"insect sting wasp bee venom large local reaction systemic reaction venom immunotherapy TA246 latex allergy type I type IV banana kiwi avocado",cat:"allergy",topic:"Insect venom and latex allergy",src:"NICE TA246 · BSACI",url:"https://www.nice.org.uk/guidance/ta246",lesson:"../allergy/venom-latex.html",steps:[
+  "Normal, large local or systemic?",
+  "Large local: antihistamine and cold",
+  "Systemic: auto-injectors and refer",
+  "Venom immunotherapy (3–5 years)",
+  "Latex: type I vs type IV"]},
+ {id:"algtest",kw:"allergy testing skin prick test specific IgE RAST patch test tryptase component testing Ara h 2 Ara h 8 total IgE IgG food test sensitisation",cat:"allergy",topic:"Allergy tests",src:"NICE CG116 · CG183 · BSACI",url:"https://www.nice.org.uk/guidance/cg116",lesson:"../allergy/allergy-tests.html",steps:[
+  "Start from the history",
+  "IgE-mediated: SPT or specific IgE",
+  "Delayed contact: patch test",
+  "Suspected anaphylaxis: tryptase",
+  "Never IgG or total IgE as a screen"]},
+ {id:"algimmune",kw:"immunodeficiency recurrent infections immunoglobulins IgA deficiency CVID XLA SCID complement deficiency neisseria protein electrophoresis HIV test rituximab",cat:"allergy",topic:"Recognising immunodeficiency",src:"UKPIN · RCPath",url:"https://cks.nice.org.uk/topics/hiv-infection-and-aids/",lesson:"../allergy/immunodeficiency.html",steps:[
+  "Too many, too severe, too unusual infections",
+  "FBC, immunoglobulins, SPEP, HIV test",
+  "Look for secondary causes first",
+  "Match the infection pattern",
+  "Refer to clinical immunology"]},
+ {id:"algspleen",kw:"asplenia splenectomy hyposplenism sickle cell penicillin V prophylaxis pneumococcal MenB MenACWY live vaccines immunosuppression Green Book steroid threshold chickenpox exposure aciclovir steroid emergency card",cat:"allergy",topic:"Asplenia and immunosuppression",src:"UKHSA Green Book ch 6–7",url:"https://www.gov.uk/government/publications/immunisation-of-individuals-with-underlying-medical-conditions-the-green-book-chapter-7",lesson:"../allergy/asplenia-immunosuppression.html",steps:[
+  "Identify asplenia or immunosuppression",
+  "Asplenia: vaccines and daily penicillin V",
+  "Standby antibiotics, alert card, travel and bite advice",
+  "No live vaccines when immunosuppressed",
+  "Chickenpox contact: VZV IgG, antivirals day 7–14"]},
+ {id:"algabs",kw:"autoantibodies ANA dsDNA anti-histone Ro La centromere Scl-70 Jo-1 rheumatoid factor anti-CCP ANCA GBM tTG AMA smooth muscle TPO TRAb intrinsic factor AChR antiphospholipid complement",cat:"allergy",topic:"Autoantibodies and immunology results",src:"NICE CKS · NG100 · NG20",url:"https://www.nice.org.uk/guidance/ng100",lesson:"../allergy/autoantibodies.html",steps:[
+  "Test only when there are symptoms",
+  "Match the antibody to the disease",
+  "Low-titre ANA alone: reassure",
+  "Coeliac: tTG IgA + total IgA; APS: twice 12 weeks apart",
+  "ANCA or anti-GBM with renal signs: same day"]}
 ];

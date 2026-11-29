@@ -9,8 +9,8 @@ const vm=require('vm'),c={window:{}};vm.createContext(c);vm.runInContext(require
 const o={};for(const k in c.CASES){const x=c.CASES[k];o[k]={topic:x.topic,title:x.title,cat:x.cat,take:(x.take||[]).join(' ')}}console.log(JSON.stringify(o))"""]))
 STOP = set("and or the of in a an to for with without including incl from at on by as is are be its it their your vs not when which what how who this that into than more less over under after before during adults adult people patients patient care common management diagnosis treatment primary problems problem disease disorders disorder conditions condition presentations prescribing drug drugs red flags suspected signs acute health young life including living beyond gathering information interpreting long-term term side effects consultations behaviour beliefs illness".split())
 CAT = {"cardiology": ["cardiology"], "prescribing": ["prescribing", "calculations"], "children": ["children"], "older": ["older"],
-       "dermatology": ["dermatology"], "population": ["population"], "endocrine": ["longterm"], "respiratory": ["longterm"], "renal": ["longterm"],
-       "haem": ["longterm"], "msk": ["longterm"], "gi": ["longterm"], "mental": ["consulting", "equality"], "womens": [], "eyes": [], "infection": [], "urgent": [], "neurology": ["older"]}
+       "dermatology": ["dermatology", "allergy"], "population": ["population"], "endocrine": ["longterm"], "respiratory": ["longterm"], "renal": ["longterm"],
+       "haem": ["longterm"], "msk": ["longterm"], "gi": ["longterm"], "mental": ["consulting", "equality"], "womens": [], "eyes": [], "infection": ["allergy"], "urgent": [], "neurology": ["older"]}
 SYN = {"af": "atrial fibrillation", "acs": "coronary syndrome myocardial infarction", "doac": "anticoagulation", "copd": "copd chronic obstructive",
        "uti": "urinary tract infection", "ckd": "chronic kidney", "aki": "kidney injury", "ibd": "inflammatory bowel", "pmr": "polymyalgia", "gca": "giant cell arteritis",
        "hrt": "menopause hrt", "tia": "tia stroke", "dkа": "dka", "lfts": "liver", "lft": "liver", "tft": "thyroid", "nai": "safeguarding injury"}

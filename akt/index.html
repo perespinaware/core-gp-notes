@@ -184,7 +184,7 @@ async function buildBank(){const live=[];(typeof CATS!=="undefined"?CATS:[]).for
  if(typeof CASES!=="undefined")Object.entries(CASES).forEach(([k,c])=>{let t=TOPICS.find(x=>x.name===c.topic);if(!t){t={key:"case/"+k,name:c.topic,cat:c.cat,link:c.lesson||null,qs:[]};TOPICS.push(t)}t.caseId=k;
   c.steps.forEach((q,i)=>t.qs.push({id:`case-${k}#${i}`,s:q.solo||q.s,o:q.o,a:q.a,e:q.e}))});
  TOPICS.push({key:"calc",name:"Calculations (new numbers every time)",cat:"calc",link:null,gen:true,qs:Object.keys(GEN).map(k=>({id:"gen-"+k,gen:k}))});
- const order=["cardiology","dermatology","statistics","admin","prescribing","calculations","consulting","equality","evidence","quality","leadership","population","children","longterm","older","mybank","calc"];TOPICS.sort((a,b)=>order.indexOf(a.cat)-order.indexOf(b.cat));
+ const order=["cardiology","dermatology","statistics","admin","prescribing","calculations","consulting","equality","evidence","quality","leadership","population","children","longterm","older","allergy","mybank","calc"];TOPICS.sort((a,b)=>order.indexOf(a.cat)-order.indexOf(b.cat));
  BANK=TOPICS.flatMap(t=>t.qs.map(q=>Object.assign(q,{topic:t.name,cat:t.cat,link:t.link})))}
 const real=q=>q.gen?Object.assign({},q,GEN[q.gen]()):q;
 
@@ -197,7 +197,7 @@ function mistakes(d){const last={};d.log.forEach(x=>{if(x.id)last[x.id]=x.ok});r
 let selTopics=new Set();
 const TV_KEY="rtg-akt-view";let TV={area:"all",status:"all",sort:"yield",q:""},tShown=12;try{TV=Object.assign(TV,JSON.parse(localStorage.getItem(TV_KEY))||{});TV.q=""}catch(e){}
 function topicSection(ts){
- const AREA={cardiology:"Cardiology",dermatology:"Dermatology",statistics:"Statistics",admin:"Admin",prescribing:"Prescribing",mybank:"My bank",calc:"Calculations"};
+ const AREA={cardiology:"Cardiology",dermatology:"Dermatology",statistics:"Statistics",admin:"Admin",prescribing:"Prescribing",allergy:"Allergy",mybank:"My bank",calc:"Calculations"};
  const yieldOf=t=>{try{if(t.cat==="calc")return 5;const cat=(CATS||[]).find(x=>x.id===t.cat);const f=(t.link||"").split("/").pop();const l=cat&&cat.lessons.find(x=>x[2]===f||x[0]===t.name);return l&&l[3]||0}catch(e){return 0}};
  const items=TOPICS.map((t,i)=>({t,i,s:ts[t.name],y:yieldOf(t)})).filter(({t})=>t.gen?(SET.src==="all"||SET.src==="site")&&calcOn():t.qs.some(inSrc));
  const areas=[...new Set(items.map(x=>x.t.cat))];

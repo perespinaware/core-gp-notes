@@ -130,6 +130,16 @@ const AKT_AREAS=[
   ["ol-cont","Continence in older people",2,{notes:1,lesson:1,case:"opcontinence"}],
   ["ol-vacc","Vaccines for older adults",2,{notes:1,lesson:1,case:"opvacc"}],
   ["ol-safe","Elder abuse and adult safeguarding",1,{notes:1,lesson:1,case:"opsafeguard"}]]},
+ {area:"Allergy and clinical immunology",domain:"Clinical",flag:"Not flagged on its own; anaphylaxis sits with urgent care and immunology results with data interpretation",topics:[
+  ["al-anaph","Anaphylaxis: adrenaline doses and aftercare",1,{notes:1,lesson:1,case:"alganaph"}],
+  ["al-urt","Urticaria and angioedema (including ACE inhibitor and hereditary)",2,{notes:1,lesson:1,case:"algurt"}],
+  ["al-drug","Drug allergy and penicillin labels",2,{notes:1,lesson:1,case:"algdrug"}],
+  ["al-food","Food allergy and allergy tests",2,{notes:1,lesson:1,case:"algfood"}],
+  ["al-rhin","Allergic rhinitis and conjunctivitis",2,{notes:1,lesson:1,case:"algrhin"}],
+  ["al-spleen","Asplenia, immunosuppression and live vaccines",2,{notes:1,lesson:1,case:"algspleen"}],
+  ["al-abs","Autoantibodies and immunology results",2,{notes:1,lesson:1,case:"algabs"}],
+  ["al-imm","Recognising immunodeficiency",3,{notes:1,lesson:1,case:"algimmune"}],
+  ["al-venom","Insect venom and latex allergy",3,{notes:1,lesson:1,case:"algven"}]]},
  {area:"Gastroenterology and liver",domain:"Clinical",flag:"Flagged in 3 sittings",topics:[
   ["gi-ibs","IBS and inflammatory bowel disease",1,{}],
   ["gi-cancer","GI cancer referral and FIT",1,{}],
