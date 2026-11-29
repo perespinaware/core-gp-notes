@@ -24,7 +24,7 @@ window.RTG_STUDIED={is,info,all,mark:(n,via)=>set(n,true,via),unmark:n=>set(n,fa
 /* ---- on an interactive lesson page: a Studied toggle, and auto-mark when the lesson is finished ---- */
 function lesson(){const stage=document.getElementById("stage"),h1=document.querySelector("h1");if(!stage||!h1||!document.getElementById("rail"))return;
  const name=norm(h1.textContent);
- const css=document.createElement("style");css.textContent=`.stdy{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line,#ccd);background:var(--card,#fff);color:var(--ink,#123);border-radius:999px;padding:6px 14px;cursor:pointer;margin:0 0 12px;display:inline-flex;gap:6px;align-items:center}
+ const css=document.createElement("style");css.textContent=`.stdy{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line,#ccd);background:var(--card,var(--stage,#fff));color:var(--ink,#123);border-radius:999px;padding:6px 14px;cursor:pointer;margin:0 0 12px;display:inline-flex;gap:6px;align-items:center}
 .stdy.on{background:#0b8577;border-color:#0b8577;color:#fff}.stdy small{font-weight:400;opacity:.8}`;document.head.appendChild(css);
  const b=document.createElement("button");b.className="stdy";b.type="button";
  const draw=()=>{const s=info(name);b.classList.toggle("on",!!s);b.setAttribute("aria-pressed",!!s);
