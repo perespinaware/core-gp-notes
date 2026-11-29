@@ -117,6 +117,7 @@ kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bot
 <div id="app"><p>Loading your questions…</p></div>
 </div>
 <script src="../lessons.js"></script>
+<script src="/domains.js"></script>
 <script src="bank-static.js"></script>
 <script src="bank-derm.js"></script>
 <script src="cases.js"></script>
@@ -239,8 +240,11 @@ function topicSection(ts){
 /* ---- AKT domains: 80% clinical medicine, 10% evidence-based practice, 10% organisation and management ---- */
 const DOMS=[["clin","Clinical medicine",.8],["ebp","Evidence-based practice",.1],["org","Organisation and management",.1]];
 const CALC_EBP=["The 2×2 table","Likelihood ratios and post-test probability","Risk and treatment effect","Distributions and data"];
-const domainOf=q=>{if(q.cat==="statistics"||(q.cat==="calculations"&&CALC_EBP.includes(q.topic)))return "ebp";if(q.cat==="calc")return CALC_EBP.includes(GEN_T[q.gen])?"ebp":"clin";if(q.cat==="admin")return "org";
- if(q.cat==="mybank"||q.stars){const a=String(q.area||"");if(/evidence|statist|research|apprais|epidem/i.test(a))return "ebp";if(/organis|organiz|manage|admin|ethic|law|legal|contract|governance|leadership|safeguard/i.test(a))return "org"}return "clin"};
+const domainOf=q=>{if(q.cat==="calc")return CALC_EBP.includes(GEN_T[q.gen])?"ebp":"clin";
+ if(q.cat==="mybank"||q.stars){const a=String(q.area||"");if(/evidence|statist|research|apprais|epidem/i.test(a))return "ebp";if(/organis|organiz|manage|admin|ethic|law|legal|contract|governance|leadership|safeguard/i.test(a))return "org";return "clin"}
+ if(q.cat==="calculations"&&CALC_EBP.includes(q.topic))return "ebp";
+ const byPath=window.RTG_DOMAIN_PATH&&q.link?RTG_DOMAIN_PATH(q.link):null;if(byPath)return byPath;
+ return window.RTG_DOMAIN?RTG_DOMAIN(q.cat,""):(q.cat==="statistics"?"ebp":q.cat==="admin"?"org":"clin")};
 function mockPick(n,pool){const by={clin:[],ebp:[],org:[]};shuffle(pool.slice()).forEach(q=>by[domainOf(q)].push(q));
  const want={clin:Math.round(n*.8),ebp:Math.round(n*.1)};want.org=n-want.clin-want.ebp;
  const take={};let short=0;DOMS.forEach(([k])=>{take[k]=by[k].slice(0,want[k]);short+=want[k]-take[k].length});
@@ -263,10 +267,10 @@ function orderPool(pool,d,now,w){const due=pool.filter(q=>d.q[q.id]&&d.q[q.id].d
 function pickSource(s){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
  const o=orderPool(bankPool(s),d,now,w);return [...o.due,...o.fresh,...o.later].slice(0,DSIZE).map(q=>q.id)}
 function dailyPlan(){const d=load();let p=d.daily;
- if(!p||p.date!==todayKey()||!p.v3){const g=pickDaily(DSIZE*DGUIDE,true).map(q=>q.id),S=[];for(let i=0;i<DGUIDE;i++)S.push({src:"guide",ids:g.slice(i*DSIZE,(i+1)*DSIZE)});
+ if(!p||p.date!==todayKey()||!p.v4){const g=pickDaily(DSIZE*DGUIDE,true).map(q=>q.id),S=[];for(let i=0;i<DGUIDE;i++)S.push({src:"guide",ids:g.slice(i*DSIZE,(i+1)*DSIZE)});
   const keep=p&&p.date===todayKey()?p.done.slice(0,DGUIDE).filter(Boolean).length:0;
   if(hasBank(5))S.push({src:"A",ids:[]});if(hasBank(3))S.push({src:"B",ids:[]});
-  p={date:todayKey(),v2:1,v3:1,sessions:S,ids:g,done:S.map((x,i)=>i<Math.min(keep,DGUIDE))};d.daily=p;save(d)}return p}
+  p={date:todayKey(),v2:1,v3:1,v4:1,sessions:S,ids:g,done:S.map((x,i)=>i<Math.min(keep,DGUIDE))};d.daily=p;save(d)}return p}
 const sessLabel=(p,k)=>{const s=p.sessions[k];return s.src==="guide"?"guide questions":"My bank · Source "+s.src+" (Sure points)"};
 const byIdQ=id=>BANK.find(q=>q.id===id)||(/^gen-/.test(id)?TOPICS.find(t=>t.gen).qs.find(q=>q.id===id):null);
 function dailyNext(){const p=dailyPlan();const k=p.done.indexOf(false);return k<0?null:k}
@@ -310,7 +314,21 @@ function home(){stopTimers();document.onkeydown=null;const d=load(),ts=topicStat
  if(document.getElementById("tsec"))topicSection(ts);
  document.querySelectorAll("[data-mark]").forEach(b=>b.onclick=()=>{STU.mark(b.dataset.mark,"manual");home()});
  $("reset").onclick=e=>{e.preventDefault();if(confirm("Reset all your AKT progress in this browser?")){try{localStorage.removeItem(KEY)}catch(x){}home()}}}
-function pickDaily(n,guide){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
+/* Guide sessions follow the AKT split: of every 20, 16 clinical, 2 statistics/evidence and 2 admin/management.
+   Sessions 1 and 3 carry the statistics question, 2 and 4 the admin one. Shortfalls are filled from the other parts. */
+function pickDaily(n,guide){if(guide&&n===DSIZE*DGUIDE)return pickRatio();return pickDaily0(n,guide)}
+function pickRatio(){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
+ const pool=BANK.filter(q=>!q.gen&&guideQ(q)),by={clin:[],ebp:[],org:[]};pool.forEach(q=>by[domainOf(q)].push(q));
+ const ord=a=>{const o=orderPool(a,d,now,w);return [...o.due,...o.fresh,...o.later]};
+ const C=ord(by.clin),E=ord(by.ebp),O=ord(by.org);if(calcOn()){const g1=rndGen(),g2=rndGen();if(g1)(CALC_EBP.includes(GEN_T[g1.gen])?E:C).splice(1,0,g1);if(g2)(CALC_EBP.includes(GEN_T[g2.gen])?E:C).splice(4,0,g2)}
+ const take=(a,used)=>{while(a.length){const q=a.shift();if(!used.has(q.id)){used.add(q.id);return q}}return null};
+ const used=new Set(),out=[];
+ for(let s=0;s<DGUIDE;s++){const side=s%2===0?E:O,other=s%2===0?O:E,sess=[];
+  for(let k=0;k<DSIZE-1;k++){const q=take(C,used)||take(side,used)||take(other,used);if(q)sess.push(q)}
+  const x=take(side,used)||take(other,used)||take(C,used);if(x)sess.splice(Math.floor(Math.random()*(sess.length+1)),0,x);
+  out.push(...sess)}
+ return out}
+function pickDaily0(n,guide){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
  const pool=BANK.filter(q=>!q.gen&&(guide?guideQ(q):inSrc(q)));const due=pool.filter(q=>d.q[q.id]&&d.q[q.id].due<=now).sort((a,b)=>w(a)-w(b));
  const fresh=shuffle(pool.filter(q=>!d.q[q.id])).sort((a,b)=>w(a)-w(b));const later=pool.filter(q=>d.q[q.id]&&d.q[q.id].due>now).sort((a,b)=>d.q[a.id].due-d.q[b.id].due);
  const out=[...due,...fresh.slice(0,Math.max(0,n-due.length-(calcOn()&&(guide||SET.src==="all"||SET.src==="site")?2:0))),...later];if((guide||SET.src==="all"||SET.src==="site")&&calcOn()){out.splice(Math.min(out.length,7),0,rndGen());out.splice(Math.min(out.length,15),0,rndGen())}

@@ -179,7 +179,11 @@ const GUIDE_TOPICS={4:["Safe prescribing and controlled drugs","Interactions and
  29:["Venous thromboembolism: DVT and PE"],32:["Acute coronary syndrome and myocardial infarction","Cardiac arrest and CPR","Syncope and collapse","Venous thromboembolism: DVT and PE","Clinical scores and risk tools","Drug doses and volumes"],6:["Dates and intervals"],10:["Opioid and steroid conversions"],22:["Dates and intervals"],23:["Clinical scores and risk tools"],28:["Kidney numbers"],31:["Lifestyle numbers"]};
 const CAT_GUIDE={cardiology:12,dermatology:13,statistics:3,admin:5,prescribing:4,consulting:1,equality:2,evidence:3,quality:4,leadership:5,population:6,children:7,longterm:8,older:9};
 /* Which lesson pages and practice topics count for each statistics/admin stream topic. Topics with no lesson yet use the study timer. */
-const STREAM_MAP={
+const STREAM_MAP={"Patient decision aids and risk charts":{"pages":["/consulting/communicating-risk.html","/calculations/risk-treatment-effect.html"],"themes":["Communicating risk","Risk and treatment effect"]},
+"Evidence-based prescribing and antibiotic use ★":{"pages":["/prescribing/antimicrobial-stewardship.html","/evidence/evidence-based-practice.html"],"themes":["Antimicrobial stewardship","Evidence-based practice: asking and finding answers"]},
+"Mixed data interpretation":{"pages":["/statistics/charts-practice-data.html","/statistics/effect-measures-survival.html"],"themes":["Reading charts and practice data","Measures of effect and survival analysis"]},
+"Prescribing law, controlled drugs and DMARD script format ★★":{"pages":["/prescribing/safe-prescribing-controlled-drugs.html"],"themes":["Safe prescribing and controlled drugs"]},
+
  "Sensitivity and specificity":{pages:["/statistics/sensitivity-specificity.html","/calculations/two-by-two-table.html"],themes:["Sensitivity and specificity","The 2×2 table"]},
  "Positive and negative predictive values":{pages:["/statistics/predictive-values.html","/calculations/two-by-two-table.html"],themes:["Positive and negative predictive value","The 2×2 table"]},
  "Absolute risk reduction, RRR, NNT and NNH":{pages:["/calculations/risk-treatment-effect.html"],themes:["Risk and treatment effect","Calculations (new numbers every time)"]},

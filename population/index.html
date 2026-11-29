@@ -40,6 +40,7 @@ main{padding-top:14px}
 .lp-more{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap;font-size:13px;color:var(--mut)}
 .lp-more button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 16px;cursor:pointer}
 .lp-empty{text-align:center;color:var(--mut);padding:24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.dm{font-size:11.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:1px 8px;border:1px solid;margin-right:2px}.dm-ebp{color:#1f6fb2;border-color:#1f6fb2}.dm-org{color:#9a5b00;border-color:#9a5b00}
 </style>
 </head>
 <body data-cat="population">
@@ -57,6 +58,7 @@ main{padding-top:14px}
 <p class="note">★★★★★ = most often tested. Tap a topic to open its lesson; tap <b>Mark studied</b> to add it to practice, cases, Retention and Mistakes. For exam revision only, based on NICE and other UK guidance at the time of writing. Not clinical advice.</p>
 </div></main>
 <script src="../lessons.js"></script>
+<script src="/domains.js"></script>
 <script src="/studied.js"></script>
 <script>
 {
@@ -83,7 +85,7 @@ function draw(){const q=V.q.trim().toLowerCase();
  $("list").innerHTML=!X.length?`<div class="lp-empty">${V.f==="todo"&&!q?"Every topic here is studied. Well done.":"No topics match."}</div>`:
  `<div class="lp-grid">${vis.map(x=>{const s=isS(x.name),inf=s&&STU.info(x.name);return `<div class="lp-it${s?" done":""}"><i></i>
   ${x.file?`<a class="ov" href="${esc(x.file)}" aria-label="Open the lesson: ${esc(x.name)}"></a>`:""}
-  <div class="t"><b title="${esc(x.name)}">${esc(x.name)}</b><div class="s"><span class="n">${String(x.i+1).padStart(2,"0")}</span>${x.y?`<span class="yl" aria-label="AKT relevance ${x.y} of 5">${"★".repeat(x.y)}<i>${"☆".repeat(5-x.y)}</i></span>`:""}<em>${esc(x.src)}</em></div></div>
+  <div class="t"><b title="${esc(x.name)}">${esc(x.name)}</b><div class="s"><span class="n">${String(x.i+1).padStart(2,"0")}</span>${(()=>{const d=window.RTG_DOMAIN?RTG_DOMAIN(c.id,x.file):"clin";return d==="clin"?"":`<span class="dm dm-${d}" title="${RTG_DOMAIN_LONG[d]}">${RTG_DOMAIN_NAME[d]}</span>`})()}${x.y?`<span class="yl" aria-label="AKT relevance ${x.y} of 5">${"★".repeat(x.y)}<i>${"☆".repeat(5-x.y)}</i></span>`:""}<em>${esc(x.src)}</em></div></div>
   ${x.file?`<button class="lp-sb${s?" on":""}" data-s="${esc(x.name)}" aria-pressed="${s}" title="${s?`Studied ${new Date(inf.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}. Tap to undo.`:"Add to practice, cases, Retention and Mistakes"}">${s?"✓ Studied":"Mark studied"}</button>`:`<span class="lp-soon">Coming soon</span>`}</div>`}).join("")}</div>
   <div class="lp-more"><span>Showing ${vis.length} of ${X.length}</span>${X.length>shown?`<button id="mo">Show ${Math.min(PAGE,X.length-shown)} more</button>`:""}</div>`;
  if($("mo"))$("mo").onclick=()=>{shown+=PAGE;draw()};

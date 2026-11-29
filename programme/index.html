@@ -190,6 +190,7 @@ function weekView(n){const i=info(n),w=W(n),q=qs(n),cw=curWeek();
   <h3>Weekly streams (1 hour each)</h3>
   ${[["stats","Statistics",st],["admin","Admin",ad]].map(([k,l,x])=>{if(!x)return `<div class="meas"><span>${l}: all done</span></div>`;const r=stStat(k,x[0]),m=STREAM_MAP[x[0]];
    return `<div class="meas"><span>${l}: ${esc(x[0])}</span>${statusTag(r.v)}<div class="note">${r.why?esc(r.why)+" · ":""}${m&&m.pages.length?`<a href="..${m.pages[0]}">open the lesson</a> · `:""}${m&&m.themes.length?`<a href="../akt/">questions in AKT practice</a> · `:""}<a href="#" data-tm="${k}:${esc(x[0])}">time it with the study timer</a></div></div>`}).join("")}
+  <p class="note">Not sure which guide a topic belongs to? The <a href="../exam-map/">Exam map</a> sorts every topic into clinical, statistics and admin.</p>
   <p class="note">A stream topic is done after 45 minutes on it plus 5+ questions at 70% (where questions exist), or 10+ questions at 70%.</p>
   <label class="note" for="wnotes">Notes</label><textarea id="wnotes">${esc(w.notes||"")}</textarea>
   <div class="row" style="margin-top:10px"><a class="btn" href="../akt/">Practise in AKT practice</a><a class="btn ghost" href="../blueprint/">Blueprint</a></div>
