@@ -35,19 +35,19 @@ const AKT_AREAS=[
  {area:"Children and young people",domain:"Clinical",flag:"Flagged in 9 sittings; in 3 of AKTs 57–60 (acute illness, safeguarding, joints, cancer, urology)",topics:[
   ["ch-fever","Acute illness and fever in children (traffic light)",1,{notes:1,lesson:1,case:"cfever"}],
   ["ch-safe","Safeguarding and non-accidental injury",1,{notes:1,lesson:1,bank:["Safeguarding children and adults"],case:"asafe"}],
-  ["ch-dev","Developmental milestones and faltering growth",1,{notes:1,lesson:1,case:"cgrowth"}],
+  ["ch-dev","Developmental milestones and faltering growth",1,{notes:1,lesson:1,case:"cdev"}],
   ["ch-cancer","Childhood cancer red flags",1,{notes:1,lesson:1,case:"cflags"}],
   ["ch-joint","Limp and joint problems in children",1,{notes:1,lesson:1,case:"climp"}],
-  ["ch-uro","Paediatric urology: UTI, testes, enuresis",1,{notes:1,lesson:1,case:"cinfect"}],
+  ["ch-uro","Paediatric urology: UTI, testes, enuresis",1,{notes:1,lesson:1,case:"cgenital"}],
   ["ch-consent","Consent and capacity in young people (Gillick, Fraser)",1,{notes:1,lesson:1,bank:["Consent and capacity"],case:"consent"}],
   ["ch-imm","Immunisation: indications, contraindications, PGDs",1,{notes:1,lesson:1,case:"pchildimm"}],
   ["ch-neo","Neonatal problems: jaundice, feeding, rashes",2,{notes:1,lesson:1,case:"cnewborn"}]]},
  {area:"Neurology",domain:"Clinical",flag:"Most persistent weak area: flagged in 7 sittings and in every report from AKT 55 to 58, again in AKT 60",topics:[
   ["ne-headache","Headache and migraine",1,{}],
   ["ne-cranial","Cranial nerve lesions and facial palsy",1,{}],
-  ["ne-gait","Gait disturbance and Parkinson's disease",1,{}],
+  ["ne-gait","Gait disturbance and Parkinson's disease",1,{notes:1,lesson:1,case:"ltneuro"}],
   ["ne-stroke","Stroke and TIA",1,{notes:1,lesson:1,bank:["TIA and stroke recognition"],case:"tia"}],
-  ["ne-epilepsy","Epilepsy and first seizure",1,{notes:1,lesson:1,case:"ltneuro"}],
+  ["ne-epilepsy","Epilepsy and first seizure",1,{notes:1,lesson:1,case:"ltepil"}],
   ["ne-rare","Rare but important: MS, MND, myasthenia, cord compression",1,{}],
   ["ne-neuro","Peripheral neuropathy and medically unexplained symptoms",2,{}]]},
  {area:"Cardiovascular health",domain:"Clinical",flag:"Flagged in 4 sittings (BP, ECG interpretation)",topics:[
@@ -75,7 +75,7 @@ const AKT_AREAS=[
   ["cv-angina","Stable angina",1,{notes:1,lesson:1,bank:["Stable angina"],case:"angina"}],
   ["cv-veins","Varicose veins and venous leg ulcers",2,{notes:1,lesson:1,bank:["Varicose veins and venous leg ulcers"],case:"veins"}]]},
  {area:"Respiratory health",domain:"Clinical",flag:"Flagged in 5 sittings; diagnosis and management in AKT 60",topics:[
-  ["re-asthma","Asthma in adults and children",1,{}],
+  ["re-asthma","Asthma in adults and children",1,{notes:1,lesson:1,case:"ltasthma"}],
   ["re-copd","COPD",1,{notes:1,lesson:1,case:"ltcopd"}],
   ["re-spiro","Spirometry and peak flow interpretation",1,{}],
   ["re-lrti","Chest infections and pneumonia (CRB-65)",2,{}],
@@ -119,7 +119,7 @@ const AKT_AREAS=[
   ["mh-psych","Psychosis, bipolar, lithium and antipsychotics",1,{}],
   ["mh-alcohol","Alcohol and substance misuse",1,{}],
   ["mh-dementia","Dementia and delirium",1,{}],
-  ["mh-ed","Eating disorders",2,{}],
+  ["mh-ed","Eating disorders",2,{notes:1,lesson:1,case:"cypmh"}],
   ["mh-nd","ADHD, autism and learning disability",2,{notes:1,lesson:1,case:"eld"}]]},
  {area:"Older adults and end of life",domain:"Clinical",flag:"Palliative symptom control flagged in AKT 58 and 3 sittings over 5 years",topics:[
   ["ol-pall","Palliative symptom control",1,{notes:1,lesson:1,case:"ltpall"}],
@@ -130,7 +130,7 @@ const AKT_AREAS=[
   ["gi-cancer","GI cancer referral and FIT",1,{}],
   ["gi-dys","Dyspepsia, GORD and H. pylori",2,{}],
   ["gi-liver","Abnormal LFTs and liver disease",2,{}],
-  ["gi-coeliac","Coeliac disease",2,{}],
+  ["gi-coeliac","Coeliac disease",2,{notes:1,lesson:1,case:"cgrowth"}],
   ["gi-peri","Colorectal and perianal conditions",2,{}]]},
  {area:"Kidney, urology and men's health",domain:"Clinical",flag:"Flagged in 2 sittings (cancer, prostate drugs)",topics:[
   ["ku-ckd","CKD, AKI and nephrotoxic drugs",1,{notes:1,lesson:1,bank:["Kidney numbers","Renal, hepatic impairment and older people"],case:"calckidney"}],
@@ -139,9 +139,9 @@ const AKT_AREAS=[
   ["ku-haem","Haematuria and urological cancers",2,{}]]},
  {area:"Musculoskeletal health",domain:"Clinical",flag:"Flagged in 2 sittings; DMARD monitoring flagged under prescribing",topics:[
   ["ms-back","Back pain and red flags",1,{}],
-  ["ms-ra","Inflammatory arthritis",1,{notes:1,lesson:1,case:"ltarth"}],
-  ["ms-pmr","Polymyalgia and giant cell arteritis",1,{notes:1,lesson:1,case:"ltarth"}],
-  ["ms-gout","Gout and osteoarthritis",2,{notes:1,lesson:1,case:"ltarth"}],
+  ["ms-ra","Inflammatory arthritis",1,{notes:1,lesson:1,case:"ltra"}],
+  ["ms-pmr","Polymyalgia and giant cell arteritis",1,{notes:1,lesson:1,case:"ltpmr"}],
+  ["ms-gout","Gout and osteoarthritis",2,{notes:1,lesson:1,case:"ltgout"}],
   ["ms-joint","Shoulder, knee and hip problems",2,{}]]},
  {area:"Eyes and ENT",domain:"Clinical",flag:"Eyes flagged in AKT 58 (diagnosis) and AKT 57 (eye signs); hearing loss flagged",topics:[
   ["ey-red","Red eye",1,{}],

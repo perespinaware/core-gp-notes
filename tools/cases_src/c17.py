@@ -72,7 +72,7 @@ C.append(case("ltthyroid", "Thyroid disease and adrenal insufficiency", K, "Tire
     "Sick day rule 1.", ["Crisis risk.", "Crisis risk.", "Undertreats.", "Wrong."], "Steroids?")],
  L + "thyroid-adrenal.html", ["Increase in pregnancy", "Separate iron", "Double steroids"], mins=3))
 
-C.append(case("ltbone", "Osteoporosis, fragility fractures and falls", K, "After the wrist fracture",
+C.append(case("ltbone", "Osteoporosis and fragility fractures", K, "After the wrist fracture",
  "Follow-up", "Patient: “I just tripped on the step. The fracture clinic said see you about my bones.”",
  [G("Age", "71, woman.", 1, "Assess"), G("Fracture", "Distal radius, fall from standing.", 1, "Fragility"),
   G("Falls", "Two falls this year.", 1, "Falls assessment"), G("Medicines", "Zopiclone, doxazosin.", 1, "Falls risk"),
@@ -83,9 +83,9 @@ C.append(case("ltbone", "Osteoporosis, fragility fractures and falls", K, "After
     "Reduces osteonecrosis of the jaw risk.", ["Risk.", "Wrong.", "Not needed.", "Not automatically."], "Before starting?"),
   q("What will most reduce her falls?", "Strength and balance exercise plus a review of zopiclone and doxazosin", ["Vitamin D alone", "Walking stick", "Bed rails", "Calcium"],
     "NICE NG249 multifactorial approach.", ["Not alone.", "Not alone.", "Not this.", "No."], "Falls?")],
- L + "osteoporosis-falls.html", ["Fragility fracture: treat", "Dental check", "Strength and balance"], mins=3))
+ L + "osteoporosis.html", ["Fragility fracture: treat", "Dental check", "Strength and balance"], mins=3))
 
-C.append(case("ltarth", "Arthritis: rheumatoid, gout, osteoarthritis, PMR and GCA", K, "The new headache",
+C.append(case("ltpmr", "Polymyalgia rheumatica and giant cell arteritis", K, "The new headache",
  "Urgent appointment", "Patient: “I've had a headache on one side for a week and it hurts to chew.”",
  [G("Age", "73.", 1, "Over 50"), G("Scalp", "Tender over the temple.", 1, "GCA"),
   G("Jaw", "Pain when chewing.", 1, "Jaw claudication"), G("Vision", "Brief blurring yesterday.", 1, "Emergency"),
@@ -96,9 +96,9 @@ C.append(case("ltarth", "Arthritis: rheumatoid, gout, osteoarthritis, PMR and GC
     "Risk of permanent blindness.", ["Too low.", "Too slow.", "Too slow.", "Wrong."], "Action?"),
   q("When should the temporal artery biopsy or ultrasound happen relative to steroids?", "Steroids first; tests soon after", ["Biopsy before any steroid", "Only if steroids fail", "Never", "After 6 months"],
     "Never delay treatment for tests.", ["Dangerous.", "Wrong.", "Wrong.", "Too late."], "Timing?")],
- L + "arthritis.html", ["GCA features", "Same day", "Steroids before biopsy"], mins=3))
+ L + "pmr-gca.html", ["GCA features", "Same day", "Steroids before biopsy"], mins=3))
 
-C.append(case("ltneuro", "Neurological conditions: epilepsy, Parkinson's, MS and MND", K, "The tremor and the pill",
+C.append(case("ltneuro", "Parkinson's disease, multiple sclerosis and motor neurone disease", K, "The tremor and the pill",
  "Two patients, one clinic", "Nurse: “Can you check two medication questions?”",
  [G("Patient A", "Woman, 26, on carbamazepine, wants contraception.", 1, "Enzyme inducer"), G("Patient B", "Man, 70, new resting tremor, slow.", 1, "Parkinson's"),
   G("Patient B nausea", "Offered metoclopramide by A&E.", 1, "Avoid"), G("Patient A plans", "Pregnancy in 2 years.", 1, "Folic acid 5 mg"),
@@ -109,7 +109,7 @@ C.append(case("ltneuro", "Neurological conditions: epilepsy, Parkinson's, MS and
     "NICE NG71.", ["Specialist first.", "Specialist first.", "Too slow.", "Essential tremor drug."], "Plan?"),
   q("Which antiemetic is safe for Patient B?", "Domperidone", ["Metoclopramide", "Prochlorperazine", "Haloperidol", "Cyclizine high dose"],
     "Doesn't cross into the brain.", ["Worsens PD.", "Worsens PD.", "Worsens PD.", "Caution."], "Antiemetic?")],
- L + "neurological-conditions.html", ["Enzyme inducers: IUD/IUS", "Refer PD untreated", "Domperidone"], mins=3))
+ L + "parkinsons-ms-mnd.html", ["Enzyme inducers: IUD/IUS", "Refer PD untreated", "Domperidone"], mins=3))
 
 C.append(case("ltcancer", "Suspected cancer in adults: recognition and referral", K, "Changes in bowel habit",
  "Morning surgery", "Patient: “My bowels have been looser for 2 months and I've lost a bit of weight.”",
