@@ -64,6 +64,17 @@
 .today-bar .tk.done b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,#0b8577 60%,transparent)}
 .today-bar .tk b{display:block;font-size:15.5px;line-height:1.3}.today-bar .tk span{display:block;font-size:13px;color:var(--mut,#576470);line-height:1.35}
 .today-bar .tk .mini{height:4px;border-radius:2px;background:var(--line,#dde3e7);margin-top:5px;overflow:hidden}.today-bar .tk .mini i{display:block;height:100%;background:#0b8577}
+.today-bar .md{border:1px solid var(--line,#dde3e7);background:var(--bg,#f4f7f8);color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.today-bar .md:hover{border-color:#0b5f86}
+.today-bar .sg{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut,#576470);margin:0 0 10px}
+.today-bar .sg .b{flex:1;max-width:260px;height:8px;border-radius:4px;background:var(--line,#dde3e7);overflow:hidden}
+.today-bar .sg .b i{display:block;height:100%;background:#0b5f86}
+.today-bar .sg b{color:var(--ink,#16212a);font-size:14px}
+.today-bar .mn{margin:0 0 10px;font-size:14px;color:var(--mut,#576470)}
+.today-bar .tk.opt{opacity:.62}
+.today-bar .tk em{font-style:normal;font-size:12px;font-weight:700;color:var(--mut,#576470);border:1px solid var(--line,#dde3e7);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.today-bar .ck{color:var(--mut,#576470);font-size:13px}
+.today-bar .tk.done .ck{color:#fff}
 .today-bar .all{font-size:15px;color:#0b8577;font-weight:700}
 </style>
 </head>
@@ -115,10 +126,17 @@ const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"num
 
 
 /* ---------- today's workflow ---------- */
-function drawToday(){if(!window.RTG_TODAY)return;const T=RTG_TODAY.tasks(),n=T.filter(t=>t.done).length,d=new Date();
- $("today").innerHTML=`<div class="th"><h2>Today · ${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</h2><div class="tp"><div class="b"><i style="width:${n/T.length*100}%"></i></div><span>${n} of ${T.length} done</span></div></div>
- <div class="tl">${T.map(t=>`<a class="tk ${t.done?"done":""}" href="${t.href.replace(/^\//,"")}"><span class="ck" aria-hidden="true">${t.done?"✓":""}</span><span><b>${esc(t.label)}</b><span>${esc(t.detail)}</span>${t.prog&&!t.done&&t.prog[0]?`<div class="mini"><i style="width:${t.prog[0]/t.prog[1]*100}%"></i></div>`:""}</span></a>`).join("")}</div>
- ${n===T.length?`<p class="all" style="margin:10px 0 0">Everything done for today. Well done. 🎉</p>`:""}`}
+function drawToday(){if(!window.RTG_TODAY)return;const A=RTG_TODAY.all(),T=A.filter(t=>!t.optional),n=T.filter(t=>t.done).length,d=new Date(),M=RTG_TODAY.mode(),st=RTG_TODAY.study();
+ const hm=x=>x>=60?Math.floor(x/60)+"h"+(x%60?" "+String(x%60).padStart(2,"0")+"m":""):x+" min";
+ const row=(t,i)=>`<a class="tk ${t.done?"done":""} ${t.optional?"opt":""}" href="${t.href.replace(/^\//,"")}"><span class="ck" aria-hidden="true">${t.done?"✓":i+1}</span><span><b>${esc(t.label)}${t.optional?` <em>optional today</em>`:""}</b><span>${esc(t.detail)}</span>${t.prog&&!t.done&&t.prog[0]?`<div class="mini"><i style="width:${t.prog[0]/t.prog[1]*100}%"></i></div>`:""}</span></a>`;
+ $("today").innerHTML=`<div class="th"><h2>Today · ${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</h2>
+  <div class="tp"><div class="b"><i style="width:${n/T.length*100}%"></i></div><span>${n} of ${T.length} done</span>
+  <button class="md" id="mdBtn" title="A minimum day keeps the programme item, one review session and an AKT case">${M==="min"?"Back to full day":"Minimum day"}</button></div></div>
+  <div class="sg"><span>Study time</span><div class="b"><i style="width:${Math.min(100,st.m/st.goal*100)}%"></i></div><b>${hm(st.m)} of ${hm(st.goal).replace("h"," hours")}</b></div>
+  ${M==="min"?`<p class="mn">Minimum day: three items count today. The rest are there if you have time. Tomorrow starts fresh.</p>`:""}
+ <div class="tl">${A.map(row).join("")}</div>
+ ${n===T.length?`<p class="all" style="margin:10px 0 0">${M==="min"?"Minimum day done. That counts.":"Everything done for today. Well done."} 🎉</p>`:""}`;
+ $("mdBtn").onclick=()=>{RTG_TODAY.setMode(M==="min"?"full":"min");drawToday()}}
 drawToday();addEventListener("storage",drawToday);addEventListener("pageshow",drawToday);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")drawToday()});
 /* ---------- GP training progress: 36 months from 5 Aug 2026 ---------- */
 const T0=new Date("2026-08-05T00:00:00"),addM=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+m);return x};

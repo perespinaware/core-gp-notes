@@ -1,5 +1,8 @@
-/* Road to GP · today's workflow: what to do today, where to go, and whether it's done.
-   Everything is worked out from progress the site already saves, so ticks appear on their own. */
+/* Road to GP · the daily routine: the same six items every day, in this order.
+   1 Study room · 2 Programme of the week · 3 Review (20 questions) · 4 NICE in 5 Steps · 5 AKT case · 6 SCA (clinic / live weeks).
+   A minimum day (one tap, per date, saved in cgn-v1.dayMode so it syncs) keeps only items 2, 3 (first session) and 5; the rest show as optional.
+   Nothing carries over: every day starts fresh. The 3-hour study target is shown separately, as time engaged on the site and the study timer.
+   Ticks are worked out from progress the site already saves. */
 (function(){
 const DAY=864e5;
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
@@ -7,30 +10,46 @@ const dk=(t)=>{const d=t?new Date(t):new Date();return d.getFullYear()+"-"+Strin
 const ROTA={1:["plan","Weekly plan"],2:["clinic","Mistake clinic"],3:["teach","Teach-back"],4:["ask","Pals ask you"],5:["huddle","Case huddle"],6:["mock","Mini mock"],0:["debrief","Weekly debrief"]};
 /* SCA: keep in step with SCA_CYCLE in sca/cases.js */
 const SCA={start:"2026-11-30",order:[1,3,5,2,6,4,7,8,9,10,11,12],names:{1:"Patients under 19",2:"Gender, reproductive and sexual health",3:"Long-term conditions",4:"Older adults and end of life",5:"Mental health",6:"Urgent care",7:"Health disadvantage",8:"Ethnicity and diversity",9:"Undifferentiated disease",10:"Prescribing",11:"Investigations and results",12:"Professional dilemmas"}};
-const STUDY_GOAL=180; /* minutes of study time a day (3 hours) */
-function tasks(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},out=[];
+const STUDY_GOAL=180; /* daily target of time engaged in study and preparation (3 hours) */
+const MIN_IDS=["prog","review","case"];
+function mode(k){const v=get("cgn-v1")||{};return ((v.dayMode||{})[k||dk()])==="min"?"min":"full"}
+function setMode(m){let v=get("cgn-v1");if(!v||typeof v!=="object")v={q:{},log:[],cases:{}};const k=dk(),dm={};
+ Object.keys(v.dayMode||{}).filter(x=>x>=dk(Date.now()-14*DAY)).forEach(x=>dm[x]=v.dayMode[x]);if(m==="min")dm[k]="min";else delete dm[k];v.dayMode=dm;
+ try{localStorage.setItem("cgn-v1",JSON.stringify(v))}catch(e){}}
+function studyMinutes(k){const td=((get("cgn-time")||{}).d||{})[k]||{};let s=0;for(const p in td)s+=td[p];const pr=get("cgn-programme"),T=pr&&pr.timer;if(T&&dk(T.t0)===k)s+=Math.min(10800,(Date.now()-T.t0)/1000);return Math.floor(s/60)}
+function all(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},m=mode(k),out=[];
  const studied=v.studied?Object.values(v.studied).filter(s=>s.on).length:0;
- /* 1. daily review, 3 sessions */
- const dl=v.daily&&v.daily.date===k?v.daily.done.filter(Boolean).length:0;
- out.push({id:"review",label:"Daily review",detail:studied?(dl>=3?"All 3 sessions done":`Session ${dl+1} of 3 · about 7 questions`):"Study a topic first to unlock questions",href:"/akt/",done:dl>=3,prog:[dl,3]});
- /* 2. study room quiz and activity */
- const gd=((v.group||{}).days||{})[k]||{},act=ROTA[now.getDay()];
- out.push({id:"gquiz",label:"Study room quiz",detail:gd.quiz?"Done with Tare and Ebimo":"3 questions with the group",href:"/group/",done:!!gd.quiz});
- out.push({id:"gact",label:act[1],detail:gd.actDone&&gd.act===act[0]?"Done":"Today's Study room activity with Dr Pere-ere",href:"/group/",done:!!(gd.actDone&&gd.act===act[0])});
- /* 3. NICE in 5 Steps */
+ /* 1. Study room: quiz + today's activity */
+ const gd=((v.group||{}).days||{})[k]||{},act=ROTA[now.getDay()],aDone=!!(gd.actDone&&gd.act===act[0]),gn=(gd.quiz?1:0)+(aDone?1:0);
+ out.push({id:"room",label:"Study room",detail:gn===2?"Quiz and "+act[1].toLowerCase()+" done":`Quiz${gd.quiz?" ✓":""} · ${act[1]}${aDone?" ✓":""}`,href:"/group/",done:gn===2,prog:[gn,2]});
+ /* 2. Programme of the week: one must-know item a day (a tick on the Programme page today, or a lesson finished today) */
+ const pr=get("cgn-programme");let wk=null,cw=0,next="";
+ try{if(typeof WEEKS!=="undefined"&&typeof PROG!=="undefined"){const ps=new Date(((pr&&pr.start)||PROG.start)+"T00:00:00");cw=Math.floor((now-ps)/7/DAY)+1;if(cw>=1&&cw<=WEEKS.length)wk=WEEKS[cw-1]}}catch(e){}
+ const w=(pr&&pr.weeks&&pr.weeks[cw])||{},tk=w.ticks||{},tt=w.tickT||{};
+ if(wk){const i=wk.must.findIndex((_,j)=>!tk["m"+j]);next=i>=0?wk.must[i]:(wk.then.find((_,j)=>!tk["t"+j])||"")}
+ const tickToday=Object.keys(tt).some(x=>tk[x]&&dk(tt[x])===k);
+ const lessonToday=Object.values(v.studied||{}).some(s=>s.on&&s.via==="lesson"&&dk(s.t)===k);
+ const pDone=tickToday||lessonToday;
+ out.push({id:"prog",label:"Programme of the week",detail:pDone?"Today's item done":(wk?`Week ${cw}: ${wk.f}${next?" · next: "+next.replace(/\s*★+$/,""):""}`:"This week's programme topic"),href:"/programme/",done:pDone});
+ /* 3. Review: 20 questions in 3 sessions (minimum day: the first session) */
+ const dl=v.daily&&v.daily.date===k?v.daily.done.filter(Boolean).length:0,need=m==="min"?1:3;
+ out.push({id:"review",label:m==="min"?"Review: one session":"Review: 20 questions",detail:!studied?"Study a topic first to unlock questions":dl>=need?(dl>=3?"All 3 sessions done":"Today's session done"):`Session ${dl+1} of ${need} · about 7 questions`,href:"/akt/",done:studied>0&&dl>=need,prog:[Math.min(dl,need),need]});
+ /* 4. NICE in 5 Steps */
  const st=get("cgn-steps")||{},sd=((st.days||{})[k]||0)>0;
  out.push({id:"steps",label:"NICE in 5 Steps",detail:sd?"Today's topic done":"Today's topic: one case per step",href:"/steps/",done:sd});
- /* 4. study time (programme topic) */
- const td=((get("cgn-time")||{}).d||{})[k]||{};let s=0;for(const p in td)s+=td[p];const pr=get("cgn-programme"),T=pr&&pr.timer;if(T&&dk(T.t0)===k)s+=Math.min(10800,(Date.now()-T.t0)/1000);
- const m=Math.floor(s/60);
- let wk="";try{if(typeof WEEKS!=="undefined"&&typeof PROG!=="undefined"){const ps=new Date(((pr&&pr.start)||PROG.start)+"T00:00:00"),cw=Math.floor((now-ps)/7/DAY)+1;if(cw>=1&&cw<=WEEKS.length)wk=WEEKS[cw-1].f}}catch(e){}
- const hm=x=>x>=60?Math.floor(x/60)+"h"+(x%60?" "+String(x%60).padStart(2,"0")+"m":""):x+" min";
- out.push({id:"study",label:`Study ${hm(STUDY_GOAL).replace("h"," hours").replace(/^1 hours/,"1 hour")}`,detail:(wk?`This week: ${wk} · `:"This week's programme topic · ")+`${hm(m)} of ${hm(STUDY_GOAL)} so far`,href:"/programme/",done:m>=STUDY_GOAL,prog:[Math.min(m,STUDY_GOAL),STUDY_GOAL]});
- /* 5. SCA: clinic week = one taught case a day; practice week = one live case this week */
+ /* 5. AKT case: any case finished today */
+ const cd=Object.values(v.cases||{}).some(c=>c&&c.date&&dk(c.date)===k);
+ out.push({id:"case",label:"AKT case",detail:cd?"A case done today":"One short patient case",href:"/akt/case.html",done:cd});
+ /* 6. SCA: clinic week = one taught case a day; live week = one live case that week */
  const s0=new Date(SCA.start+"T00:00:00"),i=Math.floor((now-s0)/7/DAY);
  if(i>=0){const gi=Math.floor(i/2)%SCA.order.length,g=SCA.order[gi],clinic=i%2===0,ws=s0.getTime()+i*7*DAY,sp=get("sca-progress")||{};
   if(clinic){const readToday=Object.values(sp.read||{}).some(t=>dk(t)===k);out.push({id:"sca",label:`SCA clinic ${gi+1}`,detail:readToday?"A case worked through today":`One taught case today · ${SCA.names[g]}`,href:"/sca/clinic.html?g="+g,done:readToday})}
   else{const liveWeek=Object.values(sp.live||{}).some(t=>t>=ws);out.push({id:"sca",label:"SCA live case",detail:liveWeek?"Done this week":`This week's practice case · ${SCA.names[g]}`,href:"/sca/",done:liveWeek})}}
+ else out.push({id:"sca",label:"SCA clinic",detail:"Starts "+new Date(SCA.start+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}),href:"/sca/",done:false});
+ if(m==="min")out.forEach(t=>{if(!MIN_IDS.includes(t.id))t.optional=true});
  return out}
-window.RTG_TODAY={tasks,dk};
+/* tasks(): the items that count today (the floating Today panel and the home page use this) */
+const tasks=()=>all().filter(t=>!t.optional);
+const study=()=>{const m=studyMinutes(dk());return {m,goal:STUDY_GOAL}};
+window.RTG_TODAY={tasks,all,dk,mode:()=>mode(),setMode,study};
 })();

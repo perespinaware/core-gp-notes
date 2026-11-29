@@ -197,7 +197,7 @@ function weekView(n){const i=info(n),w=W(n),q=qs(n),cw=curWeek();
  const up=()=>{w.status=$("status").value;w.oq=$("oq").value;w.oc=$("oc").value;w.notes=$("wnotes").value;save()};
  ["status","oq","oc","wnotes"].forEach(id=>$(id).onchange=()=>{up();if(["status","oq","oc"].includes(id))weekView(n)});
  drawTimer(n,i,st,ad);document.querySelectorAll("[data-tm]").forEach(a=>a.onclick=e=>{e.preventDefault();if(S.timer)addTimer();S.timer={t0:Date.now(),what:a.dataset.tm};save();weekView(n)});
- document.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{w.ticks=w.ticks||{};w.ticks[c.dataset.t]=c.checked;
+ document.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{w.ticks=w.ticks||{};w.ticks[c.dataset.t]=c.checked;w.tickT=w.tickT||{};if(c.checked)w.tickT[c.dataset.t]=Date.now();else delete w.tickT[c.dataset.t];
   const total=i.must.length+i.then.length,done=Object.entries(w.ticks).filter(([k,v])=>v&&(k[0]==="m"||k[0]==="t")).length;if(done&&(!w.status||w.status==="Not started"))w.status="In progress";
   save();weekView(n)})}
 
