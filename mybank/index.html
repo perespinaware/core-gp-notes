@@ -35,7 +35,7 @@ td.n,th.n{text-align:right}
 <header class="band cat" style="--c:#8a5a00"><div class="in">
 <a class="back" href="../">← Home</a>
 <h1>My bank</h1>
-<p class="lead">Your private AKT questions: ★5 top priority, ★3 priority. They're never part of the public site.</p>
+<p class="lead">Your private AKT questions in two banks, Source A and Source B. They're never part of the public site.</p>
 </div></header>
 <main><div class="in" id="app"></div></main>
 <script>
@@ -46,11 +46,13 @@ const load=()=>{try{const d=JSON.parse(localStorage.getItem(K));return d&&d.q?d:
 const save=d=>localStorage.setItem(K,JSON.stringify(d));
 const prac=()=>{try{return JSON.parse(localStorage.getItem("cgn-v1"))||{log:[]}}catch(e){return {log:[]}}};
 let MSG="";
-function valid(q){return q&&typeof q.id==="string"&&(q.stars===5||q.stars===3)&&typeof q.s==="string"&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&typeof q.topic==="string"&&typeof q.area==="string"}
+/* bank: "A" or "B" (older files used stars: 5 = Source A, 3 = Source B; stored as stars so the rest of the site keeps working) */
+const bankOf=q=>q.bank==="A"?5:q.bank==="B"?3:q.stars;
+function valid(q){return q&&typeof q.id==="string"&&(bankOf(q)===5||bankOf(q)===3)&&typeof q.s==="string"&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&typeof q.topic==="string"&&typeof q.area==="string"}
 function importText(t){let j;try{j=JSON.parse(t)}catch(e){return [false,"That file isn't a question file."]}
  if(!j||j.type!=="rtg-mybank"||!Array.isArray(j.questions))return [false,"That isn't a My bank file."];
  const d=load(),now=Date.now(),ok=j.questions.filter(valid);let added=0,updated=0;
- ok.forEach(q=>{const c={id:q.id,stars:q.stars,area:q.area,topic:q.topic,guide:q.guide||null,bp:q.bp||null,s:q.s,o:q.o,a:q.a,e:q.e||"",batch:j.batch||"",it:now};d.q[q.id]?updated++:added++;d.q[q.id]=c;delete d.del[q.id]});
+ ok.forEach(q=>{const c={id:q.id,stars:bankOf(q),area:q.area,topic:q.topic,guide:q.guide||null,bp:q.bp||null,s:q.s,o:q.o,a:q.a,e:q.e||"",batch:j.batch||"",it:now};d.q[q.id]?updated++:added++;d.q[q.id]=c;delete d.del[q.id]});
  if(j.batch){d.batches[j.batch]={label:j.label||j.batch,n:ok.length,imported:now};delete d.del["batch:"+j.batch]}
  save(d);return [true,`${added} new question${added!==1?"s":""} added${updated?`, ${updated} updated`:""}${ok.length<j.questions.length?`, ${j.questions.length-ok.length} skipped (incomplete)`:""}.`]}
 function draw(){const d=load(),Q=Object.values(d.q),log=prac().log||[];
@@ -58,12 +60,12 @@ function draw(){const d=load(),Q=Object.values(d.q),log=prac().log||[];
  const mine=log.filter(x=>ids.has(x.id)),acc=mine.length?Math.round(mine.filter(x=>x.ok).length/mine.length*100)+"%":"–";
  const areas={};Q.forEach(q=>{const a=areas[q.area]=areas[q.area]||{five:0,three:0,ids:new Set()};q.stars===5?a.five++:a.three++;a.ids.add(q.id)});
  const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();
- $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${Q.length}</b><span>questions</span></div><div class="kpi"><b class="star">★5 ${five}</b><span>top priority</span></div><div class="kpi"><b class="star" style="color:var(--mut)">★3 ${three}</b><span>priority</span></div><div class="kpi"><b>${acc}</b><span>correct so far (${mine.length} answers)</span></div></div>
+ $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${Q.length}</b><span>questions</span></div><div class="kpi"><b class="star">${five}</b><span>Source A</span></div><div class="kpi"><b class="star" style="color:var(--mut)">${three}</b><span>Source B</span></div><div class="kpi"><b>${acc}</b><span>correct so far (${mine.length} answers)</span></div></div>
  ${on?"":`<div class="card" style="border-color:var(--bad)"><b>Sync is off on this device.</b> Your bank is only in this browser until you <a href="../sync/">turn on sync</a>.</div>`}
- <div class="card"><h2>Add questions</h2><p style="margin-top:0">Import the file Claude sends you. Importing the same file twice just updates it.</p>
-  <div class="row"><label class="btn" for="imp">Import a question file</label><input id="imp" type="file" accept=".json" multiple class="hide">${Q.length?`<a class="btn ghost" href="../akt/?src=5">Practise ★5 only</a><a class="btn ghost" href="../akt/?src=mine">Practise all my bank</a>`:""}</div>
+ <div class="card"><h2>Add questions</h2><p style="margin-top:0">Import the file Claude sends you. Each file says which bank its questions go into. Importing the same file twice just updates it.</p><p class="note" style="margin-top:0">Daily review gives you 5 questions from each bank every day, each bank in its own session.</p>
+  <div class="row"><label class="btn" for="imp">Import a question file</label><input id="imp" type="file" accept=".json" multiple class="hide">${Q.length?`<a class="btn ghost" href="../akt/?src=5">Practise Source A</a><a class="btn ghost" href="../akt/?src=3">Practise Source B</a><a class="btn ghost" href="../akt/?src=mine">Practise all my bank</a>`:""}</div>
   ${MSG?`<div class="msg ${MSG[0]?"ok":"no"}">${esc(MSG[1])}</div>`:""}</div>
- ${Q.length?`<div class="card"><h2>By AKT area</h2><table><thead><tr><th>Area</th><th class="n">★5</th><th class="n">★3</th><th class="n hm">Correct (last 10)</th></tr></thead><tbody>
+ ${Q.length?`<div class="card"><h2>By AKT area</h2><table><thead><tr><th>Area</th><th class="n">Source A</th><th class="n">Source B</th><th class="n hm">Correct (last 10)</th></tr></thead><tbody>
   ${Object.entries(areas).sort((a,b)=>(b[1].five+b[1].three)-(a[1].five+a[1].three)).map(([n,a])=>{const L=log.filter(x=>a.ids.has(x.id)).slice(-10);return `<tr><td>${esc(n)}</td><td class="n star">${a.five||""}</td><td class="n">${a.three||""}</td><td class="n hm">${L.length?Math.round(L.filter(x=>x.ok).length/L.length*100)+"%":"–"}</td></tr>`}).join("")}</tbody></table></div>
  <div class="card"><h2>Batches</h2><table><tbody>${Object.entries(d.batches).sort((a,b)=>b[1].imported-a[1].imported).map(([k,b])=>`<tr><td>${esc(b.label)}<div class="note" style="margin:0">${new Date(b.imported).toLocaleDateString("en-GB")} · ${Q.filter(q=>q.batch===k).length} questions</div></td><td class="n"><button class="btn danger" data-del="${esc(k)}" style="padding:6px 12px">Delete</button></td></tr>`).join("")||`<tr><td class="note">No batches yet.</td></tr>`}</tbody></table></div>`:""}
  <div class="card"><h2>Keeping it private</h2><ul style="margin:0;padding-left:20px">

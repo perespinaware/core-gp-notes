@@ -1,5 +1,5 @@
 /* Road to GP · the daily routine: the same six items every day, in this order.
-   1 Study room · 2 Programme of the week · 3 Review (20 questions) · 4 NICE in 5 Steps · 5 AKT case · 6 SCA (clinic / live weeks).
+   1 Study room · 2 Programme of the week · 3 Review (30 questions) · 4 NICE in 5 Steps · 5 AKT case · 6 SCA (clinic / live weeks).
    A minimum day (one tap, per date, saved in cgn-v1.dayMode so it syncs) keeps only items 2, 3 (first session) and 5; the rest show as optional.
    Nothing carries over: every day starts fresh. The 3-hour study target is shown separately, as time engaged on the site and the study timer.
    Ticks are worked out from progress the site already saves. */
@@ -31,9 +31,9 @@ function all(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},m=mode(k),out=[];
  const lessonToday=Object.values(v.studied||{}).some(s=>s.on&&s.via==="lesson"&&dk(s.t)===k);
  const pDone=tickToday||lessonToday;
  out.push({id:"prog",label:"Programme of the week",detail:pDone?"Today's item done":(wk?`Week ${cw}: ${wk.f}${next?" · next: "+next.replace(/\s*★+$/,""):""}`:"This week's programme topic"),href:"/programme/",done:pDone});
- /* 3. Review: 20 questions in 3 sessions (minimum day: the first session) */
- const dl=v.daily&&v.daily.date===k?v.daily.done.filter(Boolean).length:0,need=m==="min"?1:3;
- out.push({id:"review",label:m==="min"?"Review: one session":"Review: 20 questions",detail:!studied?"Study a topic first to unlock questions":dl>=need?(dl>=3?"All 3 sessions done":"Today's session done"):`Session ${dl+1} of ${need} · about 7 questions`,href:"/akt/",done:studied>0&&dl>=need,prog:[Math.min(dl,need),need]});
+ /* 3. Review: 30 questions in 6 sessions of 5 (4 from your guides, then My bank Source A and Source B). Minimum day: the first session */
+ const dp=v.daily&&v.daily.date===k?v.daily:null,dl=dp?dp.done.filter(Boolean).length:0,tot=dp&&dp.v2?dp.done.length:6,need=m==="min"?1:tot;
+ out.push({id:"review",label:m==="min"?"Review: one session":`Review: ${tot*5} questions`,detail:!studied?"Study a topic first to unlock questions":dl>=need?(dl>=tot?`All ${tot} sessions done`:"Today's session done"):`Session ${dl+1} of ${need} · 5 questions`,href:"/akt/",done:studied>0&&dl>=need,prog:[Math.min(dl,need),need]});
  /* 4. NICE in 5 Steps */
  const st=get("cgn-steps")||{},sd=((st.days||{})[k]||0)>0;
  out.push({id:"steps",label:"NICE in 5 Steps",detail:sd?"Today's topic done":"Today's topic: one case per step",href:"/steps/",done:sd});
