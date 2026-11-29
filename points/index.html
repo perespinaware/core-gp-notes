@@ -110,7 +110,7 @@ function showEx(id,box,t,at,btn){box.innerHTML=`<div class="exbox">${fmt(t)}<p c
 async function explain(id,btn,again){const d=load(),p=d.pts[id],box=$("ex-"+id);if(!p||!box)return;
  const have=(d.ex||{})[id];if(have&&!again){showEx(id,box,have.t,have.at,btn);return}
  if(!PASS()){box.innerHTML=`<div class="exbox">Explanations use your own Claude connector, and its passcode isn't set on this device. Set it once in the <a href="../sca/live.html">SCA Live</a> or <a href="../group/">Study room</a> settings, then try again.</div>`;return}
- btn.disabled=true;btn.textContent="Asking Claude…";box.innerHTML=`<div class="exbox note">Writing an explanation (about 10–20 seconds)…</div>`;
+ btn.disabled=true;btn.textContent="Asking Claude…";box.innerHTML=`<div class="exbox note">Writing a short explanation (about 5–10 seconds)…</div>`;
  const prompt=`You are an experienced UK GP trainer helping a GP specialty registrar revise for the MRCGP AKT.
 Explain this learning point using current UK guidance (NICE guidelines and NICE CKS first; then BNF, MHRA, UKHSA Green Book, SIGN, BTS/SIGN, RCGP, GMC, DVLA or other UK national guidance where those are the relevant source).
 
@@ -118,12 +118,12 @@ Topic: ${p.topic}
 Area: ${p.area}
 Learning point: "${p.t}"
 
-Write about 200–300 words in plain British English, in this order, using short paragraphs or short bullet lists:
-1. **What the guidance says** — the key recommendation(s), naming the guideline (e.g. "NICE NG136") but no URLs.
-2. **Why** — the reasoning or mechanism in one or two sentences.
-3. **How the AKT tests it** — the typical stem and the classic wrong answers.
-4. **Check** — if any part of the learning point looks wrong or out of date against current guidance, say so clearly and give the correct version; otherwise write "The point matches current guidance."
-Don't invent guideline numbers or figures you aren't sure of; say when something varies locally.`;
+Be brief: 100–150 words in total, plain British English, no preamble, using exactly these four bold headings, each followed by one or two short lines:
+**Guidance:** the key recommendation, naming the guideline (e.g. "NICE NG136"), no URLs.
+**Why:** one sentence.
+**AKT trap:** the classic wrong answer in one line.
+**Check:** "Matches current guidance." or the corrected point in one line.
+Don't invent guideline numbers or figures you aren't sure of.`;
  try{const r=await fetch(EP(),{method:"POST",headers:{"Content-Type":"application/json","X-SCA-Pass":PASS()},body:JSON.stringify({mode:"examiner",prompt})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:r.status===401?"pass":r.status===429?"limit":"err",msg:j.error||""};
   const t=String(j.text||"").trim();if(!t)throw {code:"err"};const d2=load();d2.ex=d2.ex||{};d2.ex[id]={t,at:Date.now()};save(d2);if(window.RTGSync)RTGSync.now();btn.disabled=false;showEx(id,box,t,Date.now(),btn)}
