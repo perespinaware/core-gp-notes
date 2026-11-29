@@ -58,6 +58,8 @@ kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bot
 </div>
 <script src="cases.js"></script>
 <script src="../lessons.js"></script>
+<script src="../programme/data.js"></script>
+<script src="weekcases.js"></script>
 <script src="/studied.js"></script>
 <script>
 {
@@ -66,8 +68,29 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const L="ABCDE",GAPS=[0,1,3,7,14,30,60],DAY=864e5;
 let SET={recall:false};try{SET=Object.assign(SET,JSON.parse(localStorage.getItem("cgn-akt-settings"))||{})}catch(e){}
 const id=(location.hash||"").slice(1),C=CASES[id];
-if(!C){listCases();window.onhashchange=()=>location.reload()}
-else run();
+/* ---- Today's cases: 2 a day from the current programme week (akt/weekcases.js). Saved as cgn-v1.caseDay = {date, week, ids}. ---- */
+const dk=t=>{const d=t?new Date(t):new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const loadV=()=>{try{return JSON.parse(localStorage.getItem("cgn-v1"))||{q:{},log:[],cases:{}}}catch(e){return {q:{},log:[],cases:{}}}};
+function curWeek(){let st=null;try{st=(JSON.parse(localStorage.getItem("cgn-programme"))||{}).start}catch(e){}
+ const s=new Date(((st)||(typeof PROG!=="undefined"?PROG.start:"2026-11-16"))+"T00:00:00");return Math.floor((Date.now()-s)/7/DAY)+1}
+function todayPlan(){const v=loadV(),k=dk();if(v.caseDay&&v.caseDay.date===k&&v.caseDay.ids.every(x=>CASES[x]))return v.caseDay;
+ const wk=curWeek(),D=v.cases||{},n=typeof WEEKS!=="undefined"?WEEKS.length:26,w=Math.min(Math.max(wk,1),n);
+ const list=((typeof WEEK_CASES!=="undefined"&&WEEK_CASES[w])||[]).filter(x=>CASES[x]);
+ const ord=[...list.filter(x=>!D[x]),...list.filter(x=>D[x]).sort((a,b)=>(D[a].date||0)-(D[b].date||0))];
+ let ids=ord.slice(0,2);
+ if(ids.length<2){const STU=window.RTG_STUDIED,extra=Object.keys(CASES).filter(x=>!ids.includes(x)&&(!STU||STU.is(CASES[x].topic)));
+  const ex=[...extra.filter(x=>!D[x]),...extra.filter(x=>D[x]).sort((a,b)=>(D[a].date||0)-(D[b].date||0))];ids=ids.concat(ex.slice(0,2-ids.length))}
+ const p={date:k,week:w,ids,fromWeek:Math.min(list.length,2)};v.caseDay=p;try{localStorage.setItem("cgn-v1",JSON.stringify(v))}catch(e){}return p}
+const fromToday=()=>{try{return sessionStorage.getItem("rtg-case-today")==="1"}catch(e){return false}};
+function todayPage(){window.onhashchange=()=>location.reload();document.title="Today's AKT cases";const p=todayPlan(),D=loadV().cases||{},k=dk();
+ const W=(typeof WEEKS!=="undefined"&&WEEKS[p.week-1])||null,done=x=>D[x]&&dk(D[x].date)===k,nd=p.ids.filter(done).length;
+ $("app").innerHTML=`<h1>Today's AKT cases</h1><p class="sub">${W?`Programme week ${p.week}: <b>${esc(W.f)}</b>. `:""}${nd>=p.ids.length?"Both done today ✓":`${nd} of ${p.ids.length} done`}${p.fromWeek<p.ids.length?`<br><span class="note">This week's topics have fewer cases so far, so ${p.ids.length-p.fromWeek===1?"one comes":"they come"} from topics you've studied.</span>`:""}</p>
+ ${p.ids.map((x,i)=>{const c=CASES[x];return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><div class="note">Case ${i+1} · ${esc(c.topic)}</div><h2 style="margin:4px 0">${esc(c.title)}</h2><div class="note">About ${c.mins} minutes</div></div>${done(x)?`<span style="font-weight:800;color:var(--teal)">Done today ✓</span> <button class="btn ghost" data-go="${x}">Again</button>`:`<button class="btn" data-go="${x}">Start case ${i+1}</button>`}</div></div>`}).join("")}
+ <div class="row"><a class="btn ghost" href="../">Back to Today</a><a class="btn ghost" href="case.html">All cases</a></div>`;
+ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{try{sessionStorage.setItem("rtg-case-today","1")}catch(e){}location.hash=b.dataset.go})}
+if(id==="today")todayPage();
+else if(!C){listCases();window.onhashchange=()=>location.reload()}
+else{try{const p=loadV().caseDay;if(fromToday()&&p&&p.date===dk()&&p.ids.includes(id))run.ok=true}catch(e){}run()}
 function listCases(){
  const AREA={cardiology:"Cardiology",dermatology:"Dermatology",statistics:"Statistics",admin:"Admin and management",prescribing:"Prescribing and medicines safety",calculations:"Calculations",equality:"Equality and Inclusion",evidence:"Evidence and Learning",quality:"Quality and Safety",leadership:"Leadership and Management",population:"Population and Planetary Health",children:"Children and Young People",longterm:"Long-Term Conditions and Cancer",older:"Older People and Palliative Care",consulting:"Consulting"};
  const SHORT={admin:"Admin",prescribing:"Prescribing"};
@@ -186,8 +209,11 @@ function run(){window.onhashchange=()=>location.reload();document.title=C.title+
   $("app").innerHTML=head+bar()+`<div class="card"><h2>Debrief</h2><div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end"><div><div class="big" style="color:${right===N?"var(--teal)":right>=N/2?"var(--amber)":"var(--red)"}">${right}/${N}</div><div class="note">decisions right</div></div><div><b style="font-size:24px">${got}/${keys.length}</b><div class="note">key clues gathered</div></div></div>
   <h2 style="margin-top:16px">Take into the exam</h2><ul>${C.take.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
   <p class="note">These ${N} decisions are now in your spaced review, so they'll come back in Daily review.</p>
-  <div class="row"><span class="row" style="margin:0"><button class="btn ghost" onclick="location.reload()">Try again</button>${C.lesson?`<a class="btn ghost" href="${esc(C.lesson)}">Open the lesson</a>`:""}</span><a class="btn" href="./">Back to AKT practice</a></div></div>`}
+  <div class="row"><span class="row" style="margin:0"><button class="btn ghost" onclick="location.reload()">Try again</button>${C.lesson?`<a class="btn ghost" href="${esc(C.lesson)}">Open the lesson</a>`:""}</span>${todayNext()}</div></div>`}
  intro()}
+function todayNext(){try{const p=loadV().caseDay;if(!(p&&p.date===dk()&&p.ids.includes(id)))return `<a class="btn" href="./">Back to AKT practice</a>`;
+ const D=loadV().cases||{},nx=p.ids.find(x=>x!==id&&!(D[x]&&dk(D[x].date)===dk()));
+ return nx?`<a class="btn" href="case.html#${nx}">Next case →</a>`:`<a class="btn" href="../">Both done: back to Today</a>`}catch(e){return `<a class="btn" href="./">Back to AKT practice</a>`}}
 function murmur(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),beat=60/68,buf=A.createBuffer(1,A.sampleRate*0.5,A.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  for(let b=0;b<6;b++){const t=A.currentTime+0.1+b*beat;const th=(at,g,f)=>{const o=A.createOscillator(),gn=A.createGain();o.frequency.value=f;gn.gain.setValueAtTime(0,at);gn.gain.linearRampToValueAtTime(g,at+0.01);gn.gain.exponentialRampToValueAtTime(0.001,at+0.09);o.connect(gn).connect(A.destination);o.start(at);o.stop(at+0.1)};
   th(t,0.9,55);th(t+0.36,0.25,70);const s=A.createBufferSource();s.buffer=buf;const bp=A.createBiquadFilter();bp.type="bandpass";bp.frequency.value=320;bp.Q.value=1.4;const g=A.createGain();g.gain.setValueAtTime(0,t+0.06);g.gain.linearRampToValueAtTime(0.55,t+0.2);g.gain.linearRampToValueAtTime(0,t+0.34);s.connect(bp).connect(g).connect(A.destination);s.start(t+0.06);s.stop(t+0.36)}}catch(e){}}

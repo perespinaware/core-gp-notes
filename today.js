@@ -1,5 +1,5 @@
 /* Road to GP · the daily routine: the same six items every day, in this order.
-   1 Study room · 2 Programme of the week · 3 Review (30 questions) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT case · 6 SCA (clinic / live weeks).
+   1 Study room · 2 Programme of the week · 3 Review (30 questions) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT cases (2, from the week's programme) · 6 SCA (clinic / live weeks).
    A minimum day (one tap, per date, saved in cgn-v1.dayMode so it syncs) keeps only items 2, 3 (first session) and 5; the rest show as optional.
    Nothing carries over: every day starts fresh. The 3-hour study target is shown separately, as time engaged on the site and the study timer.
    Ticks are worked out from progress the site already saves. */
@@ -42,9 +42,9 @@ function all(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},m=mode(k),out=[];
  /* 4. NICE in 5 Steps */
  const st=get("cgn-steps")||{},sd=((st.days||{})[k]||0)>0;
  out.push({id:"steps",label:"NICE in 5 Steps",detail:sd?"Today's topic done":"Today's topic: one case per step",href:"/steps/",done:sd});
- /* 5. AKT case: any case finished today */
- const cd=Object.values(v.cases||{}).some(c=>c&&c.date&&dk(c.date)===k);
- out.push({id:"case",label:"AKT case",detail:cd?"A case done today":"One short patient case",href:"/akt/case.html",done:cd});
+ /* 5. AKT cases: 2 a day from this week's programme (picked on akt/case.html#today, saved as cgn-v1.caseDay). Minimum day: 1 */
+ const cdy=v.caseDay&&v.caseDay.date===k?v.caseDay:null,cneed=m==="min"?1:2,cdone=cdy?cdy.ids.filter(x=>(v.cases||{})[x]&&dk((v.cases||{})[x].date)===k).length:0;
+ out.push({id:"case",label:m==="min"?"AKT case: 1":"AKT cases: 2",detail:cdone>=cneed?"Today's cases done":cdone?`${cdone} of ${cneed} done`:"Two cases from this week's programme",href:"/akt/case.html#today",done:cdone>=cneed,prog:[Math.min(cdone,cneed),cneed]});
  /* 6. SCA: clinic week = one taught case a day; live week = one live case that week */
  const s0=new Date(SCA.start+"T00:00:00"),i=Math.floor((now-s0)/7/DAY);
  if(i>=0){const gi=Math.floor(i/2)%SCA.order.length,g=SCA.order[gi],clinic=i%2===0,ws=s0.getTime()+i*7*DAY,sp=get("sca-progress")||{};
