@@ -35,7 +35,7 @@
 <header class="band cat" style="--c:#6b4fb3"><div class="in">
 <a class="back" href="../">← Home</a>
 <h1>Learning points</h1>
-<p class="lead">Your private learning points bank, 10 a day. Read each one and say whether you knew it: ones you knew come back later, ones you didn't come back soon.</p>
+<p class="lead">Your private learning points bank, 10 a day. Tap <b>I knew this</b> and a point joins your Sure pool, which daily review sessions 5 and 6 test you on. Miss its question there and it comes back here as Not sure.</p>
 </div></header>
 <main><div class="in" id="app"></div></main>
 <script>
@@ -63,16 +63,16 @@ function pick(n,skip){const d=load(),now=Date.now(),all=Object.values(d.pts).fil
  return [...due,...mix,...later].slice(0,n).map(p=>p.id)}
 function plan(){const d=load();let p=d.day;if(!p||p.date!==dk()){p={date:dk(),ids:pick(N),done:0};d.day=p;save(d)}return p}
 let S=null;
-function rate(id,knew){const d=load(),c=d.p[id]||{box:0,due:0,n:0,ok:0};c.n++;if(knew){c.ok++;c.box=Math.min(GAPS.length-1,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+DAY}
+function rate(id,knew){const d=load(),c=d.p[id]||{box:0,due:0,n:0,ok:0};c.n++;if(knew){c.ok++;c.box=Math.min(GAPS.length-1,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY;c.sure=1}else{c.box=0;c.due=Date.now()+DAY;c.sure=0}
  d.p[id]=c;if(S.daily&&d.day&&d.day.date===dk())d.day.done=Math.max(d.day.done||0,S.offset+S.i+1);save(d)}
 function home(){document.onkeydown=null;const d=load(),P=d.pts,n=Object.keys(P).length,now=Date.now();
  const imp=`<div class="card"><h2>Add learning points</h2><p style="margin-top:0">Import the learning points file Claude sends you. Importing the same file again just updates it.</p><div class="row"><label class="btn" for="imp">Import a learning points file</label><input id="imp" type="file" accept=".json" multiple style="display:none"></div>${MSG?`<p style="font-weight:700;color:${MSG[0]?"var(--ok)":"var(--bad)"}">${esc(MSG[1])}</p>`:""}</div>`;
  const sets=Object.entries(d.sets).sort((a,b)=>b[1].imported-a[1].imported);
  const setsHtml=sets.length?`<div class="card"><h2>Sets</h2>${sets.map(([k,x])=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:8px 0"><span>${esc(x.label)} <span class="note">· ${Object.values(P).filter(p=>p.set===k).length} points</span></span><button class="btn ghost" data-del="${esc(k)}" style="padding:6px 12px">Delete</button></div>`).join("")}</div>`:"";
  if(!n){$("app").innerHTML=imp+`<p class="note">Private, like My bank: kept in this browser and your private sync, never on the public site.</p>`;wire();return}
- const p=plan(),left=p.ids.length-(p.done||0),due=Object.keys(P).filter(id=>d.p[id]&&d.p[id].due<=now).length,seen=Object.keys(P).filter(id=>d.p[id]).length,sec=Object.keys(P).filter(id=>d.p[id]&&d.p[id].box>=5).length;
+ const p=plan(),left=p.ids.length-(p.done||0),ids=Object.keys(P),sure=ids.filter(id=>d.p[id]&&d.p[id].sure).length,unsure=ids.filter(id=>d.p[id]&&!d.p[id].sure).length,fresh=ids.length-sure-unsure,miss=ids.filter(id=>d.p[id]&&!d.p[id].sure&&d.p[id].miss).length;
  const nA=Object.values(P).filter(x=>x.bank==="A").length;
- $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${n}</b><span>learning points (A ${nA} · B ${n-nA})</span></div><div class="kpi"><b>${seen}</b><span>read at least once</span></div><div class="kpi"><b>${due}</b><span>due again</span></div><div class="kpi"><b>${sec}</b><span>secured (30 days or more)</span></div></div>
+ $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${n}</b><span>learning points (A ${nA} · B ${n-nA})</span></div><div class="kpi"><b style="color:var(--ok)">${sure}</b><span>Sure: tested in review sessions 5 and 6</span></div><div class="kpi"><b style="color:var(--bad)">${unsure}</b><span>Not sure${miss?` (${miss} missed in review)`:""}</span></div><div class="kpi"><b>${fresh}</b><span>not reviewed yet</span></div></div>
  <div class="card"><h2>Today's 10</h2>${left>0?`<p style="margin-top:0">${p.done?`${p.done} done, ${left} to go.`:"Due points first, then new ones from Source A and Source B in turn."} About 5 minutes.</p><button class="btn" id="go">${p.done?"Carry on":"Start today's 10"}</button>`:`<p style="margin-top:0">✓ Today's 10 are done. Tomorrow's set will be ready in the morning.</p><button class="btn ghost" id="more">10 more</button>`}</div>
  ${imp}${setsHtml}<p class="note">Private, like My bank: kept in this browser and your private sync, never on the public site.</p>`;
  if($("go"))$("go").onclick=()=>run(p.ids.slice(p.done||0),true,p.done||0);
@@ -87,7 +87,7 @@ function show(){const P=load().pts;if(S.i>=S.ids.length){if(S.again.length){S.id
  const tot=S.offset+S.total,pos=S.offset+Math.min(S.i,S.total-1)+1;
  $("app").innerHTML=`<div class="bar"><i style="width:${(S.offset+Math.min(S.i,S.total))/tot*100}%"></i></div>
  <p class="note" style="margin:0 0 8px">${S.i<S.total?`${pos} of ${tot}`:"One more look"}</p>
- <div class="lp"><div class="meta"><span class="tag">Source ${esc(p.bank)}</span><span>${esc(p.area)}</span></div><h2>${esc(p.topic)}</h2><p>${esc(p.t)}</p></div>
+ <div class="lp"><div class="meta"><span class="tag">Source ${esc(p.bank)}</span><span>${esc(p.area)}</span>${(()=>{const c=load().p[id];return c&&c.miss&&!c.sure?`<span class="tag" style="color:var(--bad);border-color:var(--bad)">Missed in review</span>`:""})()}</div><h2>${esc(p.topic)}</h2><p>${esc(p.t)}</p></div>
  <div class="row"><button class="btn ok" id="k">I knew this</button><button class="btn ghost" id="n">Not sure: show again soon</button><button class="btn ghost" id="x" style="margin-left:auto">Stop</button></div>`;
  $("k").onclick=()=>{if(S.i<S.total)rate(id,true);S.i++;show()};
  $("n").onclick=()=>{if(S.i<S.total){rate(id,false);S.again.push(id)}S.i++;show()};

@@ -253,22 +253,27 @@ function mockPick(n,pool){const by={clin:[],ebp:[],org:[]};shuffle(pool.slice())
 const DSIZE=5,DGUIDE=4;
 const todayKey=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
 const guideQ=q=>q.gen?genOpen(q.gen):(!q.stars&&q.cat!=="mybank"&&studiedTopic(q.topic,q.cat));
-const bankPool=s=>BANK.filter(q=>!q.gen&&q.stars===s);
+/* My bank sessions use only questions whose learning point you've marked Sure (cgn-points, id "lp-"+question id).
+   A wrong answer to a My bank question moves its learning point back to Not sure. */
+const PK="cgn-points",ptsLoad=()=>{try{const x=JSON.parse(localStorage.getItem(PK));return x&&x.pts?Object.assign({p:{},del:{},sets:{}},x):null}catch(e){return null}};
+const isSure=(P,q)=>!!(P&&P.pts["lp-"+q.id]&&P.p["lp-"+q.id]&&P.p["lp-"+q.id].sure);
+const bankPool=s=>{const P=ptsLoad();return BANK.filter(q=>!q.gen&&q.stars===s&&isSure(P,q))};
+const hasBank=s=>BANK.some(q=>!q.gen&&q.stars===s);
 function orderPool(pool,d,now,w){const due=pool.filter(q=>d.q[q.id]&&d.q[q.id].due<=now).sort((a,b)=>w(a)-w(b)),fresh=shuffle(pool.filter(q=>!d.q[q.id])).sort((a,b)=>w(a)-w(b)),later=pool.filter(q=>d.q[q.id]&&d.q[q.id].due>now).sort((a,b)=>d.q[a.id].due-d.q[b.id].due);return {due,fresh,later}}
-function pickBank(){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
- const pick=(pool,n,skip)=>{const o=orderPool(pool.filter(q=>!skip.has(q.id)),d,now,w);return [...o.due,...o.fresh,...o.later].slice(0,n)};
- const used=new Set();let A=pick(bankPool(5),DSIZE,used);A.forEach(q=>used.add(q.id));let B=pick(bankPool(3),DSIZE,used);B.forEach(q=>used.add(q.id));
- if(A.length<DSIZE)A=A.concat(pick(bankPool(3),DSIZE-A.length,used));A.forEach(q=>used.add(q.id));
- if(B.length<DSIZE)B=B.concat(pick(bankPool(5),DSIZE-B.length,used));
- return [A,B].filter(x=>x.length).map((x,i,arr)=>({src:x.every(q=>q.stars===5)?"A":x.every(q=>q.stars===3)?"B":"A and B",ids:x.map(q=>q.id)}))}
+function pickSource(s){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
+ const o=orderPool(bankPool(s),d,now,w);return [...o.due,...o.fresh,...o.later].slice(0,DSIZE).map(q=>q.id)}
 function dailyPlan(){const d=load();let p=d.daily;
- if(!p||p.date!==todayKey()||!p.v2){const g=pickDaily(DSIZE*DGUIDE,true).map(q=>q.id),S=[];for(let i=0;i<DGUIDE;i++)S.push({src:"guide",ids:g.slice(i*DSIZE,(i+1)*DSIZE)});
-  const keep=p&&p.date===todayKey()?p.done.filter(Boolean).length:0;
-  pickBank().forEach(x=>S.push(x));p={date:todayKey(),v2:1,sessions:S,ids:S.flatMap(x=>x.ids),done:S.map((x,i)=>i<Math.min(keep,DGUIDE))};d.daily=p;save(d)}return p}
-const sessLabel=(p,k)=>{const s=p.sessions[k];return s.src==="guide"?"guide questions":"My bank · Source "+s.src};
+ if(!p||p.date!==todayKey()||!p.v3){const g=pickDaily(DSIZE*DGUIDE,true).map(q=>q.id),S=[];for(let i=0;i<DGUIDE;i++)S.push({src:"guide",ids:g.slice(i*DSIZE,(i+1)*DSIZE)});
+  const keep=p&&p.date===todayKey()?p.done.slice(0,DGUIDE).filter(Boolean).length:0;
+  if(hasBank(5))S.push({src:"A",ids:[]});if(hasBank(3))S.push({src:"B",ids:[]});
+  p={date:todayKey(),v2:1,v3:1,sessions:S,ids:g,done:S.map((x,i)=>i<Math.min(keep,DGUIDE))};d.daily=p;save(d)}return p}
+const sessLabel=(p,k)=>{const s=p.sessions[k];return s.src==="guide"?"guide questions":"My bank · Source "+s.src+" (Sure points)"};
 const byIdQ=id=>BANK.find(q=>q.id===id)||(/^gen-/.test(id)?TOPICS.find(t=>t.gen).qs.find(q=>q.id===id):null);
 function dailyNext(){const p=dailyPlan();const k=p.done.indexOf(false);return k<0?null:k}
-function startDaily(k){const p=dailyPlan(),s=p.sessions[k];let qs=s.ids.map(byIdQ).filter(q=>q&&(s.src==="guide"?guideQ(q):true));
+function startDaily(k){const p=dailyPlan(),s=p.sessions[k];
+ if(s.src!=="guide"){const ids=pickSource(s.src==="A"?5:3);if(!ids.length){markDaily(k);$("app").innerHTML=`<div class="card"><h2>No Sure points in Source ${s.src} yet</h2><p style="margin-top:0">This session only tests learning points you've marked <b>I knew this</b>. Review your <a href="../points/">learning points</a> first, and their questions will appear here. This session is counted as done for today.</p><button class="btn" id="bk">Back</button></div>`;$("bk").onclick=home;return}
+  s.ids=ids;const d=load();d.daily=p;save(d)}
+ let qs=s.ids.map(byIdQ).filter(q=>q&&(s.src==="guide"?guideQ(q):true));
  if(!qs.length)qs=s.src==="guide"?pickDaily(DSIZE,true):[];if(!qs.length){markDaily(k);home();return}
  start(`Daily review · session ${k+1} of ${p.done.length} · ${sessLabel(p,k)}`,qs,{daily:k})}
 function markDaily(k){const d=load();if(d.daily&&d.daily.date===todayKey()){d.daily.done[k]=true;save(d)}}
@@ -283,7 +288,7 @@ function home(){stopTimers();document.onkeydown=null;const d=load(),ts=topicStat
  <div class="kpis"><div class="kpi"><b>${due}</b><span>due for review</span></div><div class="kpi"><b>${today}</b><span>answered today${streak(d)>1?` · ${streak(d)}-day streak`:""}</span></div><div class="kpi"><b>${acc===null?"–":acc+"%"}</b><span>accuracy, last 100</span></div><div class="kpi"><b>${BANK.filter(q=>inSrc(q)&&d.q[q.id]&&d.q[q.id].box>=4).length}</b><span>mastered</span></div></div>
  <div class="modes">
   ${(()=>{const p=real_n?dailyPlan():null,k=p?p.done.indexOf(false):-1,dots=p?p.done.map((x,i)=>`<i style="display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:4px;background:${x?"var(--teal)":i===k?"var(--red)":"var(--line)"}"></i>`).join(""):"";
-   return `<button class="mode r" id="m-daily"><b>Daily review${p&&k<0?" ✓":""}</b><span>${!p?"30 questions a day in 6 sessions of 5: four from your guides, then one each from My bank Source A and Source B.":k<0?`All ${p.done.length} sessions done today. Tap for a bonus 5.`:`Session ${k+1} of ${p.done.length} · 5 ${sessLabel(p,k)}, about 5 minutes. Overdue first, then weakest topics, then new.`}</span>${p?`<span style="display:block;margin-top:6px">${dots}</span>`:""}</button>`})()}
+   return `<button class="mode r" id="m-daily"><b>Daily review${p&&k<0?" ✓":""}</b><span>${!p?"30 questions a day in 6 sessions of 5: four from your guides, then one each from My bank Source A and Source B, using only learning points you&#39;ve marked Sure.":k<0?`All ${p.done.length} sessions done today. Tap for a bonus 5.`:`Session ${k+1} of ${p.done.length} · 5 ${sessLabel(p,k)}, about 5 minutes. Overdue first, then weakest topics, then new.`}</span>${p?`<span style="display:block;margin-top:6px">${dots}</span>`:""}</button>`})()}
   <button class="mode" id="m-quick"><b>Quick-fire</b><span>Tick topics below (or none for a mix), then go. Instant feedback.</span></button>
   <button class="mode a" id="m-mock"><b>Mock exam</b><span>Timed, 80% clinical, 10% evidence-based practice, 10% organisation, like the real AKT. 1 minute per question.</span></button>
   <a class="mode" style="border-top-color:#7b46c7;text-decoration:none" href="case.html"><b>Cases</b><span>Short patient stories: gather clues, decide, see what happens. ${typeof CASES!=="undefined"?Object.keys(CASES).length:0} so far.</span></a>
@@ -318,7 +323,8 @@ let S=null,paceT=null,mockT=null;
 function stopTimers(){clearInterval(paceT);clearInterval(mockT)}
 function start(title,qs,opt={}){if(!qs.length){alert("No questions here yet.");return}S={title,qs:qs.map(real),i:0,ans:[],t0:Date.now(),endless:!!opt.endless,mock:!!opt.mock,daily:opt.daily,flags:new Set(),qt:Date.now()};
  if(S.mock){S.end=Date.now()+S.qs.length*60000;mockT=setInterval(mockTick,1000)}show()}
-function record(q,ok,ms){const d=load(),c=d.q[q.id]||{box:0,due:0,n:0,ok:0};c.n++;if(ok){c.ok++;c.box=Math.min(GAPS.length-1,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+10*60000}d.q[q.id]=c;
+function demotePoint(q){try{const P=ptsLoad(),id="lp-"+q.id;if(!P||!P.pts[id])return;const c=P.p[id]||{box:0,due:0,n:0,ok:0};c.n=(c.n||0)+1;c.box=0;c.due=Date.now();c.sure=0;c.miss=Date.now();P.p[id]=c;localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
+function record(q,ok,ms){const d=load(),c=d.q[q.id]||{box:0,due:0,n:0,ok:0};if(!ok&&q.stars)demotePoint(q);c.n++;if(ok){c.ok++;c.box=Math.min(GAPS.length-1,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+10*60000}d.q[q.id]=c;
  d.log.push(Object.assign({t:Date.now(),theme:q.topic,ok,id:q.id,ms},SET.recall&&!S.mock?{r:1}:{}));if(d.log.length>5000)d.log=d.log.slice(-5000);save(d);return c}
 function show(){stopTimers();if(S.mock)mockT=setInterval(mockTick,1000);const q=S.qs[S.i],ans=S.ans[S.i],done=ans!==undefined&&!S.mock;S.qt=Date.now();
  const hidden=SET.recall&&ans===undefined&&!S.mock&&!S.revealed;
