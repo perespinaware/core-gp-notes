@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Statistics · Road to GP</title>
+<title>Statistics and Evidence · Road to GP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
@@ -43,11 +43,11 @@ main{padding-top:14px}
 .dm{font-size:11.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:1px 8px;border:1px solid;margin-right:2px}.dm-ebp{color:#1f6fb2;border-color:#1f6fb2}.dm-org{color:#9a5b00;border-color:#9a5b00}
 </style>
 </head>
-<body data-cat="statistics">
+<body data-cat="statistics" data-merge="ebp">
 <header class="band cat" id="band"><div class="in">
 <img class="art" src="../img/areas/statistics.svg" alt="" width="240" height="200">
 <a class="back" href="../">← Home</a>
-<h1 id="h">Statistics</h1>
+<h1 id="h">Statistics and Evidence</h1>
 <p class="lead" id="lead"></p>
 </div></header>
 <main><div class="in">
@@ -66,10 +66,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id),STU=window.RTG_STUDIED;
 const c=CATS.find(x=>x.id===document.body.dataset.cat);
 document.body.style.setProperty("--c",c.c);
-const live=c.lessons.filter(l=>l[2]).length;
-$("lead").textContent=`From ${c.src} · ${c.lessons.length} topic${c.lessons.length>1?"s":""}, ${live} live`;
+/* this page lists every lesson the Exam map puts in this part of the AKT, from any guide (the merged PDF guide) */
+const MD=document.body.dataset.merge,MERGED=[];
+if(MD&&window.RTG_DOMAIN)CATS.filter(k=>k.id!=="sca").forEach(k=>k.lessons.forEach(l=>{if(l[2]&&!/^https?:/.test(l[2])&&RTG_DOMAIN(k.id,l[2])===MD)MERGED.push({l,k})}));
+const live=MD?MERGED.length:c.lessons.filter(l=>l[2]).length;
+$("lead").textContent=MD?`All ${MERGED.length} ${MD==="ebp"?"statistics and evidence":"admin and management"} topics from across your guides · ${MERGED.filter(x=>x.k.id!==c.id).length} of them come from other study areas`:`From ${c.src} · ${c.lessons.length} topic${c.lessons.length>1?"s":""}, ${live} live`;
 if(typeof PDFS!=="undefined"&&PDFS[c.id]){const p=PDFS[c.id];$("lead").insertAdjacentHTML("afterend",`<a class="pdfbtn" href="../guides/${p[0]}" target="_blank" rel="noopener">Open the PDF guide <small>${p[1]} pages</small></a>`)}
-const ALL=c.lessons.map((l,i)=>({name:l[0],src:l[1],file:l[2],y:l[3]||0,i}));
+const ALL=MD?MERGED.map(({l,k},i)=>({name:l[0],src:(k.id===c.id?"":k.name+" · ")+l[1],file:k.id===c.id?l[2]:"../"+k.id+"/"+l[2],cat:k.id,y:l[3]||0,i})):c.lessons.map((l,i)=>({name:l[0],src:l[1],file:l[2],cat:c.id,y:l[3]||0,i}));
 const PAGE=12;let shown=PAGE,V={f:"all",sort:"yield",q:""};
 try{V.sort=localStorage.getItem("rtg-order")||"yield";if(V.sort==="guide"||V.sort==="yield"||V.sort==="todo"||V.sort==="az");else V.sort="yield";V.f=localStorage.getItem("rtg-lp-filter")||"all"}catch(e){}
 const isS=n=>STU&&STU.is(n);
@@ -85,7 +88,7 @@ function draw(){const q=V.q.trim().toLowerCase();
  $("list").innerHTML=!X.length?`<div class="lp-empty">${V.f==="todo"&&!q?"Every topic here is studied. Well done.":"No topics match."}</div>`:
  `<div class="lp-grid">${vis.map(x=>{const s=isS(x.name),inf=s&&STU.info(x.name);return `<div class="lp-it${s?" done":""}"><i></i>
   ${x.file?`<a class="ov" href="${esc(x.file)}" aria-label="Open the lesson: ${esc(x.name)}"></a>`:""}
-  <div class="t"><b title="${esc(x.name)}">${esc(x.name)}</b><div class="s"><span class="n">${String(x.i+1).padStart(2,"0")}</span>${(()=>{const d=window.RTG_DOMAIN?RTG_DOMAIN(c.id,x.file):"clin";return d==="clin"?"":`<span class="dm dm-${d}" title="${RTG_DOMAIN_LONG[d]}">${RTG_DOMAIN_NAME[d]}</span>`})()}${x.y?`<span class="yl" aria-label="AKT relevance ${x.y} of 5">${"★".repeat(x.y)}<i>${"☆".repeat(5-x.y)}</i></span>`:""}<em>${esc(x.src)}</em></div></div>
+  <div class="t"><b title="${esc(x.name)}">${esc(x.name)}</b><div class="s"><span class="n">${String(x.i+1).padStart(2,"0")}</span>${(()=>{const d=window.RTG_DOMAIN?RTG_DOMAIN(x.cat,x.file):"clin";return d==="clin"?"":`<span class="dm dm-${d}" title="${RTG_DOMAIN_LONG[d]}">${RTG_DOMAIN_NAME[d]}</span>`})()}${x.y?`<span class="yl" aria-label="AKT relevance ${x.y} of 5">${"★".repeat(x.y)}<i>${"☆".repeat(5-x.y)}</i></span>`:""}<em>${esc(x.src)}</em></div></div>
   ${x.file?`<button class="lp-sb${s?" on":""}" data-s="${esc(x.name)}" aria-pressed="${s}" title="${s?`Studied ${new Date(inf.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}. Tap to undo.`:"Add to practice, cases, Retention and Mistakes"}">${s?"✓ Studied":"Mark studied"}</button>`:`<span class="lp-soon">Coming soon</span>`}</div>`}).join("")}</div>
   <div class="lp-more"><span>Showing ${vis.length} of ${X.length}</span>${X.length>shown?`<button id="mo">Show ${Math.min(PAGE,X.length-shown)} more</button>`:""}</div>`;
  if($("mo"))$("mo").onclick=()=>{shown+=PAGE;draw()};
