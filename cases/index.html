@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My cases · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--c:#0b6e5f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.card h2{font:800 22px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;min-height:40px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:#b3263a}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h2{margin:0}
+.cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.g{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.g:hover,.g.on{border-color:var(--k)}.g.on{background:color-mix(in srgb,var(--k) 10%,var(--card))}
+.g .no{width:30px;height:30px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-weight:800}
+.g b{font-size:14px;line-height:1.2}
+.g .ct{font:800 22px "Bricolage Grotesque",sans-serif}
+.g .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.g .bar i{display:block;height:100%;background:var(--k)}
+.g small{grid-column:2/-1;color:var(--mut);font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters input,.filters select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.filters input{flex:1;min-width:180px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line);padding:12px 0;cursor:pointer}
+.list li:first-child{border-top:0}
+.list .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.list .h b{font-size:16px}
+.list .meta{color:var(--mut);font-size:13px}
+.list .sum{margin:4px 0 0;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--k);color:#fff;margin-right:4px}
+.pill.ff{background:transparent;color:#c27a00;border:1px solid #c27a00}.pill.ffd{background:transparent;color:#0b8577;border:1px solid #0b8577}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-bottom:12px}.stats b{color:var(--ink);font-size:18px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0;width:min(620px,96vw);max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+form.cs{padding:18px 20px;display:grid;gap:10px}
+form.cs h3{font:800 22px "Bricolage Grotesque",sans-serif;margin:0}
+form.cs label{font-weight:700;font-size:14px;display:grid;gap:4px}
+form.cs input,form.cs select,form.cs textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+form.cs .row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+form.cs .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){form.cs .row3{grid-template-columns:1fr 1fr}form.cs .row3>:first-child{grid-column:1/-1}}
+.age{display:grid;grid-template-columns:1fr 92px;gap:6px}
+.priv{font-size:13px;background:color-mix(in srgb,#c27a00 10%,var(--card));border:1px solid color-mix(in srgb,#c27a00 35%,transparent);border-radius:10px;padding:8px 10px}
+.cegs{display:grid;gap:6px}
+.cegs label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
+.cegs label.sug{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.cegs input{width:18px;height:18px;margin-top:2px}
+.cegs em{font-style:normal;font-size:12px;color:var(--c);font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:6px}
+.links{font-size:14px}.links a{font-weight:700}
+.note{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="band" style="background:#0b6e5f"><div class="in">
+<a class="back" href="../">← Home</a>
+<h1>My cases</h1>
+<p class="lead">Every patient you see yourself, logged in a minute and mapped to the RCGP clinical experience groups, so you can see where your experience is thin and turn cases into learning.</p>
+</div></header>
+<main><div class="in">
+ <div class="card">
+  <div class="top"><h2>Clinical experience groups</h2><button class="btn" id="add">+ Log a case</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="cov" id="cov"></div>
+  <p class="note">The nine RCGP groups. Link up to two per case; use group 9 only when nothing else fits. Tap a group to filter your cases.</p>
+ </div>
+ <div class="card">
+  <div class="top"><h2 id="lh">Your cases</h2></div>
+  <div class="filters"><input id="q" type="search" placeholder="Search problems, summaries, learning points"><select id="fg"></select><select id="ffq"><option value="">All cases</option><option value="1">FourteenFish log still to write</option><option value="2">Written up on FourteenFish</option></select></div>
+  <ul class="list" id="list"></ul>
+ </div>
+ <p class="note">Keep entries anonymous: age and sex, then a summary. No names, dates of birth, NHS numbers, addresses, or unusual details that could identify someone. FourteenFish stays your official record. <span id="syncline"></span> <a href="../sync/">Sync and backup</a></p>
+</div></main>
+
+<dialog id="dlg"><form class="cs" id="form" method="dialog">
+ <h3 id="fh">Log a case</h3>
+ <div class="priv">Anonymous only: age and sex, then a summary. No names, dates of birth, NHS numbers or addresses.</div>
+ <div class="row3">
+  <label>Seen<select id="f-how"><option>Face to face</option><option>Telephone</option><option>Video</option><option>Home visit</option><option>Online or e-consult</option><option>Other</option></select></label>
+  <label>Date<input id="f-d" type="date" required></label>
+  <label>Sex<select id="f-sex"><option value="M">Male</option><option value="F">Female</option><option value="O">Other or not stated</option></select></label>
+ </div>
+ <div class="row2">
+  <label>Age<span class="age"><input id="f-age" type="number" min="0" max="120" inputmode="numeric" required><select id="f-au"><option value="y">years</option><option value="m">months</option><option value="w">weeks</option><option value="d">days</option></select></span></label>
+  <label>Presenting problem<input id="f-p" required maxlength="120" placeholder="e.g. chest pain on exertion"></label>
+ </div>
+ <label>Summary<textarea id="f-s" rows="3" maxlength="1500" placeholder="History, examination and key findings, in brief"></textarea></label>
+ <label>What was done<textarea id="f-mg" rows="2" maxlength="800" placeholder="Investigations, treatment, referral, safety-netting, follow-up"></textarea></label>
+ <label>Learning points<textarea id="f-lp" rows="2" maxlength="800" placeholder="What you learned, would do differently, or need to look up"></textarea></label>
+ <div><b style="font-size:14px">Clinical experience groups</b> <span class="meta" id="gcount" style="font-size:13px;color:var(--mut)">(up to two)</span><div class="cegs" id="f-g"></div></div>
+ <label>FourteenFish<select id="f-ff"><option value="0">Not needed</option><option value="1">Write up as a learning log</option><option value="2">Written up</option></select></label>
+ <div class="links" id="f-links"></div>
+ <div class="acts"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="f-save" value="save">Save</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div><button class="btn bad" id="f-del" type="button">Delete</button></div>
+</form></dialog>
+
+<script src="/sync.js"></script>
+<script src="/lessons.js"></script>
+<script>
+{
+const K="cgn-cases",DAY=864e5,$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+/* RCGP clinical experience groups (WPBA); sca = matching SCA clinic group on this site */
+const CEG=[
+ {n:1,s:"Infants, children and young people",l:"Infants, children and young people (under 19)",k:"#c05621",sca:1},
+ {n:2,s:"Gender, reproductive and sexual health",l:"Gender, reproductive and sexual health (including women's, men's, LGBTQ, gynae and breast)",k:"#be185d",sca:2},
+ {n:3,s:"Long-term conditions",l:"People with long-term conditions including cancer, multi-morbidity and disability",k:"#2b6cb0",sca:3},
+ {n:4,s:"Older adults, frailty, end of life",l:"Older adults including frailty and/or people at end of life",k:"#b7791f",sca:4},
+ {n:5,s:"Mental health",l:"Mental health (including addiction, alcohol and substance misuse)",k:"#7b46c7",sca:5},
+ {n:6,s:"Acute, urgent and unscheduled care",l:"Acute, urgent and unscheduled care",k:"#b3263a",sca:6},
+ {n:7,s:"Health disadvantage and vulnerabilities",l:"People with health disadvantage and vulnerabilities (including veterans, mental capacity difficulties, safeguarding and communication difficulties or disability)",k:"#8a4b2a",sca:7},
+ {n:8,s:"Population health and health promotion",l:"Population health and health promotion (including non-acute and/or non-chronic health problems)",k:"#2f855a",sca:null},
+ {n:9,s:"Not linked to a specific group",l:"Clinical problems not linked to a specific clinical experience group (use rarely)",k:"#566573",sca:9}];
+const KW={2:/contracep|pill|coil|iud|implant|pregnan|miscarr|menopaus|hrt|period|menstru|bleed(ing)? pv|pv bleed|vagin|vulv|cervi|smear|breast|erect|prostat|testi|scrot|sti\b|chlamyd|gonorr|sexual|fertil|pcos|endometri|trans\b|gender|lgbt/i,
+ 3:/diabet|hypertens|\bbp\b|asthma|copd|heart failure|\baf\b|atrial|ckd|kidney|thyroid|epilep|parkinson|\bms\b|arthrit|gout|osteopor|cancer|tumou?r|chemo|multimorb|polypharm|chronic|disabil|long[- ]term/i,
+ 4:/frail|dementia|delirium|fall|palliat|end of life|dying|last days|care home|nursing home|anticipatory|dnacpr|respect form/i,
+ 5:/depress|anxi|low mood|panic|suicid|self[- ]harm|psych|bipolar|schizo|adhd|autis|eating|alcohol|drink|drug|opioid|cannabis|addict|insomnia|sleep|stress|ptsd|ocd|grief/i,
+ 6:/chest pain|acute|urgent|sepsis|fever|collapse|syncope|anaphyl|shortness of breath|\bsob\b|breathless|stroke|tia|headache sudden|abdominal pain|vomit|injur|fracture|burn|bleed|same[- ]day|a&e|999|111/i,
+ 7:/safeguard|homeless|refugee|asylum|veteran|learning disab|capacity|interpreter|deaf|blind|carer|domestic|abuse|neglect|prison|traveller|vulnerab|communication/i,
+ 8:/vaccin|immunis|screen|health check|smok|vap|weight|obes|diet|exercise|lifestyle|travel|prevent|promotion|nhs health check|cholesterol check/i};
+const get=()=>{try{const d=JSON.parse(localStorage.getItem(K));return d&&typeof d==="object"?{c:d.c||{},del:d.del||{}}:{c:{},del:{}}}catch(e){return {c:{},del:{}}}};
+const put=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
+const iso=x=>{const d=new Date(x);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const AU={y:["year","years"],m:["month","months"],w:["week","weeks"],d:["day","days"]};
+const who=c=>`${c.age}-${AU[c.au||"y"][0]}-old ${c.sex==="M"?(c.au==="y"&&c.age>=18?"man":"boy"):c.sex==="F"?(c.au==="y"&&c.age>=18?"woman":"girl"):"patient"}`;
+const all=()=>Object.values(get().c).sort((a,b)=>(b.d+b.m).localeCompare(a.d+a.m));
+let filterG=0,editing=null;
+$("fg").innerHTML=`<option value="0">All groups</option>`+CEG.map(g=>`<option value="${g.n}">${g.n}. ${esc(g.s)}</option>`).join("");
+$("f-g").innerHTML=CEG.map(g=>`<label data-n="${g.n}"><input type="checkbox" value="${g.n}"><span>${g.n}. ${esc(g.l)} <em></em></span></label>`).join("");
+
+function draw(){const L=all(),since=Date.now()-30*DAY,max=Math.max(1,...CEG.map(g=>L.filter(c=>(c.g||[]).includes(g.n)).length));
+ const toWrite=L.filter(c=>+c.ff===1).length,covered=CEG.filter(g=>g.n<9&&L.some(c=>(c.g||[]).includes(g.n))).length;
+ $("stats").innerHTML=`<span><b>${L.length}</b> cases</span><span><b>${L.filter(c=>new Date(c.d+"T00:00:00")>=since).length}</b> in the last 30 days</span><span><b>${covered}</b> of 8 groups seen</span><span><b style="color:${toWrite?"#c27a00":"inherit"}">${toWrite}</b> FourteenFish logs to write</span>`;
+ $("cov").innerHTML=CEG.map(g=>{const C=L.filter(c=>(c.g||[]).includes(g.n)),last=C[0];
+  return `<button class="g${filterG===g.n?" on":""}" style="--k:${g.k}" data-n="${g.n}"><span class="no">${g.n}</span><b>${esc(g.s)}</b><span class="ct">${C.length}</span><span class="bar"><i style="width:${C.length/max*100}%"></i></span><small>${last?"Last: "+fmt(last.d):g.n===9?"Use rarely":"None yet"}</small></button>`}).join("");
+ const q=$("q").value.trim().toLowerCase(),ff=$("ffq").value;$("fg").value=String(filterG);
+ const F=L.filter(c=>(!filterG||(c.g||[]).includes(filterG))&&(!ff||String(c.ff||0)===ff)&&(!q||[c.p,c.s,c.mg,c.lp].join(" ").toLowerCase().includes(q)));
+ $("lh").textContent=filterG?`Group ${filterG}: ${CEG[filterG-1].s}`:"Your cases";
+ $("list").innerHTML=F.length?F.map(c=>`<li data-id="${c.id}"><div class="h"><b>${esc(c.p)}</b><span class="meta">${esc(who(c))} · ${esc(c.how)} · ${fmt(c.d)}</span></div>
+  <div style="margin-top:4px">${(c.g||[]).map(n=>`<span class="pill" style="--k:${CEG[n-1].k}">${n}. ${esc(CEG[n-1].s)}</span>`).join("")}${+c.ff===1?`<span class="pill ff">FourteenFish to write</span>`:+c.ff===2?`<span class="pill ffd">On FourteenFish ✓</span>`:""}</div>
+  ${c.lp?`<p class="sum"><b>Learning:</b> ${esc(c.lp)}</p>`:c.s?`<p class="sum">${esc(c.s)}</p>`:""}</li>`).join(""):`<li class="note" style="cursor:default">${L.length?"No cases match.":"No cases yet. Tap “+ Log a case” after a surgery: it takes about a minute."}</li>`}
+
+/* suggestions */
+function suggest(){const t=[$("f-p").value,$("f-s").value,$("f-mg").value].join(" "),age=+$("f-age").value,au=$("f-au").value,S=new Set();
+ if($("f-age").value!==""&&(au!=="y"||age<19))S.add(1);if(au==="y"&&age>=80)S.add(4);
+ for(const n in KW)if(KW[n].test(t))S.add(+n);
+ $("f-g").querySelectorAll("label").forEach(l=>{const on=S.has(+l.dataset.n);l.classList.toggle("sug",on);l.querySelector("em").textContent=on?"suggested":""});
+ links()}
+const STOP=new Set("and the of in with for to a an on at or by from as is are was were has have had his her their this that pain left right new old year years month months day days patient review".split(" "));
+function links(){const t=($("f-p").value+" "+$("f-s").value).toLowerCase(),W=new Set(t.split(/[^a-z0-9]+/).filter(w=>w.length>3&&!STOP.has(w)));
+ const R=[];if(W.size&&typeof CATS!=="undefined")CATS.forEach(c=>c.lessons.forEach(l=>{if(!l[2]||/^https?:/.test(l[2]))return;const nm=l[0].toLowerCase();let s=0;W.forEach(w=>{if(nm.includes(w.slice(0,Math.max(5,w.length-2))))s++});if(s)R.push([s,c,l])}));
+ R.sort((a,b)=>b[0]-a[0]);const g=[...$("f-g").querySelectorAll("input:checked")].map(i=>+i.value).map(n=>CEG[n-1]).filter(x=>x.sca);
+ $("f-links").innerHTML=(R.length?`<b>Revise:</b> ${R.slice(0,3).map(([,c,l])=>`<a href="../${c.id}/${l[2]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(" · ")}`:"")+(g.length?`${R.length?"<br>":""}<b>Practise:</b> ${g.map(x=>`<a href="../sca/clinic.html?g=${x.sca}" target="_blank" rel="noopener">SCA clinic: ${esc(x.s)}</a>`).join(" · ")}`:"")}
+function limit(){const B=[...$("f-g").querySelectorAll("input")],n=B.filter(i=>i.checked).length;B.forEach(i=>i.disabled=!i.checked&&n>=2);$("gcount").textContent=n>=2?"(two chosen: untick one to change)":"(up to two)";links()}
+["f-p","f-s","f-mg","f-age","f-au"].forEach(id=>$(id).addEventListener("input",suggest));$("f-g").addEventListener("change",limit);
+
+function open(c){editing=c||null;const x=c||{d:iso(Date.now()),how:"Face to face",sex:"F",au:"y",ff:0,g:[]};
+ $("fh").textContent=c?"Edit case":"Log a case";$("f-how").value=x.how;$("f-d").value=x.d;$("f-sex").value=x.sex;$("f-age").value=x.age??"";$("f-au").value=x.au||"y";
+ $("f-p").value=x.p||"";$("f-s").value=x.s||"";$("f-mg").value=x.mg||"";$("f-lp").value=x.lp||"";$("f-ff").value=String(x.ff||0);
+ $("f-g").querySelectorAll("input").forEach(i=>i.checked=(x.g||[]).includes(+i.value));$("f-del").style.display=c?"":"none";suggest();limit();$("dlg").showModal();if(!c)$("f-age").focus()}
+/* privacy check: things that look identifying */
+function risky(t){const R=[];if(/\b\d{3}\s?\d{3}\s?\d{4}\b/.test(t))R.push("a 10-digit number (NHS number?)");if(/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/.test(t))R.push("a date (date of birth?)");
+ if(/\b(Mr|Mrs|Ms|Miss|Dr|Master)\.?\s+[A-Z][a-z]+/.test(t))R.push("a title and name");if(/\b[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}\b/.test(t))R.push("a postcode");return R}
+$("form").addEventListener("submit",ev=>{if(ev.submitter&&ev.submitter.value==="cancel")return;
+ const c={...(editing||{}),how:$("f-how").value,d:$("f-d").value,sex:$("f-sex").value,age:+$("f-age").value,au:$("f-au").value,p:$("f-p").value.trim(),s:$("f-s").value.trim(),mg:$("f-mg").value.trim(),lp:$("f-lp").value.trim(),
+  g:[...$("f-g").querySelectorAll("input:checked")].map(i=>+i.value).slice(0,2),ff:+$("f-ff").value};
+ if(!c.p||!c.d||$("f-age").value===""){ev.preventDefault();return}
+ const r=risky([c.p,c.s,c.mg,c.lp].join(" "));if(r.length&&!confirm("This looks like it may contain "+r.join(", ")+".\n\nKeep entries anonymous. Save anyway?")){ev.preventDefault();return}
+ const d=get();c.id=c.id||("c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));c.m=Date.now();d.c[c.id]=c;delete d.del[c.id];put(d);draw()});
+$("f-del").onclick=()=>{if(editing&&confirm("Delete this case?")){const d=get();delete d.c[editing.id];d.del[editing.id]=Date.now();put(d);$("dlg").close();draw()}};
+$("add").onclick=()=>open(null);
+$("list").onclick=e=>{const li=e.target.closest("li[data-id]");if(li)open(get().c[li.dataset.id])};
+$("cov").onclick=e=>{const b=e.target.closest(".g");if(!b)return;filterG=filterG===+b.dataset.n?0:+b.dataset.n;draw()};
+$("fg").onchange=()=>{filterG=+$("fg").value;draw()};$("q").oninput=draw;$("ffq").onchange=draw;
+if(location.hash==="#new")setTimeout(()=>open(null),50);
+addEventListener("storage",e=>{if(e.key===K)draw()});addEventListener("rtg-sync",draw);
+{const sl=()=>{const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();$("syncline").textContent=!on?"Sync is off: cases are only in this browser.":st&&st.ok?"Cases synced privately.":st&&st.ok===false?"Sync problem: "+st.msg+".":"Syncing…"};sl();addEventListener("rtg-sync",sl)}
+draw();
+}
+</script>
+<script src="/time.js" defer></script>
+</body>
+</html>
