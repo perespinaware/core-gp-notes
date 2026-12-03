@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--c:#1f6fb2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.card h2{font:800 22px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 12px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;min-height:40px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:#b3263a}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mh h2{margin:0}
+.mh .row{display:flex;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:10px;overflow:hidden}
+.grid .dh{font-size:12px;font-weight:700;color:var(--mut);text-align:center;padding:6px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.cell{min-height:96px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;cursor:pointer;position:relative;background:var(--card)}
+.cell:hover{background:color-mix(in srgb,var(--c) 6%,var(--card))}
+.cell.out{background:var(--bg);opacity:.55}
+.cell .dn{font-size:13px;font-weight:700;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%}
+.cell.td .dn{background:var(--c);color:#fff}
+.chip{display:block;font-size:11.5px;font-weight:700;color:#fff;background:var(--k);border-radius:5px;padding:1px 5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;width:100%;text-align:left;font-family:inherit;cursor:pointer}
+.chip.auto{background:transparent;color:var(--k);border:1px dashed var(--k)}
+.more{font-size:11px;color:var(--mut);font-weight:700}
+@media(max-width:600px){.cell{min-height:58px;padding:2px}.chip{font-size:0;height:6px;padding:0;border-radius:3px}.chip.auto{height:6px}}
+.up{list-style:none;margin:0;padding:0}
+.up li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.up li:first-child{border-top:0}
+.up .dt{text-align:center;border-radius:10px;background:var(--k);color:#fff;padding:4px 0;line-height:1.1}
+.up .dt b{display:block;font:800 20px "Bricolage Grotesque",sans-serif}.up .dt small{font-size:11px;font-weight:700;text-transform:uppercase}
+.up .tt b{display:block}.up .tt small{color:var(--mut);font-size:13px}
+.up .soon{color:#b3263a;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:5px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0;width:min(520px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+form.ev{padding:18px 20px;display:grid;gap:10px}
+form.ev h3{font:800 22px "Bricolage Grotesque",sans-serif;margin:0}
+form.ev label{font-weight:700;font-size:14px;display:grid;gap:4px}
+form.ev input,form.ev select,form.ev textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+form.ev .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form.ev .rems{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:400}
+form.ev .rems label{display:flex;gap:6px;align-items:center;font-weight:400}
+form.ev .rems input{width:18px;height:18px}
+form.ev .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:6px}
+.note{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="band" style="--band:#1f6fb2;background:#1f6fb2"><div class="in">
+<a class="back" href="../">← Home</a>
+<h1>Calendar</h1>
+<p class="lead">Course dates, teaching, exams, deadlines and other training dates. Reminders show on your home page, can pop up on this device, and can be added to your phone's calendar.</p>
+</div></header>
+<main><div class="in">
+<div class="lay">
+ <div>
+  <div class="card">
+   <div class="mh"><h2 id="mt"></h2><div class="row"><button class="btn ghost" id="prev" aria-label="Previous month">←</button><button class="btn ghost" id="tod">Today</button><button class="btn ghost" id="next" aria-label="Next month">→</button><button class="btn" id="add">+ Add</button></div></div>
+   <div class="grid" id="grid"></div>
+   <div class="legend" id="legend"></div>
+  </div>
+ </div>
+ <div>
+  <div class="card"><h2>Coming up</h2><ul class="up" id="up"></ul></div>
+  <div class="card"><h2>Reminders</h2>
+   <p class="note" style="margin-top:0">Every event shows on your home page once it is inside its reminder window, and on the day itself.</p>
+   <div id="nt"></div>
+   <p class="note"><b>For reminders when the site is closed,</b> add events to your phone's calendar: open an event and tap "Add to phone calendar", or add them all at once.</p>
+   <button class="btn ghost" id="expall">Add all upcoming to phone calendar</button>
+   <p class="note">ESR and ARCP dates from your <a href="../wpba/">WPBA page</a> appear here automatically (dashed). Change them there.</p>
+  </div>
+ </div>
+</div>
+<p class="note"><span id="syncline"></span> <a href="../sync/">Sync and backup</a></p>
+</div></main>
+
+<dialog id="dlg"><form class="ev" id="form" method="dialog">
+ <h3 id="fh">Add an event</h3>
+ <label>What<input id="f-t" required maxlength="120" placeholder="e.g. VTS half-day release: dermatology"></label>
+ <label>Type<select id="f-ty"></select></label>
+ <div class="two"><label>Date<input id="f-d" type="date" required></label><label>Ends (optional)<input id="f-e" type="date"></label></div>
+ <div class="two"><label>Time (optional)<input id="f-tm" type="time"></label><label>Where (optional)<input id="f-loc" maxlength="120" placeholder="e.g. Postgraduate centre, QMC"></label></div>
+ <label>Notes (optional)<textarea id="f-n" rows="2" maxlength="600" placeholder="Booking reference, what to bring, prep to do"></textarea></label>
+ <div><b style="font-size:14px">Remind me</b><div class="rems" id="f-rem"></div></div>
+ <div class="acts"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="f-save" value="save">Save</button><button class="btn ghost" id="f-cancel" value="cancel" formnovalidate>Cancel</button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="f-ics" type="button">Add to phone calendar</button><button class="btn bad" id="f-del" type="button">Delete</button></div></div>
+</form></dialog>
+
+<script src="/sync.js"></script>
+<script src="../wpba/data.js"></script>
+<script src="/cal.js"></script>
+<script>
+{
+const C=RTG_CAL,$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const col=e=>(C.TYPES[e.ty]||C.TYPES.other)[1];
+let view=new Date();view.setDate(1);let editing=null;
+$("f-ty").innerHTML=Object.entries(C.TYPES).map(([k,[l]])=>`<option value="${k}">${l}</option>`).join("");
+$("f-rem").innerHTML=C.REM.map(([d,l])=>`<label><input type="checkbox" value="${d}">${l}</label>`).join("");
+$("legend").innerHTML=Object.values(C.TYPES).map(([l,c])=>`<span style="--k:${c}"><i></i>${l}</span>`).join("");
+
+function draw(){
+ const L=C.all(),y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+ $("mt").textContent=first.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+ const t=C.today();let h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dh">${d}</div>`).join("");
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const s=C.iso(d);if(i>=35&&d.getMonth()!==m)break;
+  const E=L.filter(e=>C.on(e,s));
+  h+=`<div class="cell${d.getMonth()!==m?" out":""}${s===t?" td":""}" data-d="${s}"><span class="dn">${d.getDate()}</span>${E.slice(0,3).map(e=>`<button class="chip${e.auto?" auto":""}" style="--k:${col(e)}" data-id="${esc(e.id)}" title="${esc(e.t)}">${e.tm&&s===e.d?esc(e.tm)+" ":""}${esc(e.t)}</button>`).join("")}${E.length>3?`<div class="more">+${E.length-3} more</div>`:""}</div>`}
+ $("grid").innerHTML=h;
+ const U=L.filter(e=>C.end(e)>=t).slice(0,12);
+ $("up").innerHTML=U.length?U.map(e=>{const d=new Date(e.d+"T00:00:00"),n=C.daysTo(e.d),soon=C.due().some(x=>x.id===e.id);
+  return `<li data-id="${esc(e.id)}" style="--k:${col(e)}"><div class="dt"><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-GB",{month:"short"})}</small></div><div class="tt"><b>${esc(e.t)}</b><small>${esc((C.TYPES[e.ty]||C.TYPES.other)[0])}${e.tm?" · "+esc(e.tm):""}${e.loc?" · "+esc(e.loc):""}</small><br><small class="${soon?"soon":""}">${esc(C.when(e))}${e.e&&e.e>e.d?" · until "+esc(C.fmt(e.e)):""}</small></div></li>`}).join(""):`<li style="display:block;cursor:default" class="note">Nothing coming up. Tap a day or "+ Add" to put in a course, exam or deadline.</li>`;
+ drawNotify()}
+
+function drawNotify(){const el=$("nt");if(!("Notification" in window)){el.innerHTML=`<p class="note">This browser can't show pop-up notifications. Use your phone calendar instead.</p>`;return}
+ const on=localStorage.getItem("cgn-cal-notify")==="1"&&Notification.permission==="granted";
+ el.innerHTML=Notification.permission==="denied"?`<p class="note">Notifications are blocked for this site in your browser settings.</p>`:`<button class="btn ${on?"ghost":""}" id="ntb">${on?"Turn off pop-ups on this device":"Turn on pop-ups on this device"}</button><p class="note">Pop-ups appear when you open any page of the site and an event is due.</p>`;
+ const b=$("ntb");if(b)b.onclick=async()=>{if(on){localStorage.removeItem("cgn-cal-notify");drawNotify();return}
+  const p=await Notification.requestPermission();if(p==="granted"){localStorage.setItem("cgn-cal-notify","1");C.notify()}drawNotify()}}
+
+function open(e,date){editing=e&&!e.auto?e:null;const x=e||{ty:"course",d:date||C.today(),rem:[7,1]};
+ if(e&&e.auto){if(confirm(`${e.t}: ${C.fmt(e.d)}\n\nThis date comes from your WPBA page. Open it to change it?`))location.href="../wpba/";return}
+ $("fh").textContent=editing?"Edit event":"Add an event";$("f-t").value=x.t||"";$("f-ty").value=x.ty||"other";$("f-d").value=x.d||"";$("f-e").value=x.e||"";$("f-tm").value=x.tm||"";$("f-loc").value=x.loc||"";$("f-n").value=x.n||"";
+ $("f-rem").querySelectorAll("input").forEach(i=>i.checked=(x.rem||[]).includes(+i.value));
+ $("f-del").style.display=editing?"":"none";$("f-ics").style.display=editing?"":"none";$("dlg").showModal();$("f-t").focus()}
+function read(){const r=[...$("f-rem").querySelectorAll("input:checked")].map(i=>+i.value);const e=$("f-e").value;
+ return {...(editing||{}),t:$("f-t").value.trim(),ty:$("f-ty").value,d:$("f-d").value,e:e&&e>$("f-d").value?e:"",tm:$("f-tm").value,loc:$("f-loc").value.trim(),n:$("f-n").value.trim(),rem:r}}
+
+$("form").addEventListener("submit",ev=>{if(ev.submitter&&ev.submitter.value==="cancel")return;const e=read();if(!e.t||!e.d){ev.preventDefault();return}C.save(e);const d=new Date(e.d+"T00:00:00");view=new Date(d.getFullYear(),d.getMonth(),1);draw()});
+$("f-del").onclick=()=>{if(editing&&confirm("Delete this event?")){C.remove(editing.id);$("dlg").close();draw()}};
+$("f-ics").onclick=()=>{const e=read();if(editing)C.download([e],e.t.replace(/[^\w]+/g,"-").slice(0,40)+".ics")};
+$("grid").onclick=ev=>{const ch=ev.target.closest(".chip");if(ch){ev.stopPropagation();open(C.all().find(e=>e.id===ch.dataset.id));return}const c=ev.target.closest(".cell");if(c)open(null,c.dataset.d)};
+$("up").onclick=ev=>{const li=ev.target.closest("li[data-id]");if(li)open(C.all().find(e=>e.id===li.dataset.id))};
+$("add").onclick=()=>open(null);
+$("prev").onclick=()=>{view.setMonth(view.getMonth()-1);draw()};$("next").onclick=()=>{view.setMonth(view.getMonth()+1);draw()};$("tod").onclick=()=>{view=new Date();view.setDate(1);draw()};
+$("expall").onclick=()=>{const t=C.today(),L=C.all().filter(e=>C.end(e)>=t);if(!L.length){alert("No upcoming events yet.");return}C.download(L,"road-to-gp-calendar.ics")};
+addEventListener("storage",e=>{if(e.key===C.K)draw()});addEventListener("rtg-sync",draw);
+{const sl=()=>{const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();$("syncline").textContent=!on?"Sync is off: events are only in this browser.":st&&st.ok?"Events synced privately.":st&&st.ok===false?"Sync problem: "+st.msg+".":"Syncing…"};sl();addEventListener("rtg-sync",sl)}
+draw();
+}
+</script>
+<script src="/time.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
    saved on api.pinaware.com behind the SCA passcode. Nothing is stored in the public site. */
 (function(){
 "use strict";
-const KEYS=["cgn-v1","cgn-programme","cgn-time","cgn-wpba","cgn-steps","cgn-mybank","cgn-points","sca-progress"];
+const KEYS=["cgn-v1","cgn-programme","cgn-time","cgn-wpba","cgn-steps","cgn-mybank","cgn-points","sca-progress","cgn-calendar"];
 const EP_DEFAULT="https://api.pinaware.com/rtg-sync.php",META="rtg-sync-meta",STAT="rtg-sync-status",REV="rtg-sync-rev";
 const LS=window.localStorage,origSet=Storage.prototype.setItem,origRemove=Storage.prototype.removeItem;
 let internal=false,dirty=false,timer=null,lastPush=0,busy=false;
@@ -42,6 +42,9 @@ const MERGE={
  "cgn-time":(a,b)=>{const d={...(a.d||{})};for(const day in (b.d||{})){d[day]={...(d[day]||{})};for(const p in b.d[day])d[day][p]=Math.max(d[day][p]||0,b.d[day][p])}return {...a,...b,d}},
  "sca-progress":(a,b)=>{const live={...(a.live||{})};for(const k in (b.live||{}))live[k]=Math.max(live[k]||0,b.live[k]);return {...a,...b,read:{...(a.read||{}),...(b.read||{})},live}},
  "cgn-steps":(a,b)=>{const t={...(a.t||{})};for(const k in (b.t||{}))t[k]=pickN(t[k],b.t[k]);const days={...(a.days||{})};for(const k in (b.days||{}))days[k]=Math.max(days[k]||0,b.days[k]);return {...a,...b,t,days}},
+ "cgn-calendar":(a,b)=>{const del={...(a.del||{})};for(const k in (b.del||{}))del[k]=Math.max(del[k]||0,b.del[k]);const ev={};
+  [a.ev||{},b.ev||{}].forEach(E=>{for(const k in E){const x=E[k];if(!ev[k]||(x.m||0)>(ev[k].m||0))ev[k]=x}});for(const k in del)if(ev[k]&&(ev[k].m||0)<=del[k])delete ev[k];
+  const sent={...(a.sent||{}),...(b.sent||{})};return {ev,del,sent}},
  "cgn-points":(a,b)=>{const del={...(a.del||{})};for(const k in (b.del||{}))del[k]=Math.max(del[k]||0,b.del[k]);
   const pts={...(a.pts||{})};for(const k in (b.pts||{}))pts[k]=!pts[k]||(b.pts[k].it||0)>=(pts[k].it||0)?b.pts[k]:pts[k];
   for(const id in pts)if(del[id]&&del[id]>=(pts[id].it||0))delete pts[id];
