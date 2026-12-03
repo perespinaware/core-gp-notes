@@ -64,14 +64,14 @@ form.cs .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 <header class="band" style="background:#0b6e5f"><div class="in">
 <a class="back" href="../">← Home</a>
 <h1>My cases</h1>
-<p class="lead">Every patient you see yourself, logged in a minute and mapped to the RCGP clinical experience groups, so you can see where your experience is thin and turn cases into learning.</p>
+<p class="lead">Every patient you see yourself, logged in a minute and mapped to the 12 clinical experience groups, so you can see where your experience is thin and turn cases into learning.</p>
 </div></header>
 <main><div class="in">
  <div class="card">
   <div class="top"><h2>Clinical experience groups</h2><button class="btn" id="add">+ Log a case</button></div>
   <div class="stats" id="stats"></div>
   <div class="cov" id="cov"></div>
-  <p class="note">The nine RCGP groups. Link up to two per case; use group 9 only when nothing else fits. Tap a group to filter your cases.</p>
+  <p class="note">The 12 clinical experience groups the SCA cases are drawn from. Link up to three per case. Tap a group to filter your cases. When you write a case up on FourteenFish, its learning log asks for the shorter list of nine WPBA groups.</p>
  </div>
  <div class="card">
   <div class="top"><h2 id="lh">Your cases</h2></div>
@@ -96,7 +96,7 @@ form.cs .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  <label>Summary<textarea id="f-s" rows="3" maxlength="1500" placeholder="History, examination and key findings, in brief"></textarea></label>
  <label>What was done<textarea id="f-mg" rows="2" maxlength="800" placeholder="Investigations, treatment, referral, safety-netting, follow-up"></textarea></label>
  <label>Learning points<textarea id="f-lp" rows="2" maxlength="800" placeholder="What you learned, would do differently, or need to look up"></textarea></label>
- <div><b style="font-size:14px">Clinical experience groups</b> <span class="meta" id="gcount" style="font-size:13px;color:var(--mut)">(up to two)</span><div class="cegs" id="f-g"></div></div>
+ <div><b style="font-size:14px">Clinical experience groups</b> <span class="meta" id="gcount" style="font-size:13px;color:var(--mut)">(up to three)</span><div class="cegs" id="f-g"></div></div>
  <label>FourteenFish<select id="f-ff"><option value="0">Not needed</option><option value="1">Write up as a learning log</option><option value="2">Written up</option></select></label>
  <div class="links" id="f-links"></div>
  <div class="acts"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="f-save" value="save">Save</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div><button class="btn bad" id="f-del" type="button">Delete</button></div>
@@ -107,24 +107,34 @@ form.cs .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 <script>
 {
 const K="cgn-cases",DAY=864e5,$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-/* RCGP clinical experience groups (WPBA); sca = matching SCA clinic group on this site */
+/* The 12 clinical experience groups of the RCGP SCA blueprint (same numbering as the SCA clinic on this site).
+   FourteenFish learning logs use a shorter list of nine WPBA groups. */
 const CEG=[
- {n:1,s:"Infants, children and young people",l:"Infants, children and young people (under 19)",k:"#c05621",sca:1},
- {n:2,s:"Gender, reproductive and sexual health",l:"Gender, reproductive and sexual health (including women's, men's, LGBTQ, gynae and breast)",k:"#be185d",sca:2},
- {n:3,s:"Long-term conditions",l:"People with long-term conditions including cancer, multi-morbidity and disability",k:"#2b6cb0",sca:3},
- {n:4,s:"Older adults, frailty, end of life",l:"Older adults including frailty and/or people at end of life",k:"#b7791f",sca:4},
- {n:5,s:"Mental health",l:"Mental health (including addiction, alcohol and substance misuse)",k:"#7b46c7",sca:5},
- {n:6,s:"Acute, urgent and unscheduled care",l:"Acute, urgent and unscheduled care",k:"#b3263a",sca:6},
- {n:7,s:"Health disadvantage and vulnerabilities",l:"People with health disadvantage and vulnerabilities (including veterans, mental capacity difficulties, safeguarding and communication difficulties or disability)",k:"#8a4b2a",sca:7},
- {n:8,s:"Population health and health promotion",l:"Population health and health promotion (including non-acute and/or non-chronic health problems)",k:"#2f855a",sca:null},
- {n:9,s:"Not linked to a specific group",l:"Clinical problems not linked to a specific clinical experience group (use rarely)",k:"#566573",sca:9}];
+ {n:1,s:"Patients under 19",l:"Infants, children and young people (under 19)",k:"#c05621"},
+ {n:2,s:"Gender, reproductive and sexual health",l:"Gender, reproductive and sexual health (including women's, men's, LGBTQ, gynae and breast)",k:"#be185d"},
+ {n:3,s:"Long-term conditions",l:"Long-term conditions including cancer, multimorbidity and disability",k:"#2b6cb0"},
+ {n:4,s:"Older adults and end of life",l:"Older adults, including frailty and people at the end of life",k:"#b7791f"},
+ {n:5,s:"Mental health",l:"Mental health, including addiction, alcohol and substance misuse",k:"#7b46c7"},
+ {n:6,s:"Urgent and unscheduled care",l:"Urgent and unscheduled care",k:"#b3263a"},
+ {n:7,s:"Health disadvantage",l:"Health disadvantage and vulnerabilities (veterans, capacity, safeguarding, communication difficulties)",k:"#8a4b2a"},
+ {n:8,s:"Ethnicity, culture and diversity",l:"Ethnicity, culture, diversity and inclusion",k:"#0e7490"},
+ {n:9,s:"Undifferentiated disease",l:"New presentation of undifferentiated disease",k:"#566573"},
+ {n:10,s:"Prescribing",l:"Prescribing",k:"#9d2a7b"},
+ {n:11,s:"Investigations and results",l:"Investigations and results",k:"#2f66d0"},
+ {n:12,s:"Professional dilemmas",l:"Professional conversations and dilemmas",k:"#4a4e8c"}];
+CEG.forEach(g=>g.sca=g.n);
+const MAXG=3;
 const KW={2:/contracep|pill|coil|iud|implant|pregnan|miscarr|menopaus|hrt|period|menstru|bleed(ing)? pv|pv bleed|vagin|vulv|cervi|smear|breast|erect|prostat|testi|scrot|sti\b|chlamyd|gonorr|sexual|fertil|pcos|endometri|trans\b|gender|lgbt/i,
  3:/diabet|hypertens|\bbp\b|asthma|copd|heart failure|\baf\b|atrial|ckd|kidney|thyroid|epilep|parkinson|\bms\b|arthrit|gout|osteopor|cancer|tumou?r|chemo|multimorb|polypharm|chronic|disabil|long[- ]term/i,
  4:/frail|dementia|delirium|fall|palliat|end of life|dying|last days|care home|nursing home|anticipatory|dnacpr|respect form/i,
  5:/depress|anxi|low mood|panic|suicid|self[- ]harm|psych|bipolar|schizo|adhd|autis|eating|alcohol|drink|drug|opioid|cannabis|addict|insomnia|sleep|stress|ptsd|ocd|grief/i,
  6:/chest pain|acute|urgent|sepsis|fever|collapse|syncope|anaphyl|shortness of breath|\bsob\b|breathless|stroke|tia|headache sudden|abdominal pain|vomit|injur|fracture|burn|bleed|same[- ]day|a&e|999|111/i,
  7:/safeguard|homeless|refugee|asylum|veteran|learning disab|capacity|interpreter|deaf|blind|carer|domestic|abuse|neglect|prison|traveller|vulnerab|communication/i,
- 8:/vaccin|immunis|screen|health check|smok|vap|weight|obes|diet|exercise|lifestyle|travel|prevent|promotion|nhs health check|cholesterol check/i};
+ 8:/ethnic|cultur|religio|faith|ramadan|fasting|interpreter|language|migrant|refugee|asylum|african|asian|caribbean|traveller|gypsy|roma|fgm|lgbt|trans\b/i,
+ 9:/tired|fatigue|weight loss|dizz|vague|unexplained|malaise|night sweats|new symptom|lump|bloat|aches|not right/i,
+ 10:/prescri|medication|medicine|tablet|repeat|side[- ]effect|interaction|dose|drug review|polypharm|antibiotic|opioid|statin|warfarin|doac|hrt|contracept/i,
+ 11:/result|blood test|bloods|\blab\b|abnormal|scan|x-ray|xray|ultrasound|\becg\b|investigation|biopsy|smear result|hba1c|egfr|psa|ferritin|tsh|lft/i,
+ 12:/complain|confidential|colleague|sick note|fit note|request|dilemma|third party|relative wants|capacity|consent|boundary|gift|angry|refus|second opinion|private|dvla|insurance/i};
 const get=()=>{try{const d=JSON.parse(localStorage.getItem(K));return d&&typeof d==="object"?{c:d.c||{},del:d.del||{}}:{c:{},del:{}}}catch(e){return {c:{},del:{}}}};
 const put=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
 const iso=x=>{const d=new Date(x);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -137,10 +147,10 @@ $("fg").innerHTML=`<option value="0">All groups</option>`+CEG.map(g=>`<option va
 $("f-g").innerHTML=CEG.map(g=>`<label data-n="${g.n}"><input type="checkbox" value="${g.n}"><span>${g.n}. ${esc(g.l)} <em></em></span></label>`).join("");
 
 function draw(){const L=all(),since=Date.now()-30*DAY,max=Math.max(1,...CEG.map(g=>L.filter(c=>(c.g||[]).includes(g.n)).length));
- const toWrite=L.filter(c=>+c.ff===1).length,covered=CEG.filter(g=>g.n<9&&L.some(c=>(c.g||[]).includes(g.n))).length;
- $("stats").innerHTML=`<span><b>${L.length}</b> cases</span><span><b>${L.filter(c=>new Date(c.d+"T00:00:00")>=since).length}</b> in the last 30 days</span><span><b>${covered}</b> of 8 groups seen</span><span><b style="color:${toWrite?"#c27a00":"inherit"}">${toWrite}</b> FourteenFish logs to write</span>`;
+ const toWrite=L.filter(c=>+c.ff===1).length,covered=CEG.filter(g=>L.some(c=>(c.g||[]).includes(g.n))).length;
+ $("stats").innerHTML=`<span><b>${L.length}</b> cases</span><span><b>${L.filter(c=>new Date(c.d+"T00:00:00")>=since).length}</b> in the last 30 days</span><span><b>${covered}</b> of 12 groups seen</span><span><b style="color:${toWrite?"#c27a00":"inherit"}">${toWrite}</b> FourteenFish logs to write</span>`;
  $("cov").innerHTML=CEG.map(g=>{const C=L.filter(c=>(c.g||[]).includes(g.n)),last=C[0];
-  return `<button class="g${filterG===g.n?" on":""}" style="--k:${g.k}" data-n="${g.n}"><span class="no">${g.n}</span><b>${esc(g.s)}</b><span class="ct">${C.length}</span><span class="bar"><i style="width:${C.length/max*100}%"></i></span><small>${last?"Last: "+fmt(last.d):g.n===9?"Use rarely":"None yet"}</small></button>`}).join("");
+  return `<button class="g${filterG===g.n?" on":""}" style="--k:${g.k}" data-n="${g.n}"><span class="no">${g.n}</span><b>${esc(g.s)}</b><span class="ct">${C.length}</span><span class="bar"><i style="width:${C.length/max*100}%"></i></span><small>${last?"Last: "+fmt(last.d):"None yet"}</small></button>`}).join("");
  const q=$("q").value.trim().toLowerCase(),ff=$("ffq").value;$("fg").value=String(filterG);
  const F=L.filter(c=>(!filterG||(c.g||[]).includes(filterG))&&(!ff||String(c.ff||0)===ff)&&(!q||[c.p,c.s,c.mg,c.lp].join(" ").toLowerCase().includes(q)));
  $("lh").textContent=filterG?`Group ${filterG}: ${CEG[filterG-1].s}`:"Your cases";
@@ -157,9 +167,9 @@ function suggest(){const t=[$("f-p").value,$("f-s").value,$("f-mg").value].join(
 const STOP=new Set("and the of in with for to a an on at or by from as is are was were has have had his her their this that pain left right new old year years month months day days patient review".split(" "));
 function links(){const t=($("f-p").value+" "+$("f-s").value).toLowerCase(),W=new Set(t.split(/[^a-z0-9]+/).filter(w=>w.length>3&&!STOP.has(w)));
  const R=[];if(W.size&&typeof CATS!=="undefined")CATS.forEach(c=>c.lessons.forEach(l=>{if(!l[2]||/^https?:/.test(l[2]))return;const nm=l[0].toLowerCase();let s=0;W.forEach(w=>{if(nm.includes(w.slice(0,Math.max(5,w.length-2))))s++});if(s)R.push([s,c,l])}));
- R.sort((a,b)=>b[0]-a[0]);const g=[...$("f-g").querySelectorAll("input:checked")].map(i=>+i.value).map(n=>CEG[n-1]).filter(x=>x.sca);
+ R.sort((a,b)=>b[0]-a[0]);const g=[...$("f-g").querySelectorAll("input:checked")].map(i=>+i.value).map(n=>CEG[n-1]);
  $("f-links").innerHTML=(R.length?`<b>Revise:</b> ${R.slice(0,3).map(([,c,l])=>`<a href="../${c.id}/${l[2]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(" · ")}`:"")+(g.length?`${R.length?"<br>":""}<b>Practise:</b> ${g.map(x=>`<a href="../sca/clinic.html?g=${x.sca}" target="_blank" rel="noopener">SCA clinic: ${esc(x.s)}</a>`).join(" · ")}`:"")}
-function limit(){const B=[...$("f-g").querySelectorAll("input")],n=B.filter(i=>i.checked).length;B.forEach(i=>i.disabled=!i.checked&&n>=2);$("gcount").textContent=n>=2?"(two chosen: untick one to change)":"(up to two)";links()}
+function limit(){const B=[...$("f-g").querySelectorAll("input")],n=B.filter(i=>i.checked).length;B.forEach(i=>i.disabled=!i.checked&&n>=MAXG);$("gcount").textContent=n>=MAXG?"(three chosen: untick one to change)":"(up to three)";links()}
 ["f-p","f-s","f-mg","f-age","f-au"].forEach(id=>$(id).addEventListener("input",suggest));$("f-g").addEventListener("change",limit);
 
 function open(c){editing=c||null;const x=c||{d:iso(Date.now()),how:"Face to face",sex:"F",au:"y",ff:0,g:[]};
@@ -171,7 +181,7 @@ function risky(t){const R=[];if(/\b\d{3}\s?\d{3}\s?\d{4}\b/.test(t))R.push("a 10
  if(/\b(Mr|Mrs|Ms|Miss|Dr|Master)\.?\s+[A-Z][a-z]+/.test(t))R.push("a title and name");if(/\b[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}\b/.test(t))R.push("a postcode");return R}
 $("form").addEventListener("submit",ev=>{if(ev.submitter&&ev.submitter.value==="cancel")return;
  const c={...(editing||{}),how:$("f-how").value,d:$("f-d").value,sex:$("f-sex").value,age:+$("f-age").value,au:$("f-au").value,p:$("f-p").value.trim(),s:$("f-s").value.trim(),mg:$("f-mg").value.trim(),lp:$("f-lp").value.trim(),
-  g:[...$("f-g").querySelectorAll("input:checked")].map(i=>+i.value).slice(0,2),ff:+$("f-ff").value};
+  g:[...$("f-g").querySelectorAll("input:checked")].map(i=>+i.value).slice(0,MAXG),ff:+$("f-ff").value};
  if(!c.p||!c.d||$("f-age").value===""){ev.preventDefault();return}
  const r=risky([c.p,c.s,c.mg,c.lp].join(" "));if(r.length&&!confirm("This looks like it may contain "+r.join(", ")+".\n\nKeep entries anonymous. Save anyway?")){ev.preventDefault();return}
  const d=get();c.id=c.id||("c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));c.m=Date.now();d.c[c.id]=c;delete d.del[c.id];put(d);draw()});
