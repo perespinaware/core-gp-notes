@@ -8,6 +8,11 @@
 (function(){
 "use strict";
 const FROM=3,TO=26;
+/* lessons that a clinical week of the programme already lists as a must-know or then item: study them that week */
+const PIN={"/cardiology/fitness-to-drive.html":3,"/consulting/communicating-risk.html":3,"/prescribing/safe-prescribing-controlled-drugs.html":3,
+ "/admin/consent-capacity.html":4,"/admin/confidentiality-disclosure.html":4,"/children/young-people.html":4,
+ "/admin/safeguarding.html":10,"/older/adult-safeguarding.html":10,"/admin/mental-health-act.html":11,
+ "/older/capacity-lpa-dols.html":12,"/older/death-certification.html":12,"/admin/notifiable-infection-occupational.html":17};
 let cache=null;
 function build(){
  if(cache)return cache;
@@ -23,9 +28,12 @@ function build(){
  const area=n=>(typeof WEEKS!=="undefined"&&WEEKS[n-1]&&WEEKS[n-1].area)||"";
  const out={stats:[],admin:[]};
  [["stats","ebp"],["admin","org"]].forEach(([kind,d])=>{
-  const rest=pools[d].sort((a,b)=>a.tier-b.tier||b.y-a.y||a.k-b.k),nW=TO-FROM+1,N=rest.length;
-  for(let w=FROM;w<=TO;w++){const i=w-FROM,q=Math.floor((i+1)*N/nW)-Math.floor(i*N/nW);
-   for(let j=0;j<q&&rest.length;j++){let x=rest.findIndex(o=>o.cat===area(w));if(x<0)x=0;const it=rest.splice(x,1)[0];it.week=w;out[kind].push(it)}}});
+  const rest=pools[d].sort((a,b)=>a.tier-b.tier||b.y-a.y||a.k-b.k),nW=TO-FROM+1,N=rest.length;let placed=0;
+  for(let w=FROM;w<=TO;w++){const i=w-FROM,target=w===TO?N:Math.floor((i+1)*N/nW);
+   /* lessons pinned to this week (the clinical week already lists them) come first */
+   for(let x=rest.findIndex(o=>PIN[o.path]===w);x>=0;x=rest.findIndex(o=>PIN[o.path]===w)){const it=rest.splice(x,1)[0];it.week=w;it.pinned=1;out[kind].push(it);placed++}
+   while(placed<target&&rest.length){let x=rest.findIndex(o=>!PIN[o.path]&&o.cat===area(w));if(x<0)x=rest.findIndex(o=>!PIN[o.path]||PIN[o.path]<=w);if(x<0)break;const it=rest.splice(x,1)[0];it.week=w;out[kind].push(it);placed++}}
+  rest.forEach(it=>{it.week=TO;out[kind].push(it)});out[kind].sort((a,b)=>a.week-b.week)});
  return cache=out}
 const done=it=>!!(window.RTG_STUDIED&&RTG_STUDIED.is(it.name));
 const all=kind=>{const b=build();return b?b[kind]:[]};
