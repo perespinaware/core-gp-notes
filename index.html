@@ -57,6 +57,10 @@
 .book b{writing-mode:vertical-rl;font:800 22px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:.01em;flex:1;display:flex;align-items:center;text-align:center;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .book small{font-size:12px;font-weight:700;opacity:.9;text-align:center;line-height:1.1}
 .book small strong{display:block;font:800 24px "Bricolage Grotesque",sans-serif}
+.book.guide{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.1) 18%,rgba(255,255,255,0) 40%,rgba(0,0,0,.1) 80%,rgba(0,0,0,.4)),#16212a;border-left:6px solid #e04d61}
+.book.guide .cap{background:#e04d61;box-shadow:0 5px 0 rgba(224,77,97,.55)}
+.book.guide em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ff8a99;text-align:center;line-height:1.2;padding:0 4px}
+.book.guide b{font-size:21px}
 @media(max-width:560px){.library{--row:360px;padding:0 8px}.book{width:calc(var(--w) * .72);height:calc(var(--h) - 60px)}.book b{font-size:18px}.book img{width:44px}}
 .book .cap{display:block;flex:none;width:70%;height:4px;background:rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(255,255,255,.35)}
 @media(prefers-reduced-motion:reduce){.book{transition:none}}
@@ -192,7 +196,8 @@ $("plan").innerHTML=`<a class="tile" style="--c:#b3263a" href="programme/"><h3>A
 /* ---------- 2 study areas ---------- */
 {const hash=t=>[...t].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%997,7);
 $("shelf").innerHTML=CATS.filter(c=>c.id!=="sca").map(c=>{const n=c.lessons.length,l=c.lessons.filter(x=>x[2]).length,w=Math.round(96+n*1.4),h=330+hash(c.id)%40,tilt=hash(c.id+"t")%9===0?" tilt":"";
- return `<span class="slot"><a class="book${tilt}" style="--c:${c.c};--w:${w}px;--h:${h}px" href="${c.id}/" title="${esc(c.src)}" aria-label="${esc(c.name)}: ${n} topics, ${l} live"><i class="cap"></i><img src="img/areas/${c.id}.svg" alt="" width="64" height="54" onerror="this.remove()"><b>${esc(c.name)}</b><small><strong>${n}</strong>topics</small><i class="cap"></i></a></span>`}).join("");}
+ return `<span class="slot"><a class="book${tilt}" style="--c:${c.c};--w:${w}px;--h:${h}px" href="${c.id}/" title="${esc(c.src)}" aria-label="${esc(c.name)}: ${n} topics, ${l} live"><i class="cap"></i><img src="img/areas/${c.id}.svg" alt="" width="64" height="54" onerror="this.remove()"><b>${esc(c.name)}</b><small><strong>${n}</strong>topics</small><i class="cap"></i></a></span>`}).join("")+[["statistics","Statistics and Evidence"],["admin","Admin and Management"]].filter(([id])=>typeof PDFS!=="undefined"&&PDFS[id]).map(([id,nm])=>{const[f,pg]=PDFS[id];
+ return `<span class="slot"><a class="book guide" style="--w:${Math.round(70+pg/9)}px;--h:372px" href="guides/${f}" target="_blank" rel="noopener" title="Core ${esc(nm)} for the GP AKT (PDF)" aria-label="Core ${esc(nm)} PDF guide, ${pg} pages"><i class="cap"></i><em>PDF guide</em><b>${esc(nm)}</b><small><strong>${pg}</strong>pages</small><i class="cap"></i></a></span>`}).join("");}
 {const sl=()=>{const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();$("syncline").textContent=!on?"Sync is off: progress is only in this browser.":st&&st.ok?"Progress synced privately.":st&&st.ok===false?"Sync problem: "+st.msg+".":"Syncing…"};sl();window.addEventListener("rtg-sync",sl)}
 /* ---------- 3 questions and practice ---------- */
 const sca=CATS.find(c=>c.id==="sca"),nCase=typeof CASES==="undefined"?null:Object.keys(CASES).length;
