@@ -42,8 +42,7 @@
 .tile p{margin:0;color:var(--mut);font-size:14px}
 .tile .live{margin-top:auto;padding-top:8px;font-weight:700;font-size:15px;color:var(--c)}
 .shelf .spine{min-height:160px}
-.lib-h{font:800 18px "Bricolage Grotesque",sans-serif;margin:26px 0 6px}
-.library{--row:276px;--plank:18px;display:flex;flex-wrap:wrap;align-items:flex-end;padding:0 14px;border-radius:14px;
+.library{--row:420px;--plank:22px;display:flex;flex-wrap:wrap;align-items:flex-end;padding:0 14px;border-radius:14px;
  background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--row) - var(--plank)),#8a5a32 calc(var(--row) - var(--plank)),#a87444 calc(var(--row) - var(--plank) + 3px),#7a4d2a calc(var(--row) - 5px),#4e3019 calc(var(--row) - 5px) var(--row)),
   light-dark(#e9dcc8,#2a2119);box-shadow:inset 0 8px 18px rgba(0,0,0,.12)}
 .library .slot{height:var(--row);display:flex;align-items:flex-end;padding-bottom:var(--plank);margin-right:3px}
@@ -53,9 +52,13 @@
 .book.tilt{transform:rotate(-4deg);margin-left:6px}
 .book:hover,.book:focus-visible{transform:translateY(-12px)}
 .book:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.book b{writing-mode:vertical-rl;font:800 13.5px/1.15 "Bricolage Grotesque",sans-serif;flex:1;display:flex;align-items:center;text-align:center;max-height:calc(var(--h) - 70px);overflow:hidden}
-.book small{font-size:11px;font-weight:700;opacity:.85;white-space:nowrap}
-.book .cap{display:block;width:70%;height:3px;background:rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(255,255,255,.35)}
+.book{padding:14px 0 12px}
+.book img{width:64px;height:auto;opacity:.8;filter:brightness(0) invert(1)}
+.book b{writing-mode:vertical-rl;font:800 22px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:.01em;flex:1;display:flex;align-items:center;text-align:center;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.book small{font-size:12px;font-weight:700;opacity:.9;text-align:center;line-height:1.1}
+.book small strong{display:block;font:800 24px "Bricolage Grotesque",sans-serif}
+@media(max-width:560px){.library{--row:360px;padding:0 8px}.book{width:calc(var(--w) * .72);height:calc(var(--h) - 60px)}.book b{font-size:18px}.book img{width:44px}}
+.book .cap{display:block;flex:none;width:70%;height:4px;background:rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(255,255,255,.35)}
 @media(prefers-reduced-motion:reduce){.book{transition:none}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
@@ -120,9 +123,7 @@
 
  <section class="sec" aria-labelledby="s2">
   <div class="sec-h"><span class="num">3</span><h2 id="s2">Study areas</h2><p>Narrated, interactive lessons from your topic guides</p></div>
-  <nav class="shelf" id="shelf" aria-label="Study areas"></nav>
-  <h3 class="lib-h">PDF library</h3>
-  <div class="library" id="pdfs" role="list" aria-label="PDF guides"></div>
+  <nav class="library" id="shelf" aria-label="Study areas"></nav>
  </section>
 
  <p class="note">For exam revision only, based on NICE and other UK guidance at the time of writing. Not clinical advice. <span id="syncline"></span> <a href="sync/">Sync and backup</a></p>
@@ -187,12 +188,9 @@ $("plan").innerHTML=`<a class="tile" style="--c:#b3263a" href="programme/"><h3>A
   return `<a class="tile" style="--c:${col}" href="wpba/"><h3>WPBA at a glance</h3><p>${next?esc(next)+" · ":""}${w.rows.filter(r=>r.met).length} of ${w.rows.length} ST${w.y.st} minimums met. FourteenFish stays your official record</p><span class="live">${esc(line)} →</span></a>`})()}`;
 
 /* ---------- 2 study areas ---------- */
-$("shelf").innerHTML=CATS.filter(c=>c.id!=="sca").map(c=>{const n=c.lessons.length,l=c.lessons.filter(x=>x[2]).length;
- return `<a class="spine has-art" style="--c:${c.c}" href="${c.id}/"><img class="sart" src="img/areas/${c.id}.svg" alt="" width="240" height="200" onerror="this.remove();this.parentNode&&this.parentNode.classList.remove('has-art')"><div><h2>${esc(c.name)}</h2><p>${esc(c.src)}</p></div><span>${n} topic${n>1?"s":""} · ${l} live</span></a>`}).join("");
-
-{const L=CATS.filter(c=>PDFS[c.id]),hash=t=>[...t].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%997,7);
-$("pdfs").innerHTML=L.map(c=>{const[f,pg]=PDFS[c.id],w=Math.round(46+pg/7),h=212+hash(c.id)%34,tilt=hash(c.id+"t")%9===0?" tilt":"";
- return `<span class="slot" role="listitem"><a class="book${tilt}" style="--c:${c.c};--w:${w}px;--h:${h}px" href="guides/${f}" target="_blank" rel="noopener" title="${esc(c.name)}: ${pg} pages" aria-label="${esc(c.name)} PDF guide, ${pg} pages"><i class="cap"></i><b>${esc(c.name)}</b><small>${pg} pp</small><i class="cap"></i></a></span>`}).join("");}
+{const hash=t=>[...t].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%997,7);
+$("shelf").innerHTML=CATS.filter(c=>c.id!=="sca").map(c=>{const n=c.lessons.length,l=c.lessons.filter(x=>x[2]).length,w=Math.round(96+n*1.4),h=330+hash(c.id)%40,tilt=hash(c.id+"t")%9===0?" tilt":"";
+ return `<span class="slot"><a class="book${tilt}" style="--c:${c.c};--w:${w}px;--h:${h}px" href="${c.id}/" title="${esc(c.src)}" aria-label="${esc(c.name)}: ${n} topics, ${l} live"><i class="cap"></i><img src="img/areas/${c.id}.svg" alt="" width="64" height="54" onerror="this.remove()"><b>${esc(c.name)}</b><small><strong>${n}</strong>topics</small><i class="cap"></i></a></span>`}).join("");}
 {const sl=()=>{const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();$("syncline").textContent=!on?"Sync is off: progress is only in this browser.":st&&st.ok?"Progress synced privately.":st&&st.ok===false?"Sync problem: "+st.msg+".":"Syncing…"};sl();window.addEventListener("rtg-sync",sl)}
 /* ---------- 3 questions and practice ---------- */
 const sca=CATS.find(c=>c.id==="sca"),nCase=typeof CASES==="undefined"?null:Object.keys(CASES).length;
