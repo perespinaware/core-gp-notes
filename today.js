@@ -1,5 +1,5 @@
 /* Road to GP · the daily routine: the same six items every day, in this order.
-   1 Study room · 2 Programme of the week · 3 Review (30 questions) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT cases (2, from the week's programme) · 6 SCA (clinic / live weeks).
+   1 Study room · 2 Programme of the week (clinical area + the week's statistics and admin lessons, from streams.js) · 3 Review (30 questions) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT cases (2, from the week's programme) · 6 SCA (clinic / live weeks).
    A minimum day (one tap, per date, saved in cgn-v1.dayMode so it syncs) keeps only items 2, 3 (first session) and 5; the rest show as optional.
    Nothing carries over: every day starts fresh. The 3-hour study target is shown separately, as time engaged on the site and the study timer.
    Ticks are worked out from progress the site already saves. */
@@ -27,10 +27,12 @@ function all(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},m=mode(k),out=[];
  try{if(typeof WEEKS!=="undefined"&&typeof PROG!=="undefined"){const ps=new Date(((pr&&pr.start)||PROG.start)+"T00:00:00");cw=Math.floor((now-ps)/7/DAY)+1;if(cw>=1&&cw<=WEEKS.length)wk=WEEKS[cw-1]}}catch(e){}
  const w=(pr&&pr.weeks&&pr.weeks[cw])||{},tk=w.ticks||{},tt=w.tickT||{};
  if(wk){const i=wk.must.findIndex((_,j)=>!tk["m"+j]);next=i>=0?wk.must[i]:(wk.then.find((_,j)=>!tk["t"+j])||"")}
+ const R=window.RTG_STREAMS,streamNext=(kind,l)=>{if(!R||!cw)return "";const W=R.forWeek(kind,cw),L=[...R.catchUp(kind,cw),...W].filter(x=>!R.done(x));
+  return !W.length&&!L.length?"":` · ${l}: ${L.length?L[0].name+(L.length>1?` (+${L.length-1})`:""):"done ✓"}`};
  const tickToday=Object.keys(tt).some(x=>tk[x]&&dk(tt[x])===k);
  const lessonToday=Object.values(v.studied||{}).some(s=>s.on&&s.via==="lesson"&&dk(s.t)===k);
  const pDone=tickToday||lessonToday;
- out.push({id:"prog",label:"Programme of the week",detail:pDone?"Today's item done":(wk?`Week ${cw}: ${wk.f}${next?" · next: "+next.replace(/\s*★+$/,""):""}`:"This week's programme topic"),href:"/programme/",done:pDone});
+ out.push({id:"prog",label:"Programme of the week",detail:(pDone?"Today's item done · ":"")+(wk?`Week ${cw} · Clinical: ${wk.f}${next&&!pDone?" ("+next.replace(/\s*★+$/,"")+")":""}${streamNext("stats","Statistics")}${streamNext("admin","Admin")}`:"This week's programme topic"),href:"/programme/",done:pDone});
  /* 3. Review: 30 questions in 6 sessions of 5 (4 from your guides, then My bank Source A and Source B). Minimum day: the first session */
  const dp=v.daily&&v.daily.date===k?v.daily:null,dl=dp?dp.done.filter(Boolean).length:0,tot=dp&&dp.v2?dp.done.length:6,need=m==="min"?1:tot;
  out.push({id:"review",label:m==="min"?"Review: one session":`Review: ${tot*5} questions`,detail:!studied?"Study a topic first to unlock questions":dl>=need?(dl>=tot?`All ${tot} sessions done`:"Today's session done"):`Session ${dl+1} of ${need} · 5 questions`,href:"/akt/",done:studied>0&&dl>=need,prog:[Math.min(dl,need),need]});

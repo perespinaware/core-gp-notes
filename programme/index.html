@@ -60,7 +60,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
 .scroll{overflow-x:auto}
 .ph{font-size:13px;font-weight:700;color:var(--mut);padding:12px 8px 4px;border-bottom:2px solid var(--line)}
 .mbar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;border:1px solid var(--line);min-width:60px}.mbar div{height:100%}
-.stream td:first-child{width:36px;color:var(--mut)}
+.stream td:first-child{width:56px;color:var(--mut)}
+.meas.sblock{display:block;border-bottom:0;padding-top:4px}.sblock>span{font-weight:700}.slist{list-style:none;margin:6px 0 0;padding:0}.slist li{display:flex;gap:8px;align-items:baseline;padding:3px 0;flex-wrap:wrap}.slist .ck{width:18px;height:18px;border:2px solid var(--line);border-radius:5px;display:inline-grid;place-items:center;font-size:12px;font-weight:800;flex:none;align-self:center}.slist li.ok .ck{background:var(--teal);border-color:var(--teal);color:#fff}.slist li.ok a{opacity:.7}
 .t1d,.t2d,.t3d{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .t1d{background:var(--red)}.t2d{background:var(--amber)}.t3d{background:var(--line)}
 .note{font-size:13px;color:var(--mut)}
@@ -86,7 +87,11 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
 <nav class="nav" id="nav"></nav>
 <div id="app"></div>
 </div>
+<script src="/lessons.js"></script>
+<script src="/domains.js"></script>
+<script src="/studied.js"></script>
 <script src="data.js"></script>
+<script src="/streams.js"></script>
 <script src="../sca/cases.js"></script>
 <script>
 {
@@ -165,7 +170,13 @@ function stStat(kind,name,phase){const st=S[kind]||{},manual=phase?st[name+"|"+p
  if(manual==="Done"&&v!=="Done")v="Done";else if(!phase&&manual==="In progress"&&v==="Not started")v="In progress";
  const why=(e.secs||e.q)?`${Math.round(e.secs/60)} min${e.hasQ?`, ${e.q} questions${e.q?" ("+pct(e.c/e.q)+" right)":""}`:""}`:(manual?"Entered by you":"");
  return {v,why,e}}
-function nextStream(kind){const L=kind==="stats"?STATS:ADMIN;return L.find(([n])=>stStat(kind,n).v!=="Done")}
+function nextStream(kind){const n=curWeek(),L=[...RTG_STREAMS.catchUp(kind,n),...RTG_STREAMS.forWeek(kind,n)].filter(x=>!RTG_STREAMS.done(x));return L.length?[L[0].name]:null}
+/* this week's statistics and admin lessons (from the Exam map), plus any not yet studied from earlier weeks */
+function streamBlock(n){const R=RTG_STREAMS;
+ const li=it=>{const d=R.done(it);return `<li class="sl${d?" ok":""}"><span class="ck">${d?"✓":""}</span><a href="..${esc(it.path)}">${esc(it.name)}</a> <span class="note">· ${esc(it.catName)}</span></li>`};
+ return [["stats","Statistics"],["admin","Admin"]].map(([k,l])=>{const W=R.forWeek(k,n),C=R.catchUp(k,n),dn=W.filter(R.done).length;
+  return `<div class="meas sblock"><span>${l}${W.length?` · ${dn} of ${W.length} studied`:""}</span>${W.length?`<ul class="slist">${W.map(li).join("")}</ul>`:`<div class="note">${n<R.FROM?"Statistics and admin lessons start in week "+R.FROM+".":n>R.TO?"All "+l.toLowerCase()+" lessons were planned by week "+R.TO+". Revisit them alongside your error log.":"None planned this week."}</div>`}
+  ${C.length?`<div class="note" style="margin-top:6px"><b>Catch up from earlier weeks (${C.length})</b></div><ul class="slist">${C.map(li).join("")}</ul>`:""}</div>`}).join("")}
 function weekView(n){const i=info(n),w=W(n),q=qs(n),cw=curWeek();
  const sec=(title,col,list,key)=>list.length?`<div class="tier-h"><i style="background:${col}"></i>${title}</div><ul class="items">${list.map((t,k)=>`<li><label><input type="checkbox" data-t="${key}${k}" ${(w.ticks||{})[key+k]?"checked":""}><span>${esc(t)}</span></label></li>`).join("")}</ul>`:"";
  const st=nextStream("stats"),ad=nextStream("admin");
@@ -176,6 +187,8 @@ function weekView(n){const i=info(n),w=W(n),q=qs(n),cw=curWeek();
   ${sec("Must know: study first","var(--red)",i.must,"m")}${sec("Then","var(--amber)",i.then,"t")}
   ${i.ift.length?`<details class="ift"><summary>Only if time (${i.ift.length})</summary>${sec("Lower yield","var(--line)",i.ift,"i")}</details>`:""}
   ${n<=26?`<p class="note">★★ flagged repeatedly and ★ flagged by RCGP AKT examiners.</p>`:""}
+  <div class="tier-h"><i style="background:var(--acc)"></i>Statistics and admin this week</div>
+  ${streamBlock(n)}
  </div><div>
   <div class="auto">Questions this week: <b>${q.q}</b> of ${i.q} · accuracy <b style="color:${q.q?(q.c/q.q>=S.target?"var(--teal)":"var(--red)"):"inherit"}">${q.q?pct(q.c/q.q):"–"}</b><div class="note">${q.a.q} from AKT practice (automatic) + ${+w.oq||0} from other banks</div></div>
   <div class="field"><label for="oq">Other question banks: done</label><input id="oq" type="number" min="0" value="${w.oq??""}"></div>
@@ -187,11 +200,8 @@ function weekView(n){const i=info(n),w=W(n),q=qs(n),cw=curWeek();
   <p class="note">These fill in automatically. Tick the lists to show coverage. Do cases or turn on recall first for understanding. Answer questions for application. Daily review brings questions back after a week for retention.</p>
   ${(()=>{if(typeof scaWeek!=="function")return "";const ws=new Date(new Date(S.start+"T00:00:00").getTime()+(n-1)*7*DAY+3*DAY),x=scaWeek(ws),G=SCA_GROUPS[x.group],cl=x.phase==="clinic",no=SCA_CYCLE.order.indexOf(x.group)+1;
    return `<h3>SCA (alternate weeks)</h3><div class="meas"><span>${cl?`Clinic ${no}: ${esc(G.name)}`:`Live practice: a case from clinic ${no}, ${esc(G.name)}`}</span><div class="note">${cl?"Work through the taught cases and model consultations.":"One 12-minute live case with examiner feedback."} <a href="../sca/">Open the SCA clinic</a></div></div>`})()}
-  <h3>Weekly streams (1 hour each)</h3>
-  ${[["stats","Statistics",st],["admin","Admin",ad]].map(([k,l,x])=>{if(!x)return `<div class="meas"><span>${l}: all done</span></div>`;const r=stStat(k,x[0]),m=STREAM_MAP[x[0]];
-   return `<div class="meas"><span>${l}: ${esc(x[0])}</span>${statusTag(r.v)}<div class="note">${r.why?esc(r.why)+" · ":""}${m&&m.pages.length?`<a href="..${m.pages[0]}">open the lesson</a> · `:""}${m&&m.themes.length?`<a href="../akt/">questions in AKT practice</a> · `:""}<a href="#" data-tm="${k}:${esc(x[0])}">time it with the study timer</a></div></div>`}).join("")}
   <p class="note">Not sure which guide a topic belongs to? The <a href="../exam-map/">Exam map</a> sorts every topic into clinical, statistics and admin.</p>
-  <p class="note">A stream topic is done after 45 minutes on it plus 5+ questions at 70% (where questions exist), or 10+ questions at 70%.</p>
+  <p class="note">Every statistics and admin lesson on the Exam map has a week, so all of them are covered by week ${RTG_STREAMS.TO}. A lesson counts once you finish it (or mark it studied).</p>
   <label class="note" for="wnotes">Notes</label><textarea id="wnotes">${esc(w.notes||"")}</textarea>
   <div class="row" style="margin-top:10px"><a class="btn" href="../akt/">Practise in AKT practice</a><a class="btn ghost" href="../blueprint/">Blueprint</a></div>
  </div></div></div>`;
@@ -220,7 +230,7 @@ function dash(){const cw=curWeek(),done=Object.entries(S.weeks).filter(([k,v])=>
  const rows=PHASES.map(p=>{let wd=0,qt=0,qd=0,qc=0,h=0;for(let n=p.weeks[0];n<=p.weeks[1];n++){const w=W(n),q=qs(n);if(w.status==="Done")wd++;qt+=info(n).q;qd+=q.q;qc+=q.c;h+=hoursOf(n).h}return {p,wd,tot:p.weeks[1]-p.weeks[0]+1,qt,qd,qc,h}});
  const all=rows.reduce((a,r)=>({wd:a.wd+r.wd,tot:a.tot+r.tot,qt:a.qt+r.qt,qd:a.qd+r.qd,qc:a.qc+r.qc,h:a.h+r.h}),{wd:0,tot:0,qt:0,qd:0,qc:0,h:0});
  const ms=[0,1,2,3].map(k=>{let s=0;for(let n=1;n<=69;n++)s+=mscore(meas(n)[k].v);return s/69});
- const sd=STATS.filter(([n])=>stStat("stats",n).v==="Done").length,ad=ADMIN.filter(([n])=>stStat("admin",n).v==="Done").length;
+ const SL=RTG_STREAMS.all("stats"),AL=RTG_STREAMS.all("admin"),sd=SL.filter(RTG_STREAMS.done).length,ad=AL.filter(RTG_STREAMS.done).length;
  const openErr=S.errors.filter(e=>e.status!=="Resolved").length,mk=allMocks();
  $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${cw||"–"}</b><span>current week of 69</span></div><div class="kpi"><b>${weeksLeft}</b><span>weeks until the exam</span></div><div class="kpi"><b>${pct(all.wd/69)}</b><span>${all.wd} weeks done</span></div><div class="kpi"><b style="color:${behind?"var(--red)":"var(--teal)"}">${behind?behind+" behind":"On track"}</b><span>schedule</span></div></div>
  <div class="card"><h2>Progress by phase</h2><div class="scroll"><table><thead><tr><th>Phase</th><th class="n">Weeks done</th><th class="n">Questions</th><th class="n">Accuracy</th><th class="n">Hours</th></tr></thead><tbody>
@@ -228,7 +238,7 @@ function dash(){const cw=curWeek(),done=Object.entries(S.weeks).filter(([k,v])=>
  <tr><td><b>Total</b></td><td class="n"><b>${all.wd}/69</b></td><td class="n"><b>${all.qd} / ${all.qt}</b></td><td class="n"><b>${all.qd?pct(all.qc/all.qd):"–"}</b></td><td class="n"><b>${Math.round(all.h*10)/10}</b></td></tr></tbody></table></div>
  <p class="note">Accuracy target: ${pct(S.target)}. Question totals include AKT practice (automatic) and other banks you enter each week.</p></div>
  <div class="card"><h2>The four mastery measures</h2>${MEAS.map((m,k)=>`<div class="row" style="justify-content:space-between;margin-bottom:8px;flex-wrap:nowrap"><span style="flex:1">${m}</span><div class="mbar" style="width:40%"><div style="width:${ms[k]*100}%;background:var(--acc)"></div></div><b style="width:52px;text-align:right">${pct(ms[k])}</b></div>`).join("")}<p class="note">Yes counts 1, Partial counts ½, across all 69 weeks.</p></div>
- <div class="kpis"><div class="kpi"><b>${sd}/${STATS.length}</b><span>statistics topics done</span></div><div class="kpi"><b>${ad}/${ADMIN.length}</b><span>admin topics done</span></div><div class="kpi"><b>${openErr}</b><span>errors still open</span></div><div class="kpi"><b>${CURRIC.filter(c=>passOf(c,1)==="Done").length}/32</b><span><a href="#curric">topic guides: first pass</a></span></div><div class="kpi"><b>${mk.length?pct(mk.reduce((s,m)=>s+m.c/m.q,0)/mk.length):"–"}</b><span>average mock score (${mk.length})</span></div></div>`}
+ <div class="kpis"><div class="kpi"><b>${sd}/${SL.length}</b><span>statistics lessons studied</span></div><div class="kpi"><b>${ad}/${AL.length}</b><span>admin lessons studied</span></div><div class="kpi"><b>${openErr}</b><span>errors still open</span></div><div class="kpi"><b>${CURRIC.filter(c=>passOf(c,1)==="Done").length}/32</b><span><a href="#curric">topic guides: first pass</a></span></div><div class="kpi"><b>${mk.length?pct(mk.reduce((s,m)=>s+m.c/m.q,0)/mk.length):"–"}</b><span>average mock score (${mk.length})</span></div></div>`}
 
 /* ---------- programme ---------- */
 function plan(){const cw=curWeek();let html="";
@@ -274,11 +284,10 @@ function curric(){const P=["First pass","Depth","Consolidation","Exam revision"]
 }
 
 /* ---------- streams ---------- */
-function stream(kind){const L=kind==="stats"?STATS:ADMIN,st=S[kind],title=kind==="stats"?"Statistics and evidence":"Admin and management";
- $("app").innerHTML=`<div class="card"><h2>${title}</h2><p class="note" style="margin-top:0">Status fills in automatically from time on the topic's lesson or the study timer, and your questions. Done = 45 minutes plus 5+ questions at 70% (where questions exist), or 10+ questions at 70%. A Phase 3 or 4 revisit counts after 20 minutes or 10+ questions at 70% in that phase. One hour a week, highest-yield first (red = tier 1). This is about 10% of the AKT. Revisit each topic in Phases 3 and 4.</p>
- <div class="scroll"><table class="stream"><thead><tr><th>#</th><th>Topic</th><th>Status</th><th class="hm">Phase 3</th><th class="hm">Phase 4</th></tr></thead><tbody>
- ${L.map(([n,t],k)=>{const r=stStat(kind,n),r3=stStat(kind,n,3).v,r4=stStat(kind,n,4).v;return `<tr><td>${k+1}</td><td><i class="t${t}d"></i>${esc(n)}${r.why?`<div class="note">${esc(r.why)}</div>`:""}</td><td>${statusTag(r.v)}</td>
- <td class="hm">${r3?statusTag(r3):"–"}</td><td class="hm">${r4?statusTag(r4):"–"}</td></tr>`}).join("")}
+function stream(kind){const L=RTG_STREAMS.all(kind),cw=curWeek(),title=kind==="stats"?"Statistics and evidence":"Admin and management",dn=L.filter(RTG_STREAMS.done).length;
+ $("app").innerHTML=`<div class="card"><h2>${title}</h2><p class="note" style="margin-top:0">Every ${kind==="stats"?"statistics":"admin"} lesson from the <a href="../exam-map/">Exam map</a>, each given a programme week (highest yield first, matched to the week's clinical area where possible), so all ${L.length} are covered by week ${RTG_STREAMS.TO}. About 10% of the AKT. ${dn} of ${L.length} studied.</p>
+ <div class="scroll"><table class="stream"><thead><tr><th>Week</th><th>Lesson</th><th>Status</th></tr></thead><tbody>
+ ${L.map(it=>{const d=RTG_STREAMS.done(it),late=!d&&it.week<cw;return `<tr><td>${it.week}${it.week===cw?`<div class="note">this week</div>`:""}</td><td><a href="..${esc(it.path)}">${esc(it.name)}</a><div class="note">${esc(it.catName)}</div></td><td><span class="tag ${d?"done":late?"prog":""}">${d?"Studied":late?"Catch up":"Not started"}</span></td></tr>`}).join("")}
  </tbody></table></div>${kind==="stats"?`<p class="note">Calculation practice with new numbers every time is in <a href="../akt/">AKT practice → Calculation drill</a>.</p>`:""}</div>`;
  }
 
