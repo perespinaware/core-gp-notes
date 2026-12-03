@@ -42,7 +42,7 @@
 .tile p{margin:0;color:var(--mut);font-size:14px}
 .tile .live{margin-top:auto;padding-top:8px;font-weight:700;font-size:15px;color:var(--c)}
 .shelf .spine{min-height:160px}
-.library{--row:420px;--plank:22px;display:flex;flex-wrap:wrap;align-items:flex-end;padding:0 14px;border-radius:14px;
+.library{--row:430px;--plank:22px;display:flex;flex-wrap:wrap;align-items:flex-end;padding:0 14px;border-radius:14px;
  background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--row) - var(--plank)),#8a5a32 calc(var(--row) - var(--plank)),#a87444 calc(var(--row) - var(--plank) + 3px),#7a4d2a calc(var(--row) - 5px),#4e3019 calc(var(--row) - 5px) var(--row)),
   light-dark(#e9dcc8,#2a2119);box-shadow:inset 0 8px 18px rgba(0,0,0,.12)}
 .library .slot{height:var(--row);display:flex;align-items:flex-end;padding-bottom:var(--plank);margin-right:3px}
@@ -53,17 +53,17 @@
 .book:hover,.book:focus-visible{transform:translateY(-12px)}
 .book:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .book{padding:14px 0 12px}
-.book img{width:64px;height:auto;opacity:.8;filter:brightness(0) invert(1)}
-.book b{writing-mode:vertical-rl;font:800 22px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:.01em;flex:1;display:flex;align-items:center;text-align:center;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.book img{width:76px;height:auto;opacity:.8;filter:brightness(0) invert(1)}
+.book b{writing-mode:vertical-rl;font:800 27px/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:.01em;flex:1;display:flex;align-items:center;text-align:center;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .book small{font-size:12px;font-weight:700;opacity:.9;text-align:center;line-height:1.1}
-.book small strong{display:block;font:800 24px "Bricolage Grotesque",sans-serif}
+.book small strong{display:block;font:800 28px "Bricolage Grotesque",sans-serif}
 .book.guide{background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(255,255,255,.18) 14%,rgba(255,255,255,0) 34%,rgba(0,0,0,.06) 70%,rgba(0,0,0,.38)),var(--c);border-radius:5px 5px 3px 3px;box-shadow:3px 0 5px rgba(0,0,0,.3);padding:16px 0 14px}
 .book.guide .cap{width:78%;height:6px;background:#f5c84c;box-shadow:0 8px 0 rgba(245,200,76,.75)}
 .book.guide em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fde68a;text-align:center;line-height:1.2;padding:2px 6px;margin-top:6px}
 .book.guide b{font-size:29px;font-weight:800;letter-spacing:.01em;text-shadow:0 2px 3px rgba(0,0,0,.35)}
 .book.guide small strong{font-size:30px}
-@media(max-width:560px){.book.guide b{font-size:22px}.library{--row:360px;padding:0 8px}.book{width:calc(var(--w) * .72);height:calc(var(--h) - 60px)}.book b{font-size:18px}.book img{width:44px}}
-.book .cap{display:block;flex:none;width:70%;height:4px;background:rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(255,255,255,.35)}
+@media(max-width:560px){.book.guide b{font-size:22px}.library{--row:360px;padding:0 8px}.book{width:calc(var(--w) * .72);height:calc(var(--h) - 60px)}.book b{font-size:20px}.book img{width:52px}}
+.book .cap{display:block;flex:none;width:76%;height:5px;background:rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(255,255,255,.35)}
 @media(prefers-reduced-motion:reduce){.book{transition:none}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
@@ -213,9 +213,9 @@ $("plan").innerHTML=`<a class="tile" style="--c:#b3263a" href="programme/"><h3>A
 {const hash=t=>[...t].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%997,7);
 /* study areas whose topics are all statistics or admin now live in the two merged guides below */
 const nonClin=c=>window.RTG_DOMAIN&&c.lessons.filter(l=>l[2]).length&&c.lessons.filter(l=>l[2]&&!/^https?:/.test(l[2])).every(l=>RTG_DOMAIN(c.id,l[2])!=="clin");
-$("shelf").innerHTML=CATS.filter(c=>c.id!=="sca"&&!nonClin(c)).map(c=>{const n=c.lessons.length,l=c.lessons.filter(x=>x[2]).length,w=Math.round(96+n*1.4),h=330+hash(c.id)%40,tilt=hash(c.id+"t")%9===0?" tilt":"";
+$("shelf").innerHTML=CATS.filter(c=>c.id!=="sca"&&!nonClin(c)).map(c=>{const n=c.lessons.length,l=c.lessons.filter(x=>x[2]).length,w=Math.round(126+Math.min(n,24)),h=366+hash(c.id)%24,tilt=hash(c.id+"t")%9===0?" tilt":"";
  return `<span class="slot"><a class="book${tilt}" style="--c:${c.c};--w:${w}px;--h:${h}px" href="${c.id}/" title="${esc(c.src)}" aria-label="${esc(c.name)}: ${n} topics, ${l} live"><i class="cap"></i><img src="img/areas/${c.id}.svg" alt="" width="64" height="54" onerror="this.remove()"><b>${esc(c.name)}</b><small><strong>${n}</strong>topics</small><i class="cap"></i></a></span>`}).join("")+[["statistics","ebp","Statistics and Evidence","#6d28d9"],["admin","org","Admin and Management","#1e40af"]].map(([id,d,nm,col])=>{let n=0;CATS.forEach(k=>k.id!=="sca"&&k.lessons.forEach(l=>{if(l[2]&&!/^https?:/.test(l[2])&&window.RTG_DOMAIN&&RTG_DOMAIN(k.id,l[2])===d)n++}));
- return `<span class="slot"><a class="book guide" style="--c:${col};--w:${n>40?150:132}px;--h:384px" href="${id}/" title="Core ${esc(nm)} for the GP AKT: all ${n} topics, with the PDF guide" aria-label="${esc(nm)}: ${n} topics and the PDF guide"><i class="cap"></i><em>Non-clinical</em><b>${esc(nm)}</b><small><strong>${n}</strong>topics</small><i class="cap"></i></a></span>`}).join("");}
+ return `<span class="slot"><a class="book guide" style="--c:${col};--w:150px;--h:390px" href="${id}/" title="Core ${esc(nm)} for the GP AKT: all ${n} topics, with the PDF guide" aria-label="${esc(nm)}: ${n} topics and the PDF guide"><i class="cap"></i><em>Non-clinical</em><b>${esc(nm)}</b><small><strong>${n}</strong>topics</small><i class="cap"></i></a></span>`}).join("");}
 {const sl=()=>{const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();$("syncline").textContent=!on?"Sync is off: progress is only in this browser.":st&&st.ok?"Progress synced privately.":st&&st.ok===false?"Sync problem: "+st.msg+".":"Syncing…"};sl();window.addEventListener("rtg-sync",sl)}
 /* ---------- 3 questions and practice ---------- */
 const sca=CATS.find(c=>c.id==="sca"),nCase=typeof CASES==="undefined"?null:Object.keys(CASES).length;
