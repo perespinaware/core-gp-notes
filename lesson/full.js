@@ -9,16 +9,22 @@ const $=id=>document.getElementById(id),stage=$("stage"),L=window.LESSON||{},PAT
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const PK="rtg-full",prefs=get("rtg-full-prefs",{think:true,all:false}),P=get(PK,{}),me=P[PATH]=P[PATH]||{seen:[],last:0};
+if(prefs.cards===undefined)prefs.cards=matchMedia("(max-width:700px)").matches;
+/* exam radar: the first screen; after the questions it becomes the scorecard */
+if(L.radar){const r=document.createElement("section");r.className="step radar";r.dataset.t="🎯 Exam radar";r.dataset.c="var(--red)";
+ r.innerHTML=`<div class="rh"><span class="lb">EXAM RADAR</span><h2>${L.radarHead||"What the AKT asks about this topic"}</h2>${L.angle?`<p>${L.angle}</p>`:""}</div><div class="rgrid" id="rgrid"></div><p class="small">Tap an item to jump to it. As you read, 🎯 marks the facts that earn these marks. After the questions, each item turns green or red.</p>`;
+ stage.prepend(r)}
 const steps=[...stage.querySelectorAll(":scope>.step")],COL=["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)","var(--navy)","var(--ok)"];
 let si=0;
 
 /* prefs row */
 const pr=document.createElement("div");pr.className="prefs";
-pr.innerHTML=`<label><input type="checkbox" id="pthink" ${prefs.think?"checked":""}> Think-first prompts</label><label><input type="checkbox" id="pall" ${prefs.all?"checked":""}> All steps on one page</label>`;
+pr.innerHTML=`<label><input type="checkbox" id="pcards" ${prefs.cards?"checked":""}> Card mode</label><label><input type="checkbox" id="pthink" ${prefs.think?"checked":""}> Case-first prompts</label><label><input type="checkbox" id="pall" ${prefs.all?"checked":""}> All steps on one page</label>`;
 $("rail").before(pr);
 $("pthink").onchange=e=>{prefs.think=e.target.checked;put("rtg-full-prefs",prefs);document.body.classList.toggle("nothink",!prefs.think);steps.forEach(lockState)};
 document.body.classList.toggle("nothink",!prefs.think);
 $("pall").onchange=e=>{prefs.all=e.target.checked;put("rtg-full-prefs",prefs);layout()};
+$("pcards").onchange=e=>{prefs.cards=e.target.checked;put("rtg-full-prefs",prefs);layout()};
 
 /* rail */
 $("rail").innerHTML=steps.map((s,i)=>`<button data-i="${i}">${esc(s.dataset.t)}</button>`).join("");
@@ -27,7 +33,7 @@ $("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i,tr
 /* think first */
 function lockState(s){const th=s.querySelector(":scope>.think");if(!th)return;const i=steps.indexOf(s);s.classList.toggle("locked",prefs.think&&!me.seen.includes(i)&&!s.dataset.open)}
 steps.forEach((s,i)=>{const th=s.querySelector(":scope>.think");if(!th)return;
- th.innerHTML=`<span class="lb">THINK FIRST</span><p>${th.dataset.q}</p><textarea aria-label="Your answer" placeholder="Jot down what you remember, then open the step and check yourself."></textarea><div class="row"><button class="btn" type="button">Open the step</button><span class="small">Not marked; it's for you.</span></div>`;
+ th.innerHTML=`<span class="lb">${th.dataset.case?"CASE FIRST":"THINK FIRST"}</span>${th.dataset.case?`<p class="case">${th.dataset.case}</p>`:""}<p>${th.dataset.q}</p><textarea aria-label="Your answer" placeholder="Jot down what you remember, then open the step and check yourself."></textarea><div class="row"><button class="btn" type="button">Open the step</button><span class="small">Not marked; it's for you.</span></div>`;
  const k="rtg-think:"+PATH+"#"+i,ta=th.querySelector("textarea");ta.value=get(k,"")||"";ta.oninput=()=>put(k,ta.value);
  th.querySelector("button").onclick=()=>{s.dataset.open=1;lockState(s);th.querySelector("button").textContent="Step open ✓"};lockState(s)});
 
@@ -37,6 +43,31 @@ stage.querySelectorAll("table.cv").forEach(t=>{const hs=[...t.querySelectorAll("
   b.onclick=()=>{const on=b.textContent==="Hide";b.textContent=on?"Show":"Hide";t.querySelectorAll("tbody tr").forEach(r=>{const c=r.children[ci];if(c)c.classList.toggle("hid",on)})}});
  t.addEventListener("click",e=>{const c=e.target.closest("td.hid");if(c)c.classList.remove("hid")});
  const st=t.closest(".step");if(st&&!st.querySelector(".cvnote")){const n=document.createElement("p");n.className="cvnote";n.textContent="Test yourself: tap Hide on a column, recall each answer, then tap a cell to check it.";(t.closest(".tw")||t).after(n)}});
+
+/* hot spots: facts that earn marks, tied to a radar item and the questions that test them */
+stage.querySelectorAll("[data-hs]").forEach(e=>{const it=L.radar&&L.radar[+e.dataset.hs-1],q=(e.dataset.q||"").split(",").filter(Boolean);
+ const b=document.createElement("span");b.className="hs";b.title=it?"Exam radar: "+it.t.replace(/<[^>]+>/g,""):"";b.innerHTML=`🎯 <b>Radar ${e.dataset.hs}</b>${q.length?" · "+q.map(x=>"Q"+x).join(" "):""}`;
+ e.classList.add("hot");if(e.tagName==="LI")e.prepend(b);else{b.classList.add("blk");e.before(b)}});
+/* pickers: tap a button to show its panel */
+stage.querySelectorAll(".pick").forEach(p=>{const bs=[...p.querySelectorAll("[data-k]:not(.pp)")],ps=[...p.querySelectorAll(".pp")];
+ const show=k=>{bs.forEach(b=>b.classList.toggle("on",b.dataset.k===k));ps.forEach(x=>x.hidden=x.dataset.k!==k)};bs.forEach(b=>b.onclick=()=>show(b.dataset.k));show(bs[0].dataset.k)});
+/* card mode: each step split into cards at each sub-heading or check */
+steps.forEach(s=>{const host=s.querySelector(":scope>.body")||s,kids=[...host.children].filter(k=>!k.matches(".think,.body,.angle"));let g=null;s._cg=[];s._ci=0;
+ kids.forEach(k=>{const lone=g&&g.children.length===1&&g.firstElementChild.matches("h2.sh,.sh,.hs");if(!g||(k.matches("h3,h2.sh,.sh,.chk")&&!lone)){g=document.createElement("div");g.className="cg";k.before(g);s._cg.push(g)}g.appendChild(k)});
+ const nav=document.createElement("div");nav.className="cnav";host.appendChild(nav);s._nav=nav;
+ let x0=null;host.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});host.addEventListener("touchend",e=>{if(x0===null||!prefs.cards||prefs.all)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)card(s,s._ci+(dx<0?1:-1))},{passive:true})});
+function card(s,i){if(!s._cg.length)return;s._ci=Math.max(0,Math.min(s._cg.length-1,i));const on=prefs.cards&&!prefs.all;
+ s._cg.forEach((g,k)=>g.classList.toggle("cur",k===s._ci));
+ s._nav.innerHTML=on&&s._cg.length>1?`<button class="btn g" data-d="-1" ${s._ci?"":"disabled"}>‹</button><span class="cdots">${s._cg.map((_,k)=>`<i class="${k===s._ci?"on":""}"></i>`).join("")}</span><span class="small">Card ${s._ci+1} of ${s._cg.length}</span><button class="btn" data-d="1" ${s._ci<s._cg.length-1?"":"disabled"}>›</button>`:"";
+ s._nav.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{card(s,s._ci+ +b.dataset.d);s.scrollIntoView({block:"start",behavior:"smooth"})})}
+function showCardOf(e){const s=e.closest(".step");if(!s||!prefs.cards)return;const g=e.closest(".cg");const k=s._cg.indexOf(g);if(k>=0&&k!==s._ci)card(s,k)}
+/* radar */
+function drawRadar(){const g=$("rgrid");if(!g)return;const n=L.qs?L.qs.length:10,res=me.radar;
+ g.innerHTML=L.radar.map((x,i)=>{const r=res&&res[i],st=r&&r[1]?(r[0]===r[1]?"ok":r[0]===0?"no":"part"):"";
+  return `<button type="button" class="ri ${st}" data-i="${i}"><span class="rn">${i+1}</span><span class="rt"><b>${x.t}</b>${x.d?`<small>${x.d}</small>`:""}</span><span class="rq"><span class="meter"><i style="width:${Math.max(6,x.q.length/n*100)}%"></i></span>${x.q.length?`Tested in ${x.q.length} of ${n} questions`:"Recognition point"}${r&&r[1]?` · <b>${r[0]}/${r[1]} right</b>`:""}</span></button>`}).join("");
+ g.querySelectorAll(".ri").forEach(b=>b.onclick=()=>jump(L.radar[+b.dataset.i].go))}
+function jump(id){const e=document.getElementById(id);if(!e)return;const s=e.closest(".step");if(prefs.all){}else go(steps.indexOf(s),false);if(s.classList.contains("locked")){s.dataset.open=1;lockState(s)}showCardOf(e);
+ setTimeout(()=>{e.scrollIntoView({block:"center",behavior:"smooth"});e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),2400)},120)}
 
 /* quick checks */
 stage.querySelectorAll(".chk").forEach(c=>{const a=+c.dataset.a,q=c.querySelector(".q").innerHTML,os=[...c.querySelectorAll("li")].map(l=>l.innerHTML),why=c.dataset.why||"";
@@ -59,13 +90,16 @@ function score(){const n=qa.filter((a,k)=>a===L.qs[k][2]).length,box=$("qz"),b=(
  $("qagain").onclick=()=>{qi=0;qa=[];quiz();document.querySelectorAll(".bands>div,tr[data-q]").forEach(e=>e.classList.remove("me","miss"))};
  document.querySelectorAll(".bands>div").forEach(d=>d.classList.toggle("me",n>=+d.dataset.min&&n<=+d.dataset.max));
  document.querySelectorAll("tr[data-q]").forEach(r=>r.classList.toggle("miss",r.dataset.q.split(",").some(x=>miss.includes(+x))));
+ if(L.radar){me.radar=L.radar.map(x=>[x.q.filter(k=>qa[k-1]===L.qs[k-1][2]).length,x.q.length]);drawRadar();
+  box.querySelector(".card").insertAdjacentHTML("beforeend",`<div class="rsum"><b>Exam radar</b>${L.radar.map((x,i)=>{const r=me.radar[i];if(!r[1])return "";const c=r[0]===r[1]?"ok":r[0]?"part":"no";return `<button type="button" class="rs ${c}" data-i="${i}">${c==="ok"?"✓":c==="no"?"✗":"½"} ${x.t.replace(/<[^>]+>/g,"")} <small>${r[0]}/${r[1]}</small></button>`}).join("")}</div>`);
+  box.querySelectorAll(".rs").forEach(b=>b.onclick=()=>jump(L.radar[+b.dataset.i].go))}
  me.best=Math.max(me.best||0,n);me.score=n;me.t=Date.now();put(PK,P)}
 
 /* layout and navigation */
-function layout(){stage.classList.toggle("all",prefs.all);go(prefs.all?0:si,false)}
+function layout(){stage.classList.toggle("all",prefs.all);document.body.classList.toggle("cardmode",prefs.cards&&!prefs.all);steps.forEach(s=>card(s,s._ci));go(prefs.all?0:si,false)}
 function go(i,scroll){si=Math.max(0,Math.min(steps.length-1,i));const s=steps[si];
  steps.forEach((x,k)=>x.classList.toggle("on",k===si));
- document.documentElement.style.setProperty("--c",s.dataset.c||COL[si]||"var(--navy)");
+ document.documentElement.style.setProperty("--c",s.dataset.c||COL[si-(L.radar?1:0)]||"var(--navy)");
  if(!me.seen.includes(si))me.seen.push(si);me.last=si;put(PK,P);
  $("rail").querySelectorAll("button").forEach((b,k)=>{b.classList.toggle("on",!prefs.all&&k===si);b.classList.toggle("seen",me.seen.includes(k))});
  const rb=$("rail").children[si];if(rb&&!prefs.all)$("rail").scrollTo({left:rb.offsetLeft-$("rail").offsetLeft-20,behavior:"smooth"});
@@ -101,15 +135,15 @@ const say=t=>SAY.reduce((s,[a,b])=>s.replace(a,b),t).replace(/\b[A-Z]{4,}\b/g,w=
 const SEL="h2,h3,h4,p,li,tr,.call,.pearl2,.trap,.angle,.hook,.bands>div,.sh";
 function blocks(s){if(s.querySelector("#qz")){const st=s.querySelector(".sh,h2");const q=$("qz").querySelector(".stem"),o=[...$("qz").querySelectorAll(".opt")];
   return [st,...(q?[q]:[]),...o,...[...$("qz").querySelectorAll(".fbk")]].filter(Boolean).map(e=>({e,t:e.classList.contains("opt")?e.textContent.replace(/^([A-E])/,"$1: "):e.textContent}))}
- const all=[...s.querySelectorAll(SEL)].filter(e=>!e.closest(".think,.chk,.cvnote,.exitbar,.curve,details:not([open]),thead")&&!e.parentElement.closest(SEL.replace(",tr","")));
+ const all=[...s.querySelectorAll(SEL)].filter(e=>!e.closest(".think,.chk,.cvnote,.exitbar,.curve,.pick,.hs,.cnav,details:not([open]):not(.full),thead")&&!e.parentElement.closest(SEL.replace(",tr","")));
  return all.map(e=>{if(e.tagName==="TR"){const hs=[...e.closest("table").querySelectorAll("thead th")].map(h=>h.childNodes[0]?h.childNodes[0].textContent.trim():"");
    const cs=[...e.children].map((c,i)=>c.classList.contains("hid")?"":(i&&hs[i]?hs[i]+": ":"")+txt(c).trim()).filter(Boolean);return {e,t:cs.join(". ")}}
   if(e.classList.contains("sh")&&e.children.length)return {e,t:[...e.children].map(c=>c.textContent.trim()).join(". ")};
   if(e.matches(".bands>div"))return {e,t:[...e.childNodes].map(c=>c.textContent.trim()).join(". ")};
   return {e,t:txt(e)}}).filter(b=>b.t.trim())}
 /* readable text: fractions as "a over b", line breaks as pauses */
-function txt(e){if(!e.querySelector(".frac,br"))return e.textContent;const c=e.cloneNode(true);c.querySelectorAll(".frac").forEach(f=>f.replaceWith(" "+[...f.children].map(x=>x.textContent).join(" over ")+" "));c.querySelectorAll("br").forEach(b=>b.replaceWith(". "));return c.textContent}
-function mark(e){stage.querySelectorAll(".speaking").forEach(x=>x.classList.remove("speaking"));if(e){e.classList.add("speaking");const r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-40)e.scrollIntoView({block:"center",behavior:"smooth"})}}
+function txt(e){if(!e.querySelector(".frac,br,.hs"))return e.textContent;const c=e.cloneNode(true);c.querySelectorAll(".frac").forEach(f=>f.replaceWith(" "+[...f.children].map(x=>x.textContent).join(" over ")+" "));c.querySelectorAll("br").forEach(b=>b.replaceWith(". "));c.querySelectorAll(".hs").forEach(b=>b.remove());return c.textContent}
+function mark(e){stage.querySelectorAll(".speaking").forEach(x=>x.classList.remove("speaking"));if(e){showCardOf(e);const d=e.closest("details.full");if(d)d.open=true;e.classList.add("speaking");const r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-40)e.scrollIntoView({block:"center",behavior:"smooth"})}}
 function speak(text,end){const parts=say(text).split(/(?<=[.!?])\s+(?=[A-Z"(])/).flatMap(x=>x.length>220?x.split(/(?<=;)\s+/):[x]).filter(x=>x.trim());let i=0;
  const next=()=>{if(!reading)return;if(i>=parts.length){end();return}const u=new SpeechSynthesisUtterance(parts[i++]);const v=voices[+rv.value];if(v){u.voice=v;u.lang=v.lang}u.rate=+rs.value;
   let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(guard);next()};u.onend=fin;u.onerror=fin;guard=setTimeout(fin,(3000+u.text.split(" ").length*650)/u.rate);synth.speak(u)};next()}
@@ -123,5 +157,5 @@ if(synth&&$("raplay")){$("raplay").onclick=()=>{if(prefs.all){prefs.all=false;$(
 $("rail").addEventListener("click",()=>reading&&stopRead(),true);document.querySelector(".pager").addEventListener("click",()=>reading&&stopRead(),true);
 
 const h=/^#s(\d+)$/.exec(location.hash);si=h?+h[1]-1:me.last||0;
-quiz();layout();
+quiz();if(L.radar)drawRadar();layout();
 })();

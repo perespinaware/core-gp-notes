@@ -23,7 +23,7 @@
 <!-- ================= STEP 1 ================= -->
 <section class="step" data-t="1 Recognise">
 <h2 class="sh">1. RECOGNISE: What is the presentation?</h2>
-<div class="think" data-q="What are the four processes behind acne, and which lesion type must be present before you call it acne?"></div>
+<div class="think" data-case="A 15-year-old boy has blackheads and whiteheads on his forehead with a few red papules. A friend's mum has told him it's rosacea." data-q="Is it acne? What makes you sure, and what four processes drive it?"></div>
 <div class="body">
 <p><b>Definition:</b> a chronic inflammatory disorder of the pilosebaceous unit, usually on the face, chest and back. Four processes interact:</p>
 <ul class="b"><li>increased sebum (driven by androgens)</li><li>follicular hyperkeratinisation (blocked pores)</li><li>proliferation of <i>Cutibacterium acnes</i></li><li>inflammation</li></ul>
@@ -42,7 +42,7 @@
 <tr><td class="k">Nodule</td><td>Large, deep, painful</td><td>Higher risk of scarring</td></tr>
 <tr><td class="k">Cyst-like lesion</td><td>Deep, sometimes fluctuant</td><td>Severe nodulocystic acne</td></tr>
 </tbody></table></div>
-<div class="call"><b>AKT TRAP:</b> <b>Comedones mean acne.</b> No comedones? Think rosacea, perioral dermatitis or folliculitis.</div>
+<div class="call" id="hs-comedo" data-hs="1"><b>AKT TRAP:</b> <b>Comedones mean acne.</b> No comedones? Think rosacea, perioral dermatitis or folliculitis.</div>
 <h3>Severity</h3>
 <p class="small">Judge severity on lesion type, number, distribution, scarring risk and psychological impact, not on lesion count alone.</p>
 <div class="tw"><table class="cv"><thead><tr><th>Severity</th><th>Typical features</th></tr></thead><tbody>
@@ -60,7 +60,7 @@
 <tr><td class="k">Acne fulminans</td><td>Sudden, explosive severe acne; painful ulcerating nodules; haemorrhagic crusts; fever, malaise, arthralgia or bone pain; raised inflammatory markers</td><td>Same-day referral to on-call dermatology (assessment within 24 hours)</td></tr>
 <tr><td class="k">Truncal acne</td><td>Chest, shoulders, back; can be extensive</td><td>Topical treatment can be hard to apply; consider oral therapy</td></tr>
 </tbody></table></div>
-<div class="call flag"><b>RED FLAG:</b> acne fulminans is not just severe acne. The systemic symptoms make it an emergency.</div>
+<div class="call flag" data-hs="4" data-q="9"><b>RED FLAG:</b> acne fulminans is not just severe acne. The systemic symptoms make it an emergency.</div>
 <h3>Acne scarring</h3>
 <div class="tw"><table class="cv"><thead><tr><th>Type</th><th>Appearance</th></tr></thead><tbody>
 <tr><td class="k">Ice-pick</td><td>Narrow, deep pits</td></tr>
@@ -79,7 +79,7 @@
 <!-- ================= STEP 2 ================= -->
 <section class="step" data-t="2 Diagnose">
 <h2 class="sh">2. DIAGNOSE: Criteria and investigations</h2>
-<div class="think" data-q="Name four conditions that can look like acne, and the features that should make you think of PCOS."></div>
+<div class="think" data-case="A 23-year-old woman's acne has worsened over a year. Her periods are irregular and she has new hair on her chin." data-q="What else must you consider, which conditions can mimic acne, and what would make this urgent?"></div>
 <div class="body">
 <p><b>The diagnosis is clinical.</b> No routine tests are needed. Investigate according to the presentation if there are hormonal features.</p>
 <h3>Differential diagnosis</h3>
@@ -92,7 +92,7 @@
 <tr><td class="k">Steroid acne</td><td>Monomorphic papules/pustules after corticosteroid exposure</td></tr>
 <tr><td class="k">Acneiform drug eruption</td><td>Sudden onset, often monomorphic; check the medication history</td></tr>
 </tbody></table></div>
-<p><b>Consider PCOS or another cause of androgen excess</b> if there are irregular or absent periods, hirsutism, androgenic alopecia, weight gain or insulin resistance, or acne that is of rapid onset or unusually severe.</p>
+<p data-hs="1" data-q="7"><b>Consider PCOS or another cause of androgen excess</b> if there are irregular or absent periods, hirsutism, androgenic alopecia, weight gain or insulin resistance, or acne that is of rapid onset or unusually severe.</p>
 <div class="call flag"><b>RED FLAG:</b> rapid onset of severe acne with virilisation, a deepening voice or rapidly progressing hirsutism needs urgent assessment for significant androgen excess, including an androgen-secreting tumour.</div>
 <div class="chk" data-a="3" data-why="Perioral dermatitis: small papules around the mouth, nose or eyes, often sparing the lip margin, with no comedones."><p class="q">Small papules around the mouth, sparing the lip margin, with no comedones. Most likely?</p><ol><li>Acne vulgaris</li><li>Hidradenitis suppurativa</li><li>Steroid acne</li><li>Perioral dermatitis</li></ol></div>
 <div class="chk" data-a="0" data-why="Virilisation with rapid severe acne is a red flag for significant androgen excess, including an androgen-secreting tumour: urgent assessment."><p class="q">A woman develops severe acne over weeks with a deepening voice. What must you exclude urgently?</p><ol><li>An androgen-secreting tumour</li><li>Rosacea</li><li>Steroid acne</li><li>Acne conglobata</li></ol></div>
@@ -101,10 +101,23 @@
 <!-- ================= STEP 3 ================= -->
 <section class="step" data-t="3 Manage">
 <h2 class="sh">3. MANAGE: What is the next best step?</h2>
-<div class="think" data-q="How long is a first-line course? At the 12-week review, what do you do if the skin is completely clear, and what is the longest an antibiotic should normally run?"></div>
+<div class="think" data-case="A 20-year-old has taken lymecycline with adapalene/benzoyl peroxide for 12 weeks. His skin is now completely clear." data-q="What do you do now? And what is the longest an antibiotic should normally run?"></div>
 <div class="body">
 <p>NICE recommends a <b>12-week course of one first-line option</b>, chosen by severity, pregnancy considerations, contraindications and the patient's preference.</p>
-<div class="tw"><table class="cv"><thead><tr><th>Situation</th><th>Next best step</th></tr></thead><tbody>
+<div class="pick" id="hs-ladder" data-hs="2" data-q="1,2,6">
+<div class="ladder"><button data-k="all">Everyone</button><button data-k="mm">Mild-moderate</button><button data-k="ms">Moderate-severe</button><button data-k="sev">Severe</button></div>
+<div class="pbs"><span class="small" style="align-self:center">Special situations:</span><button data-k="irr">Irritation likely</button><button data-k="preg">Pregnant</button><button data-k="coc">Wants contraception</button><button data-k="ful">Fever + ulcers</button><button data-k="psy">Distress</button></div>
+<div class="pp" data-k="all"><h4>Everyone: skin care</h4>Gentle pH-neutral or slightly acidic cleanser twice daily; non-comedogenic products; remove make-up; no picking or scrubbing. Improvement takes 6-8 weeks.</div>
+<div class="pp" data-k="mm"><h4>Mild-moderate: one topical combination for 12 weeks</h4>Adapalene 0.1% + benzoyl peroxide 2.5%, or tretinoin 0.025% + clindamycin 1%, or benzoyl peroxide 3-5% + clindamycin 1%.</div>
+<div class="pp" data-k="ms"><h4>Moderate-severe: topical PLUS oral antibiotic</h4>Adapalene + benzoyl peroxide, or azelaic acid 15-20%, PLUS oral doxycycline or lymecycline. Never the antibiotic alone.</div>
+<div class="pp" data-k="sev"><h4>Nodulocystic, conglobate or scarring: refer</h4>Refer to dermatology; isotretinoin is specialist only.</div>
+<div class="pp" data-k="irr"><h4>Irritation likely</h4>Start with alternate-day or short-contact application, then build up.</div>
+<div class="pp" data-k="preg"><h4>Pregnant or planning pregnancy</h4>Benzoyl peroxide or azelaic acid. No retinoids, no tetracyclines.</div>
+<div class="pp" data-k="coc"><h4>Woman wanting contraception</h4>Consider the COCP rather than the progestogen-only pill, if eligible.</div>
+<div class="pp" data-k="ful"><h4>Fever, ulcerating nodules, joint pain</h4>Acne fulminans: same-day referral.</div>
+<div class="pp" data-k="psy"><h4>Significant psychological distress</h4>Assess mental health; consider mental health and dermatology referral.</div>
+</div>
+<details class="full"><summary>Full table: situation and next best step</summary><div class="tw"><table class="cv"><thead><tr><th>Situation</th><th>Next best step</th></tr></thead><tbody>
 <tr><td class="k">Everyone</td><td>Gentle pH-neutral or slightly acidic cleanser twice daily; non-comedogenic products; remove make-up; don't pick or scrub. Explain that improvement takes 6-8 weeks</td></tr>
 <tr><td class="k">Mild-moderate acne</td><td>12-week first-line topical combination (see Step 4)</td></tr>
 <tr><td class="k">Moderate-severe acne</td><td>Topical combination plus oral doxycycline or lymecycline</td></tr>
@@ -114,17 +127,17 @@
 <tr><td class="k">Nodulocystic, conglobate, or scarring</td><td>Refer to dermatology (isotretinoin is specialist only)</td></tr>
 <tr><td class="k">Fever, ulcerating nodules, joint pain</td><td>Acne fulminans: same-day referral</td></tr>
 <tr><td class="k">Significant psychological distress</td><td>Assess mental health; consider mental health and dermatology referral</td></tr>
-</tbody></table></div>
+</tbody></table></div></details>
 <h3>The 12-week review</h3>
-<ul class="b">
-<li>Assess improvement, adherence and technique, adverse effects, severity and scarring.</li>
-<li><b>Completely clear:</b> stop the oral antibiotic and continue the topical treatment (consider maintenance if relapses are frequent).</li>
-<li><b>Improved but not clear:</b> consider continuing the oral antibiotic with the topical for up to another 12 weeks.</li>
-<li><b>Not adequately improved:</b> reconsider severity, adherence and the regimen; change treatment or refer.</li>
-<li>Antibiotic-containing treatment should not normally exceed <b>6 months</b>. If it does continue, review every 3 months and stop as soon as possible.</li></ul>
+<div data-hs="2" data-q="4"><div class="tlhead"><span class="wk">12 wk</span><span>Assess improvement, adherence and technique, adverse effects, severity and scarring.</span></div>
+<div class="tl3">
+<div style="--bc:var(--ok)"><b>Completely clear</b>Stop the oral antibiotic and continue the topical (consider maintenance if relapses are frequent).</div>
+<div style="--bc:var(--amber)"><b>Improved but not clear</b>Consider continuing the oral antibiotic with the topical for up to another 12 weeks.</div>
+<div style="--bc:var(--red)"><b>Not adequately improved</b>Reconsider severity, adherence and the regimen; change treatment or refer.</div></div>
+<p>Antibiotic-containing treatment should not normally exceed <b>6 months</b>. If it does continue, review every 3 months and stop as soon as possible.</p></div>
 <h3>Maintenance (NICE)</h3>
 <p>Adapalene + benzoyl peroxide fixed combination. If not tolerated or contraindicated: adapalene alone, azelaic acid or benzoyl peroxide. Review after 12 weeks.</p>
-<div class="call"><b>AKT TRAP:</b> <b>never prescribe an oral antibiotic alone, or topical clindamycin alone.</b> Always combine with a non-antibiotic topical (benzoyl peroxide, adapalene or azelaic acid) to limit resistance.</div>
+<div class="call" id="hs-alone" data-hs="3" data-q="2,5"><b>AKT TRAP:</b> <b>never prescribe an oral antibiotic alone, or topical clindamycin alone.</b> Always combine with a non-antibiotic topical (benzoyl peroxide, adapalene or azelaic acid) to limit resistance.</div>
 <div class="call"><b>AKT TRAP:</b> judging treatment a failure at 2 weeks is premature. Improvement takes 6-8 weeks.</div>
 <div class="chk" data-a="1" data-why="Clear at 12 weeks: stop the oral antibiotic and keep the topical going (maintenance if relapses are frequent)."><p class="q">Completely clear after 12 weeks of lymecycline with adapalene/benzoyl peroxide. Next step?</p><ol><li>Continue both for 12 months</li><li>Stop the antibiotic, continue the topical</li><li>Stop everything</li><li>Switch to doxycycline</li></ol></div>
 <div class="chk" data-a="2" data-why="Antibiotic-containing treatment should not normally go beyond 6 months; if it does, review every 3 months."><p class="q">What is the usual maximum duration of antibiotic-containing acne treatment?</p><ol><li>12 weeks</li><li>3 months</li><li>6 months</li><li>12 months</li></ol></div>
@@ -133,10 +146,10 @@
 <!-- ================= STEP 4 ================= -->
 <section class="step" data-t="4 Prescribe / refer">
 <h2 class="sh">4. PRESCRIBE / REFER: Treatment, dose, monitoring, referral</h2>
-<div class="think" data-q="List the NICE first-line combinations. Which acne drugs are off-limits in pregnancy, and why must isotretinoin never be given with a tetracycline?"></div>
+<div class="think" data-case="A 19-year-old on isotretinoin from dermatology is given lymecycline for a flare by a locum. She also asks which acne creams are safe if she gets pregnant." data-q="What is the danger with the lymecycline? Which acne treatments are safe in pregnancy, and which are not?"></div>
 <div class="body">
 <h3>NICE NG198 first-line options (12 weeks)</h3>
-<div class="tw"><table class="cv"><thead><tr><th>Severity</th><th>Treatment</th></tr></thead><tbody>
+<div class="tw" data-hs="2" data-q="1,2"><table class="cv"><thead><tr><th>Severity</th><th>Treatment</th></tr></thead><tbody>
 <tr><td class="k">Any</td><td>Adapalene 0.1% + benzoyl peroxide 2.5%, once daily in the evening</td></tr>
 <tr><td class="k">Any</td><td>Tretinoin 0.025% + clindamycin 1%, once daily in the evening</td></tr>
 <tr><td class="k">Mild-moderate</td><td>Benzoyl peroxide 3-5% + clindamycin 1%, once daily</td></tr>
@@ -164,14 +177,12 @@
 <li>Consider the <b>COCP</b> when acne has a hormonal influence or the patient wants hormonal contraception. Prefer it to the progestogen-only pill, which can worsen acne. Benefit takes several months; check the usual contraceptive eligibility.</li>
 <li>Consider <b>PCOS or another androgen-excess disorder</b> (irregular periods, hirsutism, androgenic alopecia, insulin resistance, rapid or unusually severe acne). Investigate according to the presentation and consider referral.</li></ul>
 <h3>Pregnancy and breastfeeding</h3>
-<div class="tw"><table class="cv"><thead><tr><th>Treatment</th><th>In pregnancy</th></tr></thead><tbody>
-<tr><td class="k">Topical benzoyl peroxide</td><td>Generally suitable</td></tr>
-<tr><td class="k">Azelaic acid</td><td>Generally suitable</td></tr>
-<tr><td class="k">Benzoyl peroxide + clindamycin</td><td>NICE permits cautious use in pregnancy and breastfeeding</td></tr>
-<tr><td class="k">Topical adapalene, topical tretinoin, tretinoin + clindamycin</td><td>Avoid</td></tr>
-<tr><td class="k">Oral doxycycline, oral lymecycline</td><td>Contraindicated</td></tr>
-<tr><td class="k">Oral isotretinoin</td><td>Absolutely contraindicated</td></tr>
-</tbody></table></div>
+<div class="tchips" data-hs="4" data-q="3">
+<div style="--bc:var(--ok)"><b>Generally suitable</b><ul><li>Topical benzoyl peroxide</li><li>Azelaic acid</li></ul></div>
+<div style="--bc:light-dark(#b27500,#b27a10)"><b>Cautious use</b><ul><li>Benzoyl peroxide + clindamycin: NICE permits cautious use in pregnancy and breastfeeding</li></ul></div>
+<div style="--bc:var(--red)"><b>Avoid / contraindicated</b><ul><li>Avoid: topical adapalene, topical tretinoin, tretinoin + clindamycin</li><li>Contraindicated: oral doxycycline, oral lymecycline</li></ul></div>
+<div style="--bc:light-dark(#1b2630,#000)"><b>Absolutely contraindicated</b><ul><li>Oral isotretinoin</li></ul></div>
+</div>
 <h3>Oral isotretinoin (specialist initiation and supervision only)</h3>
 <p><b>Indications:</b> nodulocystic acne; acne conglobata; severe acne at risk of scarring; severe acne not responding to appropriate topical treatment and systemic antibiotics.</p>
 <p><b>How it works:</b> acts on all four mechanisms (reduces sebum and follicular plugging, reduces <i>C. acnes</i> indirectly, and reduces inflammation). <b>Typical regimen:</b> about 0.5 mg/kg/day, adjusted to response; the target cumulative dose is commonly 120-150 mg/kg, individualised.</p>
@@ -183,7 +194,7 @@
 <tr><td class="k">Teratogenicity</td><td>Absolute contraindication in pregnancy</td></tr>
 </tbody></table></div>
 <p><b>Contraindications:</b> pregnancy, breastfeeding, significant hepatic impairment, uncontrolled hyperlipidaemia, hypervitaminosis A, and concurrent tetracyclines.</p>
-<div class="call flag"><b>RED FLAG:</b> never combine isotretinoin with doxycycline or lymecycline: risk of intracranial hypertension.</div>
+<div class="call flag" id="hs-iso" data-hs="4" data-q="8"><b>RED FLAG:</b> never combine isotretinoin with doxycycline or lymecycline: risk of intracranial hypertension.</div>
 <h3>Safety requirements (check current MHRA guidance)</h3>
 <ul class="b">
 <li><b>Pregnancy Prevention Programme</b> for anyone who can become pregnant: exclude pregnancy first; effective contraception from 1 month before, throughout, and for 1 month after treatment; pregnancy tests before, during as required, and 1 month after; prescriptions ideally limited to 30 days.</li>
@@ -193,7 +204,7 @@
 
 <h2 class="sh cont" style="margin-top:26px">4. PRESCRIBE / REFER (continued): Referral, relapse, exam traps</h2>
 <h3>Referral</h3>
-<div class="tw"><table class="cv"><thead><tr><th>Indication</th><th>Action</th></tr></thead><tbody>
+<div class="tw" data-hs="4" data-q="9,10"><table class="cv"><thead><tr><th>Indication</th><th>Action</th></tr></thead><tbody>
 <tr><td class="k">Nodulocystic acne; acne conglobata; diagnostic uncertainty</td><td>Refer to dermatology</td></tr>
 <tr><td class="k">Mild-moderate acne failing two completed 12-week courses</td><td>Consider referral</td></tr>
 <tr><td class="k">Moderate-severe acne failing treatment that included an oral antibiotic</td><td>Consider referral</td></tr>
@@ -248,6 +259,11 @@
 </div>
 <script>
 window.LESSON={name:"Acne vulgaris",walk:"acne-walkthrough.html",
+radarHead:"Acne questions test four things",angle:"Know these cold. The bars show how many of the guide's 10 questions test each one.",
+radar:[{t:"Comedones mean acne",d:"No comedones: think rosacea, perioral dermatitis or folliculitis. Irregular periods and hirsutism: think PCOS.",q:[7],go:"hs-comedo"},
+{t:"A 12-week first-line course, chosen by severity",d:"Adapalene + BPO for any severity; add oral lymecycline or doxycycline if moderate-severe; review at 12 weeks.",q:[1,2,4,6],go:"hs-ladder"},
+{t:"Never an antibiotic alone",d:"Oral or topical antibiotics always go with BPO, adapalene or azelaic acid; maximum 6 months.",q:[2,5],go:"hs-alone"},
+{t:"Isotretinoin, pregnancy and acne fulminans",d:"Isotretinoin is specialist only, never with tetracyclines, with the PPP. BPO or azelaic acid in pregnancy. Fever + ulcers = same-day referral.",q:[3,8,9,10],go:"hs-iso"}],
 bands:[[9,"Exam-ready on acne","You know this topic well enough for the exam.","var(--ok)"],[7,"Nearly there","Revise the rapid-fire traps table in Step 4.","var(--blue)"],[0,"Not yet","Re-read Steps 3 and 4, then retry.","var(--red)"]],
 qs:[
 ["A 16-year-old boy has blackheads, whiteheads and scattered papules and pustules on his face. He has no scarring. What is the most appropriate first-line treatment?",["Oral doxycycline alone","Adapalene 0.1% with benzoyl peroxide 2.5% once daily in the evening for 12 weeks","Topical clindamycin alone","Oral isotretinoin","Daily scrubbing with soap and water"],1,"Adapalene + benzoyl peroxide is a NICE first-line option for acne of any severity. Antibiotics alone, and topical clindamycin alone, should be avoided."],

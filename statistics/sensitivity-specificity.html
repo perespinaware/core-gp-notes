@@ -22,11 +22,11 @@
 
 <!-- ================= STEP 1 ================= -->
 <section class="step" data-t="1 Understand">
-<div class="angle"><b>The AKT angle:</b> expect three kinds of question: a <b>definition</b> ("the proportion of people with the disease who test positive"), a <b>calculation</b> from a table or from percentages, and an <b>interpretation trap</b>: what happens when you move the cut-off, whether prevalence changes the result, and mixing up sensitivity with the chance that a positive patient has the disease.</div>
+
 <div class="sh"><span class="badge">STEP 1</span><span class="t">Understand</span><span class="r">What the two measures mean</span></div>
 <div class="think" data-q="In one sentence each: what is sensitivity, and what is specificity? Which one tells you about false negatives?"></div>
 <div class="body">
-<div class="cards">
+<div class="cards" id="hs-def" data-hs="1" data-q="1">
 <div><h4>Sensitivity: finding the disease</h4><p>Of everyone who <b>has</b> the disease, the proportion who test <b>positive</b>.</p><ul class="b"><li>Also called the <b>true positive rate</b></li><li>A very sensitive test <b>misses few cases</b> (few false negatives)</li><li>1 − sensitivity = <b>false negative rate</b></li></ul></div>
 <div><h4>Specificity: clearing the healthy</h4><p>Of everyone who <b>does not have</b> the disease, the proportion who test <b>negative</b>.</p><ul class="b"><li>Also called the <b>true negative rate</b></li><li>A very specific test <b>rarely labels healthy people</b> as diseased (few false positives)</li><li>1 − specificity = <b>false positive rate</b></li></ul></div>
 </div>
@@ -36,16 +36,16 @@
 <tr><td class="k" style="text-align:left">Test negative</td><td class="fn"><big>c</big>False negative (FN)</td><td class="tn"><big>d</big>True negative (TN)</td><td>c + d</td></tr>
 <tr><td class="k" style="text-align:left">Total</td><td>a + c<br><span class="small">all with disease</span></td><td>b + d<br><span class="small">all without disease</span></td><td>N</td></tr>
 </tbody></table></div>
-<div class="pearl2"><span class="lb">AKT PEARL</span>Sensitivity and specificity are read <b>down the columns</b>: sensitivity uses only the "disease present" column, specificity only the "disease absent" column. If the stem's table is drawn the other way round, redraw it before you calculate.</div>
+<div class="pearl2" data-hs="2" data-q="2,3"><span class="lb">AKT PEARL</span>Sensitivity and specificity are read <b>down the columns</b>: sensitivity uses only the "disease present" column, specificity only the "disease absent" column. If the stem's table is drawn the other way round, redraw it before you calculate.</div>
 <div class="chk" data-a="1" data-why="1 − specificity is the false positive rate: the proportion of healthy people wrongly called positive. 1 − sensitivity is the false negative rate."><p class="q">What does 1 − specificity represent?</p><ol><li>The false negative rate</li><li>The false positive rate</li><li>The positive predictive value</li><li>The prevalence</li></ol></div>
 </div></section>
 
 <!-- ================= STEP 2 ================= -->
 <section class="step" data-t="2 Calculate">
 <div class="sh"><span class="badge">STEP 2</span><span class="t">Calculate</span><span class="r">Formulas and worked examples</span></div>
-<div class="think" data-q="Write both formulas in TP/FN/TN/FP terms. Then: 2,000 people, prevalence 5%, sensitivity 80%. How many true positives?"></div>
+<div class="think" data-case="A practice pilots a new test on 2,000 patients. Prevalence is 5%, sensitivity 80% and specificity 90%." data-q="Write both formulas in TP/FN/TN/FP terms. How many true positives and how many false positives will there be?"></div>
 <div class="body">
-<div class="cards">
+<div class="cards" id="hs-formula" data-hs="2" data-q="2,3">
 <div class="fb"><h4 style="color:var(--blue)">Sensitivity</h4><p>= <span class="frac"><span>TP</span><span>TP + FN</span></span> = <span class="frac"><span>a</span><span>a + c</span></span></p><p class="small">True positives ÷ <b>everyone with the disease</b></p></div>
 <div class="ft"><h4 style="color:var(--teal)">Specificity</h4><p>= <span class="frac"><span>TN</span><span>TN + FP</span></span> = <span class="frac"><span>d</span><span>b + d</span></span></p><p class="small">True negatives ÷ <b>everyone without the disease</b></p></div>
 </div>
@@ -59,14 +59,14 @@
 <p class="small"><b>Notice:</b> even with 90% specificity, there are more false positives (190) than true positives (80), because healthy people far outnumber the sick.</p></div>
 </div>
 <h3>The four-step method for any stem</h3>
-<ol class="n"><li>Split the population by disease status first (use the prevalence if given).</li><li>Disease column: apply the sensitivity to get TP; the rest are FN.</li><li>No-disease column: apply the specificity to get TN; the rest are FP.</li><li>Check that the four cells add up to the total, then answer exactly what was asked.</li></ol>
+<ol class="n" id="hs-build" data-hs="3" data-q="4,5"><li>Split the population by disease status first (use the prevalence if given).</li><li>Disease column: apply the sensitivity to get TP; the rest are FN.</li><li>No-disease column: apply the specificity to get TN; the rest are FP.</li><li>Check that the four cells add up to the total, then answer exactly what was asked.</li></ol>
 <div class="chk" data-a="2" data-why="Specificity = TN ÷ (TN + FP) = 270 ÷ 300 = 90%. Use the column total (everyone without the disease), not the row total."><p class="q">Disease absent: 30 test positive, 270 test negative. What is the specificity?</p><ol><li>10%</li><li>87%</li><li>90%</li><li>Cannot tell without prevalence</li></ol></div>
 </div></section>
 
 <!-- ================= STEP 3 ================= -->
 <section class="step" data-t="3 Interpret">
 <div class="sh"><span class="badge">STEP 3</span><span class="t">Interpret</span><span class="r">What the numbers mean, and what changes them</span></div>
-<div class="think" data-q="If you lower the cut-off for a positive result, what happens to sensitivity and specificity? Does a change in prevalence change them?"></div>
+<div class="think" data-case="The lab lowers the level at which a blood test is reported positive. The same test is then used in a clinic where the disease is ten times commoner." data-q="What happens to sensitivity and specificity in each case?"></div>
 <div class="body">
 <div class="curve" id="curve"><svg viewBox="0 0 600 210" role="img" aria-label="Two overlapping curves, no disease and disease, with a movable cut-off"></svg>
 <label for="cut" class="small">Move the cut-off: left calls more people positive, right calls fewer</label><input type="range" id="cut" min="25" max="75" value="50">
@@ -74,7 +74,7 @@
 <div class="tw"><table><thead><tr><th>Region</th><th>Where it sits</th></tr></thead><tbody>
 <tr><td class="k">True positives</td><td>Disease curve, right of the cut-off</td></tr><tr><td class="k">False negatives</td><td>Disease curve, left of the cut-off</td></tr>
 <tr><td class="k">True negatives</td><td>No-disease curve, left of the cut-off</td></tr><tr><td class="k">False positives</td><td>No-disease curve, right of the cut-off</td></tr></tbody></table></div>
-<div class="cards">
+<div class="cards" data-hs="4" data-q="7,8">
 <div><h4>Moving the cut-off: the trade-off</h4>
 <div class="tw"><table class="amb cv"><thead><tr><th>Cut-off moved</th><th>Sensitivity</th><th>Specificity</th></tr></thead><tbody>
 <tr><td><b>Lower</b> (left): more people called positive</td><td><b>Rises</b></td><td><b>Falls</b></td></tr>
@@ -85,27 +85,27 @@
 <li>What prevalence <b>does</b> change is the chance that a positive or negative result is correct: <b>PPV and NPV</b> (Topic 2).</li>
 <li>Caveat: they can shift if the test is used in a very different <b>case mix</b> (spectrum bias), for example milder disease in primary care.</li></ul></div>
 </div>
-<div class="cards">
+<div class="cards" data-hs="1" data-q="6,9">
 <div class="bl"><h4>SnNOut</h4>A highly <b>S</b>e<b>n</b>sitive test, when <b>N</b>egative, rules the disease <b>Out</b>. Few false negatives, so a negative result is reassuring.</div>
 <div class="tl"><h4>SpPIn</h4>A highly <b>Sp</b>ecific test, when <b>P</b>ositive, rules the disease <b>In</b>. Few false positives, so a positive result is convincing.</div>
 </div>
-<div class="trap"><h4>The trap examiners set most often</h4>"A test has 95% sensitivity. The patient tests positive. What's the chance they have the disease?" <b>Not 95%.</b> Sensitivity starts from people who <b>have</b> the disease. The chance that a <b>positive patient</b> has it is the <b>PPV</b>, which needs the prevalence.</div>
+<div class="trap" id="hs-trap" data-hs="4" data-q="10"><h4>The trap examiners set most often</h4>"A test has 95% sensitivity. The patient tests positive. What's the chance they have the disease?" <b>Not 95%.</b> Sensitivity starts from people who <b>have</b> the disease. The chance that a <b>positive patient</b> has it is the <b>PPV</b>, which needs the prevalence.</div>
 <div class="chk" data-a="0" data-why="Prevalence doesn't change sensitivity or specificity (they are properties of the test, assuming a similar case mix). It changes PPV and NPV."><p class="q">The same test moves from a 2% prevalence population to a 20% one, similar case mix. Sensitivity and specificity…</p><ol><li>Stay the same</li><li>Both rise</li><li>Both fall</li><li>Sensitivity rises only</li></ol></div>
 </div></section>
 
 <!-- ================= STEP 4 ================= -->
 <section class="step" data-t="4 Apply">
 <div class="sh"><span class="badge">STEP 4</span><span class="t">Apply</span><span class="r">Choosing a test, and decoding the stem</span></div>
-<div class="think" data-q="To rule out a serious diagnosis, do you want high sensitivity or high specificity? And how do you tell from a question stem whether it wants sensitivity or the PPV?"></div>
+<div class="think" data-case="A man with a low Wells score has a negative D-dimer. A colleague asks whether a positive result would have proved a DVT." data-q="Which property makes a negative D-dimer useful? And how do you tell from a stem whether it wants sensitivity or the PPV?"></div>
 <div class="body">
-<div class="tw"><table class="cv"><thead><tr><th>Clinical aim</th><th>You want high…</th><th>Primary-care example</th></tr></thead><tbody>
+<div class="tw" data-hs="1" data-q="6,9"><table class="cv"><thead><tr><th>Clinical aim</th><th>You want high…</th><th>Primary-care example</th></tr></thead><tbody>
 <tr><td class="k">Rule out a serious diagnosis</td><td>Sensitivity</td><td>D-dimer in a patient with a low Wells score: a negative result makes DVT/PE unlikely; a positive result proves nothing</td></tr>
 <tr><td class="k">Screen a population</td><td>Sensitivity (first test)</td><td>Screening tests catch as many cases as possible, then positives go on to a more specific test</td></tr>
 <tr><td class="k">Confirm before harmful or costly treatment</td><td>Specificity</td><td>Biopsy or definitive imaging after a positive screen, before surgery or chemotherapy</td></tr>
 <tr><td class="k">Avoid alarming or over-treating the healthy</td><td>Specificity</td><td>A second, confirmatory test before labelling someone with a lifelong diagnosis</td></tr>
 </tbody></table></div>
 <h3>Stem decoder: which measure is being asked for?</h3>
-<div class="tw"><table class="cv"><thead><tr><th>The question says…</th><th>It means</th><th>Calculation</th></tr></thead><tbody>
+<div class="tw" data-hs="4" data-q="1,10"><table class="cv"><thead><tr><th>The question says…</th><th>It means</th><th>Calculation</th></tr></thead><tbody>
 <tr><td>"Of the people with the disease, how many tested positive?"</td><td><b>Sensitivity</b></td><td>TP ÷ (TP + FN)</td></tr>
 <tr><td>"Of the people without the disease, how many tested negative?"</td><td><b>Specificity</b></td><td>TN ÷ (TN + FP)</td></tr>
 <tr><td>"How many people with the disease were missed?"</td><td><b>False negatives</b></td><td>FN, or 1 − sensitivity as a rate</td></tr>
@@ -164,6 +164,11 @@
 <script>
 const T2=`<div class="tw" style="margin:8px 0"><table class="t22"><thead><tr><th></th><th>Disease +</th><th>Disease −</th><th>Total</th></tr></thead><tbody><tr><td class="k">Test +</td><td>160</td><td>30</td><td>190</td></tr><tr><td class="k">Test −</td><td>40</td><td>270</td><td>310</td></tr><tr><td class="k">Total</td><td>200</td><td>300</td><td>500</td></tr></tbody></table></div>`;
 window.LESSON={name:"Sensitivity and specificity",walk:"sensitivity-specificity-walkthrough.html",
+radarHead:"Three kinds of question",angle:"Expect a <b>definition</b> (\u201cthe proportion of people with the disease who test positive\u201d), a <b>calculation</b> from a table or from percentages, and an <b>interpretation trap</b>: moving the cut-off, whether prevalence changes the result, and mixing up sensitivity with the chance that a positive patient has the disease.",
+radar:[{t:"Definitions and mnemonics",d:"Which measure starts from which group; SnNOut rules out, SpPIn rules in.",q:[1,6,9],go:"hs-def"},
+{t:"Calculating from a table",d:"Read down the columns: the column total is the denominator, not the row total.",q:[2,3],go:"hs-formula"},
+{t:"Building a table from percentages",d:"Split by prevalence first, then apply sensitivity and specificity.",q:[4,5],go:"hs-build"},
+{t:"Interpretation traps",d:"Lower cut-off: sensitivity up, specificity down. Prevalence doesn't change them. Sensitivity is not the PPV.",q:[7,8,10],go:"hs-trap"}],
 bands:[[9,"Exam-ready","Move on to Topic 2, and re-test once in 2 weeks.","var(--ok)",14],[7,"Nearly there","Revisit only the themes you missed (see Readiness), then re-test within a week.","var(--blue)",7],[5,"Shaky","Rework both Step 2 examples on paper without looking, then repeat the questions in 48 hours.","var(--s3)",2],[0,"Not yet","Start again with the 2×2 table in Step 1, then work through Steps 2-4.","var(--red)"]],
 qs:[
 ["Which term describes the proportion of people with a disease who have a positive test result?",["Negative predictive value","Positive predictive value","Prevalence","Sensitivity","Specificity"],3,"Sensitivity. It starts from people who have the disease. The positive predictive value starts from people who test positive: the commonest mix-up."],
