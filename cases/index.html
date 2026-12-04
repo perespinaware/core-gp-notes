@@ -10,14 +10,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
-:root{--c:#0b6e5f}
+:root{--c:#0b6e5f;--dg:#1f6fb2;--cm:#0b8577;--ro:#b3263a}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
 .card h2{font:800 22px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 12px}
 .btn{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;min-height:40px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.bad{background:#b3263a}
+.btn.bad{background:#b3263a}.btn.sm{min-height:32px;padding:5px 10px;font-size:14px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .top h2{margin:0}
+.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .g{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
 .g:hover,.g.on{border-color:var(--k)}.g.on{background:color-mix(in srgb,var(--k) 10%,var(--card))}
@@ -36,37 +39,78 @@
 .list .h b{font-size:16px}
 .list .meta{color:var(--mut);font-size:13px}
 .list .sum{margin:4px 0 0;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--k);color:#fff;margin-right:4px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--k);color:#fff;margin:2px 4px 0 0}
 .pill.ff{background:transparent;color:#c27a00;border:1px solid #c27a00}.pill.ffd{background:transparent;color:#0b8577;border:1px solid #0b8577}
 .stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-bottom:12px}.stats b{color:var(--ink);font-size:18px}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0;width:min(620px,96vw);max-height:94vh}
+/* library */
+.syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.sy{text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;display:grid;gap:4px}
+.sy:hover{border-color:var(--c)}.sy b{font-size:16px}.sy small{color:var(--mut);font-size:13px}
+.sy .seen{font-weight:800;color:var(--c)}.sy.mine{border-left:5px solid var(--c)}
+.dxc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;border-left:6px solid var(--k)}
+.dxc .role{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--k)}
+.dxc h4{margin:2px 0 8px;font-size:18px}
+.dxc .qs{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.dxc .qs{grid-template-columns:1fr}}
+.dxc .qs b{font-size:13px;display:block;margin-bottom:2px}
+.dxc ul{margin:0;padding-left:18px;font-size:14.5px}
+.rf{background:color-mix(in srgb,#b3263a 8%,var(--card));border:1px solid color-mix(in srgb,#b3263a 35%,transparent);border-radius:12px;padding:10px 14px}
+.rf b{color:#b3263a}.rf ul{margin:4px 0 0;padding-left:18px}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tally span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px}.tally b{color:var(--c)}
+/* dialogs */
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0;width:min(720px,96vw);max-height:94vh}
 dialog::backdrop{background:rgba(0,0,0,.45)}
-form.cs{padding:18px 20px;display:grid;gap:10px}
+form.cs{padding:18px 20px;display:grid;gap:12px}
 form.cs h3{font:800 22px "Bricolage Grotesque",sans-serif;margin:0}
 form.cs label{font-weight:700;font-size:14px;display:grid;gap:4px}
-form.cs input,form.cs select,form.cs textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-form.cs .row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
-form.cs .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:520px){form.cs .row3{grid-template-columns:1fr 1fr}form.cs .row3>:first-child{grid-column:1/-1}}
-.age{display:grid;grid-template-columns:1fr 92px;gap:6px}
+form.cs input:not([type=checkbox]):not([type=radio]),form.cs select,form.cs textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+form.cs textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{display:block;font-weight:700}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;background:var(--bg)}
+.seg input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.ph{border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden}
+.ph>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);font-weight:800}
+.ph>summary::-webkit-details-marker{display:none}
+.ph>summary .n{width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.ph>summary .tg{font-size:11px;font-weight:800;color:var(--k);border:1px solid var(--k);border-radius:999px;padding:1px 7px;margin-left:auto}
+.ph>summary::after{content:"▾";color:var(--mut)}.ph[open]>summary::after{content:"▴"}
+.ph .bd{padding:12px 14px;display:grid;gap:10px}
+.hint{font-size:13px;color:var(--mut);font-weight:400}
+.ice{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.ice{grid-template-columns:1fr}}
+.rfl{display:grid;gap:4px}.rfl label{display:flex!important;gap:8px;align-items:flex-start;font-weight:400!important}.rfl input{width:18px;height:18px;margin-top:2px;flex:none}
+.dxs{display:grid;gap:8px}
+.dxs .slot{border:1px solid var(--line);border-left:5px solid var(--k);border-radius:10px;padding:8px 10px;display:grid;gap:6px}
+.dxs .slot .r{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--k)}
+.dxs details{font-size:13.5px}.dxs details summary{cursor:pointer;color:var(--c);font-weight:700}
+.dxs details ul{margin:4px 0;padding-left:18px}
 .priv{font-size:13px;background:color-mix(in srgb,#c27a00 10%,var(--card));border:1px solid color-mix(in srgb,#c27a00 35%,transparent);border-radius:10px;padding:8px 10px}
 .cegs{display:grid;gap:6px}
-.cegs label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
+.cegs label{display:grid!important;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-weight:400!important;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
 .cegs label.sug{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--card))}
 .cegs input{width:18px;height:18px;margin-top:2px}
 .cegs em{font-style:normal;font-size:12px;color:var(--c);font-weight:700}
 .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:6px}
 .links{font-size:14px}.links a{font-weight:700}
+.symnote{font-size:13.5px;color:var(--mut)}.symnote b{color:var(--c)}
 .note{margin-top:8px}
+.view h3{font:800 24px "Bricolage Grotesque",sans-serif;margin:0}
+.view{padding:18px 20px;display:grid;gap:10px}
 </style>
 </head>
 <body>
 <header class="band" style="background:#0b6e5f"><div class="in">
 <a class="back" href="../">← Home</a>
 <h1>My cases</h1>
-<p class="lead">Every patient you see yourself, logged in a minute and mapped to the 12 clinical experience groups, so you can see where your experience is thin and turn cases into learning.</p>
+<p class="lead">Your clinical experience, mapped to the RCGP clinical experience groups. Each case is logged in your SCA consultation format, and builds your own symptom library.</p>
 </div></header>
 <main><div class="in">
+<div class="tabs" role="group" aria-label="View"><button data-t="cases" aria-pressed="true">Cases</button><button data-t="lib" aria-pressed="false">Symptom library</button></div>
+<section id="v-cases">
  <div class="card">
   <div class="top"><h2>Clinical experience groups</h2><button class="btn" id="add">+ Log a case</button></div>
   <div class="stats" id="stats"></div>
@@ -75,35 +119,98 @@ form.cs .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  </div>
  <div class="card">
   <div class="top"><h2 id="lh">Your cases</h2></div>
-  <div class="filters"><input id="q" type="search" placeholder="Search problems, summaries, learning points"><select id="fg"></select><select id="ffq"><option value="">All cases</option><option value="1">FourteenFish log still to write</option><option value="2">Written up on FourteenFish</option></select></div>
+  <div class="filters"><input id="q" type="search" placeholder="Search symptoms, diagnoses, learning points"><select id="fg"></select><select id="ffq"><option value="">All cases</option><option value="1">FourteenFish log still to write</option><option value="2">Written up on FourteenFish</option></select></div>
   <ul class="list" id="list"></ul>
  </div>
- <p class="note">Keep entries anonymous: age and sex, then a summary. No names, dates of birth, NHS numbers, addresses, or unusual details that could identify someone. FourteenFish stays your official record. <span id="syncline"></span> <a href="../sync/">Sync and backup</a></p>
+</section>
+<section id="v-lib" hidden>
+ <div class="card">
+  <div class="top"><h2>Symptom library</h2><button class="btn ghost" id="addsym">+ New symptom</button></div>
+  <p class="note" style="margin-top:0">Patients come with symptoms. Each presentation has its red flags and three differentials: the <b>most likely</b>, an <b>important alternative</b>, and the one you <b>must not miss</b>, each with questions that rule it in or out. Your own cases sit underneath, with what the diagnosis turned out to be. New symptoms you log are added here; edit any entry to make it yours.</p>
+  <div class="filters"><input id="sq" type="search" placeholder="Search symptoms or differentials"><select id="sso"><option value="seen">Most seen first</option><option value="az">A to Z</option></select></div>
+  <div class="syms" id="syms"></div>
+ </div>
+</section>
+<p class="note">Keep entries anonymous: sex and age group, then a summary. No names, dates of birth, NHS numbers, addresses, or unusual details that could identify someone. FourteenFish stays your official record. Symptom library content is for revision only; check management against current NICE CKS. <span id="syncline"></span> <a href="../sync/">Sync and backup</a></p>
 </div></main>
 
+<datalist id="symlist"></datalist>
+
+<!-- case form: SCA consultation template -->
 <dialog id="dlg"><form class="cs" id="form" method="dialog">
  <h3 id="fh">Log a case</h3>
- <div class="priv">Anonymous only: age and sex, then a summary. No names, dates of birth, NHS numbers or addresses.</div>
- <div class="row3">
-  <label>Seen<select id="f-how"><option>Face to face</option><option>Telephone</option><option>Video</option><option>Home visit</option><option>Online or e-consult</option><option>Other</option></select></label>
-  <label>Date<input id="f-d" type="date" required></label>
-  <label>Sex<select id="f-sex"><option value="M">Male</option><option value="F">Female</option><option value="O">Other or not stated</option></select></label>
+ <div class="priv">Anonymous only: sex and age group, then a summary. No names, dates of birth, NHS numbers or addresses.</div>
+ <div class="row2">
+  <div><b style="font-size:14px">Patient</b><div class="seg" style="margin-top:4px"><label><input type="radio" name="sex" value="M"><span>Male</span></label><label><input type="radio" name="sex" value="F"><span>Female</span></label></div></div>
+  <div><b style="font-size:14px">Age group</b><div class="seg" style="margin-top:4px"><label><input type="radio" name="ab" value="child"><span>Child</span></label><label><input type="radio" name="ab" value="young"><span>Young person</span></label><label><input type="radio" name="ab" value="adult"><span>Adult</span></label></div></div>
  </div>
  <div class="row2">
-  <label>Age<span class="age"><input id="f-age" type="number" min="0" max="120" inputmode="numeric" required><select id="f-au"><option value="y">years</option><option value="m">months</option><option value="w">weeks</option><option value="d">days</option></select></span></label>
-  <label>Presenting problem<input id="f-p" required maxlength="120" placeholder="e.g. chest pain on exertion"></label>
+  <label>Seen<select id="f-how"><option>Face to face</option><option>Telephone</option><option>Video</option><option>Home visit</option><option>Online or e-consult</option><option>Other</option></select></label>
+  <label>Date<input id="f-d" type="date" required></label>
  </div>
- <label>Summary<textarea id="f-s" rows="3" maxlength="1500" placeholder="History, examination and key findings, in brief"></textarea></label>
- <label>What was done<textarea id="f-mg" rows="2" maxlength="800" placeholder="Investigations, treatment, referral, safety-netting, follow-up"></textarea></label>
- <label>Learning points<textarea id="f-lp" rows="2" maxlength="800" placeholder="What you learned, would do differently, or need to look up"></textarea></label>
- <div><b style="font-size:14px">Clinical experience groups</b> <span class="meta" id="gcount" style="font-size:13px;color:var(--mut)">(up to three)</span><div class="cegs" id="f-g"></div></div>
- <label>FourteenFish<select id="f-ff"><option value="0">Not needed</option><option value="1">Write up as a learning log</option><option value="2">Written up</option></select></label>
- <div class="links" id="f-links"></div>
+
+ <details class="ph" open style="--k:var(--dg)"><summary><span class="n">1</span>Open: presenting symptom and story<span class="tg">DG · RO</span></summary><div class="bd">
+  <label>Presenting symptom<input id="f-p" list="symlist" required maxlength="120" placeholder="e.g. chest pain, headache, tired all the time" autocomplete="off"></label>
+  <div class="symnote" id="f-symnote"></div>
+  <label>Their story<span class="hint">What they told you in the golden minute: onset, course, what makes it better or worse</span><textarea id="f-st" rows="3" maxlength="1500"></textarea></label>
+ </div></details>
+
+ <details class="ph" open style="--k:var(--dg)"><summary><span class="n">2</span>Gather: hypotheses, red flags, ICE<span class="tg">DG · RO</span></summary><div class="bd">
+  <div><b style="font-size:14px">Red flags</b> <span class="hint">tick the ones you asked about; add any that were present</span><div class="rfl" id="f-rfl" style="margin-top:4px"></div></div>
+  <label>Red flags present or other notes<input id="f-rf" maxlength="300" placeholder="e.g. none present; or: night sweats"></label>
+  <div class="ice">
+   <label>Ideas<span class="hint">What did they think was going on?</span><textarea id="f-ii" rows="2" maxlength="400"></textarea></label>
+   <label>Concerns<span class="hint">What were they worried about?</span><textarea id="f-ic" rows="2" maxlength="400"></textarea></label>
+   <label>Expectations<span class="hint">What were they hoping for today?</span><textarea id="f-ie" rows="2" maxlength="400"></textarea></label>
+   <label>Psychosocial impact<span class="hint">Work, home, mood, sleep, caring</span><textarea id="f-ip" rows="2" maxlength="400"></textarea></label>
+  </div>
+  <div class="row2">
+   <label>Background<span class="hint">PMH, medicines, allergies, FH, social</span><textarea id="f-bg" rows="2" maxlength="600"></textarea></label>
+   <label>Examination<span class="hint">Key findings, or what you'd examine</span><textarea id="f-ex" rows="2" maxlength="600"></textarea></label>
+  </div>
+ </div></details>
+
+ <details class="ph" open style="--k:var(--dg)"><summary><span class="n">3</span>Explain: differentials and diagnosis<span class="tg">DG · RO</span></summary><div class="bd">
+  <div class="dxs" id="f-dx"></div>
+  <label>Working diagnosis<input id="f-dg" maxlength="160" placeholder="What you think it is, after the consultation"></label>
+  <label>How you linked it to their ICE<span class="hint">Optional: where the marks are</span><textarea id="f-lk" rows="2" maxlength="500"></textarea></label>
+ </div></details>
+
+ <details class="ph" open style="--k:var(--cm)"><summary><span class="n">4</span>Plan together<span class="tg">CM · RO</span></summary><div class="bd">
+  <label>Management agreed<span class="hint">Options offered and what they chose: wait and see, self-care, medication, tests, referral, follow-up</span><textarea id="f-mg" rows="3" maxlength="1000"></textarea></label>
+  <label>Health promotion<span class="hint">Linked to their problem: smoking, alcohol, weight, activity, screening, vaccines</span><input id="f-hp" maxlength="300"></label>
+ </div></details>
+
+ <details class="ph" open style="--k:var(--cm)"><summary><span class="n">5</span>Safety-net and close<span class="tg">CM · RO</span></summary><div class="bd">
+  <label>Safety-net<span class="hint">If [specific symptoms], call 999 or A&amp;E; if [other symptoms] or not better in [time], book or call 111</span><textarea id="f-sn" rows="2" maxlength="600"></textarea></label>
+  <label>Follow-up<input id="f-fu" maxlength="200" placeholder="e.g. review in 2 weeks; results phone call"></label>
+ </div></details>
+
+ <details class="ph" open style="--k:var(--ro)"><summary><span class="n">★</span>Reflect and map<span class="tg">Learning</span></summary><div class="bd">
+  <label>Learning points<textarea id="f-lp" rows="2" maxlength="800" placeholder="What you learned, would do differently, or need to look up"></textarea></label>
+  <div><b style="font-size:14px">Clinical experience groups</b> <span class="hint" id="gcount">(up to three)</span><div class="cegs" id="f-g" style="margin-top:4px"></div></div>
+  <label>FourteenFish<select id="f-ff"><option value="0">Not needed</option><option value="1">Write up as a learning log</option><option value="2">Written up</option></select></label>
+  <div class="links" id="f-links"></div>
+ </div></details>
  <div class="acts"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="f-save" value="save">Save</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div><button class="btn bad" id="f-del" type="button">Delete</button></div>
+</form></dialog>
+
+<!-- symptom view -->
+<dialog id="sdlg"><div class="view" id="sview"></div></dialog>
+
+<!-- symptom edit -->
+<dialog id="edlg"><form class="cs" id="eform" method="dialog">
+ <h3 id="eh">Edit symptom</h3>
+ <label>Symptom<input id="e-n" required maxlength="80"></label>
+ <label>Also known as<span class="hint">Comma-separated: other words you or patients use</span><input id="e-aka" maxlength="200"></label>
+ <label>Red flags<span class="hint">One per line</span><textarea id="e-red" rows="4"></textarea></label>
+ <div id="e-dx" style="display:grid;gap:10px"></div>
+ <div class="acts"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" value="save">Save</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div><button class="btn ghost" id="e-reset" type="button">Reset to starter version</button></div>
 </form></dialog>
 
 <script src="/sync.js"></script>
 <script src="/lessons.js"></script>
+<script src="symptoms.js"></script>
 <script>
 {
 const K="cgn-cases",DAY=864e5,$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -135,65 +242,146 @@ const KW={2:/contracep|pill|coil|iud|implant|pregnan|miscarr|menopaus|hrt|period
  10:/prescri|medication|medicine|tablet|repeat|side[- ]effect|interaction|dose|drug review|polypharm|antibiotic|opioid|statin|warfarin|doac|hrt|contracept/i,
  11:/result|blood test|bloods|\blab\b|abnormal|scan|x-ray|xray|ultrasound|\becg\b|investigation|biopsy|smear result|hba1c|egfr|psa|ferritin|tsh|lft/i,
  12:/complain|confidential|colleague|sick note|fit note|request|dilemma|third party|relative wants|capacity|consent|boundary|gift|angry|refus|second opinion|private|dvla|insurance/i};
-const get=()=>{try{const d=JSON.parse(localStorage.getItem(K));return d&&typeof d==="object"?{c:d.c||{},del:d.del||{}}:{c:{},del:{}}}catch(e){return {c:{},del:{}}}};
+const ROLE_COL=["#1f6fb2","#c27a00","#b3263a"];
+const AB={child:"Child",young:"Young person",adult:"Adult"};
+const get=()=>{try{const d=JSON.parse(localStorage.getItem(K));return d&&typeof d==="object"?{c:d.c||{},del:d.del||{},sym:d.sym||{}}:{c:{},del:{},sym:{}}}catch(e){return {c:{},del:{},sym:{}}}};
 const put=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
 const iso=x=>{const d=new Date(x);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
-const AU={y:["year","years"],m:["month","months"],w:["week","weeks"],d:["day","days"]};
-const who=c=>`${c.age}-${AU[c.au||"y"][0]}-old ${c.sex==="M"?(c.au==="y"&&c.age>=18?"man":"boy"):c.sex==="F"?(c.au==="y"&&c.age>=18?"woman":"girl"):"patient"}`;
+/* older entries had an exact age; newer ones have an age group */
+const abOf=c=>c.ab||(c.age==null?"adult":(c.au&&c.au!=="y")||c.age<13?"child":c.age<19?"young":"adult");
+const who=c=>`${AB[abOf(c)]} · ${c.sex==="M"?"male":c.sex==="F"?"female":"sex not stated"}`;
 const all=()=>Object.values(get().c).sort((a,b)=>(b.d+b.m).localeCompare(a.d+a.m));
-let filterG=0,editing=null;
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const slug=s=>norm(s).replace(/ /g,"-").slice(0,40);
+
+/* ---------- symptom library: starter entries + your edits and new symptoms ---------- */
+function lib(){const d=get().sym,M={};SYMPTOMS.forEach(s=>M[s.id]={...s,seed:1});
+ for(const id in d){const u=d[id];if(u.gone){delete M[id];continue}M[id]={...(M[id]||{}),...u,edited:!!M[id],seed:M[id]?1:0,id}}
+ return M}
+function findSym(text){const t=norm(text);if(!t)return null;const L=Object.values(lib());
+ return L.find(s=>norm(s.name)===t||(s.aka||[]).some(a=>norm(a)===t))||L.find(s=>t.includes(norm(s.name))||(s.aka||[]).some(a=>norm(a).length>3&&t.includes(norm(a))))||null}
+const symOf=c=>c.sym||((findSym(c.p)||{}).id);
+const casesFor=id=>all().filter(c=>symOf(c)===id);
+function saveSym(e){const d=get();e.m=Date.now();d.sym[e.id]={...e};delete d.sym[e.id].seed;delete d.sym[e.id].edited;put(d)}
+
+/* ---------- cases view ---------- */
+let filterG=0,editing=null,cur=null;
 $("fg").innerHTML=`<option value="0">All groups</option>`+CEG.map(g=>`<option value="${g.n}">${g.n}. ${esc(g.s)}</option>`).join("");
 $("f-g").innerHTML=CEG.map(g=>`<label data-n="${g.n}"><input type="checkbox" value="${g.n}"><span>${g.n}. ${esc(g.l)} <em></em></span></label>`).join("");
+function fillList(){$("symlist").innerHTML=Object.values(lib()).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="${esc(s.name)}">`).join("")}
 
 function draw(){const L=all(),since=Date.now()-30*DAY,max=Math.max(1,...CEG.map(g=>L.filter(c=>(c.g||[]).includes(g.n)).length));
- const toWrite=L.filter(c=>+c.ff===1).length,covered=CEG.filter(g=>L.some(c=>(c.g||[]).includes(g.n))).length;
- $("stats").innerHTML=`<span><b>${L.length}</b> cases</span><span><b>${L.filter(c=>new Date(c.d+"T00:00:00")>=since).length}</b> in the last 30 days</span><span><b>${covered}</b> of 12 groups seen</span><span><b style="color:${toWrite?"#c27a00":"inherit"}">${toWrite}</b> FourteenFish logs to write</span>`;
+ const toWrite=L.filter(c=>+c.ff===1).length,covered=CEG.filter(g=>L.some(c=>(c.g||[]).includes(g.n))).length,syms=new Set(L.map(c=>symOf(c)||norm(c.p))).size;
+ $("stats").innerHTML=`<span><b>${L.length}</b> cases</span><span><b>${L.filter(c=>new Date(c.d+"T00:00:00")>=since).length}</b> in the last 30 days</span><span><b>${covered}</b> of 12 groups seen</span><span><b>${syms}</b> presenting symptoms</span><span><b style="color:${toWrite?"#c27a00":"inherit"}">${toWrite}</b> FourteenFish logs to write</span>`;
  $("cov").innerHTML=CEG.map(g=>{const C=L.filter(c=>(c.g||[]).includes(g.n)),last=C[0];
   return `<button class="g${filterG===g.n?" on":""}" style="--k:${g.k}" data-n="${g.n}"><span class="no">${g.n}</span><b>${esc(g.s)}</b><span class="ct">${C.length}</span><span class="bar"><i style="width:${C.length/max*100}%"></i></span><small>${last?"Last: "+fmt(last.d):"None yet"}</small></button>`}).join("");
- const q=$("q").value.trim().toLowerCase(),ff=$("ffq").value;$("fg").value=String(filterG);
- const F=L.filter(c=>(!filterG||(c.g||[]).includes(filterG))&&(!ff||String(c.ff||0)===ff)&&(!q||[c.p,c.s,c.mg,c.lp].join(" ").toLowerCase().includes(q)));
+ const q=norm($("q").value),ff=$("ffq").value;$("fg").value=String(filterG);
+ const F=L.filter(c=>(!filterG||(c.g||[]).includes(filterG))&&(!ff||String(c.ff||0)===ff)&&(!q||norm([c.p,c.st,c.s,c.dg,(c.dx||[]).join(" "),c.mg,c.lp].join(" ")).includes(q)));
  $("lh").textContent=filterG?`Group ${filterG}: ${CEG[filterG-1].s}`:"Your cases";
- $("list").innerHTML=F.length?F.map(c=>`<li data-id="${c.id}"><div class="h"><b>${esc(c.p)}</b><span class="meta">${esc(who(c))} · ${esc(c.how)} · ${fmt(c.d)}</span></div>
+ $("list").innerHTML=F.length?F.map(c=>`<li data-id="${c.id}"><div class="h"><b>${esc(c.p)}</b>${c.dg?`<span>→ ${esc(c.dg)}</span>`:""}<span class="meta">${esc(who(c))} · ${esc(c.how)} · ${fmt(c.d)}</span></div>
   <div style="margin-top:4px">${(c.g||[]).map(n=>`<span class="pill" style="--k:${CEG[n-1].k}">${n}. ${esc(CEG[n-1].s)}</span>`).join("")}${+c.ff===1?`<span class="pill ff">FourteenFish to write</span>`:+c.ff===2?`<span class="pill ffd">On FourteenFish ✓</span>`:""}</div>
-  ${c.lp?`<p class="sum"><b>Learning:</b> ${esc(c.lp)}</p>`:c.s?`<p class="sum">${esc(c.s)}</p>`:""}</li>`).join(""):`<li class="note" style="cursor:default">${L.length?"No cases match.":"No cases yet. Tap “+ Log a case” after a surgery: it takes about a minute."}</li>`}
+  ${c.lp?`<p class="sum"><b>Learning:</b> ${esc(c.lp)}</p>`:(c.st||c.s)?`<p class="sum">${esc(c.st||c.s)}</p>`:""}</li>`).join(""):`<li class="note" style="cursor:default">${L.length?"No cases match.":"No cases yet. Tap “+ Log a case” after a surgery: the essentials take about a minute."}</li>`}
 
-/* suggestions */
-function suggest(){const t=[$("f-p").value,$("f-s").value,$("f-mg").value].join(" "),age=+$("f-age").value,au=$("f-au").value,S=new Set();
- if($("f-age").value!==""&&(au!=="y"||age<19))S.add(1);if(au==="y"&&age>=80)S.add(4);
+/* ---------- case form ---------- */
+const rv=n=>{const x=document.querySelector(`input[name=${n}]:checked`);return x?x.value:""};
+const setR=(n,v)=>document.querySelectorAll(`input[name=${n}]`).forEach(i=>i.checked=i.value===v);
+function dxSlots(vals,notes){const s=cur;
+ $("f-dx").innerHTML=SYM_ROLES.map((r,i)=>{const d=s&&s.dx&&s.dx[i];
+  return `<div class="slot" style="--k:${ROLE_COL[i]}"><span class="r">${r}</span><input data-dx="${i}" maxlength="120" placeholder="${d?esc(d[0]):"Differential"}" value="${esc((vals||[])[i]||"")}">
+  <input data-dn="${i}" maxlength="240" placeholder="What made it more or less likely?" value="${esc((notes||[])[i]||"")}">
+  ${d&&(d[1].length||d[2].length)?`<details><summary>Questions to rule ${esc(d[0].split(/,| or /)[0])} in or out</summary><div class="row2" style="margin-top:4px"><div><b>Rule in</b><ul>${d[1].map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div><div><b>Rule out</b><ul>${d[2].map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div></div></details>`:""}</div>`}).join("");
+ $("f-dx").querySelectorAll("input").forEach(i=>i.addEventListener("input",links))}
+function rfList(checked){const s=cur;
+ $("f-rfl").innerHTML=s&&s.red&&s.red.length?s.red.map((r,i)=>`<label><input type="checkbox" value="${esc(r)}"${(checked||[]).includes(r)?" checked":""}><span>${esc(r)}</span></label>`).join(""):`<span class="hint">Pick a presenting symptom from the library to see its red flags.</span>`}
+function onSym(){const keepDx=[...$("f-dx").querySelectorAll("[data-dx]")].map(i=>i.value),keepDn=[...$("f-dx").querySelectorAll("[data-dn]")].map(i=>i.value),keepRf=[...$("f-rfl").querySelectorAll("input:checked")].map(i=>i.value);
+ const s=findSym($("f-p").value);if((s&&s.id)===(cur&&cur.id)&&$("f-dx").children.length)return;
+ const prev=cur?cur.dx.map(d=>d[0]):[],untouched=keepDx.every((v,i)=>!v||v===prev[i]);cur=s;
+ const n=s?casesFor(s.id).filter(c=>!editing||c.id!==editing.id).length:0;
+ $("f-symnote").innerHTML=s?`From your symptom library: <b>${esc(s.name)}</b>${n?` · you've logged ${n} before`:""}. Red flags and differentials are filled in below; change them to fit this patient.`:$("f-p").value.trim()?`New symptom: it will be added to your library when you save, with the differentials you enter.`:"";
+ rfList(keepRf);dxSlots(untouched?(s?s.dx.map(d=>d[0]):[]):keepDx,keepDn);suggest()}
+$("f-p").addEventListener("input",onSym);$("f-p").addEventListener("change",onSym);
+
+function suggest(){const t=[$("f-p").value,$("f-st").value,$("f-mg").value,$("f-dg").value].join(" "),ab=rv("ab"),S=new Set();
+ if(ab==="child"||ab==="young")S.add(1);if(cur&&cur.ceg)cur.ceg.forEach(n=>S.add(n));
  for(const n in KW)if(KW[n].test(t))S.add(+n);
- $("f-g").querySelectorAll("label").forEach(l=>{const on=S.has(+l.dataset.n);l.classList.toggle("sug",on);l.querySelector("em").textContent=on?"suggested":""});
- links()}
+ $("f-g").querySelectorAll("label").forEach(l=>{const on=S.has(+l.dataset.n);l.classList.toggle("sug",on);l.querySelector("em").textContent=on?"suggested":""});links()}
 const STOP=new Set("and the of in with for to a an on at or by from as is are was were has have had his her their this that pain left right new old year years month months day days patient review".split(" "));
-function links(){const t=($("f-p").value+" "+$("f-s").value).toLowerCase(),W=new Set(t.split(/[^a-z0-9]+/).filter(w=>w.length>3&&!STOP.has(w)));
+function links(){const dx=[...$("f-dx").querySelectorAll("[data-dx]")].map(i=>i.value||i.placeholder).join(" ");
+ const t=norm($("f-p").value+" "+$("f-dg").value+" "+dx),W=new Set(t.split(" ").filter(w=>w.length>3&&!STOP.has(w)));
  const R=[];if(W.size&&typeof CATS!=="undefined")CATS.forEach(c=>c.lessons.forEach(l=>{if(!l[2]||/^https?:/.test(l[2]))return;const nm=l[0].toLowerCase();let s=0;W.forEach(w=>{if(nm.includes(w.slice(0,Math.max(5,w.length-2))))s++});if(s)R.push([s,c,l])}));
- R.sort((a,b)=>b[0]-a[0]);const g=[...$("f-g").querySelectorAll("input:checked")].map(i=>+i.value).map(n=>CEG[n-1]);
- $("f-links").innerHTML=(R.length?`<b>Revise:</b> ${R.slice(0,3).map(([,c,l])=>`<a href="../${c.id}/${l[2]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(" · ")}`:"")+(g.length?`${R.length?"<br>":""}<b>Practise:</b> ${g.map(x=>`<a href="../sca/clinic.html?g=${x.sca}" target="_blank" rel="noopener">SCA clinic: ${esc(x.s)}</a>`).join(" · ")}`:"")}
+ R.sort((a,b)=>b[0]-a[0]);const g=[...$("f-g").querySelectorAll("input:checked")].map(i=>CEG[+i.value-1]);
+ $("f-links").innerHTML=(R.length?`<b>Revise:</b> ${R.slice(0,3).map(([,c,l])=>`<a href="../${c.id}/${l[2]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(" · ")}`:"")+(g.length?`${R.length?"<br>":""}<b>Practise:</b> ${g.map(x=>`<a href="../sca/clinic.html?g=${x.n}" target="_blank" rel="noopener">SCA clinic: ${esc(x.s)}</a>`).join(" · ")}`:"")}
 function limit(){const B=[...$("f-g").querySelectorAll("input")],n=B.filter(i=>i.checked).length;B.forEach(i=>i.disabled=!i.checked&&n>=MAXG);$("gcount").textContent=n>=MAXG?"(three chosen: untick one to change)":"(up to three)";links()}
-["f-p","f-s","f-mg","f-age","f-au"].forEach(id=>$(id).addEventListener("input",suggest));$("f-g").addEventListener("change",limit);
+["f-st","f-mg","f-dg"].forEach(id=>$(id).addEventListener("input",suggest));document.querySelectorAll("input[name=ab]").forEach(i=>i.addEventListener("change",suggest));$("f-g").addEventListener("change",limit);
 
-function open(c){editing=c||null;const x=c||{d:iso(Date.now()),how:"Face to face",sex:"F",au:"y",ff:0,g:[]};
- $("fh").textContent=c?"Edit case":"Log a case";$("f-how").value=x.how;$("f-d").value=x.d;$("f-sex").value=x.sex;$("f-age").value=x.age??"";$("f-au").value=x.au||"y";
- $("f-p").value=x.p||"";$("f-s").value=x.s||"";$("f-mg").value=x.mg||"";$("f-lp").value=x.lp||"";$("f-ff").value=String(x.ff||0);
- $("f-g").querySelectorAll("input").forEach(i=>i.checked=(x.g||[]).includes(+i.value));$("f-del").style.display=c?"":"none";suggest();limit();$("dlg").showModal();if(!c)$("f-age").focus()}
-/* privacy check: things that look identifying */
+const F=["st:f-st","rf:f-rf","ii:f-ii","ic:f-ic","ie:f-ie","ip:f-ip","bg:f-bg","ex:f-ex","dg:f-dg","lk:f-lk","mg:f-mg","hp:f-hp","sn:f-sn","fu:f-fu","lp:f-lp"].map(x=>x.split(":"));
+function open(c,preset){editing=c||null;const x=c||{d:iso(Date.now()),how:"Face to face",ff:0,g:[],p:preset||""};
+ $("fh").textContent=c?"Edit case":"Log a case";$("f-how").value=x.how||"Face to face";$("f-d").value=x.d;setR("sex",x.sex||"");setR("ab",c?abOf(c):"");
+ $("f-p").value=x.p||"";F.forEach(([k,id])=>$(id).value=x[k]??(k==="st"?x.s||"":""));$("f-ff").value=String(x.ff||0);
+ $("f-g").querySelectorAll("input").forEach(i=>i.checked=(x.g||[]).includes(+i.value));$("f-del").style.display=c?"":"none";
+ cur=x.sym?lib()[x.sym]||findSym(x.p):findSym(x.p);
+ $("f-symnote").innerHTML=cur?`From your symptom library: <b>${esc(cur.name)}</b>.`:"";
+ rfList(x.rfc||[]);dxSlots(c?x.dx||[]:(cur?cur.dx.map(d=>d[0]):[]),x.dn||[]);suggest();limit();$("dlg").showModal();if(!c&&!preset)$("f-p").focus()}
 function risky(t){const R=[];if(/\b\d{3}\s?\d{3}\s?\d{4}\b/.test(t))R.push("a 10-digit number (NHS number?)");if(/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/.test(t))R.push("a date (date of birth?)");
  if(/\b(Mr|Mrs|Ms|Miss|Dr|Master)\.?\s+[A-Z][a-z]+/.test(t))R.push("a title and name");if(/\b[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}\b/.test(t))R.push("a postcode");return R}
 $("form").addEventListener("submit",ev=>{if(ev.submitter&&ev.submitter.value==="cancel")return;
- const c={...(editing||{}),how:$("f-how").value,d:$("f-d").value,sex:$("f-sex").value,age:+$("f-age").value,au:$("f-au").value,p:$("f-p").value.trim(),s:$("f-s").value.trim(),mg:$("f-mg").value.trim(),lp:$("f-lp").value.trim(),
-  g:[...$("f-g").querySelectorAll("input:checked")].map(i=>+i.value).slice(0,MAXG),ff:+$("f-ff").value};
- if(!c.p||!c.d||$("f-age").value===""){ev.preventDefault();return}
- const r=risky([c.p,c.s,c.mg,c.lp].join(" "));if(r.length&&!confirm("This looks like it may contain "+r.join(", ")+".\n\nKeep entries anonymous. Save anyway?")){ev.preventDefault();return}
- const d=get();c.id=c.id||("c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));c.m=Date.now();d.c[c.id]=c;delete d.del[c.id];put(d);draw()});
-$("f-del").onclick=()=>{if(editing&&confirm("Delete this case?")){const d=get();delete d.c[editing.id];d.del[editing.id]=Date.now();put(d);$("dlg").close();draw()}};
+ const dxv=[...$("f-dx").querySelectorAll("[data-dx]")].map(i=>i.value.trim()),dnv=[...$("f-dx").querySelectorAll("[data-dn]")].map(i=>i.value.trim());
+ const c={...(editing||{}),how:$("f-how").value,d:$("f-d").value,sex:rv("sex"),ab:rv("ab"),p:$("f-p").value.trim(),dx:dxv,dn:dnv,
+  rfc:[...$("f-rfl").querySelectorAll("input:checked")].map(i=>i.value),g:[...$("f-g").querySelectorAll("input:checked")].map(i=>+i.value).slice(0,MAXG),ff:+$("f-ff").value};
+ F.forEach(([k,id])=>c[k]=$(id).value.trim());delete c.s;delete c.age;delete c.au;
+ if(!c.p||!c.d||!c.sex||!c.ab){ev.preventDefault();alert("Please add the presenting symptom, sex and age group.");return}
+ const r=risky(Object.values(c).filter(v=>typeof v==="string").join(" "));if(r.length&&!confirm("This looks like it may contain "+r.join(", ")+".\n\nKeep entries anonymous. Save anyway?")){ev.preventDefault();return}
+ /* link to the library, or add a new symptom built from this case */
+ let s=findSym(c.p);
+ if(!s){const id="u-"+slug(c.p);s={id,name:c.p.charAt(0).toUpperCase()+c.p.slice(1),aka:[],ceg:c.g.slice(),red:c.rf?[c.rf]:[],dx:SYM_ROLES.map((r,i)=>[dxv[i]||"",[],[]]).filter(x=>x[0])};
+  while(s.dx.length<3)s.dx.push(["",[],[]]);saveSym(s)}
+ c.sym=s.id;
+ const d=get();c.id=c.id||("c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));c.m=Date.now();d.c[c.id]=c;delete d.del[c.id];put(d);fillList();draw();drawLib()});
+$("f-del").onclick=()=>{if(editing&&confirm("Delete this case?")){const d=get();delete d.c[editing.id];d.del[editing.id]=Date.now();put(d);$("dlg").close();draw();drawLib()}};
 $("add").onclick=()=>open(null);
 $("list").onclick=e=>{const li=e.target.closest("li[data-id]");if(li)open(get().c[li.dataset.id])};
 $("cov").onclick=e=>{const b=e.target.closest(".g");if(!b)return;filterG=filterG===+b.dataset.n?0:+b.dataset.n;draw()};
 $("fg").onchange=()=>{filterG=+$("fg").value;draw()};$("q").oninput=draw;$("ffq").onchange=draw;
+
+/* ---------- symptom library view ---------- */
+function drawLib(){const M=lib(),q=norm($("sq").value),C=all();
+ let L=Object.values(M).map(s=>({s,n:C.filter(c=>symOf(c)===s.id).length})).filter(({s})=>!q||norm([s.name,(s.aka||[]).join(" "),(s.dx||[]).map(d=>d[0]).join(" ")].join(" ")).includes(q));
+ L.sort($("sso").value==="az"?(a,b)=>a.s.name.localeCompare(b.s.name):(a,b)=>b.n-a.n||a.s.name.localeCompare(b.s.name));
+ $("syms").innerHTML=L.map(({s,n})=>`<button class="sy${n?" mine":""}" data-s="${esc(s.id)}"><b>${esc(s.name)}</b><small>${(s.dx||[]).filter(d=>d[0]).map(d=>esc(d[0].split(/,| or /)[0])).join(" · ")}</small><small>${n?`<span class="seen">Seen ${n}×</span>`:"Not seen yet"}${s.edited?" · edited":!s.seed?" · yours":""}</small></button>`).join("")||`<p class="note">No symptoms match.</p>`}
+function showSym(id){const s=lib()[id];if(!s)return;const C=casesFor(id),T={};C.forEach(c=>{const k=(c.dg||"No diagnosis recorded").trim();T[k]=(T[k]||0)+1});
+ $("sview").innerHTML=`<div class="top" style="margin:0"><h3>${esc(s.name)}</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="sv-log">+ Log a case</button><button class="btn ghost sm" id="sv-edit">Edit</button><button class="btn ghost sm" id="sv-x">Close</button></div></div>
+  ${(s.aka||[]).length?`<div class="hint">Also: ${esc(s.aka.join(", "))}</div>`:""}
+  ${s.red&&s.red.length?`<div class="rf"><b>Red flags</b><ul>${s.red.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`:""}
+  ${(s.dx||[]).map((d,i)=>d[0]?`<div class="dxc" style="--k:${ROLE_COL[i]}"><span class="role">${SYM_ROLES[i]}</span><h4>${esc(d[0])}</h4><div class="qs"><div><b>Questions that rule it in</b>${d[1].length?`<ul>${d[1].map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`:`<span class="hint">None yet: tap Edit to add</span>`}</div><div><b>Questions that rule it out</b>${d[2].length?`<ul>${d[2].map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`:`<span class="hint">None yet</span>`}</div></div></div>`:"").join("")}
+  <div><b>Your cases (${C.length})</b>${C.length?`<div class="tally">${Object.entries(T).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span><b>${v}</b> ${esc(k)}</span>`).join("")}</div><ul class="list">${C.map(c=>`<li data-c="${c.id}"><div class="h"><b>${esc(c.dg||c.p)}</b><span class="meta">${esc(who(c))} · ${fmt(c.d)}</span></div>${c.lp?`<p class="sum"><b>Learning:</b> ${esc(c.lp)}</p>`:""}</li>`).join("")}</ul>`:`<p class="hint" style="margin:4px 0">None yet. When you see this presentation, log it here and the diagnoses you make will build up your own picture of what it usually turns out to be.</p>`}</div>
+  <p class="hint" style="margin:0">${s.seed&&!s.edited?"Starter entry, for revision. Check against current NICE CKS.":s.edited?"You've edited this entry.":"Added from your cases."}</p>`;
+ $("sv-x").onclick=()=>$("sdlg").close();$("sv-edit").onclick=()=>{$("sdlg").close();editSym(id)};$("sv-log").onclick=()=>{$("sdlg").close();open(null,s.name);onSym()};
+ $("sview").querySelectorAll("li[data-c]").forEach(li=>li.onclick=()=>{$("sdlg").close();open(get().c[li.dataset.c])});
+ if(!$("sdlg").open)$("sdlg").showModal()}
+let editingSym=null;
+function editSym(id){const s=id?lib()[id]:{id:null,name:"",aka:[],red:[],dx:[["",[],[]],["",[],[]],["",[],[]]],ceg:[]};editingSym=s;
+ $("eh").textContent=id?"Edit symptom":"New symptom";$("e-n").value=s.name;$("e-aka").value=(s.aka||[]).join(", ");$("e-red").value=(s.red||[]).join("\n");
+ $("e-dx").innerHTML=SYM_ROLES.map((r,i)=>{const d=(s.dx||[])[i]||["",[],[]];return `<div class="dxs"><div class="slot" style="--k:${ROLE_COL[i]}"><span class="r">${r}</span>
+  <label>Differential<input data-en="${i}" maxlength="140" value="${esc(d[0])}"></label><div class="row2"><label>Rule in (one per line)<textarea data-ei="${i}" rows="3">${esc(d[1].join("\n"))}</textarea></label><label>Rule out (one per line)<textarea data-eo="${i}" rows="3">${esc(d[2].join("\n"))}</textarea></label></div></div></div>`}).join("");
+ $("e-reset").style.display=id&&s.edited?"":"none";$("edlg").showModal()}
+$("eform").addEventListener("submit",ev=>{if(ev.submitter&&ev.submitter.value==="cancel")return;const n=$("e-n").value.trim();if(!n){ev.preventDefault();return}
+ const lines=t=>t.split("\n").map(x=>x.trim()).filter(Boolean),s=editingSym;
+ const e={id:s.id||("u-"+slug(n)),name:n,aka:$("e-aka").value.split(",").map(x=>x.trim()).filter(Boolean),ceg:s.ceg||[],red:lines($("e-red").value),
+  dx:SYM_ROLES.map((r,i)=>[document.querySelector(`[data-en="${i}"]`).value.trim(),lines(document.querySelector(`[data-ei="${i}"]`).value),lines(document.querySelector(`[data-eo="${i}"]`).value)])};
+ saveSym(e);fillList();drawLib();setTimeout(()=>showSym(e.id),50)});
+$("e-reset").onclick=()=>{if(!editingSym||!confirm("Go back to the starter version of this symptom? Your edits to it will be lost."))return;const d=get();delete d.sym[editingSym.id];put(d);$("edlg").close();fillList();drawLib();showSym(editingSym.id)};
+$("syms").onclick=e=>{const b=e.target.closest(".sy");if(b)showSym(b.dataset.s)};
+$("sq").oninput=drawLib;$("sso").onchange=drawLib;$("addsym").onclick=()=>editSym(null);
+
+/* tabs */
+function tab(t){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("v-cases").hidden=t!=="cases";$("v-lib").hidden=t!=="lib";try{history.replaceState(null,"",t==="lib"?"#library":location.pathname)}catch(e){}}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+if(location.hash==="#library")tab("lib");
 if(location.hash==="#new")setTimeout(()=>open(null),50);
-addEventListener("storage",e=>{if(e.key===K)draw()});addEventListener("rtg-sync",draw);
+addEventListener("storage",e=>{if(e.key===K){fillList();draw();drawLib()}});addEventListener("rtg-sync",()=>{fillList();draw();drawLib()});
 {const sl=()=>{const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();$("syncline").textContent=!on?"Sync is off: cases are only in this browser.":st&&st.ok?"Cases synced privately.":st&&st.ok===false?"Sync problem: "+st.msg+".":"Syncing…"};sl();addEventListener("rtg-sync",sl)}
-draw();
+fillList();draw();drawLib();
 }
 </script>
 <script src="/time.js" defer></script>

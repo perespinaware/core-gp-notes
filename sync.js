@@ -42,8 +42,9 @@ const MERGE={
  "cgn-time":(a,b)=>{const d={...(a.d||{})};for(const day in (b.d||{})){d[day]={...(d[day]||{})};for(const p in b.d[day])d[day][p]=Math.max(d[day][p]||0,b.d[day][p])}return {...a,...b,d}},
  "sca-progress":(a,b)=>{const live={...(a.live||{})};for(const k in (b.live||{}))live[k]=Math.max(live[k]||0,b.live[k]);return {...a,...b,read:{...(a.read||{}),...(b.read||{})},live}},
  "cgn-steps":(a,b)=>{const t={...(a.t||{})};for(const k in (b.t||{}))t[k]=pickN(t[k],b.t[k]);const days={...(a.days||{})};for(const k in (b.days||{}))days[k]=Math.max(days[k]||0,b.days[k]);return {...a,...b,t,days}},
- "cgn-cases":(a,b)=>{const del={...(a.del||{})};for(const k in (b.del||{}))del[k]=Math.max(del[k]||0,b.del[k]);const c={};
-  [a.c||{},b.c||{}].forEach(E=>{for(const k in E){const x=E[k];if(!c[k]||(x.m||0)>(c[k].m||0))c[k]=x}});for(const k in del)if(c[k]&&(c[k].m||0)<=del[k])delete c[k];return {c,del}},
+ "cgn-cases":(a,b)=>{const del={...(a.del||{})};for(const k in (b.del||{}))del[k]=Math.max(del[k]||0,b.del[k]);const c={},sym={};
+  const nw=(T,E)=>{for(const k in E){const x=E[k];if(!T[k]||(x.m||0)>(T[k].m||0))T[k]=x}};
+  [a.c||{},b.c||{}].forEach(E=>nw(c,E));[a.sym||{},b.sym||{}].forEach(E=>nw(sym,E));for(const k in del)if(c[k]&&(c[k].m||0)<=del[k])delete c[k];return {c,del,sym}},
  "cgn-calendar":(a,b)=>{const del={...(a.del||{})};for(const k in (b.del||{}))del[k]=Math.max(del[k]||0,b.del[k]);const ev={};
   [a.ev||{},b.ev||{}].forEach(E=>{for(const k in E){const x=E[k];if(!ev[k]||(x.m||0)>(ev[k].m||0))ev[k]=x}});for(const k in del)if(ev[k]&&(ev[k].m||0)<=del[k])delete ev[k];
   const sent={...(a.sent||{}),...(b.sent||{})};return {ev,del,sent}},
