@@ -40,7 +40,7 @@
 </style>
 <div id="now"></div>
 <h2 style="margin:18px 0 8px">The 12 clinics</h2>
-<p class="note" style="margin-top:0">One clinic per clinical experience group. In a clinic week you're taught every high-yield case in the group; the next week you practise one of them live.</p>
+<p class="note" style="margin-top:0">One clinic per clinical experience group. In a clinic week you're taught every high-yield case in the group. After every two clinics comes a live week of random cases.</p>
 <div class="sc-grid" id="clinics"></div>
 <h2 style="margin:18px 0 8px">Other practice</h2>
 <ul class="list" id="list"></ul>
@@ -70,23 +70,23 @@ $("h").textContent="SCA clinic";
 const P=(()=>{try{return JSON.parse(localStorage.getItem("sca-progress"))||{}}catch(e){return {}}})();P.read=P.read||{};
 const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const w=scaWeek(),G=SCA_GROUPS[w.group],cases=scaCasesIn(w.group);
-$("lead").textContent="Taught clinics and live practice on alternate weeks, through all 12 clinical experience groups.";
-/* practice case for this week: stable for the week; every 3rd practice week, a case from an earlier group */
-function practiceCase(wk){const pool0=scaCasesIn(wk.group),earlier=wk.practiced.flatMap(scaCasesIn),pn=Math.floor(wk.i/2);
- const useEarlier=earlier.length&&pn%3===2,pool=useEarlier?earlier:pool0;if(!pool.length)return null;const k=(wk.i*7919+31)%pool.length;return {c:pool[k],earlier:useEarlier}}
+$("lead").textContent="Two weeks of taught clinics, then a live week of random cases from them and earlier clinics, through all 12 clinical experience groups.";
 let nowHTML="";
 if(w.phase==="clinic"){const read=cases.filter(x=>P.read[x.id]).length;
  nowHTML=`<div class="sc-card sc-now"><span class="sc-k">${w.pre?"Starts Monday "+fmt(w.start):"This week · "+fmt(w.start)+" – "+fmt(w.end)} · Clinic week</span><div class="sc-h">Clinic ${SCA_CYCLE.order.indexOf(w.group)+1}: ${esc(G.name)}</div>
- <p style="margin:0 0 10px">${esc(G.blurb)}</p>${cases.length?`<p class="note" style="margin:0 0 10px">${cases.length} cases · ${read} worked through so far. Next week you'll practise one of them live.</p>
+ <p style="margin:0 0 10px">${esc(G.blurb)}</p>${cases.length?`<p class="note" style="margin:0 0 10px">${cases.length} cases · ${read} worked through so far. ${w.pos===0?"Next week is the second clinic, then a live week.":"Next week is your live week: random cases from this clinic, last week's and earlier ones."}</p>
  <div class="sc-row"><a class="sc-btn" href="clinic.html?g=${w.group}">${read?"Continue the clinic":"Open the clinic"}</a></div>`:`<p class="note">This clinic's cases are being written.</p>`}</div>`}
-else{const pc=practiceCase(w);
- nowHTML=`<div class="sc-card sc-now"><span class="sc-k">This week · ${fmt(w.start)} – ${fmt(w.end)} · Practice week</span><div class="sc-h">Live practice${pc?`: ${esc(pc.c.title)}`:""}</div>
- ${pc?`<p style="margin:0 0 10px">${pc.earlier?`A case from an earlier clinic (${esc(SCA_GROUPS[pc.c.g].name)}), to keep it fresh.`:`A case from last week's clinic: ${esc(G.name)}.`} 12 minutes, ${pc.c.mode==="phone"?"telephone":"video"}, with examiner feedback. Try it before rereading the clinic notes.</p>
- <div class="sc-row"><a class="sc-btn" href="live.html?case=${pc.c.id}">Start the live case</a><a class="sc-btn g" href="clinic.html?g=${pc.c.g}#${pc.c.id}">Review the clinic notes after</a></div>`:`<p class="note">No cases yet for this group.</p>`}</div>`}
+else{const L=(()=>{try{return JSON.parse(localStorage.getItem("sca-progress"))||{}}catch(e){return {}}})().live||{},picks=scaLivePicks(w),ws=w.start.getTime(),doneN=picks.filter(c=>(L[c.id]||0)>=ws).length,
+ all=w.taught.flatMap(scaCasesIn),pairN=w.pair.map(g=>SCA_CYCLE.order.indexOf(g)+1);
+ nowHTML=`<div class="sc-card sc-now"><span class="sc-k">This week · ${fmt(w.start)} – ${fmt(w.end)} · Live week</span><div class="sc-h">Live practice: ${doneN} of ${picks.length} done</div>
+ <p style="margin:0 0 10px">Three random cases: one each from clinics ${pairN[0]} and ${pairN[1]}, and ${w.practiced.length?"one from an earlier clinic":"one more from either"}. 12 minutes each, with examiner feedback. Try them before rereading the clinic notes.</p>
+ ${picks.map(c=>{const ok=(L[c.id]||0)>=ws;return `<div class="sc-row" style="align-items:center;margin-bottom:8px"><a class="sc-btn${ok?" g":""}" href="live.html?case=${c.id}">${ok?"✓ ":""}${esc(c.title)}</a><span class="note">Clinic ${SCA_CYCLE.order.indexOf(c.g)+1} · ${c.mode==="phone"?"telephone":"video"} · <a href="clinic.html?g=${c.g}#${c.id}">notes after</a></span></div>`}).join("")}
+ ${all.length?`<div class="sc-row"><a class="sc-btn g" id="rnd" href="#">Another random taught case</a></div>`:""}</div>`;
+ setTimeout(()=>{const r=document.getElementById("rnd");if(r)r.onclick=e=>{e.preventDefault();const c=all[Math.floor(Math.random()*all.length)];location.href="live.html?case="+c.id}},0)}
 /* 6-week strip */
-let strip="";for(let k=-1;k<5;k++){const d=new Date(w.start.getTime()+k*7*864e5),x=scaWeek(d);if(k<0&&w.i===0)continue;strip+=`<div class="sc-w ${k===0?"now":""} ${x.phase==="clinic"?"cl":""}"><b>${fmt(x.start)}</b>${x.phase==="clinic"?"Clinic":"Practice"} ${SCA_CYCLE.order.indexOf(x.group)+1}<br><span style="color:var(--mut)">${esc(SCA_GROUPS[x.group].name.split(",")[0])}</span></div>`}
+let strip="";for(let k=-1;k<5;k++){const d=new Date(w.start.getTime()+k*7*864e5),x=scaWeek(d);if(k<0&&w.i===0)continue;strip+=`<div class="sc-w ${k===0?"now":""} ${x.phase==="clinic"?"cl":""}"><b>${fmt(x.start)}</b>${x.phase==="clinic"?`Clinic ${SCA_CYCLE.order.indexOf(x.group)+1}<br><span style="color:var(--mut)">${esc(SCA_GROUPS[x.group].name.split(",")[0])}</span>`:`Live week<br><span style="color:var(--mut)">Clinics ${x.taught.length>2?"1–"+(SCA_CYCLE.order.indexOf(x.pair[1])+1):(SCA_CYCLE.order.indexOf(x.pair[0])+1)+" and "+(SCA_CYCLE.order.indexOf(x.pair[1])+1)}</span>`}</div>`}
 $("now").innerHTML=nowHTML+`<div class="sc-card"><span class="sc-k">Coming up</span><div class="sc-wk">${strip}</div></div>`;
-$("clinics").innerHTML=SCA_CYCLE.order.map((g,idx)=>{const cs=scaCasesIn(g),G=SCA_GROUPS[g],first=new Date(new Date(SCA_CYCLE.start+"T00:00:00").getTime()+idx*14*864e5),read=cs.filter(x=>P.read[x.id]).length;
+$("clinics").innerHTML=SCA_CYCLE.order.map((g,idx)=>{const cs=scaCasesIn(g),G=SCA_GROUPS[g],first=new Date(new Date(SCA_CYCLE.start+"T00:00:00").getTime()+scaClinicWeek(idx)*7*864e5),read=cs.filter(x=>P.read[x.id]).length;
  const inner=`<span class="n">${idx+1}</span><span><b>${esc(G.name)}</b><small>${cs.length?`${cs.length} cases`:`${G.planned.length} cases planned`} · clinic week of ${fmt(first)}</small></span>${cs.length?`<span class="sc-pill ${read===cs.length?"ok":""}">${read}/${cs.length}</span>`:`<span class="sc-pill">Coming</span>`}`;
  return cs.length?`<a class="sc-g" href="clinic.html?g=${g}">${inner}</a>`:`<div class="sc-g soon" title="${esc(G.planned.join(" · "))}">${inner}</div>`}).join("");
 $("list").innerHTML=c.lessons.map((l,i)=>`<li><a class="row" href="${esc(l[2])}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t"><b>${esc(l[0])}</b><small>${esc(l[1])}</small></span><span class="st live">Live</span></a></li>`).join("");

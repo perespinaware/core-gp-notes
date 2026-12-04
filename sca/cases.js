@@ -1,6 +1,6 @@
 /* Road to GP · SCA clinic library.
    Each case is written once and used twice: taught in the clinic (teach + model) and practised in SCA Live (live).
-   Groups follow the 12 RCGP clinical experience groups. Clinics and practice weeks alternate (see SCA_CYCLE). */
+   Groups follow the 12 RCGP clinical experience groups. Two clinic weeks, then a live week (see SCA_CYCLE). */
 const SCA_CYCLE={start:"2026-11-30",order:[1,3,5,2,6,4,7,8,9,10,11,12]};
 const SCA_GROUPS={
  1:{name:"Patients under 19",blurb:"Most of these are run through a parent, often by phone. You must assess a child you can't see and keep the child at the centre.",
@@ -276,9 +276,17 @@ Relating to others: calm, supportive, transparent; acknowledges fear; avoids bla
 Common errors: accepting the explanation; routine rather than same-day action; accusing the parent or partner; not telling mum about the referral.`}}
 };
 
-/* which SCA week a date falls in: clinic and practice weeks alternate, 2 weeks per group, 24-week cycle */
+/* which SCA week a date falls in: 3-week blocks = clinic A, clinic B, live week (random cases from A, B and earlier clinics). 6 blocks, 18-week cycle. */
 function scaWeek(d){d=d?new Date(d):new Date();const s=new Date(SCA_CYCLE.start+"T00:00:00"),D=864e5;let i=Math.floor((d-s)/(7*D));const pre=i<0;if(pre)i=0;
- const n=SCA_CYCLE.order.length,gi=Math.floor(i/2)%n,g=SCA_CYCLE.order[gi],ws=new Date(s.getTime()+i*7*D);
- return {i,pre,group:g,phase:i%2===0?"clinic":"practice",cycle:Math.floor(i/(2*n))+1,start:ws,end:new Date(ws.getTime()+6*D),
-  practiced:SCA_CYCLE.order.slice(0,gi+(i%2)).filter(x=>x!==g)}}
+ const O=SCA_CYCLE.order,n=O.length,per=n/2,b=Math.floor(i/3),pos=i%3,cyc=Math.floor(b/per),bb=b%per,A=O[2*bb],B=O[2*bb+1],ws=new Date(s.getTime()+i*7*D);
+ const taught=cyc>0?O.slice():O.slice(0,2*bb+Math.min(pos,2));
+ return {i,pre,block:b,pos,pair:[A,B],group:pos===0?A:B,phase:pos<2?"clinic":"practice",cycle:cyc+1,start:ws,end:new Date(ws.getTime()+6*D),
+  taught,practiced:taught.filter(x=>x!==A&&x!==B)}}
+/* the week's first week index for clinic number idx (0-based) */
+const scaClinicWeek=idx=>3*Math.floor(idx/2)+idx%2;
+/* live week: 3 cases, stable for the week. One from each of the last two clinics, one from any earlier taught clinic (or a third from the pair). */
+function scaLivePicks(wk){const r=k=>((wk.i+1)*7919+k*104729)%997,pick=(pool,k,ex)=>{const p=pool.filter(c=>!ex.includes(c.id));return p.length?p[r(k)%p.length]:null};
+ const A=scaCasesIn(wk.pair[0]),B=scaCasesIn(wk.pair[1]),E=wk.practiced.flatMap(scaCasesIn),out=[];
+ const a=pick(A,1,[]);if(a)out.push(a);const b2=pick(B,2,[]);if(b2)out.push(b2);
+ const e=pick(E.length?E:A.concat(B),3,out.map(c=>c.id));if(e)out.push(e);return out}
 const scaCasesIn=g=>Object.entries(SCA_CASES).filter(([k,c])=>c.g===g).map(([k,c])=>({id:k,...c}));

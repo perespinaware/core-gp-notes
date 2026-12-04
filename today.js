@@ -1,5 +1,5 @@
 /* Road to GP · the daily routine: the same six items every day, in this order.
-   1 Study room · 2 Programme of the week (clinical area + the week's statistics and admin lessons, from streams.js) · 3 Review (30 questions) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT cases (2, from the week's programme) · 6 SCA (clinic / live weeks).
+   1 Study room · 2 Programme of the week (clinical area + the week's statistics and admin lessons, from streams.js) · 3 Review (30 questions) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT cases (2, from the week's programme) · 6 SCA (two clinic weeks, then a live week).
    A minimum day (one tap, per date, saved in cgn-v1.dayMode so it syncs) keeps only items 2, 3 (first session) and 5; the rest show as optional.
    Nothing carries over: every day starts fresh. The 3-hour study target is shown separately, as time engaged on the site and the study timer.
    Ticks are worked out from progress the site already saves. */
@@ -47,11 +47,11 @@ function all(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},m=mode(k),out=[];
  /* 5. AKT cases: 2 a day from this week's programme (picked on akt/case.html#today, saved as cgn-v1.caseDay). Minimum day: 1 */
  const cdy=v.caseDay&&v.caseDay.date===k?v.caseDay:null,cneed=m==="min"?1:2,cdone=cdy?cdy.ids.filter(x=>(v.cases||{})[x]&&dk((v.cases||{})[x].date)===k).length:0;
  out.push({id:"case",label:m==="min"?"AKT case: 1":"AKT cases: 2",detail:cdone>=cneed?"Today's cases done":cdone?`${cdone} of ${cneed} done`:"Two cases from this week's programme",href:"/akt/case.html#today",done:cdone>=cneed,prog:[Math.min(cdone,cneed),cneed]});
- /* 6. SCA: clinic week = one taught case a day; live week = one live case that week */
+ /* 6. SCA: 3-week blocks. Clinic weeks = one taught case a day; live week = 3 live cases (one a day until done) */
  const s0=new Date(SCA.start+"T00:00:00"),i=Math.floor((now-s0)/7/DAY);
- if(i>=0){const gi=Math.floor(i/2)%SCA.order.length,g=SCA.order[gi],clinic=i%2===0,ws=s0.getTime()+i*7*DAY,sp=get("sca-progress")||{};
-  if(clinic){const readToday=Object.values(sp.read||{}).some(t=>dk(t)===k);out.push({id:"sca",label:`SCA clinic ${gi+1}`,detail:readToday?"A case worked through today":`One taught case today · ${SCA.names[g]}`,href:"/sca/clinic.html?g="+g,done:readToday})}
-  else{const liveWeek=Object.values(sp.live||{}).some(t=>t>=ws);out.push({id:"sca",label:"SCA live case",detail:liveWeek?"Done this week":`This week's practice case · ${SCA.names[g]}`,href:"/sca/",done:liveWeek})}}
+ if(i>=0){const pos=i%3,bb=Math.floor(i/3)%(SCA.order.length/2),ci=2*bb+Math.min(pos,1),g=SCA.order[ci],ws=s0.getTime()+i*7*DAY,sp=get("sca-progress")||{};
+  if(pos<2){const readToday=Object.values(sp.read||{}).some(t=>dk(t)===k);out.push({id:"sca",label:`SCA clinic ${ci+1}`,detail:readToday?"A case worked through today":`One taught case today · ${SCA.names[g]}`,href:"/sca/clinic.html?g="+g,done:readToday})}
+  else{const lv=Object.values(sp.live||{}),wk=lv.filter(t=>t>=ws).length,td=lv.some(t=>dk(t)===k),dn=wk>=3||td;out.push({id:"sca",label:"SCA live week",detail:wk>=3?"All 3 live cases done":td?`Live case done today · ${wk} of 3 this week`:`Live case: ${wk} of 3 this week · random from clinics ${ci} and ${ci+1}${bb>0||i>=18?" and earlier":""}`,href:"/sca/",done:dn,prog:[Math.min(wk,3),3]})}}
  else out.push({id:"sca",label:"SCA clinic",detail:"Starts "+new Date(SCA.start+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}),href:"/sca/",done:false});
  if(m==="min")out.forEach(t=>{if(!MIN_IDS.includes(t.id))t.optional=true});
  return out}
