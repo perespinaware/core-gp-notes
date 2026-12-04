@@ -171,7 +171,7 @@ SCA_ADD({id:"rx-valproate",g:10,title:"Epilepsy on valproate: planning pregnancy
    cantmeet:"Can't start trying now: be honest and kind.",hp:"Seizure safety, sleep."},
   close:{sn:"If you think you're pregnant, contact us urgently; don't stop the valproate. If you have a seizure lasting over 5 minutes, call 999.",fu:"Neurology urgent; review in 4 weeks."},
   ro:[[2,"Ask what she knows"],[3,"Honest, empathetic"],[4,"Plan"],[5,"Check understanding"]],
-  marks:[[0,1],[2,2],[8,3],[10,4],[12,5]]},
+  marks:[[0,1],[2,2],[6,3],[8,4],[10,5]]},
  manage:["Valproate: high teratogenic risk; PREVENT programme (MHRA)","Urgent specialist review to switch; effective contraception meanwhile","Don't stop abruptly","Folic acid 5 mg pre-conception"],
  pit:{dg:["Not asking about contraception"],cm:["Advising to stop","Only folic acid"],rto:["Blunt"]},
  model:[["dr","Hi Sophie, I'm Dr Pinaware. Can I check your date of birth?"],["pt","Eighth of August 1998."],["dr","What would you like to discuss?"],["pt","We want to start trying for a baby. Anything I need to know?"],["dr","That's lovely news. What do you know about valproate and pregnancy?"],["pt","Nothing really. Just folic acid?"],["dr","Valproate carries a high risk of birth defects and developmental problems for a baby. So we need to switch it safely before you try."],["pt","Oh. I didn't know."],["dr","I'm sorry no one explained before. Please don't stop it suddenly; that could cause seizures. I'll refer you urgently to neurology, keep using contraception until switched, and start high-dose folic acid."],["pt","How long?"],["dr","Usually a few months. If you think you're pregnant, contact us urgently and don't stop it. A seizure over 5 minutes, call 999."],["pt","OK."]],
