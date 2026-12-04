@@ -105,6 +105,10 @@
 .today-bar .ck{color:var(--mut,#576470);font-size:13px}
 .today-bar .tk.done .ck{color:#fff}
 .today-bar .all{font-size:15px;color:#0b8577;font-weight:700}
+.sbar{display:flex;align-items:center;gap:10px;background:#fff;color:#17222b;border-radius:14px;padding:4px 8px 4px 14px;margin:18px 0 4px;box-shadow:0 8px 24px -12px rgba(0,0,0,.45);max-width:720px}
+.sbar svg{flex:0 0 auto;color:#5b6873}.sbar input{flex:1;min-width:0;font:inherit;font-size:17px;border:0;outline:0;background:transparent;color:inherit;padding:10px 0}
+.sbar kbd{font:600 12px "IBM Plex Mono",ui-monospace,monospace;border:1px solid #cfd6db;border-radius:6px;padding:2px 7px;color:#5b6873}
+@media (max-width:600px){.sbar kbd{display:none}}
 </style>
 </head>
 <body>
@@ -116,6 +120,7 @@
    <p class="lead">Planning, question practice and interactive notes for the MRCGP AKT and SCA.</p>
   </div>
  </div>
+ <form class="sbar" id="sbar" role="search" onsubmit="event.preventDefault();window.RTG_SEARCH_OPEN&&RTG_SEARCH_OPEN(this.q.value)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input name="q" type="search" placeholder="Search anything: a drug, condition, guideline, case…" aria-label="Search the site" autocomplete="off"><kbd>/</kbd></form>
  <div class="train" id="train"></div>
 </div></header>
 <main><div class="in">
@@ -234,5 +239,8 @@ $("practice").innerHTML=`<a class="tile" style="--c:#0b5f86" href="akt/"><h3>AKT
 }
 </script>
 <script src="/time.js" defer></script>
+<script>(function(){const f=document.getElementById("sbar"),i=f&&f.q;if(!i)return;
+ const go=()=>{if(window.RTG_SEARCH_OPEN){RTG_SEARCH_OPEN(i.value);i.value="";i.blur()}};
+ i.addEventListener("input",()=>{if(i.value.trim())go()});i.addEventListener("focus",()=>{if(matchMedia("(max-width:600px)").matches)go()})})();</script>
 </body>
 </html>

@@ -158,4 +158,12 @@ $("rail").addEventListener("click",()=>reading&&stopRead(),true);document.queryS
 
 const h=/^#s(\d+)$/.exec(location.hash);si=h?+h[1]-1:me.last||0;
 quiz();if(L.radar)drawRadar();layout();
+/* arrived from site search: open the step, find the first block containing the words, and highlight it */
+try{const hit=JSON.parse(sessionStorage.getItem("rtg-hit")||"null");if(hit&&hit.p===PATH){sessionStorage.removeItem("rtg-hit");const s=steps[si],ts=hit.ts||[];
+ if(s.classList.contains("locked")){s.dataset.open=1;lockState(s)}
+ const n=t=>t.toLowerCase().normalize("NFKD").replace(/[^a-z0-9%.]+/g," ");
+ const els=[...s.querySelectorAll("p,li,tr,.call,.pearl2,.trap,.pp,.tl3>div,.tchips>div,h3,h4")].filter(e=>!e.closest(".think,.chk"));
+ const e=els.find(e=>ts.every(t=>n(e.textContent).includes(t)))||els.find(e=>ts.some(t=>n(e.textContent).includes(t)));
+ if(e){const d=e.closest("details");if(d)d.open=true;const pp=e.closest(".pp");if(pp){const b=pp.closest(".pick").querySelector(`[data-k="${pp.dataset.k}"]:not(.pp)`);if(b)b.click()}
+  showCardOf(e);setTimeout(()=>{e.scrollIntoView({block:"center"});e.classList.add("flash")},150)}}}catch(e){}
 })();

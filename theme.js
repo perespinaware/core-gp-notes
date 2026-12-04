@@ -36,6 +36,8 @@ function pdfLinks(){var bs=document.querySelectorAll("a.pdfbtn:not([data-keep])"
   alt.style.cssText="display:inline-block;margin:16px 0 0 12px;color:inherit;opacity:.85;font-weight:700;font-size:15px";b.insertAdjacentElement("afterend",alt)}
  var d=!isDark();alt.href=variant(b.getAttribute("href"),d);alt.textContent=d?"Dark version of the PDF":"Light version of the PDF"}}
 addEventListener("storage",function(e){if(e.key===K){apply(get());var b=document.getElementById("rtg-theme");if(b)b.innerHTML=ICON[get()]}});
-function ready(){button();pdfLinks()}
+function ready(){button();pdfLinks();
+ /* site-wide search (search.js): a magnifier next to this button, "/" or Ctrl/⌘+K */
+ if(!document.getElementById("rtg-search-js")){var sc=document.createElement("script");sc.id="rtg-search-js";sc.src="/search.js";sc.defer=true;document.head.appendChild(sc)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ready);else ready();
 })();
