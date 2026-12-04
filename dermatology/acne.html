@@ -5,273 +5,264 @@
 <script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acne vulgaris · Dermatology · Road to GP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
-   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
-   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
-   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
-   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
-   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-b{font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
-h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 0 14px}
-.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
-.rail button.on{color:#fff;background:var(--c)}
-.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
-.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
-.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
-.r:not(.in){display:none}
-.r.in{animation:rin .5s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
-.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
-ul.b{list-style:none;margin:0;padding:0}
-ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
-ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
-ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-ol.dec li span{display:block}
-.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
-.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
-.title p{margin:6px 0 0;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
-.chip small{display:block;font-weight:700;margin-top:4px}
-.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
-.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
-.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
-.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
-.meter{margin:6px 0 12px}
-.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
-.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
-.track i{display:block;height:100%}
-.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
-.tw{position:relative}
-input[type=range]{width:100%;accent-color:var(--c);height:32px}
-.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
-.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
-.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
-.pill.hi{background:var(--red);color:#fff}
-.pill.pop{transform:scale(1.08)}
-.plist{display:grid;gap:8px}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
-.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
-.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
-.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
-.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
-.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
-.ladder{display:grid;gap:8px}
-.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
-.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
-.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
-.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
-.opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
-.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
-.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
-.opt:disabled{cursor:default}
-.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
-.fb.no{border-color:var(--red);background:var(--stopbg)}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.qdots{display:flex;gap:5px;flex-wrap:wrap}
-.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
-.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
-.btn.ghost{background:var(--line);color:var(--ink)}
-.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
-.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
-.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
-.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
-.ctl .grow{flex:1}
-.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
-.prog{height:5px;background:var(--line)}
-.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
-.hint{font-size:14px;color:var(--mut);margin-top:12px}
-.pulse{animation:pu 1.4s ease-in-out infinite}
-@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
-@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
-@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
-.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
-.strips{display:grid;gap:8px;margin-bottom:14px}
-.strip svg{display:block;width:100%;height:64px;border-radius:8px}
-.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
-.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
-.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
-.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
-.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
-.scorebox .res{font-size:clamp(56px,8vw,88px)}
-.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
-.sl{margin-bottom:8px}
-.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
-.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sc1 p{margin:0 0 8px;font-weight:700}
-.sbtn{display:flex;gap:6px;flex-wrap:wrap}
-.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
-.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
-.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
-.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
-@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
-.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
-.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
-.exitbar .exit{background:var(--c,#16212a);color:#fff}
-.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
-.exitbar a:hover{text-decoration:underline}
-.exitbar.now{box-shadow:none}
-</style>
+<link rel="stylesheet" href="/lesson/full.css">
 <script src="/sync.js"></script>
 </head>
-<body>
+<body class="clin">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Dermatology</a></nav>
-<h1>Acne vulgaris</h1>
-<p class="sub">Topic 5 of Core Dermatology for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself. <span class="yld" title="AKT relevance: 5 of 5" style="display:inline-block;margin-left:8px;font-weight:700;color:#b7791f;white-space:nowrap">AKT relevance ★★★★★</span></p>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
-<section class="player" id="player" aria-label="Lesson player">
-<div class="prog"><span id="prog"></span></div>
-<div class="stage" id="stage" aria-live="polite"></div>
-<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
-<div class="ctl">
-<button id="prev" aria-label="Previous scene">◀</button>
-<button class="play" id="play">▶ Play</button>
-<button id="next" aria-label="Next scene">▶▶</button>
-<span class="grow"></span>
-<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
-<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">← Home</a> › <a href="./">Dermatology</a></nav>
+<header class="banner"><div class="k">TOPIC 5</div><h1>Acne vulgaris</h1><div class="m">Dermatology · GP / Primary Care · Priority: Essential · Reference: NICE NG198 (2021) <span class="yld" style="color:#ffd36b">AKT relevance ★★★★★</span></div></header>
+<p class="sub">Everything in Topic 5 of Core Dermatology, in the guide's own five steps. Think first, read the step, then check yourself.</p>
+<div class="modes"><span class="on">Full lesson</span><a href="acne-walkthrough.html">Narrated walkthrough</a></div>
+<nav id="rail" aria-label="Steps"></nav>
+<div class="bar"><span id="bar"></span></div>
+<main id="stage">
+
+<!-- ================= STEP 1 ================= -->
+<section class="step" data-t="1 Recognise">
+<h2 class="sh">1. RECOGNISE: What is the presentation?</h2>
+<div class="think" data-q="What are the four processes behind acne, and which lesion type must be present before you call it acne?"></div>
+<div class="body">
+<p><b>Definition:</b> a chronic inflammatory disorder of the pilosebaceous unit, usually on the face, chest and back. Four processes interact:</p>
+<ul class="b"><li>increased sebum (driven by androgens)</li><li>follicular hyperkeratinisation (blocked pores)</li><li>proliferation of <i>Cutibacterium acnes</i></li><li>inflammation</li></ul>
+<h3>Risk factors and associations</h3>
+<ul class="b">
+<li>Puberty and androgen activity; family history</li>
+<li>PCOS and other androgen excess</li>
+<li>Drugs: corticosteroids, lithium, some antiepileptics</li>
+<li>Occlusive cosmetics; some progestogen-only contraceptives</li>
+<li>Diet (high glycaemic load, dairy) may worsen acne in some people, but cutting foods out does not replace treatment</li></ul>
+<h3>Lesion types</h3>
+<div class="tw"><table class="cv"><thead><tr><th>Lesion</th><th>Appearance</th><th>Significance</th></tr></thead><tbody>
+<tr><td class="k">Open comedone</td><td>Blackhead</td><td>Open follicle; the dark colour is oxidation, not dirt</td></tr>
+<tr><td class="k">Closed comedone</td><td>Whitehead</td><td>Blocked follicle beneath the skin surface</td></tr>
+<tr><td class="k">Papule / pustule</td><td>Red tender bump / pus-filled spot</td><td>Inflammatory lesions</td></tr>
+<tr><td class="k">Nodule</td><td>Large, deep, painful</td><td>Higher risk of scarring</td></tr>
+<tr><td class="k">Cyst-like lesion</td><td>Deep, sometimes fluctuant</td><td>Severe nodulocystic acne</td></tr>
+</tbody></table></div>
+<div class="call"><b>AKT TRAP:</b> <b>Comedones mean acne.</b> No comedones? Think rosacea, perioral dermatitis or folliculitis.</div>
+<h3>Severity</h3>
+<p class="small">Judge severity on lesion type, number, distribution, scarring risk and psychological impact, not on lesion count alone.</p>
+<div class="tw"><table class="cv"><thead><tr><th>Severity</th><th>Typical features</th></tr></thead><tbody>
+<tr><td class="k">Mild</td><td>Mainly comedones, few papules/pustules</td></tr>
+<tr><td class="k">Moderate</td><td>Numerous papules/pustules, more extensive</td></tr>
+<tr><td class="k">Moderate-severe</td><td>Extensive inflammatory lesions, possibly nodules</td></tr>
+<tr><td class="k">Severe</td><td>Nodulocystic acne, conglobate acne, acne fulminans, or significant scarring</td></tr>
+</tbody></table></div>
+<p><b>Assess at every consultation:</b> face, chest and back; nodules, cysts and scars; previous treatment and adherence; mood, anxiety and social withdrawal; hormonal features in women (irregular periods, hirsutism, androgenic hair loss).</p>
+<div class="call pearl"><b>AKT PEARL:</b> acne can be clinically significant even with modest skin involvement, if it causes severe distress or permanent scarring.</div>
+
+<h2 class="sh cont" style="margin-top:26px">1. RECOGNISE (continued): Variants and scarring</h2>
+<div class="tw"><table class="cv"><thead><tr><th>Variant</th><th>Recognise it by</th><th>Action</th></tr></thead><tbody>
+<tr><td class="k">Acne conglobata</td><td>Many deep nodules, abscesses, interconnecting sinus tracts, severe scarring (back, chest, face)</td><td>Refer to a consultant dermatologist-led team; isotretinoin often needed</td></tr>
+<tr><td class="k">Acne fulminans</td><td>Sudden, explosive severe acne; painful ulcerating nodules; haemorrhagic crusts; fever, malaise, arthralgia or bone pain; raised inflammatory markers</td><td>Same-day referral to on-call dermatology (assessment within 24 hours)</td></tr>
+<tr><td class="k">Truncal acne</td><td>Chest, shoulders, back; can be extensive</td><td>Topical treatment can be hard to apply; consider oral therapy</td></tr>
+</tbody></table></div>
+<div class="call flag"><b>RED FLAG:</b> acne fulminans is not just severe acne. The systemic symptoms make it an emergency.</div>
+<h3>Acne scarring</h3>
+<div class="tw"><table class="cv"><thead><tr><th>Type</th><th>Appearance</th></tr></thead><tbody>
+<tr><td class="k">Ice-pick</td><td>Narrow, deep pits</td></tr>
+<tr><td class="k">Boxcar</td><td>Wider, sharply defined depressions</td></tr>
+<tr><td class="k">Rolling</td><td>Broad, undulating depressions</td></tr>
+<tr><td class="k">Hypertrophic / keloid</td><td>Raised scars from excess collagen</td></tr>
+</tbody></table></div>
+<ul class="b">
+<li>Control active acne to prevent new scars, and discuss the psychological impact.</li>
+<li>Severe scarring that persists <b>1 year after the acne has cleared</b> warrants specialist referral (options include CO<sub>2</sub> laser and glycolic acid peels).</li>
+<li>Don't wait for scars to form before referring ongoing nodulocystic acne.</li></ul>
+<div class="chk" data-a="2" data-why="Comedones (blackheads and whiteheads) are what make it acne. Flushing with papules and no comedones points to rosacea."><p class="q">Which finding confirms acne rather than rosacea?</p><ol><li>Papules and pustules</li><li>Central facial redness</li><li>Comedones</li><li>Telangiectasia</li></ol></div>
+<div class="chk" data-a="1" data-why="Acne fulminans: sudden severe ulcerating acne with fever, malaise and joint or bone pain. Same-day referral to on-call dermatology, seen within 24 hours."><p class="q">A 16-year-old has sudden ulcerating nodules, fever and aching joints. What is the action?</p><ol><li>Oral lymecycline and review in 12 weeks</li><li>Same-day referral to on-call dermatology</li><li>Routine dermatology referral</li><li>Topical adapalene with benzoyl peroxide</li></ol></div>
+</div></section>
+
+<!-- ================= STEP 2 ================= -->
+<section class="step" data-t="2 Diagnose">
+<h2 class="sh">2. DIAGNOSE: Criteria and investigations</h2>
+<div class="think" data-q="Name four conditions that can look like acne, and the features that should make you think of PCOS."></div>
+<div class="body">
+<p><b>The diagnosis is clinical.</b> No routine tests are needed. Investigate according to the presentation if there are hormonal features.</p>
+<h3>Differential diagnosis</h3>
+<div class="tw"><table class="cv"><thead><tr><th>Condition</th><th>Distinguishing features</th></tr></thead><tbody>
+<tr><td class="k">Acne vulgaris</td><td>Comedones plus papules/pustules; may scar</td></tr>
+<tr><td class="k">Rosacea</td><td>Central erythema, flushing, telangiectasia, papules; no comedones</td></tr>
+<tr><td class="k">Perioral dermatitis</td><td>Small papules around the mouth, nose or eyes; often spares the lip margin</td></tr>
+<tr><td class="k">Folliculitis</td><td>Follicle-centred papules/pustules; comedones usually absent</td></tr>
+<tr><td class="k">Hidradenitis suppurativa</td><td>Recurrent painful nodules, abscesses, sinus tracts and scarring in the armpits and groins</td></tr>
+<tr><td class="k">Steroid acne</td><td>Monomorphic papules/pustules after corticosteroid exposure</td></tr>
+<tr><td class="k">Acneiform drug eruption</td><td>Sudden onset, often monomorphic; check the medication history</td></tr>
+</tbody></table></div>
+<p><b>Consider PCOS or another cause of androgen excess</b> if there are irregular or absent periods, hirsutism, androgenic alopecia, weight gain or insulin resistance, or acne that is of rapid onset or unusually severe.</p>
+<div class="call flag"><b>RED FLAG:</b> rapid onset of severe acne with virilisation, a deepening voice or rapidly progressing hirsutism needs urgent assessment for significant androgen excess, including an androgen-secreting tumour.</div>
+<div class="chk" data-a="3" data-why="Perioral dermatitis: small papules around the mouth, nose or eyes, often sparing the lip margin, with no comedones."><p class="q">Small papules around the mouth, sparing the lip margin, with no comedones. Most likely?</p><ol><li>Acne vulgaris</li><li>Hidradenitis suppurativa</li><li>Steroid acne</li><li>Perioral dermatitis</li></ol></div>
+<div class="chk" data-a="0" data-why="Virilisation with rapid severe acne is a red flag for significant androgen excess, including an androgen-secreting tumour: urgent assessment."><p class="q">A woman develops severe acne over weeks with a deepening voice. What must you exclude urgently?</p><ol><li>An androgen-secreting tumour</li><li>Rosacea</li><li>Steroid acne</li><li>Acne conglobata</li></ol></div>
+</div></section>
+
+<!-- ================= STEP 3 ================= -->
+<section class="step" data-t="3 Manage">
+<h2 class="sh">3. MANAGE: What is the next best step?</h2>
+<div class="think" data-q="How long is a first-line course? At the 12-week review, what do you do if the skin is completely clear, and what is the longest an antibiotic should normally run?"></div>
+<div class="body">
+<p>NICE recommends a <b>12-week course of one first-line option</b>, chosen by severity, pregnancy considerations, contraindications and the patient's preference.</p>
+<div class="tw"><table class="cv"><thead><tr><th>Situation</th><th>Next best step</th></tr></thead><tbody>
+<tr><td class="k">Everyone</td><td>Gentle pH-neutral or slightly acidic cleanser twice daily; non-comedogenic products; remove make-up; don't pick or scrub. Explain that improvement takes 6-8 weeks</td></tr>
+<tr><td class="k">Mild-moderate acne</td><td>12-week first-line topical combination (see Step 4)</td></tr>
+<tr><td class="k">Moderate-severe acne</td><td>Topical combination plus oral doxycycline or lymecycline</td></tr>
+<tr><td class="k">Irritation likely</td><td>Start with alternate-day or short-contact application, then build up</td></tr>
+<tr><td class="k">Pregnant or planning pregnancy</td><td>Benzoyl peroxide or azelaic acid; no retinoids or tetracyclines</td></tr>
+<tr><td class="k">Woman wanting contraception</td><td>Consider the COCP rather than the progestogen-only pill (if eligible)</td></tr>
+<tr><td class="k">Nodulocystic, conglobate, or scarring</td><td>Refer to dermatology (isotretinoin is specialist only)</td></tr>
+<tr><td class="k">Fever, ulcerating nodules, joint pain</td><td>Acne fulminans: same-day referral</td></tr>
+<tr><td class="k">Significant psychological distress</td><td>Assess mental health; consider mental health and dermatology referral</td></tr>
+</tbody></table></div>
+<h3>The 12-week review</h3>
+<ul class="b">
+<li>Assess improvement, adherence and technique, adverse effects, severity and scarring.</li>
+<li><b>Completely clear:</b> stop the oral antibiotic and continue the topical treatment (consider maintenance if relapses are frequent).</li>
+<li><b>Improved but not clear:</b> consider continuing the oral antibiotic with the topical for up to another 12 weeks.</li>
+<li><b>Not adequately improved:</b> reconsider severity, adherence and the regimen; change treatment or refer.</li>
+<li>Antibiotic-containing treatment should not normally exceed <b>6 months</b>. If it does continue, review every 3 months and stop as soon as possible.</li></ul>
+<h3>Maintenance (NICE)</h3>
+<p>Adapalene + benzoyl peroxide fixed combination. If not tolerated or contraindicated: adapalene alone, azelaic acid or benzoyl peroxide. Review after 12 weeks.</p>
+<div class="call"><b>AKT TRAP:</b> <b>never prescribe an oral antibiotic alone, or topical clindamycin alone.</b> Always combine with a non-antibiotic topical (benzoyl peroxide, adapalene or azelaic acid) to limit resistance.</div>
+<div class="call"><b>AKT TRAP:</b> judging treatment a failure at 2 weeks is premature. Improvement takes 6-8 weeks.</div>
+<div class="chk" data-a="1" data-why="Clear at 12 weeks: stop the oral antibiotic and keep the topical going (maintenance if relapses are frequent)."><p class="q">Completely clear after 12 weeks of lymecycline with adapalene/benzoyl peroxide. Next step?</p><ol><li>Continue both for 12 months</li><li>Stop the antibiotic, continue the topical</li><li>Stop everything</li><li>Switch to doxycycline</li></ol></div>
+<div class="chk" data-a="2" data-why="Antibiotic-containing treatment should not normally go beyond 6 months; if it does, review every 3 months."><p class="q">What is the usual maximum duration of antibiotic-containing acne treatment?</p><ol><li>12 weeks</li><li>3 months</li><li>6 months</li><li>12 months</li></ol></div>
+</div></section>
+
+<!-- ================= STEP 4 ================= -->
+<section class="step" data-t="4 Prescribe / refer">
+<h2 class="sh">4. PRESCRIBE / REFER: Treatment, dose, monitoring, referral</h2>
+<div class="think" data-q="List the NICE first-line combinations. Which acne drugs are off-limits in pregnancy, and why must isotretinoin never be given with a tetracycline?"></div>
+<div class="body">
+<h3>NICE NG198 first-line options (12 weeks)</h3>
+<div class="tw"><table class="cv"><thead><tr><th>Severity</th><th>Treatment</th></tr></thead><tbody>
+<tr><td class="k">Any</td><td>Adapalene 0.1% + benzoyl peroxide 2.5%, once daily in the evening</td></tr>
+<tr><td class="k">Any</td><td>Tretinoin 0.025% + clindamycin 1%, once daily in the evening</td></tr>
+<tr><td class="k">Mild-moderate</td><td>Benzoyl peroxide 3-5% + clindamycin 1%, once daily</td></tr>
+<tr><td class="k">Moderate-severe</td><td>Adapalene 0.1% + benzoyl peroxide 2.5% PLUS oral doxycycline or lymecycline</td></tr>
+<tr><td class="k">Moderate-severe</td><td>Azelaic acid 15-20% twice daily PLUS oral doxycycline or lymecycline</td></tr>
+</tbody></table></div>
+<h3>Topical agents: key points</h3>
+<div class="tw"><table class="cv"><thead><tr><th>Agent</th><th>Use and cautions</th></tr></thead><tbody>
+<tr><td class="k">Adapalene + benzoyl peroxide</td><td>Thin layer to the whole affected area (not spot treatment), in the evening, on clean dry skin. Avoid eyes, lips and mucosa. Causes dryness, erythema, peeling, photosensitivity; BPO bleaches fabrics. Contraindicated in pregnancy or when planning pregnancy</td></tr>
+<tr><td class="k">Benzoyl peroxide + clindamycin</td><td>Once daily; the BPO lowers antimicrobial resistance; irritation, photosensitivity. Never clindamycin alone</td></tr>
+<tr><td class="k">Azelaic acid 15% gel / 20% cream</td><td>Twice daily; comedonal and inflammatory acne; helps post-inflammatory pigmentation; mild stinging; useful when a retinoid is unsuitable</td></tr>
+<tr><td class="k">Tretinoin + clindamycin</td><td>Once daily in the evening; not in pregnancy or breastfeeding</td></tr>
+</tbody></table></div>
+<h3>Oral antibiotics (moderate-severe, always with a topical)</h3>
+<div class="tw"><table class="cv"><thead><tr><th>Drug</th><th>Adult dose</th><th>Points</th></tr></thead><tbody>
+<tr><td class="k">Lymecycline</td><td>408 mg once daily</td><td>Common UK option</td></tr>
+<tr><td class="k">Doxycycline</td><td>100 mg once daily</td><td>Photosensitivity, oesophageal irritation</td></tr>
+<tr><td class="k">If tetracyclines unsuitable</td><td>Trimethoprim or an oral macrolide (for example erythromycin)</td><td>Follow local antimicrobial guidance</td></tr>
+</tbody></table></div>
+<p><b>Doxycycline counselling:</b> take with plenty of water, sitting or standing upright, not just before bed; use sun protection; may cause nausea, diarrhoea or oesophagitis; separate from antacids, iron, calcium and magnesium. <b>Avoid oral tetracyclines</b> in pregnancy, when planning pregnancy, in breastfeeding, and under 12 years.</p>
+
+<h2 class="sh cont" style="margin-top:26px">4. PRESCRIBE / REFER (continued): Hormonal, pregnancy, isotretinoin</h2>
+<h3>Hormonal treatment in women</h3>
+<ul class="b">
+<li>Consider the <b>COCP</b> when acne has a hormonal influence or the patient wants hormonal contraception. Prefer it to the progestogen-only pill, which can worsen acne. Benefit takes several months; check the usual contraceptive eligibility.</li>
+<li>Consider <b>PCOS or another androgen-excess disorder</b> (irregular periods, hirsutism, androgenic alopecia, insulin resistance, rapid or unusually severe acne). Investigate according to the presentation and consider referral.</li></ul>
+<h3>Pregnancy and breastfeeding</h3>
+<div class="tw"><table class="cv"><thead><tr><th>Treatment</th><th>In pregnancy</th></tr></thead><tbody>
+<tr><td class="k">Topical benzoyl peroxide</td><td>Generally suitable</td></tr>
+<tr><td class="k">Azelaic acid</td><td>Generally suitable</td></tr>
+<tr><td class="k">Benzoyl peroxide + clindamycin</td><td>NICE permits cautious use in pregnancy and breastfeeding</td></tr>
+<tr><td class="k">Topical adapalene, topical tretinoin, tretinoin + clindamycin</td><td>Avoid</td></tr>
+<tr><td class="k">Oral doxycycline, oral lymecycline</td><td>Contraindicated</td></tr>
+<tr><td class="k">Oral isotretinoin</td><td>Absolutely contraindicated</td></tr>
+</tbody></table></div>
+<h3>Oral isotretinoin (specialist initiation and supervision only)</h3>
+<p><b>Indications:</b> nodulocystic acne; acne conglobata; severe acne at risk of scarring; severe acne not responding to appropriate topical treatment and systemic antibiotics.</p>
+<p><b>How it works:</b> acts on all four mechanisms (reduces sebum and follicular plugging, reduces <i>C. acnes</i> indirectly, and reduces inflammation). <b>Typical regimen:</b> about 0.5 mg/kg/day, adjusted to response; the target cumulative dose is commonly 120-150 mg/kg, individualised.</p>
+<div class="tw"><table class="cv"><thead><tr><th>Adverse effect</th><th>Note</th></tr></thead><tbody>
+<tr><td class="k">Cheilitis, dry skin, dry eyes, epistaxis</td><td>Very common; contact lens intolerance</td></tr>
+<tr><td class="k">Photosensitivity, myalgia/arthralgia, headache</td><td>Sun protection; persistent or severe headache: consider intracranial hypertension</td></tr>
+<tr><td class="k">Raised triglycerides and liver enzymes</td><td>Monitor lipids and LFTs</td></tr>
+<tr><td class="k">Mood change, depression, suicidal ideation; sexual dysfunction</td><td>Monitor mental health; ask about sexual function</td></tr>
+<tr><td class="k">Teratogenicity</td><td>Absolute contraindication in pregnancy</td></tr>
+</tbody></table></div>
+<p><b>Contraindications:</b> pregnancy, breastfeeding, significant hepatic impairment, uncontrolled hyperlipidaemia, hypervitaminosis A, and concurrent tetracyclines.</p>
+<div class="call flag"><b>RED FLAG:</b> never combine isotretinoin with doxycycline or lymecycline: risk of intracranial hypertension.</div>
+<h3>Safety requirements (check current MHRA guidance)</h3>
+<ul class="b">
+<li><b>Pregnancy Prevention Programme</b> for anyone who can become pregnant: exclude pregnancy first; effective contraception from 1 month before, throughout, and for 1 month after treatment; pregnancy tests before, during as required, and 1 month after; prescriptions ideally limited to 30 days.</li>
+<li><b>Mental health:</b> assess before starting (previous depression, anxiety, self-harm, suicidal thoughts; PHQ-9/PHQ-A, GAD-2) and at every follow-up. Ask about sexual function.</li>
+<li><b>Monthly follow-up</b> (the first visit face to face); baseline and follow-up LFTs and lipids; Patient Reminder Card and Acknowledgement of Risk Form; check current MHRA requirements for under-18s.</li>
+<li>Isotretinoin is not a routine GP treatment: know the indications, contraindications and monitoring, then refer.</li></ul>
+
+<h2 class="sh cont" style="margin-top:26px">4. PRESCRIBE / REFER (continued): Referral, relapse, exam traps</h2>
+<h3>Referral</h3>
+<div class="tw"><table class="cv"><thead><tr><th>Indication</th><th>Action</th></tr></thead><tbody>
+<tr><td class="k">Nodulocystic acne; acne conglobata; diagnostic uncertainty</td><td>Refer to dermatology</td></tr>
+<tr><td class="k">Mild-moderate acne failing two completed 12-week courses</td><td>Consider referral</td></tr>
+<tr><td class="k">Moderate-severe acne failing treatment that included an oral antibiotic</td><td>Consider referral</td></tr>
+<tr><td class="k">Scarring; persistent post-inflammatory pigmentation</td><td>Consider referral</td></tr>
+<tr><td class="k">Persistent psychological distress or a mental health disorder</td><td>Consider referral (including mental health)</td></tr>
+<tr><td class="k">Suspected underlying endocrine disorder</td><td>Investigate and consider specialist referral</td></tr>
+<tr><td class="k">Acne fulminans</td><td>Same-day on-call dermatology; assessment within 24 hours</td></tr>
+<tr><td class="k">Body dysmorphic disorder, severe depression, suicidal thoughts</td><td>Assess immediate safety; arrange urgent mental health support</td></tr>
+</tbody></table></div>
+<h3>Relapse after isotretinoin</h3>
+<ul class="b"><li><b>Mild-moderate relapse:</b> offer an appropriate first-line treatment.</li><li><b>Moderate-severe relapse:</b> another 12-week first-line course, or re-refer.</li><li><b>Relapse after two separate isotretinoin courses:</b> specialist-led management.</li></ul>
+<h3>Rapid-fire exam traps</h3>
+<div class="tw"><table class="cv"><thead><tr><th>Scenario</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Blackheads and whiteheads</td><td>Comedonal acne</td></tr>
+<tr><td>Papules and pustules, flushing, no comedones</td><td>Consider rosacea</td></tr>
+<tr><td>Mild-moderate acne</td><td>12-week first-line treatment</td></tr>
+<tr><td>Moderate-severe acne</td><td>Topical combination plus oral doxycycline or lymecycline</td></tr>
+<tr><td>Doxycycline alone</td><td>Incorrect; combine with a topical</td></tr>
+<tr><td>Topical clindamycin alone</td><td>Incorrect; use a benzoyl peroxide combination</td></tr>
+<tr><td>Topical retinoid or oral tetracycline in pregnancy</td><td>Contraindicated</td></tr>
+<tr><td>Ineffective at 2 weeks</td><td>Too early; allow 6-8 weeks</td></tr>
+<tr><td>Clear at 12 weeks on antibiotic plus topical</td><td>Stop the antibiotic; continue the topical</td></tr>
+<tr><td>Oral antibiotic continued indefinitely</td><td>Incorrect; beyond 6 months only in exceptional cases</td></tr>
+<tr><td>Severe nodulocystic acne</td><td>Refer to dermatology</td></tr>
+<tr><td>Severe acne with fever and ulceration</td><td>Acne fulminans: same-day referral</td></tr>
+<tr><td>Acne with irregular periods and hirsutism</td><td>Consider PCOS</td></tr>
+<tr><td>Isotretinoin plus doxycycline</td><td>Avoid: intracranial hypertension</td></tr>
+<tr><td>Isotretinoin in pregnancy</td><td>Absolutely contraindicated</td></tr>
+<tr><td>Significant psychological distress</td><td>Assess mental health; consider referral</td></tr>
+</tbody></table></div>
+<div class="chk" data-a="2" data-why="Doxycycline 100 mg once daily (lymecycline is 408 mg once daily), always with a topical."><p class="q">What is the adult doxycycline dose for acne?</p><ol><li>50 mg once daily</li><li>100 mg twice daily</li><li>100 mg once daily</li><li>200 mg once daily</li></ol></div>
+<div class="chk" data-a="3" data-why="Pregnancy Prevention Programme: effective contraception from 1 month before, throughout, and for 1 month after isotretinoin."><p class="q">On isotretinoin, contraception must cover which period?</p><ol><li>Treatment only</li><li>From the first dose to 1 week after</li><li>3 months before to 3 months after</li><li>1 month before, throughout, and 1 month after</li></ol></div>
+</div></section>
+
+<!-- ================= STEP 5 ================= -->
+<section class="step" data-t="5 Questions">
+<h2 class="sh">5. AKT QUESTIONS: 10 clinical scenarios</h2>
+<p>Attempt each question first; the explanation appears once you answer. Single best answer.</p>
+<div id="qz"></div>
+<h3>Score yourself</h3>
+<div class="bands">
+<div data-min="9" data-max="10" style="--bc:var(--ok)"><span class="s">9-10</span><b>Exam-ready on acne</b></div>
+<div data-min="7" data-max="8" style="--bc:var(--blue)"><span class="s">7-8</span><b>Nearly there</b>Revise the rapid-fire traps table in Step 4.</div>
+<div data-min="0" data-max="6" style="--bc:var(--red)"><span class="s">Under 7</span><b>Not yet</b>Re-read Steps 3 and 4, then retry.</div>
 </div>
+<details><summary style="cursor:pointer;font-weight:700">Answer key and explanations</summary>
+<div class="tw" style="margin-top:8px"><table class="akey"><thead><tr><th>Q</th><th>Ans</th><th>Why</th></tr></thead><tbody id="akey"></tbody></table></div></details>
+<div class="hook"><b>Memory hook:</b> First-line = adapalene + BPO (any severity). Moderate-severe = topical + oral lymecycline/doxycycline, never alone. At 12 weeks: clear = stop the antibiotic, keep the topical; maximum 6 months. Pregnant = BPO or azelaic acid. Isotretinoin = specialist only, no tetracyclines, PPP. Fever + ulcers = fulminans, same day.</div>
 </section>
-<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</main>
+<div class="pager"><button class="btn g" id="pprev">← Back</button><button class="btn" id="pnext">Next</button></div>
 </div>
 <script>
-{
-const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
-const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
-const $=id=>document.getElementById(id);
-const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
-
-/* ---------- Acne vulgaris data ---------- */
-const QS=[["A 16-year-old boy has blackheads, whiteheads and scattered papules and pustules on his face. He has no scarring. What is the most appropriate first-line treatment?", ["Oral doxycycline alone", "Adapalene 0.1% with benzoyl peroxide 2.5% once daily in the evening for 12 weeks", "Topical clindamycin alone", "Oral isotretinoin", "Daily scrubbing with soap and water"], 1, "Adapalene 0.1% with benzoyl peroxide 2.5% once daily in the evening for 12 weeks. Adapalene + benzoyl peroxide is a NICE first-line option for acne of any severity. Antibiotics alone, and topical clindamycin alone, should be avoided."], ["A 24-year-old woman using effective contraception has widespread inflammatory papules and pustules on her face and back with some nodules. What is the most appropriate treatment?", ["Topical benzoyl peroxide alone", "Oral doxycycline alone", "Adapalene with benzoyl peroxide plus oral lymecycline", "Oral trimethoprim alone", "Reassurance"], 2, "Adapalene with benzoyl peroxide plus oral lymecycline. Moderate-severe acne: combine a topical (adapalene + benzoyl peroxide, or azelaic acid) with oral doxycycline or lymecycline. Never use an oral antibiotic alone."], ["A 28-year-old woman, 10 weeks pregnant, has mild-moderate inflammatory acne. Which treatment is most appropriate?", ["Adapalene gel", "Oral lymecycline", "Azelaic acid or benzoyl peroxide", "Oral isotretinoin", "Tretinoin with clindamycin"], 2, "Azelaic acid or benzoyl peroxide. Benzoyl peroxide and azelaic acid are generally suitable in pregnancy. Retinoids (topical and oral) and oral tetracyclines are contraindicated."], ["A 20-year-old has taken lymecycline with adapalene/benzoyl peroxide for 12 weeks, and his acne is now completely clear. What is the most appropriate next step?", ["Continue both for 12 months", "Stop the oral antibiotic and continue topical treatment", "Stop all treatment", "Switch to doxycycline", "Start isotretinoin"], 1, "Stop the oral antibiotic and continue topical treatment. When acne has cleared at 12 weeks, stop the oral antibiotic and continue topical treatment (maintenance if relapses are frequent)."], ["A 22-year-old has taken oral doxycycline 100 mg daily alone for 4 months for facial acne, with partial improvement. What is the main problem with his regimen?", ["The dose is too high", "There is no concurrent topical non-antibiotic treatment, raising resistance risk", "He should be on isotretinoin", "Doxycycline cannot treat acne", "He should take it lying down"], 1, "There is no concurrent topical non-antibiotic treatment, raising resistance risk. Oral antibiotics should be combined with a topical treatment such as benzoyl peroxide, adapalene or azelaic acid. Antibiotic courses should not normally exceed 6 months."], ["A 17-year-old is starting adapalene with benzoyl peroxide but worries about a dry, irritated face. What is the best advice?", ["Apply it hourly", "Start on alternate days or use short-contact application, then increase as tolerated", "Apply only to individual spots", "Stop all moisturisers", "Scrub the face before each use"], 1, "Start on alternate days or use short-contact application, then increase as tolerated. To reduce irritation, NICE advises alternate-day or short-contact application first, building up to the standard regimen. It is applied to the whole affected area, not just spots."], ["A 23-year-old woman has acne with irregular periods and increased facial hair. What is the most appropriate approach?", ["Reassure; this is normal", "Consider PCOS or another androgen-excess disorder, investigate, and consider the COCP if suitable", "Start isotretinoin immediately", "Oral antibiotics alone", "Topical steroids"], 1, "Consider PCOS or another androgen-excess disorder, investigate, and consider the COCP if suitable. Irregular periods and hirsutism with acne suggest hyperandrogenism such as PCOS. Investigate by presentation; the COCP can help acne if there are no contraindications."], ["A 19-year-old on isotretinoin from dermatology develops spots and is prescribed lymecycline by another doctor. What is the most appropriate response?", ["Continue both", "Avoid combining them: risk of intracranial hypertension", "Double the isotretinoin dose", "Add doxycycline as well", "No concern"], 1, "Avoid combining them: risk of intracranial hypertension. Isotretinoin must not be combined with tetracyclines because of the risk of intracranial hypertension."], ["A 17-year-old boy has sudden severe acne with painful ulcerating nodules and haemorrhagic crusts, fever, malaise and joint pain. What is the most appropriate action?", ["Start doxycycline and review in 12 weeks", "Routine dermatology referral", "Same-day referral to on-call dermatology", "Topical benzoyl peroxide", "Reassure"], 2, "Same-day referral to on-call dermatology. Acne fulminans with systemic features is an emergency requiring same-day referral (assessment within 24 hours)."], ["A 21-year-old has severe nodulocystic acne with early scarring despite 12 weeks of adapalene/benzoyl peroxide plus oral lymecycline. What is the most appropriate next step?", ["Repeat the same treatment for a year", "Refer to dermatology for consideration of isotretinoin", "Switch to topical clindamycin alone", "Wait for scarring to settle", "Start oral isotretinoin in primary care"], 1, "Refer to dermatology for consideration of isotretinoin. Nodulocystic acne, scarring, and failure of treatment containing an oral antibiotic warrant dermatology referral. Isotretinoin is initiated and supervised by specialists."]];
-const SRT3=[["Blackheads and whiteheads on the forehead", "Acne", "Comedonal acne"], ["Flushing and central redness with papules, no comedones", "Something else", "Rosacea"], ["Painful nodules and sinus tracts in both armpits", "Something else", "Hidradenitis suppurativa"], ["Monomorphic pustules after a course of prednisolone", "Something else", "Steroid acne"], ["Comedones, papules and a few scars on the back", "Acne", "Truncal acne"], ["Ulcerating nodules with fever and aching joints", "Acne", "Acne fulminans: same-day referral"], ["Small papules round the mouth sparing the lip margin", "Something else", "Perioral dermatitis"], ["Rapid severe acne with a deepening voice", "Something else", "Androgen excess: urgent assessment"]];
-const PK4={"mild": ["Mild–moderate", "Topical combo", "Adapalene + BPO, or tretinoin + clindamycin, or BPO + clindamycin, for 12 weeks", ""], "mod": ["Moderate–severe", "Combo + oral", "Adapalene + BPO (or azelaic acid) plus doxycycline or lymecycline", ""], "preg": ["Pregnant", "BPO or azelaic", "No retinoids, no tetracyclines", ""], "coc": ["Wants contraception", "COCP", "Prefer it to the progestogen-only pill, if eligible", ""], "nod": ["Nodulocystic, scarring", "Refer", "Dermatology: isotretinoin is specialist only", ""], "ful": ["Fever, ulcerating nodules", "Same day", "Acne fulminans: on-call dermatology", "red"], "mood": ["Severe distress", "Assess mood", "Mental health support; consider referral", ""]};
-const PK5={"clear": ["Completely clear", "Stop antibiotic", "Keep the topical; consider maintenance", "teal"], "better": ["Better, not clear", "Continue", "Antibiotic + topical for up to another 12 weeks", ""], "not": ["Not improved", "Rethink", "Check adherence, technique and severity; change or refer", ""], "two": ["Failed two courses", "Refer", "Consider dermatology", ""], "six": ["Antibiotic for 6 months", "Stop", "Over 6 months only in exceptional cases", "red"]};
-
-/* ---------- shared lesson helpers ---------- */
-function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
-function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
-function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
-let TG=new Set();
-function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
-function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
-function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
-
-/* ---------- scenes ---------- */
-const S=[
-{ch:0,tag:"TOPIC 5",h:"Four things examiners test",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">5<\/div><div><b style=\"font-size:20px\">Acne vulgaris<\/b><p>NICE NG198 · MHRA isotretinoin · Core Dermatology topic 5<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>Comedones mean acne<\/b>; no comedones, think again<\/span><\/li><li class=\"r\" data-i=\"2\"><span>A <b>12-week<\/b> first-line course by severity<\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Never an antibiotic alone<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>Isotretinoin<\/b>, pregnancy and <b>acne fulminans<\/b><\/span><\/li><\/ol>",b:[[0, "Topic five: acne. Questions test four things."], [1, "Comedones mean acne."], [2, "A twelve-week first-line course chosen by severity."], [3, "Never an antibiotic on its own."], [4, "And isotretinoin, pregnancy, and acne fulminans."]]},
-{ch:1,tag:"STEP 1 · RECOGNISE",h:"Lesions and severity",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Lesions<\/h3><ul class=\"b\"><li><b>Open comedone<\/b>: blackhead (oxidation, not dirt)<\/li><li><b>Closed comedone<\/b>: whitehead<\/li><li>Papules and pustules: inflammatory<\/li><li><b>Nodules and cysts<\/b>: scarring risk<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Severity<\/h3><ul class=\"b\"><li><b>Mild–moderate<\/b>: comedones, some papules and pustules<\/li><li><b>Moderate–severe<\/b>: many inflammatory lesions, nodules<\/li><li>Severe: nodulocystic, conglobate, scarring<\/li><li>Always ask about mood<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Look-alikes<\/h3><ul class=\"b\"><li>Rosacea: no comedones, flushing<\/li><li>Perioral dermatitis, folliculitis<\/li><li>Hidradenitis: armpits and groins<\/li><li>Steroid acne: monomorphic<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Red flags<\/h3><ul class=\"b\"><li><b>Acne fulminans<\/b>: fever, ulcerating nodules, joint pain: same day<\/li><li>Rapid acne with <b>virilisation<\/b>: androgen excess<\/li><li>Irregular periods, hirsutism: consider PCOS<\/li><\/ul><\/div><\/div>",b:[[1, "Comedones are the hallmark of acne: blackheads and whiteheads. Nodules and cysts carry a scarring risk."], [2, "Severity depends on the lesions, scarring and psychological impact, not just the count."], [3, "Without comedones, consider rosacea, perioral dermatitis or folliculitis."], [4, "Acne with fever and ulcerating nodules is acne fulminans: same-day referral."]]},
-{ch:1,tag:"STEP 1 · RECOGNISE",h:"Acne, or something else?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Blackheads and whiteheads on the forehead<\/p><div class=\"sbtn\"><button data-o=\"Acne\">Acne<\/button><button data-o=\"Something else\">Something else<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Flushing and central redness with papules, no comedones<\/p><div class=\"sbtn\"><button data-o=\"Acne\">Acne<\/button><button data-o=\"Something else\">Something else<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Painful nodules and sinus tracts in both armpits<\/p><div class=\"sbtn\"><button data-o=\"Acne\">Acne<\/button><button data-o=\"Something else\">Something else<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Monomorphic pustules after a course of prednisolone<\/p><div class=\"sbtn\"><button data-o=\"Acne\">Acne<\/button><button data-o=\"Something else\">Something else<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Comedones, papules and a few scars on the back<\/p><div class=\"sbtn\"><button data-o=\"Acne\">Acne<\/button><button data-o=\"Something else\">Something else<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Ulcerating nodules with fever and aching joints<\/p><div class=\"sbtn\"><button data-o=\"Acne\">Acne<\/button><button data-o=\"Something else\">Something else<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"6\"><p>Small papules round the mouth sparing the lip margin<\/p><div class=\"sbtn\"><button data-o=\"Acne\">Acne<\/button><button data-o=\"Something else\">Something else<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"7\"><p>Rapid severe acne with a deepening voice<\/p><div class=\"sbtn\"><button data-o=\"Acne\">Acne<\/button><button data-o=\"Something else\">Something else<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT3)},b:[[1, "Acne, or something else? Decide each one, then press next."]]},
-{ch:3,tag:"STEP 3 · MANAGE",h:"First-line treatment",stop:1,html:()=>"<div class=\"g2\"><div class=\"r\" data-i=\"1\"><p style=\"margin-top:0\">Which patient?<\/p><div class=\"seg\" role=\"group\" aria-label=\"Which patient?\"><button data-pk=\"mild\">Mild–moderate<\/button><button data-pk=\"mod\">Moderate–severe<\/button><button data-pk=\"preg\">Pregnant<\/button><button data-pk=\"coc\">Wants contraception<\/button><button data-pk=\"nod\">Nodulocystic, scarring<\/button><button data-pk=\"ful\">Fever, ulcerating nodules<\/button><button data-pk=\"mood\">Severe distress<\/button><\/div><\/div><div class=\"card dosebox r\" data-i=\"1\"><span id=\"pk4q\" style=\"color:var(--mut)\">Choose an option<\/span><span class=\"pill\" id=\"pk4p\">?<\/span><span id=\"pk4n\"><\/span><\/div><\/div>",init(){bindPick("pk4",PK4)},b:[[1,"Mild to moderate acne: a twelve-week topical combination, such as adapalene with benzoyl peroxide.",()=>pick("pk4",PK4,"mild")],[1,"Moderate to severe: a topical combination plus oral doxycycline or lymecycline.",()=>pick("pk4",PK4,"mod")],[1,"In pregnancy: benzoyl peroxide or azelaic acid. No retinoids, no tetracyclines.",()=>pick("pk4",PK4,"preg")],[1,"Nodulocystic acne or scarring: refer for isotretinoin.",()=>pick("pk4",PK4,"nod")],[1,"Explain that improvement takes six to eight weeks. Try the others, then press next."]]},
-{ch:3,tag:"STEP 3 · MANAGE",h:"The 12-week review",stop:1,html:()=>"<div class=\"g2\"><div class=\"r\" data-i=\"1\"><p style=\"margin-top:0\">How is the acne at 12 weeks?<\/p><div class=\"seg\" role=\"group\" aria-label=\"How is the acne at 12 weeks?\"><button data-pk=\"clear\">Completely clear<\/button><button data-pk=\"better\">Better, not clear<\/button><button data-pk=\"not\">Not improved<\/button><button data-pk=\"two\">Failed two courses<\/button><button data-pk=\"six\">Antibiotic for 6 months<\/button><\/div><\/div><div class=\"card dosebox r\" data-i=\"1\"><span id=\"pk5q\" style=\"color:var(--mut)\">Choose an option<\/span><span class=\"pill\" id=\"pk5p\">?<\/span><span id=\"pk5n\"><\/span><\/div><\/div>",init(){bindPick("pk5",PK5)},b:[[1,"If it's clear at twelve weeks, stop the antibiotic and continue the topical.",()=>pick("pk5",PK5,"clear")],[1,"Better but not clear: continue for up to another twelve weeks.",()=>pick("pk5",PK5,"better")],[1,"Not improved: check adherence and severity, then change or refer.",()=>pick("pk5",PK5,"not")],[1,"An antibiotic should not normally run beyond six months.",()=>pick("pk5",PK5,"six")],[1,"Press next when ready."]]},
-{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Doses and isotretinoin",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Oral antibiotics<\/h3><ul class=\"b\"><li><b>Lymecycline 408 mg<\/b> once daily<\/li><li><b>Doxycycline 100 mg<\/b> once daily<\/li><li>Always with a non-antibiotic topical<\/li><li>Doxycycline: water, upright, sunscreen<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Topicals<\/h3><ul class=\"b\"><li>Apply <b>thinly to the whole area<\/b>, in the evening<\/li><li>Benzoyl peroxide bleaches fabric<\/li><li>Never topical clindamycin alone<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Isotretinoin (specialist)<\/h3><ul class=\"b\"><li>Pregnancy Prevention Programme<\/li><li>Mood and sexual function at each visit<\/li><li>LFTs and lipids; monthly review<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Never<\/h3><ul class=\"b\"><li>Isotretinoin <b>with a tetracycline<\/b>: intracranial hypertension<\/li><li>Retinoids or tetracyclines in pregnancy<\/li><li>An antibiotic on its own<\/li><\/ul><\/div><\/div>",b:[[1, "Oral antibiotics: lymecycline or doxycycline, always with a non-antibiotic topical."], [2, "Apply topicals thinly to the whole area, not just the spots."], [3, "Isotretinoin is specialist only, with pregnancy prevention, mood checks and blood tests."], [4, "Never combine isotretinoin with a tetracycline."]]},
-{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
-{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Comedones<\/b>mean acne<\/div><div class=\"num r\" data-i=\"2\"><b>12 weeks<\/b>first-line course, then review<\/div><div class=\"num r\" data-i=\"3\"><b>Never alone<\/b>oral antibiotic or topical clindamycin<\/div><div class=\"num r\" data-i=\"4\"><b>6 months<\/b>maximum antibiotic course<\/div><div class=\"num r\" data-i=\"5\"><b>Same day<\/b>acne fulminans<\/div><\/div>",b:[[1, "Comedones mean acne."], [2, "Twelve weeks of first-line treatment, then review."], [3, "Never an antibiotic on its own."], [4, "Six months is the usual maximum for an antibiotic."], [5, "And acne fulminans needs same-day dermatology. That's acne."]]}
-];
-let qi=0,qa=[];
-function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
- box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
- ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
- <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
- box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
- $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
- if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
-function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
- const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
- box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
- $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
-
-/* ---------- speech ---------- */
-const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
-const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
-const synth=window.speechSynthesis;let voices=[];
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
- const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
- voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
- voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
- voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
-voiceS.onchange=()=>{voiceS.dataset.touched=1};
-function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
- if(synth)synth.cancel();
- if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
- const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
- let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
- u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
-
-/* ---------- player ---------- */
-let si=0,bi=-1,playing=false,timer=null;
-$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
-$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
-function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
- stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
- $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
- $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
-function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
-function beat(){const s=S[si];bi++;
- if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
-  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
- const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
-function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
-function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
-function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
- if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
-playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
-$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
-speedS.onchange=()=>{};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
-render();reveal(99);
-}
+window.LESSON={name:"Acne vulgaris",walk:"acne-walkthrough.html",
+bands:[[9,"Exam-ready on acne","You know this topic well enough for the exam.","var(--ok)"],[7,"Nearly there","Revise the rapid-fire traps table in Step 4.","var(--blue)"],[0,"Not yet","Re-read Steps 3 and 4, then retry.","var(--red)"]],
+qs:[
+["A 16-year-old boy has blackheads, whiteheads and scattered papules and pustules on his face. He has no scarring. What is the most appropriate first-line treatment?",["Oral doxycycline alone","Adapalene 0.1% with benzoyl peroxide 2.5% once daily in the evening for 12 weeks","Topical clindamycin alone","Oral isotretinoin","Daily scrubbing with soap and water"],1,"Adapalene + benzoyl peroxide is a NICE first-line option for acne of any severity. Antibiotics alone, and topical clindamycin alone, should be avoided."],
+["A 24-year-old woman using effective contraception has widespread inflammatory papules and pustules on her face and back with some nodules. What is the most appropriate treatment?",["Topical benzoyl peroxide alone","Oral doxycycline alone","Adapalene with benzoyl peroxide plus oral lymecycline","Oral trimethoprim alone","Reassurance"],2,"Moderate-severe acne: combine a topical (adapalene + benzoyl peroxide, or azelaic acid) with oral doxycycline or lymecycline. Never use an oral antibiotic alone."],
+["A 28-year-old woman, 10 weeks pregnant, has mild-moderate inflammatory acne. Which treatment is most appropriate?",["Adapalene gel","Oral lymecycline","Azelaic acid or benzoyl peroxide","Oral isotretinoin","Tretinoin with clindamycin"],2,"Benzoyl peroxide and azelaic acid are generally suitable in pregnancy. Retinoids (topical and oral) and oral tetracyclines are contraindicated."],
+["A 20-year-old has taken lymecycline with adapalene/benzoyl peroxide for 12 weeks, and his acne is now completely clear. What is the most appropriate next step?",["Continue both for 12 months","Stop the oral antibiotic and continue topical treatment","Stop all treatment","Switch to doxycycline","Start isotretinoin"],1,"When acne has cleared at 12 weeks, stop the oral antibiotic and continue the topical treatment (maintenance if relapses are frequent)."],
+["A 22-year-old has taken oral doxycycline 100 mg daily alone for 4 months for facial acne, with partial improvement. What is the main problem with his regimen?",["The dose is too high","There is no concurrent topical non-antibiotic treatment, raising resistance risk","He should be on isotretinoin","Doxycycline cannot treat acne","He should take it lying down"],1,"Oral antibiotics should be combined with a topical such as benzoyl peroxide, adapalene or azelaic acid. Antibiotic courses should not normally exceed 6 months."],
+["A 17-year-old is starting adapalene with benzoyl peroxide but worries about a dry, irritated face. What is the best advice?",["Apply it hourly","Start on alternate days or use short-contact application, then increase as tolerated","Apply only to individual spots","Stop all moisturisers","Scrub the face before each use"],1,"To reduce irritation, NICE advises alternate-day or short-contact application first, building up to the standard regimen. It is applied to the whole affected area, not just spots."],
+["A 23-year-old woman has acne with irregular periods and increased facial hair. What is the most appropriate approach?",["Reassure; this is normal","Consider PCOS or another androgen-excess disorder, investigate, and consider the COCP if suitable","Start isotretinoin immediately","Oral antibiotics alone","Topical steroids"],1,"Irregular periods and hirsutism with acne suggest hyperandrogenism such as PCOS. Investigate by presentation; the COCP can help acne if there are no contraindications."],
+["A 19-year-old on isotretinoin from dermatology develops spots and is prescribed lymecycline by another doctor. What is the most appropriate response?",["Continue both","Avoid combining them: risk of intracranial hypertension","Double the isotretinoin dose","Add doxycycline as well","No concern"],1,"Isotretinoin must not be combined with tetracyclines because of the risk of intracranial hypertension."],
+["A 17-year-old boy has sudden severe acne with painful ulcerating nodules and haemorrhagic crusts, fever, malaise and joint pain. What is the most appropriate action?",["Start doxycycline and review in 12 weeks","Routine dermatology referral","Same-day referral to on-call dermatology","Topical benzoyl peroxide","Reassure"],2,"Acne fulminans with systemic features is an emergency requiring same-day referral (assessment within 24 hours)."],
+["A 21-year-old has severe nodulocystic acne with early scarring despite 12 weeks of adapalene/benzoyl peroxide plus oral lymecycline. What is the most appropriate next step?",["Repeat the same treatment for a year","Refer to dermatology for consideration of isotretinoin","Switch to topical clindamycin alone","Wait for scarring to settle","Start oral isotretinoin in primary care"],1,"Nodulocystic acne, scarring, and failure of treatment containing an oral antibiotic warrant dermatology referral. Isotretinoin is initiated and supervised by specialists."]]};
+document.getElementById("akey").innerHTML=LESSON.qs.map((q,i)=>`<tr><td>${i+1}</td><td>${"ABCDE"[q[2]]}</td><td><b>${q[1][q[2]]}.</b> ${q[3]}</td></tr>`).join("");
 </script>
+<script src="/lesson/full.js"></script>
 <script src="/time.js" defer></script>
 <script src="/studied.js"></script>
 </body>

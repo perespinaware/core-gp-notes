@@ -1,0 +1,127 @@
+/* Road to GP · full lessons: the PDF topic, every fact, same layout, made interactive.
+   Two looks, matching the guides: .clin (clinical guides: navy step bars, teal tables, amber traps)
+   and .stat (statistics/admin guides: dark title card, coloured step badges, cards, dashed pearls). */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f2,#0f1519);--card:light-dark(#fff,#172128);--ink:light-dark(#1b2630,#e7edf0);--mut:light-dark(#5a6772,#9aabb4);--line:light-dark(#dbe1e5,#2b3b45);--soft:light-dark(#f4f7f8,#1c2a33);
+ --navy:light-dark(#1f3a5f,#2d5283);--teal:light-dark(#1b7a8c,#1f8ea3);--tealbg:light-dark(#e9f3f5,#16303a);--amber:light-dark(#d79b00,#e0a92a);--amberbg:light-dark(#fff6dc,#33290f);
+ --green:light-dark(#2e7d4f,#46a06c);--greenbg:light-dark(#ecf6ef,#15301f);--red:light-dark(#c0392b,#e26353);--redbg:light-dark(#fdecea,#3a1a17);
+ --blue:light-dark(#2f6fd6,#5b93ea);--s1:var(--blue);--s2:var(--teal);--s3:light-dark(#b86e00,#d38a1f);--s4:light-dark(#7a4bc2,#9d78db);--s5:var(--red);--ok:light-dark(#0b8577,#2bb3a1);--c:var(--navy)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b,strong{font-weight:700}
+.wrap{max-width:980px;margin:0 auto;padding:18px max(14px,3vw) 60px}
+.crumbs{margin-bottom:10px;font-weight:700;color:var(--mut)}.crumbs a{color:inherit;text-decoration:none}
+h1{font:800 clamp(26px,3.6vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:10px 0 12px}
+.yld{font-weight:700;color:#b7791f;white-space:nowrap;margin-left:6px}
+/* mode tabs */
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.modes a,.modes button,.modes span{font:700 14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);border-radius:30px;padding:7px 14px;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.modes .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* step rail */
+#rail{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:var(--bg);margin-bottom:6px;scrollbar-width:none}
+#rail button{flex:0 0 auto;font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+#rail button.on{background:var(--c);color:#fff}#rail button.seen:not(.on){color:var(--ink)}
+#rail button.seen:not(.on):after{content:" ✓";color:var(--ok)}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}.bar span{display:block;height:100%;background:var(--c);width:0;transition:width .3s}
+/* page */
+#stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,32px);box-shadow:0 10px 30px -22px rgba(0,0,0,.4)}
+.step{display:none}.step.on{display:block;animation:in .35s ease both}#stage.all .step{display:block;margin-bottom:34px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#stage p{margin:0 0 10px}
+#stage h3{font:700 19px/1.25 "Bricolage Grotesque",sans-serif;margin:20px 0 8px;color:var(--navy)}
+ul.b{margin:0 0 12px;padding-left:20px}ul.b li{margin-bottom:4px}ul.b li::marker{color:var(--c)}
+ol.n{margin:0 0 12px;padding-left:22px}ol.n li{margin-bottom:5px}
+.tw{overflow-x:auto;margin:0 0 12px;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:#fff;font-weight:700}
+td.k{font-weight:700}
+.small{font-size:14px;color:var(--mut)}
+.call{border-left:5px solid var(--amber);background:var(--amberbg);border-radius:4px;padding:10px 14px;margin:12px 0}
+.call>b:first-child{margin-right:4px}
+.call.pearl{border-color:var(--green);background:var(--greenbg)}
+.call.flag{border-color:var(--red);background:var(--redbg)}.call.flag>b:first-child{color:var(--red)}
+.hook{border:2px solid var(--navy);border-radius:10px;padding:12px 16px;margin:16px 0}
+/* ---------- clinical guide look ---------- */
+.clin .banner{background:var(--teal);color:#fff;border-radius:6px;padding:14px 18px;margin-bottom:12px}
+.clin .banner .k{font:700 13px "Atkinson Hyperlegible",sans-serif;letter-spacing:.06em}
+.clin .banner h1{color:#fff;text-transform:uppercase;margin:2px 0 4px}
+.clin .banner .m{font-size:14px;opacity:.92}
+.clin .sh{background:var(--navy);color:#fff;font:700 clamp(19px,2.4vw,24px)/1.25 "Atkinson Hyperlegible",sans-serif;padding:10px 16px;border-radius:4px;margin:0 0 14px}
+.clin .sh.cont{font-size:18px}
+.clin th{background:var(--teal)}.clin tbody tr:nth-child(even) td{background:var(--tealbg)}
+/* ---------- statistics / admin guide look ---------- */
+.stat .banner{background:light-dark(#1a2128,#0b1013);color:#fff;border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:12px}
+.stat .banner .no{font:800 clamp(40px,6vw,60px)/1 "Bricolage Grotesque",sans-serif;color:#ff5a6a}
+.stat .banner h1{color:#fff}.stat .banner .m{opacity:.8;font-size:14px;margin-top:4px}
+.stat .angle{border-left:5px solid var(--red);background:var(--redbg);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.stat .angle b{color:var(--red)}
+.stat .sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--c);padding-bottom:6px;margin:0 0 16px}
+.stat .sh .badge{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stat .sh .t{font:800 clamp(22px,2.8vw,28px)/1.1 "Bricolage Grotesque",sans-serif}
+.stat .sh .r{margin-left:auto;font-style:italic;color:var(--mut);font-size:14px}
+.stat #stage h3{color:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.cards>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card)}
+.cards>div.bl{border-left:5px solid var(--blue)}.cards>div.tl{border-left:5px solid var(--teal)}
+.cards>div.fb{border:2px solid var(--blue)}.cards>div.ft{border:2px solid var(--teal)}
+.cards h4{margin:0 0 6px;font:700 17px "Bricolage Grotesque",sans-serif}
+.stat th{background:light-dark(#1a2128,#0b1013)}.stat table.amb th{background:var(--s3)}
+.stat .pearl2{border:2px dashed var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}
+.stat .pearl2 .lb{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--red);display:block;margin-bottom:4px}
+.stat .trap{border:1px solid var(--red);background:var(--redbg);border-radius:10px;padding:12px 16px;margin:14px 0}.stat .trap h4{margin:0 0 6px;color:var(--red);font:700 17px "Bricolage Grotesque",sans-serif}
+.frac{display:inline-grid;text-align:center;vertical-align:middle;font:600 15px "IBM Plex Mono",monospace;margin:0 6px}.frac span:first-child{border-bottom:2px solid currentColor;padding:0 6px}
+.t22 td,.t22 th{text-align:center}.t22 td.tp,.t22 td.tn{background:light-dark(#e8f5f1,#143029)!important}.t22 td.fp,.t22 td.fn{background:light-dark(#fdeceb,#3a1a17)!important}
+.t22 td big{display:block;font:800 22px "Bricolage Grotesque",sans-serif}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}@media(max-width:700px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bands>div{border-radius:10px;padding:12px;border-top:6px solid var(--bc);background:var(--soft)}.bands b{display:block;color:var(--bc)}.bands .s{font:800 20px "Bricolage Grotesque",sans-serif}
+.bands>div.me{outline:3px solid var(--bc)}
+tr.miss td{background:var(--redbg)!important}
+.tick{list-style:none;padding:0;columns:2;gap:24px;margin:0 0 12px}@media(max-width:640px){.tick{columns:1}}
+.tick li{break-inside:avoid;margin-bottom:6px;padding-left:28px;position:relative;cursor:pointer}
+.tick li:before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border:2px solid var(--line);border-radius:5px}
+.tick li.y:before{background:var(--ok);border-color:var(--ok)}.tick li.y:after{content:"✓";position:absolute;left:4px;top:-1px;color:#fff;font-weight:700}
+/* curve slider */
+.curve{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 14px}
+.curve svg{width:100%;height:auto;display:block}
+.curve input{width:100%}
+.curve .out{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-top:6px}
+/* ---------- interactive layer ---------- */
+.think{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin:0 0 16px;background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.think .lb{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--c)}
+.think p{font-weight:700;margin:4px 0 8px!important}
+.think textarea{width:100%;min-height:62px;font:inherit;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)}
+.think .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:42px;background:var(--c);color:#fff;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.step.locked .body{display:none}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0}
+/* cover-a-column */
+th .cv{font:700 11px "Atkinson Hyperlegible",sans-serif;margin-left:6px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:20px;padding:1px 8px;cursor:pointer;vertical-align:1px}
+td.hid{color:transparent!important;text-shadow:none;background:repeating-linear-gradient(-45deg,var(--soft),var(--soft) 6px,var(--line) 6px,var(--line) 7px)!important;cursor:pointer;border-radius:4px}
+td.hid *{visibility:hidden}
+.cvnote{font-size:13px;color:var(--mut);margin:-6px 0 12px}
+/* quick checks */
+.chk{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0 6px;background:var(--soft)}
+.chk .lb{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--c)}
+.chk .q{font-weight:700;margin:4px 0 8px}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;display:flex;gap:10px}
+.opt i{font-style:normal;font-weight:700;color:var(--mut)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.opt.wrong{border-color:var(--red);background:var(--redbg)}
+.opt:disabled{cursor:default}
+.fbk{margin-top:8px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--ok) 12%,var(--card))}.fbk.no{background:var(--redbg)}
+/* quiz */
+.qwrap .stem{font-weight:700;margin:0 0 10px}.qwrap .stem table{font-weight:400;max-width:420px}
+.qnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}.qdots .ok{background:var(--ok)}.qdots .no{background:var(--red)}.qdots .cur{outline:2px solid var(--ink);outline-offset:1px}
+.score{font:800 46px "Bricolage Grotesque",sans-serif}
+.akey{width:100%}.akey td:first-child,.akey td:nth-child(2){font-weight:700;white-space:nowrap}
+/* pager + exit */
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.exitbar a{font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px;background:var(--c);color:#fff}.exitbar a.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.prefs{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:0 0 6px}.prefs label{display:flex;gap:6px;align-items:center;cursor:pointer}
+@media print{#rail,.pager,.modes,.prefs,.think,.chk,.bar{display:none!important}.step{display:block!important}#stage{border:0;box-shadow:none}}
+body.nothink .think{display:none}
