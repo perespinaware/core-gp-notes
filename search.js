@@ -74,7 +74,7 @@ function mine(){const out=[],add=(u,t,c,x)=>out.push({u,t,c,k:"mine",x,n:norm(t)
  const cs=get("cgn-cases");if(cs&&cs.c)Object.values(cs.c).forEach(c=>{if(!c||(cs.del||{})[c.id])return;add("/cases/","My case: "+(c.p||c.sym||"untitled")+(c.d?" ("+c.d+")":""),"My cases",flat(c))});
  if(cs&&cs.sym)Object.entries(cs.sym).forEach(([id,s])=>{if(s&&!s.gone)add("/cases/#library","Symptom (yours): "+(s.name||id),"Symptom library",flat(s))});
  const cal=get("cgn-calendar");if(cal&&cal.ev)Object.values(cal.ev).forEach(v=>{if(!v||(cal.del||{})[v.id])return;add("/calendar/",(v.t||"Event")+(v.d?" · "+new Date(v.d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):""),"Calendar",[v.t,v.loc,v.n,v.d].filter(Boolean).join(" · "))});
- const mb=get("cgn-mybank");if(mb&&mb.q)Object.values(mb.q).forEach(q=>{if(!q||(mb.del||{})[q.id])return;add("/mybank/","My bank: "+String(q.s||"").slice(0,80),"My bank"+(q.topic?" · "+q.topic:""),flat([q.s,q.o,q.e,q.topic,q.area]))});
+ const mb=get("cgn-mybank");if(mb&&mb.q)Object.values(mb.q).forEach(q=>{if(!q||(mb.del||{})[q.id])return;add("/mybank/#q="+encodeURIComponent(q.id),"My bank: "+String(q.s||"").slice(0,80),"My bank"+(q.topic?" · "+q.topic:""),flat([q.s,q.o,q.e,q.topic,q.area]))});
  return out}
 
 /* ---------- search ---------- */
@@ -104,7 +104,7 @@ function link(e,ts){if(e.k==="pdf"||e.k==="sca"||e.k==="case"||e.k==="mine"||e.k
 function firstWords(x,ts){const lx=x.toLowerCase();for(const t of ts){const i=lx.indexOf(t);if(i>=0){const m=x.slice(i).match(/^[^\s.,;:·()]+(?:\s+[^\s.,;:·()]+){0,3}/);return m?m[0]:null}}return null}
 function go(a){const q=$("rtg-sq").value.trim();if(q){const r=(get("rtg-search-recent")||[]).filter(x=>x.toLowerCase()!==q.toLowerCase());r.unshift(q);try{localStorage.setItem("rtg-search-recent",JSON.stringify(r.slice(0,8)))}catch(e){}}
  close();const h=a.getAttribute("href");try{sessionStorage.setItem("rtg-hit",JSON.stringify({p:h.split("#")[0].split("?")[0],ts:terms($("rtg-sq").value)}))}catch(e){}if(/\.pdf(#|$)/.test(h)){window.open(h,"_blank","noopener");return}location.href=h;
- if(h.split("#")[0]===location.pathname+location.search&&h.includes("#"))setTimeout(()=>location.reload(),50)}
+ if(h.split("#")[0]===location.pathname+location.search&&h.includes("#")&&!/^\/mybank\//.test(h))setTimeout(()=>location.reload(),50)}
 function move(d){const as=[...$("rtg-sr").querySelectorAll("a.it")];if(!as.length)return;sel=(sel+d+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle("on",i===sel));as[sel].scrollIntoView({block:"nearest"})}
 function rx(ts){return new RegExp("("+ts.filter(t=>t.length>1).map(t=>t.replace(/[.*+?^${}()|[\]\\%]/g,"\\$&")).join("|")+")","gi")}
 function hl(s,ts){const r=rx(ts);return esc(s).replace(r,"<mark>$1</mark>")}

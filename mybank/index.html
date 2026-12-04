@@ -28,8 +28,16 @@ td.n,th.n{text-align:right}
 .msg{border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700}
 .msg.ok{background:color-mix(in srgb,var(--ok) 12%,var(--card));color:var(--ok)}.msg.no{background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--bad)}
 @media(max-width:520px){.hm{display:none}}
+.qv{border:2px solid var(--c);scroll-margin-top:12px}.qv .meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.qv .tag{font-size:13px;font-weight:700;border-radius:20px;padding:3px 10px;background:var(--line);color:var(--ink)}
+.qv .stem{font-weight:700;margin:0 0 12px;white-space:pre-line}.opts{display:grid;gap:6px}
+.opt{font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:10px}.opt i{font-style:normal;font-weight:700;color:var(--mut)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}.opt:disabled{cursor:default}
+.fbk{margin-top:10px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--ok) 12%,var(--card));white-space:pre-line}.fbk.no{background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.ql{list-style:none;margin:0;padding:0}.ql li{border-top:1px solid var(--line)}.ql a{display:block;padding:9px 4px;color:inherit;text-decoration:none}.ql a:hover{background:var(--line)}.ql small{display:block;color:var(--mut)}
+.qf{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);color:var(--ink);margin-bottom:8px}
 </style>
 <script src="/sync.js"></script>
+<script src="/lessons.js"></script>
 </head>
 <body>
 <header class="band cat" style="--c:#8a5a00"><div class="in">
@@ -60,25 +68,44 @@ function draw(){const d=load(),Q=Object.values(d.q),log=prac().log||[];
  const mine=log.filter(x=>ids.has(x.id)),acc=mine.length?Math.round(mine.filter(x=>x.ok).length/mine.length*100)+"%":"–";
  const areas={};Q.forEach(q=>{const a=areas[q.area]=areas[q.area]||{five:0,three:0,ids:new Set()};q.stars===5?a.five++:a.three++;a.ids.add(q.id)});
  const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();
- $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${Q.length}</b><span>questions</span></div><div class="kpi"><b class="star">${five}</b><span>Source A</span></div><div class="kpi"><b class="star" style="color:var(--mut)">${three}</b><span>Source B</span></div><div class="kpi"><b>${acc}</b><span>correct so far (${mine.length} answers)</span></div></div>
+ const qid=decodeURIComponent((location.hash.match(/^#q=(.+)$/)||[])[1]||""),Vq=qid&&d.q[qid];
+ $("app").innerHTML=(qid?view(Vq,qid):"")+`<div class="kpis"><div class="kpi"><b>${Q.length}</b><span>questions</span></div><div class="kpi"><b class="star">${five}</b><span>Source A</span></div><div class="kpi"><b class="star" style="color:var(--mut)">${three}</b><span>Source B</span></div><div class="kpi"><b>${acc}</b><span>correct so far (${mine.length} answers)</span></div></div>
  ${on?"":`<div class="card" style="border-color:var(--bad)"><b>Sync is off on this device.</b> Your bank is only in this browser until you <a href="../sync/">turn on sync</a>.</div>`}
  <div class="card"><h2>Add questions</h2><p style="margin-top:0">Import the file Claude sends you. Each file says which bank its questions go into. Importing the same file twice just updates it.</p><p class="note" style="margin-top:0">Daily review gives you 5 questions from each bank every day, each bank in its own session.</p>
   <div class="row"><label class="btn" for="imp">Import a question file</label><input id="imp" type="file" accept=".json" multiple class="hide">${Q.length?`<a class="btn ghost" href="../akt/?src=5">Practise Source A</a><a class="btn ghost" href="../akt/?src=3">Practise Source B</a><a class="btn ghost" href="../akt/?src=mine">Practise all my bank</a>`:""}</div>
   ${MSG?`<div class="msg ${MSG[0]?"ok":"no"}">${esc(MSG[1])}</div>`:""}</div>
  ${Q.length?`<div class="card"><h2>By AKT area</h2><table><thead><tr><th>Area</th><th class="n">Source A</th><th class="n">Source B</th><th class="n hm">Correct (last 10)</th></tr></thead><tbody>
   ${Object.entries(areas).sort((a,b)=>(b[1].five+b[1].three)-(a[1].five+a[1].three)).map(([n,a])=>{const L=log.filter(x=>a.ids.has(x.id)).slice(-10);return `<tr><td>${esc(n)}</td><td class="n star">${a.five||""}</td><td class="n">${a.three||""}</td><td class="n hm">${L.length?Math.round(L.filter(x=>x.ok).length/L.length*100)+"%":"–"}</td></tr>`}).join("")}</tbody></table></div>
+ <div class="card"><details id="qlist"><summary style="cursor:pointer"><h2 style="display:inline">All questions (${Q.length})</h2></summary><input class="qf" id="qf" type="search" placeholder="Filter by any word in the question, topic or area"><ul class="ql" id="ql"></ul></details></div>
  <div class="card"><h2>Batches</h2><table><tbody>${Object.entries(d.batches).sort((a,b)=>b[1].imported-a[1].imported).map(([k,b])=>`<tr><td>${esc(b.label)}<div class="note" style="margin:0">${new Date(b.imported).toLocaleDateString("en-GB")} · ${Q.filter(q=>q.batch===k).length} questions</div></td><td class="n"><button class="btn danger" data-del="${esc(k)}" style="padding:6px 12px">Delete</button></td></tr>`).join("")||`<tr><td class="note">No batches yet.</td></tr>`}</tbody></table></div>`:""}
  <div class="card"><h2>Keeping it private</h2><ul style="margin:0;padding-left:20px">
   <li>Questions live in this browser and in the private sync folder on your server, never in the public site.</li>
   <li>They're original questions written around key learning points, and they carry no source.</li>
   <li>For your own revision only: don't share the files or this page's export.</li></ul>
   <div class="row" style="margin-top:12px">${Q.length?`<button class="btn ghost" id="exp">Export my bank</button><button class="btn danger" id="wipe">Delete all</button>`:""}</div></div>`;
+ bindView(Vq);
+ const fill=()=>{const f=($("qf").value||"").toLowerCase(),L=Q.filter(q=>!f||[q.s,q.topic,q.area,q.e,...q.o].join(" ").toLowerCase().includes(f)).sort((a,b)=>(a.area+a.topic).localeCompare(b.area+b.topic));
+  $("ql").innerHTML=L.slice(0,300).map(q=>`<li><a href="#q=${encodeURIComponent(q.id)}"><b>${esc(q.topic)}</b> <span class="star">${q.stars===5?"A":"B"}</span><small>${esc(q.s.slice(0,140))}${q.s.length>140?"…":""}</small></a></li>`).join("")||`<li class="note" style="padding:8px">No matches.</li>`};
+ if($("qf")){$("qf").oninput=fill;fill()}
  $("imp").onchange=e=>{const fs=[...e.target.files];Promise.all(fs.map(f=>f.text())).then(ts=>{const r=ts.map(importText);MSG=[r.every(x=>x[0]),r.map(x=>x[1]).join(" ")];draw();if(window.RTGSync)RTGSync.now()});e.target.value=""};
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const k=b.dataset.del,d2=load(),n=Object.values(d2.q).filter(q=>q.batch===k);if(!confirm(`Delete this batch (${n.length} questions) from every device?`))return;
   const t=Date.now();n.forEach(q=>{delete d2.q[q.id];d2.del[q.id]=t});delete d2.batches[k];d2.del["batch:"+k]=t;save(d2);MSG=[true,"Batch deleted."];draw();if(window.RTGSync)RTGSync.now()});
  if($("exp"))$("exp").onclick=()=>{const d2=load(),blob=new Blob([JSON.stringify({type:"rtg-mybank",v:1,batch:"export-"+new Date().toISOString().slice(0,10),label:"Export "+new Date().toLocaleDateString("en-GB"),questions:Object.values(d2.q)})],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-bank-export-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
  if($("wipe"))$("wipe").onclick=()=>{if(!confirm("Delete every question in My bank, on every device? Your answer history stays."))return;const d2=load(),t=Date.now();Object.keys(d2.q).forEach(id=>d2.del[id]=t);Object.keys(d2.batches).forEach(k=>d2.del["batch:"+k]=t);d2.q={};d2.batches={};save(d2);MSG=[true,"All questions deleted."];draw();if(window.RTGSync)RTGSync.now()}}
+/* one question: opened from site search or the list (#q=id) */
+let PICK=null;
+function lessonFor(q){if(typeof CATS==="undefined")return null;const n=s=>String(s||"").toLowerCase();for(const c of CATS)for(const l of c.lessons)if(l[2]&&n(l[0])===n(q.topic))return {u:"/"+c.id+"/"+l[2],t:l[0]};return null}
+function view(q,id){if(!q)return `<div class="card qv" id="qv"><h2>Question not found</h2><p style="margin:0">It may have been deleted, or not synced to this device yet.</p><div class="row" style="margin-top:12px"><a class="btn ghost" href="#">Close</a></div></div>`;
+ const L="ABCDEFGH",done=PICK!==null,ls=lessonFor(q);
+ return `<div class="card qv" id="qv"><div class="meta"><span class="tag">Source ${q.stars===5?"A":"B"}</span><span class="tag">${esc(q.area)}</span><span class="tag">${esc(q.topic)}</span></div>
+ <p class="stem">${esc(q.s)}</p><div class="opts">${q.o.map((o,k)=>`<button type="button" class="opt${done?(k===q.a?" right":k===PICK?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i><span>${esc(o)}</span></button>`).join("")}</div>
+ ${done?`<div class="fbk${PICK===q.a?"":" no"}"><b>${PICK===q.a?"Correct.":"Not quite: the answer is "+L[q.a]+"."}</b> ${esc(q.e||"")}</div>`:""}
+ <div class="row" style="margin-top:12px">${done?`<button class="btn ghost" id="qreset" type="button">Try again</button>`:""}${ls?`<a class="btn ghost" href="${ls.u}">Lesson: ${esc(ls.t)}</a>`:""}<a class="btn ghost" href="../akt/?src=mine">Practise my bank</a><a class="btn ghost" href="#">Close</a></div>
+ <p class="note" style="margin:10px 0 0">Answers here aren't counted in your practice record.</p></div>`}
+function bindView(q){const v=$("qv");if(!v)return;v.scrollIntoView({block:"start"});if(!q)return;
+ v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{PICK=+b.dataset.o;draw()});if($("qreset"))$("qreset").onclick=()=>{PICK=null;draw()}}
+window.addEventListener("hashchange",()=>{PICK=null;draw()});
 window.addEventListener("rtg-sync",()=>{});draw();
 }
 </script>
