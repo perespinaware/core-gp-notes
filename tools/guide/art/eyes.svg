@@ -1,0 +1,19 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- eye -->
+ <path d="M50 105c40-52 160-52 200 0-40 52-160 52-200 0z" stroke="#68d391" stroke-width="5"/>
+ <circle cx="150" cy="105" r="34" stroke="#68d391" stroke-width="5"/>
+ <circle cx="150" cy="105" r="14" fill="#68d391"/>
+ <circle cx="160" cy="95" r="5" fill="#16212a"/>
+ <!-- Snellen chart -->
+ <rect x="300" y="28" width="96" height="156" rx="6" stroke="#e2e8f0" stroke-width="4"/>
+ <text x="348" y="74" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="34" fill="#e2e8f0">E</text>
+ <text x="348" y="106" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="20" fill="#e2e8f0">F P</text>
+ <text x="348" y="132" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="14" fill="#e2e8f0">T O Z</text>
+ <text x="348" y="152" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="10" fill="#e2e8f0">L P E D</text>
+ <text x="348" y="168" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="7" fill="#e2e8f0">P E C F D</text>
+ <!-- ophthalmoscope / light rays -->
+ <circle cx="490" cy="84" r="26" stroke="#f6e05e" stroke-width="5"/>
+ <circle cx="490" cy="84" r="8" fill="#f6e05e"/>
+ <rect x="478" y="110" width="24" height="76" rx="7" stroke="#f6e05e" stroke-width="5"/>
+ <path d="M528 66l26-14M532 84h30M528 102l26 14" stroke="#f6e05e" stroke-width="4"/>
+</svg>
