@@ -54,7 +54,7 @@ T = topic("diabetes-care-complications", "Diabetes care processes and complicati
  [Q("A man with diabetes has a new ulcer on his foot. What is the referral timescale?",
     ["Routine podiatry in 6 weeks", "Multidisciplinary foot service within 1 working day", "Annual review", "Foot protection service within 2–4 weeks", "No referral"], "B",
     "Active diabetic foot problem: MDT foot service within 1 working day."),
-  Q("A woman with diabetic neuropathy has a hot, red, swollen foot with intact skin and normal temperature. What is the likely diagnosis?",
+  Q("A woman with diabetic neuropathy has a hot, red, swollen foot with intact skin; body temperature is normal. What is the likely diagnosis?",
     ["Cellulitis", "Acute Charcot neuroarthropathy", "Gout", "DVT", "Osteoarthritis"], "B",
     "Suspected acute Charcot: offload and refer urgently."),
   Q("A man with diabetes has neuropathy and a previous ulcer. What is his foot risk category?",

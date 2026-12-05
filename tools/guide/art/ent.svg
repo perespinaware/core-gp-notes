@@ -1,0 +1,14 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- ear -->
+ <path d="M106 94c0-38 26-64 58-64s56 26 56 60c0 30-20 42-30 58-8 13-10 30-30 30-18 0-26-12-26-26" stroke="#f6ad55" stroke-width="5"/>
+ <path d="M150 144c0-20 26-26 26-50 0-14-10-22-22-22-14 0-22 10-22 22" stroke="#f6ad55" stroke-width="5"/>
+ <path d="M242 70c12 14 12 36 0 50M260 56c20 22 20 56 0 78" stroke="#f6ad55" stroke-width="4"/>
+ <!-- otoscope: handle, head, speculum -->
+ <rect x="330" y="96" width="30" height="96" rx="8" stroke="#63b3ed" stroke-width="5"/>
+ <path d="M336 120h18M336 136h18M336 152h18" stroke="#63b3ed" stroke-width="3"/>
+ <rect x="320" y="62" width="50" height="34" rx="8" stroke="#63b3ed" stroke-width="5"/>
+ <path d="M370 70l40 6v14l-40 6" stroke="#63b3ed" stroke-width="5"/>
+ <!-- nose profile with airflow -->
+ <path d="M470 30c4 30 20 60 40 86 6 8 2 18-8 18h-22c-6 0-10 4-12 8" stroke="#68d391" stroke-width="5"/>
+ <path d="M490 150c10 6 24 8 40 4M500 168c14 4 30 4 44-2" stroke="#68d391" stroke-width="4"/>
+</svg>
