@@ -1,0 +1,16 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- uterus, tubes and ovaries -->
+ <path d="M250 70 C250 56 262 50 280 50 L320 50 C338 50 350 56 350 70 C350 110 330 130 316 140 L316 176 L284 176 L284 140 C270 130 250 110 250 70 Z" stroke="#f687b3" stroke-width="5"/>
+ <path d="M252 64 C226 54 206 60 196 78 M348 64 C374 54 394 60 404 78" stroke="#f687b3" stroke-width="4"/>
+ <ellipse cx="190" cy="94" rx="18" ry="13" stroke="#f687b3" stroke-width="4"/>
+ <ellipse cx="410" cy="94" rx="18" ry="13" stroke="#f687b3" stroke-width="4"/>
+ <path d="M196 78 C186 70 176 72 172 82 M404 78 C414 70 424 72 428 82" stroke="#f687b3" stroke-width="3"/>
+ <!-- awareness ribbon -->
+ <path d="M520 40 C504 40 498 58 506 74 L540 150 M520 40 C536 40 542 58 534 74 L500 150" stroke="#4fd1c5" stroke-width="5"/>
+ <!-- calendar / cycle dots -->
+ <g stroke="#f6e05e" stroke-width="3">
+  <circle cx="80" cy="105" r="52"/>
+  <circle cx="80" cy="53" r="5" fill="#f6e05e"/><circle cx="132" cy="105" r="5" fill="#f6e05e"/><circle cx="80" cy="157" r="5" fill="#f6e05e"/><circle cx="28" cy="105" r="5" fill="#f6e05e"/>
+  <path d="M80 105 L80 72 M80 105 L104 118"/>
+ </g>
+</svg>
