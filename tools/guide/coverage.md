@@ -31,7 +31,7 @@ SCCG URLs: https://www.rcgp.org.uk/mrcgp-exams/gp-curriculum/super-condensed-gui
 - [ ] 6 LTC deepen
 - [ ] 7 Audit others
 
-## Audit of this session's guides vs SCCG (5 Dec 2026)
+## Audit of this session's guides vs SCCG (5 Dec 2026) — DONE: endocrine 10, renal 10, infection 10, sexual health 8, ENT 7, eyes 7, substances 5
 - Endocrine: + 09 sex hormones/hypogonadism/gynaecomastia/hirsutism/MEN/carcinoid; + 10 diabetes emergencies, hypoglycaemia and special situations (DKA/HHS, steroids, Ramadan, end of life, work/insurance)
 - Renal: + 09 glomerular/nephrotic/nephritic/renovascular/inherited; + 10 catheters, dialysis, transplant, prescribing in CKD
 - Infection: + 09 worms, zoonoses, tick-borne; + 10 serious system infections (meningitis/encephalitis, septic arthritis/osteomyelitis, endocarditis), HCAI (MRSA, C. diff), COVID-19 and pandemics, occupational
