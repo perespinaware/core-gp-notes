@@ -70,11 +70,13 @@ function load(){if(IDX)return Promise.resolve();if(loading)return loading;
  $("rtg-sr").innerHTML=`<div class="msg">Loading the search index…</div>`;
  loading=fetch("/search-index.json").then(r=>r.json()).then(d=>{IDX=d.e.map(e=>({...e,n:norm(e.t+" "+(e.s||"")),nx:norm(e.x)}))}).catch(()=>{IDX=[];$("rtg-sr").innerHTML=`<div class="msg">The search index couldn't load. Check your connection and try again.</div>`});
  return loading}
+let MINE_N={};
 function mine(){const out=[],add=(u,t,c,x)=>out.push({u,t,c,k:"mine",x,n:norm(t),nx:norm(x)}),flat=o=>typeof o==="string"?o:Array.isArray(o)?o.map(flat).join(" · "):o&&typeof o==="object"?Object.values(o).map(flat).join(" · "):"";
- const cs=get("cgn-cases");if(cs&&cs.c)Object.values(cs.c).forEach(c=>{if(!c||(cs.del||{})[c.id])return;add("/cases/","My case: "+(c.p||c.sym||"untitled")+(c.d?" ("+c.d+")":""),"My cases",flat(c))});
- if(cs&&cs.sym)Object.entries(cs.sym).forEach(([id,s])=>{if(s&&!s.gone)add("/cases/#library","Symptom (yours): "+(s.name||id),"Symptom library",flat(s))});
- const cal=get("cgn-calendar");if(cal&&cal.ev)Object.values(cal.ev).forEach(v=>{if(!v||(cal.del||{})[v.id])return;add("/calendar/",(v.t||"Event")+(v.d?" · "+new Date(v.d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):""),"Calendar",[v.t,v.loc,v.n,v.d].filter(Boolean).join(" · "))});
- const mb=get("cgn-mybank");if(mb&&mb.q)Object.values(mb.q).forEach(q=>{if(!q||(mb.del||{})[q.id])return;add("/mybank/#q="+encodeURIComponent(q.id),"My bank: "+String(q.s||"").slice(0,80),"My bank"+(q.topic?" · "+q.topic:""),flat([q.s,q.o,q.e,q.topic,q.area]))});
+ const safe=f=>{try{f()}catch(e){}};MINE_N={cases:0,cal:0,bank:0};
+ safe(()=>{const cs=get("cgn-cases");if(cs&&cs.c)Object.values(cs.c).forEach(c=>{if(!c||(cs.del||{})[c.id])return;MINE_N.cases++;add("/cases/","My case: "+(c.p||c.sym||"untitled")+(c.d?" ("+c.d+")":""),"My cases",flat(c))});
+ if(cs&&cs.sym)Object.entries(cs.sym).forEach(([id,s])=>{if(s&&!s.gone)add("/cases/#library","Symptom (yours): "+(s.name||id),"Symptom library",flat(s))})});
+ safe(()=>{const cal=get("cgn-calendar");if(cal&&cal.ev)Object.values(cal.ev).forEach(v=>{if(!v||(cal.del||{})[v.id])return;MINE_N.cal++;add("/calendar/",(v.t||"Event")+(v.d?" · "+new Date(v.d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):""),"Calendar",[v.t,v.loc,v.n,v.d].filter(Boolean).join(" · "))})});
+ safe(()=>{const mb=get("cgn-mybank");if(mb&&mb.q)Object.entries(mb.q).forEach(([k,q])=>{if(!q||(mb.del||{})[q.id||k])return;MINE_N.bank++;add("/mybank/#q="+encodeURIComponent(q.id||k),"My bank: "+String(q.s||"").slice(0,80),"My bank"+(q.topic?" · "+q.topic:""),flat([q.s,q.o,q.e,q.topic,q.area]))})});
  return out}
 
 /* ---------- search ---------- */
@@ -86,7 +88,7 @@ function score(e,ts,phrase){let s=0;for(const t of ts){const inT=e.n.includes(t)
 function run(){const q=$("rtg-sq").value,ts=terms(q),box=$("rtg-sr");
  if(!IDX)return;
  if(!ts.length){const rec=get("rtg-search-recent")||[];
-  $("rtg-sf").innerHTML="";box.innerHTML=`<div class="msg">Search everything: lessons, both PDF guides page by page, all 88 SCA cases, AKT cases, the symptom library, and your own cases, calendar and My bank questions.${rec.length?`<br><br>Recent: ${rec.map(r=>`<button type="button" data-r="${esc(r)}">${esc(r)}</button>`).join("")}`:`<br><br>Try: <button type="button" data-r="isotretinoin">isotretinoin</button><button type="button" data-r="CHA2DS2-VASc">CHA2DS2-VASc</button><button type="button" data-r="safety netting">safety netting</button><button type="button" data-r="number needed to treat">number needed to treat</button>`}</div>`;
+  mine();$("rtg-sf").innerHTML="";box.innerHTML=`<div class="msg">On this device: <b>${MINE_N.bank}</b> My bank questions, <b>${MINE_N.cases}</b> of your cases, <b>${MINE_N.cal}</b> calendar events.<br><br>Search everything: lessons, both PDF guides page by page, all 88 SCA cases, AKT cases, the symptom library, and your own cases, calendar and My bank questions.${rec.length?`<br><br>Recent: ${rec.map(r=>`<button type="button" data-r="${esc(r)}">${esc(r)}</button>`).join("")}`:`<br><br>Try: <button type="button" data-r="isotretinoin">isotretinoin</button><button type="button" data-r="CHA2DS2-VASc">CHA2DS2-VASc</button><button type="button" data-r="safety netting">safety netting</button><button type="button" data-r="number needed to treat">number needed to treat</button>`}</div>`;
   box.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{$("rtg-sq").value=b.dataset.r;run()});return}
  const phrase=ts.join(" "),pool=IDX.concat(mine()),hits=[];
  for(const e of pool){const s=score(e,ts,phrase);if(s>=0)hits.push([s,e])}
