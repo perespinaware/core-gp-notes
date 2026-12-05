@@ -1,0 +1,17 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- kidneys -->
+ <path d="M120 40 C80 40 64 80 70 110 C76 145 100 165 126 160 C146 156 150 140 140 126 C132 114 132 96 142 84 C154 70 150 40 120 40 Z" stroke="#fc8181" stroke-width="5"/>
+ <path d="M240 40 C280 40 296 80 290 110 C284 145 260 165 234 160 C214 156 210 140 220 126 C228 114 228 96 218 84 C206 70 210 40 240 40 Z" stroke="#fc8181" stroke-width="5"/>
+ <!-- ureters to bladder -->
+ <path d="M140 112 C160 130 170 150 172 176 M220 112 C200 130 190 150 188 176" stroke="#63b3ed" stroke-width="4"/>
+ <path d="M158 176 h44 c8 0 12 6 10 14 c-4 12 -14 18 -32 18 c-18 0 -28 -6 -32 -18 c-2 -8 2 -14 10 -14 z" stroke="#63b3ed" stroke-width="4"/>
+ <!-- stone -->
+ <path d="M380 92 l22 -16 l26 6 l10 24 l-14 22 l-28 4 l-20 -16 z" stroke="#f6e05e" stroke-width="5"/>
+ <path d="M396 100 l6 6 M414 92 l4 4 M408 116 l6 2" stroke="#f6e05e" stroke-width="3"/>
+ <!-- urine dipstick -->
+ <rect x="480" y="40" width="22" height="140" rx="4" stroke="#e2e8f0" stroke-width="4"/>
+ <rect x="484" y="60" width="14" height="12" fill="#68d391" stroke="none"/>
+ <rect x="484" y="82" width="14" height="12" fill="#f6e05e" stroke="none"/>
+ <rect x="484" y="104" width="14" height="12" fill="#fc8181" stroke="none"/>
+ <rect x="484" y="126" width="14" height="12" fill="#b794f4" stroke="none"/>
+</svg>
