@@ -1,0 +1,12 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- oesophagus and stomach -->
+ <path d="M150 10 L150 50 C150 62 140 66 128 72 C100 86 92 120 112 140 C132 160 170 156 186 132 C196 116 196 98 186 86 L170 66 L170 10" stroke="#ed8936" stroke-width="5"/>
+ <!-- liver -->
+ <path d="M30 60 C60 40 110 44 120 60 C112 84 80 100 50 100 C30 98 22 78 30 60 Z" stroke="#ed8936" stroke-width="4" opacity=".8"/>
+ <!-- colon frame and small bowel loops -->
+ <path d="M260 180 L260 70 C260 56 270 50 284 50 L456 50 C470 50 480 56 480 70 L480 170 C480 182 470 188 458 188 L420 188" stroke="#4fd1c5" stroke-width="6"/>
+ <path d="M296 90 C316 76 336 104 356 90 C376 76 396 104 416 90 C436 76 446 96 440 110 C420 124 404 104 384 118 C364 132 344 104 324 118 C304 132 290 120 296 140 C310 154 330 140 350 152 C370 164 400 140 420 156" stroke="#4fd1c5" stroke-width="3" opacity=".8"/>
+ <!-- small check mark / FIT tube -->
+ <rect x="530" y="60" width="26" height="100" rx="10" stroke="#f6e05e" stroke-width="4"/>
+ <path d="M530 84 h26" stroke="#f6e05e" stroke-width="4"/>
+</svg>
