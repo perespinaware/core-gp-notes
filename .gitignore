@@ -5,3 +5,4 @@ road-to-gp-backup*.json
 rtg-sync/
 __pycache__/
 *.pyc
+__pycache__/

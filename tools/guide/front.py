@@ -30,7 +30,7 @@ def front_html(g, theme, toc_pages):
     t1, t2, t3 = g["cover_title"]
     cover = f'''<section class="page cover" style="--acc:{g["accent"]};--subtop:{g.get("subtop","280pt")}"><div class="lbl">MRCGP · AKT and SCA</div>
 <h1>{E(t1)}<br><span>{E(t2)}</span><br>{E(t3)}</h1><div class="sub">{E(g["subtitle"])}</div><div class="rule"></div>
-<div class="by">by Pereotukebina Tarebi, Specialty Registrar in General Practice</div><div class="note">{E(g["cover_note"])}</div></section>'''
+{g.get("art","")}<div class="by">by Pereotukebina Tarebi, Specialty Registrar in General Practice</div><div class="note">{E(g["cover_note"])}</div></section>'''
     steps = "".join(f'<div class="step" style="--k:{k}"><div class="n">{n}</div><h3>{E(h)}</h3><div class="s">{E(s)}</div><p>{E(p)}</p></div>' for n, h, s, k, p in STEPS)
     fmt = f'''<section class="page fmt"><div class="lbl">How to use this guide</div><h2>The five-step format</h2>
 <p class="intro">Every topic is built the same way, so you always know where to find the answer. The order follows how an AKT question is solved: spot what it is, confirm it, decide what to do next, then choose the drug or referral.</p>
@@ -78,7 +78,7 @@ def assemble(g, src_pdf, theme, out):
             # remove the old footer text, keep the page graphics
             p.add_redact_annot(pymupdf.Rect(30, H - 36, p.rect.width - 30, H - 16))
             # renumber the topic title card
-            ti = next((k for k, s in enumerate(starts) if s == i + 1), None)
+            ti = next((k for k, s in enumerate(starts) if s == i + 1), None) if g.get("renumber", True) else None
             nums = []
             if ti is not None:
                 for b in p.get_text("dict")["blocks"]:

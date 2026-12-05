@@ -1,0 +1,12 @@
+<svg viewBox="0 0 600 210" width="487pt" height="170pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- head profile facing left -->
+ <path d="M470 196 L470 168 C500 160 528 140 532 104 C536 66 512 28 470 16 C430 6 392 20 378 52 C372 66 372 78 368 88 L354 112 C352 117 355 120 360 120 L368 120 L368 134 C368 140 372 142 376 143 L370 150 L378 156 L376 166 C378 176 392 178 410 176 L412 196" stroke="#b794f4" stroke-width="4"/>
+ <!-- brain-like loops inside the head -->
+ <path d="M408 70 C410 52 432 42 448 50 C458 36 486 40 490 58 C506 60 512 80 502 92 C510 104 498 120 484 116 C478 130 456 130 450 118 C436 126 416 118 418 102 C404 98 400 80 408 70 Z" stroke="#b794f4" stroke-width="2.4" opacity=".85"/>
+ <path d="M448 50 C446 66 456 74 466 72 M490 58 C480 66 482 80 494 84 M450 118 C452 104 466 100 474 106 M418 102 C430 100 436 90 432 80" stroke="#b794f4" stroke-width="2" opacity=".7"/>
+ <!-- wave: jagged (distress) settling to calm, entering the head -->
+ <path d="M0 110 L40 110 L52 86 L62 138 L74 70 L86 150 L98 92 L108 124 L120 104 L130 116 C150 100 166 120 186 110 C210 98 230 122 256 110 C282 98 304 120 330 110 L356 110" stroke="#ff6b7d" stroke-width="3.2"/>
+ <circle cx="356" cy="110" r="5" fill="#ff6b7d" stroke="none"/>
+ <!-- small heart & leaf-like support marks -->
+ <path d="M548 40 c6 -10 22 -6 18 8 c-3 9 -18 18 -18 18 c0 0 -15 -9 -18 -18 c-4 -14 12 -18 18 -8z" stroke="#4fd1c5" stroke-width="2.4"/>
+</svg>
