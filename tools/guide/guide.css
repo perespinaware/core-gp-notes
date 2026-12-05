@@ -144,3 +144,4 @@ table.t tr:nth-child(even) td{background:#f7f9f9}.dark table.t tr:nth-child(even
 table.t tr{page-break-inside:avoid}
 .dark .k2 .bd,.dark .k3 .bd,.dark table.t.k2 th,.dark table.t.k3 th,.dark .cd.solid.k2,.dark .k3 .cd.solid{color:#12191f}
 .cd .note{margin-top:5pt}
+.sh,.tt,h3{break-after:avoid;page-break-after:avoid}

@@ -3,7 +3,7 @@
    RTG_DOMAIN(cat, file) → "clin" | "ebp" | "org". Defaults by guide; listed topics override. Used by guide pages, the Exam map, daily review and the mock exam. */
 (function(){
 const DEF={statistics:"ebp",admin:"org",leadership:"org",quality:"org",evidence:"ebp",calculations:"clin",equality:"clin",population:"clin",consulting:"clin",prescribing:"clin",
- cardiology:"clin",dermatology:"clin",children:"clin",longterm:"clin",older:"clin",endoflife:"clin",mentalhealth:"clin",allergy:"clin"};
+ cardiology:"clin",dermatology:"clin",children:"clin",longterm:"clin",older:"clin",endoflife:"clin",mentalhealth:"clin",allergy:"clin",respiratory:"clin"};
 const OVR={
  "statistics/audit-quality-improvement.html":"org",
  "evidence/learning-theories.html":"org","evidence/teaching-feedback.html":"org","evidence/reflection-appraisal.html":"org",

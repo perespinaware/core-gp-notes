@@ -1,0 +1,19 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- airflow lines -->
+ <path d="M20 70 C70 60 110 80 160 70 M10 105 C70 95 120 115 175 105 M20 140 C70 130 110 150 160 140" stroke="#ff6b7d" stroke-width="3" opacity=".9"/>
+ <path d="M150 62 l12 8 -12 8 M165 97 l12 8 -12 8 M150 132 l12 8 -12 8" stroke="#ff6b7d" stroke-width="3"/>
+ <!-- trachea and bronchi -->
+ <path d="M300 14 L300 72 M300 72 C292 84 278 92 262 98 M300 72 C308 84 322 92 338 98" stroke="#63b3ed" stroke-width="5"/>
+ <path d="M262 98 L246 120 M262 98 L250 140 M262 98 L270 132 M246 120 L232 134 M250 140 L240 160 M270 132 L276 156" stroke="#63b3ed" stroke-width="2.6"/>
+ <path d="M338 98 L354 120 M338 98 L350 140 M338 98 L330 132 M354 120 L368 134 M350 140 L360 160 M330 132 L324 156" stroke="#63b3ed" stroke-width="2.6"/>
+ <!-- lungs outline -->
+ <path d="M282 60 C250 50 214 80 206 130 C200 170 210 196 236 198 C262 200 284 188 288 160 L290 100 C290 80 288 66 282 60 Z" stroke="#63b3ed" stroke-width="4"/>
+ <path d="M318 60 C350 50 386 80 394 130 C400 170 390 196 364 198 C338 200 316 188 312 160 L310 100 C310 80 312 66 318 60 Z" stroke="#63b3ed" stroke-width="4"/>
+ <!-- inhaler -->
+ <g transform="translate(450 50)">
+  <rect x="20" y="0" width="38" height="92" rx="10" stroke="#4fd1c5" stroke-width="4"/>
+  <path d="M20 70 L-14 70 C-22 70 -24 76 -24 82 L-24 98 C-24 104 -20 108 -14 108 L28 108 C36 108 40 104 40 98 L40 92" stroke="#4fd1c5" stroke-width="4"/>
+  <path d="M30 -14 L48 -14 L48 0 L30 0 Z" stroke="#4fd1c5" stroke-width="3.4"/>
+  <circle cx="-50" cy="86" r="4" fill="#4fd1c5" stroke="none" opacity=".8"/><circle cx="-66" cy="80" r="3" fill="#4fd1c5" stroke="none" opacity=".6"/><circle cx="-62" cy="96" r="2.5" fill="#4fd1c5" stroke="none" opacity=".5"/>
+ </g>
+</svg>
