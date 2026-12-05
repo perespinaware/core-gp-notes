@@ -30,3 +30,13 @@ SCCG URLs: https://www.rcgp.org.uk/mrcgp-exams/gp-curriculum/super-condensed-gui
 - [x] 5 Learning disability (5 topics)
 - [ ] 6 LTC deepen
 - [ ] 7 Audit others
+
+## Audit of this session's guides vs SCCG (5 Dec 2026)
+- Endocrine: + 09 sex hormones/hypogonadism/gynaecomastia/hirsutism/MEN/carcinoid; + 10 diabetes emergencies, hypoglycaemia and special situations (DKA/HHS, steroids, Ramadan, end of life, work/insurance)
+- Renal: + 09 glomerular/nephrotic/nephritic/renovascular/inherited; + 10 catheters, dialysis, transplant, prescribing in CKD
+- Infection: + 09 worms, zoonoses, tick-borne; + 10 serious system infections (meningitis/encephalitis, septic arthritis/osteomyelitis, endocarditis), HCAI (MRSA, C. diff), COVID-19 and pandemics, occupational
+- Sexual health: + 07 sexual dysfunction (male and female); + 08 gender identity and trans health; pubic lice
+- ENT: + 07 throat, voice, salivary glands, airway (globus, dysphonia, tracheostomy), hearing aids/cochlear implants, congenital
+- Eyes: + 07 refractive error, cornea/conjunctiva (keratoconus, pterygium), colour vision, retinitis pigmentosa, systemic disease and the eye, dual sensory loss
+- Substances: + 05 consequences, families, safeguarding, special groups (pregnancy, young people, older adults, chemsex), near-patient testing
+- Then audit pre-existing guides (cardiology, dermatology, gastro, gynae, maternity, MSK, neurology, respiratory, mental health, urgent care, children, older adults, end of life, allergy)
