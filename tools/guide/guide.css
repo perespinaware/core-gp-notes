@@ -1,0 +1,45 @@
+/* Road to GP · Core guide template (WeasyPrint). Matches the existing Core guides: A4, 42pt side margins,
+   Bricolage Grotesque headings, Atkinson Hyperlegible text, IBM Plex Mono labels. Light theme by default; .dark for the dark edition. */
+@page{size:A4;margin:0}
+:root{--bg:#ffffff;--ink:#16212a;--mut:#576470;--line:#dfe3e6;--soft:#f4f6f6;--red:#b3263a;--blue:#2f66d0;--teal:#0b8577;--amber:#b86e00;--purple:#7b46c7;--gold:#b7791f;--cover:#16212a;--card:#ffffff;--num:#ffffff}
+.dark{--bg:#12191f;--ink:#c8d6e2;--mut:#909da9;--line:#2b3238;--soft:#1e2526;--red:#da4f63;--blue:#4475d5;--teal:#73f3e5;--amber:#ffb546;--purple:#814fca;--gold:#e1a44b;--cover:#12191f;--card:#12191f;--num:#f2f2f2}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Atkinson Hyperlegible";color:var(--ink);background:var(--bg);font-size:9pt;line-height:1.5}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:var(--bg);padding:44pt 42pt 0 42pt}
+.page:last-child{page-break-after:auto}
+.lbl{font-family:"IBM Plex Mono";font-weight:600;font-size:8.6pt;letter-spacing:.28em;color:var(--red);text-transform:uppercase}
+h1,h2,h3{font-family:"Bricolage Grotesque";font-weight:800;margin:0}
+/* cover */
+.cover{background:var(--cover);padding:0 54pt}
+.cover .lbl{position:absolute;top:118pt;left:54pt;font-size:9pt;color:var(--acc)}
+.cover h1{position:absolute;top:138pt;left:54pt;right:54pt;font-size:38pt;line-height:1.06;color:#fff}
+.cover h1 span{color:var(--acc)}
+.cover .sub{position:absolute;top:var(--subtop,280pt);left:54pt;right:70pt;font-size:14pt;line-height:1.5;color:#c9d1d7}
+.cover .rule{position:absolute;left:54pt;right:54pt;top:510pt;border-top:1pt solid #2d3a44}
+.cover .by{position:absolute;top:724pt;left:54pt;font-size:11pt;color:#fff}
+.cover .note{position:absolute;top:744pt;left:54pt;right:60pt;font-size:8.5pt;line-height:1.5;color:#8a99a2}
+/* five-step format page */
+.fmt h2{font-size:24pt;color:var(--ink);margin:4pt 0 12pt}
+.intro{font-size:9.6pt;color:var(--mut);margin:0 0 14pt;max-width:440pt;line-height:1.55}
+.step{position:relative;border:1pt solid var(--line);border-left:4.5pt solid var(--k);border-radius:6pt;padding:11pt 14pt 10pt 57pt;margin:0 0 9pt;background:var(--card)}
+.step .n{position:absolute;left:14pt;top:12pt;width:25.5pt;height:25.5pt;border-radius:50%;background:var(--k);color:var(--num);font:800 13pt "Bricolage Grotesque";text-align:center;line-height:25.5pt}
+.step h3{font-size:12pt;color:var(--ink)}
+.step .s{font-weight:700;font-size:8.6pt;color:var(--k);margin:1pt 0 5pt}
+.step p{margin:0;font-size:9pt;line-height:1.5}
+.alt{font-size:9.6pt;color:var(--mut);margin:10pt 0 14pt;line-height:1.5}
+.alt b{font-weight:700}
+.how{background:var(--soft);border-radius:8pt;padding:12pt 14pt 12pt 14pt}
+.how h3{font-size:10.5pt;margin:0 0 6pt}
+.how ol{margin:0;padding-left:14pt}.how li{font-size:9pt;line-height:1.5}
+/* contents */
+.toc h2{font-size:28pt;margin:2pt 0 20pt}
+.cols{display:flex;gap:18pt}
+.col{flex:1}
+.te{display:flex;gap:6pt;margin:0 0 15pt;text-decoration:none;color:var(--ink)}
+.te .no{font-family:"IBM Plex Mono";font-weight:600;font-size:10.5pt;color:var(--red);width:18pt;flex:0 0 18pt}
+.te .tt{flex:1;font-size:10.5pt;line-height:1.28}
+.te .pg{font-family:"IBM Plex Mono";font-weight:600;font-size:10.5pt;color:var(--ink);flex:0 0 20pt;text-align:right;margin-left:8pt}
+.te .m{display:block;font-size:7.8pt;color:var(--mut);margin-top:3pt}
+.te .st{font-family:"DejaVu Sans";font-size:8.5pt;color:var(--gold);white-space:nowrap}
+.tocnote{font-style:italic;font-size:9pt;color:var(--mut);margin-top:14pt;line-height:1.5}

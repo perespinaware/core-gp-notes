@@ -1255,31 +1255,31 @@ const STEPS=[
   "Pelvic floor (stress) or bladder training (urge)",
   "Drugs: avoid oxybutynin in frail; mirabegron with BP check",
   "Refer red flags"]},
- {id:"oppain",kw:"palliative pain morphine breakthrough conversion oxycodone diamorphine fentanyl buprenorphine patch opioid toxicity renal CG140",cat:"older",topic:"Pain control in palliative care",src:"NICE CG140",url:"https://www.nice.org.uk/guidance/cg140",lesson:"../older/palliative-pain.html",steps:[
+ {id:"oppain",kw:"palliative pain morphine breakthrough conversion oxycodone diamorphine fentanyl buprenorphine patch opioid toxicity renal CG140",cat:"older",topic:"Pain control in palliative care",src:"NICE CG140",url:"https://www.nice.org.uk/guidance/cg140",lesson:"../endoflife/palliative-pain.html",steps:[
   "Identify the type of pain",
   "Start oral morphine; breakthrough 1/6",
   "Titrate on total 24-hour use",
   "Convert routes and drugs carefully",
   "Laxative always; watch for toxicity"]},
- {id:"opsymptoms",kw:"palliative nausea vomiting antiemetic cyclizine haloperidol metoclopramide breathlessness fan morphine bowel obstruction octreotide constipation",cat:"older",topic:"Symptom control: nausea, breathlessness, bowels and more",src:"NICE NG31 · Palliative Care Formulary",url:"https://www.nice.org.uk/guidance/ng31",lesson:"../older/symptom-control.html",steps:[
+ {id:"opsymptoms",kw:"palliative nausea vomiting antiemetic cyclizine haloperidol metoclopramide breathlessness fan morphine bowel obstruction octreotide constipation",cat:"older",topic:"Symptom control: nausea, breathlessness, bowels and more",src:"NICE NG31 · Palliative Care Formulary",url:"https://www.nice.org.uk/guidance/ng31",lesson:"../endoflife/symptom-control.html",steps:[
   "Find the cause of each symptom",
   "Pick the antiemetic by cause",
   "Breathlessness: fan, positioning, low-dose morphine",
   "Bowel obstruction: stop prokinetics if colic",
   "Mouth, itch, mood"]},
- {id:"opemerg",kw:"palliative emergencies metastatic spinal cord compression MSCC hypercalcaemia SVC obstruction neutropenic sepsis catastrophic haemorrhage NG234",cat:"older",topic:"Palliative emergencies",src:"NICE NG234 · CG151",url:"https://www.nice.org.uk/guidance/ng234",lesson:"../older/palliative-emergencies.html",steps:[
+ {id:"opemerg",kw:"palliative emergencies metastatic spinal cord compression MSCC hypercalcaemia SVC obstruction neutropenic sepsis catastrophic haemorrhage NG234",cat:"older",topic:"Palliative emergencies",src:"NICE NG234 · CG151",url:"https://www.nice.org.uk/guidance/ng234",lesson:"../endoflife/palliative-emergencies.html",steps:[
   "Spot the emergency",
   "Ask: is treatment right for this person?",
   "MSCC: dexamethasone; MRI timing",
   "Neutropenic sepsis: send, don't test",
   "Hypercalcaemia, SVCO, bleeds"]},
- {id:"oplastdays",kw:"last days of life dying anticipatory medicines syringe driver midazolam morphine hyoscine levomepromazine five priorities NG31",cat:"older",topic:"The last days of life",src:"NICE NG31",url:"https://www.nice.org.uk/guidance/ng31",lesson:"../older/last-days-of-life.html",steps:[
+ {id:"oplastdays",kw:"last days of life dying anticipatory medicines syringe driver midazolam morphine hyoscine levomepromazine five priorities NG31",cat:"older",topic:"The last days of life",src:"NICE NG31",url:"https://www.nice.org.uk/guidance/ng31",lesson:"../endoflife/last-days-of-life.html",steps:[
   "Recognise dying; consider reversible causes",
   "Communicate and involve: five priorities",
   "Stop unnecessary medicines and tests",
   "Prescribe anticipatory medicines",
   "Support the family; plan and review daily"]},
- {id:"opnoncancer",kw:"palliative care non-cancer heart failure COPD dementia kidney conservative management trajectories SPICT ICD deactivation",cat:"older",topic:"Palliative care in non-cancer conditions",src:"NICE NG142 · SPICT",url:"https://www.nice.org.uk/guidance/ng142",lesson:"../older/non-cancer-palliative.html",steps:[
+ {id:"opnoncancer",kw:"palliative care non-cancer heart failure COPD dementia kidney conservative management trajectories SPICT ICD deactivation",cat:"older",topic:"Palliative care in non-cancer conditions",src:"NICE NG142 · SPICT",url:"https://www.nice.org.uk/guidance/ng142",lesson:"../endoflife/non-cancer-palliative.html",steps:[
   "Know the three trajectories",
   "Use indicators of advanced disease",
   "Treat symptoms alongside the disease",
@@ -1309,19 +1309,19 @@ const STEPS=[
   "If lacking: best interests, consult, IMCA",
   "Check LPA, ADRT, deputy",
   "DoLS for hospital or care home deprivation"]},
- {id:"opethics",kw:"DNACPR Tracey Winspear ReSPECT double effect CANH Re Y withdrawing treatment assisted suicide Suicide Act 1961 organ donation opt-out",cat:"older",topic:"Ethics at the end of life",src:"GMC end of life guidance",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/treatment-and-care-towards-the-end-of-life",lesson:"../older/end-of-life-ethics.html",steps:[
+ {id:"opethics",kw:"DNACPR Tracey Winspear ReSPECT double effect CANH Re Y withdrawing treatment assisted suicide Suicide Act 1961 organ donation opt-out",cat:"older",topic:"Ethics at the end of life",src:"GMC end of life guidance",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/treatment-and-care-towards-the-end-of-life",lesson:"../endoflife/end-of-life-ethics.html",steps:[
   "Discuss DNACPR with the patient (Tracey)",
   "Consult family if lacking capacity (Winspear)",
   "Record on ReSPECT; DNACPR is not do not treat",
   "Double effect; withholding = withdrawing",
   "Assisted suicide remains illegal"]},
- {id:"opacp",kw:"advance care planning surprise question SPICT gold standards framework palliative register EPaCCS CHC fast track SR1 carer's assessment SPIKES",cat:"older",topic:"Advance care planning and the last year of life",src:"NICE NG142",url:"https://www.nice.org.uk/guidance/ng142",lesson:"../older/advance-care-planning.html",steps:[
+ {id:"opacp",kw:"advance care planning surprise question SPICT gold standards framework palliative register EPaCCS CHC fast track SR1 carer's assessment SPIKES",cat:"older",topic:"Advance care planning and the last year of life",src:"NICE NG142",url:"https://www.nice.org.uk/guidance/ng142",lesson:"../endoflife/advance-care-planning.html",steps:[
   "Identify: surprise question and indicators",
   "Register and discuss at MDT",
   "Offer advance care planning",
   "Funding and benefits: CHC fast track, SR1",
   "Support carers; share the plan"]},
- {id:"opdeath",kw:"verification of death MCCD medical examiner attending practitioner coroner referral Notification of Deaths Regulations cremation prolonged grief Tell Us Once",cat:"older",topic:"Verification, certification and care after death",src:"DHSC death certification reforms 2024",url:"https://www.gov.uk/government/collections/death-certification-reform-and-the-introduction-of-medical-examiners",lesson:"../older/death-certification.html",steps:[
+ {id:"opdeath",kw:"verification of death MCCD medical examiner attending practitioner coroner referral Notification of Deaths Regulations cremation prolonged grief Tell Us Once",cat:"older",topic:"Verification, certification and care after death",src:"DHSC death certification reforms 2024",url:"https://www.gov.uk/government/collections/death-certification-reform-and-the-introduction-of-medical-examiners",lesson:"../endoflife/death-certification.html",steps:[
   "Verify death: observe 5 minutes",
   "Attending practitioner completes MCCD",
   "Medical examiner reviews; registrar",

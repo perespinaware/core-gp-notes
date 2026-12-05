@@ -28,6 +28,16 @@ function migrateV1(d){if(!d||typeof d!=="object")return d;let ch=false;const q={
  for(const k in (d.q||{})){const n=mapId(k);if(n!==k)ch=true;q[n]=q[n]?pickN(q[n],d.q[k]):d.q[k]}
  const log=(d.log||[]).map(e=>{const n=mapId(e&&e.id);if(n!==(e&&e.id)){ch=true;return {...e,id:n}}return e});
  return ch?{...d,q,log}:d}
+/* lessons that moved folder (Older People split into Older Adults and People at the End of Life, Dec 2026):
+   question history and lesson progress follow them to their new address */
+const MOVED_EOL=/\/older\/(palliative-pain|symptom-control|palliative-emergencies|last-days-of-life|non-cancer-palliative|end-of-life-ethics|advance-care-planning|death-certification)((?:-walkthrough)?\.html)/g;
+function moveIds(){try{const raw=LS.getItem("cgn-v1");if(raw&&MOVED_EOL.test(raw)){MOVED_EOL.lastIndex=0;const d=JSON.parse(raw),q={};let ch=false;
+  for(const k in (d.q||{})){const nk=k.replace(MOVED_EOL,"/endoflife/$1$2");MOVED_EOL.lastIndex=0;if(nk!==k){ch=true;const a=q[nk]||d.q[nk];q[nk]=!a||((d.q[k].n||0)>(a.n||0))?d.q[k]:a}else if(!q[k])q[k]=d.q[k]}
+  (d.log||[]).forEach(x=>{if(x&&x.id&&MOVED_EOL.test(x.id)){MOVED_EOL.lastIndex=0;x.id=x.id.replace(MOVED_EOL,"/endoflife/$1$2");ch=true}MOVED_EOL.lastIndex=0});
+  if(ch){d.q=q;LS.setItem("cgn-v1",JSON.stringify(d))}}
+ MOVED_EOL.lastIndex=0;const f=LS.getItem("rtg-full");if(f&&MOVED_EOL.test(f)){MOVED_EOL.lastIndex=0;const P=JSON.parse(f);for(const k in P){const nk=k.replace(MOVED_EOL,"/endoflife/$1$2");MOVED_EOL.lastIndex=0;if(nk!==k){P[nk]=P[nk]||P[k];delete P[k]}}LS.setItem("rtg-full",JSON.stringify(P))}
+ MOVED_EOL.lastIndex=0;for(let i=LS.length-1;i>=0;i--){const k=LS.key(i);if(k&&/^rtg-(think|tick):/.test(k)&&MOVED_EOL.test(k)){MOVED_EOL.lastIndex=0;const nk=k.replace(MOVED_EOL,"/endoflife/$1$2");if(LS.getItem(nk)==null)LS.setItem(nk,LS.getItem(k));LS.removeItem(k)}MOVED_EOL.lastIndex=0}}catch(e){}}
+moveIds();
 (function(){try{const raw=LS.getItem("cgn-v1");if(!raw)return;const d=JSON.parse(raw),m=migrateV1(d);if(m!==d){internal=true;origSet.call(LS,"cgn-v1",JSON.stringify(m));internal=false;touch("cgn-v1")}}catch(e){}})();
 const MERGE={
  "cgn-v1":(a,b)=>{a=migrateV1(a);b=migrateV1(b);const q={...(a.q||{})};for(const k in (b.q||{}))q[k]=pickN(q[k],b.q[k]);
@@ -74,7 +84,7 @@ function combine(remote){const loc=snapshot(),r=(remote&&remote.keys)?remote:{ke
  KEYS.forEach(k=>{const v=mergeKey(k,loc.keys[k],r.keys[k],loc.meta[k],(r.meta||{})[k]);if(v!=null)out.keys[k]=v;
   out.meta[k]=Math.max(loc.meta[k]||0,(r.meta||{})[k]||0);if(v!=null&&v!==loc.keys[k])localChanged=true});
  return {merged:out,localChanged}}
-function writeLocal(m){internal=true;try{KEYS.forEach(k=>{if(m.keys[k]!=null&&LS.getItem(k)!==m.keys[k])origSet.call(LS,k,m.keys[k])});origSet.call(LS,META,JSON.stringify(m.meta))}catch(e){}internal=false}
+function writeLocal(m){internal=true;try{KEYS.forEach(k=>{if(m.keys[k]!=null&&LS.getItem(k)!==m.keys[k])origSet.call(LS,k,m.keys[k])});origSet.call(LS,META,JSON.stringify(m.meta))}catch(e){}internal=false;moveIds()}
 const same=(a,b)=>KEYS.every(k=>((a&&a.keys&&a.keys[k])||null)===((b&&b.keys&&b.keys[k])||null));
 
 async function call(action,extra,keepalive){const r=await fetch(ep(),{method:"POST",keepalive:!!keepalive,headers:{"Content-Type":"application/json","X-SCA-Pass":pass()},body:JSON.stringify({action,...extra})});

@@ -12,7 +12,7 @@ const FROM=3,TO=26;
 const PIN={"/cardiology/fitness-to-drive.html":3,"/consulting/communicating-risk.html":3,"/prescribing/safe-prescribing-controlled-drugs.html":3,
  "/admin/consent-capacity.html":4,"/admin/confidentiality-disclosure.html":4,"/children/young-people.html":4,
  "/admin/safeguarding.html":10,"/older/adult-safeguarding.html":10,"/admin/mental-health-act.html":11,
- "/older/capacity-lpa-dols.html":12,"/older/death-certification.html":12,"/admin/notifiable-infection-occupational.html":17};
+ "/older/capacity-lpa-dols.html":12,"/endoflife/death-certification.html":12,"/admin/notifiable-infection-occupational.html":17};
 let cache=null;
 function build(){
  if(cache)return cache;
