@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mental Health Act and crisis care · Mental Health · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Mental Health</a></nav>
+<h1>The Mental Health Act and crisis care</h1>
+<p class="sub">Topic 12 of Core Mental Health for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- The Mental Health Act and crisis care data ---------- */
+const QS=[["A 25-year-old man with no psychiatric history has become paranoid and threatening over 2 weeks. He refuses admission. The diagnosis is unclear. Which section is most appropriate?", ["Section 2", "Section 3", "Section 4", "Section 5(2)", "Section 136"], 0, "Section 2. First presentation needing assessment in hospital: section 2, up to 28 days."], ["A woman with known schizophrenia stopped her depot and has relapsed with the same features as before. She refuses admission. Which section is most appropriate?", ["Section 2", "Section 3", "Section 4", "Section 135", "Community treatment order"], 1, "Section 3. Known diagnosis with an established treatment plan: section 3 (treatment, up to 6 months)."], ["Police find a distressed man threatening to jump from a bridge. Which power allows them to take him to a place of safety?", ["Section 2", "Section 4", "Section 5(4)", "Section 135", "Section 136"], 4, "Section 136. Section 136 allows police to remove a person from a public place to a place of safety for up to 24 hours."], ["How long does a section 2 last?", ["72 hours", "14 days", "28 days", "3 months", "6 months"], 2, "28 days. Section 2 lasts up to 28 days and cannot be renewed; section 3 can follow if needed."], ["Who must make the medical recommendations for a section 3?", ["Any two doctors", "Two doctors, one section 12 approved, plus an AMHP application", "One psychiatrist only", "A consultant and a nurse", "The GP alone"], 1, "Two doctors, one section 12 approved, plus an AMHP application. Two medical recommendations (one from a section 12 approved doctor) and an application from an AMHP (or nearest relative)."], ["A 78-year-old woman with delirium from pneumonia refuses antibiotics and lacks capacity. What legal framework applies?", ["Mental Health Act section 2", "Mental Health Act section 3", "Mental Capacity Act: best interests", "Section 136", "Section 5(2)"], 2, "Mental Capacity Act: best interests. Treating a physical illness in someone lacking capacity is done under the MCA in their best interests, not the MHA."], ["An informal psychiatric inpatient insists on leaving. The doctor in charge is concerned for his safety. Which power applies while an assessment is arranged?", ["Section 4", "Section 5(2)", "Section 17", "Section 135", "Section 136"], 1, "Section 5(2). Section 5(2) allows the doctor in charge to hold an informal inpatient for up to 72 hours."], ["A man detained under section 3 has received medication for 3 months and now refuses it. What is required to continue treatment without consent?", ["Nothing further", "Nearest relative's consent", "A second opinion appointed doctor (SOAD) certificate", "Court order", "A new section 2"], 2, "A second opinion appointed doctor (SOAD) certificate. Section 58: after 3 months, medication requires consent or a SOAD certificate."], ["Which service must be provided free after discharge from a section 3?", ["Section 17 leave", "Section 117 aftercare", "Section 135", "Section 5(4)", "Guardianship"], 1, "Section 117 aftercare. Section 117 places a duty on health and social services to provide free aftercare."], ["A crisis team is concerned about a woman with psychosis who will not open her door. They need to enter to assess her. What is needed?", ["Section 136", "A warrant under section 135(1)", "Section 4", "Police can enter without any power", "MCA best interests"], 1, "A warrant under section 135(1). Section 135(1): a magistrate's warrant authorises police (with an AMHP and doctor) to enter private premises and remove the person to a place of safety."]];
+const SRT11=[["Using section 136 for someone in their own home (that's 135 with a warrant)", "Trap", "An exam trap"], ["Section 2: First presentation needing assessment in hospital: section 2, up to 28 days.", "Correct", ""], ["Using the Mental Health Act to treat an unrelated physical illness", "Trap", "An exam trap"], ["Section 3: Known diagnosis with an established treatment plan: section 3 (treatment, up to 6 months).", "Correct", ""], ["Thinking a patient with capacity cannot be detained", "Trap", "An exam trap"], ["Section 136: Section 136 allows police to remove a person from a public place to a place of safety for up to 24 hours.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 12",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">12<\/div><div><b style=\"font-size:20px\">The Mental Health Act and crisis care<\/b><p>Sections 2, 3, 4, 5, 135, 136, CTOs, capacity<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>which section<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>who is needed<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>police powers<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>Mental Health Act and the Mental Capacity Act<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 12: The Mental Health Act and crisis care."], [1, "which section."], [2, "who is needed."], [3, "police powers."], [4, "Mental Health Act and the Mental Capacity Act."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>When to think Mental Health Act<\/h3><ul class=\"b\"><li>A <b>mental disorder<\/b> of a nature or degree warranting hospital assessment or treatment<\/li><li>Detention needed for the person's <b>health or safety<\/b> or <b>protection of others<\/b><\/li><li>The person <b>refuses<\/b> or cannot agree to informal admission<\/li><li>Applies <b>regardless of capacity<\/b>: someone with capacity can be detained for mental disorder<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>When it does not apply<\/h3><ul class=\"b\"><li>Treatment of a <b>physical<\/b> illness unrelated to the mental disorder (use the MCA if capacity is lacking)<\/li><li><b>Dependence on alcohol or drugs alone<\/b> is not a mental disorder under the Act<\/li><li>Learning disability alone only if associated with <b>abnormally aggressive or seriously irresponsible conduct<\/b> (and, under the 2025 Act, not for section 3)<\/li><li>Informal patients can leave (subject to section 5 holding powers)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">The <b>Mental Capacity Act<\/b> covers decisions for people who lack capacity (best interests, least restrictive). The <b>Mental Health Act<\/b> covers assessment and treatment of mental disorder, with or without capacity. A delirious patient refusing antibiotics: MCA. A capacitous patient with mania refusing admission: MHA.<\/div>",b:[[1, "When to think Mental Health Act. A &lt;b&gt;mental disorder&lt;/b&gt; of a nature or degree warranting hospital assessment or treatment. Detention needed for the person's &lt;b&gt;health or safety&lt;/b&gt; or &lt;b&gt;protection of others&lt;/b&gt;. The person &lt;b&gt;refuses&lt;/b&gt; or cannot agree to informal admission. Applies &lt;b&gt;regardless of capacity&lt;/b&gt;: someone with capacity can be detained for mental disorder."], [2, "When it does not apply. Treatment of a &lt;b&gt;physical&lt;/b&gt; illness unrelated to the mental disorder (use the MCA if capacity is lacking). &lt;b&gt;Dependence on alcohol or drugs alone&lt;/b&gt; is not a mental disorder under the Act. Learning disability alone only if associated with &lt;b&gt;abnormally aggressive or seriously irresponsible conduct&lt;/b&gt; (and, under the 2025 Act, not for section 3). Informal patients can leave (subject to section 5 holding powers)."], [3, "The Mental Capacity Act covers decisions for people who lack capacity (best interests, least restrictive). The Mental Health Act covers assessment and treatment of mental disorder, with or without capacity. A delirious patient refusing antibiotics: MCA. A capacitous patient with mania refusing admission: MHA."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Section 2<\/h3><ul class=\"b\"><li><b>Admission for assessment<\/b> (and treatment)<\/li><li>Up to <b style=\"color:var(--red)\">28 days<\/b>, not renewable<\/li><li><b>AMHP<\/b> (or nearest relative) + <b>two doctors<\/b> (one <b>section 12 approved<\/b>, one ideally knowing the patient, e.g. the GP)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Section 3<\/h3><ul class=\"b\"><li><b>Admission for treatment<\/b><\/li><li>Up to <b style=\"color:var(--red)\">6 months<\/b>, renewable (6 months, then yearly)<\/li><li>AMHP + two doctors; appropriate treatment must be available<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Section 4<\/h3><ul class=\"b\"><li><b>Emergency<\/b> admission for assessment when waiting for a second doctor would cause undesirable delay<\/li><li><b style=\"color:var(--red)\">72 hours<\/b><\/li><li>AMHP + <b>one doctor<\/b>; usually converted to section 2<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Section 5(2)<\/h3><ul class=\"b\"><li>Doctor's <b>holding power<\/b> for an informal <b>inpatient<\/b><\/li><li>72 hours<\/li><li>Doctor in charge (or nominated deputy)<\/li><\/ul><\/div><\/div>",b:[[1, "Section 2. &lt;b&gt;Admission for assessment&lt;/b&gt; (and treatment). Up to &lt;b style=\"color:var(--red)\"&gt;28 days&lt;/b&gt;, not renewable. &lt;b&gt;AMHP&lt;/b&gt; (or nearest relative) + &lt;b&gt;two doctors&lt;/b&gt; (one &lt;b&gt;section 12 approved&lt;/b&gt;, one ideally knowing the patient, e.g. the GP)."], [2, "Section 3. &lt;b&gt;Admission for treatment&lt;/b&gt;. Up to &lt;b style=\"color:var(--red)\"&gt;6 months&lt;/b&gt;, renewable (6 months, then yearly). AMHP + two doctors; appropriate treatment must be available."], [3, "Section 4. &lt;b&gt;Emergency&lt;/b&gt; admission for assessment when waiting for a second doctor would cause undesirable delay. &lt;b style=\"color:var(--red)\"&gt;72 hours&lt;/b&gt;. AMHP + &lt;b&gt;one doctor&lt;/b&gt;; usually converted to section 2."], [4, "Section 5(2). Doctor's &lt;b&gt;holding power&lt;/b&gt; for an informal &lt;b&gt;inpatient&lt;/b&gt;. 72 hours. Doctor in charge (or nominated deputy)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Section 5(4)<\/h3><ul class=\"b\"><li>Nurse's holding power for an informal inpatient<\/li><li>6 hours<\/li><li>Registered mental health or LD nurse<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Section 135(1)<\/h3><ul class=\"b\"><li>Enter <b>private premises<\/b> with a <b>magistrate's warrant<\/b> and remove to a place of safety<\/li><li>Up to 24 hours (+12)<\/li><li>AMHP applies; police execute<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Section 136<\/h3><ul class=\"b\"><li>Police remove a person from a <b>public place<\/b> (anywhere but a home) to a place of safety<\/li><li>Up to <b style=\"color:var(--red)\">24 hours<\/b> (+12)<\/li><li>Police officer, after consulting a health professional where practicable<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Place of safety<\/h3><ul class=\"b\"><li>Usually a <b>health-based place of safety<\/b> (136 suite) or A&amp;E<\/li><li><b>Police cells<\/b> cannot be used for under 18s; adults only in exceptional circumstances (removed entirely under the 2025 Act)<\/li><\/ul><\/div><\/div>",b:[[1, "Section 5(4). Nurse's holding power for an informal inpatient. 6 hours. Registered mental health or LD nurse."], [2, "Section 135(1). Enter &lt;b&gt;private premises&lt;/b&gt; with a &lt;b&gt;magistrate's warrant&lt;/b&gt; and remove to a place of safety. Up to 24 hours (+12). AMHP applies; police execute."], [3, "Section 136. Police remove a person from a &lt;b&gt;public place&lt;/b&gt; (anywhere but a home) to a place of safety. Up to &lt;b style=\"color:var(--red)\"&gt;24 hours&lt;/b&gt; (+12). Police officer, after consulting a health professional where practicable."], [4, "Place of safety. Usually a &lt;b&gt;health-based place of safety&lt;/b&gt; (136 suite) or A&amp;E. &lt;b&gt;Police cells&lt;/b&gt; cannot be used for under 18s; adults only in exceptional circumstances (removed entirely under the 2025 Act)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Safeguards<\/h3><ul class=\"b\"><li>Right to apply to a <b>Mental Health Tribunal<\/b> (s2 within 14 days; s3 once in each period — the 2025 Act widens these)<\/li><li><b>Independent mental health advocate<\/b>; <b>nearest relative<\/b> (to become a 'nominated person' under the 2025 Act)<\/li><li><b>Section 117 aftercare<\/b>: free aftercare after section 3 (and some forensic sections)<\/li><\/ul><\/div><\/div>",b:[[1, "Safeguards. Right to apply to a &lt;b&gt;Mental Health Tribunal&lt;/b&gt; (s2 within 14 days; s3 once in each period — the 2025 Act widens these). &lt;b&gt;Independent mental health advocate&lt;/b&gt;; &lt;b&gt;nearest relative&lt;/b&gt; (to become a 'nominated person' under the 2025 Act). &lt;b&gt;Section 117 aftercare&lt;/b&gt;: free aftercare after section 3 (and some forensic sections)."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>First presentation, diagnosis unclear, needs admission, refusing<\/h3><ul class=\"b\"><li><b>Section 2<\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Known illness, established treatment plan, relapse, refusing<\/h3><ul class=\"b\"><li><b>Section 3<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Urgent; only one doctor can attend; serious risk if delayed<\/h3><ul class=\"b\"><li><b>Section 4<\/b> (then section 2)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Informal inpatient wants to leave, doctor concerned<\/h3><ul class=\"b\"><li><b>Section 5(2)<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "First presentation, diagnosis unclear, needs admission, refusing. &lt;b&gt;Section 2&lt;/b&gt;."], [2, "Known illness, established treatment plan, relapse, refusing. &lt;b&gt;Section 3&lt;/b&gt;."], [3, "Urgent; only one doctor can attend; serious risk if delayed. &lt;b&gt;Section 4&lt;/b&gt; (then section 2)."], [4, "Informal inpatient wants to leave, doctor concerned. &lt;b&gt;Section 5(2)&lt;/b&gt;."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Person in distress in a public street, police called<\/h3><ul class=\"b\"><li><b>Section 136<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Person at home, refusing entry, AMHP concerned<\/h3><ul class=\"b\"><li><b>Section 135(1)<\/b> warrant<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Discharged patient needing supervised treatment in the community<\/h3><ul class=\"b\"><li><b>Community treatment order<\/b> (s17A) after section 3<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Lacks capacity for a medical decision, no mental disorder treatment…<\/h3><ul class=\"b\"><li><b>Mental Capacity Act<\/b>: best interests<\/li><\/ul><\/div><\/div>",b:[[1, "Person in distress in a public street, police called. &lt;b&gt;Section 136&lt;/b&gt;."], [2, "Person at home, refusing entry, AMHP concerned. &lt;b&gt;Section 135(1)&lt;/b&gt; warrant."], [3, "Discharged patient needing supervised treatment in the community. &lt;b&gt;Community treatment order&lt;/b&gt; (s17A) after section 3."], [4, "Lacks capacity for a medical decision, no mental disorder treatment…. &lt;b&gt;Mental Capacity Act&lt;/b&gt;: best interests."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The GP's role<\/h3><ul class=\"b\"><li>Often the doctor who <b>knows the patient<\/b> for the section 2/3 recommendation<\/li><li>Contact the <b>crisis team / AMHP<\/b> to request an assessment<\/li><li>Share relevant history, risks, medication<\/li><li>If imminent danger to life, call <b>999<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Managing acute disturbance in the surgery<\/h3><ul class=\"b\"><li>Your safety first: exits, alarm, don't be alone<\/li><li>De-escalation: calm, space, listen, offer choices<\/li><li>Police if violence; emergency services for acute medical causes (hypoglycaemia, delirium)<\/li><li>Rapid tranquillisation is a <b>hospital<\/b> intervention (NICE NG10)<\/li><\/ul><\/div><\/div>",b:[[1, "The GP's role. Often the doctor who &lt;b&gt;knows the patient&lt;/b&gt; for the section 2/3 recommendation. Contact the &lt;b&gt;crisis team / AMHP&lt;/b&gt; to request an assessment. Share relevant history, risks, medication. If imminent danger to life, call &lt;b&gt;999&lt;/b&gt;."], [2, "Managing acute disturbance in the surgery. Your safety first: exits, alarm, don't be alone. De-escalation: calm, space, listen, offer choices. Police if violence; emergency services for acute medical causes (hypoglycaemia, delirium). Rapid tranquillisation is a &lt;b&gt;hospital&lt;/b&gt; intervention (NICE NG10)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Section 58<\/h3><ul class=\"b\"><li>Medication for mental disorder can be given without consent for the first <b>3 months<\/b>; after that, consent or a <b>second opinion appointed doctor (SOAD)<\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Section 58A<\/h3><ul class=\"b\"><li><b>ECT<\/b> needs consent if capacitous; if lacking capacity, SOAD and no valid advance refusal (except emergency)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Section 63<\/h3><ul class=\"b\"><li>Treatment for mental disorder (not physical illness) without consent, other than s57/58 treatments<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Community treatment order (s17A)<\/h3><ul class=\"b\"><li>For patients discharged from section 3; conditions (e.g. attend for depot); <b>recall<\/b> to hospital for up to 72 hours<\/li><\/ul><\/div><\/div>",b:[[1, "Section 58. Medication for mental disorder can be given without consent for the first &lt;b&gt;3 months&lt;/b&gt;; after that, consent or a &lt;b&gt;second opinion appointed doctor (SOAD)&lt;/b&gt;."], [2, "Section 58A. &lt;b&gt;ECT&lt;/b&gt; needs consent if capacitous; if lacking capacity, SOAD and no valid advance refusal (except emergency)."], [3, "Section 63. Treatment for mental disorder (not physical illness) without consent, other than s57/58 treatments."], [4, "Community treatment order (s17A). For patients discharged from section 3; conditions (e.g. attend for depot); &lt;b&gt;recall&lt;/b&gt; to hospital for up to 72 hours."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Section 17 leave<\/h3><ul class=\"b\"><li>Authorised leave for detained patients<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Section 117 aftercare<\/h3><ul class=\"b\"><li>Health and social services must provide free aftercare after section 3<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Mental Health Act 2025: what's changing<\/h3><ul class=\"b\"><li>Royal Assent <b>18 December 2025<\/b>; provisions brought in <b>over several years<\/b><\/li><li>Detention requires that <b>serious harm may be caused<\/b> to the patient or others<\/li><li>Autism and learning disability <b>alone<\/b> no longer grounds for section 3<\/li><li><b>Nominated person<\/b> replaces nearest relative; statutory care and treatment plans<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Capacity reminders (MCA)<\/h3><ul class=\"b\"><li>Presume capacity; decision-specific; support the person to decide<\/li><li>Unable to <b>understand, retain, use/weigh, or communicate<\/b><\/li><li>Best interests; least restrictive option<\/li><li>Advance decisions to refuse treatment must be valid and applicable<\/li><\/ul><\/div><\/div>",b:[[1, "Section 17 leave. Authorised leave for detained patients."], [2, "Section 117 aftercare. Health and social services must provide free aftercare after section 3."], [3, "Mental Health Act 2025: what's changing. Royal Assent &lt;b&gt;18 December 2025&lt;/b&gt;; provisions brought in &lt;b&gt;over several years&lt;/b&gt;. Detention requires that &lt;b&gt;serious harm may be caused&lt;/b&gt; to the patient or others. Autism and learning disability &lt;b&gt;alone&lt;/b&gt; no longer grounds for section 3. &lt;b&gt;Nominated person&lt;/b&gt; replaces nearest relative; statutory care and treatment plans."], [4, "Capacity reminders (MCA). Presume capacity; decision-specific; support the person to decide. Unable to &lt;b&gt;understand, retain, use/weigh, or communicate&lt;/b&gt;. Best interests; least restrictive option. Advance decisions to refuse treatment must be valid and applicable."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Using section 136 for someone in their own home (that&#x27;s 135 with a warrant)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Section 2: First presentation needing assessment in hospital: section 2, up to 28 days.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Using the Mental Health Act to treat an unrelated physical illness<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Section 3: Known diagnosis with an established treatment plan: section 3 (treatment, up to 6 months).<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Thinking a patient with capacity cannot be detained<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Section 136: Section 136 allows police to remove a person from a public place to a place of safety for up to 24 hours.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT11)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Choosing the section<\/b>Section 2 vs 3 vs 4 vs 5(2) and their durations<\/div><div class=\"num r\" data-i=\"2\"><b>Police powers<\/b>136 public place; 135 private premises with a warrant<\/div><div class=\"num r\" data-i=\"3\"><b>Who and what<\/b>AMHP + two doctors (one s12); SOAD after 3 months; s117<\/div><div class=\"num r\" data-i=\"4\"><b>MHA versus MCA<\/b>Physical illness without capacity is MCA<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>The Mental Capacity Act covers decisions for people who lack capacity (best interests, least restrictive). The Mental Health Act covers…<\/div><\/div>",b:[[1, "Choosing the section: Section 2 vs 3 vs 4 vs 5(2) and their durations."], [2, "Police powers: 136 public place; 135 private premises with a warrant."], [3, "Who and what: AMHP + two doctors (one s12); SOAD after 3 months; s117."], [4, "MHA versus MCA: Physical illness without capacity is MCA."], [5, "The Mental Capacity Act covers decisions for people who lack capacity (best interests, least restrictive). The Mental Health Act covers assessment and treatment of mental disorder, with or without capacity. A delirious patient refusing antibiotics: MCA. A capacitous patient with mania refusing…"]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The acute abdomen · Urgent and Unscheduled Care · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Urgent and Unscheduled Care</a></nav>
+<h1>The acute abdomen</h1>
+<p class="sub">Topic 6 of Core Urgent and Unscheduled Care for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- The acute abdomen data ---------- */
+const QS=[["A 72-year-old male smoker has sudden severe back pain and is pale and sweaty. BP 88/54. What is the most likely diagnosis and action?", ["Renal colic; NSAID", "Ruptured AAA; 999", "Mechanical back pain; analgesia", "Pancreatitis; same-day bloods", "MI; aspirin"], 1, "Ruptured AAA; 999. Back pain with shock in an older male smoker: ruptured AAA until proven otherwise."], ["A 26-year-old woman has left iliac fossa pain and light vaginal bleeding. Her period is 3 weeks late. Pregnancy test is positive. She is stable. What is the most appropriate action?", ["Repeat test in 1 week", "Immediate referral to the early pregnancy assessment unit / ED", "Routine ultrasound", "Antibiotics for PID", "Reassure: threatened miscarriage"], 1, "Immediate referral to the early pregnancy assessment unit / ED. Positive pregnancy test with pain: possible ectopic, refer immediately."], ["A 15-year-old boy has had sudden severe left testicular pain for 2 hours. The testis is high-riding. What is the most appropriate action?", ["Urgent ultrasound", "Immediate referral to urology", "Antibiotics for epididymitis", "Analgesia and review tomorrow", "Urine dip and review"], 1, "Immediate referral to urology. Suspected torsion: immediate surgical referral; don't delay for imaging."], ["A 40-year-old has severe right loin-to-groin pain and haematuria. Observations normal, afebrile, eGFR normal. What is the first-line analgesia?", ["Hyoscine butylbromide", "NSAID (e.g. diclofenac)", "Codeine alone", "Paracetamol alone", "Morphine first line"], 1, "NSAID (e.g. diclofenac). NICE NG118: NSAID is first line for renal colic."], ["A 65-year-old has left iliac fossa pain, temperature 37.6°C and mild tenderness. She is systemically well and eating. What is appropriate?", ["Co-amoxiclav 7 days", "Consider no antibiotic, analgesia and safety-net", "Same-day admission", "Metronidazole only", "CT colonography"], 1, "Consider no antibiotic, analgesia and safety-net. NG147: in systemically well people with uncomplicated diverticulitis, consider no antibiotic."], ["An 80-year-old with AF has severe abdominal pain, but the abdomen is soft and minimally tender. What should be suspected?", ["Constipation", "Mesenteric ischaemia", "Gastritis", "Biliary colic", "IBS"], 1, "Mesenteric ischaemia. Pain out of proportion to signs in someone with AF: acute mesenteric ischaemia: 999."], ["A woman has fever, jaundice and RUQ pain. What is the diagnosis?", ["Biliary colic", "Ascending cholangitis", "Acute hepatitis", "Cholecystitis", "Pancreatitis"], 1, "Ascending cholangitis. Charcot's triad: fever, jaundice and RUQ pain."], ["A man's AAA screening scan shows a 5.7 cm aneurysm. What is the referral?", ["Annual scan", "3-monthly scan", "Vascular referral within 2 weeks", "No action", "Routine vascular referral"], 2, "Vascular referral within 2 weeks. 5.5 cm or more: refer to a vascular service (seen within 2 weeks)."], ["A 30-year-old woman with known kidney stones has loin pain and a temperature of 38.9°C. What is the most appropriate action?", ["NSAID and review", "Oral antibiotics at home", "Same-day hospital referral", "Routine urology", "Tamsulosin"], 2, "Same-day hospital referral. Renal colic with fever/sepsis (possible obstructed infected kidney) needs same-day referral."], ["Which history is most suggestive of bowel obstruction?", ["Diarrhoea and fever", "Colicky pain, vomiting, distension and no flatus", "Epigastric pain after meals", "RIF pain with anorexia", "Rectal bleeding alone"], 1, "Colicky pain, vomiting, distension and no flatus. Colicky pain, vomiting, distension and absolute constipation suggest obstruction."]];
+const SRT9=[["Diagnosing renal colic in a 70-year-old man with loin pain without considering AAA", "Trap", "An exam trap"], ["Ruptured AAA; 999: Back pain with shock in an older male smoker: ruptured AAA until proven otherwise.", "Correct", ""], ["Arranging an ultrasound before referring suspected testicular torsion", "Trap", "An exam trap"], ["Immediate referral to the early pregnancy assessment unit / ED: Positive pregnancy test with pain: possible ectopic,…", "Correct", ""], ["Forgetting the pregnancy test in a woman with RIF pain and diarrhoea", "Trap", "An exam trap"], ["Immediate referral to urology: Suspected torsion: immediate surgical referral; don't delay for imaging.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 06",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">6<\/div><div><b style=\"font-size:20px\">The acute abdomen<\/b><p>AAA, ectopic, appendicitis, obstruction, colic, torsion<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>do-not-miss<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>ruptured AAA<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>ectopic pregnancy<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>pregnancy test<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>testicular torsion<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 6: The acute abdomen."], [1, "do-not-miss."], [2, "ruptured AAA."], [3, "ectopic pregnancy."], [4, "pregnancy test."], [5, "testicular torsion."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Ruptured / symptomatic AAA<\/h3><ul class=\"b\"><li>Over 60, male, smoker; <b>abdominal or back pain<\/b>, collapse, hypotension; pulsatile mass<\/li><li><b style=\"color:var(--red)\">999<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Ectopic pregnancy<\/h3><ul class=\"b\"><li>Missed period, abdominal or pelvic pain, bleeding, <b>shoulder-tip pain<\/b>, dizziness; may be atypical (diarrhoea, urinary symptoms)<\/li><li><b>Pregnancy test<\/b>; positive + pain/tenderness → <b style=\"color:var(--red)\">immediate referral<\/b> (EPAU/ED)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Appendicitis<\/h3><ul class=\"b\"><li>Periumbilical pain moving to <b>right iliac fossa<\/b>, anorexia, low-grade fever, guarding<\/li><li>Same-day surgical assessment<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Bowel obstruction<\/h3><ul class=\"b\"><li>Colicky pain, <b>vomiting<\/b>, distension, <b>absolute constipation<\/b>; previous surgery, hernia<\/li><li>Same day / 999<\/li><\/ul><\/div><\/div>",b:[[1, "Ruptured / symptomatic AAA. Over 60, male, smoker; &lt;b&gt;abdominal or back pain&lt;/b&gt;, collapse, hypotension; pulsatile mass. &lt;b style=\"color:var(--red)\"&gt;999&lt;/b&gt;."], [2, "Ectopic pregnancy. Missed period, abdominal or pelvic pain, bleeding, &lt;b&gt;shoulder-tip pain&lt;/b&gt;, dizziness; may be atypical (diarrhoea, urinary symptoms). &lt;b&gt;Pregnancy test&lt;/b&gt;; positive + pain/tenderness → &lt;b style=\"color:var(--red)\"&gt;immediate referral&lt;/b&gt; (EPAU/ED)."], [3, "Appendicitis. Periumbilical pain moving to &lt;b&gt;right iliac fossa&lt;/b&gt;, anorexia, low-grade fever, guarding. Same-day surgical assessment."], [4, "Bowel obstruction. Colicky pain, &lt;b&gt;vomiting&lt;/b&gt;, distension, &lt;b&gt;absolute constipation&lt;/b&gt;; previous surgery, hernia. Same day / 999."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Perforation<\/h3><ul class=\"b\"><li>Sudden severe pain, <b>rigid abdomen<\/b>, shocked; NSAID/steroid use, ulcer history<\/li><li>999<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Mesenteric ischaemia<\/h3><ul class=\"b\"><li>Older, <b>AF<\/b> or vascular disease; <b style=\"color:var(--red)\">pain out of proportion to signs<\/b><\/li><li>999<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Acute pancreatitis<\/h3><ul class=\"b\"><li>Epigastric pain radiating to back, vomiting; alcohol, gallstones<\/li><li>Same day<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Testicular torsion<\/h3><ul class=\"b\"><li>Sudden severe testicular pain, adolescent, high-riding testis, absent cremasteric reflex<\/li><li><b style=\"color:var(--red)\">Immediate urology<\/b> (surgery within 6 hours)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">Every woman of reproductive age with abdominal pain gets a <b>pregnancy test<\/b>. Ectopic pregnancy can present with diarrhoea, urinary symptoms or collapse, and may be missed if you don't test.<\/div>",b:[[1, "Perforation. Sudden severe pain, &lt;b&gt;rigid abdomen&lt;/b&gt;, shocked; NSAID/steroid use, ulcer history. 999."], [2, "Mesenteric ischaemia. Older, &lt;b&gt;AF&lt;/b&gt; or vascular disease; &lt;b style=\"color:var(--red)\"&gt;pain out of proportion to signs&lt;/b&gt;. 999."], [3, "Acute pancreatitis. Epigastric pain radiating to back, vomiting; alcohol, gallstones. Same day."], [4, "Testicular torsion. Sudden severe testicular pain, adolescent, high-riding testis, absent cremasteric reflex. &lt;b style=\"color:var(--red)\"&gt;Immediate urology&lt;/b&gt; (surgery within 6 hours)."], [5, "Every woman of reproductive age with abdominal pain gets a pregnancy test. Ectopic pregnancy can present with diarrhoea, urinary symptoms or collapse, and may be missed if you don't test."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Assess<\/h3><ul class=\"b\"><li>Observations: <b>HR, BP, RR, temperature, SpO₂<\/b>; look for shock<\/li><li>Abdomen: guarding, rigidity, masses, hernial orifices, bowel sounds; <b>external genitalia<\/b> in men<\/li><li><b>Urine dip<\/b> and <b>pregnancy test<\/b><\/li><li>Bloods if not referring: FBC, CRP, U&amp;E, LFT, amylase/lipase<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Renal colic<\/h3><ul class=\"b\"><li>Severe <b>loin-to-groin<\/b> colicky pain, restless, haematuria on dip<\/li><li><b>Urgent CT KUB<\/b> (non-contrast) within 24 hours of presentation (hospital pathway)<\/li><li>Same-day referral if: <b>sepsis/fever<\/b>, <b>AKI<\/b>, anuria, solitary kidney, pain not controlled, <b>pregnant<\/b>, under 16<\/li><li>Over 60 with suspected renal colic: consider <b>AAA<\/b> first<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Diverticulitis<\/h3><ul class=\"b\"><li><b>Left iliac fossa<\/b> pain, fever, change in bowel habit, raised CRP<\/li><li>Systemically <b>well<\/b>: consider <b style=\"color:var(--red)\">no antibiotic<\/b>, paracetamol, fluids; review if worse<\/li><li>Systemically unwell, immunosuppressed or comorbid: oral <b>co-amoxiclav<\/b> 5 days<\/li><li>Refer same day: uncontrolled pain, suspected abscess/perforation, unable to manage fluids<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Biliary<\/h3><ul class=\"b\"><li><b>Biliary colic<\/b>: RUQ pain after fatty meals, settles within hours<\/li><li><b>Acute cholecystitis<\/b>: persistent RUQ pain, fever, <b>Murphy's sign<\/b> → same day<\/li><li><b>Ascending cholangitis<\/b>: fever, jaundice, RUQ pain (Charcot's triad) → 999<\/li><li>Ultrasound for gallstones<\/li><\/ul><\/div><\/div>",b:[[1, "Assess. Observations: &lt;b&gt;HR, BP, RR, temperature, SpO₂&lt;/b&gt;; look for shock. Abdomen: guarding, rigidity, masses, hernial orifices, bowel sounds; &lt;b&gt;external genitalia&lt;/b&gt; in men. &lt;b&gt;Urine dip&lt;/b&gt; and &lt;b&gt;pregnancy test&lt;/b&gt;. Bloods if not referring: FBC, CRP, U&amp;E, LFT, amylase/lipase."], [2, "Renal colic. Severe &lt;b&gt;loin-to-groin&lt;/b&gt; colicky pain, restless, haematuria on dip. &lt;b&gt;Urgent CT KUB&lt;/b&gt; (non-contrast) within 24 hours of presentation (hospital pathway). Same-day referral if: &lt;b&gt;sepsis/fever&lt;/b&gt;, &lt;b&gt;AKI&lt;/b&gt;, anuria, solitary kidney, pain not controlled, &lt;b&gt;pregnant&lt;/b&gt;, under 16. Over 60 with suspected renal colic: consider &lt;b&gt;AAA&lt;/b&gt; first."], [3, "Diverticulitis. &lt;b&gt;Left iliac fossa&lt;/b&gt; pain, fever, change in bowel habit, raised CRP. Systemically &lt;b&gt;well&lt;/b&gt;: consider &lt;b style=\"color:var(--red)\"&gt;no antibiotic&lt;/b&gt;, paracetamol, fluids; review if worse. Systemically unwell, immunosuppressed or comorbid: oral &lt;b&gt;co-amoxiclav&lt;/b&gt; 5 days. Refer same day: uncontrolled pain, suspected abscess/perforation, unable to manage fluids."], [4, "Biliary. &lt;b&gt;Biliary colic&lt;/b&gt;: RUQ pain after fatty meals, settles within hours. &lt;b&gt;Acute cholecystitis&lt;/b&gt;: persistent RUQ pain, fever, &lt;b&gt;Murphy's sign&lt;/b&gt; → same day. &lt;b&gt;Ascending cholangitis&lt;/b&gt;: fever, jaundice, RUQ pain (Charcot's triad) → 999. Ultrasound for gallstones."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Suspected ruptured AAA<\/h3><ul class=\"b\"><li>999; don't delay; permissive hypotension in transfer<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Positive pregnancy test with pain, bleeding or tenderness<\/h3><ul class=\"b\"><li>Refer <b>immediately<\/b> to the early pregnancy assessment unit or ED (999 if haemodynamically unstable)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Pregnancy of unknown location (bleeding, no pain)<\/h3><ul class=\"b\"><li>If over 6 weeks: refer to EPAU; under 6 weeks with bleeding but no pain: expectant management, repeat test in 7–10 days<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Testicular pain sudden and severe<\/h3><ul class=\"b\"><li>Immediate urology referral; <b>don't<\/b> wait for ultrasound<\/li><\/ul><\/div><\/div>",b:[[1, "Suspected ruptured AAA. 999; don't delay; permissive hypotension in transfer."], [2, "Positive pregnancy test with pain, bleeding or tenderness. Refer &lt;b&gt;immediately&lt;/b&gt; to the early pregnancy assessment unit or ED (999 if haemodynamically unstable)."], [3, "Pregnancy of unknown location (bleeding, no pain). If over 6 weeks: refer to EPAU; under 6 weeks with bleeding but no pain: expectant management, repeat test in 7–10 days."], [4, "Testicular pain sudden and severe. Immediate urology referral; &lt;b&gt;don't&lt;/b&gt; wait for ultrasound."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Renal colic, no red flags<\/h3><ul class=\"b\"><li><b>NSAID<\/b> first line; refer same day for imaging/pathway per local; safety-net<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Uncomplicated diverticulitis, systemically well<\/h3><ul class=\"b\"><li>No antibiotic, analgesia, review in 48 hours or sooner if worse<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Older people<\/h3><ul class=\"b\"><li>Fewer signs and later presentation: perforation may cause little guarding<\/li><li>Constipation and urinary retention cause pain and confusion<\/li><li>Consider AAA, mesenteric ischaemia, bowel cancer with obstruction<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Children<\/h3><ul class=\"b\"><li>Intussusception (6–18 months): colic, drawing up legs, redcurrant jelly stool<\/li><li>Appendicitis can be atypical in young children<\/li><li>Covered in the children's guide<\/li><\/ul><\/div><\/div>",b:[[1, "Renal colic, no red flags. &lt;b&gt;NSAID&lt;/b&gt; first line; refer same day for imaging/pathway per local; safety-net."], [2, "Uncomplicated diverticulitis, systemically well. No antibiotic, analgesia, review in 48 hours or sooner if worse."], [3, "Older people. Fewer signs and later presentation: perforation may cause little guarding. Constipation and urinary retention cause pain and confusion. Consider AAA, mesenteric ischaemia, bowel cancer with obstruction."], [4, "Children. Intussusception (6–18 months): colic, drawing up legs, redcurrant jelly stool. Appendicitis can be atypical in young children. Covered in the children's guide."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>NSAID (e.g. diclofenac IM/PR or oral)<\/h3><ul class=\"b\"><li><b>First line<\/b> for renal colic<\/li><li>Avoid in eGFR under 30, GI bleed history, late pregnancy<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Paracetamol IV / opioids<\/h3><ul class=\"b\"><li>If NSAID contraindicated or insufficient<\/li><li>Don't give antispasmodics for renal colic<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Co-amoxiclav 500/125 mg tds<\/h3><ul class=\"b\"><li>Diverticulitis needing antibiotic, <b>5 days<\/b><\/li><li>Penicillin allergy: cefalexin + metronidazole or trimethoprim + metronidazole<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Tamsulosin<\/h3><ul class=\"b\"><li>Medical expulsive therapy for distal ureteric stones under 10 mm (hospital/specialist)<\/li><li>Postural hypotension<\/li><\/ul><\/div><\/div>",b:[[1, "NSAID (e.g. diclofenac IM/PR or oral). &lt;b&gt;First line&lt;/b&gt; for renal colic. Avoid in eGFR under 30, GI bleed history, late pregnancy."], [2, "Paracetamol IV / opioids. If NSAID contraindicated or insufficient. Don't give antispasmodics for renal colic."], [3, "Co-amoxiclav 500/125 mg tds. Diverticulitis needing antibiotic, &lt;b&gt;5 days&lt;/b&gt;. Penicillin allergy: cefalexin + metronidazole or trimethoprim + metronidazole."], [4, "Tamsulosin. Medical expulsive therapy for distal ureteric stones under 10 mm (hospital/specialist). Postural hypotension."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Analgesia in acute abdomen<\/h3><ul class=\"b\"><li>Don't withhold: opioids don't mask peritonism meaningfully<\/li><li>Antiemetic<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>AAA screening<\/h3><ul class=\"b\"><li>Men in England offered one-off <b>ultrasound at 65<\/b><\/li><li><b>3.0–4.4 cm<\/b>: annual scan; <b>4.5–5.4 cm<\/b>: 3-monthly; <b>5.5 cm or more<\/b>: refer to vascular within 2 weeks<\/li><li>Rapid growth (over 1 cm/year) or symptoms: urgent referral<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Refer<\/h3><ul class=\"b\"><li><b>999<\/b>: ruptured AAA, perforation, mesenteric ischaemia, unstable ectopic, cholangitis with sepsis<\/li><li><b>Immediate<\/b>: ectopic suspected, torsion<\/li><li><b>Same day<\/b>: appendicitis, obstruction, cholecystitis, pancreatitis, complicated renal colic<\/li><\/ul><\/div><\/div>",b:[[1, "Analgesia in acute abdomen. Don't withhold: opioids don't mask peritonism meaningfully. Antiemetic."], [2, "AAA screening. Men in England offered one-off &lt;b&gt;ultrasound at 65&lt;/b&gt;. &lt;b&gt;3.0–4.4 cm&lt;/b&gt;: annual scan; &lt;b&gt;4.5–5.4 cm&lt;/b&gt;: 3-monthly; &lt;b&gt;5.5 cm or more&lt;/b&gt;: refer to vascular within 2 weeks. Rapid growth (over 1 cm/year) or symptoms: urgent referral."], [3, "Refer. &lt;b&gt;999&lt;/b&gt;: ruptured AAA, perforation, mesenteric ischaemia, unstable ectopic, cholangitis with sepsis. &lt;b&gt;Immediate&lt;/b&gt;: ectopic suspected, torsion. &lt;b&gt;Same day&lt;/b&gt;: appendicitis, obstruction, cholecystitis, pancreatitis, complicated renal colic."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Diagnosing renal colic in a 70-year-old man with loin pain without considering AAA<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Ruptured AAA; 999: Back pain with shock in an older male smoker: ruptured AAA until proven otherwise.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Arranging an ultrasound before referring suspected testicular torsion<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Immediate referral to the early pregnancy assessment unit / ED: Positive pregnancy test with pain: possible ectopic,…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Forgetting the pregnancy test in a woman with RIF pain and diarrhoea<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Immediate referral to urology: Suspected torsion: immediate surgical referral; don&#x27;t delay for imaging.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT9)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Do-not-miss emergencies<\/b>AAA, torsion, mesenteric ischaemia, cholangitis<\/div><div class=\"num r\" data-i=\"2\"><b>Ectopic pregnancy<\/b>Test everyone; positive + pain = immediate referral<\/div><div class=\"num r\" data-i=\"3\"><b>Renal colic<\/b>NSAID first; same-day if fever, AKI<\/div><div class=\"num r\" data-i=\"4\"><b>Diverticulitis, obstruction, screening<\/b>No antibiotic if well; AAA thresholds<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Every woman of reproductive age with abdominal pain gets a pregnancy test. Ectopic pregnancy can present with diarrhoea, urinary symptoms…<\/div><\/div>",b:[[1, "Do-not-miss emergencies: AAA, torsion, mesenteric ischaemia, cholangitis."], [2, "Ectopic pregnancy: Test everyone; positive + pain = immediate referral."], [3, "Renal colic: NSAID first; same-day if fever, AKI."], [4, "Diverticulitis, obstruction, screening: No antibiotic if well; AAA thresholds."], [5, "Every woman of reproductive age with abdominal pain gets a pregnancy test. Ectopic pregnancy can present with diarrhoea, urinary symptoms or collapse, and may be missed if you don't test."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

@@ -40,3 +40,8 @@ SCCG URLs: https://www.rcgp.org.uk/mrcgp-exams/gp-curriculum/super-condensed-gui
 - Eyes: + 07 refractive error, cornea/conjunctiva (keratoconus, pterygium), colour vision, retinitis pigmentosa, systemic disease and the eye, dual sensory loss
 - Substances: + 05 consequences, families, safeguarding, special groups (pregnancy, young people, older adults, chemsex), near-patient testing
 - Then audit pre-existing guides (cardiology, dermatology, gastro, gynae, maternity, MSK, neurology, respiratory, mental health, urgent care, children, older adults, end of life, allergy)
+
+## Round 3 (Peres, 5 Dec 22:10): still too scanty
+1. Build narrated walkthroughs (<slug>-walkthrough.html via tools/make_lesson.py) for every new-pipeline topic, auto-generated from the kit topic (tools/guide/walk.py), and link them from the lesson (pdf2lesson walk_file).
+2. Put the PDFs on the site: copy light + dark to guides/, add each to PDFS in lessons.js (file, pages) so category pages show "Open the PDF guide".
+3. Expand every guide with 1-, 2- and 3-star topics too. Infection first: dedicated topics on human and animal bites, TB (latent and active, screening, contacts), HIV (link/overlap with sexual health), Lyme disease (own topic). Then go guide by guide (mentalhealth, respiratory, urgentcare, gynaebreast, maternity, gastro, msk, neurology, endocrine, renal, sexualhealth, ent, eyes, haematology, substances, neurodev, learningdisability, genomics, longterm, oncology) adding lower-yield but examinable topics.

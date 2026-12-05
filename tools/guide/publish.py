@@ -26,4 +26,22 @@ if f'{gid}:"' not in a: a = a.replace('endoflife:"People at the End of Life"', f
 os.makedirs(gid, exist_ok=True)
 t = open("endoflife/index.html").read().replace("People at the End of Life", g.NAME).replace("endoflife", gid)
 open(f"{gid}/index.html", "w").write(t)
+
+# PDFs on the site: copy light and dark from /tmp/guides and register in PDFS
+import shutil
+src = f"/tmp/guides/{g.FILE}.pdf"
+if os.path.exists(src):
+    import pymupdf
+    pages = pymupdf.open(src).page_count
+    os.makedirs("guides", exist_ok=True)
+    for suf in ("", "_Dark"):
+        f = f"/tmp/guides/{g.FILE}{suf}.pdf"
+        if os.path.exists(f): shutil.copy(f, f"guides/{g.FILE}{suf}.pdf")
+    js = open("lessons.js").read()
+    m = re.search(r"const PDFS=\{(.*?)\};", js)
+    entries = dict(re.findall(r'(\w+):(\[[^\]]*\])', m.group(1)))
+    entries[gid] = json.dumps([g.FILE + ".pdf", pages])
+    js = js[:m.start()] + "const PDFS={" + ",".join(f"{k}:{v}" for k, v in entries.items()) + "};" + js[m.end():]
+    open("lessons.js", "w").write(js)
+    print("PDF on site:", g.FILE, pages, "pages")
 print(len(ls), "lessons published to", gid)

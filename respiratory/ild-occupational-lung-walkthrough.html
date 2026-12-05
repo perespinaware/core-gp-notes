@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interstitial, occupational lung disease and sarcoidosis · Respiratory · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Respiratory</a></nav>
+<h1>Interstitial, occupational lung disease and sarcoidosis</h1>
+<p class="sub">Topic 10 of Core Respiratory for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Interstitial, occupational lung disease and sarcoidosis data ---------- */
+const QS=[["A 68-year-old ex-smoker has 9 months of exertional breathlessness and dry cough, with bibasal fine end-inspiratory crackles and clubbing. Spirometry is restrictive. What is the most likely diagnosis?", ["COPD", "Bronchiectasis", "Idiopathic pulmonary fibrosis", "Heart failure", "Asthma"], 2, "Idiopathic pulmonary fibrosis. Fine bibasal velcro crackles, clubbing and restrictive spirometry in an older ex-smoker suggest IPF."], ["A 55-year-old on long-term amiodarone develops progressive breathlessness and fine crackles. What is the most likely cause?", ["Heart failure", "Amiodarone pulmonary toxicity", "Pneumonia", "Asthma", "PE"], 1, "Amiodarone pulmonary toxicity. Amiodarone can cause pneumonitis and pulmonary fibrosis; stop (with cardiology advice) and refer."], ["A 40-year-old car spray painter has new wheeze that improves on holiday. What is the most appropriate next step?", ["Advise him to resign", "Serial peak flow measurements at and away from work and refer to an occupational asthma specialist", "Start salbutamol only", "CT chest", "Allergy blood tests only"], 1, "Serial peak flow measurements at and away from work and refer to an occupational asthma specialist. Suspected occupational asthma (isocyanates): serial PEF and early specialist referral."], ["A farmer has recurrent fever, cough and breathlessness several hours after handling mouldy hay. What is the diagnosis?", ["Asthma", "Farmer's lung (hypersensitivity pneumonitis)", "Silicosis", "Q fever", "Psittacosis"], 1, "Farmer's lung (hypersensitivity pneumonitis). Symptoms 4–8 hours after exposure to mouldy hay: extrinsic allergic alveolitis (farmer's lung). Avoid the antigen."], ["A 28-year-old woman has painful red shins, ankle arthralgia and a fever. CXR shows bilateral hilar lymphadenopathy. What is the most appropriate management?", ["Oral prednisolone", "NSAIDs and observation", "Methotrexate", "Antituberculous therapy", "Urgent biopsy"], 1, "NSAIDs and observation. Löfgren's syndrome has an excellent prognosis; treat symptomatically with NSAIDs."], ["A stonemason who cuts engineered stone worktops has upper zone nodules and eggshell calcification of hilar nodes. Which infection is he at increased risk of?", ["Aspergillosis", "Tuberculosis", "Pneumocystis", "Legionella", "Mycoplasma"], 1, "Tuberculosis. Silicosis increases the risk of TB."], ["Which spirometry pattern suggests interstitial lung disease?", ["FEV1/FVC 0.55, FVC normal", "FEV1/FVC 0.85, FVC reduced", "FEV1/FVC 0.65 reversible", "Normal spirometry with low FeNO", "FEV1/FVC 0.6, FVC raised"], 1, "FEV1/FVC 0.85, FVC reduced. Restrictive pattern: normal or high FEV1/FVC with reduced FVC, plus reduced gas transfer."], ["A patient with sarcoidosis has a corrected calcium of 2.9 mmol/L. What is the mechanism?", ["PTH excess", "Granulomas producing activated vitamin D (calcitriol)", "Bone metastases", "PTHrP", "Thiazide use"], 1, "Granulomas producing activated vitamin D (calcitriol). Macrophages in granulomas convert vitamin D to its active form, increasing calcium absorption."], ["A woman with recurrent UTIs has taken nitrofurantoin prophylaxis for 2 years and now has a dry cough and breathlessness. What should be considered?", ["Asthma", "Nitrofurantoin-induced pulmonary fibrosis", "Heart failure", "Bronchiectasis", "Lung cancer only"], 1, "Nitrofurantoin-induced pulmonary fibrosis. Long-term nitrofurantoin can cause pulmonary fibrosis; stop and investigate."], ["A man with confirmed asbestosis asks about financial support. Which benefit is relevant?", ["Child Benefit", "Industrial Injuries Disablement Benefit", "Carer's Allowance", "Pension Credit only", "Statutory Sick Pay only"], 1, "Industrial Injuries Disablement Benefit. Asbestosis is a prescribed disease under the Industrial Injuries scheme."]];
+const SRT9=[["Treating presumed recurrent 'chest infections' in a farmer with antibiotics each time", "Trap", "An exam trap"], ["Idiopathic pulmonary fibrosis: Fine bibasal velcro crackles, clubbing and restrictive spirometry in an older ex-smoker…", "Correct", ""], ["Advising someone with suspected occupational asthma to resign before specialist assessment", "Trap", "An exam trap"], ["Amiodarone pulmonary toxicity: Amiodarone can cause pneumonitis and pulmonary fibrosis; stop (with cardiology advice)…", "Correct", ""], ["Starting steroids for Löfgren's syndrome", "Trap", "An exam trap"], ["Serial peak flow measurements at and away from work and refer to an occupational asthma specialist: Suspected…", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 10",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">10<\/div><div><b style=\"font-size:20px\">Interstitial, occupational lung disease and sarcoidosis<\/b><p>IPF, drug-induced fibrosis, occupational asthma, sarcoid<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>IPF recognition<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>drugs that cause fibrosis<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>occupational asthma<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>serial peak flows<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>exposure–disease pairs<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 10: Interstitial, occupational lung disease and sarcoidosis."], [1, "IPF recognition."], [2, "drugs that cause fibrosis."], [3, "occupational asthma."], [4, "serial peak flows."], [5, "exposure–disease pairs."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Idiopathic pulmonary fibrosis<\/h3><ul class=\"b\"><li>Usually <b>over 45–50<\/b>, more often men, ex-smokers<\/li><li>Progressive <b>exertional breathlessness<\/b> and <b>dry cough<\/b> for months<\/li><li><b>Bibasal fine end-inspiratory ('velcro') crackles<\/b>; <b>finger clubbing<\/b> in many<\/li><li>Median survival about <b>3–5 years<\/b> from diagnosis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Other interstitial disease<\/h3><ul class=\"b\"><li><b>Connective tissue disease<\/b> (RA, systemic sclerosis, myositis)<\/li><li><b>Drug-induced<\/b>: <b style=\"color:var(--red)\">amiodarone, methotrexate, nitrofurantoin<\/b>, bleomycin, some biologics<\/li><li><b>Hypersensitivity pneumonitis<\/b> (extrinsic allergic alveolitis): antigen exposure<\/li><li><b>Pneumoconioses<\/b>: asbestosis, silicosis, coal worker's<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Mouldy hay, straw (farmers)<\/h3><ul class=\"b\"><li><b>Farmer's lung<\/b> (hypersensitivity pneumonitis)<\/li><li>Fever, breathlessness 4–8 hours after exposure; upper/mid zone<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Birds (pigeons, budgies)<\/h3><ul class=\"b\"><li><b>Bird fancier's lung<\/b><\/li><li>As above; avian precipitins<\/li><\/ul><\/div><\/div>",b:[[1, "Idiopathic pulmonary fibrosis. Usually &lt;b&gt;over 45–50&lt;/b&gt;, more often men, ex-smokers. Progressive &lt;b&gt;exertional breathlessness&lt;/b&gt; and &lt;b&gt;dry cough&lt;/b&gt; for months. &lt;b&gt;Bibasal fine end-inspiratory ('velcro') crackles&lt;/b&gt;; &lt;b&gt;finger clubbing&lt;/b&gt; in many. Median survival about &lt;b&gt;3–5 years&lt;/b&gt; from diagnosis."], [2, "Other interstitial disease. &lt;b&gt;Connective tissue disease&lt;/b&gt; (RA, systemic sclerosis, myositis). &lt;b&gt;Drug-induced&lt;/b&gt;: &lt;b style=\"color:var(--red)\"&gt;amiodarone, methotrexate, nitrofurantoin&lt;/b&gt;, bleomycin, some biologics. &lt;b&gt;Hypersensitivity pneumonitis&lt;/b&gt; (extrinsic allergic alveolitis): antigen exposure. &lt;b&gt;Pneumoconioses&lt;/b&gt;: asbestosis, silicosis, coal worker's."], [3, "Mouldy hay, straw (farmers). &lt;b&gt;Farmer's lung&lt;/b&gt; (hypersensitivity pneumonitis). Fever, breathlessness 4–8 hours after exposure; upper/mid zone."], [4, "Birds (pigeons, budgies). &lt;b&gt;Bird fancier's lung&lt;/b&gt;. As above; avian precipitins."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Silica (quarrying, stonemasons, engineered stone worktops,…<\/h3><ul class=\"b\"><li><b>Silicosis<\/b><\/li><li>Upper lobe nodules, <b>eggshell calcification<\/b> of hilar nodes, increased <b>TB<\/b> risk<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Asbestos (builders, plumbers, shipyards)<\/h3><ul class=\"b\"><li><b>Asbestosis<\/b>, plaques, mesothelioma<\/li><li>Lower zone fibrosis, long latency<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Coal dust<\/h3><ul class=\"b\"><li><b>Coal worker's pneumoconiosis<\/b><\/li><li>Upper zone nodules, progressive massive fibrosis<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Beryllium (aerospace, electronics)<\/h3><ul class=\"b\"><li><b>Berylliosis<\/b><\/li><li>Granulomas, mimics sarcoidosis<\/li><\/ul><\/div><\/div>",b:[[1, "Silica (quarrying, stonemasons, engineered stone worktops,…. &lt;b&gt;Silicosis&lt;/b&gt;. Upper lobe nodules, &lt;b&gt;eggshell calcification&lt;/b&gt; of hilar nodes, increased &lt;b&gt;TB&lt;/b&gt; risk."], [2, "Asbestos (builders, plumbers, shipyards). &lt;b&gt;Asbestosis&lt;/b&gt;, plaques, mesothelioma. Lower zone fibrosis, long latency."], [3, "Coal dust. &lt;b&gt;Coal worker's pneumoconiosis&lt;/b&gt;. Upper zone nodules, progressive massive fibrosis."], [4, "Beryllium (aerospace, electronics). &lt;b&gt;Berylliosis&lt;/b&gt;. Granulomas, mimics sarcoidosis."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Investigating suspected ILD<\/h3><ul class=\"b\"><li><b>Spirometry<\/b>: <b>restrictive<\/b> (FEV1/FVC normal or high, reduced FVC); <b>reduced TLCO<\/b> (gas transfer)<\/li><li><b>CXR<\/b>: reticular shadowing; may be normal early<\/li><li><b>HRCT<\/b>: usual interstitial pneumonia (UIP) pattern: basal, subpleural honeycombing<\/li><li>Bloods: autoimmune screen (ANA, RF, anti-CCP), CK; occupational and drug history<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Occupational asthma<\/h3><ul class=\"b\"><li>New or worsening asthma in adult working life; <b style=\"color:var(--red)\">better on days off and holidays<\/b><\/li><li>Causes: <b>isocyanates<\/b> (spray paints), <b>flour<\/b> (bakers), <b>wood dust<\/b>, latex, <b>glutaraldehyde<\/b>, solder (colophony), laboratory animals<\/li><li><b>Serial PEF<\/b>: at least <b>4 times a day for 3–4 weeks<\/b>, at and away from work<\/li><li><b style=\"color:var(--red)\">Refer to an occupational asthma specialist<\/b> early: removal from exposure gives the best outcome<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Sarcoidosis<\/h3><ul class=\"b\"><li>Multisystem <b>non-caseating granulomas<\/b>; young adults, more common in people of African-Caribbean heritage and in Scandinavia<\/li><li><b>Bilateral hilar lymphadenopathy<\/b> (often asymptomatic on CXR), cough, breathlessness<\/li><li><b>Erythema nodosum<\/b>, uveitis, lupus pernio, arthralgia<\/li><li><b>Hypercalcaemia<\/b>, raised <b>serum ACE<\/b>; renal, cardiac (heart block), neurological involvement<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Löfgren's syndrome<\/h3><ul class=\"b\"><li><b>Erythema nodosum + bilateral hilar lymphadenopathy + arthralgia (ankles) ± fever<\/b><\/li><li>Acute onset, <b style=\"color:var(--red)\">excellent prognosis<\/b>: usually resolves within 2 years<\/li><li>Treat symptoms with NSAIDs<\/li><\/ul><\/div><\/div>",b:[[1, "Investigating suspected ILD. &lt;b&gt;Spirometry&lt;/b&gt;: &lt;b&gt;restrictive&lt;/b&gt; (FEV1/FVC normal or high, reduced FVC); &lt;b&gt;reduced TLCO&lt;/b&gt; (gas transfer). &lt;b&gt;CXR&lt;/b&gt;: reticular shadowing; may be normal early. &lt;b&gt;HRCT&lt;/b&gt;: usual interstitial pneumonia (UIP) pattern: basal, subpleural honeycombing. Bloods: autoimmune screen (ANA, RF, anti-CCP), CK; occupational and drug history."], [2, "Occupational asthma. New or worsening asthma in adult working life; &lt;b style=\"color:var(--red)\"&gt;better on days off and holidays&lt;/b&gt;. Causes: &lt;b&gt;isocyanates&lt;/b&gt; (spray paints), &lt;b&gt;flour&lt;/b&gt; (bakers), &lt;b&gt;wood dust&lt;/b&gt;, latex, &lt;b&gt;glutaraldehyde&lt;/b&gt;, solder (colophony), laboratory animals. &lt;b&gt;Serial PEF&lt;/b&gt;: at least &lt;b&gt;4 times a day for 3–4 weeks&lt;/b&gt;, at and away from work. &lt;b style=\"color:var(--red)\"&gt;Refer to an occupational asthma specialist&lt;/b&gt; early: removal from exposure gives the best outcome."], [3, "Sarcoidosis. Multisystem &lt;b&gt;non-caseating granulomas&lt;/b&gt;; young adults, more common in people of African-Caribbean heritage and in Scandinavia. &lt;b&gt;Bilateral hilar lymphadenopathy&lt;/b&gt; (often asymptomatic on CXR), cough, breathlessness. &lt;b&gt;Erythema nodosum&lt;/b&gt;, uveitis, lupus pernio, arthralgia. &lt;b&gt;Hypercalcaemia&lt;/b&gt;, raised &lt;b&gt;serum ACE&lt;/b&gt;; renal, cardiac (heart block), neurological involvement."], [4, "Löfgren's syndrome. &lt;b&gt;Erythema nodosum + bilateral hilar lymphadenopathy + arthralgia (ankles) ± fever&lt;/b&gt;. Acute onset, &lt;b style=\"color:var(--red)\"&gt;excellent prognosis&lt;/b&gt;: usually resolves within 2 years. Treat symptoms with NSAIDs."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Suspected IPF / ILD<\/h3><ul class=\"b\"><li>Refer to respiratory (ILD) service; stop <b>smoking<\/b>; pulmonary rehab; vaccines<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Drug-induced fibrosis suspected<\/h3><ul class=\"b\"><li><b>Stop<\/b> the drug (with specialist advice) and refer<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Hypersensitivity pneumonitis<\/h3><ul class=\"b\"><li><b>Avoid the antigen<\/b> (most important); refer; steroids in some<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Suspected occupational asthma<\/h3><ul class=\"b\"><li>Serial PEF and <b>specialist referral<\/b>; don't advise leaving the job until assessed; employer has RIDDOR duties<\/li><\/ul><\/div><\/div>",b:[[1, "Suspected IPF / ILD. Refer to respiratory (ILD) service; stop &lt;b&gt;smoking&lt;/b&gt;; pulmonary rehab; vaccines."], [2, "Drug-induced fibrosis suspected. &lt;b&gt;Stop&lt;/b&gt; the drug (with specialist advice) and refer."], [3, "Hypersensitivity pneumonitis. &lt;b&gt;Avoid the antigen&lt;/b&gt; (most important); refer; steroids in some."], [4, "Suspected occupational asthma. Serial PEF and &lt;b&gt;specialist referral&lt;/b&gt;; don't advise leaving the job until assessed; employer has RIDDOR duties."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Sarcoidosis without organ threat<\/h3><ul class=\"b\"><li>Many resolve: observe; NSAIDs for symptoms<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Sarcoidosis with organ threat<\/h3><ul class=\"b\"><li><b>Oral corticosteroids<\/b> (specialist): parenchymal lung disease with symptoms, uveitis, hypercalcaemia, cardiac, neurological, renal<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Supportive care in fibrotic ILD<\/h3><ul class=\"b\"><li><b>Pulmonary rehabilitation<\/b>, ambulatory oxygen assessment<\/li><li>Treat cough and breathlessness (palliative input early)<\/li><li>Advance care planning; lung transplant assessment in selected people<\/li><li>Ask about GORD (often coexists)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Benefits and compensation<\/h3><ul class=\"b\"><li>Prescribed diseases (asbestosis, mesothelioma, pneumoconiosis, occupational asthma): <b>Industrial Injuries Disablement Benefit<\/b><\/li><li>Deaths from industrial disease → <b>coroner<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Sarcoidosis without organ threat. Many resolve: observe; NSAIDs for symptoms."], [2, "Sarcoidosis with organ threat. &lt;b&gt;Oral corticosteroids&lt;/b&gt; (specialist): parenchymal lung disease with symptoms, uveitis, hypercalcaemia, cardiac, neurological, renal."], [3, "Supportive care in fibrotic ILD. &lt;b&gt;Pulmonary rehabilitation&lt;/b&gt;, ambulatory oxygen assessment. Treat cough and breathlessness (palliative input early). Advance care planning; lung transplant assessment in selected people. Ask about GORD (often coexists)."], [4, "Benefits and compensation. Prescribed diseases (asbestosis, mesothelioma, pneumoconiosis, occupational asthma): &lt;b&gt;Industrial Injuries Disablement Benefit&lt;/b&gt;. Deaths from industrial disease → &lt;b&gt;coroner&lt;/b&gt;."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Pirfenidone<\/h3><ul class=\"b\"><li>IPF antifibrotic (specialist; eligibility by <b>FVC<\/b> % predicted per NICE TA)<\/li><li>Photosensitivity, rash, GI upset, raised LFTs<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Nintedanib<\/h3><ul class=\"b\"><li>IPF and other progressive fibrosing ILD (specialist)<\/li><li><b>Diarrhoea<\/b>, raised LFTs, bleeding risk<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Prednisolone<\/h3><ul class=\"b\"><li>Sarcoidosis with organ involvement; some hypersensitivity pneumonitis<\/li><li>Bone protection, glucose, BP<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Amiodarone (cause)<\/h3><ul class=\"b\"><li>Pulmonary fibrosis/pneumonitis<\/li><li>Baseline CXR and LFTs/TFTs; stop if lung toxicity<\/li><\/ul><\/div><\/div>",b:[[1, "Pirfenidone. IPF antifibrotic (specialist; eligibility by &lt;b&gt;FVC&lt;/b&gt; % predicted per NICE TA). Photosensitivity, rash, GI upset, raised LFTs."], [2, "Nintedanib. IPF and other progressive fibrosing ILD (specialist). &lt;b&gt;Diarrhoea&lt;/b&gt;, raised LFTs, bleeding risk."], [3, "Prednisolone. Sarcoidosis with organ involvement; some hypersensitivity pneumonitis. Bone protection, glucose, BP."], [4, "Amiodarone (cause). Pulmonary fibrosis/pneumonitis. Baseline CXR and LFTs/TFTs; stop if lung toxicity."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Nitrofurantoin (cause)<\/h3><ul class=\"b\"><li>Long-term use → pulmonary fibrosis<\/li><li>Avoid long-term prophylaxis without review<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Methotrexate (cause)<\/h3><ul class=\"b\"><li>Pneumonitis (acute cough, breathlessness, fever)<\/li><li>Stop and seek urgent advice<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Refer<\/h3><ul class=\"b\"><li><b>ILD service<\/b>: suspected IPF or other ILD<\/li><li><b>Occupational lung disease service<\/b>: suspected occupational asthma or pneumoconiosis<\/li><li><b>Ophthalmology<\/b> urgently for red eye/visual change in sarcoidosis (uveitis)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Remember<\/h3><ul class=\"b\"><li>IPF crackles are <b>fine and basal<\/b>; bronchiectasis crackles are <b>coarse<\/b><\/li><li>Restrictive spirometry: ILD, obesity, kyphoscoliosis, neuromuscular weakness<\/li><\/ul><\/div><\/div>",b:[[1, "Nitrofurantoin (cause). Long-term use → pulmonary fibrosis. Avoid long-term prophylaxis without review."], [2, "Methotrexate (cause). Pneumonitis (acute cough, breathlessness, fever). Stop and seek urgent advice."], [3, "Refer. &lt;b&gt;ILD service&lt;/b&gt;: suspected IPF or other ILD. &lt;b&gt;Occupational lung disease service&lt;/b&gt;: suspected occupational asthma or pneumoconiosis. &lt;b&gt;Ophthalmology&lt;/b&gt; urgently for red eye/visual change in sarcoidosis (uveitis)."], [4, "Remember. IPF crackles are &lt;b&gt;fine and basal&lt;/b&gt;; bronchiectasis crackles are &lt;b&gt;coarse&lt;/b&gt;. Restrictive spirometry: ILD, obesity, kyphoscoliosis, neuromuscular weakness."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Treating presumed recurrent &#x27;chest infections&#x27; in a farmer with antibiotics each time<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Idiopathic pulmonary fibrosis: Fine bibasal velcro crackles, clubbing and restrictive spirometry in an older ex-smoker…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Advising someone with suspected occupational asthma to resign before specialist assessment<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Amiodarone pulmonary toxicity: Amiodarone can cause pneumonitis and pulmonary fibrosis; stop (with cardiology advice)…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Starting steroids for Löfgren&#x27;s syndrome<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Serial peak flow measurements at and away from work and refer to an occupational asthma specialist: Suspected…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT9)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>ILD recognition<\/b>Crackles, clubbing, restrictive spirometry<\/div><div class=\"num r\" data-i=\"2\"><b>Drug causes<\/b>Amiodarone, nitrofurantoin, methotrexate<\/div><div class=\"num r\" data-i=\"3\"><b>Occupational disease<\/b>Occupational asthma, hypersensitivity pneumonitis, silicosis, benefits<\/div><div class=\"num r\" data-i=\"4\"><b>Sarcoidosis<\/b>Löfgren's prognosis; hypercalcaemia mechanism<\/div><\/div>",b:[[1, "ILD recognition: Crackles, clubbing, restrictive spirometry."], [2, "Drug causes: Amiodarone, nitrofurantoin, methotrexate."], [3, "Occupational disease: Occupational asthma, hypersensitivity pneumonitis, silicosis, benefits."], [4, "Sarcoidosis: Löfgren's prognosis; hypercalcaemia mechanism."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

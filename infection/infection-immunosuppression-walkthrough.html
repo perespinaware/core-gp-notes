@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infection in immunosuppression and asplenia · Infectious Diseases · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Infectious Diseases</a></nav>
+<h1>Infection in immunosuppression and asplenia</h1>
+<p class="sub">Topic 7 of Core Infectious Diseases for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Infection in immunosuppression and asplenia data ---------- */
+const QS=[["A woman had chemotherapy 9 days ago and has a temperature of 38.4°C. What is the action?", ["Oral antibiotics and review", "Immediate hospital referral (suspected neutropenic sepsis)", "FBC tomorrow", "Paracetamol", "Urine dipstick"], 1, "Immediate hospital referral (suspected neutropenic sepsis). Neutropenic sepsis: emergency IV antibiotics within 1 hour."], ["Which daily prednisolone dose for more than 1 week makes live vaccines contraindicated (adults)?", ["5 mg", "10 mg", "40 mg or more", "2.5 mg", "Any dose"], 2, "40 mg or more. Green Book: 40 mg+ for over 1 week (or 20 mg+ for over 14 days)."], ["After splenectomy, which antibiotic is typically given as prophylaxis?", ["Ciprofloxacin", "Phenoxymethylpenicillin", "Trimethoprim", "Metronidazole", "Nitrofurantoin"], 1, "Phenoxymethylpenicillin. Long-term penicillin V."], ["When should vaccines ideally be given before elective splenectomy?", ["2 weeks before", "6 months before", "On the day", "1 year after", "Not needed"], 0, "2 weeks before. At least 2 weeks before."], ["A man on azathioprine and prednisolone is exposed to chickenpox and has no immunity. What should be offered?", ["Nothing", "Post-exposure prophylaxis (antivirals or VZIG)", "Varicella vaccine", "MMR", "Antibiotics"], 1, "Post-exposure prophylaxis (antivirals or VZIG). Immunosuppressed susceptible contacts need PEP."], ["A severely immunosuppressed child is exposed to measles. What is given?", ["MMR", "Human normal immunoglobulin within 6 days", "Aciclovir", "Nothing", "Vitamin A only"], 1, "Human normal immunoglobulin within 6 days. HNIG within 6 days."], ["A patient on methotrexate has a sore throat and mouth ulcers. What is the action?", ["Antibiotics", "Urgent FBC and withhold methotrexate pending result", "Increase folic acid only", "Reassure", "Throat swab"], 1, "Urgent FBC and withhold methotrexate pending result. Possible bone marrow suppression."], ["A man with no spleen is bitten by a dog. What is important?", ["Reassure", "Antibiotics (Capnocytophaga risk) and urgent assessment if unwell", "Tetanus only", "Rabies vaccine", "Wait and see"], 1, "Antibiotics (Capnocytophaga risk) and urgent assessment if unwell. Asplenia: risk of overwhelming infection after animal bites."], ["Which shingles vaccine can be given to an immunosuppressed adult?", ["Zostavax (live)", "Shingrix (non-live)", "None", "Varivax", "MMRV"], 1, "Shingrix (non-live). Shingrix is non-live."], ["A patient on adalimumab develops pneumonia. What should happen to adalimumab?", ["Continue", "Withhold during infection and seek specialist advice", "Double dose", "Stop permanently", "Switch to methotrexate"], 1, "Withhold during infection and seek specialist advice. Hold biologics during significant infection."]];
+const SRT9=[["Arranging FBC tomorrow for a febrile patient 10 days after chemotherapy", "Trap", "An exam trap"], ["Immediate hospital referral (suspected neutropenic sepsis): Neutropenic sepsis: emergency IV antibiotics within 1 hour.", "Correct", ""], ["Giving MMR to a woman on infliximab", "Trap", "An exam trap"], ["40 mg or more: Green Book: 40 mg+ for over 1 week (or 20 mg+ for over 14 days).", "Correct", ""], ["No antibiotic prophylaxis after splenectomy", "Trap", "An exam trap"], ["Phenoxymethylpenicillin: Long-term penicillin V.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 07",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">7<\/div><div><b style=\"font-size:20px\">Infection in immunosuppression and asplenia<\/b><p>Neutropenic sepsis, asplenia care, steroids and biologics, exposures<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>neutropenic sepsis<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>immediate referral<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>asplenia<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>lifelong or long-term penicillin<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>live vaccines<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 7: Infection in immunosuppression and asplenia."], [1, "neutropenic sepsis."], [2, "immediate referral."], [3, "asplenia."], [4, "lifelong or long-term penicillin."], [5, "live vaccines."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Neutropenic sepsis<\/h3><ul class=\"b\"><li>Recent <b>chemotherapy<\/b> (especially within <b>6 weeks<\/b>), fever <b>over 38°C<\/b> or any signs of sepsis or <b>feeling unwell<\/b> (fever may be absent, e.g. on steroids)<\/li><li><b style=\"color:var(--red)\"><b>Refer immediately to hospital/acute oncology<\/b><\/b> (empirical IV antibiotics within 1 hour)<\/li><li><b>Don't wait for a FBC<\/b> or give oral antibiotics in primary care<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Who is immunosuppressed?<\/h3><ul class=\"b\"><li>Chemotherapy, haematological cancer, transplant, HIV (low CD4)<\/li><li><b>Steroids<\/b>: <b>prednisolone 40 mg+ daily for over 1 week<\/b>, or <b>20 mg+ for over 14 days<\/b> (Green Book)<\/li><li><b>DMARDs and biologics<\/b>: methotrexate, azathioprine, mycophenolate, anti-TNF, JAK inhibitors, rituximab<\/li><li><b>Asplenia/hyposplenism<\/b>: splenectomy, <b>sickle cell<\/b>, coeliac disease<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">Infections in the immunosuppressed may present <b>atypically<\/b>: low-grade or no fever, few signs. Keep a low threshold for same-day assessment.<\/div>",b:[[1, "Neutropenic sepsis. Recent &lt;b&gt;chemotherapy&lt;/b&gt; (especially within &lt;b&gt;6 weeks&lt;/b&gt;), fever &lt;b&gt;over 38°C&lt;/b&gt; or any signs of sepsis or &lt;b&gt;feeling unwell&lt;/b&gt; (fever may be absent, e.g. on steroids). &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Refer immediately to hospital/acute oncology&lt;/b&gt;&lt;/b&gt; (empirical IV antibiotics within 1 hour). &lt;b&gt;Don't wait for a FBC&lt;/b&gt; or give oral antibiotics in primary care."], [2, "Who is immunosuppressed?. Chemotherapy, haematological cancer, transplant, HIV (low CD4). &lt;b&gt;Steroids&lt;/b&gt;: &lt;b&gt;prednisolone 40 mg+ daily for over 1 week&lt;/b&gt;, or &lt;b&gt;20 mg+ for over 14 days&lt;/b&gt; (Green Book). &lt;b&gt;DMARDs and biologics&lt;/b&gt;: methotrexate, azathioprine, mycophenolate, anti-TNF, JAK inhibitors, rituximab. &lt;b&gt;Asplenia/hyposplenism&lt;/b&gt;: splenectomy, &lt;b&gt;sickle cell&lt;/b&gt;, coeliac disease."], [3, "Infections in the immunosuppressed may present atypically: low-grade or no fever, few signs. Keep a low threshold for same-day assessment."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Vaccines<\/h3><ul class=\"b\"><li>Pneumococcal (PCV then PPV23/PCV20 per schedule), MenACWY, MenB, Hib (if not complete), annual flu, COVID-19; ideally 2 weeks before elective splenectomy or 2 weeks…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Antibiotic prophylaxis<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Phenoxymethylpenicillin<\/b><\/b> (or erythromycin) <b>long-term/lifelong<\/b> for high-risk (at least first 2 years after splenectomy, children under 16, other risk factors)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Standby antibiotics<\/h3><ul class=\"b\"><li>Supply of <b>amoxicillin<\/b> (or alternative) to start at first sign of fever and seek urgent help<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Other<\/h3><ul class=\"b\"><li><b>Medical alert card/bracelet<\/b>; malaria: rigorous prophylaxis; <b>animal bites<\/b> (Capnocytophaga) → antibiotics; tick bites (babesiosis)<\/li><\/ul><\/div><\/div>",b:[[1, "Vaccines. Pneumococcal (PCV then PPV23/PCV20 per schedule), MenACWY, MenB, Hib (if not complete), annual flu, COVID-19; ideally 2 weeks before elective splenectomy or 2 weeks…."], [2, "Antibiotic prophylaxis. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Phenoxymethylpenicillin&lt;/b&gt;&lt;/b&gt; (or erythromycin) &lt;b&gt;long-term/lifelong&lt;/b&gt; for high-risk (at least first 2 years after splenectomy, children under 16, other risk factors)."], [3, "Standby antibiotics. Supply of &lt;b&gt;amoxicillin&lt;/b&gt; (or alternative) to start at first sign of fever and seek urgent help."], [4, "Other. &lt;b&gt;Medical alert card/bracelet&lt;/b&gt;; malaria: rigorous prophylaxis; &lt;b&gt;animal bites&lt;/b&gt; (Capnocytophaga) → antibiotics; tick bites (babesiosis)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Overwhelming post-splenectomy infection<\/h3><ul class=\"b\"><li>Pneumococcus, meningococcus, Hib: rapid sepsis → emergency<\/li><\/ul><\/div><\/div>",b:[[1, "Overwhelming post-splenectomy infection. Pneumococcus, meningococcus, Hib: rapid sepsis → emergency."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Chickenpox or shingles contact<\/h3><ul class=\"b\"><li>Check VZV immunity (history/IgG); if susceptible: <b style=\"color:var(--red)\"><b>antivirals<\/b> (aciclovir or valaciclovir from day 7 to 14 after exposure) or <b>VZIG<\/b><\/b> per UKHSA<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Measles contact<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Human normal immunoglobulin within 6 days<\/b><\/b> (regardless of immunity status if severely immunosuppressed)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Live vaccines<\/h3><ul class=\"b\"><li>Avoid (MMR, varicella, yellow fever, BCG, LAIV, oral typhoid); use <b>non-live<\/b> alternatives (<b>Shingrix<\/b>, inactivated flu)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Household contacts<\/h3><ul class=\"b\"><li>Should be vaccinated (including MMR, flu; LAIV acceptable unless very severe immunosuppression)<\/li><\/ul><\/div><\/div>",b:[[1, "Chickenpox or shingles contact. Check VZV immunity (history/IgG); if susceptible: &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;antivirals&lt;/b&gt; (aciclovir or valaciclovir from day 7 to 14 after exposure) or &lt;b&gt;VZIG&lt;/b&gt;&lt;/b&gt; per UKHSA."], [2, "Measles contact. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Human normal immunoglobulin within 6 days&lt;/b&gt;&lt;/b&gt; (regardless of immunity status if severely immunosuppressed)."], [3, "Live vaccines. Avoid (MMR, varicella, yellow fever, BCG, LAIV, oral typhoid); use &lt;b&gt;non-live&lt;/b&gt; alternatives (&lt;b&gt;Shingrix&lt;/b&gt;, inactivated flu)."], [4, "Household contacts. Should be vaccinated (including MMR, flu; LAIV acceptable unless very severe immunosuppression)."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Infants exposed to biologics in utero<\/h3><ul class=\"b\"><li>Avoid live vaccines (BCG; rotavirus per specialist advice) until 6 months (or as advised)<\/li><\/ul><\/div><\/div>",b:[[1, "Infants exposed to biologics in utero. Avoid live vaccines (BCG; rotavirus per specialist advice) until 6 months (or as advised)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>During infection<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Withhold<\/b> methotrexate, biologics and other DMARDs during significant infection<\/b> (restart when recovered); seek specialist advice<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Sore throat, mouth ulcers, bruising<\/h3><ul class=\"b\"><li><b>Urgent FBC<\/b> (bone marrow suppression): methotrexate, azathioprine, carbimazole, sulfasalazine<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Screening before biologics<\/h3><ul class=\"b\"><li>TB (IGRA, CXR), hepatitis B/C, HIV, VZV serology; vaccinate first<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>PJP prophylaxis<\/h3><ul class=\"b\"><li>Co-trimoxazole in some (high-dose steroids with other immunosuppressants, HIV with low CD4)<\/li><\/ul><\/div><\/div>",b:[[1, "During infection. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Withhold&lt;/b&gt; methotrexate, biologics and other DMARDs during significant infection&lt;/b&gt; (restart when recovered); seek specialist advice."], [2, "Sore throat, mouth ulcers, bruising. &lt;b&gt;Urgent FBC&lt;/b&gt; (bone marrow suppression): methotrexate, azathioprine, carbimazole, sulfasalazine."], [3, "Screening before biologics. TB (IGRA, CXR), hepatitis B/C, HIV, VZV serology; vaccinate first."], [4, "PJP prophylaxis. Co-trimoxazole in some (high-dose steroids with other immunosuppressants, HIV with low CD4)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Long-term steroids<\/h3><ul class=\"b\"><li>Steroid emergency card; sick day rules (Endocrine guide)<\/li><\/ul><\/div><\/div>",b:[[1, "Long-term steroids. Steroid emergency card; sick day rules (Endocrine guide)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Arranging FBC tomorrow for a febrile patient 10 days after chemotherapy<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Immediate hospital referral (suspected neutropenic sepsis): Neutropenic sepsis: emergency IV antibiotics within 1 hour.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Giving MMR to a woman on infliximab<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>40 mg or more: Green Book: 40 mg+ for over 1 week (or 20 mg+ for over 14 days).<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>No antibiotic prophylaxis after splenectomy<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Phenoxymethylpenicillin: Long-term penicillin V.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT9)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Neutropenia and recognition<\/b>Chemotherapy fever, DMARD FBC<\/div><div class=\"num r\" data-i=\"2\"><b>Asplenia<\/b>Penicillin V, vaccines, bites<\/div><div class=\"num r\" data-i=\"3\"><b>Exposures and vaccines<\/b>Steroid thresholds, VZV, measles, Shingrix<\/div><div class=\"num r\" data-i=\"4\"><b>Biologics<\/b>Withhold during infection<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Infections in the immunosuppressed may present atypically: low-grade or no fever, few signs. Keep a low threshold for same-day assessment.<\/div><\/div>",b:[[1, "Neutropenia and recognition: Chemotherapy fever, DMARD FBC."], [2, "Asplenia: Penicillin V, vaccines, bites."], [3, "Exposures and vaccines: Steroid thresholds, VZV, measles, Shingrix."], [4, "Biologics: Withhold during infection."], [5, "Infections in the immunosuppressed may present atypically: low-grade or no fever, few signs. Keep a low threshold for same-day assessment."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

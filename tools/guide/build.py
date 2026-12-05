@@ -81,7 +81,9 @@ def build_lessons(g):
     import pdf2lesson as P
     d = os.path.join(ROOT, g.ID); os.makedirs(d, exist_ok=True)
     for i, T in enumerate(g.TOPICS):
-        h = P.build(lesson_info(i + 1, T), g.ID, g.NAME, plain(T.title), T.slug + ".html", None, g.GUIDE["full_title"].replace(" for the GP AKT", ""))
+        import walk
+        wf = walk.build_walk(g, T, i + 1)
+        h = P.build(lesson_info(i + 1, T), g.ID, g.NAME, plain(T.title), T.slug + ".html", os.path.join(ROOT, wf), g.GUIDE["full_title"].replace(" for the GP AKT", ""))
         h = h.replace('<html lang="en-GB">', '<html lang="en-GB"><!-- built by tools/guide/build.py -->', 1)
         open(os.path.join(d, T.slug + ".html"), "w").write(h)
     return [[plain(T.title), T.meta, T.slug + ".html", T.stars] for T in g.TOPICS]
