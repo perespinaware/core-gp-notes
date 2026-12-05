@@ -1,0 +1,18 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- virus particle -->
+ <circle cx="140" cy="105" r="52" stroke="#4fd1c5" stroke-width="5"/>
+ <g stroke="#4fd1c5" stroke-width="4">
+  <path d="M140 53v-22M140 157v22M88 105H66M192 105h22M103 68l-15-15M177 142l15 15M177 68l15-15M103 142l-15 15"/>
+ </g>
+ <g fill="#4fd1c5"><circle cx="140" cy="27" r="7"/><circle cx="140" cy="183" r="7"/><circle cx="62" cy="105" r="7"/><circle cx="218" cy="105" r="7"/><circle cx="85" cy="50" r="7"/><circle cx="195" cy="160" r="7"/><circle cx="195" cy="50" r="7"/><circle cx="85" cy="160" r="7"/></g>
+ <circle cx="125" cy="95" r="8" stroke="#4fd1c5" stroke-width="3"/><circle cx="156" cy="118" r="6" stroke="#4fd1c5" stroke-width="3"/>
+ <!-- thermometer -->
+ <path d="M310 40a14 14 0 0 1 28 0v92a26 26 0 1 1-28 0z" stroke="#fc8181" stroke-width="5"/>
+ <circle cx="324" cy="154" r="14" fill="#fc8181"/>
+ <path d="M324 150V70" stroke="#fc8181" stroke-width="6"/>
+ <!-- syringe -->
+ <g transform="rotate(-35 470 105)">
+  <rect x="410" y="90" width="110" height="30" rx="4" stroke="#f6e05e" stroke-width="5"/>
+  <path d="M520 105h22M542 92v26M410 105h-40M370 105h-14M430 90v12M450 90v12M470 90v12M490 90v12" stroke="#f6e05e" stroke-width="4"/>
+ </g>
+</svg>
