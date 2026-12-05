@@ -54,7 +54,7 @@ body.favs .cat li:not(.isfav){display:none}body.favs .cat:not(.hasfav){display:n
 <div class="tools"><button type="button" id="tprac">✍️ Practise mode</button><button type="button" id="tfav">★ My favourites</button><span class="note" id="favn"></span></div>
 <nav class="chips" id="chips"></nav>
 <div id="list"></div>
-<p class="note" style="margin-top:20px">Your stars and your own phrases are saved on this device.</p>
+<p class="note" style="margin-top:20px">Your stars, your own phrases and your practice notes sync privately across your devices.</p>
 </main>
 <script src="phrases.js"></script>
 <script>
@@ -62,30 +62,44 @@ const PHN={2:["Gather","1–6 min · find out what they think, fear and want"],3
 const COL={2:"#1f6fb2",3:"#7a4bc2",4:"#0b8577",5:"#c0392b",9:"#b3263a"};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let FAV=new Set(get("rtg-phr-fav",[])),MINE=get("rtg-phr-mine",{});
+/* everything personal lives in one synced store: rtg-phrasebank {fav:{text:{on,m}}, mine:{id:{c,t,m,del}}, prac:{cat:{t,m}}} */
+const PK="rtg-phrasebank";
+function store(){let d=get(PK,null);
+ if(!d){d={v:1,fav:{},mine:{},prac:{}};const now=Date.now();   // bring over anything saved before sync existed
+  get("rtg-phr-fav",[]).forEach(t=>d.fav[t]={on:1,m:now});
+  Object.entries(get("rtg-phr-mine",{})).forEach(([c,a])=>(a||[]).forEach((t,i)=>d.mine["p"+now.toString(36)+c+i]={c,t,m:now}));
+  SCA_PHRASES.forEach(c=>{const v=get("rtg-phr-prac:"+c.id,"");if(v)d.prac[c.id]={t:v,m:now}});
+  put(PK,d)}
+ d.fav=d.fav||{};d.mine=d.mine||{};d.prac=d.prac||{};return d}
+let D=store();const save=()=>put(PK,D);
+const favs=()=>new Set(Object.entries(D.fav).filter(([,v])=>v&&v.on).map(([t])=>t));
+const mineOf=c=>Object.entries(D.mine).filter(([,v])=>v&&!v.del&&v.c===c).sort((a,b)=>a[1].m-b[1].m);
+let FAV=favs();
 function draw(){let last=null,h="";
  for(const c of SCA_PHRASES){if(c.ph!==last){h+=`<h2 class="ph">${PHN[c.ph][0]}<small>${PHN[c.ph][1]}</small></h2>`;last=c.ph}
-  const lines=c.lines.map(x=>({t:x,mine:false})).concat((MINE[c.id]||[]).map(x=>({t:x,mine:true})));
+  const lines=c.lines.map(x=>({t:x,mine:false})).concat(mineOf(c.id).map(([id,v])=>({t:v.t,mine:true,id})));
   const hasfav=lines.some(l=>FAV.has(l.t));
   h+=`<section class="cat${hasfav?" hasfav":""}" id="${c.id}" style="--k:${COL[c.ph]}"><h2>${esc(c.title)}</h2><div class="sub">${esc(c.sub)}</div><div class="tip">${esc(c.tip)}</div>
-  <ol>${lines.map(l=>`<li class="${FAV.has(l.t)?"isfav":""}${l.mine?" mine":""}"><q>${esc(l.t)}</q><button type="button" class="say" data-t="${esc(l.t)}" title="Hear it" aria-label="Hear it">🔊</button><button type="button" class="fav${FAV.has(l.t)?" on":""}" data-t="${esc(l.t)}" title="Star it" aria-label="Star it">★</button>${l.mine?`<button type="button" class="del" data-c="${c.id}" data-t="${esc(l.t)}" title="Remove" aria-label="Remove">✕</button>`:""}</li>`).join("")}</ol>
+  <ol>${lines.map(l=>`<li class="${FAV.has(l.t)?"isfav":""}${l.mine?" mine":""}"><q>${esc(l.t)}</q><button type="button" class="say" data-t="${esc(l.t)}" title="Hear it" aria-label="Hear it">🔊</button><button type="button" class="fav${FAV.has(l.t)?" on":""}" data-t="${esc(l.t)}" title="Star it" aria-label="Star it">★</button>${l.mine?`<button type="button" class="del" data-id="${l.id}" title="Remove" aria-label="Remove">✕</button>`:""}</li>`).join("")}</ol>
   <div class="add"><input type="text" placeholder="Add your own way of saying it…" data-c="${c.id}" aria-label="Add your own phrase"><button type="button" data-add="${c.id}">Add</button></div>
   <div class="prac"><p class="ask">${esc(c.tip)} How would you say it?</p><textarea placeholder="Say it out loud, then write it down…" data-c="${c.id}"></textarea><div class="row"><button type="button" data-rev="${c.id}">Show model phrases</button></div></div></section>`}
  document.getElementById("list").innerHTML=h;
  document.getElementById("chips").innerHTML=SCA_PHRASES.map(c=>`<a href="#${c.id}">${esc(c.title)}</a>`).join("");
  document.getElementById("favn").textContent=FAV.size?FAV.size+" starred":"";
- document.querySelectorAll("button.fav").forEach(b=>b.onclick=()=>{const t=b.dataset.t;FAV.has(t)?FAV.delete(t):FAV.add(t);put("rtg-phr-fav",[...FAV]);draw()});
+ document.querySelectorAll("button.fav").forEach(b=>b.onclick=()=>{const t=b.dataset.t;D.fav[t]={on:FAV.has(t)?0:1,m:Date.now()};save();FAV=favs();draw()});
  document.querySelectorAll("button.say").forEach(b=>b.onclick=()=>speak(b.dataset.t.replace(/\[([^\]]+)\]/g,"$1")));
- document.querySelectorAll("button.del").forEach(b=>b.onclick=()=>{MINE[b.dataset.c]=(MINE[b.dataset.c]||[]).filter(x=>x!==b.dataset.t);put("rtg-phr-mine",MINE);draw()});
- document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const i=document.querySelector(`.add input[data-c="${b.dataset.add}"]`),v=i.value.trim();if(!v)return;(MINE[b.dataset.add]=MINE[b.dataset.add]||[]).push(v);put("rtg-phr-mine",MINE);draw();location.hash=b.dataset.add});
+ document.querySelectorAll("button.del").forEach(b=>b.onclick=()=>{const x=D.mine[b.dataset.id];if(x){D.mine[b.dataset.id]={c:x.c,t:"",del:1,m:Date.now()};save();draw()}});
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const i=document.querySelector(`.add input[data-c="${b.dataset.add}"]`),v=i.value.trim();if(!v)return;D.mine["p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)]={c:b.dataset.add,t:v,m:Date.now()};save();draw();location.hash=b.dataset.add});
  document.querySelectorAll(".add input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")document.querySelector(`[data-add="${i.dataset.c}"]`).click()});
- document.querySelectorAll(".prac textarea").forEach(t=>{const k="rtg-phr-prac:"+t.dataset.c;t.value=get(k,"")||"";t.oninput=()=>put(k,t.value)});
+ document.querySelectorAll(".prac textarea").forEach(t=>{const c=t.dataset.c;t.value=(D.prac[c]||{}).t||"";let tm;t.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{D.prac[c]={t:t.value,m:Date.now()};save()},600)}});
  document.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{const ol=document.getElementById(b.dataset.rev).querySelector("ol");ol.style.display=ol.style.display==="block"?"":"block";b.textContent=ol.style.display==="block"?"Hide model phrases":"Show model phrases"})}
 function speak(t){const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),vs=s.getVoices().filter(v=>/^en/i.test(v.lang)),name=get("rtg-voice","");
  const v=vs.find(v=>v.name===name)||vs.find(v=>/en[-_]GB/i.test(v.lang)&&/natural|premium|enhanced|siri|google uk/i.test(v.name))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs[0];if(v){u.voice=v;u.lang=v.lang}u.rate=.95;s.speak(u)}
 document.getElementById("tprac").onclick=e=>{document.body.classList.toggle("practise");e.target.classList.toggle("on")};
 document.getElementById("tfav").onclick=e=>{if(!FAV.size){alertish("Star the phrases that sound like you first.");return}document.body.classList.toggle("favs");e.target.classList.toggle("on")};
 function alertish(m){const n=document.getElementById("favn");n.textContent=m;setTimeout(()=>n.textContent=FAV.size?FAV.size+" starred":"",2500)}
+/* when another device's changes arrive, redraw (unless you're typing) */
+window.addEventListener("rtg-sync",()=>{if(document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;D=store();FAV=favs();draw()});
 draw();if(location.hash){const e=document.querySelector(location.hash);if(e)setTimeout(()=>e.scrollIntoView(),50)}
 </script>
 <script src="/time.js" defer></script>
