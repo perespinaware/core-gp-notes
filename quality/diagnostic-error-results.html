@@ -1,275 +1,40 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB"><!-- built by tools/convert-all.py -->
 <head>
 <meta charset="utf-8">
 <script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostic error, cognitive bias and test results · Quality and Safety · Road to GP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
-   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
-   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
-   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
-   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
-   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-b{font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
-h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 0 14px}
-.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
-.rail button.on{color:#fff;background:var(--c)}
-.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
-.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
-.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
-.r:not(.in){display:none}
-.r.in{animation:rin .5s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
-.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
-ul.b{list-style:none;margin:0;padding:0}
-ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
-ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
-ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-ol.dec li span{display:block}
-.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
-.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
-.title p{margin:6px 0 0;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
-.chip small{display:block;font-weight:700;margin-top:4px}
-.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
-.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
-.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
-.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
-.meter{margin:6px 0 12px}
-.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
-.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
-.track i{display:block;height:100%}
-.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
-.tw{position:relative}
-input[type=range]{width:100%;accent-color:var(--c);height:32px}
-.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
-.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
-.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
-.pill.hi{background:var(--red);color:#fff}
-.pill.pop{transform:scale(1.08)}
-.plist{display:grid;gap:8px}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
-.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
-.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
-.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
-.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
-.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
-.ladder{display:grid;gap:8px}
-.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
-.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
-.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
-.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
-.opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
-.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
-.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
-.opt:disabled{cursor:default}
-.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
-.fb.no{border-color:var(--red);background:var(--stopbg)}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.qdots{display:flex;gap:5px;flex-wrap:wrap}
-.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
-.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
-.btn.ghost{background:var(--line);color:var(--ink)}
-.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
-.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
-.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
-.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
-.ctl .grow{flex:1}
-.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
-.prog{height:5px;background:var(--line)}
-.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
-.hint{font-size:14px;color:var(--mut);margin-top:12px}
-.pulse{animation:pu 1.4s ease-in-out infinite}
-@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
-@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
-@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
-.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
-.strips{display:grid;gap:8px;margin-bottom:14px}
-.strip svg{display:block;width:100%;height:64px;border-radius:8px}
-.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
-.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
-.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
-.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
-.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
-.scorebox .res{font-size:clamp(56px,8vw,88px)}
-.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
-.sl{margin-bottom:8px}
-.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
-.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sc1 p{margin:0 0 8px;font-weight:700}
-.sbtn{display:flex;gap:6px;flex-wrap:wrap}
-.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
-.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
-.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
-.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
-@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
-.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
-.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
-.exitbar .exit{background:var(--c,#16212a);color:#fff}
-.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
-.exitbar a:hover{text-decoration:underline}
-.exitbar.now{box-shadow:none}
-</style>
+<link rel="stylesheet" href="/lesson/full.css">
 <script src="/sync.js"></script>
 </head>
-<body>
+<body class="stat">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Quality and Safety</a></nav>
-<h1>Diagnostic error, cognitive bias and test results</h1>
-<p class="sub">Topic 4 of Core Quality and Safety for General Practice, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself. <span class="yld" title="AKT relevance: 4 of 5" style="display:inline-block;margin-left:8px;font-weight:700;color:#b7791f;white-space:nowrap">AKT relevance ★★★★☆</span></p>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
-<section class="player" id="player" aria-label="Lesson player">
-<div class="prog"><span id="prog"></span></div>
-<div class="stage" id="stage" aria-live="polite"></div>
-<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
-<div class="ctl">
-<button id="prev" aria-label="Previous scene">◀</button>
-<button class="play" id="play">▶ Play</button>
-<button id="next" aria-label="Next scene">▶▶</button>
-<span class="grow"></span>
-<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
-<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
-</div>
-</section>
-<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">← Home</a> › <a href="./">Quality and Safety</a></nav>
+<header class="banner"><div class="no">04</div><div><h1>Diagnostic error, cognitive bias and test results</h1><div class="m">Croskerry, The importance of cognitive errors in diagnosis, Acad Med 2003 · Kahneman, Thinking, Fast and Slow (2011) · Singh et al., diagnostic error in primary care · GMC Good medical practice (2024) · MDO guidance on test result handling · NHS Resolution and MDO claims data <span class="yld" style="color:#ffd36b">AKT relevance ★★★★</span></div></div></header>
+<p class="sub">Everything in this topic of Core Quality and Safety, in the guide's own steps. Start with the exam radar, read each step, then test yourself.</p>
+<div class="modes"><span class="on">Full lesson</span><a href="diagnostic-error-results-walkthrough.html">Narrated walkthrough</a></div>
+<nav id="rail" aria-label="Steps"></nav>
+<div class="bar"><span id="bar"></span></div>
+<main id="stage">
+<section class="step" data-t="1 The idea"><div class="sh" id="st1" data-hs="1" data-q="1,2,3,4,5"><span class="badge">STEP 1</span><span class="t">The idea</span><span class="r">How doctors think</span></div><div class="think" data-case="In dual-process theory, what is System 1 thinking?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Dual-process theory</h4><ul class="b"><li><b>System 1</b>: fast, intuitive, pattern recognition; usually right, prone to bias</li><li><b>System 2</b>: slow, analytical, deliberate; uses more effort</li><li>Experts rely on System 1 most of the time</li><li>Switch to System 2 when things don't fit, or stakes are high</li><li>Popularised by Kahneman; applied to medicine by Croskerry</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Why diagnosis is hard in general practice</h4><ul class="b"><li>Low prevalence of serious disease</li><li>Undifferentiated, early presentations</li><li>Short consultations, little testing</li><li>Many patients with the same symptoms and mostly benign causes</li><li>Uncertainty is normal: manage it safely</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#2f66d0">Bias</th><th style="background:#2f66d0">Meaning</th><th style="background:#2f66d0">Example</th></tr></thead><tbody><tr><td class="k"><b>Anchoring</b></td><td>Sticking with the first impression</td><td>“Just a chest infection” despite new findings</td></tr><tr><td class="k"><b>Availability</b></td><td>Judging likelihood by what comes to mind easily</td><td>Recent case of meningitis makes you over-test</td></tr><tr><td class="k"><b>Premature closure</b></td><td>Stopping once a diagnosis is found</td><td>Missing a second problem</td></tr><tr><td class="k"><b>Confirmation bias</b></td><td>Seeking evidence that supports your idea</td><td>Ignoring the normal ECG that doesn't fit</td></tr><tr><td class="k"><b>Search satisficing</b></td><td>Stopping the search once one abnormality is found</td><td>Missing a second fracture</td></tr><tr><td class="k"><b>Diagnosis</b> <b>momentum</b></td><td>A label sticks as it passes between clinicians</td><td>“Anxiety” carried through notes</td></tr><tr><td class="k"><b>Framing</b></td><td>Being influenced by how the case is presented</td><td>“Frequent attender with back pain again”</td></tr></tbody></table></div></div></section><section class="step" data-t="2 The detail"><div class="sh" id="st2" data-hs="2" data-q="8,9"><span class="badge">STEP 2</span><span class="t">The detail</span><span class="r">Debiasing and safe diagnosis</span></div><div class="think" data-case="What is the most common reason for clinical negligence claims against GPs?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#0b8577">Strategy</th><th style="background:#0b8577">How it helps</th></tr></thead><tbody><tr><td class="k"><b>Diagnostic time-out</b></td><td>Pause and ask “what else could this be?”</td></tr><tr><td class="k"><b>Must-not-miss list</b></td><td>Consider serious causes for every presenting symptom (e.g. Murtagh's approach)</td></tr><tr><td class="k"><b>Red flags</b></td><td>Structured triggers for urgent action</td></tr><tr><td class="k"><b>Checklists</b></td><td>Reduce reliance on memory</td></tr><tr><td class="k"><b>Second opinion</b></td><td>Fresh eyes; discuss with colleagues</td></tr><tr><td class="k"><b>Safety netting and follow-up</b></td><td>Turns uncertainty over time into a diagnosis</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Who's at higher risk of missed diagnosis</h4><ul class="b"><li>Frequent attenders and people with known anxiety or persistent symptoms</li><li>People with learning disability or communication barriers</li><li>Language barriers without interpreters</li><li>Atypical presentations: older people, women with chest pain</li><li>Patients seen by many different clinicians</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Common missed diagnoses in GP claims</h4><ul class="b"><li><b>Cancer</b> (often colorectal, lung, breast)</li><li><b>Sepsis</b> and meningitis</li><li><b>Cauda equina</b> syndrome</li><li><b>Myocardial infarction</b> and PE</li><li><b>Ectopic pregnancy</b> and testicular torsion</li></ul></div></div></div><div class="bx st dash" style="--bs:#e2909b"><span class="lb">AKT PEARL</span><p>Most diagnostic errors aren't about rare knowledge. They come from not examining, not following up abnormal results, or not reviewing a patient who returns.</p></div></div></section><section class="step" data-t="3 In practice"><div class="sh" id="st3" data-hs="3" data-q="6,7,10"><span class="badge">STEP 3</span><span class="t">In practice</span><span class="r">Managing test results safely</span></div><div class="think" data-case="Who is primarily responsible for making sure a blood test result is reviewed and acted on?" data-q="How would you answer this? Open the step and check."></div><div class="body"><ul class="b"><li><b class="nm">1.</b> The clinician who <b>requests</b> a test is responsible for making sure the result is <b>reviewed and acted on</b></li><li><b class="nm">2.</b> Tell patients <b>how and when</b> to get results; “no news is good news” is unsafe</li><li><b class="nm">3.</b> Use a <b>tracking system</b> for urgent tests and referrals (closed loop)</li><li><b class="nm">4.</b> Cover results for absent colleagues: practice <b>buddy</b> system</li><li><b class="nm">5.</b> Document what was done and what the patient was told</li></ul><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Hospital requests and results</h4><ul class="b"><li>Hospital clinicians must tell patients their own results and act on them (NHS Standard Contract)</li><li>GPs shouldn't be asked to chase or act on tests they didn't request</li><li>If a GP does see an abnormal hospital result, act if harm could follow, and tell the requester</li><li>Clear handover in discharge letters</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Safe result-handling systems</h4><ul class="b"><li>Abnormal results flagged and reviewed daily</li><li>Patients' contact details checked</li><li>Failsafe for <b>cancer pathway</b> tests and urgent referrals</li><li>Audit lost or delayed results</li><li>Report near misses on LFPSE</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#b86e00">Scenario</th><th style="background:#b86e00">Answer</th></tr></thead><tbody><tr><td class="k"><b>Patient with a known “anxiety” label has new chest pain</b></td><td>Beware <b>framing</b> and diagnosis momentum: assess properly</td></tr><tr><td class="k"><b>First idea “gastritis”, ignoring new weight loss</b></td><td><b>Anchoring</b></td></tr><tr><td class="k"><b>Found a UTI, stopped looking; missed sepsis</b></td><td><b>Premature closure</b></td></tr><tr><td class="k"><b>You request an FBC; result abnormal while you're on leave</b></td><td>Practice <b>buddy</b> must action it</td></tr><tr><td class="k"><b>Patient told “we'll call if anything's wrong”</b></td><td>Unsafe: agree how they'll get results</td></tr><tr><td class="k"><b>Abnormal hospital-requested result arrives at the practice</b></td><td>Act if harm is likely; inform the requesting team</td></tr><tr><td class="k"><b>Recent dramatic case makes you over-refer headaches</b></td><td><b>Availability</b> bias</td></tr><tr><td class="k"><b>Diagnosis doesn't fit the findings</b></td><td>Switch to <b>System 2</b>: diagnostic time-out</td></tr></tbody></table></div></div></section><section class="step" data-t="4 Traps and AKT facts"><div class="sh" id="st4"><span class="badge">STEP 4</span><span class="t">Traps and AKT facts</span><span class="r">Where the AKT catches people</span></div><div class="think" data-q="Before you read: where the akt catches people. What do you already know?"></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Classic traps</h4><ul class="b"><li>System 1 is <b>fast</b>, System 2 is <b>slow</b></li><li>Anchoring = <b>first impression</b>; premature closure = stopping early</li><li>Availability = <b>recent or memorable</b> cases</li><li>The <b>requester</b> is responsible for results</li><li>“No news is good news” is unsafe</li><li>Missed diagnosis is the top cause of GP claims</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Words that help (SCA)</h4><ul class="b"><li>“I'm not completely sure what this is yet, so…”</li><li>“If this changes in any of these ways, contact us today”</li><li>“I'll check your result on Friday and call you”</li><li>“Let me examine you to make sure we're not missing anything”</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#7b46c7">The stem says…</th><th style="background:#7b46c7">Answer</th></tr></thead><tbody><tr><td class="k"><b>Fast, intuitive pattern recognition</b></td><td><b>System 1</b></td></tr><tr><td class="k"><b>Sticking with the first diagnosis</b></td><td><b>Anchoring</b></td></tr><tr><td class="k"><b>Judging likelihood from memorable cases</b></td><td><b>Availability</b></td></tr><tr><td class="k"><b>Label passed on through notes</b></td><td><b>Diagnosis momentum</b></td></tr><tr><td class="k"><b>Who's responsible for acting on a result?</b></td><td>The <b>requesting</b> clinician (and practice system)</td></tr><tr><td class="k"><b>Pausing to consider alternatives</b></td><td><b>Diagnostic time-out</b></td></tr><tr><td class="k"><b>Commonest reason for claims against GPs</b></td><td><b>Delayed or missed diagnosis</b></td></tr></tbody></table></div><h3 style="color:var(--s4)">Quick-recall summary</h3><div class="gr" style="--gc:minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr)"><div><div class="bx dk" style="--bf:#2f66d0"><h4>System 1 · 2</h4><p class="small">fast · slow</p></div></div><div><div class="bx dk" style="--bf:#0b8577"><h4>Biases</h4><p class="small">anchor · availability · closure</p></div></div><div><div class="bx dk" style="--bf:#b86e00"><h4>Debias</h4><p class="small">what else could it be?</p></div></div><div><div class="bx dk" style="--bf:#7b46c7"><h4>Results</h4><p class="small">requester responsible</p></div></div><div><div class="bx dk" style="--bf:#b3263a"><h4>Claims</h4><p class="small">missed diagnosis</p></div></div></div></div></section><section class="step" data-t="5 Questions"><div class="sh" id="st5"><span class="badge">STEP 5</span><span class="t">AKT Questions</span><span class="r">Choose the single best answer</span></div>
+<p>The answer and explanation appear as soon as you answer each question.</p><div id="qz"></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">All answers and explanations</summary><div class="tw" style="margin-top:8px"><table class="akey"><thead><tr><th>Q</th><th>Ans</th><th>Explanation</th></tr></thead><tbody id="akey"></tbody></table></div></details><p class="small" style="margin-top:12px">Sources: Croskerry P, The importance of cognitive errors in diagnosis and strategies to minimize them, Acad Med 2003; Kahneman D, Thinking, Fast and Slow (2011); Singh H et al., diagnostic errors in primary care; GMC, Good medical practice (2024); NHS Standard Contract (hospital responsibilities for tests and results); MDU, MPS and NHS Resolution guidance on test results and claims analyses. Check current guidance and local formularies before clinical use.</p></section><section class="step" data-t="Readiness" data-c="var(--ok)"><div class="sh"><span class="badge">READINESS</span><span class="t">Your AKT readiness</span><span class="r">Score yourself, then act on the band</span></div>
+<p class="small">Your band and the themes you missed light up once you finish the questions in Step 5.</p><div class="bands"><div data-min="9" data-max="10" style="--bc:var(--ok)"><span class="s">9-10</span><b>Exam-ready</b>You know the biases and result rules. Move on, and re-test once in 2 weeks.</div><div data-min="7" data-max="8" style="--bc:var(--blue)"><span class="s">7-8</span><b>Nearly there</b>One area is slipping. Redo the questions you missed, then re-test within a week.</div><div data-min="5" data-max="6" style="--bc:var(--s3)"><span class="s">5-6</span><b>Shaky</b>Write the bias table from memory daily for 3 days.</div><div data-min="0" data-max="4" style="--bc:var(--red)"><span class="s">0-4</span><b>Not yet</b>Work through all four steps again, starting with Step 1.</div></div>
+<h3>Which questions you missed tells you what to revisit</h3><div class="tw"><table><thead><tr><th>Theme</th><th>Questions</th><th>Go back to</th><th>If you missed these, the gap is…</th></tr></thead><tbody><tr data-q="1,2,3,4,5"><td class="k">Thinking and biases</td><td>Q1, Q2, Q3, Q4, Q5</td><td>Step 1</td><td>System 1; anchoring; availability; satisficing; momentum</td></tr><tr data-q="8,9"><td class="k">Debiasing and claims</td><td>Q8, Q9</td><td>Step 2</td><td>Missed diagnosis; time-out</td></tr><tr data-q="6,7,10"><td class="k">Test results</td><td>Q6, Q7, Q10</td><td>Step 3</td><td>Requester responsible; failsafes; hospital results</td></tr></tbody></table></div>
+<h3>Before you move on: can you state these from memory?</h3><p class="small">Tick each one you can say without looking.</p><ul class="tick" id="tick"><li>System 1 and 2</li><li>Anchoring</li><li>Availability</li><li>Premature closure</li><li>Satisficing and momentum</li><li>Debiasing strategies</li><li>High-risk patients</li><li>Common missed diagnoses</li><li>Result responsibility</li><li>Result systems</li></ul>
+<div class="pearl2"><span class="lb">EXAM PACE</span>the AKT is 160 questions in 160 minutes (since October 2025), so practise at about one minute per question.</div></section>
+</main>
+<div class="pager"><button class="btn g" id="pprev">← Back</button><button class="btn" id="pnext">Next</button></div>
 </div>
 <script>
-{
-const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
-const CH=["Intro","1 The idea","2 The detail","3 In practice","4 Traps","5 Quiz","Recap"];
-const $=id=>document.getElementById(id);
-const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
-
-/* ---------- Diagnostic error, cognitive bias and test results data ---------- */
-const QS=[["In dual-process theory, what is System 1 thinking?", ["Slow, analytical reasoning", "Fast, intuitive pattern recognition", "Thinking with a checklist", "Reasoning from first principles", "Statistical calculation"], 1, "Fast, intuitive pattern recognition. System 2 is slow and analytical."], ["A GP diagnoses gastritis and then ignores new weight loss that doesn't fit. Which bias is this?", ["Availability", "Search satisficing", "Anchoring", "Framing", "Overconfidence"], 2, "Anchoring. Sticking with the initial impression."], ["After seeing a child with meningitis last week, a GP refers every febrile child to hospital. Which bias is this?", ["Anchoring", "Confirmation bias", "Premature closure", "Availability bias", "Diagnosis momentum"], 3, "Availability bias. Recent, memorable cases distort probability estimates."], ["A doctor finds one fracture on an X-ray and stops looking, missing a second. Which bias is this?", ["Framing", "Anchoring", "Availability", "Hindsight bias", "Search satisficing"], 4, "Search satisficing. Calling off the search once something is found."], ["A patient's notes repeatedly say “health anxiety”, and new symptoms are dismissed. Which bias is this?", ["Diagnosis momentum", "Availability", "Search satisficing", "Representativeness", "Overconfidence"], 0, "Diagnosis momentum. A label gains momentum as it passes between clinicians."], ["Who is primarily responsible for making sure a blood test result is reviewed and acted on?", ["The patient", "The laboratory", "The receptionist", "The hospital consultant always", "The clinician who requested the test"], 4, "The clinician who requested the test. Requesters must make sure results are followed up; practices need robust systems."], ["A patient is told “we'll only call if there's a problem”. What's the issue?", ["Nothing: it saves time", "It breaches GDPR", "It's required by the CQC", "Results can be lost, so the patient has no failsafe", "It improves continuity"], 3, "Results can be lost, so the patient has no failsafe. Agree how and when the patient will get their result."], ["What is the most common reason for clinical negligence claims against GPs?", ["Rudeness", "Prescribing paracetamol", "Delayed or missed diagnosis", "Lost property", "Car park accidents"], 2, "Delayed or missed diagnosis. Missed or delayed diagnosis, especially cancer, is the leading cause."], ["Which strategy best reduces premature closure?", ["Seeing patients faster", "A diagnostic time-out asking “what else could this be?”", "Avoiding examination", "Relying on the first impression", "Ordering every test"], 1, "A diagnostic time-out asking “what else could this be?”. Pausing to consider alternatives counters premature closure."], ["A hospital consultant requested a scan; the abnormal report is copied to the GP. What should the GP do?", ["Act if harm could follow, and make sure the requesting team knows", "Ignore it, as it's the hospital's test", "Delete the report", "Tell the patient to wait for the hospital", "Forward it without reading"], 0, "Act if harm could follow, and make sure the requesting team knows. Hospitals should act on their own tests, but a GP who sees a serious result mustn't ignore it."]];
-const SRT2=[["Sticking with “gastritis” despite weight loss", "Anchoring", ""], ["Recent meningitis case drives referrals", "Availability", ""], ["Found a UTI, stopped looking", "Premature closure", ""], ["“Health anxiety” label carried forward", "Diagnosis momentum", ""]];
-const SRT5=[["“No news is good news” is safe", "Trap", "Unsafe"], ["System 2 is slow and analytical", "True", ""], ["Ignore abnormal hospital results", "Trap", "Act if harm likely"], ["Experts rely mostly on System 1", "True", ""]];
-
-/* ---------- shared lesson helpers ---------- */
-function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
-function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
-function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
-let TG=new Set();
-function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
-function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
-function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
-
-/* ---------- scenes ---------- */
-const S=[
-{ch:0,tag:"QUALITY 04",h:"What the exam tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">4<\/div><div><b style=\"font-size:20px\">Diagnostic error, cognitive bias and test results<\/b><p>Croskerry · Kahneman · MDO guidance<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>System 1 and 2<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span>Named <b>biases<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Debiasing<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>Test result<\/b> responsibility<\/span><\/li><\/ol>",b:[[0, "Quality and Safety topic 4: diagnostic error."], [1, "System 1 and 2."], [2, "Named biases."], [3, "Debiasing."], [4, "Test result responsibility."]]},
-{ch:1,tag:"STEP 1 · THE IDEA",h:"Name the bias",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Sticking with “gastritis” despite weight loss<\/p><div class=\"sbtn\"><button data-o=\"Anchoring\">Anchoring<\/button><button data-o=\"Availability\">Availability<\/button><button data-o=\"Premature closure\">Premature closure<\/button><button data-o=\"Diagnosis momentum\">Diagnosis momentum<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Recent meningitis case drives referrals<\/p><div class=\"sbtn\"><button data-o=\"Anchoring\">Anchoring<\/button><button data-o=\"Availability\">Availability<\/button><button data-o=\"Premature closure\">Premature closure<\/button><button data-o=\"Diagnosis momentum\">Diagnosis momentum<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Found a UTI, stopped looking<\/p><div class=\"sbtn\"><button data-o=\"Anchoring\">Anchoring<\/button><button data-o=\"Availability\">Availability<\/button><button data-o=\"Premature closure\">Premature closure<\/button><button data-o=\"Diagnosis momentum\">Diagnosis momentum<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>“Health anxiety” label carried forward<\/p><div class=\"sbtn\"><button data-o=\"Anchoring\">Anchoring<\/button><button data-o=\"Availability\">Availability<\/button><button data-o=\"Premature closure\">Premature closure<\/button><button data-o=\"Diagnosis momentum\">Diagnosis momentum<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT2)},b:[[1, "Name each, then press next."]]},
-{ch:2,tag:"STEP 2 · THE DETAIL",h:"Thinking",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>System 1<\/h3><ul class=\"b\"><li>Fast, intuitive<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>System 2<\/h3><ul class=\"b\"><li>Slow, analytical<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Time-out<\/h3><ul class=\"b\"><li>What else could it be?<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Claims<\/h3><ul class=\"b\"><li>Missed diagnosis leads<\/li><\/ul><\/div><\/div>",b:[[1, "System 1. Fast, intuitive."], [2, "System 2. Slow, analytical."], [3, "Time-out. What else could it be?."], [4, "Claims. Missed diagnosis leads."]]},
-{ch:3,tag:"STEP 3 · IN PRACTICE",h:"Test results",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Requester<\/h3><ul class=\"b\"><li>Responsible for follow-up<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Patients<\/h3><ul class=\"b\"><li>Know how to get results<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Buddy<\/h3><ul class=\"b\"><li>Covers absence<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Hospital tests<\/h3><ul class=\"b\"><li>Hospital tells patient<\/li><\/ul><\/div><\/div>",b:[[1, "Requester. Responsible for follow-up."], [2, "Patients. Know how to get results."], [3, "Buddy. Covers absence."], [4, "Hospital tests. Hospital tells patient."]]},
-{ch:4,tag:"STEP 4 · TRAPS AND AKT FACTS",h:"True, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>“No news is good news” is safe<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>System 2 is slow and analytical<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Ignore abnormal hospital results<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Experts rely mostly on System 1<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT5)},b:[[1, "True, or a trap? Then press next."]]},
-{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
-{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>System 1 · 2<\/b>fast · slow<\/div><div class=\"num r\" data-i=\"2\"><b>Biases<\/b>anchor · availability · closure<\/div><div class=\"num r\" data-i=\"3\"><b>Debias<\/b>what else could it be?<\/div><div class=\"num r\" data-i=\"4\"><b>Results<\/b>requester responsible<\/div><div class=\"num r\" data-i=\"5\"><b>Claims<\/b>missed diagnosis<\/div><\/div>",b:[[1, "fast · slow: System 1 · 2."], [2, "anchor · availability · closure: Biases."], [3, "what else could it be?: Debias."], [4, "requester responsible: Results."], [5, "missed diagnosis: Claims. That's quality and safety topic 4."]]}
-];
-let qi=0,qa=[];
-function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
- box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
- ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
- <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
- box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
- $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
- if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
-function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
- const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
- box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
- $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
-
-/* ---------- speech ---------- */
-const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
-const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
-const synth=window.speechSynthesis;let voices=[];
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
- const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
- voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
- voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
- voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
-voiceS.onchange=()=>{voiceS.dataset.touched=1};
-function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
- if(synth)synth.cancel();
- if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
- const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
- let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
- u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
-
-/* ---------- player ---------- */
-let si=0,bi=-1,playing=false,timer=null;
-$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
-$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
-function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
- stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../guides/Core_Admin_and_Management_for_the_GP_AKT.pdf" target="_blank" rel="noopener">Open the PDF guide</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
- $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
- $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
-function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
-function beat(){const s=S[si];bi++;
- if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
-  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
- const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
-function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
-function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
-function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
- if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
-playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
-$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
-speedS.onchange=()=>{};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
-render();reveal(99);
-}
+window.LESSON={"name": "Diagnostic error, cognitive bias and test results", "walk": "diagnostic-error-results-walkthrough.html", "qs": [["In dual-process theory, what is System 1 thinking?", ["Slow, analytical reasoning", "Fast, intuitive pattern recognition", "Thinking with a checklist", "Reasoning from first principles", "Statistical calculation"], 1, "Fast, intuitive pattern recognition. System 2 is slow and analytical."], ["A GP diagnoses gastritis and then ignores new weight loss that doesn't fit. Which bias is this?", ["Availability", "Search satisficing", "Anchoring", "Framing", "Overconfidence"], 2, "Anchoring. Sticking with the initial impression."], ["After seeing a child with meningitis last week, a GP refers every febrile child to hospital. Which bias is this?", ["Anchoring", "Confirmation bias", "Premature closure", "Availability bias", "Diagnosis momentum"], 3, "Availability bias. Recent, memorable cases distort probability estimates."], ["A doctor finds one fracture on an X-ray and stops looking, missing a second. Which bias is this?", ["Framing", "Anchoring", "Availability", "Hindsight bias", "Search satisficing"], 4, "Search satisficing. Calling off the search once something is found."], ["A patient's notes repeatedly say “health anxiety”, and new symptoms are dismissed. Which bias is this?", ["Diagnosis momentum", "Availability", "Search satisficing", "Representativeness", "Overconfidence"], 0, "Diagnosis momentum. A label gains momentum as it passes between clinicians."], ["Who is primarily responsible for making sure a blood test result is reviewed and acted on?", ["The patient", "The laboratory", "The receptionist", "The hospital consultant always", "The clinician who requested the test"], 4, "The clinician who requested the test. Requesters must make sure results are followed up; practices need robust systems."], ["A patient is told “we'll only call if there's a problem”. What's the issue?", ["Nothing: it saves time", "It breaches GDPR", "It's required by the CQC", "Results can be lost, so the patient has no failsafe", "It improves continuity"], 3, "Results can be lost, so the patient has no failsafe. Agree how and when the patient will get their result."], ["What is the most common reason for clinical negligence claims against GPs?", ["Rudeness", "Prescribing paracetamol", "Delayed or missed diagnosis", "Lost property", "Car park accidents"], 2, "Delayed or missed diagnosis. Missed or delayed diagnosis, especially cancer, is the leading cause."], ["Which strategy best reduces premature closure?", ["Seeing patients faster", "A diagnostic time-out asking “what else could this be?”", "Avoiding examination", "Relying on the first impression", "Ordering every test"], 1, "A diagnostic time-out asking “what else could this be?”. Pausing to consider alternatives counters premature closure."], ["A hospital consultant requested a scan; the abnormal report is copied to the GP. What should the GP do?", ["Act if harm could follow, and make sure the requesting team knows", "Ignore it, as it's the hospital's test", "Delete the report", "Tell the patient to wait for the hospital", "Forward it without reading"], 0, "Act if harm could follow, and make sure the requesting team knows. Hospitals should act on their own tests, but a GP who sees a serious result mustn't ignore it."]], "bands": [[9, "Exam-ready", "You know the biases and result rules. Move on, and re-test once in 2 weeks.", "var(--ok)", 14], [7, "Nearly there", "One area is slipping. Redo the questions you missed, then re-test within a week.", "var(--blue)", 7], [5, "Shaky", "Write the bias table from memory daily for 3 days.", "var(--s3)", 0], [0, "Not yet", "Work through all four steps again, starting with Step 1.", "var(--red)", 0]], "radarHead": "What the AKT asks about this topic", "angle": "<p>Delayed or missed diagnosis is the <b style=\"color:var(--red)\">commonest</b> reason for claims against GPs. The AKT tests <b style=\"color:var(--red)\">dual-process thinking</b>, named <b style=\"color:var(--red)\">cognitive biases</b>, debiasing strategies and who is responsible for <b style=\"color:var(--red)\">test results</b>.</p>", "radar": [{"t": "Thinking and biases", "d": "System 1; anchoring; availability; satisficing; momentum", "q": [1, 2, 3, 4, 5], "go": "st1"}, {"t": "Debiasing and claims", "d": "Missed diagnosis; time-out", "q": [8, 9], "go": "st2"}, {"t": "Test results", "d": "Requester responsible; failsafes; hospital results", "q": [6, 7, 10], "go": "st3"}]};
+document.getElementById("akey").innerHTML=LESSON.qs.map((q,i)=>`<tr><td>Q${i+1}</td><td>${"ABCDE"[q[2]]}</td><td><b>${q[1][q[2]]}.</b> ${q[3]}</td></tr>`).join("");
+(function(){const k="rtg-tick:"+location.pathname,s=JSON.parse(localStorage.getItem(k)||"[]");document.querySelectorAll("#tick li").forEach((l,i)=>{l.classList.toggle("y",s.includes(i));l.onclick=()=>{const j=s.indexOf(i);j<0?s.push(i):s.splice(j,1);l.classList.toggle("y");localStorage.setItem(k,JSON.stringify(s))}})})();
 </script>
+<script src="/lesson/full.js"></script>
 <script src="/time.js" defer></script>
 <script src="/studied.js"></script>
 </body>

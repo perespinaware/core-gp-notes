@@ -1,276 +1,40 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB"><!-- built by tools/convert-all.py -->
 <head>
 <meta charset="utf-8">
 <script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advance care planning and the last year of life · Older People and Palliative Care · Road to GP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
-   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
-   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
-   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
-   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
-   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-b{font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
-h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 0 14px}
-.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
-.rail button.on{color:#fff;background:var(--c)}
-.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
-.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
-.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
-.r:not(.in){display:none}
-.r.in{animation:rin .5s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
-.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
-ul.b{list-style:none;margin:0;padding:0}
-ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
-ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
-ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-ol.dec li span{display:block}
-.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
-.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
-.title p{margin:6px 0 0;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
-.chip small{display:block;font-weight:700;margin-top:4px}
-.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
-.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
-.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
-.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
-.meter{margin:6px 0 12px}
-.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
-.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
-.track i{display:block;height:100%}
-.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
-.tw{position:relative}
-input[type=range]{width:100%;accent-color:var(--c);height:32px}
-.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
-.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
-.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
-.pill.hi{background:var(--red);color:#fff}
-.pill.pop{transform:scale(1.08)}
-.plist{display:grid;gap:8px}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
-.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
-.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
-.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
-.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
-.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
-.ladder{display:grid;gap:8px}
-.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
-.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
-.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
-.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
-.opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
-.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
-.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
-.opt:disabled{cursor:default}
-.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
-.fb.no{border-color:var(--red);background:var(--stopbg)}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.qdots{display:flex;gap:5px;flex-wrap:wrap}
-.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
-.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
-.btn.ghost{background:var(--line);color:var(--ink)}
-.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
-.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
-.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
-.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
-.ctl .grow{flex:1}
-.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
-.prog{height:5px;background:var(--line)}
-.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
-.hint{font-size:14px;color:var(--mut);margin-top:12px}
-.pulse{animation:pu 1.4s ease-in-out infinite}
-@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
-@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
-@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
-.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
-.strips{display:grid;gap:8px;margin-bottom:14px}
-.strip svg{display:block;width:100%;height:64px;border-radius:8px}
-.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
-.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
-.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
-.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
-.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
-.scorebox .res{font-size:clamp(56px,8vw,88px)}
-.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
-.sl{margin-bottom:8px}
-.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
-.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sc1 p{margin:0 0 8px;font-weight:700}
-.sbtn{display:flex;gap:6px;flex-wrap:wrap}
-.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
-.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
-.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
-.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
-@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
-.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
-.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
-.exitbar .exit{background:var(--c,#16212a);color:#fff}
-.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
-.exitbar a:hover{text-decoration:underline}
-.exitbar.now{box-shadow:none}
-</style>
+<link rel="stylesheet" href="/lesson/full.css">
 <script src="/sync.js"></script>
 </head>
-<body>
+<body class="stat">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Older People and Palliative Care</a></nav>
-<h1>Advance care planning and the last year of life</h1>
-<p class="sub">Topic 16 of Core Older People and Palliative Care for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself. <span class="yld" title="AKT relevance: 4 of 5" style="display:inline-block;margin-left:8px;font-weight:700;color:#b7791f;white-space:nowrap">AKT relevance ★★★★☆</span></p>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
-<section class="player" id="player" aria-label="Lesson player">
-<div class="prog"><span id="prog"></span></div>
-<div class="stage" id="stage" aria-live="polite"></div>
-<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
-<div class="ctl">
-<button id="prev" aria-label="Previous scene">◀</button>
-<button class="play" id="play">▶ Play</button>
-<button id="next" aria-label="Next scene">▶▶</button>
-<span class="grow"></span>
-<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
-<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
-</div>
-</section>
-<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">← Home</a> › <a href="./">Older People and Palliative Care</a></nav>
+<header class="banner"><div class="no">16</div><div><h1>Advance care planning and the last year of life</h1><div class="m">NICE NG142 End of life care for adults: service delivery (2019) · NICE QS13 End of life care for adults · Gold Standards Framework Proactive Identification Guidance · SPICT (Supportive and Palliative Care Indicators Tool) · DHSC National framework for NHS continuing healthcare (fast track) · DWP SR1 form and special rules for end of life (12 months) · Care Act 2014 (carer's assessment) · Universal Principles for Advance Care Planning (2022) <span class="yld" style="color:#ffd36b">AKT relevance ★★★★</span></div></div></header>
+<p class="sub">Everything in this topic of Core Older People and Palliative Care, in the guide's own steps. Start with the exam radar, read each step, then test yourself.</p>
+<div class="modes"><span class="on">Full lesson</span><a href="advance-care-planning-walkthrough.html">Narrated walkthrough</a></div>
+<nav id="rail" aria-label="Steps"></nav>
+<div class="bar"><span id="bar"></span></div>
+<main id="stage">
+<section class="step" data-t="1 The idea"><div class="sh" id="st1" data-hs="1" data-q="1,6,7"><span class="badge">STEP 1</span><span class="t">The idea</span><span class="r">Identifying the last year of life</span></div><div class="think" data-case="Which question is used to help identify people who may be in their last year of life?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Who might be in their last year?</h4><ul class="b"><li>The <b>surprise question</b>: “Would you be surprised if this person died in the next 12 months?”</li><li>General indicators: declining function, weight loss, repeated unplanned admissions, more time in bed, the person asks for comfort care</li><li>Disease-specific indicators (<b>SPICT</b>, GSF)</li><li>Frailty: <b>severe</b> frailty (eFI, CFS 7+)</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Then what?</h4><ul class="b"><li>Add to the practice <b>palliative care register</b></li><li>Discuss at a regular <b>palliative care MDT</b> (GSF meeting)</li><li>Offer an <b>advance care planning</b> conversation</li><li>Share via <b>EPaCCS</b> / shared care record</li><li>Anticipate needs: equipment, anticipatory medicines, carers</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#2f66d0">Disease</th><th style="background:#2f66d0">Examples of SPICT-type indicators</th></tr></thead><tbody><tr><td class="k"><b>Cancer</b></td><td>Functional decline from progressive cancer; too frail for oncology treatment</td></tr><tr><td class="k"><b>Heart failure</b></td><td>NYHA III–IV; breathless at rest; repeated admissions</td></tr><tr><td class="k"><b>COPD</b></td><td>Severe airflow obstruction; home oxygen; 2+ admissions in a year</td></tr><tr><td class="k"><b>Dementia</b></td><td>Unable to dress, walk or eat without help; recurrent infections</td></tr><tr><td class="k"><b>Renal</b></td><td>eGFR under 15; choosing not to have dialysis or stopping it</td></tr><tr><td class="k"><b>Neurological</b></td><td>Progressive decline; swallowing problems; aspiration</td></tr></tbody></table></div><div class="bx st dash" style="--bs:#e2909b"><span class="lb">AKT PEARL</span><p>Identification lets people <b>plan</b>, and most people say they'd prefer to die at home. Many still die in hospital, often because no one had the conversation in time.</p></div></div></section><section class="step" data-t="2 The detail"><div class="sh" id="st2" data-hs="2" data-q="2,3,4,9"><span class="badge">STEP 2</span><span class="t">The detail</span><span class="r">What goes in an advance care plan</span></div><div class="think" data-case="A man with metastatic lung cancer has a prognosis of about 9 months. He needs financial help quickly. Which form supports fast-tracked benefits?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Advance care planning includes</h4><ul class="b"><li>What <b>matters</b> to the person: values, fears, hopes</li><li><b>Preferred place of care</b> and of death</li><li>An <b>advance statement</b> (wishes, not binding)</li><li>An <b>ADRT</b> (binding refusals, if they want one)</li><li>A <b>lasting power of attorney</b> (health and welfare)</li><li><b>ReSPECT</b> / DNACPR recommendations</li><li>Organ donation, faith, funeral wishes</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Good practice</h4><ul class="b"><li>Voluntary: the person can decline</li><li>Starts early, revisited over time</li><li>Involves those close to them (with consent)</li><li>Recorded and <b>shared</b> (EPaCCS, OOH, ambulance)</li><li>Review when things change</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#0b8577">Funding and benefits</th><th style="background:#0b8577">What it does</th></tr></thead><tbody><tr><td class="k"><b>NHS CHC fast track</b></td><td>For a rapidly deteriorating condition that may be entering a terminal phase; completed by an appropriate clinician; NHS funds care with no means test</td></tr><tr><td class="k"><b>SR1 form (replaced</b> <b>DS1500)</b></td><td>Supports fast-tracked benefits under the <b>special rules</b>: life expectancy <b>12 months</b> or less (since April 2022)</td></tr><tr><td class="k"><b>Benefits under special</b> <b>rules</b></td><td>Attendance Allowance (State Pension age+), PIP (under State Pension age), Universal Credit, ESA: fast-tracked, higher rate</td></tr><tr><td class="k"><b>Carer's Allowance</b></td><td>For carers giving <b>35+ hours</b> a week (earnings limit applies)</td></tr><tr><td class="k"><b>Blue Badge, Council Tax</b> <b>reduction</b></td><td>Ask the local authority</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Care Act 2014: carers</h4><ul class="b"><li>Any carer who appears to have needs is entitled to a <b>carer's assessment</b> from the local authority</li><li>Ask about the carer's health and wellbeing at every contact</li><li>Code the carer in their own record; offer flu vaccine</li><li>Respite: day hospice, sitting services, care homes</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Hospice and specialist palliative care</h4><ul class="b"><li>Specialist palliative care: complex symptoms, psychological, family distress</li><li>Hospice at home, day hospice, inpatient beds</li><li>Not only for cancer</li><li>Marie Curie, Macmillan nurses, district nurses</li></ul></div></div></div></div></section><section class="step" data-t="3 In practice"><div class="sh" id="st3"><span class="badge">STEP 3</span><span class="t">In practice</span><span class="r">Breaking bad news and planning ahead</span></div><div class="think" data-q="Before you read: breaking bad news and planning ahead. What do you already know?"></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#b86e00">SPIKES</th><th style="background:#b86e00">What to do</th></tr></thead><tbody><tr><td class="k"><b>Setting</b></td><td>Private, sit down, no interruptions; ask who they want present</td></tr><tr><td class="k"><b>Perception</b></td><td>“What have you been told so far?”</td></tr><tr><td class="k"><b>Invitation</b></td><td>“How much detail would you like?”</td></tr><tr><td class="k"><b>Knowledge</b></td><td>Warning shot; plain language; small chunks; check understanding</td></tr><tr><td class="k"><b>Emotions</b></td><td>Pause; acknowledge; name the emotion; silence is fine</td></tr><tr><td class="k"><b>Summary and strategy</b></td><td>Plan, next steps, safety net, follow-up; written information</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Words that help (SCA)</h4><ul class="b"><li>“I'm afraid the results aren't what we hoped for.”</li><li>“Some people like to think ahead about what they would want if they became more unwell. Is that something you'd like to talk about?”</li><li>“What's most important to you now?”</li><li>“Where would you want to be cared for, if you had a choice?”</li><li>“How are you coping, looking after him?” (carer)</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Prognosis questions</h4><ul class="b"><li>Ask what they want to know first</li><li>Give ranges, not exact times: “days to weeks”, “weeks to months”</li><li>Be honest about uncertainty</li><li>Hope for the best, plan for the worst</li><li>Offer a follow-up appointment</li></ul></div></div></div><ul class="b"><li><b class="nm">1.</b> Record the conversation, the preferences and who was present</li><li><b class="nm">2.</b> Share with OOH, ambulance, district nurses, care home (with consent)</li><li><b class="nm">3.</b> Plan for crises: anticipatory medicines, a just-in-case box, contact numbers</li><li><b class="nm">4.</b> Review at each MDT; revisit when things change</li></ul></div></section><section class="step" data-t="4 Traps and AKT facts"><div class="sh" id="st4"><span class="badge">STEP 4</span><span class="t">Traps and AKT facts</span><span class="r">Where the AKT catches people</span></div><div class="think" data-q="Before you read: where the akt catches people. What do you already know?"></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Classic traps</h4><ul class="b"><li>The surprise question is about <b>12 months</b></li><li>SR1 replaced DS1500; the special rules now cover <b>12</b> <b>months</b> (not 6)</li><li>CHC fast track: <b>no</b> means test; no fixed time limit</li><li>Advance statements aren't binding; ADRTs are</li><li>Carers have their own right to an assessment</li><li>Palliative care is <b>not only</b> for cancer</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Numbers to know</h4><ul class="b"><li>Surprise question: <b>12 months</b></li><li>SR1 special rules: <b>12 months</b> life expectancy</li><li>Carer's Allowance: <b>35 hours</b> a week</li><li>eGFR under <b>15</b> without dialysis: last-year indicator</li><li>CFS <b>7+</b>: severe frailty</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#7b46c7">The stem says…</th><th style="background:#7b46c7">Answer</th></tr></thead><tbody><tr><td class="k"><b>Man with metastatic cancer wants to get benefits faster</b></td><td>Complete an <b>SR1</b></td></tr><tr><td class="k"><b>Woman rapidly deteriorating, wants to die at home, needs a care</b> <b>package</b></td><td><b>CHC fast track</b></td></tr><tr><td class="k"><b>Wife caring for husband with dementia is exhausted</b></td><td><b>Carer's assessment</b> (local authority); respite</td></tr><tr><td class="k"><b>How to identify patients for the palliative care register</b></td><td><b>Surprise question</b> plus SPICT / GSF indicators</td></tr><tr><td class="k"><b>Patient writes down wish to be at home, not binding</b></td><td><b>Advance statement</b></td></tr><tr><td class="k"><b>Sharing the plan with the ambulance service</b></td><td><b>EPaCCS</b> / shared care record</td></tr></tbody></table></div><h3 style="color:var(--s4)">Quick-recall summary</h3><div class="gr" style="--gc:minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr)"><div><div class="bx dk" style="--bf:#b3263a"><h4>Surprise</h4><h4>question</h4><p class="small">12 months</p></div></div><div><div class="bx dk" style="--bf:#b86e00"><h4>SR1</h4><p class="small">special rules · 12 months</p></div></div><div><div class="bx dk" style="--bf:#7b46c7"><h4>CHC fast track</h4><p class="small">rapid decline · no means test</p></div></div><div><div class="bx dk" style="--bf:#2f66d0"><h4>Carers</h4><p class="small">own assessment · Care Act</p></div></div><div><div class="bx dk" style="--bf:#6b7a86"><h4>SPIKES</h4><p class="small">breaking bad news</p></div></div></div></div></section><section class="step" data-t="5 Questions"><div class="sh" id="st5"><span class="badge">STEP 5</span><span class="t">AKT Questions</span><span class="r">Choose the single best answer</span></div>
+<p>The answer and explanation appear as soon as you answer each question.</p><div id="qz"></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">All answers and explanations</summary><div class="tw" style="margin-top:8px"><table class="akey"><thead><tr><th>Q</th><th>Ans</th><th>Explanation</th></tr></thead><tbody id="akey"></tbody></table></div></details><p class="small" style="margin-top:12px">Sources: NICE NG142 End of life care for adults: service delivery (2019); NICE QS13; Gold Standards Framework Proactive Identification Guidance; SPICT; DHSC National framework for NHS continuing healthcare and NHS-funded nursing care (fast track pathway tool); DWP Special rules for end of life (SR1, April 2022); Care Act 2014; Universal Principles for Advance Care Planning (2022); Baile et al. SPIKES protocol. Check current guidance and local formularies before clinical use.</p></section><section class="step" data-t="Readiness" data-c="var(--ok)"><div class="sh"><span class="badge">READINESS</span><span class="t">Your AKT readiness</span><span class="r">Score yourself, then act on the band</span></div>
+<p class="small">Your band and the themes you missed light up once you finish the questions in Step 5.</p><div class="bands"><div data-min="9" data-max="10" style="--bc:var(--ok)"><span class="s">9-10</span><b>Exam-ready</b>You know advance care planning. Move on, and re-test once in 2 weeks.</div><div data-min="7" data-max="8" style="--bc:var(--blue)"><span class="s">7-8</span><b>Nearly there</b>One area is leaking marks. Revisit only the themes you missed, then re-test within a week.</div><div data-min="5" data-max="6" style="--bc:var(--s3)"><span class="s">5-6</span><b>Shaky</b>Rewrite the funding and benefits table from memory, then repeat in 48 hours.</div><div data-min="0" data-max="4" style="--bc:var(--red)"><span class="s">0-4</span><b>Not yet</b>Work through all four steps again, starting with the surprise question.</div></div>
+<h3>Which questions you missed tells you what to revisit</h3><div class="tw"><table><thead><tr><th>Theme</th><th>Questions</th><th>Go back to</th><th>If you missed these, the gap is…</th></tr></thead><tbody><tr data-q="1,6,7"><td class="k">Identification</td><td>Q1, Q6, Q7</td><td>Step 1</td><td>Surprise question; SPICT; EPaCCS</td></tr><tr data-q="2,3,4,9"><td class="k">Funding and carers</td><td>Q2, Q3, Q4, Q9</td><td>Step 2</td><td>SR1 12 months; CHC fast track; carer's assessment</td></tr><tr data-q="5,8,10"><td class="k">Conversations</td><td>Q5, Q8, Q10</td><td></td><td>ADRT binding; SPIKES; ranges</td></tr></tbody></table></div>
+<h3>Before you move on: can you state these from memory?</h3><p class="small">Tick each one you can say without looking.</p><ul class="tick" id="tick"><li>Surprise question</li><li>SPICT indicators</li><li>Palliative care register</li><li>ACP contents</li><li>Advance statement vs ADRT</li><li>SR1</li><li>CHC fast track</li><li>Carer's assessment</li><li>SPIKES</li><li>Prognosis talk</li></ul>
+<div class="pearl2"><span class="lb">EXAM PACE</span>the AKT is 160 questions in 160 minutes (since October 2025), so practise at about one minute per question.</div></section>
+</main>
+<div class="pager"><button class="btn g" id="pprev">← Back</button><button class="btn" id="pnext">Next</button></div>
 </div>
 <script>
-{
-const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
-const CH=["Intro","1 The idea","2 The detail","3 In practice","4 Traps","5 Quiz","Recap"];
-const $=id=>document.getElementById(id);
-const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
-
-/* ---------- Advance care planning and the last year of life data ---------- */
-const QS=[["Which question is used to help identify people who may be in their last year of life?", ["Would you be surprised if this person died in the next 12 months?", "Is the patient over 85?", "Has the patient had cancer?", "Would you be surprised if this person died in the next week?", "Does the patient have a DNACPR?"], 0, "Would you be surprised if this person died in the next 12 months?. Combine with general and disease-specific indicators."], ["A man with metastatic lung cancer has a prognosis of about 9 months. He needs financial help quickly. Which form supports fast-tracked benefits?", ["DS1500 only for 6 months", "SR1", "MED3", "FP10", "CHC checklist only"], 1, "SR1. Special rules apply to life expectancy of 12 months or less since 2022."], ["A woman with end-stage heart failure is deteriorating rapidly and wants to die at home. What funding route is most appropriate for her care package?", ["Local authority means-tested care", "Self-funding only", "NHS continuing healthcare fast track", "Attendance Allowance only", "Carer's Allowance"], 2, "NHS continuing healthcare fast track. No means test; completed by an appropriate clinician."], ["A woman caring for her husband with advanced dementia says she can't cope. What is she entitled to?", ["Nothing unless she is also ill", "An IMCA", "A DoLS assessment", "A carer's assessment from the local authority under the Care Act 2014", "A Mental Health Act assessment"], 3, "A carer's assessment from the local authority under the Care Act 2014. Also consider respite and her own health."], ["Which element of an advance care plan is legally binding?", ["An advance statement of wishes", "The preferred place of death", "A ReSPECT form", "Funeral wishes", "A valid and applicable advance decision to refuse treatment"], 4, "A valid and applicable advance decision to refuse treatment. Advance statements must be considered but aren't binding."], ["Which is a SPICT-type indicator of the last year of life in COPD?", ["FEV1 80% predicted", "One exacerbation in 5 years", "Stopping smoking", "Using a salbutamol inhaler", "Two or more admissions in the past year and home oxygen"], 4, "Two or more admissions in the past year and home oxygen. Severe disease, breathlessness at rest, frequent admissions."], ["Which tool helps share a patient's end-of-life preferences with out-of-hours and ambulance services?", ["QRISK3", "FRAX", "Rockwood CFS", "EPaCCS (Electronic Palliative Care Co-ordination System) or shared care record", "MUST"], 3, "EPaCCS (Electronic Palliative Care Co-ordination System) or shared care record. Share with consent."], ["In the SPIKES model, what does the 'P' stand for?", ["Prognosis", "Prescribing", "Perception: find out what the patient already knows", "Planning", "Palliation"], 2, "Perception: find out what the patient already knows. Setting, Perception, Invitation, Knowledge, Emotions, Summary/Strategy."], ["How many hours a week of care must a carer provide to qualify for Carer's Allowance?", ["10", "35", "20", "40", "50"], 1, "35. Earnings limits also apply."], ["A patient asks how long she has left. What is the best approach?", ["Ask what she wants to know and give an honest range, acknowledging uncertainty", "Give an exact date", "Refuse to answer", "Tell only her family", "Say it's impossible to know anything"], 0, "Ask what she wants to know and give an honest range, acknowledging uncertainty. “Weeks to months.”"]];
-const SRT3=[["Faster benefits, prognosis 9 months", "SR1", "12 months rule"], ["Rapid decline, wants to die at home, needs care", "CHC fast track", ""], ["Exhausted wife caring for husband", "Carer's assessment", "Care Act"]];
-const SRT6=[["SR1 special rules now cover 12 months", "True", ""], ["CHC fast track is means tested", "Trap", ""], ["Advance statements are binding", "Trap", ""], ["Carer's Allowance needs 35+ hours of care a week", "True", ""]];
-
-/* ---------- shared lesson helpers ---------- */
-function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
-function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
-function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
-let TG=new Set();
-function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
-function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
-function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
-
-/* ---------- scenes ---------- */
-const S=[
-{ch:0,tag:"OLDER 16",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">16<\/div><div><b style=\"font-size:20px\">Advance care planning and the last year of life<\/b><p>Surprise question · SR1 · CHC fast track<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>Identifying<\/b> the last year<\/span><\/li><li class=\"r\" data-i=\"2\"><span>What goes in an <b>ACP<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Funding<\/b>, benefits and carers<\/span><\/li><li class=\"r\" data-i=\"4\"><span>Breaking bad news: <b>SPIKES<\/b><\/span><\/li><\/ol>",b:[[0, "Older people and palliative care topic 16: advance care planning and the last year of life."], [1, "Identifying the last year."], [2, "What goes in an ACP."], [3, "Funding, benefits and carers."], [4, "Breaking bad news: SPIKES."]]},
-{ch:1,tag:"STEP 1 · THE IDEA",h:"Identify",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Surprise question<\/h3><ul class=\"b\"><li>Would you be surprised if they died in 12 months?<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>SPICT / GSF<\/h3><ul class=\"b\"><li>General and disease indicators<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Then<\/h3><ul class=\"b\"><li>Palliative care register and MDT<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Share<\/h3><ul class=\"b\"><li>EPaCCS<\/li><\/ul><\/div><\/div>",b:[[1, "Surprise question. Would you be surprised if they died in 12 months?."], [2, "SPICT / GSF. General and disease indicators."], [3, "Then. Palliative care register and MDT."], [4, "Share. EPaCCS."]]},
-{ch:2,tag:"STEP 2 · THE DETAIL",h:"Which form or route?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Faster benefits, prognosis 9 months<\/p><div class=\"sbtn\"><button data-o=\"SR1\">SR1<\/button><button data-o=\"CHC fast track\">CHC fast track<\/button><button data-o=\"Carer&#x27;s assessment\">Carer&#x27;s assessment<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Rapid decline, wants to die at home, needs care<\/p><div class=\"sbtn\"><button data-o=\"SR1\">SR1<\/button><button data-o=\"CHC fast track\">CHC fast track<\/button><button data-o=\"Carer&#x27;s assessment\">Carer&#x27;s assessment<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Exhausted wife caring for husband<\/p><div class=\"sbtn\"><button data-o=\"SR1\">SR1<\/button><button data-o=\"CHC fast track\">CHC fast track<\/button><button data-o=\"Carer&#x27;s assessment\">Carer&#x27;s assessment<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT3)},b:[[1, "Sort each one, then press next."]]},
-{ch:3,tag:"STEP 3 · IN PRACTICE",h:"ACP contents",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>What matters<\/h3><ul class=\"b\"><li>Values, fears, preferred place of death<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Advance statement<\/h3><ul class=\"b\"><li>Not binding<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>ADRT<\/h3><ul class=\"b\"><li>Binding refusals<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>LPA and ReSPECT<\/h3><ul class=\"b\"><li>Who decides; emergency plan<\/li><\/ul><\/div><\/div>",b:[[1, "What matters. Values, fears, preferred place of death."], [2, "Advance statement. Not binding."], [3, "ADRT. Binding refusals."], [4, "LPA and ReSPECT. Who decides; emergency plan."]]},
-{ch:4,tag:"STEP 4 · TRAPS",h:"SPIKES",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>S and P<\/h3><ul class=\"b\"><li>Setting; perception<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>I and K<\/h3><ul class=\"b\"><li>Invitation; knowledge with a warning shot<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>E and S<\/h3><ul class=\"b\"><li>Emotions; summary and strategy<\/li><\/ul><\/div><\/div>",b:[[1, "S and P. Setting; perception."], [2, "I and K. Invitation; knowledge with a warning shot."], [3, "E and S. Emotions; summary and strategy."]]},
-{ch:4,tag:"STEP 4 · TRAPS",h:"True, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>SR1 special rules now cover 12 months<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>CHC fast track is means tested<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Advance statements are binding<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Carer&#x27;s Allowance needs 35+ hours of care a week<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT6)},b:[[1, "True, or a trap? Then press next."]]},
-{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
-{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Surprise question<\/b>12 months<\/div><div class=\"num r\" data-i=\"2\"><b>SR1<\/b>special rules · 12 months<\/div><div class=\"num r\" data-i=\"3\"><b>CHC fast track<\/b>rapid decline · no means test<\/div><div class=\"num r\" data-i=\"4\"><b>Carers<\/b>own assessment · Care Act<\/div><div class=\"num r\" data-i=\"5\"><b>SPIKES<\/b>breaking bad news<\/div><\/div>",b:[[1, "Surprise question: 12 months."], [2, "SR1: special rules · 12 months."], [3, "CHC fast track: rapid decline · no means test."], [4, "Carers: own assessment · Care Act."], [5, "SPIKES: breaking bad news. That's older people and palliative care topic 16."]]}
-];
-let qi=0,qa=[];
-function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
- box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
- ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
- <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
- box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
- $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
- if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
-function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
- const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
- box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
- $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
-
-/* ---------- speech ---------- */
-const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
-const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
-const synth=window.speechSynthesis;let voices=[];
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
- const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
- voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
- voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
- voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
-voiceS.onchange=()=>{voiceS.dataset.touched=1};
-function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
- if(synth)synth.cancel();
- if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
- const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
- let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
- u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
-
-/* ---------- player ---------- */
-let si=0,bi=-1,playing=false,timer=null;
-$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
-$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
-function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
- stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
- $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
- $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
-function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
-function beat(){const s=S[si];bi++;
- if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
-  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
- const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
-function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
-function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
-function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
- if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
-playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
-$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
-speedS.onchange=()=>{};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
-render();reveal(99);
-}
+window.LESSON={"name": "Advance care planning and the last year of life", "walk": "advance-care-planning-walkthrough.html", "qs": [["Which question is used to help identify people who may be in their last year of life?", ["Would you be surprised if this person died in the next 12 months?", "Is the patient over 85?", "Has the patient had cancer?", "Would you be surprised if this person died in the next week?", "Does the patient have a DNACPR?"], 0, "Would you be surprised if this person died in the next 12 months?. Combine with general and disease-specific indicators."], ["A man with metastatic lung cancer has a prognosis of about 9 months. He needs financial help quickly. Which form supports fast-tracked benefits?", ["DS1500 only for 6 months", "SR1", "MED3", "FP10", "CHC checklist only"], 1, "SR1. Special rules apply to life expectancy of 12 months or less since 2022."], ["A woman with end-stage heart failure is deteriorating rapidly and wants to die at home. What funding route is most appropriate for her care package?", ["Local authority means-tested care", "Self-funding only", "NHS continuing healthcare fast track", "Attendance Allowance only", "Carer's Allowance"], 2, "NHS continuing healthcare fast track. No means test; completed by an appropriate clinician."], ["A woman caring for her husband with advanced dementia says she can't cope. What is she entitled to?", ["Nothing unless she is also ill", "An IMCA", "A DoLS assessment", "A carer's assessment from the local authority under the Care Act 2014", "A Mental Health Act assessment"], 3, "A carer's assessment from the local authority under the Care Act 2014. Also consider respite and her own health."], ["Which element of an advance care plan is legally binding?", ["An advance statement of wishes", "The preferred place of death", "A ReSPECT form", "Funeral wishes", "A valid and applicable advance decision to refuse treatment"], 4, "A valid and applicable advance decision to refuse treatment. Advance statements must be considered but aren't binding."], ["Which is a SPICT-type indicator of the last year of life in COPD?", ["FEV1 80% predicted", "One exacerbation in 5 years", "Stopping smoking", "Using a salbutamol inhaler", "Two or more admissions in the past year and home oxygen"], 4, "Two or more admissions in the past year and home oxygen. Severe disease, breathlessness at rest, frequent admissions."], ["Which tool helps share a patient's end-of-life preferences with out-of-hours and ambulance services?", ["QRISK3", "FRAX", "Rockwood CFS", "EPaCCS (Electronic Palliative Care Co-ordination System) or shared care record", "MUST"], 3, "EPaCCS (Electronic Palliative Care Co-ordination System) or shared care record. Share with consent."], ["In the SPIKES model, what does the 'P' stand for?", ["Prognosis", "Prescribing", "Perception: find out what the patient already knows", "Planning", "Palliation"], 2, "Perception: find out what the patient already knows. Setting, Perception, Invitation, Knowledge, Emotions, Summary/Strategy."], ["How many hours a week of care must a carer provide to qualify for Carer's Allowance?", ["10", "35", "20", "40", "50"], 1, "35. Earnings limits also apply."], ["A patient asks how long she has left. What is the best approach?", ["Ask what she wants to know and give an honest range, acknowledging uncertainty", "Give an exact date", "Refuse to answer", "Tell only her family", "Say it's impossible to know anything"], 0, "Ask what she wants to know and give an honest range, acknowledging uncertainty. “Weeks to months.”"]], "bands": [[9, "Exam-ready", "You know advance care planning. Move on, and re-test once in 2 weeks.", "var(--ok)", 14], [7, "Nearly there", "One area is leaking marks. Revisit only the themes you missed, then re-test within a week.", "var(--blue)", 7], [5, "Shaky", "Rewrite the funding and benefits table from memory, then repeat in 48 hours.", "var(--s3)", 2], [0, "Not yet", "Work through all four steps again, starting with the surprise question.", "var(--red)", 0]], "radarHead": "What the AKT asks about this topic", "angle": "<p>Most people in their last year of life are cared for at home by their GP practice. The AKT tests how you <b style=\"color:var(--red)\">identify</b> them (surprise question, SPICT), what goes in an <b style=\"color:var(--red)\">advance care plan</b>, the <b style=\"color:var(--red)\">fast-track</b> funding and benefit forms, and support for <b style=\"color:var(--red)\">carers</b>. The SCA tests breaking bad news and planning ahead.</p>", "radar": [{"t": "Identification", "d": "Surprise question; SPICT; EPaCCS", "q": [1, 6, 7], "go": "st1"}, {"t": "Funding and carers", "d": "SR1 12 months; CHC fast track; carer's assessment", "q": [2, 3, 4, 9], "go": "st2"}, {"t": "Conversations", "d": "ADRT binding; SPIKES; ranges", "q": [5, 8, 10], "go": "st1"}]};
+document.getElementById("akey").innerHTML=LESSON.qs.map((q,i)=>`<tr><td>Q${i+1}</td><td>${"ABCDE"[q[2]]}</td><td><b>${q[1][q[2]]}.</b> ${q[3]}</td></tr>`).join("");
+(function(){const k="rtg-tick:"+location.pathname,s=JSON.parse(localStorage.getItem(k)||"[]");document.querySelectorAll("#tick li").forEach((l,i)=>{l.classList.toggle("y",s.includes(i));l.onclick=()=>{const j=s.indexOf(i);j<0?s.push(i):s.splice(j,1);l.classList.toggle("y");localStorage.setItem(k,JSON.stringify(s))}})})();
 </script>
+<script src="/lesson/full.js"></script>
 <script src="/time.js" defer></script>
 <script src="/studied.js"></script>
 </body>

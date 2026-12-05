@@ -152,7 +152,7 @@ tr.speaking td{background:color-mix(in srgb,var(--c) 14%,var(--card))!important}
 /* hot-spot badges */
 .hs{display:inline-flex;gap:4px;align-items:center;font:700 12px "Atkinson Hyperlegible",sans-serif;color:var(--red);background:var(--redbg);border:1px solid color-mix(in srgb,var(--red) 40%,transparent);border-radius:20px;padding:1px 9px;margin-right:6px;vertical-align:1px;white-space:nowrap}
 .hs b{font-weight:700}
-.hs.blk{display:flex;width:max-content;margin:12px 0 -6px auto;position:relative;z-index:1}
+.hs.blk{display:flex;width:max-content;margin:12px 0 4px auto;position:relative;z-index:1}
 .flash{animation:flash 2.4s ease}@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--red);border-radius:6px}100%{box-shadow:0 0 0 0 transparent}}
 /* case-first */
 .think .case{font-weight:400!important;font-style:italic;border-left:3px solid var(--c);padding-left:10px}
@@ -181,3 +181,20 @@ body.cardmode .step .cg.cur{min-height:200px}
 .cnav .btn{min-width:52px;font-size:22px;padding:4px 14px}.cnav .btn:disabled{opacity:.35}
 .cdots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;flex:1}.cdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.cdots i.on{background:var(--c);width:20px;border-radius:4px}
 @media print{.hs,.cnav,.pick{display:none!important}.cg{display:block!important}details.full{display:block}}
+/* ---------- converted guide layout: boxes and grids taken from the PDF ---------- */
+.gr{display:grid;grid-template-columns:var(--gc);gap:12px;margin:0 0 12px;align-items:stretch}
+@media(max-width:700px){.gr{grid-template-columns:1fr}}
+.gr>div>.bx{height:100%}
+.bx{border-radius:10px;padding:12px 14px;margin:0 0 12px;background:light-dark(var(--bf,transparent),color-mix(in srgb,var(--bf,transparent) 10%,var(--card)));border:1px solid light-dark(var(--bs,var(--line)),color-mix(in srgb,var(--bs,var(--line)) 60%,var(--card)))}
+.bx:not([style*="--bf"]):not(.st){background:var(--card)}
+.bx.dk{background:var(--bf);color:#fff;border-color:transparent}.bx.dk *{color:#fff!important}.bx.dk h3,.bx.dk h4{color:#fff}
+.bx.dk ul.b li::marker{color:#fff}
+.bx.chip{display:inline-block;padding:4px 10px;margin:0;text-align:center;font-weight:700;font-size:14px}
+.bx>:last-child,.gr>div>:last-child{margin-bottom:0}
+.bx h4{margin:0 0 6px;font:700 16px/1.25 "Bricolage Grotesque",sans-serif}
+.bx .lb,#stage .lb{display:block;font:700 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--red);margin-bottom:4px}
+.bx.dk .lb{color:#fff}
+.bx p:last-child{margin-bottom:0}
+.bx.dash{border:2px dashed var(--bs,var(--line));background:var(--card)}
+.art{margin:0 0 12px;text-align:center}.art img{width:100%;height:auto;background:#fff;border-radius:8px;padding:4px}
+ul.b li:has(>b.nm:first-child){list-style:none;margin-left:-14px}

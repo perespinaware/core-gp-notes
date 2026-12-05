@@ -1,277 +1,40 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB"><!-- built by tools/convert-all.py -->
 <head>
 <meta charset="utf-8">
 <script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dementia · Older People and Palliative Care · Road to GP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
-   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
-   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
-   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
-   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
-   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-b{font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
-h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 0 14px}
-.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
-.rail button.on{color:#fff;background:var(--c)}
-.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
-.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
-.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
-.r:not(.in){display:none}
-.r.in{animation:rin .5s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
-.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
-ul.b{list-style:none;margin:0;padding:0}
-ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
-ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
-ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-ol.dec li span{display:block}
-.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
-.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
-.title p{margin:6px 0 0;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
-.chip small{display:block;font-weight:700;margin-top:4px}
-.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
-.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
-.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
-.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
-.meter{margin:6px 0 12px}
-.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
-.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
-.track i{display:block;height:100%}
-.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
-.tw{position:relative}
-input[type=range]{width:100%;accent-color:var(--c);height:32px}
-.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
-.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
-.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
-.pill.hi{background:var(--red);color:#fff}
-.pill.pop{transform:scale(1.08)}
-.plist{display:grid;gap:8px}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
-.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
-.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
-.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
-.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
-.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
-.ladder{display:grid;gap:8px}
-.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
-.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
-.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
-.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
-.opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
-.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
-.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
-.opt:disabled{cursor:default}
-.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
-.fb.no{border-color:var(--red);background:var(--stopbg)}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.qdots{display:flex;gap:5px;flex-wrap:wrap}
-.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
-.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
-.btn.ghost{background:var(--line);color:var(--ink)}
-.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
-.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
-.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
-.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
-.ctl .grow{flex:1}
-.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
-.prog{height:5px;background:var(--line)}
-.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
-.hint{font-size:14px;color:var(--mut);margin-top:12px}
-.pulse{animation:pu 1.4s ease-in-out infinite}
-@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
-@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
-@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
-.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
-.strips{display:grid;gap:8px;margin-bottom:14px}
-.strip svg{display:block;width:100%;height:64px;border-radius:8px}
-.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
-.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
-.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
-.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
-.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
-.scorebox .res{font-size:clamp(56px,8vw,88px)}
-.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
-.sl{margin-bottom:8px}
-.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
-.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sc1 p{margin:0 0 8px;font-weight:700}
-.sbtn{display:flex;gap:6px;flex-wrap:wrap}
-.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
-.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
-.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
-.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
-@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
-.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
-.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
-.exitbar .exit{background:var(--c,#16212a);color:#fff}
-.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
-.exitbar a:hover{text-decoration:underline}
-.exitbar.now{box-shadow:none}
-</style>
+<link rel="stylesheet" href="/lesson/full.css">
 <script src="/sync.js"></script>
 </head>
-<body>
+<body class="stat">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Older People and Palliative Care</a></nav>
-<h1>Dementia</h1>
-<p class="sub">Topic 3 of Core Older People and Palliative Care for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself. <span class="yld" title="AKT relevance: 5 of 5" style="display:inline-block;margin-left:8px;font-weight:700;color:#b7791f;white-space:nowrap">AKT relevance ★★★★★</span></p>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
-<section class="player" id="player" aria-label="Lesson player">
-<div class="prog"><span id="prog"></span></div>
-<div class="stage" id="stage" aria-live="polite"></div>
-<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
-<div class="ctl">
-<button id="prev" aria-label="Previous scene">◀</button>
-<button class="play" id="play">▶ Play</button>
-<button id="next" aria-label="Next scene">▶▶</button>
-<span class="grow"></span>
-<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
-<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
-</div>
-</section>
-<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">← Home</a> › <a href="./">Older People and Palliative Care</a></nav>
+<header class="banner"><div class="no">03</div><div><h1>Dementia</h1><div class="m">NICE NG97 Dementia: assessment, management and support (2018) · NICE TA217 Donepezil, galantamine, rivastigmine and memantine (2011, updated 2018) · NICE appraisals of lecanemab and donanemab (final draft 2025; reconsideration 2026) · MHRA antipsychotics in dementia · DVLA dementia guidance · QOF dementia indicators <span class="yld" style="color:#ffd36b">AKT relevance ★★★★★</span></div></div></header>
+<p class="sub">Everything in this topic of Core Older People and Palliative Care, in the guide's own steps. Start with the exam radar, read each step, then test yourself.</p>
+<div class="modes"><span class="on">Full lesson</span><a href="dementia-walkthrough.html">Narrated walkthrough</a></div>
+<nav id="rail" aria-label="Steps"></nav>
+<div class="bar"><span id="bar"></span></div>
+<main id="stage">
+<section class="step" data-t="1 Recognise"><div class="sh" id="st1"><span class="badge">STEP 1</span><span class="t">Recognise</span><span class="r">Is this dementia, and which type?</span></div><div class="think" data-q="Is this dementia, and which type?"></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Clues to dementia</h4><ul class="b"><li>Progressive memory loss affecting <b>daily life</b> (bills, medicines, cooking, getting lost)</li><li>Word-finding, repeating questions, misplacing things</li><li>Personality or behaviour change</li><li>Often noticed first by <b>family</b></li><li>Months to years, <b>not</b> days (days = delirium)</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Look-alikes</h4><ul class="b"><li><b>Delirium</b> (acute, fluctuating attention)</li><li><b>Depression</b> ('pseudodementia': 'don't know' answers, low mood)</li><li><b>Mild cognitive impairment</b>: deficits without loss of function</li><li>Hearing or visual loss; medicines (anticholinergics)</li><li>Normal ageing: slower recall, but function preserved</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#2f66d0">Type</th><th style="background:#2f66d0">Clues</th></tr></thead><tbody><tr><td class="k"><b>Alzheimer's disease (most</b> <b>common)</b></td><td>Gradual <b>episodic memory</b> loss first; then language, visuospatial</td></tr><tr><td class="k"><b>Vascular</b></td><td><b>Stepwise</b> decline, vascular risk factors, previous stroke or TIA, focal signs, executive slowing</td></tr><tr><td class="k"><b>Mixed</b></td><td>Alzheimer's plus vascular features (common in older people)</td></tr><tr><td class="k"><b>Lewy body dementia</b></td><td><b>Fluctuating</b> cognition, recurrent <b>visual hallucinations</b>, <b>parkinsonism</b>, REM sleep behaviour disorder; <b>severe sensitivity to antipsychotics</b></td></tr><tr><td class="k"><b>Parkinson's disease</b> <b>dementia</b></td><td>Dementia developing <b>more than a year after</b> established Parkinson's motor symptoms</td></tr><tr><td class="k"><b>Frontotemporal</b></td><td>Younger (often under 65); early <b>behaviour change</b> (disinhibition, apathy) or <b>language</b> problems; memory relatively preserved early</td></tr><tr><td class="k"><b>Normal pressure</b> <b>hydrocephalus</b></td><td>Triad: <b>gait</b> disturbance (magnetic), <b>urinary incontinence</b>, cognitive decline: potentially treatable</td></tr><tr><td class="k"><b>Rapidly progressive (weeks</b> <b>to months)</b></td><td>CJD, autoimmune encephalitis, tumour: urgent neurology</td></tr></tbody></table></div></div></section><section class="step" data-t="2 Diagnose"><div class="sh" id="st2"><span class="badge">STEP 2</span><span class="t">Diagnose</span><span class="r">Assess in primary care, diagnose in the memory service</span></div><div class="think" data-q="Before you read: assess in primary care, diagnose in the memory service. What do you already know?"></div><div class="body"><ul class="b"><li><b class="nm">1.</b> History from the person <b>and</b> someone who knows them well; ask about function and timescale</li><li><b class="nm">2.</b> Examination, including neurology, hearing and vision; review medicines (<b>anticholinergic burden</b>)</li><li><b class="nm">3.</b> A <b>brief structured cognitive test</b>: 10-point cognitive screener, 6-item cognitive impairment test (6CIT), Mini-Cog, Memory Impairment Screen</li><li><b class="nm">4.</b> <b>Bloods</b> to exclude reversible causes</li><li><b class="nm">5.</b> Refer to a <b>memory service</b> (or specialist) if dementia is suspected and reversible causes excluded</li></ul><div class="tw"><table class="cv"><thead><tr><th style="background:#0b8577">Bloods (NG97)</th><th style="background:#0b8577">Why</th></tr></thead><tbody><tr><td class="k"><b>FBC, U&amp;E, calcium, LFTs</b></td><td>Anaemia, renal, hypercalcaemia, liver disease</td></tr><tr><td class="k"><b>TFTs</b></td><td>Hypothyroidism</td></tr><tr><td class="k"><b>B12 and folate</b></td><td>Deficiency</td></tr><tr><td class="k"><b>HbA1c</b></td><td>Diabetes</td></tr><tr><td class="k"><b>Urine culture</b></td><td><b>Only</b> if delirium or infection suspected</td></tr><tr><td class="k"><b>Syphilis, HIV</b></td><td>Only if risk factors or clinical suspicion</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Key NG97 rules</h4><ul class="b"><li><b>Don't rule out</b> dementia because the cognitive test is normal</li><li>Refer anyone with suspected dementia (after excluding reversible causes); also young-onset (under 65)</li><li>Diagnosis and subtype by the specialist: structural imaging (MRI or CT) to exclude other causes</li><li>Don't routinely use APOE testing or EEG</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Words that help (SCA)</h4><ul class="b"><li>“Your daughter mentioned some changes. What have you noticed yourself?”</li><li>“Some memory problems have treatable causes, so let's check those first”</li><li>“Would you like someone with you when we talk about the results?”</li></ul></div></div></div></div></section><section class="step" data-t="3 Manage"><div class="sh" id="st3" data-hs="3" data-q="6,9,10"><span class="badge">STEP 3</span><span class="t">Manage</span><span class="r">Living well with dementia</span></div><div class="think" data-case="A care home resident with dementia becomes agitated in the evenings. What should be done first?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Support and non-drug care</h4><ul class="b"><li>Named care coordinator; written care and support plan</li><li><b>Cognitive stimulation therapy</b> (groups) for mild to moderate dementia</li><li>Activities, exercise, social contact; carers' support and education</li><li><b>Carer's assessment</b> (Care Act)</li><li>Plan ahead early: <b>LPA</b>, advance care planning, will</li><li><b>Annual dementia review</b> (QOF): health, medicines, carer, plan</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Behaviour and distress</h4><ul class="b"><li>Look for causes first: <b>pain</b> (use PAINAD or Abbey), constipation, infection, retention, hunger, noise, boredom, drugs</li><li>Person-centred approaches (DICE: describe, investigate, create, evaluate)</li><li>Antipsychotics <b>only</b> if severe distress or risk of harm, after non-drug approaches</li><li>Lowest dose, shortest time; review at least every <b>6</b> <b>weeks</b>; discuss stroke and death risk</li></ul></div></div></div><h3 style="color:var(--s3)">Urgency</h3><div class="tw"><table class="cv"><thead><tr><th style="background:#b86e00">Situation</th><th style="background:#b86e00">Action</th></tr></thead><tbody><tr><td class="k"><b>Sudden worsening over hours or days</b></td><td>Think <b>delirium</b>: find the cause (same day)</td></tr><tr><td class="k"><b>Rapidly progressive cognitive decline (weeks–months)</b></td><td><b>Urgent</b> neurology</td></tr><tr><td class="k"><b>Risk of harm to self or others, severe distress</b></td><td>Urgent older adults' mental health team</td></tr><tr><td class="k"><b>Carer breakdown or abuse suspected</b></td><td>Same-day social care / safeguarding</td></tr><tr><td class="k"><b>Gradual, stable</b></td><td>Memory service routine referral</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Driving</h4><ul class="b"><li>Must tell the <b>DVLA</b> (and insurer) once diagnosed</li><li>May drive if the DVLA agrees, often with annual review</li><li>Stop if unsafe (getting lost, accidents); GP may need to inform DVLA if they continue unsafely (GMC guidance)</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>End of life in dementia</h4><ul class="b"><li>Eating and drinking difficulties: careful hand feeding; <b>don't routinely use enteral tube feeding</b> in severe dementia</li><li>Treat pain; review medicines (stop AChEIs when no benefit)</li><li>Advance care planning early, while the person can take part</li></ul></div></div></div></div></section><section class="step" data-t="4 Prescribe / Refer"><div class="sh" id="st4" data-hs="2" data-q="3,4,5,8"><span class="badge">STEP 4</span><span class="t">Prescribe / Refer</span><span class="r">Drugs: who, which and cautions</span></div><div class="think" data-case="A man has fluctuating confusion, vivid visual hallucinations of children in the room and a shuffling gait. Which drug class must be avoided?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#7b46c7">Dementia type</th><th style="background:#7b46c7">Drug treatment (started by specialist; GP can continue)</th></tr></thead><tbody><tr><td class="k"><b>Alzheimer's, mild to moderate</b></td><td><b>AChEI</b>: donepezil, galantamine or rivastigmine</td></tr><tr><td class="k"><b>Alzheimer's, moderate (AChEI not</b> <b>tolerated) or severe</b></td><td><b>Memantine</b> (or add memantine to an AChEI in moderate–severe)</td></tr><tr><td class="k"><b>Lewy body, mild to moderate</b></td><td><b>Donepezil or rivastigmine</b>; galantamine if these are not tolerated</td></tr><tr><td class="k"><b>Parkinson's disease dementia</b></td><td>AChEI (rivastigmine licensed)</td></tr><tr><td class="k"><b>Vascular (alone)</b></td><td>AChEIs and memantine <b>not</b> recommended; manage vascular risk</td></tr><tr><td class="k"><b>Frontotemporal</b></td><td>AChEIs and memantine <b>not</b> recommended</td></tr><tr><td class="k"><b>Lecanemab, donanemab</b></td><td><b>Not</b> available on the NHS: NICE has not recommended them; reconsideration under way after 2026 appeals</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>AChEI cautions</h4><ul class="b"><li><b>Bradycardia</b>, heart block, syncope (check pulse; ECG if cardiac history or slow pulse)</li><li>Nausea, diarrhoea, weight loss, vivid dreams, insomnia</li><li>Urinary incontinence: don't add an anticholinergic (<b>prescribing cascade</b>)</li><li>Rivastigmine patch if oral not tolerated</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Antipsychotics</h4><ul class="b"><li><b>Risperidone</b> is licensed short-term (up to 6 weeks) for persistent aggression in Alzheimer's</li><li>Increased <b>stroke</b> and <b>mortality</b> risk</li><li><b>Avoid</b> in Lewy body and Parkinson's dementia (severe sensitivity reactions)</li><li>Avoid benzodiazepines; review all sedatives</li></ul></div></div></div><h3 style="color:var(--s4)">Quick-recall summary: one situation, one decision</h3><div class="gr" style="--gc:minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr)"><div><div class="bx dk" style="--bf:#b3263a"><h4>Lewy body</h4><p class="small">no antipsychotics</p></div></div><div><div class="bx dk" style="--bf:#b86e00"><h4>Normal test</h4><p class="small">doesn't rule out</p></div></div><div><div class="bx dk" style="--bf:#7b46c7"><h4>Mild–mod AD</h4><p class="small">AChEI</p></div></div><div><div class="bx dk" style="--bf:#2f66d0"><h4>Severe AD</h4><p class="small">memantine</p></div></div><div><div class="bx dk" style="--bf:#6b7a86"><h4>Distress</h4><p class="small">look for pain first</p></div></div></div></div></section><section class="step" data-t="5 Questions"><div class="sh" id="st5"><span class="badge">STEP 5</span><span class="t">AKT Questions</span><span class="r">Choose the single best answer</span></div>
+<p>The answer and explanation appear as soon as you answer each question.</p><div id="qz"></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">All answers and explanations</summary><div class="tw" style="margin-top:8px"><table class="akey"><thead><tr><th>Q</th><th>Ans</th><th>Explanation</th></tr></thead><tbody id="akey"></tbody></table></div></details><p class="small" style="margin-top:12px">Sources: NICE NG97 Dementia: assessment, management and support for people living with dementia and their carers; NICE TA217 Donepezil, galantamine, rivastigmine and memantine for Alzheimer's disease; NICE appraisal documents for lecanemab (ID4043) and donanemab (ID6222); MHRA antipsychotics and stroke risk in dementia; DVLA Assessing fitness to drive. Check current guidance and local formularies before clinical use.</p></section><section class="step" data-t="Readiness" data-c="var(--ok)"><div class="sh"><span class="badge">READINESS</span><span class="t">Your AKT readiness</span><span class="r">Score yourself, then act on the band</span></div>
+<p class="small">Your band and the themes you missed light up once you finish the questions in Step 5.</p><div class="bands"><div data-min="9" data-max="10" style="--bc:var(--ok)"><span class="s">9-10</span><b>Exam-ready</b>You know dementia. Move on, and re-test once in 2 weeks.</div><div data-min="7" data-max="8" style="--bc:var(--blue)"><span class="s">7-8</span><b>Nearly there</b>One area is leaking marks. Revisit only the themes you missed, then re-test within a week.</div><div data-min="5" data-max="6" style="--bc:var(--s3)"><span class="s">5-6</span><b>Shaky</b>Rewrite the types table and the drug table from memory, then repeat in 48 hours.</div><div data-min="0" data-max="4" style="--bc:var(--red)"><span class="s">0-4</span><b>Not yet</b>Work through all four steps again, starting with the types table.</div></div>
+<h3>Which questions you missed tells you what to revisit</h3><div class="tw"><table><thead><tr><th>Theme</th><th>Questions</th><th>Go back to</th><th>If you missed these, the gap is…</th></tr></thead><tbody><tr data-q="1,2,7"><td class="k">Assessment</td><td>Q1, Q2, Q7</td><td></td><td>Normal test doesn't exclude; bloods; NPH</td></tr><tr data-q="3,4,5,8"><td class="k">Drugs</td><td>Q3, Q4, Q5, Q8</td><td>Step 4</td><td>No antipsychotics in DLB; AChEI; bradycardia; vascular</td></tr><tr data-q="6,9,10"><td class="k">Care and support</td><td>Q6, Q9, Q10</td><td>Step 3</td><td>Pain first; DVLA; no tube feeding</td></tr></tbody></table></div>
+<h3>Before you move on: can you state these from memory?</h3><p class="small">Tick each one you can say without looking.</p><ul class="tick" id="tick"><li>Dementia vs delirium vs depression</li><li>Types and clues</li><li>Cognitive tests</li><li>Reversible-cause bloods</li><li>Referral rules</li><li>AChEIs</li><li>Memantine</li><li>Antipsychotic rules</li><li>Driving</li><li>End of life in dementia</li></ul>
+<div class="pearl2"><span class="lb">EXAM PACE</span>the AKT is 160 questions in 160 minutes (since October 2025), so practise at about one minute per question.</div></section>
+</main>
+<div class="pager"><button class="btn g" id="pprev">← Back</button><button class="btn" id="pnext">Next</button></div>
 </div>
 <script>
-{
-const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
-const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
-const $=id=>document.getElementById(id);
-const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
-
-/* ---------- Dementia data ---------- */
-const QS=[["A 76-year-old's daughter reports 18 months of worsening memory. His 6CIT score is normal. What should you do?", ["Continue assessment: a normal test doesn't rule out dementia; consider referral after bloods", "Reassure and discharge", "Repeat the 6CIT in 2 years", "Refer for an EEG", "Start donepezil"], 0, "Continue assessment: a normal test doesn't rule out dementia; consider referral after bloods. NICE NG97."], ["Which blood test is part of the routine NG97 dementia screen?", ["Syphilis serology for everyone", "Vitamin B12 and folate", "APOE genotype", "Anti-NMDA receptor antibodies", "Serum copper"], 1, "Vitamin B12 and folate. With FBC, U&E, calcium, LFTs, TFTs and HbA1c."], ["A man has fluctuating confusion, vivid visual hallucinations of children in the room and a shuffling gait. Which drug class must be avoided?", ["Acetylcholinesterase inhibitors", "Laxatives", "Antipsychotics", "Paracetamol", "Levodopa"], 2, "Antipsychotics. Lewy body dementia: severe sensitivity reactions."], ["What is the first-line drug treatment for mild to moderate Alzheimer's disease?", ["Memantine", "Risperidone", "Lecanemab on the NHS", "An acetylcholinesterase inhibitor (donepezil, galantamine or rivastigmine)", "Aspirin"], 3, "An acetylcholinesterase inhibitor (donepezil, galantamine or rivastigmine). Memantine for moderate (if AChEI not tolerated) or severe."], ["A woman with Alzheimer's starts donepezil and has two faints. Her pulse is 46. What is the likely cause?", ["Postural hypotension from dementia", "Vasovagal syncope", "Hypoglycaemia", "Seizures", "Bradycardia caused by donepezil"], 4, "Bradycardia caused by donepezil. AChEIs can cause bradycardia and heart block; stop and get an ECG."], ["A care home resident with dementia becomes agitated in the evenings. What should be done first?", ["Start haloperidol", "Start lorazepam", "Increase donepezil", "Refer for admission", "Look for causes such as pain, constipation, infection or environment"], 4, "Look for causes such as pain, constipation, infection or environment. Use a pain tool such as PAINAD or Abbey."], ["Which triad suggests normal pressure hydrocephalus?", ["Fever, rash and confusion", "Tremor, rigidity and bradykinesia", "Headache, vomiting and papilloedema", "Gait disturbance, urinary incontinence and cognitive decline", "Visual hallucinations, fluctuation and parkinsonism"], 3, "Gait disturbance, urinary incontinence and cognitive decline. Potentially treatable: refer."], ["Which drug treatment does NICE recommend for vascular dementia alone?", ["Donepezil", "Memantine", "None of the cognitive enhancers: manage vascular risk factors", "Galantamine", "Rivastigmine"], 2, "None of the cognitive enhancers: manage vascular risk factors. Consider AChEIs only if mixed with Alzheimer's or Lewy body disease."], ["A man recently diagnosed with dementia asks about driving. What is correct?", ["He must stop driving immediately by law", "He must tell the DVLA, which will decide if he can continue", "He need not tell anyone", "Only his insurer needs to know", "Only if he has had an accident"], 1, "He must tell the DVLA, which will decide if he can continue. Many can drive for a time with review."], ["A woman with severe dementia is eating less and coughing with meals. Her family ask about a feeding tube. What does NICE advise?", ["Don't routinely use enteral tube feeding in severe dementia; support careful hand feeding", "Insert a PEG", "Start nasogastric feeding", "Stop all oral intake", "Admit for IV fluids"], 0, "Don't routinely use enteral tube feeding in severe dementia; support careful hand feeding. Unless a potentially reversible cause of dysphagia."]];
-const SRT2=[["Gradual memory loss first", "Alzheimer's", ""], ["Stepwise decline after TIAs", "Vascular", ""], ["Fluctuation, visual hallucinations, parkinsonism", "Lewy body", ""], ["Age 58, disinhibited, memory preserved", "Frontotemporal", ""]];
-const SRT3=[["Confused since yesterday, drowsy", "Delirium", ""], ["'Don't know' answers, low mood", "Depression", ""], ["Losing track of bills over 2 years", "Dementia", ""]];
-const SRT6=[["Lecanemab is available on the NHS", "Trap", "Not recommended"], ["Refer young-onset dementia", "True", ""], ["Donepezil can cause bradycardia", "True", ""], ["Haloperidol is safe in Lewy body dementia", "Trap", ""]];
-
-/* ---------- shared lesson helpers ---------- */
-function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
-function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
-function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
-let TG=new Set();
-function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
-function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
-function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
-
-/* ---------- scenes ---------- */
-const S=[
-{ch:0,tag:"OLDER 03",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">3<\/div><div><b style=\"font-size:20px\">Dementia<\/b><p>NG97 · AChE inhibitors · antipsychotic limits<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span>Dementia or a <b>look-alike<\/b>?<\/span><\/li><li class=\"r\" data-i=\"2\"><span>The <b>types<\/b> and their clues<\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Bloods<\/b> and referral<\/span><\/li><li class=\"r\" data-i=\"4\"><span>AChEIs, memantine, <b>antipsychotics<\/b><\/span><\/li><\/ol>",b:[[0, "Older people and palliative care topic 3: dementia."], [1, "Dementia or a look-alike?."], [2, "The types and their clues."], [3, "Bloods and referral."], [4, "AChEIs, memantine, antipsychotics."]]},
-{ch:1,tag:"STEP 1 · RECOGNISE",h:"Which type?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Gradual memory loss first<\/p><div class=\"sbtn\"><button data-o=\"Alzheimer&#x27;s\">Alzheimer&#x27;s<\/button><button data-o=\"Vascular\">Vascular<\/button><button data-o=\"Lewy body\">Lewy body<\/button><button data-o=\"Frontotemporal\">Frontotemporal<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Stepwise decline after TIAs<\/p><div class=\"sbtn\"><button data-o=\"Alzheimer&#x27;s\">Alzheimer&#x27;s<\/button><button data-o=\"Vascular\">Vascular<\/button><button data-o=\"Lewy body\">Lewy body<\/button><button data-o=\"Frontotemporal\">Frontotemporal<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Fluctuation, visual hallucinations, parkinsonism<\/p><div class=\"sbtn\"><button data-o=\"Alzheimer&#x27;s\">Alzheimer&#x27;s<\/button><button data-o=\"Vascular\">Vascular<\/button><button data-o=\"Lewy body\">Lewy body<\/button><button data-o=\"Frontotemporal\">Frontotemporal<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Age 58, disinhibited, memory preserved<\/p><div class=\"sbtn\"><button data-o=\"Alzheimer&#x27;s\">Alzheimer&#x27;s<\/button><button data-o=\"Vascular\">Vascular<\/button><button data-o=\"Lewy body\">Lewy body<\/button><button data-o=\"Frontotemporal\">Frontotemporal<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT2)},b:[[1, "Sort each one, then press next."]]},
-{ch:1,tag:"STEP 1 · RECOGNISE",h:"What is it?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Confused since yesterday, drowsy<\/p><div class=\"sbtn\"><button data-o=\"Delirium\">Delirium<\/button><button data-o=\"Depression\">Depression<\/button><button data-o=\"Dementia\">Dementia<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>&#x27;Don&#x27;t know&#x27; answers, low mood<\/p><div class=\"sbtn\"><button data-o=\"Delirium\">Delirium<\/button><button data-o=\"Depression\">Depression<\/button><button data-o=\"Dementia\">Dementia<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Losing track of bills over 2 years<\/p><div class=\"sbtn\"><button data-o=\"Delirium\">Delirium<\/button><button data-o=\"Depression\">Depression<\/button><button data-o=\"Dementia\">Dementia<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT3)},b:[[1, "Sort each one, then press next."]]},
-{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Before referral (NG97)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Bloods<\/h3><ul class=\"b\"><li>FBC, U&E, calcium, LFTs<\/li><li>TFTs, B12, folate, HbA1c<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Review<\/h3><ul class=\"b\"><li>Anticholinergic burden<\/li><li>Hearing and vision<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Rule<\/h3><ul class=\"b\"><li>A normal cognitive test doesn't exclude dementia<\/li><\/ul><\/div><\/div>",b:[[1, "Bloods. FBC, U&E, calcium, LFTs. TFTs, B12, folate, HbA1c."], [2, "Review. Anticholinergic burden. Hearing and vision."], [3, "Rule. A normal cognitive test doesn't exclude dementia."]]},
-{ch:3,tag:"STEP 3 · MANAGE",h:"Treatment",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>AChE inhibitors<\/h3><ul class=\"b\"><li>Donepezil, galantamine, rivastigmine<\/li><li>Mild to moderate Alzheimer's<\/li><li>Bradycardia, syncope<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Memantine<\/h3><ul class=\"b\"><li>Moderate (if AChEI unsuitable) or severe<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Antipsychotics<\/h3><ul class=\"b\"><li>Only if risk of harm or severe distress<\/li><li>Lowest dose, review at 6 weeks<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Lewy body<\/h3><ul class=\"b\"><li>Avoid antipsychotics where possible<\/li><\/ul><\/div><\/div>",b:[[1, "AChE inhibitors. Donepezil, galantamine, rivastigmine. Mild to moderate Alzheimer's. Bradycardia, syncope."], [2, "Memantine. Moderate (if AChEI unsuitable) or severe."], [3, "Antipsychotics. Only if risk of harm or severe distress. Lowest dose, review at 6 weeks."], [4, "Lewy body. Avoid antipsychotics where possible."]]},
-{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"True, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Lecanemab is available on the NHS<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Refer young-onset dementia<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Donepezil can cause bradycardia<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Haloperidol is safe in Lewy body dementia<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT6)},b:[[1, "True, or a trap? Then press next."]]},
-{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
-{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Lewy body<\/b>no antipsychotics<\/div><div class=\"num r\" data-i=\"2\"><b>Normal test<\/b>doesn't rule out<\/div><div class=\"num r\" data-i=\"3\"><b>Mild–mod AD<\/b>AChEI<\/div><div class=\"num r\" data-i=\"4\"><b>Severe AD<\/b>memantine<\/div><div class=\"num r\" data-i=\"5\"><b>Distress<\/b>look for pain first<\/div><\/div>",b:[[1, "Lewy body: no antipsychotics."], [2, "Normal test: doesn't rule out."], [3, "Mild–mod AD: AChEI."], [4, "Severe AD: memantine."], [5, "Distress: look for pain first. That's older people and palliative care topic 3."]]}
-];
-let qi=0,qa=[];
-function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
- box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
- ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
- <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
- box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
- $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
- if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
-function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
- const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
- box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
- $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
-
-/* ---------- speech ---------- */
-const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
-const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
-const synth=window.speechSynthesis;let voices=[];
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
- const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
- voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
- voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
- voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
-voiceS.onchange=()=>{voiceS.dataset.touched=1};
-function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
- if(synth)synth.cancel();
- if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
- const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
- let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
- u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
-
-/* ---------- player ---------- */
-let si=0,bi=-1,playing=false,timer=null;
-$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
-$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
-function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
- stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
- $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
- $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
-function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
-function beat(){const s=S[si];bi++;
- if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
-  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
- const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
-function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
-function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
-function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
- if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
-playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
-$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
-speedS.onchange=()=>{};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
-render();reveal(99);
-}
+window.LESSON={"name": "Dementia", "walk": "dementia-walkthrough.html", "qs": [["A 76-year-old's daughter reports 18 months of worsening memory. His 6CIT score is normal. What should you do?", ["Continue assessment: a normal test doesn't rule out dementia; consider referral after bloods", "Reassure and discharge", "Repeat the 6CIT in 2 years", "Refer for an EEG", "Start donepezil"], 0, "Continue assessment: a normal test doesn't rule out dementia; consider referral after bloods. NICE NG97."], ["Which blood test is part of the routine NG97 dementia screen?", ["Syphilis serology for everyone", "Vitamin B12 and folate", "APOE genotype", "Anti-NMDA receptor antibodies", "Serum copper"], 1, "Vitamin B12 and folate. With FBC, U&E, calcium, LFTs, TFTs and HbA1c."], ["A man has fluctuating confusion, vivid visual hallucinations of children in the room and a shuffling gait. Which drug class must be avoided?", ["Acetylcholinesterase inhibitors", "Laxatives", "Antipsychotics", "Paracetamol", "Levodopa"], 2, "Antipsychotics. Lewy body dementia: severe sensitivity reactions."], ["What is the first-line drug treatment for mild to moderate Alzheimer's disease?", ["Memantine", "Risperidone", "Lecanemab on the NHS", "An acetylcholinesterase inhibitor (donepezil, galantamine or rivastigmine)", "Aspirin"], 3, "An acetylcholinesterase inhibitor (donepezil, galantamine or rivastigmine). Memantine for moderate (if AChEI not tolerated) or severe."], ["A woman with Alzheimer's starts donepezil and has two faints. Her pulse is 46. What is the likely cause?", ["Postural hypotension from dementia", "Vasovagal syncope", "Hypoglycaemia", "Seizures", "Bradycardia caused by donepezil"], 4, "Bradycardia caused by donepezil. AChEIs can cause bradycardia and heart block; stop and get an ECG."], ["A care home resident with dementia becomes agitated in the evenings. What should be done first?", ["Start haloperidol", "Start lorazepam", "Increase donepezil", "Refer for admission", "Look for causes such as pain, constipation, infection or environment"], 4, "Look for causes such as pain, constipation, infection or environment. Use a pain tool such as PAINAD or Abbey."], ["Which triad suggests normal pressure hydrocephalus?", ["Fever, rash and confusion", "Tremor, rigidity and bradykinesia", "Headache, vomiting and papilloedema", "Gait disturbance, urinary incontinence and cognitive decline", "Visual hallucinations, fluctuation and parkinsonism"], 3, "Gait disturbance, urinary incontinence and cognitive decline. Potentially treatable: refer."], ["Which drug treatment does NICE recommend for vascular dementia alone?", ["Donepezil", "Memantine", "None of the cognitive enhancers: manage vascular risk factors", "Galantamine", "Rivastigmine"], 2, "None of the cognitive enhancers: manage vascular risk factors. Consider AChEIs only if mixed with Alzheimer's or Lewy body disease."], ["A man recently diagnosed with dementia asks about driving. What is correct?", ["He must stop driving immediately by law", "He must tell the DVLA, which will decide if he can continue", "He need not tell anyone", "Only his insurer needs to know", "Only if he has had an accident"], 1, "He must tell the DVLA, which will decide if he can continue. Many can drive for a time with review."], ["A woman with severe dementia is eating less and coughing with meals. Her family ask about a feeding tube. What does NICE advise?", ["Don't routinely use enteral tube feeding in severe dementia; support careful hand feeding", "Insert a PEG", "Start nasogastric feeding", "Stop all oral intake", "Admit for IV fluids"], 0, "Don't routinely use enteral tube feeding in severe dementia; support careful hand feeding. Unless a potentially reversible cause of dysphagia."]], "bands": [[9, "Exam-ready", "You know dementia. Move on, and re-test once in 2 weeks.", "var(--ok)", 14], [7, "Nearly there", "One area is leaking marks. Revisit only the themes you missed, then re-test within a week.", "var(--blue)", 7], [5, "Shaky", "Rewrite the types table and the drug table from memory, then repeat in 48 hours.", "var(--s3)", 2], [0, "Not yet", "Work through all four steps again, starting with the types table.", "var(--red)", 0]], "radarHead": "What the AKT asks about this topic", "angle": "<p>Dementia questions test <b style=\"color:var(--red)\">who to refer</b> (and that a normal screening test doesn't exclude dementia), the <b style=\"color:var(--red)\">reversible-cause bloods</b>, the <b style=\"color:var(--red)\">types</b> and their clues (especially <b style=\"color:var(--red)\">Lewy body</b>), <b style=\"color:var(--red)\">AChEI and</b> <b style=\"color:var(--red)\">memantine</b> rules, when an <b style=\"color:var(--red)\">antipsychotic</b> is allowed, driving, and support for carers.</p>", "radar": [{"t": "Assessment", "d": "Normal test doesn't exclude; bloods; NPH", "q": [1, 2, 7], "go": "st1"}, {"t": "Drugs", "d": "No antipsychotics in DLB; AChEI; bradycardia; vascular", "q": [3, 4, 5, 8], "go": "st4"}, {"t": "Care and support", "d": "Pain first; DVLA; no tube feeding", "q": [6, 9, 10], "go": "st3"}]};
+document.getElementById("akey").innerHTML=LESSON.qs.map((q,i)=>`<tr><td>Q${i+1}</td><td>${"ABCDE"[q[2]]}</td><td><b>${q[1][q[2]]}.</b> ${q[3]}</td></tr>`).join("");
+(function(){const k="rtg-tick:"+location.pathname,s=JSON.parse(localStorage.getItem(k)||"[]");document.querySelectorAll("#tick li").forEach((l,i)=>{l.classList.toggle("y",s.includes(i));l.onclick=()=>{const j=s.indexOf(i);j<0?s.push(i):s.splice(j,1);l.classList.toggle("y");localStorage.setItem(k,JSON.stringify(s))}})})();
 </script>
+<script src="/lesson/full.js"></script>
 <script src="/time.js" defer></script>
 <script src="/studied.js"></script>
 </body>

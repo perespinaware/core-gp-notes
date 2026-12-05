@@ -1,275 +1,40 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB"><!-- built by tools/convert-all.py -->
 <head>
 <meta charset="utf-8">
 <script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bias, racism and cultural safety in the consultation · Equality and Inclusion · Road to GP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
-   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
-   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
-   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
-   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
-   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-b{font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
-h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 0 14px}
-.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
-.rail button.on{color:#fff;background:var(--c)}
-.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
-.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
-.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
-.r:not(.in){display:none}
-.r.in{animation:rin .5s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
-.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
-ul.b{list-style:none;margin:0;padding:0}
-ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
-ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
-ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-ol.dec li span{display:block}
-.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
-.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
-.title p{margin:6px 0 0;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
-.chip small{display:block;font-weight:700;margin-top:4px}
-.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
-.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
-.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
-.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
-.meter{margin:6px 0 12px}
-.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
-.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
-.track i{display:block;height:100%}
-.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
-.tw{position:relative}
-input[type=range]{width:100%;accent-color:var(--c);height:32px}
-.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
-.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
-.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
-.pill.hi{background:var(--red);color:#fff}
-.pill.pop{transform:scale(1.08)}
-.plist{display:grid;gap:8px}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
-.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
-.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
-.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
-.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
-.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
-.ladder{display:grid;gap:8px}
-.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
-.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
-.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
-.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
-.opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
-.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
-.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
-.opt:disabled{cursor:default}
-.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
-.fb.no{border-color:var(--red);background:var(--stopbg)}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.qdots{display:flex;gap:5px;flex-wrap:wrap}
-.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
-.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
-.btn.ghost{background:var(--line);color:var(--ink)}
-.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
-.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
-.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
-.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
-.ctl .grow{flex:1}
-.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
-.prog{height:5px;background:var(--line)}
-.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
-.hint{font-size:14px;color:var(--mut);margin-top:12px}
-.pulse{animation:pu 1.4s ease-in-out infinite}
-@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
-@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
-@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
-.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
-.strips{display:grid;gap:8px;margin-bottom:14px}
-.strip svg{display:block;width:100%;height:64px;border-radius:8px}
-.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
-.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
-.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
-.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
-.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
-.scorebox .res{font-size:clamp(56px,8vw,88px)}
-.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
-.sl{margin-bottom:8px}
-.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
-.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sc1 p{margin:0 0 8px;font-weight:700}
-.sbtn{display:flex;gap:6px;flex-wrap:wrap}
-.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
-.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
-.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
-.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
-@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
-.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
-.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
-.exitbar .exit{background:var(--c,#16212a);color:#fff}
-.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
-.exitbar a:hover{text-decoration:underline}
-.exitbar.now{box-shadow:none}
-</style>
+<link rel="stylesheet" href="/lesson/full.css">
 <script src="/sync.js"></script>
 </head>
-<body>
+<body class="stat">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Equality and Inclusion</a></nav>
-<h1>Bias, racism and cultural safety in the consultation</h1>
-<p class="sub">Topic 6 of Core Equality, Diversity and Inclusion for General Practice, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself. <span class="yld" title="AKT relevance: 3 of 5" style="display:inline-block;margin-left:8px;font-weight:700;color:#b7791f;white-space:nowrap">AKT relevance ★★★☆☆</span></p>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
-<section class="player" id="player" aria-label="Lesson player">
-<div class="prog"><span id="prog"></span></div>
-<div class="stage" id="stage" aria-live="polite"></div>
-<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
-<div class="ctl">
-<button id="prev" aria-label="Previous scene">◀</button>
-<button class="play" id="play">▶ Play</button>
-<button id="next" aria-label="Next scene">▶▶</button>
-<span class="grow"></span>
-<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
-<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
-</div>
-</section>
-<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">← Home</a> › <a href="./">Equality and Inclusion</a></nav>
+<header class="banner"><div class="no">06</div><div><h1>Bias, racism and cultural safety in the consultation</h1><div class="m">GMC Good medical practice (2024) · NHS England Patient and Carer Race Equality Framework (PCREF, 2023) · MBRRACE-UK Saving Lives, Improving Mothers' Care (2025 and 2026) · NHS England Mental Health Act statistics 2024–25 · Macpherson Report (1999) · Kleinman explanatory model questions · Berlin and Fowkes LEARN model (1983) <span class="yld" style="color:#ffd36b">AKT relevance ★★★</span></div></div></header>
+<p class="sub">Everything in this topic of Core Equality, Diversity and Inclusion, in the guide's own steps. Start with the exam radar, read each step, then test yourself.</p>
+<div class="modes"><span class="on">Full lesson</span><a href="bias-racism-cultural-safety-walkthrough.html">Narrated walkthrough</a></div>
+<nav id="rail" aria-label="Steps"></nav>
+<div class="bar"><span id="bar"></span></div>
+<main id="stage">
+<section class="step" data-t="1 The rule"><div class="sh" id="st1" data-hs="1" data-q="1,2,5,9"><span class="badge">STEP 1</span><span class="t">The rule</span><span class="r">Types of bias and racism</span></div><div class="think" data-case="Which report defined institutional racism as “the collective failure of an organisation to provide an appropriate and professional service to people because of their colour, culture, or ethnic origin”?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Bias in clinical reasoning</h4><ul class="b"><li><b>Implicit (unconscious) bias</b>: automatic associations that affect judgement without awareness</li><li>Measured by the <b>Implicit Association Test</b></li><li><b>Stereotyping</b>: applying group assumptions to an individual</li><li><b>Confirmation bias</b>: seeking evidence that fits a first impression</li><li><b>Diagnostic overshadowing</b>: attributing symptoms to a known condition or background</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Levels of racism</h4><ul class="b"><li><b>Interpersonal</b>: between individuals (comments, assumptions)</li><li><b>Institutional</b>: the collective failure of an organisation to give an appropriate service because of colour, culture or ethnic origin (<b>Macpherson</b>, 1999)</li><li><b>Structural</b>: across systems such as housing, employment and justice</li><li><b>Microaggressions</b>: everyday slights (“where are you really from?”)</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#2f66d0">Concept</th><th style="background:#2f66d0">Meaning</th></tr></thead><tbody><tr><td class="k"><b>Cultural competence</b></td><td>Knowledge and skills for working across cultures; risks becoming a list of stereotypes</td></tr><tr><td class="k"><b>Cultural humility</b></td><td>Lifelong self-reflection; the patient is the expert on their culture (Tervalon and Murray-García, 1998)</td></tr><tr><td class="k"><b>Cultural safety</b></td><td>Care judged safe <b>by the patient</b>; began in New Zealand with Māori nurses (Ramsden)</td></tr><tr><td class="k"><b>Explanatory model</b></td><td>The patient's own account of their illness: cause, meaning, fears, hoped-for treatment (<b>Kleinman</b>)</td></tr><tr><td class="k"><b>LEARN model</b></td><td><b>L</b>isten, <b>E</b>xplain, <b>A</b>cknowledge, <b>R</b>ecommend, <b>N</b>egotiate (Berlin and Fowkes)</td></tr></tbody></table></div></div></section><section class="step" data-t="2 The evidence"><div class="sh" id="st2" data-hs="2" data-q="3,4,10"><span class="badge">STEP 2</span><span class="t">The evidence</span><span class="r">Where outcomes differ</span></div><div class="think" data-case="In the MBRRACE-UK report for 2022–24, how did maternal mortality for Black women compare with White women?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#0b8577">Area</th><th style="background:#0b8577">Evidence (England and UK)</th></tr></thead><tbody><tr><td class="k"><b>Maternal deaths</b></td><td>2022–24: Black women nearly <b>3 times</b> as likely to die as White women; women in the most deprived areas about twice as likely (MBRRACE-UK 2026)</td></tr><tr><td class="k"><b>Mental Health Act</b></td><td>2024–25: Black people detained at about <b>3.8 times</b> the rate of White people; much more likely to be on community treatment orders</td></tr><tr><td class="k"><b>Pain</b></td><td>Pain in ethnic minority patients is more often underestimated and undertreated</td></tr><tr><td class="k"><b>Access to mental</b> <b>health care</b></td><td>Black people are less likely to reach talking therapies and more likely to arrive via police or crisis routes</td></tr><tr><td class="k"><b>Learning disability</b></td><td>People from ethnic minority groups with a learning disability die younger than White people with a learning disability (LeDeR)</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>PCREF</h4><ul class="b"><li><b>Patient and Carer Race Equality Framework</b> (NHS England, 2023)</li><li>Required for <b>mental health trusts</b> and providers</li><li>Leadership accountability, data on race, patient feedback</li><li>Aims to reduce racial inequalities in access, experience and outcomes</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Language that carries bias</h4><ul class="b"><li>“<b>Non-compliant</b>” or “difficult”: explore barriers instead</li><li>Labels such as “Mediterranean syndrome” for pain are stereotypes</li><li>Describing patients by race when it isn't clinically relevant</li><li>“BAME” hides very different groups' needs</li></ul></div></div></div><div class="bx st dash" style="--bs:#e2909b"><span class="lb">AKT PEARL</span><p>MBRRACE-UK found that women from ethnic minority groups were more often described with stereotyped language and had concerns dismissed. Listening to the woman is a safety intervention.</p></div></div></section><section class="step" data-t="3 In practice"><div class="sh" id="st3" data-hs="3" data-q="6,7,8"><span class="badge">STEP 3</span><span class="t">In practice</span><span class="r">Consulting across cultures</span></div><div class="think" data-case="A patient with a learning disability has abdominal pain. Staff attribute his distress to “behaviour”. This is an example of…" data-q="How would you answer this? Open the step and check."></div><div class="body"><ul class="b"><li><b class="nm">1.</b> <b>Notice your assumptions</b> before and during the consultation</li><li><b class="nm">2.</b> Ask about the patient's <b>explanatory model</b>: “What do you think is causing this?” “What worries you most?”</li><li><b class="nm">3.</b> Use a <b>professional interpreter</b> when language is a barrier</li><li><b class="nm">4.</b> Explain and <b>negotiate</b> a plan that fits their beliefs and life (LEARN)</li><li><b class="nm">5.</b> <b>Check</b> understanding and safety net; reflect afterwards on what you might have missed</li></ul><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Kleinman's questions (selected)</h4><ul class="b"><li>What do you call the problem?</li><li>What do you think caused it?</li><li>Why do you think it started when it did?</li><li>What do you fear most about it?</li><li>What kind of treatment do you think you should receive?</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>When a patient is racist to staff</h4><ul class="b"><li>Staff have a right to work without abuse; the practice must protect them</li><li>Set a boundary calmly; a warning can be given</li><li>Requests for a clinician of a particular <b>race</b> are not usually accommodated</li><li>Requests for a clinician of the <b>same sex</b> for intimate care, often for religious reasons, are accommodated where possible</li><li>Violence: report to police, immediate removal and the special allocation scheme</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#b86e00">Scenario</th><th style="background:#b86e00">Best response</th></tr></thead><tbody><tr><td class="k"><b>Black woman 3 days postnatal says “something is</b> <b>wrong”, obs borderline</b></td><td>Take it seriously, examine fully, low threshold to escalate</td></tr><tr><td class="k"><b>Colleague jokes about “drama” from patients of</b> <b>one nationality</b></td><td>Challenge it and raise it (GMP 2024: act on discrimination)</td></tr><tr><td class="k"><b>Patient believes her symptoms are due to a curse</b></td><td>Explore her model respectfully, explain yours, negotiate a plan</td></tr><tr><td class="k"><b>Note says “non-compliant with insulin”</b></td><td>Explore barriers: cost, fasting, fear, understanding</td></tr><tr><td class="k"><b>Patient refuses to see a GP because of their</b> <b>ethnicity</b></td><td>Explain that's not appropriate; offer another appointment time, record and support the colleague</td></tr><tr><td class="k"><b>You realise you assumed a patient didn't speak</b> <b>English</b></td><td>Reflect, apologise if needed, ask preferred language</td></tr><tr><td class="k"><b>Young Black man with chest pain, labelled</b> <b>“anxious”</b></td><td>Avoid overshadowing: assess properly</td></tr><tr><td class="k"><b>Pain score seems out of proportion to you</b></td><td>Believe and assess; treat pain adequately</td></tr></tbody></table></div></div></section><section class="step" data-t="4 Traps and AKT facts"><div class="sh" id="st4"><span class="badge">STEP 4</span><span class="t">Traps and AKT facts</span><span class="r">Where the AKT catches people</span></div><div class="think" data-q="Before you read: where the akt catches people. What do you already know?"></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Classic traps</h4><ul class="b"><li>Institutional racism definition: <b>Macpherson</b> (1999, Stephen Lawrence inquiry)</li><li>Explanatory model: <b>Kleinman</b></li><li>Cultural safety is defined by the <b>patient</b></li><li>Black women: about <b>3×</b> maternal death rate (2022–24)</li><li>Black people: about <b>4×</b> MHA detention rate</li><li>PCREF applies to <b>mental health</b> providers</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>SCA angle</h4><ul class="b"><li>Ask about beliefs without judging them</li><li>Never use a child as interpreter</li><li>Name and validate concerns about being dismissed</li><li>Avoid “non-compliant”; ask what gets in the way</li><li>Agree a plan the patient can actually follow</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#7b46c7">The stem says…</th><th style="background:#7b46c7">Answer</th></tr></thead><tbody><tr><td class="k"><b>Patient's own account of illness cause and meaning</b></td><td><b>Explanatory model</b> (Kleinman)</td></tr><tr><td class="k"><b>Organisation's collective failure to serve people of a certain ethnicity</b></td><td><b>Institutional racism</b></td></tr><tr><td class="k"><b>Test that measures implicit associations</b></td><td><b>Implicit Association Test</b></td></tr><tr><td class="k"><b>Listen, Explain, Acknowledge, Recommend, Negotiate</b></td><td><b>LEARN</b> model</td></tr><tr><td class="k"><b>Framework to reduce racial inequality in mental health trusts</b></td><td><b>PCREF</b></td></tr><tr><td class="k"><b>Patient-defined safe care</b></td><td><b>Cultural safety</b></td></tr><tr><td class="k"><b>Symptom attributed to a known diagnosis, delaying real cause</b></td><td><b>Diagnostic overshadowing</b></td></tr></tbody></table></div><h3 style="color:var(--s4)">Quick-recall summary</h3><div class="gr" style="--gc:minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr)"><div><div class="bx dk" style="--bf:#2f66d0"><h4>Bias</h4><p class="small">implicit · stereotype</p></div></div><div><div class="bx dk" style="--bf:#0b8577"><h4>Macpherson</h4><p class="small">institutional racism</p></div></div><div><div class="bx dk" style="--bf:#b86e00"><h4>Kleinman</h4><p class="small">explanatory model</p></div></div><div><div class="bx dk" style="--bf:#7b46c7"><h4>LEARN</h4><p class="small">negotiate a plan</p></div></div><div><div class="bx dk" style="--bf:#b3263a"><h4>Evidence</h4><p class="small">maternity · MHA</p></div></div></div></div></section><section class="step" data-t="5 Questions"><div class="sh" id="st5"><span class="badge">STEP 5</span><span class="t">AKT Questions</span><span class="r">Choose the single best answer</span></div>
+<p>The answer and explanation appear as soon as you answer each question.</p><div id="qz"></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">All answers and explanations</summary><div class="tw" style="margin-top:8px"><table class="akey"><thead><tr><th>Q</th><th>Ans</th><th>Explanation</th></tr></thead><tbody id="akey"></tbody></table></div></details><p class="small" style="margin-top:12px">Sources: Macpherson W, The Stephen Lawrence Inquiry (1999); Kleinman A, Eisenberg L, Good B, Culture, illness and care, Ann Intern Med 1978; Berlin E and Fowkes W, The LEARN model (1983); Tervalon M and Murray-García J (1998); MBRRACE-UK, Saving Lives, Improving Mothers' Care (2025, 2026); NHS England, Mental Health Act statistics, annual figures 2024–25; NHS England, Patient and Carer Race Equality Framework (2023); GMC, Good medical practice (2024). Check current guidance and local formularies before clinical use.</p></section><section class="step" data-t="Readiness" data-c="var(--ok)"><div class="sh"><span class="badge">READINESS</span><span class="t">Your AKT readiness</span><span class="r">Score yourself, then act on the band</span></div>
+<p class="small">Your band and the themes you missed light up once you finish the questions in Step 5.</p><div class="bands"><div data-min="9" data-max="10" style="--bc:var(--ok)"><span class="s">9-10</span><b>Exam-ready</b>You know the concepts and evidence. Move on, and re-test once in 2 weeks.</div><div data-min="7" data-max="8" style="--bc:var(--blue)"><span class="s">7-8</span><b>Nearly there</b>One area is slipping. Redo the questions you missed, then re-test within a week.</div><div data-min="5" data-max="6" style="--bc:var(--s3)"><span class="s">5-6</span><b>Shaky</b>Write the definitions table and evidence table from memory daily for 3 days.</div><div data-min="0" data-max="4" style="--bc:var(--red)"><span class="s">0-4</span><b>Not yet</b>Work through all four steps again, starting with Step 1.</div></div>
+<h3>Which questions you missed tells you what to revisit</h3><div class="tw"><table><thead><tr><th>Theme</th><th>Questions</th><th>Go back to</th><th>If you missed these, the gap is…</th></tr></thead><tbody><tr data-q="1,2,5,9"><td class="k">Definitions and models</td><td>Q1, Q2, Q5, Q9</td><td>Step 1</td><td>Macpherson; Kleinman; cultural safety; IAT</td></tr><tr data-q="3,4,10"><td class="k">Evidence</td><td>Q3, Q4, Q10</td><td>Step 2</td><td>MBRRACE; PCREF; MHA rates</td></tr><tr data-q="6,7,8"><td class="k">Consulting and conduct</td><td>Q6, Q7, Q8</td><td>Step 3</td><td>Overshadowing; barriers; racist patients</td></tr></tbody></table></div>
+<h3>Before you move on: can you state these from memory?</h3><p class="small">Tick each one you can say without looking.</p><ul class="tick" id="tick"><li>Implicit bias</li><li>Three levels of racism</li><li>Macpherson definition</li><li>Competence, humility, safety</li><li>Kleinman questions</li><li>LEARN</li><li>Maternal death evidence</li><li>MHA disparities</li><li>PCREF</li><li>Racist patients and staff protection</li></ul>
+<div class="pearl2"><span class="lb">EXAM PACE</span>the AKT is 160 questions in 160 minutes (since October 2025), so practise at about one minute per question.</div></section>
+</main>
+<div class="pager"><button class="btn g" id="pprev">← Back</button><button class="btn" id="pnext">Next</button></div>
 </div>
 <script>
-{
-const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
-const CH=["Intro","1 The rule","2 The evidence","3 In practice","4 Traps","5 Quiz","Recap"];
-const $=id=>document.getElementById(id);
-const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
-
-/* ---------- Bias, racism and cultural safety in the consultation data ---------- */
-const QS=[["Which report defined institutional racism as “the collective failure of an organisation to provide an appropriate and professional service to people because of their colour, culture, or ethnic origin”?", ["The Black Report", "The Macpherson Report", "The Francis Report", "The Marmot Review", "The Cass Review"], 1, "The Macpherson Report. Macpherson (1999), following the Stephen Lawrence inquiry."], ["Which approach asks the patient what they call the problem, what caused it and what they fear?", ["The Calgary–Cambridge model", "The Pendleton model", "Kleinman's explanatory model", "SPIKES", "The LEARN model"], 2, "Kleinman's explanatory model. Kleinman's questions elicit the patient's explanatory model."], ["In the MBRRACE-UK report for 2022–24, how did maternal mortality for Black women compare with White women?", ["About the same", "Slightly lower", "Ten times higher", "Nearly three times higher", "50% higher"], 3, "Nearly three times higher. Black women had a relative risk of about 2.7 compared with White women."], ["Which framework requires mental health providers to reduce racial inequalities?", ["Core20PLUS5", "The Workforce Race Equality Standard", "The Accessible Information Standard", "The NHS Constitution", "The Patient and Carer Race Equality Framework"], 4, "The Patient and Carer Race Equality Framework. PCREF was introduced by NHS England in 2023."], ["“Care that the patient experiences as safe and respectful of their identity” best describes…", ["Cultural safety", "Cultural competence", "Implicit bias", "Positive action", "Health literacy"], 0, "Cultural safety. Cultural safety is judged by the recipient of care."], ["A patient with a learning disability has abdominal pain. Staff attribute his distress to “behaviour”. This is an example of…", ["Confirmation bias", "Anchoring", "Availability bias", "The prevention paradox", "Diagnostic overshadowing"], 4, "Diagnostic overshadowing. Symptoms are wrongly attributed to an existing condition or label."], ["A note describes a patient as “non-compliant” with medication. What is the most appropriate response?", ["Stop the medication", "Remove the patient from the list", "Add a warning flag", "Explore the barriers to taking the medication", "Refer to secondary care"], 3, "Explore the barriers to taking the medication. Labels hide barriers such as cost, side effects, beliefs or understanding."], ["A patient refuses to see a GP because of the GP's ethnicity. What is the most appropriate approach?", ["Always find a GP of the requested ethnicity", "Remove the patient immediately", "Explain that this isn't a reason to change clinician and support the colleague", "Call the police", "Ignore the request and say nothing"], 2, "Explain that this isn't a reason to change clinician and support the colleague. Race-based requests are not usually accommodated; staff must be protected from discrimination."], ["Which test is used to measure implicit associations?", ["The Mini-Mental State Examination", "The Implicit Association Test", "The AUDIT-C", "The PHQ-9", "The Myers–Briggs Type Indicator"], 1, "The Implicit Association Test. The IAT measures reaction times to paired concepts."], ["Roughly how much more likely were Black people to be detained under the Mental Health Act in 2024–25 than White people?", ["About 4 times", "About the same", "About 1.5 times", "About 10 times", "Less likely"], 0, "About 4 times. Detention rates were about 3.8 times higher."]];
-const SRT2=[["Organisation's collective failure (Macpherson)", "Institutional racism", ""], ["Patient's account of cause and meaning (Kleinman)", "Explanatory model", ""], ["Care judged safe by the patient", "Cultural safety", ""], ["Symptoms put down to a known label", "Diagnostic overshadowing", ""]];
-const SRT5=[["Change clinician because of a GP's race", "Trap", "Not accommodated"], ["Same-sex clinician for intimate care", "True", "Where possible"], ["“Non-compliant” explains the problem", "Trap", "Explore barriers"], ["Kleinman described explanatory models", "True", ""]];
-
-/* ---------- shared lesson helpers ---------- */
-function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
-function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
-function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
-let TG=new Set();
-function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
-function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
-function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
-
-/* ---------- scenes ---------- */
-const S=[
-{ch:0,tag:"EDI 06",h:"What the exam tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">6<\/div><div><b style=\"font-size:20px\">Bias, racism and cultural safety in the consultation<\/b><p>Macpherson · Kleinman · MBRRACE · PCREF<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span>Types of <b>bias<\/b> and racism<\/span><\/li><li class=\"r\" data-i=\"2\"><span>Where <b>outcomes differ<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Explanatory models<\/b> and LEARN<\/span><\/li><li class=\"r\" data-i=\"4\"><span>When patients are <b>racist<\/b> to staff<\/span><\/li><\/ol>",b:[[0, "Equality topic 6: bias and cultural safety."], [1, "Types of bias and racism."], [2, "Where outcomes differ."], [3, "Explanatory models and LEARN."], [4, "When patients are racist to staff."]]},
-{ch:1,tag:"STEP 1 · THE RULE",h:"Name it",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Organisation&#x27;s collective failure (Macpherson)<\/p><div class=\"sbtn\"><button data-o=\"Institutional racism\">Institutional racism<\/button><button data-o=\"Explanatory model\">Explanatory model<\/button><button data-o=\"Cultural safety\">Cultural safety<\/button><button data-o=\"Diagnostic overshadowing\">Diagnostic overshadowing<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Patient&#x27;s account of cause and meaning (Kleinman)<\/p><div class=\"sbtn\"><button data-o=\"Institutional racism\">Institutional racism<\/button><button data-o=\"Explanatory model\">Explanatory model<\/button><button data-o=\"Cultural safety\">Cultural safety<\/button><button data-o=\"Diagnostic overshadowing\">Diagnostic overshadowing<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Care judged safe by the patient<\/p><div class=\"sbtn\"><button data-o=\"Institutional racism\">Institutional racism<\/button><button data-o=\"Explanatory model\">Explanatory model<\/button><button data-o=\"Cultural safety\">Cultural safety<\/button><button data-o=\"Diagnostic overshadowing\">Diagnostic overshadowing<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Symptoms put down to a known label<\/p><div class=\"sbtn\"><button data-o=\"Institutional racism\">Institutional racism<\/button><button data-o=\"Explanatory model\">Explanatory model<\/button><button data-o=\"Cultural safety\">Cultural safety<\/button><button data-o=\"Diagnostic overshadowing\">Diagnostic overshadowing<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT2)},b:[[1, "Name each, then press next."]]},
-{ch:2,tag:"STEP 2 · THE EVIDENCE",h:"Where outcomes differ",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Maternal deaths<\/h3><ul class=\"b\"><li>Black women nearly 3×<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Mental Health Act<\/h3><ul class=\"b\"><li>Black people about 4×<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Pain<\/h3><ul class=\"b\"><li>Underestimated<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>PCREF<\/h3><ul class=\"b\"><li>Race equality in mental health trusts<\/li><\/ul><\/div><\/div>",b:[[1, "Maternal deaths. Black women nearly 3×."], [2, "Mental Health Act. Black people about 4×."], [3, "Pain. Underestimated."], [4, "PCREF. Race equality in mental health trusts."]]},
-{ch:3,tag:"STEP 3 · IN PRACTICE",h:"LEARN",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Listen<\/h3><ul class=\"b\"><li>To their view<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Explain<\/h3><ul class=\"b\"><li>Your view<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Acknowledge<\/h3><ul class=\"b\"><li>Differences<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Recommend, negotiate<\/h3><ul class=\"b\"><li>A shared plan<\/li><\/ul><\/div><\/div>",b:[[1, "Listen. To their view."], [2, "Explain. Your view."], [3, "Acknowledge. Differences."], [4, "Recommend, negotiate. A shared plan."]]},
-{ch:4,tag:"STEP 4 · TRAPS AND AKT FACTS",h:"True, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Change clinician because of a GP&#x27;s race<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Same-sex clinician for intimate care<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>“Non-compliant” explains the problem<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Kleinman described explanatory models<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT5)},b:[[1, "True, or a trap? Then press next."]]},
-{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
-{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Bias<\/b>implicit · stereotype<\/div><div class=\"num r\" data-i=\"2\"><b>Macpherson<\/b>institutional racism<\/div><div class=\"num r\" data-i=\"3\"><b>Kleinman<\/b>explanatory model<\/div><div class=\"num r\" data-i=\"4\"><b>LEARN<\/b>negotiate a plan<\/div><div class=\"num r\" data-i=\"5\"><b>Evidence<\/b>maternity · MHA<\/div><\/div>",b:[[1, "implicit · stereotype: Bias."], [2, "institutional racism: Macpherson."], [3, "explanatory model: Kleinman."], [4, "negotiate a plan: LEARN."], [5, "maternity · MHA: Evidence. That's equality topic 6."]]}
-];
-let qi=0,qa=[];
-function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
- box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
- ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
- <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
- box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
- $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
- if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
-function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
- const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
- box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
- $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
-
-/* ---------- speech ---------- */
-const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
-const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
-const synth=window.speechSynthesis;let voices=[];
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
- const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
- voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
- voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
- voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
-voiceS.onchange=()=>{voiceS.dataset.touched=1};
-function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
- if(synth)synth.cancel();
- if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
- const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
- let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
- u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
-
-/* ---------- player ---------- */
-let si=0,bi=-1,playing=false,timer=null;
-$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
-$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
-function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
- stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
- $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
- $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
-function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
-function beat(){const s=S[si];bi++;
- if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
-  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
- const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
-function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
-function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
-function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
- if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
-playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
-$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
-speedS.onchange=()=>{};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
-render();reveal(99);
-}
+window.LESSON={"name": "Bias, racism and cultural safety in the consultation", "walk": "bias-racism-cultural-safety-walkthrough.html", "qs": [["Which report defined institutional racism as “the collective failure of an organisation to provide an appropriate and professional service to people because of their colour, culture, or ethnic origin”?", ["The Black Report", "The Macpherson Report", "The Francis Report", "The Marmot Review", "The Cass Review"], 1, "The Macpherson Report. Macpherson (1999), following the Stephen Lawrence inquiry."], ["Which approach asks the patient what they call the problem, what caused it and what they fear?", ["The Calgary–Cambridge model", "The Pendleton model", "Kleinman's explanatory model", "SPIKES", "The LEARN model"], 2, "Kleinman's explanatory model. Kleinman's questions elicit the patient's explanatory model."], ["In the MBRRACE-UK report for 2022–24, how did maternal mortality for Black women compare with White women?", ["About the same", "Slightly lower", "Ten times higher", "Nearly three times higher", "50% higher"], 3, "Nearly three times higher. Black women had a relative risk of about 2.7 compared with White women."], ["Which framework requires mental health providers to reduce racial inequalities?", ["Core20PLUS5", "The Workforce Race Equality Standard", "The Accessible Information Standard", "The NHS Constitution", "The Patient and Carer Race Equality Framework"], 4, "The Patient and Carer Race Equality Framework. PCREF was introduced by NHS England in 2023."], ["“Care that the patient experiences as safe and respectful of their identity” best describes…", ["Cultural safety", "Cultural competence", "Implicit bias", "Positive action", "Health literacy"], 0, "Cultural safety. Cultural safety is judged by the recipient of care."], ["A patient with a learning disability has abdominal pain. Staff attribute his distress to “behaviour”. This is an example of…", ["Confirmation bias", "Anchoring", "Availability bias", "The prevention paradox", "Diagnostic overshadowing"], 4, "Diagnostic overshadowing. Symptoms are wrongly attributed to an existing condition or label."], ["A note describes a patient as “non-compliant” with medication. What is the most appropriate response?", ["Stop the medication", "Remove the patient from the list", "Add a warning flag", "Explore the barriers to taking the medication", "Refer to secondary care"], 3, "Explore the barriers to taking the medication. Labels hide barriers such as cost, side effects, beliefs or understanding."], ["A patient refuses to see a GP because of the GP's ethnicity. What is the most appropriate approach?", ["Always find a GP of the requested ethnicity", "Remove the patient immediately", "Explain that this isn't a reason to change clinician and support the colleague", "Call the police", "Ignore the request and say nothing"], 2, "Explain that this isn't a reason to change clinician and support the colleague. Race-based requests are not usually accommodated; staff must be protected from discrimination."], ["Which test is used to measure implicit associations?", ["The Mini-Mental State Examination", "The Implicit Association Test", "The AUDIT-C", "The PHQ-9", "The Myers–Briggs Type Indicator"], 1, "The Implicit Association Test. The IAT measures reaction times to paired concepts."], ["Roughly how much more likely were Black people to be detained under the Mental Health Act in 2024–25 than White people?", ["About 4 times", "About the same", "About 1.5 times", "About 10 times", "Less likely"], 0, "About 4 times. Detention rates were about 3.8 times higher."]], "bands": [[9, "Exam-ready", "You know the concepts and evidence. Move on, and re-test once in 2 weeks.", "var(--ok)", 14], [7, "Nearly there", "One area is slipping. Redo the questions you missed, then re-test within a week.", "var(--blue)", 7], [5, "Shaky", "Write the definitions table and evidence table from memory daily for 3 days.", "var(--s3)", 0], [0, "Not yet", "Work through all four steps again, starting with Step 1.", "var(--red)", 0]], "radarHead": "What the AKT asks about this topic", "angle": "<p>Bias rarely looks like open prejudice. It shows up as <b style=\"color:var(--red)\">whose pain is believed</b>, who is called <b style=\"color:var(--red)\">“non-compliant”</b> and who reaches care in crisis. The AKT tests the <b style=\"color:var(--red)\">definitions and evidence</b>; the SCA rewards <b style=\"color:var(--red)\">curious, respectful</b> consulting.</p>", "radar": [{"t": "Definitions and models", "d": "Macpherson; Kleinman; cultural safety; IAT", "q": [1, 2, 5, 9], "go": "st1"}, {"t": "Evidence", "d": "MBRRACE; PCREF; MHA rates", "q": [3, 4, 10], "go": "st2"}, {"t": "Consulting and conduct", "d": "Overshadowing; barriers; racist patients", "q": [6, 7, 8], "go": "st3"}]};
+document.getElementById("akey").innerHTML=LESSON.qs.map((q,i)=>`<tr><td>Q${i+1}</td><td>${"ABCDE"[q[2]]}</td><td><b>${q[1][q[2]]}.</b> ${q[3]}</td></tr>`).join("");
+(function(){const k="rtg-tick:"+location.pathname,s=JSON.parse(localStorage.getItem(k)||"[]");document.querySelectorAll("#tick li").forEach((l,i)=>{l.classList.toggle("y",s.includes(i));l.onclick=()=>{const j=s.indexOf(i);j<0?s.push(i):s.splice(j,1);l.classList.toggle("y");localStorage.setItem(k,JSON.stringify(s))}})})();
 </script>
+<script src="/lesson/full.js"></script>
 <script src="/time.js" defer></script>
 <script src="/studied.js"></script>
 </body>

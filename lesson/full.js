@@ -45,8 +45,8 @@ stage.querySelectorAll("table.cv").forEach(t=>{const hs=[...t.querySelectorAll("
  const st=t.closest(".step");if(st&&!st.querySelector(".cvnote")){const n=document.createElement("p");n.className="cvnote";n.textContent="Test yourself: tap Hide on a column, recall each answer, then tap a cell to check it.";(t.closest(".tw")||t).after(n)}});
 
 /* hot spots: facts that earn marks, tied to a radar item and the questions that test them */
-stage.querySelectorAll("[data-hs]").forEach(e=>{const it=L.radar&&L.radar[+e.dataset.hs-1],q=(e.dataset.q||"").split(",").filter(Boolean);
- const b=document.createElement("span");b.className="hs";b.title=it?"Exam radar: "+it.t.replace(/<[^>]+>/g,""):"";b.innerHTML=`🎯 <b>Radar ${e.dataset.hs}</b>${q.length?" · "+q.map(x=>"Q"+x).join(" "):""}`;
+stage.querySelectorAll("[data-hs]").forEach(e=>{const ids=e.dataset.hs.split(",").filter(Boolean),its=ids.map(i=>L.radar&&L.radar[+i-1]).filter(Boolean),q=(e.dataset.q||"").split(",").filter(Boolean);
+ const b=document.createElement("span");b.className="hs";b.title=its.length?"Exam radar: "+its.map(it=>it.t.replace(/<[^>]+>/g,"")).join("; "):"";b.innerHTML=`🎯 <b>Radar ${ids.join(", ")}</b>${q.length?" · "+q.map(x=>"Q"+x).join(" "):""}`;
  e.classList.add("hot");if(e.tagName==="LI")e.prepend(b);else{b.classList.add("blk");e.before(b)}});
 /* pickers: tap a button to show its panel */
 stage.querySelectorAll(".pick").forEach(p=>{const bs=[...p.querySelectorAll("[data-k]:not(.pp)")],ps=[...p.querySelectorAll(".pp")];

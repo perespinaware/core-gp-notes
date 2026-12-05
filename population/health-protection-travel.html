@@ -1,275 +1,40 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB"><!-- built by tools/convert-all.py -->
 <head>
 <meta charset="utf-8">
 <script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Health protection: exclusion, contacts and travel health · Population and Planetary Health · Road to GP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
-   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
-   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
-   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
-   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
-   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-b{font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
-h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 0 14px}
-.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
-.rail button.on{color:#fff;background:var(--c)}
-.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
-.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
-.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
-.r:not(.in){display:none}
-.r.in{animation:rin .5s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
-.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
-ul.b{list-style:none;margin:0;padding:0}
-ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
-ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
-ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-ol.dec li span{display:block}
-.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
-.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
-.title p{margin:6px 0 0;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
-.chip small{display:block;font-weight:700;margin-top:4px}
-.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
-.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
-.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
-.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
-.meter{margin:6px 0 12px}
-.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
-.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
-.track i{display:block;height:100%}
-.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
-.tw{position:relative}
-input[type=range]{width:100%;accent-color:var(--c);height:32px}
-.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
-.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
-.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
-.pill.hi{background:var(--red);color:#fff}
-.pill.pop{transform:scale(1.08)}
-.plist{display:grid;gap:8px}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
-.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
-.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
-.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
-.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
-.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
-.ladder{display:grid;gap:8px}
-.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
-.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
-.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
-.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
-.opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
-.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
-.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
-.opt:disabled{cursor:default}
-.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
-.fb.no{border-color:var(--red);background:var(--stopbg)}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.qdots{display:flex;gap:5px;flex-wrap:wrap}
-.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
-.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
-.btn.ghost{background:var(--line);color:var(--ink)}
-.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
-.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
-.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
-.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
-.ctl .grow{flex:1}
-.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
-.prog{height:5px;background:var(--line)}
-.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
-.hint{font-size:14px;color:var(--mut);margin-top:12px}
-.pulse{animation:pu 1.4s ease-in-out infinite}
-@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
-@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
-@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
-.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
-.strips{display:grid;gap:8px;margin-bottom:14px}
-.strip svg{display:block;width:100%;height:64px;border-radius:8px}
-.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
-.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
-.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
-.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
-.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
-.scorebox .res{font-size:clamp(56px,8vw,88px)}
-.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
-.sl{margin-bottom:8px}
-.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
-.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sc1 p{margin:0 0 8px;font-weight:700}
-.sbtn{display:flex;gap:6px;flex-wrap:wrap}
-.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
-.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
-.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
-.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
-@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
-.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
-.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
-.exitbar .exit{background:var(--c,#16212a);color:#fff}
-.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
-.exitbar a:hover{text-decoration:underline}
-.exitbar.now{box-shadow:none}
-</style>
+<link rel="stylesheet" href="/lesson/full.css">
 <script src="/sync.js"></script>
 </head>
-<body>
+<body class="stat">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Population and Planetary Health</a></nav>
-<h1>Health protection: exclusion, contacts and travel health</h1>
-<p class="sub">Topic 5 of Core Population and Planetary Health for General Practice, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself. <span class="yld" title="AKT relevance: 5 of 5" style="display:inline-block;margin-left:8px;font-weight:700;color:#b7791f;white-space:nowrap">AKT relevance ★★★★★</span></p>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
-<section class="player" id="player" aria-label="Lesson player">
-<div class="prog"><span id="prog"></span></div>
-<div class="stage" id="stage" aria-live="polite"></div>
-<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
-<div class="ctl">
-<button id="prev" aria-label="Previous scene">◀</button>
-<button class="play" id="play">▶ Play</button>
-<button id="next" aria-label="Next scene">▶▶</button>
-<span class="grow"></span>
-<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
-<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
-</div>
-</section>
-<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">← Home</a> › <a href="./">Population and Planetary Health</a></nav>
+<header class="banner"><div class="no">05</div><div><h1>Health protection: exclusion, contacts and travel health</h1><div class="m">UKHSA, Health protection in children and young people settings, including education: exclusion periods (updated May 2026) · Green Book chapters on measles (21), varicella (34) and immunoglobulin · UKHSA guidance on varicella and measles post-exposure prophylaxis · UKHSA Guidelines for malaria prevention in travellers from the UK · NaTHNaC TravelHealthPro · WHO International Health Regulations (2005): lifelong yellow fever certificate <span class="yld" style="color:#ffd36b">AKT relevance ★★★★★</span></div></div></header>
+<p class="sub">Everything in this topic of Core Population and Planetary Health, in the guide's own steps. Start with the exam radar, read each step, then test yourself.</p>
+<div class="modes"><span class="on">Full lesson</span><a href="health-protection-travel-walkthrough.html">Narrated walkthrough</a></div>
+<nav id="rail" aria-label="Steps"></nav>
+<div class="bar"><span id="bar"></span></div>
+<main id="stage">
+<section class="step" data-t="1 The idea"><div class="sh" id="st1" data-hs="1" data-q="1,2,8,9"><span class="badge">STEP 1</span><span class="t">The idea</span><span class="r">Exclusion from school and nursery (UKHSA)</span></div><div class="think" data-case="A 5-year-old has chickenpox. The rash appeared on Tuesday. When can he return to school, according to UKHSA guidance?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#2f66d0">Infection</th><th style="background:#2f66d0">Stay away until…</th></tr></thead><tbody><tr><td class="k"><b>Chickenpox</b></td><td><b>5 days</b> after the rash first appears (and lesions crusted)</td></tr><tr><td class="k"><b>Measles</b></td><td><b>4 days</b> after the rash appears</td></tr><tr><td class="k"><b>Mumps</b></td><td><b>5 days</b> after the swelling starts</td></tr><tr><td class="k"><b>Scarlet fever</b></td><td><b>24 hours</b> after starting antibiotics</td></tr><tr><td class="k"><b>Whooping cough</b></td><td><b>2 days</b> after starting antibiotics, or <b>14 days</b> after the cough started if no antibiotics</td></tr><tr><td class="k"><b>Diarrhoea and vomiting</b></td><td><b>48 hours</b> after symptoms stop</td></tr><tr><td class="k"><b>Impetigo</b></td><td>Lesions crusted and healed, or <b>48 hours</b> after starting antibiotics</td></tr><tr><td class="k"><b>Scabies</b></td><td>After the <b>first treatment</b></td></tr><tr><td class="k"><b>Flu; COVID-19</b></td><td>Until recovered; no fever</td></tr><tr><td><b>Hepatitis A, typhoid, STEC </b>E. coli<b>,</b> <b>diphtheria</b></td><td>Seek advice from the <b>health protection team</b></td></tr></tbody></table></div><div class="bx st dash" style="--bs:#e2909b"><span class="lb">AKT PEARL</span><p><b>No exclusion</b>: hand, foot and mouth; slapped cheek (once the rash appears); head lice; threadworms; glandular fever; tonsillitis; conjunctivitis; cold sores; warts and verrucae. Tell the HPT if chickenpox and scarlet fever circulate in the same group.</p></div></div></section><section class="step" data-t="2 The detail"><div class="sh" id="st2" data-hs="2" data-q="3,4"><span class="badge">STEP 2</span><span class="t">The detail</span><span class="r">Exposures in pregnancy and in the immunosuppressed</span></div><div class="think" data-case="A woman at 20 weeks of pregnancy spent an afternoon with a nephew who developed chickenpox the next day. She cannot remember having had chickenpox. What is the next step?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#0b8577">Exposure</th><th style="background:#0b8577">Who is at risk</th><th style="background:#0b8577">What to do</th></tr></thead><tbody><tr><td class="k"><b>Chickenpox or</b> <b>shingles</b></td><td>Pregnant woman or immunosuppressed person with no history of chickenpox</td><td>Check <b>VZV IgG</b> urgently; if not immune, <b>oral antiviral</b> (aciclovir or valaciclovir) from day <b>7 to 14</b> after exposure, as advised by UKHSA</td></tr><tr><td class="k"><b>Measles</b></td><td>Pregnant, immunosuppressed or infant contacts</td><td>Check immunity; <b>human normal immunoglobulin</b> within <b>6 days</b> for susceptible high-risk contacts</td></tr><tr><td class="k"><b>Measles</b></td><td>Healthy unvaccinated contact, 6 months or over, not pregnant</td><td><b>MMR within 72 hours</b> of exposure</td></tr><tr><td class="k"><b>Rubella or slapped</b> <b>cheek</b></td><td>Pregnant woman</td><td>Test for infection; specialist advice if positive</td></tr><tr><td class="k"><b>Meningococcal</b> <b>disease</b></td><td>Household and close contacts</td><td>Antibiotic prophylaxis (ciprofloxacin) and vaccine, arranged by the HPT</td></tr><tr><td class="k"><b>Hepatitis B</b> <b>(needlestick, sexual)</b></td><td>Non-immune exposed person</td><td>Accelerated vaccine course ± HBIG; PEP for HIV within 72 hours where indicated</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Malaria: the ABCD</h4><ul class="b"><li><b>A</b>wareness of risk</li><li><b>B</b>ite prevention: DEET 20–50%, nets, long sleeves at dusk</li><li><b>C</b>hemoprophylaxis, taken correctly</li><li><b>D</b>iagnosis: fever in a returning traveller is <b>malaria</b> <b>until proven otherwise</b>, especially within 3 months</li><li>Prophylaxis is a <b>private</b> prescription</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Malaria tablets: timing</h4><ul class="b"><li><b>Atovaquone–proguanil</b>: start 1–2 days before, stop <b>7</b> <b>days</b> after</li><li><b>Doxycycline</b>: start 1–2 days before, stop <b>4 weeks</b> after</li><li><b>Mefloquine</b>: start 2–3 weeks before, stop 4 weeks after; avoid with depression or epilepsy</li><li>Doxycycline: photosensitivity; not in pregnancy or under 12</li></ul></div></div></div></div></section><section class="step" data-t="3 In practice"><div class="sh" id="st3"><span class="badge">STEP 3</span><span class="t">In practice</span><span class="r">The travel consultation</span></div><div class="think" data-q="Before you read: the travel consultation. What do you already know?"></div><div class="body"><ul class="b"><li><b class="nm">1.</b> Ask <b>where</b> (rural or urban), <b>when</b>, <b>how long</b>, <b>what</b> (visiting friends and relatives, backpacking, Hajj)</li><li><b class="nm">2.</b> Check health: pregnancy, immunosuppression, medicines, past reactions</li><li><b class="nm">3.</b> Check routine vaccines first (MMR, Td/IPV)</li><li><b class="nm">4.</b> Use <b>TravelHealthPro</b> country pages for vaccines and malaria risk</li><li><b class="nm">5.</b> Advise on food and water, bites, sun, sex, insurance, and when to seek help</li></ul><div class="tw"><table class="cv"><thead><tr><th style="background:#b86e00">Travel vaccine</th><th style="background:#b86e00">NHS or private</th><th style="background:#b86e00">Note</th></tr></thead><tbody><tr><td class="k"><b>Hepatitis A, typhoid, cholera, polio (as</b> <b>Td/IPV)</b></td><td><b>Free on the NHS</b></td><td>Typhoid Vi vaccine protects for about 3 years</td></tr><tr><td class="k"><b>Yellow fever</b></td><td>Private, <b>designated</b> <b>centres only</b></td><td>Live; certificate valid for <b>life</b>; caution over 60 and in immunosuppression</td></tr><tr><td class="k"><b>Rabies, Japanese encephalitis, tick-</b> <b>borne encephalitis</b></td><td>Private</td><td>Rabies pre-exposure course for remote travel or animal work</td></tr><tr><td class="k"><b>Hepatitis B for travel; MenACWY for</b> <b>Hajj and Umrah</b></td><td>Private</td><td>MenACWY certificate required for Hajj</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Visiting friends and relatives (VFR)</h4><ul class="b"><li>Highest malaria risk of all travellers</li><li>Often assume they are immune: <b>immunity is lost</b> within months of leaving</li><li>Often travel at short notice: still worth seeing them</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Words that help</h4><ul class="b"><li>“Your immunity from growing up there fades once you've lived here a while”</li><li>“If you get a fever within a year of getting back, tell the doctor you've been away”</li><li>“Keep taking the tablets for the full time after you leave”</li></ul></div></div></div></div></section><section class="step" data-t="4 Traps and AKT facts"><div class="sh" id="st4"><span class="badge">STEP 4</span><span class="t">Traps and AKT facts</span><span class="r">Where the AKT catches people</span></div><div class="think" data-q="Before you read: where the akt catches people. What do you already know?"></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Classic traps</h4><ul class="b"><li>Slapped cheek and hand, foot and mouth: <b>no</b> exclusion</li><li>Whooping cough: <b>2 days</b> on antibiotics or <b>14 days</b> from cough</li><li>Pregnant, non-immune chickenpox contact: <b>antiviral</b> <b>from day 7</b>, not immediately</li><li>Measles PEP: <b>MMR within 72 hours</b>; immunoglobulin within <b>6 days</b></li><li>Yellow fever certificate: valid <b>for life</b></li><li>Malaria prophylaxis is <b>not</b> on NHS prescription</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Numbers to know</h4><ul class="b"><li>Chickenpox: <b>5 days</b> from rash</li><li>Measles: <b>4 days</b> from rash</li><li>Mumps: <b>5 days</b> from swelling</li><li>Scarlet fever: <b>24 hours</b> of antibiotics</li><li>D&amp;V: <b>48 hours</b> symptom-free</li><li>Atovaquone–proguanil: <b>7 days</b> after; doxycycline and mefloquine: <b>4 weeks</b></li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#7b46c7">The stem says…</th><th style="background:#7b46c7">Answer</th></tr></thead><tbody><tr><td class="k"><b>Child with impetigo started flucloxacillin yesterday</b></td><td>Return <b>48 hours</b> after starting antibiotics</td></tr><tr><td class="k"><b>Child with mumps: when can he go back?</b></td><td><b>5 days</b> after the swelling started</td></tr><tr><td class="k"><b>Free travel vaccines on the NHS</b></td><td><b>Hepatitis A, typhoid, cholera, polio</b></td></tr><tr><td class="k"><b>Live travel vaccine at designated centres</b></td><td><b>Yellow fever</b></td></tr><tr><td class="k"><b>Malaria tablet stopped 1 week after return</b></td><td><b>Atovaquone–proguanil</b></td></tr><tr><td class="k"><b>Fever 6 weeks after a trip to Nigeria</b></td><td><b>Same-day malaria test</b></td></tr><tr><td class="k"><b>Unvaccinated healthy sibling of a measles case, exposed yesterday</b></td><td><b>MMR now</b></td></tr></tbody></table></div><h3 style="color:var(--s4)">Quick-recall summary</h3><div class="gr" style="--gc:minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr)"><div><div class="bx dk" style="--bf:#2f66d0"><h4>5 · 4 · 5</h4><p class="small">pox · measles · mumps</p></div></div><div><div class="bx dk" style="--bf:#0b8577"><h4>24 h · 48 h</h4><p class="small">scarlet · D&amp;V</p></div></div><div><div class="bx dk" style="--bf:#b86e00"><h4>VZV</h4><p class="small">antiviral day 7–14</p></div></div><div><div class="bx dk" style="--bf:#7b46c7"><h4>ABCD</h4><p class="small">malaria</p></div></div><div><div class="bx dk" style="--bf:#b3263a"><h4>NHS-free</h4><p class="small">hep A · typhoid · cholera · polio</p></div></div></div></div></section><section class="step" data-t="5 Questions"><div class="sh" id="st5"><span class="badge">STEP 5</span><span class="t">AKT Questions</span><span class="r">Choose the single best answer</span></div>
+<p>The answer and explanation appear as soon as you answer each question.</p><div id="qz"></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">All answers and explanations</summary><div class="tw" style="margin-top:8px"><table class="akey"><thead><tr><th>Q</th><th>Ans</th><th>Explanation</th></tr></thead><tbody id="akey"></tbody></table></div></details><p class="small" style="margin-top:12px">Sources: UKHSA, Health protection in children and young people settings, including education: public health exclusion periods (updated May 2026); UKHSA, Guidance on post-exposure prophylaxis for varicella (2023) and Guidelines on post-exposure prophylaxis for measles; Green Book chapters 21, 33 (typhoid), 35 (yellow fever) and 34 (varicella); UKHSA, Guidelines for malaria prevention in travellers from the UK; NaTHNaC TravelHealthPro; WHO International Health Regulations (2005), Annex 7 amendment (2016). Check current guidance and local formularies before clinical use.</p></section><section class="step" data-t="Readiness" data-c="var(--ok)"><div class="sh"><span class="badge">READINESS</span><span class="t">Your AKT readiness</span><span class="r">Score yourself, then act on the band</span></div>
+<p class="small">Your band and the themes you missed light up once you finish the questions in Step 5.</p><div class="bands"><div data-min="9" data-max="10" style="--bc:var(--ok)"><span class="s">9-10</span><b>Exam-ready</b>You know health protection and travel. Move on, and re-test once in 2 weeks.</div><div data-min="7" data-max="8" style="--bc:var(--blue)"><span class="s">7-8</span><b>Nearly there</b>One area is slipping. Redo the questions you missed, then re-test within a week.</div><div data-min="5" data-max="6" style="--bc:var(--s3)"><span class="s">5-6</span><b>Shaky</b>Write the exclusion table and the malaria regimens from memory daily for 3 days.</div><div data-min="0" data-max="4" style="--bc:var(--red)"><span class="s">0-4</span><b>Not yet</b>Work through all four steps again, starting with Step 1.</div></div>
+<h3>Which questions you missed tells you what to revisit</h3><div class="tw"><table><thead><tr><th>Theme</th><th>Questions</th><th>Go back to</th><th>If you missed these, the gap is…</th></tr></thead><tbody><tr data-q="1,2,8,9"><td class="k">Exclusion</td><td>Q1, Q2, Q8, Q9</td><td>Step 1</td><td>Chickenpox 5 days; slapped cheek none; scarlet 24 h; pertussis</td></tr><tr data-q="3,4"><td class="k">Post-exposure</td><td>Q3, Q4</td><td>Step 2</td><td>VZV IgG and antiviral; MMR 72 h</td></tr><tr data-q="5,6,7,10"><td class="k">Travel</td><td>Q5, Q6, Q7, Q10</td><td></td><td>NHS-free vaccines; malaria; VFR; yellow fever</td></tr></tbody></table></div>
+<h3>Before you move on: can you state these from memory?</h3><p class="small">Tick each one you can say without looking.</p><ul class="tick" id="tick"><li>Exclusion periods</li><li>No-exclusion list</li><li>Chickenpox in pregnancy</li><li>Measles contacts</li><li>Meningococcal contacts</li><li>Malaria ABCD</li><li>Malaria regimens</li><li>NHS-free travel vaccines</li><li>Yellow fever</li><li>VFR travellers</li></ul>
+<div class="pearl2"><span class="lb">EXAM PACE</span>the AKT is 160 questions in 160 minutes (since October 2025), so practise at about one minute per question.</div></section>
+</main>
+<div class="pager"><button class="btn g" id="pprev">← Back</button><button class="btn" id="pnext">Next</button></div>
 </div>
 <script>
-{
-const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
-const CH=["Intro","1 The idea","2 The detail","3 In practice","4 Traps","5 Quiz","Recap"];
-const $=id=>document.getElementById(id);
-const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
-
-/* ---------- Health protection: exclusion, contacts and travel health data ---------- */
-const QS=[["A 5-year-old has chickenpox. The rash appeared on Tuesday. When can he return to school, according to UKHSA guidance?", ["Five days after the rash appeared, once lesions have crusted", "When all spots have disappeared", "After 24 hours of aciclovir", "Immediately: no exclusion is needed", "After 21 days"], 0, "Five days after the rash appeared, once lesions have crusted. UKHSA advises staying away until 5 days after the rash first appears."], ["A child has a red, lacy rash on the cheeks and is otherwise well. The nursery asks whether she must stay away. What do you advise?", ["Exclude for 5 days", "No exclusion is needed", "Exclude until the rash fades", "Exclude for 48 hours", "Exclude for 2 weeks"], 1, "No exclusion is needed. Slapped cheek (parvovirus B19) is no longer infectious once the rash appears; tell pregnant staff to seek advice."], ["A woman at 20 weeks of pregnancy spent an afternoon with a nephew who developed chickenpox the next day. She cannot remember having had chickenpox. What is the next step?", ["Reassure: no action is needed", "Give varicella vaccine now", "Start aciclovir today for 3 days", "Urgent varicella-zoster IgG test", "Refer for termination counselling"], 3, "Urgent varicella-zoster IgG test. If she is not immune, UKHSA advises an oral antiviral from day 7 to 14 after exposure."], ["An unvaccinated, healthy 3-year-old was in the same room as a child with confirmed measles 36 hours ago. What is the best action?", ["Human normal immunoglobulin", "Exclude for 21 days with no other action", "Give MMR vaccine now", "Oral aciclovir", "No action"], 2, "Give MMR vaccine now. MMR within 72 hours of exposure may prevent or modify illness."], ["Which of these travel vaccines is available free on the NHS?", ["Yellow fever", "Rabies", "Japanese encephalitis", "Tick-borne encephalitis", "Typhoid"], 4, "Typhoid. Hepatitis A, typhoid, cholera and polio (as Td/IPV) are free for travel."], ["A man is travelling to Kenya and will take atovaquone–proguanil. How long should he continue it after leaving the malarious area?", ["1 day", "7 days", "2 weeks", "4 weeks", "8 weeks"], 1, "7 days. Doxycycline and mefloquine need 4 weeks after return."], ["A woman born in Ghana who has lived in the UK for 15 years is visiting family there. She says she does not need malaria tablets because she grew up there. What is correct?", ["Immunity wanes after leaving; she is at high risk and needs prophylaxis", "She is immune and needs no tablets", "She needs only bite prevention", "She needs yellow fever vaccine instead", "Prophylaxis is only for children"], 0, "Immunity wanes after leaving; she is at high risk and needs prophylaxis. People visiting friends and relatives account for most UK malaria cases."], ["A child with scarlet fever started phenoxymethylpenicillin this morning. When can he return to school?", ["Immediately", "48 hours after starting antibiotics", "After completing the 10-day course", "After 5 days", "24 hours after starting antibiotics"], 4, "24 hours after starting antibiotics. Notify scarlet fever; contact the HPT if chickenpox is also circulating in the group."], ["A child has whooping cough confirmed but the family declined antibiotics. The cough began 9 days ago. When can she return to school?", ["Now", "21 days after the cough started", "When the cough has stopped", "14 days after the cough started", "48 hours after the cough started"], 3, "14 days after the cough started. With antibiotics, return after 2 days of treatment."], ["How long is an International Certificate of Vaccination for yellow fever valid?", ["1 year", "3 years", "For life", "5 years", "10 years"], 2, "For life. WHO changed the International Health Regulations in 2016; a single dose gives lifelong protection for most."]];
-const SRT2=[["Chickenpox", "5 days from rash", ""], ["Measles", "4 days from rash", ""], ["Scarlet fever", "24 h of antibiotics", ""], ["Diarrhoea and vomiting", "48 h symptom-free", ""], ["Slapped cheek", "No exclusion", ""]];
-const SRT5=[["Fever after travel: malaria until proven otherwise", "True", ""], ["VFR travellers keep their immunity", "Trap", "It wanes"], ["Whooping cough: 2 days on antibiotics", "True", ""], ["Malaria tablets are on NHS prescription", "Trap", "Private"]];
-
-/* ---------- shared lesson helpers ---------- */
-function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
-function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
-function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
-let TG=new Set();
-function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
-function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
-function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
-
-/* ---------- scenes ---------- */
-const S=[
-{ch:0,tag:"POPULATION 05",h:"What the exam tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">5<\/div><div><b style=\"font-size:20px\">Health protection: exclusion, contacts and travel health<\/b><p>Exclusion · VZV PEP · malaria ABCD<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>Exclusion<\/b> periods<\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>Exposures<\/b> in pregnancy<\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Malaria<\/b> prevention<\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>Travel<\/b> vaccines<\/span><\/li><\/ol>",b:[[0, "Population health topic 5: health protection."], [1, "Exclusion periods."], [2, "Exposures in pregnancy."], [3, "Malaria prevention."], [4, "Travel vaccines."]]},
-{ch:1,tag:"STEP 1 · THE IDEA",h:"How long off school?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Chickenpox<\/p><div class=\"sbtn\"><button data-o=\"5 days from rash\">5 days from rash<\/button><button data-o=\"4 days from rash\">4 days from rash<\/button><button data-o=\"24 h of antibiotics\">24 h of antibiotics<\/button><button data-o=\"48 h symptom-free\">48 h symptom-free<\/button><button data-o=\"No exclusion\">No exclusion<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Measles<\/p><div class=\"sbtn\"><button data-o=\"5 days from rash\">5 days from rash<\/button><button data-o=\"4 days from rash\">4 days from rash<\/button><button data-o=\"24 h of antibiotics\">24 h of antibiotics<\/button><button data-o=\"48 h symptom-free\">48 h symptom-free<\/button><button data-o=\"No exclusion\">No exclusion<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Scarlet fever<\/p><div class=\"sbtn\"><button data-o=\"5 days from rash\">5 days from rash<\/button><button data-o=\"4 days from rash\">4 days from rash<\/button><button data-o=\"24 h of antibiotics\">24 h of antibiotics<\/button><button data-o=\"48 h symptom-free\">48 h symptom-free<\/button><button data-o=\"No exclusion\">No exclusion<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Diarrhoea and vomiting<\/p><div class=\"sbtn\"><button data-o=\"5 days from rash\">5 days from rash<\/button><button data-o=\"4 days from rash\">4 days from rash<\/button><button data-o=\"24 h of antibiotics\">24 h of antibiotics<\/button><button data-o=\"48 h symptom-free\">48 h symptom-free<\/button><button data-o=\"No exclusion\">No exclusion<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Slapped cheek<\/p><div class=\"sbtn\"><button data-o=\"5 days from rash\">5 days from rash<\/button><button data-o=\"4 days from rash\">4 days from rash<\/button><button data-o=\"24 h of antibiotics\">24 h of antibiotics<\/button><button data-o=\"48 h symptom-free\">48 h symptom-free<\/button><button data-o=\"No exclusion\">No exclusion<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT2)},b:[[1, "Match each, then press next."]]},
-{ch:2,tag:"STEP 2 · THE DETAIL",h:"Exposures",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Chickenpox, pregnant, not immune<\/h3><ul class=\"b\"><li>Antiviral from day 7 to 14<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Measles, healthy contact<\/h3><ul class=\"b\"><li>MMR within 72 hours<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Measles, high risk<\/h3><ul class=\"b\"><li>Immunoglobulin within 6 days<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Meningococcal<\/h3><ul class=\"b\"><li>Contacts: antibiotics via HPT<\/li><\/ul><\/div><\/div>",b:[[1, "Chickenpox, pregnant, not immune. Antiviral from day 7 to 14."], [2, "Measles, healthy contact. MMR within 72 hours."], [3, "Measles, high risk. Immunoglobulin within 6 days."], [4, "Meningococcal. Contacts: antibiotics via HPT."]]},
-{ch:3,tag:"STEP 3 · IN PRACTICE",h:"Travel",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>NHS-free<\/h3><ul class=\"b\"><li>Hep A, typhoid, cholera, polio<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Yellow fever<\/h3><ul class=\"b\"><li>Designated centre; certificate for life<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Atovaquone–proguanil<\/h3><ul class=\"b\"><li>Stop 7 days after<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Doxycycline<\/h3><ul class=\"b\"><li>Stop 4 weeks after<\/li><\/ul><\/div><\/div>",b:[[1, "NHS-free. Hep A, typhoid, cholera, polio."], [2, "Yellow fever. Designated centre; certificate for life."], [3, "Atovaquone–proguanil. Stop 7 days after."], [4, "Doxycycline. Stop 4 weeks after."]]},
-{ch:4,tag:"STEP 4 · TRAPS AND AKT FACTS",h:"True, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Fever after travel: malaria until proven otherwise<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>VFR travellers keep their immunity<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Whooping cough: 2 days on antibiotics<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Malaria tablets are on NHS prescription<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT5)},b:[[1, "True, or a trap? Then press next."]]},
-{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
-{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>5 · 4 · 5<\/b>pox · measles · mumps<\/div><div class=\"num r\" data-i=\"2\"><b>24 h · 48 h<\/b>scarlet · DandV<\/div><div class=\"num r\" data-i=\"3\"><b>VZV<\/b>antiviral day 7–14<\/div><div class=\"num r\" data-i=\"4\"><b>ABCD<\/b>malaria<\/div><div class=\"num r\" data-i=\"5\"><b>NHS-free<\/b>hep A · typhoid · cholera · polio<\/div><\/div>",b:[[1, "pox · measles · mumps: 5 · 4 · 5."], [2, "scarlet · DandV: 24 h · 48 h."], [3, "antiviral day 7–14: VZV."], [4, "malaria: ABCD."], [5, "hep A · typhoid · cholera · polio: NHS-free. That's population health topic 5."]]}
-];
-let qi=0,qa=[];
-function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
- box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
- ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
- <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
- box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
- $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
- if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
-function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
- const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
- box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
- $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
-
-/* ---------- speech ---------- */
-const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
-const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
-const synth=window.speechSynthesis;let voices=[];
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
- const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
- voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
- voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
- voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
-voiceS.onchange=()=>{voiceS.dataset.touched=1};
-function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
- if(synth)synth.cancel();
- if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
- const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
- let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
- u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
-
-/* ---------- player ---------- */
-let si=0,bi=-1,playing=false,timer=null;
-$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
-$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
-function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
- stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
- $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
- $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
-function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
-function beat(){const s=S[si];bi++;
- if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
-  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
- const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
-function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
-function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
-function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
- if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
-playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
-$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
-speedS.onchange=()=>{};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
-render();reveal(99);
-}
+window.LESSON={"name": "Health protection: exclusion, contacts and travel health", "walk": "health-protection-travel-walkthrough.html", "qs": [["A 5-year-old has chickenpox. The rash appeared on Tuesday. When can he return to school, according to UKHSA guidance?", ["Five days after the rash appeared, once lesions have crusted", "When all spots have disappeared", "After 24 hours of aciclovir", "Immediately: no exclusion is needed", "After 21 days"], 0, "Five days after the rash appeared, once lesions have crusted. UKHSA advises staying away until 5 days after the rash first appears."], ["A child has a red, lacy rash on the cheeks and is otherwise well. The nursery asks whether she must stay away. What do you advise?", ["Exclude for 5 days", "No exclusion is needed", "Exclude until the rash fades", "Exclude for 48 hours", "Exclude for 2 weeks"], 1, "No exclusion is needed. Slapped cheek (parvovirus B19) is no longer infectious once the rash appears; tell pregnant staff to seek advice."], ["A woman at 20 weeks of pregnancy spent an afternoon with a nephew who developed chickenpox the next day. She cannot remember having had chickenpox. What is the next step?", ["Reassure: no action is needed", "Give varicella vaccine now", "Start aciclovir today for 3 days", "Urgent varicella-zoster IgG test", "Refer for termination counselling"], 3, "Urgent varicella-zoster IgG test. If she is not immune, UKHSA advises an oral antiviral from day 7 to 14 after exposure."], ["An unvaccinated, healthy 3-year-old was in the same room as a child with confirmed measles 36 hours ago. What is the best action?", ["Human normal immunoglobulin", "Exclude for 21 days with no other action", "Give MMR vaccine now", "Oral aciclovir", "No action"], 2, "Give MMR vaccine now. MMR within 72 hours of exposure may prevent or modify illness."], ["Which of these travel vaccines is available free on the NHS?", ["Yellow fever", "Rabies", "Japanese encephalitis", "Tick-borne encephalitis", "Typhoid"], 4, "Typhoid. Hepatitis A, typhoid, cholera and polio (as Td/IPV) are free for travel."], ["A man is travelling to Kenya and will take atovaquone–proguanil. How long should he continue it after leaving the malarious area?", ["1 day", "7 days", "2 weeks", "4 weeks", "8 weeks"], 1, "7 days. Doxycycline and mefloquine need 4 weeks after return."], ["A woman born in Ghana who has lived in the UK for 15 years is visiting family there. She says she does not need malaria tablets because she grew up there. What is correct?", ["Immunity wanes after leaving; she is at high risk and needs prophylaxis", "She is immune and needs no tablets", "She needs only bite prevention", "She needs yellow fever vaccine instead", "Prophylaxis is only for children"], 0, "Immunity wanes after leaving; she is at high risk and needs prophylaxis. People visiting friends and relatives account for most UK malaria cases."], ["A child with scarlet fever started phenoxymethylpenicillin this morning. When can he return to school?", ["Immediately", "48 hours after starting antibiotics", "After completing the 10-day course", "After 5 days", "24 hours after starting antibiotics"], 4, "24 hours after starting antibiotics. Notify scarlet fever; contact the HPT if chickenpox is also circulating in the group."], ["A child has whooping cough confirmed but the family declined antibiotics. The cough began 9 days ago. When can she return to school?", ["Now", "21 days after the cough started", "When the cough has stopped", "14 days after the cough started", "48 hours after the cough started"], 3, "14 days after the cough started. With antibiotics, return after 2 days of treatment."], ["How long is an International Certificate of Vaccination for yellow fever valid?", ["1 year", "3 years", "For life", "5 years", "10 years"], 2, "For life. WHO changed the International Health Regulations in 2016; a single dose gives lifelong protection for most."]], "bands": [[9, "Exam-ready", "You know health protection and travel. Move on, and re-test once in 2 weeks.", "var(--ok)", 14], [7, "Nearly there", "One area is slipping. Redo the questions you missed, then re-test within a week.", "var(--blue)", 7], [5, "Shaky", "Write the exclusion table and the malaria regimens from memory daily for 3 days.", "var(--s3)", 0], [0, "Not yet", "Work through all four steps again, starting with Step 1.", "var(--red)", 0]], "radarHead": "What the AKT asks about this topic", "angle": "<p>GPs are asked every day “when can she go back to school?”, “I'm pregnant and was near chickenpox” and “what jabs do I need for Ghana?”. The AKT tests <b style=\"color:var(--red)\">exclusion periods</b>, <b style=\"color:var(--red)\">post-exposure</b> <b style=\"color:var(--red)\">prophylaxis</b> and <b style=\"color:var(--red)\">malaria prevention</b>. Notifiable diseases are covered in the Admin guide.</p>", "radar": [{"t": "Exclusion", "d": "Chickenpox 5 days; slapped cheek none; scarlet 24 h; pertussis", "q": [1, 2, 8, 9], "go": "st1"}, {"t": "Post-exposure", "d": "VZV IgG and antiviral; MMR 72 h", "q": [3, 4], "go": "st2"}, {"t": "Travel", "d": "NHS-free vaccines; malaria; VFR; yellow fever", "q": [5, 6, 7, 10], "go": "st1"}]};
+document.getElementById("akey").innerHTML=LESSON.qs.map((q,i)=>`<tr><td>Q${i+1}</td><td>${"ABCDE"[q[2]]}</td><td><b>${q[1][q[2]]}.</b> ${q[3]}</td></tr>`).join("");
+(function(){const k="rtg-tick:"+location.pathname,s=JSON.parse(localStorage.getItem(k)||"[]");document.querySelectorAll("#tick li").forEach((l,i)=>{l.classList.toggle("y",s.includes(i));l.onclick=()=>{const j=s.indexOf(i);j<0?s.push(i):s.splice(j,1);l.classList.toggle("y");localStorage.setItem(k,JSON.stringify(s))}})})();
 </script>
+<script src="/lesson/full.js"></script>
 <script src="/time.js" defer></script>
 <script src="/studied.js"></script>
 </body>

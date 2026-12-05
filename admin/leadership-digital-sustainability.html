@@ -1,276 +1,40 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB"><!-- built by tools/convert-all.py -->
 <head>
 <meta charset="utf-8">
 <script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leadership, digital practice and sustainability · Admin and Management · Road to GP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
-   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
-   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
-   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
-   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
-   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-b{font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
-h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 0 14px}
-.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
-.rail button.on{color:#fff;background:var(--c)}
-.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
-.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
-.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
-.r:not(.in){display:none}
-.r.in{animation:rin .5s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
-.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
-ul.b{list-style:none;margin:0;padding:0}
-ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
-ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
-ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-ol.dec li span{display:block}
-.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
-.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
-.title p{margin:6px 0 0;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
-.chip small{display:block;font-weight:700;margin-top:4px}
-.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
-.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
-.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
-.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
-.meter{margin:6px 0 12px}
-.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
-.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
-.track i{display:block;height:100%}
-.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
-.tw{position:relative}
-input[type=range]{width:100%;accent-color:var(--c);height:32px}
-.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
-.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
-.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
-.pill.hi{background:var(--red);color:#fff}
-.pill.pop{transform:scale(1.08)}
-.plist{display:grid;gap:8px}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
-.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
-.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
-.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
-.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
-.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
-.ladder{display:grid;gap:8px}
-.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
-.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
-.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
-.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
-.opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
-.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
-.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
-.opt:disabled{cursor:default}
-.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
-.fb.no{border-color:var(--red);background:var(--stopbg)}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.qdots{display:flex;gap:5px;flex-wrap:wrap}
-.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
-.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
-.btn.ghost{background:var(--line);color:var(--ink)}
-.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
-.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
-.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
-.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
-.ctl .grow{flex:1}
-.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
-.prog{height:5px;background:var(--line)}
-.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
-.hint{font-size:14px;color:var(--mut);margin-top:12px}
-.pulse{animation:pu 1.4s ease-in-out infinite}
-@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
-@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
-@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
-.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
-.strips{display:grid;gap:8px;margin-bottom:14px}
-.strip svg{display:block;width:100%;height:64px;border-radius:8px}
-.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
-.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
-.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
-.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
-.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
-.scorebox .res{font-size:clamp(56px,8vw,88px)}
-.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
-.sl{margin-bottom:8px}
-.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
-.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sc1 p{margin:0 0 8px;font-weight:700}
-.sbtn{display:flex;gap:6px;flex-wrap:wrap}
-.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
-.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
-.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
-.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
-@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
-.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
-.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
-.exitbar .exit{background:var(--c,#16212a);color:#fff}
-.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
-.exitbar a:hover{text-decoration:underline}
-.exitbar.now{box-shadow:none}
-</style>
+<link rel="stylesheet" href="/lesson/full.css">
 <script src="/sync.js"></script>
 </head>
-<body>
+<body class="stat">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Admin and Management</a></nav>
-<h1>Leadership, digital practice and sustainability</h1>
-<p class="sub">Topic 16 of Core Admin and Management for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself. <span class="yld" title="AKT relevance: 3 of 5" style="display:inline-block;margin-left:8px;font-weight:700;color:#b7791f;white-space:nowrap">AKT relevance ★★★☆☆</span></p>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
-<section class="player" id="player" aria-label="Lesson player">
-<div class="prog"><span id="prog"></span></div>
-<div class="stage" id="stage" aria-live="polite"></div>
-<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
-<div class="ctl">
-<button id="prev" aria-label="Previous scene">◀</button>
-<button class="play" id="play">▶ Play</button>
-<button id="next" aria-label="Next scene">▶▶</button>
-<span class="grow"></span>
-<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
-<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
-</div>
-</section>
-<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">← Home</a> › <a href="./">Admin and Management</a></nav>
+<header class="banner"><div class="no">16</div><div><h1>Leadership, digital practice and sustainability</h1><div class="m">Greener NHS: Delivering a net zero NHS (2020; statutory duty under the Health and Care Act 2022) · Data Security and Protection Toolkit · DCB0129 and DCB0160 clinical risk management standards · NHS England guidance on ambient voice technology (2025) · Tuckman (1965) · Kotter (1996) · NICE patient decision aid on asthma inhalers and climate change <span class="yld" style="color:#ffd36b">AKT relevance ★★★</span></div></div></header>
+<p class="sub">Everything in this topic of Core Admin and Management, in the guide's own steps. Start with the exam radar, read each step, then test yourself.</p>
+<div class="modes"><span class="on">Full lesson</span><a href="leadership-digital-sustainability-walkthrough.html">Narrated walkthrough</a></div>
+<nav id="rail" aria-label="Steps"></nav>
+<div class="bar"><span id="bar"></span></div>
+<main id="stage">
+<section class="step" data-t="1 The rule"><div class="sh" id="st1" data-hs="1" data-q="1,2"><span class="badge">STEP 1</span><span class="t">The rule</span><span class="r">Sustainability and planetary health</span></div><div class="think" data-case="By when does the NHS aim to reach net zero for the emissions it controls directly?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Greener NHS targets</h4><ul class="b"><li><b>NHS Carbon Footprint</b> (emissions the NHS controls directly): <b>net zero by 2040</b>, 80% reduction by 2028–2032</li><li><b>NHS Carbon Footprint Plus</b> (including the supply chain, medicines and devices): <b>net zero by 2045</b>, 80% by 2036–2039</li><li>Since 2022, NHS bodies have a <b>statutory duty</b> to contribute to net zero</li><li>Good Medical Practice 2024 asks doctors to consider the environmental impact of care</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Inhalers: the biggest GP lever</h4><ul class="b"><li><b>Pressurised metered-dose inhalers</b> (pMDIs) contain propellants that are potent greenhouse gases</li><li><b>Dry powder</b> and soft mist inhalers have a much lower carbon footprint</li><li>Switch only where <b>clinically appropriate</b> and the patient can use the device; never at the expense of control</li><li>Better asthma control (less SABA use) cuts both risk and emissions</li><li>Return used inhalers to pharmacies for proper disposal</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#2f66d0">Area</th><th style="background:#2f66d0">Lower-carbon practice</th></tr></thead><tbody><tr><td class="k"><b>Prescribing</b></td><td>Review polypharmacy; avoid waste (smaller quantities on new drugs; stop unused repeats)</td></tr><tr><td class="k"><b>Prevention</b></td><td>Lifestyle medicine, social prescribing, active travel: health and climate co-benefits</td></tr><tr><td class="k"><b>Travel</b></td><td>Remote consultations where appropriate; staff active travel</td></tr><tr><td class="k"><b>Buildings and waste</b></td><td>Energy efficiency; correct waste segregation (clinical waste costs and emits more)</td></tr><tr><td class="k"><b>Anaesthetic gases</b></td><td>Desflurane has been phased out of routine NHS use; nitrous oxide waste reduced</td></tr></tbody></table></div><div class="bx st dash" style="--bs:#e2909b"><span class="lb">AKT PEARL</span><p>The RCGP <b>Green Impact for Health</b> toolkit helps practices take practical sustainability actions.</p></div></div></section><section class="step" data-t="2 Who and when"><div class="sh" id="st2" data-hs="2" data-q="3,4,5,6,10"><span class="badge">STEP 2</span><span class="t">Who and when</span><span class="r">IT, data security and digital tools</span></div><div class="think" data-case="A practice introduces an AI scribe that drafts consultation notes. Who is responsible for the accuracy of the final record?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#0b8577">System or rule</th><th style="background:#0b8577">What it is</th></tr></thead><tbody><tr><td class="k"><b>NHS App</b></td><td>Patients' digital front door: repeat prescriptions, records access, booking, messages</td></tr><tr><td class="k"><b>Summary Care Record</b></td><td>Key information (medicines, allergies, reactions, plus additional information) available to other NHS services</td></tr><tr><td class="k"><b>GP Connect</b></td><td>Lets other care settings view or book into the GP record</td></tr><tr><td class="k"><b>Electronic Prescription Service</b></td><td>Prescriptions sent electronically to the patient's nominated pharmacy</td></tr><tr><td class="k"><b>NHS e-Referral Service</b></td><td>Referrals and patient choice of provider</td></tr><tr><td class="k"><b>SNOMED CT</b></td><td>The clinical coding system in GP records (replaced Read codes)</td></tr><tr><td class="k"><b>Smartcards</b></td><td>Role-based access; never share or leave in a computer</td></tr><tr><td class="k"><b>Data Security and Protection</b> <b>Toolkit</b></td><td>Annual self-assessment of data security every practice must complete</td></tr><tr><td class="k"><b>Cyber Essentials</b></td><td>Basic cyber security standard (firewalls, updates, access control, malware protection)</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Cyber security</h4><ul class="b"><li>Don't click links or open attachments in unexpected emails (<b>phishing</b>); report suspicious emails</li><li>Keep software and devices <b>updated</b>; use strong passwords and multi-factor authentication</li><li><b>Ransomware</b>: have offline backups and a business continuity plan</li><li>Report incidents promptly (internally, and through the DSPT; to the ICO if personal data is affected)</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>AI and digital clinical tools</h4><ul class="b"><li>Must meet clinical safety standards: <b>DCB0129</b> (manufacturer) and <b>DCB0160</b> (deploying organisation, with a clinical safety officer)</li><li>Need a <b>data protection impact assessment</b> before use</li><li><b>Ambient voice technology</b> (AI scribes): tell patients, check every note before saving; the clinician remains responsible</li><li>Software that diagnoses or treats may be a regulated <b>medical device</b> (MHRA)</li></ul></div></div></div></div></section><section class="step" data-t="3 The process"><div class="sh" id="st3" data-hs="3" data-q="7,8,9"><span class="badge">STEP 3</span><span class="t">The process</span><span class="r">Leading teams and change</span></div><div class="think" data-case="A new team is having frequent disagreements about roles and responsibilities. Which stage of Tuckman&#x27;s model is this?" data-q="How would you answer this? Open the step and check."></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Tuckman's stages of team development</h4><ul class="b"><li><b>Forming</b>: polite, uncertain, dependent on the leader</li><li><b>Storming</b>: conflict over roles and approach</li><li><b>Norming</b>: agreed ways of working</li><li><b>Performing</b>: effective, self-directed work</li><li><b>Adjourning</b>: the team disbands</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Leadership styles</h4><ul class="b"><li><b>Transformational</b>: inspires with a shared vision</li><li><b>Transactional</b>: rewards and sanctions for tasks</li><li><b>Situational</b>: adapts style to the team's readiness</li><li><b>Servant</b>: focuses on enabling others</li><li><b>Autocratic</b> works in emergencies; <b>democratic</b> builds buy-in</li></ul></div></div></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Kotter's eight steps for change</h4><ul class="b"><li>1. Create urgency · 2. Build a guiding coalition</li><li>3. Form a vision · 4. Communicate it</li><li>5. Remove obstacles · 6. Generate short-term wins</li><li>7. Build on the change · 8. Anchor it in the culture</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Managing conflict and people</h4><ul class="b"><li>Address problems early and privately; focus on behaviour, not personality</li><li>Use the practice's policies (grievance, disciplinary, capability)</li><li>Support staff wellbeing; watch for burnout</li><li>Recruitment checks: right to work, references, <b>DBS</b> check for clinical roles, professional registration</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#b86e00">Practice management basics</th><th style="background:#b86e00">Key points</th></tr></thead><tbody><tr><td class="k"><b>Partnership</b></td><td>GP partners share profits, risks and liabilities; a <b>partnership agreement</b> avoids disputes</td></tr><tr><td class="k"><b>Salaried GPs</b></td><td>Employees; BMA model contract terms in GMS practices</td></tr><tr><td class="k"><b>Employment law</b></td><td>Written statement of terms from day one; statutory rights such as sick pay, holiday, and maternity and paternity leave</td></tr><tr><td class="k"><b>Business continuity</b></td><td>Plans for IT failure, loss of premises, pandemics and staff shortages</td></tr><tr><td class="k"><b>Significant events and QI</b></td><td>Team learning culture (Topic 11; Statistics Topic 15)</td></tr></tbody></table></div></div></section><section class="step" data-t="4 Traps and exceptions"><div class="sh" id="st4"><span class="badge">STEP 4</span><span class="t">Traps and exceptions</span><span class="r">Where the AKT catches people</span></div><div class="think" data-q="Before you read: where the akt catches people. What do you already know?"></div><div class="body"><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Classic traps</h4><ul class="b"><li>Net zero: <b>2040</b> for direct emissions; <b>2045</b> including the supply chain</li><li>Inhaler switching must be clinically appropriate and patient-centred</li><li>The <b>clinician</b> is responsible for an AI-drafted note</li><li>Never share smartcards or passwords</li><li>Phishing: report, don't click</li><li>Storming comes <b>before</b> norming</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Words that give the answer</h4><ul class="b"><li>“Conflict over roles in a new team” → <b>storming</b></li><li>“Inspires with a vision” → <b>transformational</b></li><li>“Annual data security self-assessment” → <b>DSPT</b></li><li>“Clinical safety standard for deploying software” → DCB0160</li></ul></div></div></div><div class="tw"><table class="cv"><thead><tr><th style="background:#7b46c7">The stem says…</th><th style="background:#7b46c7">Answer</th></tr></thead><tbody><tr><td class="k"><b>Practice wants to cut its carbon footprint the</b> <b>most</b></td><td>Review <b>inhaler prescribing</b> (pMDIs to DPIs where appropriate)</td></tr><tr><td class="k"><b>Target for net zero for emissions the NHS</b> <b>controls directly</b></td><td><b>2040</b></td></tr><tr><td class="k"><b>New AI scribe being introduced</b></td><td>DPIA, clinical safety case (DCB0160), patient information, clinician checks every note</td></tr><tr><td class="k"><b>Email asking staff to log in via a link to “verify</b> <b>NHSmail”</b></td><td><b>Phishing</b>: don't click; report</td></tr><tr><td class="k"><b>New PCN team arguing about responsibilities</b></td><td><b>Storming</b> stage</td></tr><tr><td class="k"><b>A receptionist leaves her smartcard in the PC at</b> <b>lunch</b></td><td>Information governance breach; retrain; remove card when away</td></tr></tbody></table></div><h3 style="color:var(--s4)">Quick-recall summary</h3><div class="gr" style="--gc:minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr)"><div><div class="bx dk" style="--bf:#2f66d0"><h4>2040 · 2045</h4><p class="small">NHS net zero targets</p></div></div><div><div class="bx dk" style="--bf:#0b8577"><h4>pMDI → DPI</h4><p class="small">where clinically right</p></div></div><div><div class="bx dk" style="--bf:#b86e00"><h4>DSPT</h4><p class="small">annual · Cyber Essentials</p></div></div><div><div class="bx dk" style="--bf:#7b46c7"><h4>DCB0160</h4><p class="small">safe deployment · DPIA</p></div></div><div><div class="bx dk" style="--bf:#b3263a"><h4>Tuckman</h4><p class="small">form · storm · norm · perform</p></div></div></div></div></section><section class="step" data-t="5 Questions"><div class="sh" id="st5"><span class="badge">STEP 5</span><span class="t">AKT Questions</span><span class="r">Choose the single best answer</span></div>
+<p>The answer and explanation appear as soon as you answer each question.</p><div id="qz"></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">All answers and explanations</summary><div class="tw" style="margin-top:8px"><table class="akey"><thead><tr><th>Q</th><th>Ans</th><th>Explanation</th></tr></thead><tbody id="akey"></tbody></table></div></details><p class="small" style="margin-top:12px">Sources: NHS England, Delivering a net zero National Health Service (2020, updated 2022); Health and Care Act 2022 net zero duty; NICE patient decision aid on inhalers for asthma; RCGP Green Impact for Health; NHS England Data Security and Protection Toolkit; NCSC Cyber Essentials; DCB0129 and DCB0160; NHS England guidance on use of ambient voice technology (2025); Tuckman BW (1965); Kotter JP, Leading Change (1996). Check current guidance and local formularies before clinical use.</p></section><section class="step" data-t="Readiness" data-c="var(--ok)"><div class="sh"><span class="badge">READINESS</span><span class="t">Your AKT readiness</span><span class="r">Score yourself, then act on the band</span></div>
+<p class="small">Your band and the themes you missed light up once you finish the questions in Step 5.</p><div class="bands"><div data-min="9" data-max="10" style="--bc:var(--ok)"><span class="s">9-10</span><b>Exam-ready</b>You know the leadership, digital and green basics. Move on, and re-test once in 2 weeks.</div><div data-min="7" data-max="8" style="--bc:var(--blue)"><span class="s">7-8</span><b>Nearly there</b>One area is slipping. Redo the questions you missed, then re-test within a week.</div><div data-min="5" data-max="6" style="--bc:var(--s3)"><span class="s">5-6</span><b>Shaky</b>Write out the net zero dates, digital standards and Tuckman stages from memory daily for 3 days.</div><div data-min="0" data-max="4" style="--bc:var(--red)"><span class="s">0-4</span><b>Not yet</b>Work through all four steps again, starting with Step 1.</div></div>
+<h3>Which questions you missed tells you what to revisit</h3><div class="tw"><table><thead><tr><th>Theme</th><th>Questions</th><th>Go back to</th><th>If you missed these, the gap is…</th></tr></thead><tbody><tr data-q="1,2"><td class="k">Sustainability</td><td>Q1, Q2</td><td>Step 1</td><td>2040 and 2045; inhalers</td></tr><tr data-q="3,4,5,6,10"><td class="k">Digital and data security</td><td>Q3, Q4, Q5, Q6, Q10</td><td>Step 2</td><td>Clinician responsible; DCB0160; phishing; DSPT; SNOMED CT</td></tr><tr data-q="7,8,9"><td class="k">Leadership</td><td>Q7, Q8, Q9</td><td>Step 3</td><td>Tuckman; transformational; Kotter</td></tr></tbody></table></div>
+<h3>Before you move on: can you state these from memory?</h3><p class="small">Tick each one you can say without looking.</p><ul class="tick" id="tick"><li>Net zero targets</li><li>Inhaler carbon footprint</li><li>Lower-carbon prescribing</li><li>NHS digital systems</li><li>Cyber security basics</li><li>DSPT and Cyber Essentials</li><li>AI scribes and DCB0160</li><li>Tuckman stages</li><li>Leadership styles</li><li>Kotter's change steps</li></ul>
+<div class="pearl2"><span class="lb">EXAM PACE</span>the AKT is 160 questions in 160 minutes (since October 2025), so practise at about one minute per question.</div></section>
+</main>
+<div class="pager"><button class="btn g" id="pprev">← Back</button><button class="btn" id="pnext">Next</button></div>
 </div>
 <script>
-{
-const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
-const CH=["Intro","1 The rule","2 Who and when","3 The process","4 Traps","5 Quiz","Recap"];
-const $=id=>document.getElementById(id);
-const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
-
-/* ---------- Leadership, digital practice and sustainability data ---------- */
-const QS=[["By when does the NHS aim to reach net zero for the emissions it controls directly?", ["2030", "2035", "2045", "2040", "2050"], 3, "2040. NHS Carbon Footprint: net zero by 2040; Carbon Footprint Plus: 2045."], ["Which change in a GP practice is likely to make the largest reduction in its carbon footprint?", ["Turning off computer monitors at night", "Using recycled paper", "Replacing light bulbs", "Printing fewer letters", "Switching suitable patients from metered-dose to dry powder inhalers"], 4, "Switching suitable patients from metered-dose to dry powder inhalers. Propellants in pMDIs are potent greenhouse gases and a major part of primary care emissions."], ["A practice introduces an AI scribe that drafts consultation notes. Who is responsible for the accuracy of the final record?", ["The clinician who saves the note", "The software supplier", "The ICB", "The practice manager", "The patient"], 0, "The clinician who saves the note. Clinicians must review and are accountable for every entry in the record."], ["Which clinical safety standard applies to an organisation deploying health IT software?", ["DCB0129", "DCB0160", "DCB1605", "ISO 9001", "DSPT"], 1, "DCB0160. DCB0129 applies to manufacturers; DCB0160 to organisations deploying the system."], ["A receptionist receives an email asking her to log in through a link to “keep her NHSmail account active”. What should she do?", ["Click and log in quickly", "Forward it to colleagues", "Not click the link, and report it as phishing", "Reply asking if it's genuine", "Delete it without telling anyone"], 2, "Not click the link, and report it as phishing. Suspected phishing should be reported so others can be warned and the threat blocked."], ["What must every GP practice complete each year to show its data security?", ["A CQC self-assessment", "QOF registers", "A Caldicott audit", "The Data Security and Protection Toolkit", "The friends and family test"], 3, "The Data Security and Protection Toolkit. The DSPT is an annual self-assessment against data security standards."], ["A new team is having frequent disagreements about roles and responsibilities. Which stage of Tuckman's model is this?", ["Forming", "Norming", "Performing", "Adjourning", "Storming"], 4, "Storming. Storming is marked by conflict as members establish roles."], ["A practice leader inspires staff with a shared vision of improving care for patients with long-term conditions. Which leadership style is this?", ["Transformational", "Transactional", "Autocratic", "Laissez-faire", "Bureaucratic"], 0, "Transformational. Transformational leaders motivate through vision and values."], ["Which is the first step in Kotter's model for leading change?", ["Form a vision", "Create a sense of urgency", "Generate short-term wins", "Anchor change in culture", "Remove obstacles"], 1, "Create a sense of urgency. Kotter's eight steps start with creating urgency."], ["Which coding system is used in GP clinical records in England?", ["Read codes version 2", "ICD-10", "SNOMED CT", "OPCS-4", "CTV3"], 2, "SNOMED CT. SNOMED CT replaced Read codes in primary care."]];
-const SRT3=[["Annual data security self-assessment", "DSPT", ""], ["Safely deploying new clinical software", "DCB0160", ""], ["Coding in GP records", "SNOMED CT", ""], ["Basic cyber security certification", "Cyber Essentials", ""]];
-const SRT4=[["Polite and unsure", "Forming", ""], ["Arguments about roles", "Storming", ""], ["Agreed ways of working", "Norming", ""], ["Effective and self-directed", "Performing", ""]];
-const SRT5=[["The AI supplier is responsible for the note", "Trap", "The clinician is"], ["Report phishing; don't click", "True", ""], ["Switch all inhalers regardless of control", "Trap", ""], ["Kotter starts with urgency", "True", ""]];
-
-/* ---------- shared lesson helpers ---------- */
-function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
-function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
-function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
-let TG=new Set();
-function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
-function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
-function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
-
-/* ---------- scenes ---------- */
-const S=[
-{ch:0,tag:"ADMIN 16",h:"What examiners test",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">16<\/div><div><b style=\"font-size:20px\">Leadership, digital practice and sustainability<\/b><p>Greener NHS · DSPT · DCB0160<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span>Net zero <b>2040<\/b> and <b>2045<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>Inhalers<\/b>: the biggest GP lever<\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Cyber security<\/b> and AI scribes<\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>Teams<\/b> and <b>change<\/b><\/span><\/li><\/ol>",b:[[0, "Admin topic 16: leadership, digital practice and sustainability."], [1, "Net zero 2040 and 2045."], [2, "Inhalers: the biggest GP lever."], [3, "Cyber security and AI scribes."], [4, "Teams and change."]]},
-{ch:1,tag:"STEP 1 · THE RULE",h:"Greener NHS",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>2040<\/h3><ul class=\"b\"><li>Direct emissions net zero<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>2045<\/h3><ul class=\"b\"><li>Including supply chain<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Inhalers<\/h3><ul class=\"b\"><li>pMDI → DPI where clinically right<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Duty<\/h3><ul class=\"b\"><li>Statutory since 2022<\/li><\/ul><\/div><\/div>",b:[[1, "2040. Direct emissions net zero."], [2, "2045. Including supply chain."], [3, "Inhalers. pMDI → DPI where clinically right."], [4, "Duty. Statutory since 2022."]]},
-{ch:2,tag:"STEP 2 · WHO AND WHEN",h:"Which standard or tool?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Annual data security self-assessment<\/p><div class=\"sbtn\"><button data-o=\"DSPT\">DSPT<\/button><button data-o=\"DCB0160\">DCB0160<\/button><button data-o=\"SNOMED CT\">SNOMED CT<\/button><button data-o=\"Cyber Essentials\">Cyber Essentials<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Safely deploying new clinical software<\/p><div class=\"sbtn\"><button data-o=\"DSPT\">DSPT<\/button><button data-o=\"DCB0160\">DCB0160<\/button><button data-o=\"SNOMED CT\">SNOMED CT<\/button><button data-o=\"Cyber Essentials\">Cyber Essentials<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Coding in GP records<\/p><div class=\"sbtn\"><button data-o=\"DSPT\">DSPT<\/button><button data-o=\"DCB0160\">DCB0160<\/button><button data-o=\"SNOMED CT\">SNOMED CT<\/button><button data-o=\"Cyber Essentials\">Cyber Essentials<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Basic cyber security certification<\/p><div class=\"sbtn\"><button data-o=\"DSPT\">DSPT<\/button><button data-o=\"DCB0160\">DCB0160<\/button><button data-o=\"SNOMED CT\">SNOMED CT<\/button><button data-o=\"Cyber Essentials\">Cyber Essentials<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT3)},b:[[1, "Match each, then press next."]]},
-{ch:3,tag:"STEP 3 · THE PROCESS",h:"Which Tuckman stage?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Polite and unsure<\/p><div class=\"sbtn\"><button data-o=\"Forming\">Forming<\/button><button data-o=\"Storming\">Storming<\/button><button data-o=\"Norming\">Norming<\/button><button data-o=\"Performing\">Performing<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Arguments about roles<\/p><div class=\"sbtn\"><button data-o=\"Forming\">Forming<\/button><button data-o=\"Storming\">Storming<\/button><button data-o=\"Norming\">Norming<\/button><button data-o=\"Performing\">Performing<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Agreed ways of working<\/p><div class=\"sbtn\"><button data-o=\"Forming\">Forming<\/button><button data-o=\"Storming\">Storming<\/button><button data-o=\"Norming\">Norming<\/button><button data-o=\"Performing\">Performing<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Effective and self-directed<\/p><div class=\"sbtn\"><button data-o=\"Forming\">Forming<\/button><button data-o=\"Storming\">Storming<\/button><button data-o=\"Norming\">Norming<\/button><button data-o=\"Performing\">Performing<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT4)},b:[[1, "Name each stage, then press next."]]},
-{ch:4,tag:"STEP 4 · TRAPS AND EXCEPTIONS",h:"True, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>The AI supplier is responsible for the note<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Report phishing; don&#x27;t click<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Switch all inhalers regardless of control<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Kotter starts with urgency<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT5)},b:[[1, "Sort each one, then press next."]]},
-{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
-{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>2040 · 2045<\/b>NHS net zero targets<\/div><div class=\"num r\" data-i=\"2\"><b>pMDI → DPI<\/b>where clinically right<\/div><div class=\"num r\" data-i=\"3\"><b>DSPT<\/b>annual · Cyber Essentials<\/div><div class=\"num r\" data-i=\"4\"><b>DCB0160<\/b>safe deployment · DPIA<\/div><div class=\"num r\" data-i=\"5\"><b>Tuckman<\/b>form · storm · norm · perform<\/div><\/div>",b:[[1, "NHS net zero targets: 2040 · 2045."], [2, "where clinically right: pMDI → DPI."], [3, "annual · Cyber Essentials: DSPT."], [4, "safe deployment · DPIA: DCB0160."], [5, "form · storm · norm · perform: Tuckman. That's admin topic 16."]]}
-];
-let qi=0,qa=[];
-function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
- box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
- ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
- <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
- box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
- $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
- if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
-function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
- const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
- box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
- $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
-
-/* ---------- speech ---------- */
-const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
-const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
-const synth=window.speechSynthesis;let voices=[];
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
- const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
- voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
- voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
- voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
-voiceS.onchange=()=>{voiceS.dataset.touched=1};
-function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
- if(synth)synth.cancel();
- if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
- const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
- let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
- u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
-
-/* ---------- player ---------- */
-let si=0,bi=-1,playing=false,timer=null;
-$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
-$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
-function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
- stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../guides/Core_Admin_and_Management_for_the_GP_AKT.pdf" target="_blank" rel="noopener">Open the PDF guide</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
- $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
- $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
-function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
-function beat(){const s=S[si];bi++;
- if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
-  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
- const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
-function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
-function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
-function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
- if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
-playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
-$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
-speedS.onchange=()=>{};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
-render();reveal(99);
-}
+window.LESSON={"name": "Leadership, digital practice and sustainability", "walk": "leadership-digital-sustainability-walkthrough.html", "qs": [["By when does the NHS aim to reach net zero for the emissions it controls directly?", ["2030", "2035", "2045", "2040", "2050"], 3, "2040. NHS Carbon Footprint: net zero by 2040; Carbon Footprint Plus: 2045."], ["Which change in a GP practice is likely to make the largest reduction in its carbon footprint?", ["Turning off computer monitors at night", "Using recycled paper", "Replacing light bulbs", "Printing fewer letters", "Switching suitable patients from metered-dose to dry powder inhalers"], 4, "Switching suitable patients from metered-dose to dry powder inhalers. Propellants in pMDIs are potent greenhouse gases and a major part of primary care emissions."], ["A practice introduces an AI scribe that drafts consultation notes. Who is responsible for the accuracy of the final record?", ["The clinician who saves the note", "The software supplier", "The ICB", "The practice manager", "The patient"], 0, "The clinician who saves the note. Clinicians must review and are accountable for every entry in the record."], ["Which clinical safety standard applies to an organisation deploying health IT software?", ["DCB0129", "DCB0160", "DCB1605", "ISO 9001", "DSPT"], 1, "DCB0160. DCB0129 applies to manufacturers; DCB0160 to organisations deploying the system."], ["A receptionist receives an email asking her to log in through a link to “keep her NHSmail account active”. What should she do?", ["Click and log in quickly", "Forward it to colleagues", "Not click the link, and report it as phishing", "Reply asking if it's genuine", "Delete it without telling anyone"], 2, "Not click the link, and report it as phishing. Suspected phishing should be reported so others can be warned and the threat blocked."], ["What must every GP practice complete each year to show its data security?", ["A CQC self-assessment", "QOF registers", "A Caldicott audit", "The Data Security and Protection Toolkit", "The friends and family test"], 3, "The Data Security and Protection Toolkit. The DSPT is an annual self-assessment against data security standards."], ["A new team is having frequent disagreements about roles and responsibilities. Which stage of Tuckman's model is this?", ["Forming", "Norming", "Performing", "Adjourning", "Storming"], 4, "Storming. Storming is marked by conflict as members establish roles."], ["A practice leader inspires staff with a shared vision of improving care for patients with long-term conditions. Which leadership style is this?", ["Transformational", "Transactional", "Autocratic", "Laissez-faire", "Bureaucratic"], 0, "Transformational. Transformational leaders motivate through vision and values."], ["Which is the first step in Kotter's model for leading change?", ["Form a vision", "Create a sense of urgency", "Generate short-term wins", "Anchor change in culture", "Remove obstacles"], 1, "Create a sense of urgency. Kotter's eight steps start with creating urgency."], ["Which coding system is used in GP clinical records in England?", ["Read codes version 2", "ICD-10", "SNOMED CT", "OPCS-4", "CTV3"], 2, "SNOMED CT. SNOMED CT replaced Read codes in primary care."]], "bands": [[9, "Exam-ready", "You know the leadership, digital and green basics. Move on, and re-test once in 2 weeks.", "var(--ok)", 14], [7, "Nearly there", "One area is slipping. Redo the questions you missed, then re-test within a week.", "var(--blue)", 7], [5, "Shaky", "Write out the net zero dates, digital standards and Tuckman stages from memory daily for 3 days.", "var(--s3)", 0], [0, "Not yet", "Work through all four steps again, starting with Step 1.", "var(--red)", 0]], "radarHead": "What the AKT asks about this topic", "angle": "<p>The newest part of the AKT blueprint: <b style=\"color:var(--red)\">leadership and teams</b>, <b style=\"color:var(--red)\">IT and cyber security</b>, safe use of <b style=\"color:var(--red)\">digital tools and AI</b>, and <b style=\"color:var(--red)\">planetary health</b>. Questions are short and factual: the net zero dates, the inhaler switch, team stages, and what to do with a phishing email or a new AI scribe.</p>", "radar": [{"t": "Sustainability", "d": "2040 and 2045; inhalers", "q": [1, 2], "go": "st1"}, {"t": "Digital and data security", "d": "Clinician responsible; DCB0160; phishing; DSPT; SNOMED CT", "q": [3, 4, 5, 6, 10], "go": "st2"}, {"t": "Leadership", "d": "Tuckman; transformational; Kotter", "q": [7, 8, 9], "go": "st3"}]};
+document.getElementById("akey").innerHTML=LESSON.qs.map((q,i)=>`<tr><td>Q${i+1}</td><td>${"ABCDE"[q[2]]}</td><td><b>${q[1][q[2]]}.</b> ${q[3]}</td></tr>`).join("");
+(function(){const k="rtg-tick:"+location.pathname,s=JSON.parse(localStorage.getItem(k)||"[]");document.querySelectorAll("#tick li").forEach((l,i)=>{l.classList.toggle("y",s.includes(i));l.onclick=()=>{const j=s.indexOf(i);j<0?s.push(i):s.splice(j,1);l.classList.toggle("y");localStorage.setItem(k,JSON.stringify(s))}})})();
 </script>
+<script src="/lesson/full.js"></script>
 <script src="/time.js" defer></script>
 <script src="/studied.js"></script>
 </body>
