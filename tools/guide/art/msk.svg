@@ -1,0 +1,13 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- spine -->
+ <g stroke="#f6e05e" stroke-width="3.6">
+  <rect x="60" y="14" width="44" height="22" rx="7"/><rect x="58" y="42" width="48" height="24" rx="7"/><rect x="56" y="72" width="52" height="26" rx="7"/>
+  <rect x="54" y="104" width="56" height="28" rx="8"/><rect x="52" y="138" width="60" height="30" rx="8"/><path d="M60 176 L82 204 L104 176 Z"/>
+ </g>
+ <!-- knee joint -->
+ <path d="M262 10 L262 74 C262 92 246 98 246 110 C246 124 262 128 286 128 C310 128 326 124 326 110 C326 98 310 92 310 74 L310 10" stroke="#63b3ed" stroke-width="5"/>
+ <path d="M248 150 C262 140 310 140 324 150 L316 204 M256 150 L262 204" stroke="#63b3ed" stroke-width="5"/>
+ <ellipse cx="286" cy="138" rx="30" ry="4" stroke="#ff6b7d" stroke-width="3"/>
+ <!-- long bone -->
+ <path d="M440 40 c-14 -14 -36 4 -22 20 c-14 14 4 36 20 22 L520 164 c-14 14 4 36 20 22 c14 14 36 -4 22 -20 c14 -14 -4 -36 -20 -22 Z" stroke="#4fd1c5" stroke-width="4.5"/>
+</svg>
