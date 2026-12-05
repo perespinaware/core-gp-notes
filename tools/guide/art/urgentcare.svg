@@ -1,0 +1,14 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- stopwatch -->
+ <circle cx="110" cy="118" r="62" stroke="#fc8181" stroke-width="5"/>
+ <path d="M96 44h28M110 44v12M156 70l12-12" stroke="#fc8181" stroke-width="5"/>
+ <path d="M110 118 L110 80 M110 118 L138 132" stroke="#fc8181" stroke-width="4"/>
+ <path d="M110 64v6M110 166v6M56 118h6M158 118h6" stroke="#fc8181" stroke-width="3"/>
+ <!-- pulse line -->
+ <path d="M190 118 L260 118 L276 86 L292 150 L308 64 L324 132 L336 118 L400 118" stroke="#f6e05e" stroke-width="3.4"/>
+ <!-- cross in a rounded square -->
+ <rect x="420" y="58" width="120" height="120" rx="24" stroke="#4fd1c5" stroke-width="5"/>
+ <path d="M480 84v68M446 118h68" stroke="#4fd1c5" stroke-width="12"/>
+ <!-- siren rays -->
+ <path d="M480 30v-16M444 40l-10-12M516 40l10-12" stroke="#4fd1c5" stroke-width="3.4"/>
+</svg>
