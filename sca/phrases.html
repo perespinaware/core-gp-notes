@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCA phrasebank · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="/sync.js"></script>
+<style>
+.pb{max-width:980px;margin:0 auto;padding:18px max(14px,3vw) 70px}
+.pb .intro{color:var(--mut,#5b6873);margin:0 0 14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.tools button,.chips a{font:700 14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line,#dbe1e5);border-radius:30px;padding:7px 14px;background:var(--card,#fff);color:inherit;cursor:pointer;text-decoration:none}
+.tools button.on{background:#0b8577;color:#fff;border-color:#0b8577}
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:var(--bg,#eef1f2);margin-bottom:8px;scrollbar-width:none}
+.chips a{flex:0 0 auto;font-size:13px;padding:6px 12px}
+.ph{margin:22px 0 8px;font:800 22px "Bricolage Grotesque",sans-serif}
+.ph small{font:400 14px "Atkinson Hyperlegible",sans-serif;color:var(--mut,#5b6873);margin-left:8px}
+.cat{background:var(--card,#fff);border:1px solid var(--line,#dbe1e5);border-left:6px solid var(--k,#0b8577);border-radius:14px;padding:14px 16px;margin:0 0 12px;scroll-margin-top:60px}
+.cat h2{margin:0;font:800 20px "Bricolage Grotesque",sans-serif}
+.cat .sub{color:var(--mut,#5b6873);font-size:14px;margin:2px 0 6px}
+.cat .tip{font-size:14px;background:color-mix(in srgb,var(--k,#0b8577) 8%,transparent);border-radius:8px;padding:6px 10px;margin:0 0 8px}
+.cat ol{margin:0;padding-left:0;list-style:none}
+.cat li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line,#dbe1e5)}
+.cat li:first-child{border-top:0}
+.cat li q{flex:1;font-style:italic;quotes:"“" "”"}
+.cat li button{flex:0 0 auto;border:0;background:none;color:var(--mut,#5b6873);font-size:16px;cursor:pointer;padding:2px 4px;line-height:1}
+.cat li button.fav.on{color:#d79b00}
+.cat li.mine q{font-style:normal}
+.prac{display:none}
+body.practise .cat ol{display:none}body.practise .cat .prac{display:block}
+.prac textarea{width:100%;min-height:70px;font:inherit;border:1px solid var(--line,#dbe1e5);border-radius:10px;padding:8px;background:var(--card,#fff);color:inherit}
+.prac .row{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.prac button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line,#dbe1e5);border-radius:10px;padding:7px 12px;background:var(--card,#fff);color:inherit;cursor:pointer}
+.prac .ask{font-weight:700;margin:0 0 6px}
+.add{display:flex;gap:6px;margin-top:8px}.add input{flex:1;font:inherit;border:1px solid var(--line,#dbe1e5);border-radius:10px;padding:7px 10px;background:var(--card,#fff);color:inherit}
+.add button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:7px 12px;background:#0b8577;color:#fff;cursor:pointer}
+body.favs .cat li:not(.isfav){display:none}body.favs .cat:not(.hasfav){display:none}body.favs .add{display:none}
+.note{font-size:13px;color:var(--mut,#5b6873)}
+</style>
+</head>
+<body data-cat="sca">
+<header class="band cat-band" style="background:#0b5f57;color:#fff;padding:22px 0 18px"><div class="pb" style="padding-top:0;padding-bottom:0">
+<a class="back" href="./" style="color:#fff;font-weight:700;text-decoration:none">← SCA cases</a>
+<h1 style="margin:8px 0 4px;font:800 clamp(28px,4vw,40px) 'Bricolage Grotesque',sans-serif">SCA phrasebank</h1>
+<p style="margin:0;opacity:.9">Natural ways to say each part of your SCA template. Read them, star the ones that sound like you, then practise saying it your way.</p>
+</div></header>
+<main class="pb">
+<p class="intro">[Square brackets] are where the patient's own words or details go. Don't learn them as a script: pick a few that sound like you, and vary them so you never sound mechanical.</p>
+<div class="tools"><button type="button" id="tprac">✍️ Practise mode</button><button type="button" id="tfav">★ My favourites</button><span class="note" id="favn"></span></div>
+<nav class="chips" id="chips"></nav>
+<div id="list"></div>
+<p class="note" style="margin-top:20px">Your stars and your own phrases are saved on this device.</p>
+</main>
+<script src="phrases.js"></script>
+<script>
+const PHN={2:["Gather","1–6 min · find out what they think, fear and want"],3:["Explain","6–8 min · share your thinking, linked to them"],4:["Plan together","8–11 min · options and a shared decision"],5:["Safety-net and close","11–12 min"],9:["Relating to others","marked in every minute"]};
+const COL={2:"#1f6fb2",3:"#7a4bc2",4:"#0b8577",5:"#c0392b",9:"#b3263a"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let FAV=new Set(get("rtg-phr-fav",[])),MINE=get("rtg-phr-mine",{});
+function draw(){let last=null,h="";
+ for(const c of SCA_PHRASES){if(c.ph!==last){h+=`<h2 class="ph">${PHN[c.ph][0]}<small>${PHN[c.ph][1]}</small></h2>`;last=c.ph}
+  const lines=c.lines.map(x=>({t:x,mine:false})).concat((MINE[c.id]||[]).map(x=>({t:x,mine:true})));
+  const hasfav=lines.some(l=>FAV.has(l.t));
+  h+=`<section class="cat${hasfav?" hasfav":""}" id="${c.id}" style="--k:${COL[c.ph]}"><h2>${esc(c.title)}</h2><div class="sub">${esc(c.sub)}</div><div class="tip">${esc(c.tip)}</div>
+  <ol>${lines.map(l=>`<li class="${FAV.has(l.t)?"isfav":""}${l.mine?" mine":""}"><q>${esc(l.t)}</q><button type="button" class="say" data-t="${esc(l.t)}" title="Hear it" aria-label="Hear it">🔊</button><button type="button" class="fav${FAV.has(l.t)?" on":""}" data-t="${esc(l.t)}" title="Star it" aria-label="Star it">★</button>${l.mine?`<button type="button" class="del" data-c="${c.id}" data-t="${esc(l.t)}" title="Remove" aria-label="Remove">✕</button>`:""}</li>`).join("")}</ol>
+  <div class="add"><input type="text" placeholder="Add your own way of saying it…" data-c="${c.id}" aria-label="Add your own phrase"><button type="button" data-add="${c.id}">Add</button></div>
+  <div class="prac"><p class="ask">${esc(c.tip)} How would you say it?</p><textarea placeholder="Say it out loud, then write it down…" data-c="${c.id}"></textarea><div class="row"><button type="button" data-rev="${c.id}">Show model phrases</button></div></div></section>`}
+ document.getElementById("list").innerHTML=h;
+ document.getElementById("chips").innerHTML=SCA_PHRASES.map(c=>`<a href="#${c.id}">${esc(c.title)}</a>`).join("");
+ document.getElementById("favn").textContent=FAV.size?FAV.size+" starred":"";
+ document.querySelectorAll("button.fav").forEach(b=>b.onclick=()=>{const t=b.dataset.t;FAV.has(t)?FAV.delete(t):FAV.add(t);put("rtg-phr-fav",[...FAV]);draw()});
+ document.querySelectorAll("button.say").forEach(b=>b.onclick=()=>speak(b.dataset.t.replace(/\[([^\]]+)\]/g,"$1")));
+ document.querySelectorAll("button.del").forEach(b=>b.onclick=()=>{MINE[b.dataset.c]=(MINE[b.dataset.c]||[]).filter(x=>x!==b.dataset.t);put("rtg-phr-mine",MINE);draw()});
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const i=document.querySelector(`.add input[data-c="${b.dataset.add}"]`),v=i.value.trim();if(!v)return;(MINE[b.dataset.add]=MINE[b.dataset.add]||[]).push(v);put("rtg-phr-mine",MINE);draw();location.hash=b.dataset.add});
+ document.querySelectorAll(".add input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")document.querySelector(`[data-add="${i.dataset.c}"]`).click()});
+ document.querySelectorAll(".prac textarea").forEach(t=>{const k="rtg-phr-prac:"+t.dataset.c;t.value=get(k,"")||"";t.oninput=()=>put(k,t.value)});
+ document.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{const ol=document.getElementById(b.dataset.rev).querySelector("ol");ol.style.display=ol.style.display==="block"?"":"block";b.textContent=ol.style.display==="block"?"Hide model phrases":"Show model phrases"})}
+function speak(t){const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),vs=s.getVoices().filter(v=>/^en/i.test(v.lang)),name=get("rtg-voice","");
+ const v=vs.find(v=>v.name===name)||vs.find(v=>/en[-_]GB/i.test(v.lang)&&/natural|premium|enhanced|siri|google uk/i.test(v.name))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs[0];if(v){u.voice=v;u.lang=v.lang}u.rate=.95;s.speak(u)}
+document.getElementById("tprac").onclick=e=>{document.body.classList.toggle("practise");e.target.classList.toggle("on")};
+document.getElementById("tfav").onclick=e=>{if(!FAV.size){alertish("Star the phrases that sound like you first.");return}document.body.classList.toggle("favs");e.target.classList.toggle("on")};
+function alertish(m){const n=document.getElementById("favn");n.textContent=m;setTimeout(()=>n.textContent=FAV.size?FAV.size+" starred":"",2500)}
+draw();if(location.hash){const e=document.querySelector(location.hash);if(e)setTimeout(()=>e.scrollIntoView(),50)}
+</script>
+<script src="/time.js" defer></script>
+</body>
+</html>

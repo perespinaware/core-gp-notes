@@ -34,6 +34,11 @@ ul{margin:4px 0;padding-left:20px}li{margin:3px 0}
 .col{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}.col b{display:block;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
 .flags li{color:var(--ink)}.flags li::marker{color:var(--red)}
 .phr li{font-style:italic}
+.say{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:color-mix(in srgb,#0b8577 6%,transparent)}
+.say>summary{cursor:pointer;font-weight:700;list-style:none}.say>summary::-webkit-details-marker{display:none}.say>summary:before{content:"💬 ";}
+.say .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;margin-top:8px}
+.say .sg b{display:block;font-size:14px}.say .sg small{display:block;color:var(--mut,#5b6873);font-size:12.5px;margin-bottom:2px}
+.say ul{margin:2px 0 4px;padding-left:18px}.say li{font-style:italic;margin-bottom:3px}.say a{font-size:13px}
 .safety{background:color-mix(in srgb,var(--red) 8%,var(--card));border:1px solid color-mix(in srgb,var(--red) 35%,var(--line));border-radius:10px;padding:10px 12px;font-size:15.5px}
 .model{border:1px solid var(--line);border-radius:12px;padding:10px;max-height:420px;overflow:auto;background:var(--card);display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .ln{border-radius:10px;padding:7px 10px;font-size:15.5px;max-width:88%}.ln.dr{background:color-mix(in srgb,var(--pur) 12%,var(--card));align-self:flex-start}.ln.pt{background:var(--soft);align-self:flex-end}
@@ -74,6 +79,7 @@ details.more summary{cursor:pointer;color:var(--pur);font-weight:700;font-size:1
 <nav class="note" style="font-size:14px"><a href="../" style="text-decoration:none">← Home</a> › <a href="./" style="text-decoration:none">SCA clinic</a></nav>
 <div id="app"></div>
 </div>
+<script src="phrases.js"></script>
 <script src="cases.js"></script>
 <script src="template-cases.js"></script>
 <script src="build.js"></script>
@@ -110,6 +116,8 @@ function phase(c,P,k,given,ans){const [n,tm,tg,col]=PH[k];
   <div class="think"><label for="t-${c.id}-${k}">Think first: ${esc(ASK[k])}</label><textarea id="t-${c.id}-${k}" data-note="${c.id}|${k}" rows="3" placeholder="Type or say your answer, then reveal the model">${esc(note(P,c.id,k))}</textarea>
   <div class="row"><button class="btn g" data-reveal="${c.id}-${k}">Reveal the model answer</button></div></div>
   <div class="ans" id="a-${c.id}-${k}" hidden>${ans}</div></div></section>`}
+function say(c,cats){if(typeof SCA_PHRASES==="undefined")return "";
+ return `<details class="say" open><summary>Say it naturally</summary><div class="sg">${cats.map(([id,n])=>{const C=SCA_PHRASES.find(x=>x.id===id);return C?`<div><b>${esc(C.title)}</b><small>${esc(C.sub)}</small><ul>${scaPick(c.id,id,n).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a href="phrases.html#${id}">All ${C.lines.length} ways →</a></div>`:""}).join("")}</div></details>`}
 function tplBody(c,P){const T=SCA_TPL[c.id],t=c.teach,B=T.before,O=T.open,Gt=T.gather,E=T.explain,Pl=T.plan,Cl=T.close;
  const q=a=>`<ul class="phr">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
  const marks=new Map((T.marks||[]).map(([i,p])=>[i,p]));
@@ -125,15 +133,18 @@ function tplBody(c,P){const T=SCA_TPL[c.id],t=c.teach,B=T.before,O=T.open,Gt=T.g
    <div><b class="h">Red flags, woven in</b><ul class="flags">${Gt.red.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
    <div><b class="h">Hypothesis-driven questions</b>${Gt.hyp.map(([h,qs])=>`<b>${esc(h)}</b>${q(qs)}`).join("")}</div></div>
    <p style="margin:0"><b>Background:</b> ${esc(Gt.bg)}</p><p style="margin:0"><b>Examination:</b> ${esc(Gt.exam)}</p>
+   ${say(c,[["ideas",2],["concerns",2],["expect",2],["psycho",2]])}
    <details class="more"><summary>Full data-gathering checklist and traffic-light detail</summary><h4>Checklist</h4>${li(t.gather)}<h4>Red flags in full</h4><ul class="flags">${t.flags.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`)}
  ${phase(c,P,3,"",`<h4>Working diagnosis</h4><p style="margin:0"><b>${esc(E.dx)}</b><br>${esc(E.reason)}</p><h4>Link to their ICE</h4><p class="quote" style="margin:0">${esc(E.link)}</p><h4>Chunk and check</h4>${q(E.chunk)}
+   ${say(c,[["signpost",2],["reason",2],["explain",2],["chunk",3]])}
    <details class="more"><summary>More words that work</summary>${q(t.phrases)}</details>`)}
  ${phase(c,P,4,"",`<h4>Options to offer</h4><div class="scroll"><table class="hyp"><tr><th>Option</th><th>For</th><th>Against</th></tr>${Pl.options.map(o=>`<tr><td>${esc(o[0])}</td><td>${esc(o[1])}</td><td>${esc(o[2])}</td></tr>`).join("")}</table></div>
    <h4>The expectation you can't meet</h4><p style="margin:0">${esc(Pl.cantmeet)}</p><h4>Health promotion, linked to their problem</h4><p style="margin:0">${esc(Pl.hp)}</p>
+   ${say(c,[["invite",2],["options",2],["agree",2],["health",2]])}
    <details class="more"><summary>Management detail (guidance)</summary>${li(t.manage)}</details>`)}
- ${phase(c,P,5,"",`<h4>Safety-net</h4><div class="safety">${esc(Cl.sn)}</div><h4>Follow-up</h4><p style="margin:0">${esc(Cl.fu)}</p>`)}
+ ${phase(c,P,5,"",`<h4>Safety-net</h4><div class="safety">${esc(Cl.sn)}</div><h4>Follow-up</h4><p style="margin:0">${esc(Cl.fu)}</p>${say(c,[["safety",3]])}`)}
  <section class="phz" style="--k:#b3263a"><header><span class="pn">RO</span><b>Relating to others</b><span class="tm">marked in every minute</span></header><div class="in">
-  ${T.ro.map(([k,x])=>`<div class="roline"><span>${esc(PH[k][0])}</span><div>${esc(x)}</div></div>`).join("")}</div></section>
+  ${T.ro.map(([k,x])=>`<div class="roline"><span>${esc(PH[k][0])}</span><div>${esc(x)}</div></div>`).join("")}${say(c,[["ro",4]])}</div></section>
  <h3>Where candidates lose marks</h3><div class="cols"><div class="col"><b>Data gathering</b>${li(t.pitfalls.dg)}</div><div class="col"><b>Clinical management</b>${li(t.pitfalls.cm)}</div><div class="col"><b>Relating to others</b>${li(t.pitfalls.rto)}</div></div>
  <h3>Model consultation <span class="note" style="font-weight:400">(condensed, with your template's phases)</span></h3>
  <div class="row" style="margin-top:4px"><button class="btn g" data-play="${c.id}">▶ Listen</button><button class="btn g" data-stop>■ Stop</button></div>
