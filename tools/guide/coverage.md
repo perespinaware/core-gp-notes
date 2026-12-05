@@ -24,7 +24,7 @@ SCCG URLs: https://www.rcgp.org.uk/mrcgp-exams/gp-curriculum/super-condensed-gui
 
 ## Status
 - [x] 1 Oncology (8 topics, published)
-- [ ] 2 Haematology
+- [x] 2 Haematology (8 topics)
 - [ ] 3 Genomics
 - [ ] 4 Neurodevelopmental
 - [ ] 5 Learning disability
