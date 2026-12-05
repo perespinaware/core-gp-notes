@@ -7,5 +7,5 @@ GUIDE = {"full_title": "Core Metabolic and Endocrine for the GP AKT", "cover_tit
   "subtitle": "Type 2 and type 1 diabetes, diabetes complications, thyroid, adrenal and pituitary disease, calcium and vitamin D, obesity, and sodium and potassium disorders",
   "cover_note": "Based on NICE, NICE CKS, Society for Endocrinology, MHRA, DVLA and BNF guidance · check current sources before clinical use",
   "art": f'<div style="position:absolute;top:348pt;left:54pt">{_art}</div>',
-  "toc_note": "Every topic follows Recognise, Diagnose, Manage, Prescribe / Refer, then ten AKT questions and a readiness guide."}
+  "toc_note": "Every topic follows Recognise, Diagnose, Manage, Prescribe / Refer, then ten AKT questions and a readiness guide. For registers, annual reviews, QOF 2026/27 targets and multimorbidity, see Core Long-Term Conditions and Cancer."}
 TOPICS = load_topics(__file__)

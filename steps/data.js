@@ -1123,103 +1123,103 @@ const STEPS=[
   "Moderate–severe: CAMHS",
   "Self-harm: assess needs, no risk tools, urgent referral",
   "Eating disorders: MEED; unstable = admit"]},
- {id:"ltdm",kw:"type 2 diabetes HbA1c 48 NG28 2026 metformin SGLT-2 semaglutide prediabetes remission euglycaemic DKA",cat:"longterm",topic:"Type 2 diabetes: diagnosis and medicines",src:"NICE NG28",url:"https://www.nice.org.uk/guidance/ng28",lesson:"../longterm/type2-diabetes-medicines.html",steps:[
+ {id:"ltdm",kw:"type 2 diabetes HbA1c 48 NG28 2026 metformin SGLT-2 semaglutide prediabetes remission euglycaemic DKA",cat:"longterm",topic:"Type 2 diabetes: diagnosis and medicines",src:"NICE NG28",url:"https://www.nice.org.uk/guidance/ng28",lesson:"../endocrine/type-2-diabetes.html",steps:[
   "Confirm diagnosis and type",
   "Check when HbA1c is unreliable",
   "Education, lifestyle, remission",
   "First line by comorbidity (2026)",
   "Know each drug's cautions"]},
- {id:"ltdcare",kw:"diabetes annual review care processes foot risk Charcot hypoglycaemia SADMANS sick day CGM retinal screening",cat:"longterm",topic:"Diabetes care: reviews, complications, hypos and sick days",src:"NICE NG28 · NG19 · NG17",url:"https://www.nice.org.uk/guidance/ng19",lesson:"../longterm/diabetes-care.html",steps:[
+ {id:"ltdcare",kw:"diabetes annual review care processes foot risk Charcot hypoglycaemia SADMANS sick day CGM retinal screening",cat:"longterm",topic:"Diabetes care: reviews, complications, hypos and sick days",src:"NICE NG28 · NG19 · NG17",url:"https://www.nice.org.uk/guidance/ng19",lesson:"../endocrine/diabetes-care-complications.html",steps:[
   "Run the care processes and eye screening",
   "Classify foot risk; act on active foot",
   "Agree individual targets",
   "Hypos: 15–20 g, recheck 15 min",
   "Sick day rules: SADMANS; never stop insulin"]},
- {id:"ltckd",kw:"chronic kidney disease eGFR ACR staging KFRE referral ACE inhibitor SGLT-2 creatinine rise potassium NG203",cat:"longterm",topic:"Chronic kidney disease",src:"NICE NG203",url:"https://www.nice.org.uk/guidance/ng203",lesson:"../longterm/chronic-kidney-disease.html",steps:[
+ {id:"ltckd",kw:"chronic kidney disease eGFR ACR staging KFRE referral ACE inhibitor SGLT-2 creatinine rise potassium NG203",cat:"longterm",topic:"Chronic kidney disease",src:"NICE NG203",url:"https://www.nice.org.uk/guidance/ng203",lesson:"../renal/chronic-kidney-disease.html",steps:[
   "Test those at risk (eGFR and ACR)",
   "Confirm over 3 months; stage G and A",
   "Control BP; ACEi/ARB if indicated; statin",
   "Add SGLT-2i by criteria",
   "Refer by KFRE, ACR, decline"]},
- {id:"ltcopd",kw:"COPD spirometry FEV1 FVC 0.7 LABA LAMA ICS pulmonary rehabilitation MRC LTOT exacerbation prednisolone 30",cat:"longterm",topic:"Chronic obstructive pulmonary disease",src:"NICE NG115",url:"https://www.nice.org.uk/guidance/ng115",lesson:"../longterm/copd.html",steps:[
+ {id:"ltcopd",kw:"COPD spirometry FEV1 FVC 0.7 LABA LAMA ICS pulmonary rehabilitation MRC LTOT exacerbation prednisolone 30",cat:"longterm",topic:"Chronic obstructive pulmonary disease",src:"NICE NG115",url:"https://www.nice.org.uk/guidance/ng115",lesson:"../respiratory/copd.html",steps:[
   "Confirm with post-bronchodilator spirometry",
   "Fundamentals: smoking, vaccines, rehab",
   "LABA+LAMA, or LABA+ICS if asthmatic features",
   "Exacerbations: pred 30 mg 5 days ± antibiotic",
   "LTOT by PaO₂; refer complex disease"]},
- {id:"ltasthma",kw:"asthma adults NG245 FeNO 50 eosinophils reversibility AIR MART budesonide formoterol prednisolone 40 montelukast occupational",cat:"longterm",topic:"Asthma in adults",src:"BTS/NICE/SIGN NG245",url:"https://www.nice.org.uk/guidance/ng245",lesson:"../longterm/asthma-adults.html",steps:[
+ {id:"ltasthma",kw:"asthma adults NG245 FeNO 50 eosinophils reversibility AIR MART budesonide formoterol prednisolone 40 montelukast occupational",cat:"longterm",topic:"Asthma in adults",src:"BTS/NICE/SIGN NG245",url:"https://www.nice.org.uk/guidance/ng245",lesson:"../respiratory/asthma.html",steps:[
   "Objective tests: eosinophils or FeNO, then reversibility, then PEF",
   "New diagnosis: as-needed AIR",
   "Step up: low then moderate-dose MART",
   "Check adherence and technique first",
   "Attacks: grade, pred 40–50 mg, review in 2 days"]},
- {id:"ltthyroid",kw:"thyroid TFT levothyroxine subclinical hypothyroidism Graves carbimazole agranulocytosis radioiodine pregnancy adrenal crisis steroid card sick day",cat:"longterm",topic:"Thyroid disease and adrenal insufficiency",src:"NICE NG145",url:"https://www.nice.org.uk/guidance/ng145",lesson:"../longterm/thyroid-adrenal.html",steps:[
+ {id:"ltthyroid",kw:"thyroid TFT levothyroxine subclinical hypothyroidism Graves carbimazole agranulocytosis radioiodine pregnancy adrenal crisis steroid card sick day",cat:"longterm",topic:"Thyroid disease and adrenal insufficiency",src:"NICE NG145",url:"https://www.nice.org.uk/guidance/ng145",lesson:"../endocrine/thyroid-disease.html",steps:[
   "Read TFTs (not in acute illness)",
   "Hypothyroid: levothyroxine 1.6 mcg/kg (start low if old)",
   "Subclinical: repeat in 3 months; treat TSH 10+",
   "Refer all hyperthyroidism; carbimazole safety",
   "Steroids: card, double when ill, IM if vomiting"]},
- {id:"ltbone",kw:"osteoporosis fragility fracture FRAX DEXA T-score alendronate denosumab zoledronic acid steroid bone protection drug holiday",cat:"longterm",topic:"Osteoporosis and fragility fractures",src:"NICE CG146 · NOGG",url:"https://www.nice.org.uk/guidance/cg146",lesson:"../longterm/osteoporosis.html",steps:[
+ {id:"ltbone",kw:"osteoporosis fragility fracture FRAX DEXA T-score alendronate denosumab zoledronic acid steroid bone protection drug holiday",cat:"longterm",topic:"Osteoporosis and fragility fractures",src:"NICE CG146 · NOGG",url:"https://www.nice.org.uk/guidance/cg146",lesson:"../msk/osteoporosis.html",steps:[
   "Spot fragility fractures (incl. vertebral)",
   "FRAX; DEXA if intermediate",
   "Look for secondary causes",
   "Alendronate first line; dental check first",
   "Steroids: protect now; never just stop denosumab"]},
- {id:"ltfalls",kw:"falls frailty NG249 multifactorial assessment postural hypotension syncope strength balance Timed Up and Go head injury anticoagulant CT 8 hours long lie",cat:"longterm",topic:"Falls and frailty",src:"NICE NG249",url:"https://www.nice.org.uk/guidance/ng249",lesson:"../longterm/falls-frailty.html",steps:[
+ {id:"ltfalls",kw:"falls frailty NG249 multifactorial assessment postural hypotension syncope strength balance Timed Up and Go head injury anticoagulant CT 8 hours long lie",cat:"longterm",topic:"Falls and frailty",src:"NICE NG249",url:"https://www.nice.org.uk/guidance/ng249",lesson:"../longterm/frailty-falls.html",steps:[
   "Ask about falls (65+, and 50–64 at higher risk)",
   "Mechanical fall or syncope?",
   "Multifactorial assessment",
   "Strength and balance, home hazards, deprescribing",
   "Urgent: anticoagulant head injury, hip fracture, long lie"]},
- {id:"ltra",kw:"rheumatoid arthritis synovitis anti-CCP methotrexate weekly trimethoprim DMARD biologic TB screening hydroxychloroquine axial spondyloarthritis NG65 psoriatic arthritis",cat:"longterm",topic:"Rheumatoid arthritis and spondyloarthritis",src:"NICE NG100 · NG65",url:"https://www.nice.org.uk/guidance/ng100",lesson:"../longterm/rheumatoid-spondyloarthritis.html",steps:[
+ {id:"ltra",kw:"rheumatoid arthritis synovitis anti-CCP methotrexate weekly trimethoprim DMARD biologic TB screening hydroxychloroquine axial spondyloarthritis NG65 psoriatic arthritis",cat:"longterm",topic:"Rheumatoid arthritis and spondyloarthritis",src:"NICE NG100 · NG65",url:"https://www.nice.org.uk/guidance/ng100",lesson:"../msk/rheumatoid-arthritis.html",steps:[
   "Recognise inflammatory joint pain",
   "Refer persistent synovitis urgently (even RF negative)",
   "Treat to target: DMARD within 3 months",
   "Shared care: methotrexate safety, vaccines",
   "Axial SpA: NG65 criteria; exercise and NSAIDs"]},
- {id:"ltgout",kw:"gout urate allopurinol febuxostat colchicine clarithromycin azathioprine pseudogout CPPD osteoarthritis NG226 exercise topical NSAID",cat:"longterm",topic:"Gout and osteoarthritis",src:"NICE NG219 · NG226",url:"https://www.nice.org.uk/guidance/ng219",lesson:"../longterm/gout-osteoarthritis.html",steps:[
+ {id:"ltgout",kw:"gout urate allopurinol febuxostat colchicine clarithromycin azathioprine pseudogout CPPD osteoarthritis NG226 exercise topical NSAID",cat:"longterm",topic:"Gout and osteoarthritis",src:"NICE NG219 · NG226",url:"https://www.nice.org.uk/guidance/ng219",lesson:"../msk/gout-pseudogout.html",steps:[
   "Diagnose gout clinically; exclude septic joint",
   "Treat flares: NSAID, colchicine or steroid",
   "Offer ULT; start 2–4 weeks after a flare",
   "Titrate allopurinol monthly to target",
   "OA: exercise, weight loss, topical NSAID"]},
- {id:"ltpmr",kw:"polymyalgia rheumatica giant cell arteritis prednisolone 15 mg 40 60 jaw claudication visual loss temporal artery biopsy ultrasound tocilizumab",cat:"longterm",topic:"Polymyalgia rheumatica and giant cell arteritis",src:"BSR PMR · BSR GCA",url:"https://www.rheumatology.org.uk/practice-quality/guidelines",lesson:"../longterm/pmr-gca.html",steps:[
+ {id:"ltpmr",kw:"polymyalgia rheumatica giant cell arteritis prednisolone 15 mg 40 60 jaw claudication visual loss temporal artery biopsy ultrasound tocilizumab",cat:"longterm",topic:"Polymyalgia rheumatica and giant cell arteritis",src:"BSR PMR · BSR GCA",url:"https://www.rheumatology.org.uk/practice-quality/guidelines",lesson:"../msk/pmr-spondyloarthritis-ctd.html",steps:[
   "Recognise PMR and exclude mimics",
   "Bloods before steroids",
   "PMR: pred 15 mg; rethink if no response",
   "GCA: pred 40–60 mg same day; IV if visual loss",
   "Protect bones; taper slowly"]},
- {id:"ltepil",kw:"epilepsy adults first seizure syncope tongue bite DVLA valproate topiramate pregnancy prevention lamotrigine enzyme inducer contraception buccal midazolam",cat:"longterm",topic:"Epilepsy in adults",src:"NICE NG217",url:"https://www.nice.org.uk/guidance/ng217",lesson:"../longterm/epilepsy-adults.html",steps:[
+ {id:"ltepil",kw:"epilepsy adults first seizure syncope tongue bite DVLA valproate topiramate pregnancy prevention lamotrigine enzyme inducer contraception buccal midazolam",cat:"longterm",topic:"Epilepsy in adults",src:"NICE NG217",url:"https://www.nice.org.uk/guidance/ng217",lesson:"../neurology/epilepsy.html",steps:[
   "Seizure or syncope? (history, eyewitness)",
   "First seizure: specialist within 2 weeks; ECG",
   "Advise: no driving; safety",
   "Specialist chooses drug; GP shared care",
   "Women: valproate/topiramate rules; contraception"]},
- {id:"ltneuro",kw:"Parkinson disease levodopa dopamine agonist impulse control domperidone metoclopramide time-critical multiple sclerosis relapse optic neuritis Lhermitte motor neurone disease riluzole",cat:"longterm",topic:"Parkinson's disease, multiple sclerosis and motor neurone disease",src:"NICE NG71 · NG220 · NG42",url:"https://www.nice.org.uk/guidance/ng71",lesson:"../longterm/parkinsons-ms-mnd.html",steps:[
+ {id:"ltneuro",kw:"Parkinson disease levodopa dopamine agonist impulse control domperidone metoclopramide time-critical multiple sclerosis relapse optic neuritis Lhermitte motor neurone disease riluzole",cat:"longterm",topic:"Parkinson's disease, multiple sclerosis and motor neurone disease",src:"NICE NG71 · NG220 · NG42",url:"https://www.nice.org.uk/guidance/ng71",lesson:"../neurology/parkinsons-tremor.html",steps:[
   "Recognise Parkinson's; exclude drug-induced",
   "Refer quickly and untreated",
   "Avoid dopamine blockers; meds are time-critical",
   "MS: refer; relapse = exclude infection, then steroids",
   "MND: mixed UMN/LMN; urgent referral; plan early"]},
- {id:"ltcancer",kw:"suspected cancer NG12 FIT 10 haemoptysis dysphagia breast lump 30 haematuria 45 CA125 myeloma weight loss 60 non-specific symptoms pathway 28 days",cat:"longterm",topic:"Suspected cancer in adults: recognition and referral",src:"NICE NG12",url:"https://www.nice.org.uk/guidance/ng12",lesson:"../longterm/suspected-cancer.html",steps:[
+ {id:"ltcancer",kw:"suspected cancer NG12 FIT 10 haemoptysis dysphagia breast lump 30 haematuria 45 CA125 myeloma weight loss 60 non-specific symptoms pathway 28 days",cat:"longterm",topic:"Suspected cancer in adults: recognition and referral",src:"NICE NG12",url:"https://www.nice.org.uk/guidance/ng12",lesson:"../longterm/cancer-ltc.html",steps:[
   "Know the NG12 symptom and age thresholds",
   "Do the right first test (FIT, CXR, CA125, myeloma screen)",
   "Refer via the suspected cancer pathway",
   "Explain, check attendance, safety-net",
   "Non-specific symptoms pathway for vague concern"]},
- {id:"ltsurv",kw:"cancer survivorship cancer care review late effects tamoxifen paroxetine aromatase inhibitor bone neutropenic sepsis spinal cord compression hypercalcaemia SVC immunotherapy",cat:"longterm",topic:"Living with and beyond cancer, and oncological emergencies",src:"NICE NG234 · CG151",url:"https://www.nice.org.uk/guidance/ng234",lesson:"../longterm/cancer-survivorship.html",steps:[
+ {id:"ltsurv",kw:"cancer survivorship cancer care review late effects tamoxifen paroxetine aromatase inhibitor bone neutropenic sepsis spinal cord compression hypercalcaemia SVC immunotherapy",cat:"longterm",topic:"Living with and beyond cancer, and oncological emergencies",src:"NICE NG234 · CG151",url:"https://www.nice.org.uk/guidance/ng234",lesson:"../longterm/cancer-ltc.html",steps:[
   "Recognise oncological emergencies",
   "Neutropenic sepsis: hospital now",
   "MSCC with signs: MRI within 24 h, dexamethasone",
   "Cancer care review within 12 months",
   "Hormone therapy side effects and interactions"]},
- {id:"ltpall",kw:"palliative care surprise question SPICT opioids breakthrough one sixth morphine subcutaneous divide by two antiemetic haloperidol cyclizine levomepromazine anticipatory midazolam glycopyrronium SR1",cat:"longterm",topic:"Palliative care: identifying, planning and controlling symptoms",src:"NICE NG31 · CG140",url:"https://www.nice.org.uk/guidance/ng31",lesson:"../longterm/palliative-care.html",steps:[
+ {id:"ltpall",kw:"palliative care surprise question SPICT opioids breakthrough one sixth morphine subcutaneous divide by two antiemetic haloperidol cyclizine levomepromazine anticipatory midazolam glycopyrronium SR1",cat:"longterm",topic:"Palliative care: identifying, planning and controlling symptoms",src:"NICE NG31 · CG140",url:"https://www.nice.org.uk/guidance/ng31",lesson:"../endoflife/palliative-pain.html",steps:[
   "Identify the last year (surprise question)",
   "Advance care planning: ReSPECT, LPA, place of death",
   "Opioids: start low; breakthrough 1/6; laxative",
   "Antiemetic by cause",
   "Last days: stop non-essentials; anticipatory meds; syringe driver"]},
- {id:"ltpain",kw:"chronic pain NG193 chronic primary pain exercise CBT ACT antidepressant gabapentinoid opioid taper neuropathic amitriptyline duloxetine pregabalin sciatica",cat:"longterm",topic:"Chronic pain: primary, secondary and neuropathic",src:"NICE NG193 · CG173",url:"https://www.nice.org.uk/guidance/ng193",lesson:"../longterm/chronic-pain.html",steps:[
+ {id:"ltpain",kw:"chronic pain NG193 chronic primary pain exercise CBT ACT antidepressant gabapentinoid opioid taper neuropathic amitriptyline duloxetine pregabalin sciatica",cat:"longterm",topic:"Chronic pain: primary, secondary and neuropathic",src:"NICE NG193 · CG173",url:"https://www.nice.org.uk/guidance/ng193",lesson:"../msk/chronic-pain-fibromyalgia.html",steps:[
   "Listen; primary, secondary or neuropathic?",
   "Exclude red flags (cauda equina)",
   "Primary pain: exercise, CBT/ACT, consider antidepressant",
