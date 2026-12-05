@@ -1,0 +1,15 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- thyroid butterfly -->
+ <path d="M150 70 C118 40 70 52 70 100 C70 146 116 160 146 132 C150 128 152 122 154 116 C156 122 158 128 162 132 C192 160 238 146 238 100 C238 52 190 40 158 70 Z" stroke="#ecc94b" stroke-width="5"/>
+ <path d="M154 70 L154 116" stroke="#ecc94b" stroke-width="4"/>
+ <!-- blood drop with glucose dots -->
+ <path d="M310 40 C330 74 350 96 350 124 C350 150 332 168 310 168 C288 168 270 150 270 124 C270 96 290 74 310 40 Z" stroke="#ff6b7d" stroke-width="5"/>
+ <circle cx="300" cy="128" r="5" fill="#ff6b7d" stroke="none"/><circle cx="318" cy="142" r="4" fill="#ff6b7d" stroke="none"/><circle cx="322" cy="118" r="3.5" fill="#ff6b7d" stroke="none"/>
+ <!-- insulin pen -->
+ <g transform="rotate(-30 470 110)">
+  <rect x="400" y="96" width="130" height="28" rx="10" stroke="#4fd1c5" stroke-width="4.5"/>
+  <path d="M530 110 h26 M556 110 l14 0" stroke="#4fd1c5" stroke-width="4"/>
+  <rect x="430" y="102" width="40" height="16" rx="4" stroke="#4fd1c5" stroke-width="3"/>
+  <path d="M400 104 h-14 v12 h14" stroke="#4fd1c5" stroke-width="4"/>
+ </g>
+</svg>
