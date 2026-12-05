@@ -1,0 +1,14 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- awareness ribbon -->
+ <path d="M120 34c-22 0-34 18-30 38 4 18 16 32 30 50l-48 66M120 34c22 0 34 18 30 38-4 18-16 32-30 50l48 66" stroke="#f687b3" stroke-width="6"/>
+ <!-- cell with nucleus dividing -->
+ <ellipse cx="300" cy="105" rx="70" ry="54" stroke="#b794f4" stroke-width="5"/>
+ <circle cx="280" cy="100" r="18" stroke="#b794f4" stroke-width="4"/>
+ <circle cx="322" cy="112" r="14" stroke="#b794f4" stroke-width="4"/>
+ <path d="M296 104l12 4" stroke="#b794f4" stroke-width="3"/>
+ <!-- IV bag / chemotherapy -->
+ <path d="M440 30h60a8 8 0 0 1 8 8v70c0 14-12 24-26 24h-24c-14 0-26-10-26-24V38a8 8 0 0 1 8-8z" stroke="#63b3ed" stroke-width="5"/>
+ <path d="M436 80h68M470 132v20M470 152c0 18-20 24-34 30" stroke="#63b3ed" stroke-width="4"/>
+ <!-- microscope-ish target/radiation -->
+ <circle cx="556" cy="150" r="22" stroke="#f6e05e" stroke-width="4"/><circle cx="556" cy="150" r="6" fill="#f6e05e"/>
+</svg>
