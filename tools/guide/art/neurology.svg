@@ -1,0 +1,13 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- neuron -->
+ <circle cx="110" cy="105" r="26" stroke="#9f7aea" stroke-width="5"/>
+ <path d="M90 88 L56 58 M84 104 L40 104 M92 122 L60 156 M110 79 L106 34 M128 86 L150 56" stroke="#9f7aea" stroke-width="3.6"/>
+ <path d="M136 108 L300 108" stroke="#9f7aea" stroke-width="4"/>
+ <g stroke="#9f7aea" stroke-width="3"><path d="M170 100 v16 M200 100 v16 M230 100 v16 M260 100 v16"/></g>
+ <path d="M300 108 L326 84 M300 108 L330 108 M300 108 L326 132" stroke="#9f7aea" stroke-width="3.6"/>
+ <!-- spark -->
+ <path d="M352 70 L340 100 L360 100 L346 140" stroke="#f6e05e" stroke-width="4"/>
+ <!-- brain outline -->
+ <path d="M420 70 C424 44 456 32 476 48 C492 30 526 36 530 58 C552 62 560 88 548 104 C560 120 548 146 526 144 C518 166 486 170 474 154 C454 168 424 160 422 138 C400 132 396 104 410 92 C402 82 410 70 420 70 Z" stroke="#4fd1c5" stroke-width="4"/>
+ <path d="M476 48 C470 70 482 84 498 82 M530 58 C514 70 516 92 534 98 M474 154 C478 132 496 126 508 136 M422 138 C440 134 448 120 442 104" stroke="#4fd1c5" stroke-width="2.6" opacity=".8"/>
+</svg>
