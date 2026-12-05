@@ -1,0 +1,17 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- pill blister pack -->
+ <rect x="30" y="50" width="130" height="110" rx="14" stroke="#f6e05e" stroke-width="4"/>
+ <g stroke="#f6e05e" stroke-width="3"><circle cx="60" cy="80" r="9"/><circle cx="95" cy="80" r="9"/><circle cx="130" cy="80" r="9"/><circle cx="60" cy="115" r="9"/><circle cx="95" cy="115" r="9" fill="#f6e05e"/><circle cx="130" cy="115" r="9"/><circle cx="60" cy="145" r="6"/><circle cx="95" cy="145" r="6"/><circle cx="130" cy="145" r="6"/></g>
+ <!-- pregnant figure in profile -->
+ <circle cx="300" cy="40" r="18" stroke="#68d391" stroke-width="4.5"/>
+ <path d="M300 60 C290 70 286 86 288 100 C292 104 300 102 304 96 C330 100 346 122 340 146 C336 162 318 168 300 164 L296 196 M300 164 L310 196 M288 100 L272 130" stroke="#68d391" stroke-width="4.5"/>
+ <!-- heart over bump -->
+ <path d="M316 128 c4 -7 14 -4 12 4 c-2 6 -12 12 -12 12 c0 0 -10 -6 -12 -12 c-2 -8 8 -11 12 -4z" stroke="#ff6b7d" stroke-width="2.6"/>
+ <!-- baby footprints -->
+ <g stroke="#4fd1c5" stroke-width="3.4">
+  <path d="M470 120 c-14 -2 -18 -28 -10 -46 c8 -16 24 -12 24 6 c0 18 -4 42 -14 40z"/>
+  <circle cx="462" cy="60" r="3.5"/><circle cx="472" cy="56" r="3.5"/><circle cx="482" cy="58" r="3.5"/><circle cx="490" cy="64" r="3"/>
+  <path d="M530 160 c-14 -2 -18 -28 -10 -46 c8 -16 24 -12 24 6 c0 18 -4 42 -14 40z"/>
+  <circle cx="522" cy="100" r="3.5"/><circle cx="532" cy="96" r="3.5"/><circle cx="542" cy="98" r="3.5"/><circle cx="550" cy="104" r="3"/>
+ </g>
+</svg>
