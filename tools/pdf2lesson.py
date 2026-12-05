@@ -99,7 +99,7 @@ class TextBlock:
         self.lines = lines
         self.r = [min(l.bbox[0] for l in lines), min(l.bbox[1] for l in lines), max(l.bbox[2] for l in lines), max(l.bbox[3] for l in lines)]
 
-def page_model(page):
+def page_model(page, styleA=False):
     H = page.rect.height
     drawings = page.get_drawings()
     boxes, dots, seps, fills, art = [], [], [], [], []
@@ -128,6 +128,7 @@ def page_model(page):
             if L.size < 2 or L.bbox[1] > H - 38: continue          # markers, footer
             if "AKT RELEVANCE" in L.text or (L.bbox[1] < 36 and "★" in L.text): continue
             if L.text.strip() == "Back to contents": continue
+            if L.bbox[1] < 46 and ("Revision Guide" in L.text or re.fullmatch(r"Page \d+", L.text.strip())): continue
             lines.append(L)
     # numbered steps drawn as a separate number: attach the number to the text beside it
     for L_ in [l for l in lines if re.fullmatch(r"\d{1,2}\.?", l.text.strip()) and (l.bbox[2] - l.bbox[0]) < 22]:
@@ -195,8 +196,11 @@ def page_model(page):
         if len(keep) < 2: return None
         if T.head is None and all(sp.bold for c in T.rows[0]["cells"] for (_, sp) in c if sp.t.strip()): T.rows[0]["head"] = True
         return T
+    def callout(f): return f and lum(f) > 0.75 and lum(f) < 0.995 and (max(f) - min(f)) > 12 and not (abs(f[0]-f[1]) < 14 and f[2] > f[0])
     for t in found:
         tr = list(t.bbox)
+        cut = [r.y0 for (r, f) in fills if callout(f) and r.y0 > tr[1] + 8 and r.y0 < tr[3] and r.x0 <= tr[0] + 3 and r.x1 >= tr[2] - 3]
+        if cut: tr[3] = min(cut)
         first = t.rows[0].cells[0] if t.rows and t.rows[0].cells and t.rows[0].cells[0] else tr
         holders = [bx for bx in boxes if inside(first, bx.r, 3) and area(bx.r) < area(tr) * 3]
         if holders:
@@ -226,6 +230,11 @@ def page_model(page):
         T = make_table(tr, [c[0].x0 for c in rowc], f, (hy0, hy1))
         if not T: continue
         tables.append(T); lines = [l for l in lines if not centre_in(l.bbox, tr)]
+    # style A: plain filled rectangles (callouts, banners, step bars) that are not table rows
+    if styleA:
+        for (r, f) in fills:
+            if r.width > 60 and r.height > 14 and not any(centre_in(r, T.r) for T in tables) and lum(f) < 0.995:
+                boxes.append(Box(r, f, None))
     # nest boxes: smallest container first
     boxes.sort(key=lambda b: area(b.r))
     root = Box([0, 0, page.rect.width, H], kind="page")
@@ -259,7 +268,7 @@ def split_blocks(ls):
         for c in cols:
             last = c[-1]
             same_col = abs(l.bbox[0] - c[0].bbox[0]) < 28 or (c[0].bbox[0] - 4 <= l.bbox[0] <= max(x.bbox[2] for x in c))
-            if same_col and 0 <= l.bbox[1] - last.bbox[3] < max(10, last.size * 1.6) and not (l.bbox[0] > max(x.bbox[2] for x in c) - 2):
+            if same_col and -4 <= l.bbox[1] - last.bbox[3] < max(10, last.size * 1.6) and not (l.bbox[0] > max(x.bbox[2] for x in c) - 2):
                 c.append(l); placed = True; break
         if not placed: cols.append([l])
     return [TextBlock(c) for c in cols]
@@ -300,8 +309,13 @@ def block_html(blk, dots, depth):
             out.append((kind, txt))
         cur = None
     lines = blk.lines
+    pitches = [b_.bbox[1] - a_.bbox[1] for a_, b_ in zip(lines, lines[1:]) if b_.bbox[1] - a_.bbox[1] > 4]
+    minpitch = min(pitches) if pitches else 0
     for i, l in enumerate(lines):
         t = l.text.strip()
+        if t.startswith("•"):
+            flush(); h_ = re.sub(r"^\s*•\s*", "", line_html(l))
+            cur = ("li", [h_], l.bbox[0] + 8); continue
         hasdot = any(l.bbox[0] - 16 <= dx <= l.bbox[0] - 1 and l.bbox[1] - 1 <= dy <= l.bbox[3] + 1 for dx, dy in dots)
         mono = "Plex" in l.font or "Mono" in l.font
         if getattr(l, "num", None):
@@ -313,14 +327,15 @@ def block_html(blk, dots, depth):
             if cur and cur[0] == "p" and not re.sub(r"<[^>]+>", "", join(cur[1])).rstrip().endswith((".", ":", "?", "!")) and abs(l.bbox[0] - cur[2]) < 3 and l.size < 10:
                 cur[1].append(line_html(l)); continue
             flush(); out.append(("h", E(t), tcolor(l.spans[0].color))); continue
-        small = l.size < 9.0 or all(s.ital for s in l.spans if s.t.strip())
+        grey = all(s_.color and 0.28 < lum(s_.color) < 0.8 and max(s_.color) - min(s_.color) < 40 for s_ in l.spans if s_.t.strip())
+        small = (l.size < 9.0 and grey) or all(s.ital for s in l.spans if s.t.strip())
         if hasdot:
             flush(); cur = ("li", [line_html(l)], l.bbox[0]); continue
         if cur and cur[0] == "li" and abs(l.bbox[0] - cur[2]) < 4:
             cur[1].append(line_html(l)); continue
         num = re.match(r"^\d{1,2}[.)]\s", t)
         maxx = max(x.bbox[2] for x in lines)
-        short = i > 0 and ((lines[i - 1].bbox[2] < maxx - 45 and not lines[i - 1].text.rstrip().endswith((",", "and", "or", "the", "of", "to", "a", "–", "-"))) or (l.bbox[1] - lines[i - 1].bbox[1]) > 1.75 * l.size)
+        short = i > 0 and ((lines[i - 1].bbox[2] < maxx - 45 and not lines[i - 1].text.rstrip().endswith((",", "and", "or", "the", "of", "to", "a", "–", "-"))) or (l.bbox[1] - lines[i - 1].bbox[1]) > max(1.75 * l.size, 1.2 * minpitch))
         if cur and cur[0] in ("p", "small") and abs(l.bbox[0] - cur[2]) < 6 and not num and (("small" == cur[0]) == small) and not short:
             cur[1].append(line_html(l)); continue
         flush(); cur = ("small" if small else "p", [line_html(l)], l.bbox[0])
@@ -421,12 +436,21 @@ def plain(s): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
 
 def convert(pdf, p0, p1, cat, lesson, walk):
     d = pymupdf.open(pdf)
+    styleA = "AKT Revision Guide" in d[p0 - 1].get_text()[:200]
     title, number, sources, stars, angle = "", "", "", 0, ""
+    scoreA, hookA = [], ""
     steps, cur = [], None
     readiness_pages, stop, srcnote = [], False, ""
     for pn in range(p0 - 1, p1):
         page = d[pn]; txt = page.get_text()
         head1 = re.sub(r"\s", "", txt.lstrip().split("\n", 1)[0])
+        if styleA and re.search(r"\n5\. ANSWER KEY", txt):
+            for m in re.finditer(r"(\d+)\s*[-–]\s*(\d+):\s*([^.]+)\.", txt.split("Score yourself", 1)[-1].split("Memory hook", 1)[0]): scoreA.append([int(m.group(1)), int(m.group(2)), m.group(3).strip()])
+            m = re.search(r"Under (\d+):\s*(.+?)(?:\n\s*Memory hook|\Z)", txt.split("Score yourself", 1)[-1], re.S)
+            if m: scoreA.append([0, int(m.group(1)) - 1, re.sub(r"\s+", " ", m.group(2)).strip().rstrip(".")])
+            m = re.search(r"Memory hook:\s*(.*)", txt, re.S)
+            if m: hookA = re.sub(r"\s+", " ", m.group(1)).strip()
+            continue
         if head1 in ("ANSWERS", "READINESS"):
             if head1 == "READINESS": readiness_pages.append(page)
             m = re.search(r"(Sources?:.*?)(?:\n[^\n]*Pereotukebina Tarebi|\Z)", txt, re.S)
@@ -436,11 +460,17 @@ def convert(pdf, p0, p1, cat, lesson, walk):
         if not stars:
             m = re.search(r"AKT RELEVANCE\s*(★+)", txt)
             if m: stars = len(m.group(1))
-        root, dots = page_model(page); ART["page"] = page
+        root, dots = page_model(page, styleA); ART["page"] = page
         # title card and AKT angle on the first page
         for bx in list(root.kids):
             if not isinstance(bx, Box): continue
             t = plain(render_kids(bx.kids, dots, 1))
+            if styleA and pn == p0 - 1 and bx.fill and lum(bx.fill) < 0.6 and bx.r[1] < 130 and re.search(r"TOPIC \d+", t):
+                big = [l for blk in bx.kids if isinstance(blk, TextBlock) for l in blk.lines]
+                title = " ".join(l.text.strip() for l in big if l.size >= 15)
+                number = re.search(r"TOPIC (\d+)", t).group(1).zfill(2)
+                sources = " ".join(l.text.strip() for l in big if l.size < 15 and not re.match(r"TOPIC \d+", l.text.strip()))
+                root.kids.remove(bx); continue
             if pn == p0 - 1 and bx.fill and lum(bx.fill) < 0.3 and bx.r[1] < 120:
                 big = [l for blk in bx.kids if isinstance(blk, TextBlock) for l in blk.lines]
                 title = " ".join(l.text.strip() for l in big if l.size >= 18 and "Bricolage" in l.font and not re.fullmatch(r"\d+", l.text.strip()))
@@ -453,6 +483,13 @@ def convert(pdf, p0, p1, cat, lesson, walk):
         rows = rows_of(root.kids)
         for row in rows:
             rtext = " ".join(plain(node_html(x, dots, 0)) for x in row)
+            mA = styleA and len(row) == 1 and isinstance(row[0], Box) and row[0].fill and lum(row[0].fill) < 0.45 and re.match(r"^(\d)\.\s+([A-Z][A-Z /&]+?)(\s*\(continued\))?\s*[-–:]\s*(.+)$", rtext)
+            if mA:
+                n = int(mA.group(1)); nm = mA.group(2).strip().title().replace(" / ", " / ")
+                if n == 5: stop = True; break
+                if mA.group(3) and cur and cur["n"] == n:
+                    cur["html"].append(f'<h2 class="sh cont">{E(rtext)}</h2>'); continue
+                cur = {"n": n, "t": nm, "sub": mA.group(4).strip(), "html": [], "barA": rtext}; steps.append(cur); continue
             m = re.match(r"^(?:S\s?T\s?E\s?P)\s*(\d)\s+(.+)$", rtext)
             if m and len(rtext) < 120 and any(isinstance(x, Box) and (x.r[3] - x.r[1]) < 24 for x in row):
                 n = int(m.group(1)); rest = m.group(2).strip()
@@ -512,7 +549,40 @@ def convert(pdf, p0, p1, cat, lesson, walk):
                 if ls: ticks.append(plain(join([l.text.strip() for l in sorted(ls, key=lambda l: l.bbox[1])])))
         mm = re.search(r"Exam pace:\s*(.*?)(?:\n[^\n]*(?:Pereotukebina|for the GP AKT ·|for General Practice ·)|\Z)", t, re.S)
         if mm: pace = re.sub(r"\s+", " ", mm.group(1)).strip()
-    return dict(srcnote=srcnote, title=title or lesson, number=number, sources=sources, stars=stars, angle=angle, steps=steps, qs=qs, bands=bands, themes=themes, ticks=ticks, pace=pace)
+    if styleA and scoreA:
+        bands = [[b[0], b[1], {0: "Not yet"}.get(b[0], "Exam-ready" if b[1] >= 10 else "Nearly there"), b[2][:1].upper() + b[2][1:] + ".", 14 if b[1] >= 10 else 7 if b[0] > 0 else 2] for b in scoreA]
+    return dict(styleA=styleA, hookA=hookA, srcnote=srcnote, title=title or lesson, number=number, sources=sources, stars=stars, angle=angle, steps=steps, qs=qs, bands=bands, themes=themes, ticks=ticks, pace=pace)
+
+STOPW = set("the a an of and or to in on for with is are be by as at it its this that not no if from than then but which who what when how can may questions test four things five three topic plus".split())
+def toks(s): return {w for w in re.findall(r"[a-z0-9]+", plain(s).lower()) if w not in STOPW and len(w) > 2}
+def radar_from_walk(walk, qs, steps):
+    src = open(walk, encoding="utf-8").read()
+    m = re.search(r'\{ch:0,.*?b:(\[\[.*?\]\])\}', src)
+    if not m: return []
+    try: narr = json.loads(m.group(1))
+    except Exception: return []
+    items = [x[1].strip() for x in narr[1:] if len(x) > 1]
+    items = [re.sub(r"^(And|Plus)\s+", "", re.sub(r"[.]$", "", it)).strip() for it in items if it]
+    items = [it[:1].upper() + it[1:] for it in items]
+    if not items: return []
+    it_t = [toks(it) for it in items]
+    assign = [[] for _ in items]
+    for qi, q in enumerate(qs):
+        qt = toks(q[0] + " " + q[1][q[2]] + " " + q[3])
+        sc = [len(t & qt) + 0.01 * (len(items) - k) for k, t in enumerate(it_t)]
+        k = max(range(len(items)), key=lambda k: sc[k])
+        if sc[k] >= 1: assign[k].append(qi + 1)
+    out = []
+    for k, it in enumerate(items):
+        st = max(steps, key=lambda s: len(it_t[k] & toks("".join(s["html"])))) if steps else None
+        out.append({"t": it, "d": "", "q": assign[k], "go": f"st{st['n']}" if st else None, "steps": [st["n"]] if st else []})
+    return out
+
+def bandsA(T):
+    if not T.get("styleA"): return ""
+    bc = ["var(--ok)", "var(--blue)", "var(--red)"]
+    bh = "".join(f'<div data-min="{b[0]}" data-max="{b[1]}" style="--bc:{bc[min(i,2)]}"><span class="s">{b[0] if b[0] else "Under " + str(b[1]+1)}{"" if not b[0] else "-" + str(b[1])}</span><b>{E(b[2])}</b>{E(b[3])}</div>' for i, b in enumerate(T["bands"]))
+    return (f'<h3>Score yourself</h3><div class="bands">{bh}</div>' if bh else "") + (f'<div class="hook"><b>Memory hook:</b> {E(T["hookA"])}</div>' if T.get("hookA") else "")
 
 # ---------------------------------------------------------------- page
 COLS = {1: "var(--s1)", 2: "var(--s2)", 3: "var(--s3)", 4: "var(--s4)", 5: "var(--s5)"}
@@ -520,6 +590,11 @@ def build(info, cat, catname, lesson_name, lesson_file, walk_file, guide_name):
     T = info
     steps = [s for s in T["steps"] if "".join(s["html"]).strip()]
     radar = []
+    if not T["themes"] and walk_file and os.path.exists(walk_file) and T["qs"]:
+        radar = radar_from_walk(walk_file, T["qs"], steps)
+        ov = json.load(open(os.path.join(ROOT, "tools", "radar-overrides.json"))).get(f"{cat}/{lesson_file}")
+        if ov and len(ov) == len(radar):
+            for r, q in zip(radar, ov): r["q"] = q
     for i, th in enumerate(T["themes"]):
         sn = [int(x) for x in re.findall(r"Step (\d)", th["go"])]
         radar.append({"t": th["t"], "d": th["d"], "q": th["q"], "go": f"st{sn[0]}" if sn else None, "steps": sn})
@@ -529,6 +604,7 @@ def build(info, cat, catname, lesson_name, lesson_file, walk_file, guide_name):
         qn = sorted({q for r in radar if n in r["steps"] for q in r["q"]})
         hsattr = f' data-hs="{",".join(hs)}" data-q="{",".join(map(str, qn))}"' if hs else ""
         head = f'<div class="sh" id="st{n}"{hsattr}><span class="badge">STEP {n}</span><span class="t">{E(s["t"])}</span><span class="r">{E(s["sub"])}</span></div>' if n else ""
+        if T.get("styleA") and n: head = f'<h2 class="sh" id="st{n}"{hsattr}>{E(s.get("barA") or (str(n) + ". " + s["t"].upper()))}</h2>'
         # case first: a question that tests this step
         cq = next((q for r in radar if n in r["steps"] for q in r["q"]), None)
         think = ""
@@ -541,9 +617,9 @@ def build(info, cat, catname, lesson_name, lesson_file, walk_file, guide_name):
         sec.append(f'<section class="step" data-t="{E(label)}">{head}{think}<div class="body">{"".join(s["html"])}</div></section>')
     nq = len(T["qs"])
     sec.append(f'''<section class="step" data-t="5 Questions"><div class="sh" id="st5"><span class="badge">STEP 5</span><span class="t">AKT Questions</span><span class="r">Choose the single best answer</span></div>
-<p>The answer and explanation appear as soon as you answer each question.</p><div id="qz"></div>
+<p>The answer and explanation appear as soon as you answer each question.</p><div id="qz"></div>{bandsA(T)}
 <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">All answers and explanations</summary><div class="tw" style="margin-top:8px"><table class="akey"><thead><tr><th>Q</th><th>Ans</th><th>Explanation</th></tr></thead><tbody id="akey"></tbody></table></div></details>{f'<p class="small" style="margin-top:12px">{E(T["srcnote"])}</p>' if T.get("srcnote") else ""}</section>''')
-    if T["bands"] or T["themes"]:
+    if (T["bands"] or T["themes"]) and not T.get("styleA"):
         bc = ["var(--ok)", "var(--blue)", "var(--s3)", "var(--red)"]
         bh = "".join(f'<div data-min="{b[0]}" data-max="{b[1]}" style="--bc:{bc[min(i,3)]}"><span class="s">{b[0]}-{b[1]}</span><b>{E(b[2])}</b>{E(b[3])}</div>' for i, b in enumerate(T["bands"]))
         th = "".join(f'<tr data-q="{",".join(map(str, t["q"]))}"><td class="k">{E(t["t"])}</td><td>{", ".join("Q"+str(q) for q in t["q"])}</td><td>{E(t["go"])}</td><td>{E(t["d"])}</td></tr>' for t in T["themes"])
@@ -556,7 +632,7 @@ def build(info, cat, catname, lesson_name, lesson_file, walk_file, guide_name):
     bandsjs = [[b[0], b[2], b[3], ["var(--ok)", "var(--blue)", "var(--s3)", "var(--red)"][min(i, 3)], b[4]] for i, b in enumerate(T["bands"])] or [[9, "Exam-ready", "Move on, and re-test once in 2 weeks.", "var(--ok)", 14], [7, "Nearly there", "Revisit the steps behind the questions you missed.", "var(--blue)", 7], [0, "Not yet", "Work through the steps again, then retry.", "var(--red)", 2]]
     L = {"name": lesson_name, "walk": os.path.basename(walk_file) if walk_file else None, "qs": T["qs"], "bands": bandsjs}
     if radar and any(r["q"] for r in radar):
-        L["radarHead"] = "What the AKT asks about this topic"
+        L["radarHead"] = f"{lesson_name} questions test {len(radar)} things" if T.get("styleA") else "What the AKT asks about this topic"
         L["angle"] = re.sub(r"^\s*<p>\s*<b[^>]*>The AKT angle:</b>\s*", "<p>", T["angle"])
         L["radar"] = [{"t": r["t"], "d": r["d"], "q": r["q"], "go": r["go"] or "st1"} for r in radar]
     stars = "★" * (T["stars"] or 0)
@@ -573,10 +649,10 @@ def build(info, cat, catname, lesson_name, lesson_file, walk_file, guide_name):
 <link rel="stylesheet" href="/lesson/full.css">
 <script src="/sync.js"></script>
 </head>
-<body class="stat">
+<body class="{"clin" if T.get("styleA") else "stat"}">
 <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">← Home</a> › <a href="./">{E(catname)}</a></nav>
-<header class="banner"><div class="no">{E(num)}</div><div><h1>{E(lesson_name)}</h1><div class="m">{E(T["sources"])}{f' <span class="yld" style="color:#ffd36b">AKT relevance {stars}</span>' if stars else ""}</div></div></header>
+{f'<header class="banner"><div class="k">TOPIC {int(num or 0)}</div><h1>{E(lesson_name)}</h1><div class="m">{E(T["sources"])}{f" <span class=\"yld\" style=\"color:#ffd36b\">AKT relevance {stars}</span>" if stars else ""}</div></header>' if T.get("styleA") else f'<header class="banner"><div class="no">{E(num)}</div><div><h1>{E(lesson_name)}</h1><div class="m">{E(T["sources"])}{f" <span class=\"yld\" style=\"color:#ffd36b\">AKT relevance {stars}</span>" if stars else ""}</div></div></header>'}
 <p class="sub">Everything in this topic of {E(guide_name)}, in the guide's own steps. Start with the exam radar, read each step, then test yourself.</p>
 <div class="modes"><span class="on">Full lesson</span>{f'<a href="{os.path.basename(walk_file)}">Narrated walkthrough</a>' if walk_file else ""}</div>
 <nav id="rail" aria-label="Steps"></nav>

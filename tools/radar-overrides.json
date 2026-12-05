@@ -1,0 +1,7 @@
+{"_note": "Which PDF questions test each exam-radar item, for topics without a readiness page (set by hand).",
+ "dermatology/rosacea.html": [[1,10],[2,3,4,5,6,9],[8],[7]],
+ "dermatology/psoriasis.html": [[2,9],[1,3,7,8],[5],[4,6,10]],
+ "dermatology/lichen.html": [[3,4,7],[5,10],[1,2,8],[6,9]],
+ "dermatology/scabies.html": [[6,7,9],[1,3,8],[2,10],[4,5]],
+ "dermatology/atopic-eczema.html": [[7],[1,2,3,4,5,8,10],[],[6,9]],
+ "dermatology/contact-dermatitis.html": [[4,5,6],[2,3,10],[1,7,8],[9]]}

@@ -71,7 +71,8 @@ for dp, dns, fns in os.walk("."):
         src = open(path, encoding="utf-8").read()
         url = "/" + (path[:-10] if path.endswith("index.html") else path)
         t, c = title_of(src, path), section_of(path)
-        kind = "lesson" if path in lesson_files else "walk" if path.endswith("-walkthrough.html") else "page"
+        if path.endswith("-walkthrough.html"): continue   # same content as the full lesson
+        kind = "lesson" if path in lesson_files else "page"
         if kind == "walk": t = t + " (narrated walkthrough)"
         if 'class="step"' in src and "/lesson/full.js" in src:
             # full lesson: one entry per step, linking straight to it

@@ -13,6 +13,7 @@ PDFDIR = sys.argv[1]
 ONLY = set(sys.argv[2:])
 GUIDES = {
  "cardiology": ("Core_Cardiology_for_the_GP_AKT.pdf", "Core Cardiology"),
+ "dermatology": ("Core_Dermatology_for_the_GP_AKT.pdf", "Core Dermatology"),
  "children": ("Core_Children_and_Young_People_for_the_GP_AKT.pdf", "Core Children and Young People"),
  "longterm": ("Core_Long_Term_Conditions_and_Cancer_for_the_GP_AKT.pdf", "Core Long-Term Conditions and Cancer"),
  "older": ("Core_Older_People_and_Palliative_Care_for_the_GP_AKT.pdf", "Core Older People and Palliative Care"),
@@ -38,6 +39,9 @@ def topics(pdf):
             lines = [x.strip() for x in t.split("\n") if x.strip()]
             title = " ".join(lines[:3])
             out.append([i + 1, None, title])
+        elif re.search(r"\nTOPIC \d+\n", t[:400]):
+            m = re.search(r"\nTOPIC \d+\n(.+?)\n", t)
+            out.append([i + 1, None, m.group(1).strip()])
     for k, tp in enumerate(out):
         end = d.page_count
         for j in range(tp[0], d.page_count):

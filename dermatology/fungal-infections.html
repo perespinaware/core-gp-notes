@@ -1,274 +1,40 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB"><!-- built by tools/convert-all.py -->
 <head>
 <meta charset="utf-8">
 <script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fungal skin and nail infections · Dermatology · Road to GP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
-   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
-   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
-   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
-   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
-   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-b{font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
-h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 0 14px}
-.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
-.rail button.on{color:#fff;background:var(--c)}
-.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
-.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
-.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
-.r:not(.in){display:none}
-.r.in{animation:rin .5s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
-.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
-ul.b{list-style:none;margin:0;padding:0}
-ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
-ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
-ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-ol.dec li span{display:block}
-.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
-.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
-.title p{margin:6px 0 0;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
-.chip small{display:block;font-weight:700;margin-top:4px}
-.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
-.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
-.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
-.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
-.meter{margin:6px 0 12px}
-.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
-.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
-.track i{display:block;height:100%}
-.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
-.tw{position:relative}
-input[type=range]{width:100%;accent-color:var(--c);height:32px}
-.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
-.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
-.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
-.pill.hi{background:var(--red);color:#fff}
-.pill.pop{transform:scale(1.08)}
-.plist{display:grid;gap:8px}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
-.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
-.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
-.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
-.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
-.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
-.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
-.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
-.ladder{display:grid;gap:8px}
-.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
-.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
-.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
-.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
-.opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
-.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
-.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
-.opt:disabled{cursor:default}
-.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
-.fb.no{border-color:var(--red);background:var(--stopbg)}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.qdots{display:flex;gap:5px;flex-wrap:wrap}
-.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
-.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
-.btn.ghost{background:var(--line);color:var(--ink)}
-.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
-.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
-.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
-.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
-.ctl .grow{flex:1}
-.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
-.prog{height:5px;background:var(--line)}
-.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
-.hint{font-size:14px;color:var(--mut);margin-top:12px}
-.pulse{animation:pu 1.4s ease-in-out infinite}
-@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
-@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
-@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
-.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
-.strips{display:grid;gap:8px;margin-bottom:14px}
-.strip svg{display:block;width:100%;height:64px;border-radius:8px}
-.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
-.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
-.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
-.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
-.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
-.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
-.scorebox .res{font-size:clamp(56px,8vw,88px)}
-.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
-.sl{margin-bottom:8px}
-.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
-@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
-.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sc1 p{margin:0 0 8px;font-weight:700}
-.sbtn{display:flex;gap:6px;flex-wrap:wrap}
-.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
-.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
-.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
-.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
-@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
-.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
-.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
-.exitbar .exit{background:var(--c,#16212a);color:#fff}
-.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
-.exitbar a:hover{text-decoration:underline}
-.exitbar.now{box-shadow:none}
-</style>
+<link rel="stylesheet" href="/lesson/full.css">
 <script src="/sync.js"></script>
 </head>
-<body>
+<body class="stat">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Dermatology</a></nav>
-<h1>Fungal skin and nail infections</h1>
-<p class="sub">Topic 13 of Core Dermatology for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself. <span class="yld" title="AKT relevance: 5 of 5" style="display:inline-block;margin-left:8px;font-weight:700;color:#b7791f;white-space:nowrap">AKT relevance ★★★★★</span></p>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
-<section class="player" id="player" aria-label="Lesson player">
-<div class="prog"><span id="prog"></span></div>
-<div class="stage" id="stage" aria-live="polite"></div>
-<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
-<div class="ctl">
-<button id="prev" aria-label="Previous scene">◀</button>
-<button class="play" id="play">▶ Play</button>
-<button id="next" aria-label="Next scene">▶▶</button>
-<span class="grow"></span>
-<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
-<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
-</div>
-</section>
-<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">← Home</a> › <a href="./">Dermatology</a></nav>
+<header class="banner"><div class="no">13</div><div><h1>Fungal skin and nail infections</h1><div class="m">NICE CKS Fungal skin infection – body and groin; foot; scalp; Fungal nail infection; Pityriasis versicolor; Candida – skin; Oral candidiasis · BNF terbinafine, amorolfine <span class="yld" style="color:#ffd36b">AKT relevance ★★★★★</span></div></div></header>
+<p class="sub">Everything in this topic of Core Dermatology, in the guide's own steps. Start with the exam radar, read each step, then test yourself.</p>
+<div class="modes"><span class="on">Full lesson</span><a href="fungal-infections-walkthrough.html">Narrated walkthrough</a></div>
+<nav id="rail" aria-label="Steps"></nav>
+<div class="bar"><span id="bar"></span></div>
+<main id="stage">
+<section class="step" data-t="1 Recognise"><div class="sh" id="st1"><span class="badge">STEP 1</span><span class="t">Recognise</span><span class="r">Ring, scale and satellite lesions</span></div><div class="think" data-q="Before you read: ring, scale and satellite lesions. What do you already know?"></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#2f66d0">Infection</th><th style="background:#2f66d0">Features</th></tr></thead><tbody><tr><td class="k"><b>Tinea corporis</b> <b>(ringworm)</b></td><td>Annular plaque with a <b>scaly, raised edge</b> and clearing centre; itchy; pets, contact sports</td></tr><tr><td class="k"><b>Tinea cruris</b></td><td>Groin and inner thighs, spares the scrotum; scaly advancing edge; men</td></tr><tr><td class="k"><b>Tinea pedis (athlete's</b> <b>foot)</b></td><td>Itchy, macerated, peeling skin <b>between the toes</b>; 'moccasin' scaling of the sole</td></tr><tr><td class="k"><b>Tinea capitis</b></td><td>Scaly patches of hair loss, broken hairs, black dots; children (often Afro-Caribbean hair); <b>kerion</b>: boggy, pustular swelling</td></tr><tr><td class="k"><b>Onychomycosis</b></td><td>Thickened, yellow-white, crumbly nail, starting at the free edge; usually toenails; often with tinea pedis</td></tr><tr><td class="k"><b>Pityriasis versicolor</b></td><td>Scaly patches on the <b>upper trunk</b>, paler (or darker) than surrounding skin; more obvious after a tan; <i>Malassezia</i> yeast</td></tr><tr><td class="k"><b>Candida intertrigo</b></td><td>Moist, red, glazed skin in folds (under breasts, groin) with <b>satellite papules and pustules</b></td></tr><tr><td class="k"><b>Oral candida</b></td><td>White plaques that scrape off leaving red base; inhaled steroids, antibiotics, dentures, diabetes, immunosuppression</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Tinea vs mimics</h4><ul class="b"><li><b>Discoid eczema</b>: coin-shaped, uniformly scaly, no central clearing</li><li><b>Psoriasis</b>: symmetrical, silvery scale on extensor surfaces; nail pitting</li><li><b>Granuloma annulare</b>: ring of smooth papules, <b>no</b> scale</li><li><b>Pityriasis rosea</b>: herald patch and trunk rash (Topic 16)</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Nail dystrophy mimics</h4><ul class="b"><li><b>Psoriasis</b>: pitting, onycholysis, oil-drop discoloration</li><li><b>Trauma</b>: single toenail, sports, footwear</li><li>Subungual <b>melanoma</b>: pigmented streak, Hutchinson's sign</li><li>Only about half of abnormal nails are fungal: <b>confirm</b> before treating</li></ul></div></div></div></div></section><section class="step" data-t="2 Diagnose"><div class="sh" id="st2"><span class="badge">STEP 2</span><span class="t">Diagnose</span><span class="r">When to send samples</span></div><div class="think" data-q="Before you read: when to send samples. What do you already know?"></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#0b8577">Situation</th><th style="background:#0b8577">Sample</th></tr></thead><tbody><tr><td class="k"><b>Typical tinea of body, groin or feet, mild</b></td><td>Treat clinically; sample if diagnosis uncertain or no response</td></tr><tr><td class="k"><b>Before starting oral antifungals for any site</b></td><td><b>Skin scrapings</b> or <b>nail clippings</b> for microscopy and culture</td></tr><tr><td class="k"><b>Tinea capitis</b></td><td>Hair pluckings, scalp scrapings (or brushings) <b>before treatment</b></td></tr><tr><td class="k"><b>Suspected nail infection</b></td><td>Clippings from the discoloured, crumbly part, as far back as possible</td></tr><tr><td class="k"><b>Recurrent or extensive candida</b></td><td>Check <b>HbA1c</b>; consider immunosuppression</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><h4>Pityriasis versicolor clues</h4><ul class="b"><li>Fine scale appears when the skin is scraped</li><li>Patches don't tan: the contrast is worse in summer</li><li>Common in young adults, warm climates, sweating</li><li>Not contagious</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Tinea incognito</h4><ul class="b"><li>Tinea treated with a steroid: <b>less scale, spreading</b>, atypical</li><li>Stop the steroid; scrape for mycology; treat with an antifungal</li><li>Avoid steroid–antifungal combinations unless inflammation is marked (short course)</li></ul></div></div></div><div class="bx st dash" style="--bs:#e2909b"><span class="lb">AKT PEARL</span><p>Nail samples often come back negative even in true infection, and culture takes weeks. A positive microscopy result is enough to treat; if negative but suspicion high, repeat the sample.</p></div></div></section><section class="step" data-t="3 Manage"><div class="sh" id="st3"><span class="badge">STEP 3</span><span class="t">Manage</span><span class="r">Topical first; oral when it must be</span></div><div class="think" data-q="Before you read: topical first; oral when it must be. What do you already know?"></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#b86e00">Infection</th><th style="background:#b86e00">First-line treatment</th></tr></thead><tbody><tr><td class="k"><b>Tinea corporis, cruris, pedis</b></td><td>Topical <b>terbinafine 1%</b> cream once or twice daily for 1–2 weeks, or an <b>imidazole</b> (clotrimazole 1%, miconazole 2%) 2–3 times a day until 1–2 weeks after clearing</td></tr><tr><td class="k"><b>Extensive or resistant body tinea</b></td><td>Oral <b>terbinafine 250 mg</b> daily for 2–4 weeks (after scrapings)</td></tr><tr><td class="k"><b>Tinea capitis</b></td><td><b>Oral</b> antifungal needed (terbinafine or griseofulvin; specialist advice for children) <b>plus</b> ketoconazole or selenium shampoo to reduce spread; <b>kerion</b>: urgent dermatology</td></tr><tr><td class="k"><b>Onychomycosis, extensive or</b> <b>troublesome</b></td><td>Oral <b>terbinafine 250 mg daily</b>: <b>6 weeks to 3 months</b> for fingernails; <b>3 to 6 months</b> for toenails. Itraconazole pulses if unsuitable</td></tr><tr><td class="k"><b>Onychomycosis, superficial (1–2</b> <b>nails, under half the nail)</b></td><td><b>Amorolfine 5% nail lacquer</b> once or twice weekly for <b>6 months</b> (fingers) or <b>9–12</b> <b>months</b> (toes)</td></tr><tr><td class="k"><b>Pityriasis versicolor</b></td><td><b>Ketoconazole 2% shampoo</b> used as a lotion: lather on, leave 5 minutes, rinse, daily for up to 5 days; oral itraconazole if extensive or resistant</td></tr><tr><td class="k"><b>Candida intertrigo</b></td><td>Topical <b>clotrimazole</b> or miconazole; keep folds dry; add hydrocortisone briefly if inflamed</td></tr><tr><td class="k"><b>Oral candida</b></td><td><b>Miconazole oral gel</b> (not with warfarin) or <b>nystatin</b> suspension for 7 days; fluconazole if extensive or immunocompromised</td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx st" style="--bf:#fdf1f3;--bs:#f2c9cf"><h4 style="color:var(--red)">Terbinafine safety</h4><ul class="b"><li>Check <b>LFTs</b> before treatment</li><li>Stop and seek help if jaundice, dark urine, nausea, tiredness</li><li>Taste disturbance can occur; skin reactions (rarely severe)</li><li>Nail regrowth takes 6–12 months after the course: the nail may still look abnormal at the end</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><h4>Self-care</h4><ul class="b"><li>Dry between toes; cotton socks; don't share towels</li><li>Treat household pets with ringworm (vet)</li><li>Tinea capitis: children can go to school once treatment has started; check family members</li></ul></div></div></div></div></section><section class="step" data-t="4 Prescribe / Refer"><div class="sh" id="st4"><span class="badge">STEP 4</span><span class="t">Prescribe / Refer</span><span class="r">Interactions, referral and traps</span></div><div class="think" data-q="Before you read: interactions, referral and traps. What do you already know?"></div><div class="body"><div class="tw"><table class="cv"><thead><tr><th style="background:#7b46c7">Interaction or caution</th><th style="background:#7b46c7">Detail</th><th style="background:#7b46c7"></th></tr></thead><tbody><tr><td class="k"><b>Miconazole (including oral gel) + warfarin</b></td><td>Markedly raises INR: </td><td><b>avoid</b> or monitor INR closely (MHRA)</td></tr><tr><td class="k"><b>Itraconazole and fluconazole</b></td><td></td><td>Many interactions (statins, CYP3A4); itraconazole avoided in heart failure</td></tr><tr><td class="k"><b>Ketoconazole tablets</b></td><td></td><td>Not used for fungal infections: liver toxicity (shampoo and cream are fine)</td></tr><tr><td class="k"><b>Griseofulvin</b></td><td></td><td>Avoid in pregnancy; men shouldn't father a child within 6 months</td></tr><tr><td class="k"><b>Refer or get advice</b></td><td></td><td><b>Why</b></td></tr><tr><td class="k"><b>Kerion or tinea capitis in a child</b></td><td></td><td>Specialist-guided oral treatment; risk of scarring alopecia</td></tr><tr><td class="k"><b>Diagnostic doubt; no response to treatment</b></td><td></td><td>Reconsider diagnosis (psoriasis, eczema, lichen planus)</td></tr><tr><td class="k"><b>Immunocompromised with extensive or recurrent infection</b></td><td></td><td>Specialist treatment</td></tr><tr><td class="k"><b>Pigmented nail streak</b></td><td></td><td>Exclude melanoma (Topic 9)</td></tr><tr><td class="k"><b>Common traps</b></td><td></td><td><b>Remember</b></td></tr></tbody></table></div><div class="gr" style="--gc:minmax(0,250fr) minmax(0,250fr)"><div><div class="bx" style="--bf:#ffffff"><ul class="b"><li>Treating a dystrophic nail as fungal <b>without a sample</b></li><li>Topical treatment for <b>tinea capitis</b> (needs oral)</li><li>Steroid on an undiagnosed scaly ring (tinea incognito)</li><li>Miconazole oral gel in a patient on <b>warfarin</b></li><li>Stopping topical antifungal as soon as the rash fades (continue 1–2 weeks)</li></ul></div></div><div><div class="bx" style="--bf:#f4f6f6"><ul class="b"><li>Fingernails: terbinafine 6 weeks–3 months</li><li>Toenails: terbinafine 3–6 months</li><li>Amorolfine: 6 months (fingers), 9–12 months (toes)</li><li>Pityriasis versicolor: pigment takes months to return</li></ul></div></div></div><h3 style="color:var(--s4)">Quick-recall summary</h3><div class="gr" style="--gc:minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr) minmax(0,98fr)"><div><div class="bx dk" style="--bf:#0b8577"><h4>Terbinafine</h4><h4>cream</h4><p>Body, groin, feet</p></div></div><div><div class="bx dk" style="--bf:#b3263a"><h4>Oral</h4><p>Tinea capitis</p></div></div><div><div class="bx dk" style="--bf:#b86e00"><h4>Sample first</h4><p>Before oral antifungals</p></div></div><div><div class="bx dk" style="--bf:#2f66d0"><h4>Ketoconazole</h4><h4>shampoo</h4><p>Pityriasis versicolor</p></div></div><div><div class="bx dk" style="--bf:#6b7a86"><h4>Not with</h4><h4>warfarin</h4><p>Miconazole gel</p></div></div></div></div></section><section class="step" data-t="5 Questions"><div class="sh" id="st5"><span class="badge">STEP 5</span><span class="t">AKT Questions</span><span class="r">Choose the single best answer</span></div>
+<p>The answer and explanation appear as soon as you answer each question.</p><div id="qz"></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">All answers and explanations</summary><div class="tw" style="margin-top:8px"><table class="akey"><thead><tr><th>Q</th><th>Ans</th><th>Explanation</th></tr></thead><tbody id="akey"></tbody></table></div></details><p class="small" style="margin-top:12px">Sources: NICE CKS Fungal skin infection – body and groin, foot, scalp; Fungal nail infection; Pityriasis versicolor; Candida – skin; Candida – oral; BNF entries for terbinafine, amorolfine, miconazole and griseofulvin; MHRA Drug Safety Update on miconazole oral gel and warfarin. Check current guidance and local formularies before clinical use.</p></section><section class="step" data-t="Readiness" data-c="var(--ok)"><div class="sh"><span class="badge">READINESS</span><span class="t">Your AKT readiness</span><span class="r">Score yourself, then act on the band</span></div>
+<p class="small">Your band and the themes you missed light up once you finish the questions in Step 5.</p><div class="bands"><div data-min="9" data-max="10" style="--bc:var(--ok)"><span class="s">9-10</span><b>Exam-ready</b>You can treat fungal infections well. Move on, and re-test once in 2 weeks.</div><div data-min="7" data-max="8" style="--bc:var(--blue)"><span class="s">7-8</span><b>Nearly there</b>One area is slipping. Redo the questions you missed, then re-test within a week.</div><div data-min="5" data-max="6" style="--bc:var(--s3)"><span class="s">5-6</span><b>Shaky</b>Write out the treatment table and durations from memory daily for 3 days.</div><div data-min="0" data-max="4" style="--bc:var(--red)"><span class="s">0-4</span><b>Not yet</b>Work through all four steps again, starting with Step 1.</div></div>
+<h3>Which questions you missed tells you what to revisit</h3><div class="tw"><table><thead><tr><th>Theme</th><th>Questions</th><th>Go back to</th><th>If you missed these, the gap is…</th></tr></thead><tbody><tr data-q="1,7,8"><td class="k">Skin tinea</td><td>Q1, Q7, Q8</td><td></td><td>Topical first; satellite lesions = candida; tinea incognito</td></tr><tr data-q="2,3,4,9,10"><td class="k">Scalp and nails</td><td>Q2, Q3, Q4, Q9, Q10</td><td></td><td>Oral for scalp; sample first; durations; LFTs</td></tr><tr data-q="5,6"><td class="k">Other</td><td>Q5, Q6</td><td></td><td>Ketoconazole shampoo; miconazole and warfarin</td></tr></tbody></table></div>
+<h3>Before you move on: can you state these from memory?</h3><p class="small">Tick each one you can say without looking.</p><ul class="tick" id="tick"><li>Tinea types</li><li>Tinea mimics</li><li>When to sample</li><li>Topical options</li><li>Tinea capitis and kerion</li><li>Nail treatment durations</li><li>Amorolfine</li><li>Pityriasis versicolor</li><li>Candida</li><li>Antifungal interactions</li></ul>
+<div class="pearl2"><span class="lb">EXAM PACE</span>the AKT is 160 questions in 160 minutes (since October 2025), so practise at about one minute per question.</div></section>
+</main>
+<div class="pager"><button class="btn g" id="pprev">← Back</button><button class="btn" id="pnext">Next</button></div>
 </div>
 <script>
-{
-const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
-const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
-const $=id=>document.getElementById(id);
-const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
-
-/* ---------- Fungal skin and nail infections data ---------- */
-const QS=[["A 28-year-old has an itchy, annular plaque on his forearm with a scaly raised edge and central clearing. His cat has bald patches. What is the most appropriate first-line treatment?", ["Oral terbinafine for 3 months", "Topical hydrocortisone 1%", "Oral griseofulvin", "Ketoconazole tablets", "Topical terbinafine 1% cream"], 4, "Topical terbinafine 1% cream. Localised tinea corporis is treated topically (terbinafine or an imidazole). Advise a vet check for the cat."], ["A 7-year-old has scaly patches of hair loss with broken hairs on her scalp. What is the most appropriate management?", ["Topical clotrimazole", "Scalp samples, then an oral antifungal with specialist advice", "Ketoconazole shampoo alone", "Potent topical steroid", "Reassure: it will resolve"], 1, "Scalp samples, then an oral antifungal with specialist advice. Tinea capitis needs oral treatment; topical treatment alone doesn't penetrate the hair follicle. Shampoo reduces spread."], ["A 60-year-old has a thick, yellow, crumbly big toenail. What should be done before starting oral terbinafine?", ["Nothing: diagnosis is clinical", "Check thyroid function", "Send nail clippings for microscopy and culture", "Arrange an X-ray", "Refer to podiatry first"], 2, "Send nail clippings for microscopy and culture. Only about half of dystrophic nails are fungal. Confirm infection before a long course of oral treatment."], ["Fungal infection of a toenail is confirmed. What is the usual length of oral terbinafine treatment?", ["3 to 6 months", "1 week", "2 weeks", "6 weeks", "12 months"], 0, "3 to 6 months. Toenails need 3–6 months of terbinafine 250 mg daily; fingernails 6 weeks to 3 months."], ["A 22-year-old has pale, finely scaly patches on his upper back that became obvious after a holiday. What is the most appropriate treatment?", ["Oral terbinafine", "Hydrocortisone 1% cream", "Clotrimazole cream for 6 months", "Ketoconazole 2% shampoo applied as a lotion", "Oral aciclovir"], 3, "Ketoconazole 2% shampoo applied as a lotion. Pityriasis versicolor (Malassezia) is treated with ketoconazole shampoo; pigment recovery takes months."], ["An 82-year-old on warfarin has oral thrush after antibiotics. Which treatment should be avoided?", ["Nystatin oral suspension", "Good denture hygiene", "Fluconazole with INR monitoring", "Miconazole oral gel", "Treating dentures"], 3, "Miconazole oral gel. Miconazole (including oral gel) markedly raises INR with warfarin; nystatin is an alternative."], ["A woman has a moist, red, glazed rash under her breasts with satellite pustules. What is the most likely diagnosis?", ["Candida intertrigo", "Tinea corporis", "Psoriasis", "Erythrasma", "Contact dermatitis"], 0, "Candida intertrigo. Satellite papules and pustules beyond the edge are typical of candida."], ["A man used hydrocortisone on a groin rash for 6 weeks. It has spread, with a less obvious scaly edge. What should you do?", ["Switch to a potent steroid", "Add an oral antibiotic", "Stop the steroid, take scrapings and treat with an antifungal", "Continue and review in 4 weeks", "Refer for patch testing"], 2, "Stop the steroid, take scrapings and treat with an antifungal. This is tinea incognito: the steroid has modified and spread the fungal infection."], ["A child has a tender, boggy, pustular swelling on the scalp with hair loss. What is it?", ["Bacterial abscess", "Alopecia areata", "Seborrhoeic dermatitis", "Pilar cyst", "Kerion"], 4, "Kerion. A kerion is an inflammatory reaction to tinea capitis; it needs urgent specialist-guided oral antifungal treatment."], ["Which test should be done before starting oral terbinafine?", ["Renal ultrasound", "Liver function tests", "Thyroid function", "ECG", "Bone profile"], 1, "Liver function tests. Terbinafine can rarely cause liver injury: check LFTs before treatment and advise on symptoms."]];
-const SRT2=[["Ring with scaly edge and clear centre", "Tinea", ""], ["Glazed red fold with satellite pustules", "Candida", ""], ["Pale scaly patches on the upper back after a holiday", "Pityriasis versicolor", ""], ["Itchy peeling between the toes", "Tinea", "Tinea pedis"]];
-const SRT4=[["Treat a thick nail as fungal without a sample", "Trap", "Only half are fungal"], ["Tinea capitis needs oral treatment", "True", ""], ["Miconazole gel is fine with warfarin", "Trap", "INR rises"], ["Check LFTs before oral terbinafine", "True", ""]];
-
-/* ---------- shared lesson helpers ---------- */
-function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
-function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
-function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
-let TG=new Set();
-function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
-function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
-function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
-
-/* ---------- scenes ---------- */
-const S=[
-{ch:0,tag:"TOPIC 13",h:"What examiners test",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">13<\/div><div><b style=\"font-size:20px\">Fungal skin and nail infections<\/b><p>NICE CKS · BNF<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span>Topical first for <b>body, groin and feet<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>Oral<\/b> for tinea capitis<\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Sample<\/b> before oral antifungals<\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>Miconazole<\/b> and warfarin<\/span><\/li><\/ol>",b:[[0, "Dermatology topic 13: fungal skin and nail infections."], [1, "Topical first for body, groin and feet."], [2, "Oral for tinea capitis."], [3, "Sample before oral antifungals."], [4, "Miconazole and warfarin."]]},
-{ch:1,tag:"STEP 1 · RECOGNISE",h:"Name the infection",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Ring with scaly edge and clear centre<\/p><div class=\"sbtn\"><button data-o=\"Tinea\">Tinea<\/button><button data-o=\"Candida\">Candida<\/button><button data-o=\"Pityriasis versicolor\">Pityriasis versicolor<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Glazed red fold with satellite pustules<\/p><div class=\"sbtn\"><button data-o=\"Tinea\">Tinea<\/button><button data-o=\"Candida\">Candida<\/button><button data-o=\"Pityriasis versicolor\">Pityriasis versicolor<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Pale scaly patches on the upper back after a holiday<\/p><div class=\"sbtn\"><button data-o=\"Tinea\">Tinea<\/button><button data-o=\"Candida\">Candida<\/button><button data-o=\"Pityriasis versicolor\">Pityriasis versicolor<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Itchy peeling between the toes<\/p><div class=\"sbtn\"><button data-o=\"Tinea\">Tinea<\/button><button data-o=\"Candida\">Candida<\/button><button data-o=\"Pityriasis versicolor\">Pityriasis versicolor<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT2)},b:[[1, "Name each one, then press next."]]},
-{ch:3,tag:"STEP 3 · MANAGE",h:"Durations",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Fingernails<\/h3><ul class=\"b\"><li>Terbinafine 250 mg: <b>6 weeks–3 months<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Toenails<\/h3><ul class=\"b\"><li>Terbinafine: <b>3–6 months<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Amorolfine lacquer<\/h3><ul class=\"b\"><li>Superficial: 6 months fingers; 9–12 months toes<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Pityriasis versicolor<\/h3><ul class=\"b\"><li><b>Ketoconazole 2% shampoo<\/b> as a lotion, up to 5 days<\/li><\/ul><\/div><\/div>",b:[[1, "Fingernails. Terbinafine 250 mg: 6 weeks–3 months."], [2, "Toenails. Terbinafine: 3–6 months."], [3, "Amorolfine lacquer. Superficial: 6 months fingers; 9–12 months toes."], [4, "Pityriasis versicolor. Ketoconazole 2% shampoo as a lotion, up to 5 days."]]},
-{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"True, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Treat a thick nail as fungal without a sample<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Tinea capitis needs oral treatment<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Miconazole gel is fine with warfarin<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Check LFTs before oral terbinafine<\/p><div class=\"sbtn\"><button data-o=\"True\">True<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT4)},b:[[1, "Sort each one, then press next."]]},
-{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
-{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Terbinafine cream<\/b>Body, groin, feet<\/div><div class=\"num r\" data-i=\"2\"><b>Oral<\/b>Tinea capitis<\/div><div class=\"num r\" data-i=\"3\"><b>Sample first<\/b>Before oral antifungals<\/div><div class=\"num r\" data-i=\"4\"><b>Ketoconazole shampoo<\/b>Pityriasis versicolor<\/div><div class=\"num r\" data-i=\"5\"><b>Not with warfarin<\/b>Miconazole gel<\/div><\/div>",b:[[1, "Body, groin, feet: Terbinafine cream."], [2, "Tinea capitis: Oral."], [3, "Before oral antifungals: Sample first."], [4, "Pityriasis versicolor: Ketoconazole shampoo."], [5, "Miconazole gel: Not with warfarin. That's dermatology topic 13."]]}
-];
-let qi=0,qa=[];
-function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
- box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
- ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
- <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
- box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
- $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
- if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
-function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
- const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
- box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
- $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
-
-/* ---------- speech ---------- */
-const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
-const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
-const synth=window.speechSynthesis;let voices=[];
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
- const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
- voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
- voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
- voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
-voiceS.onchange=()=>{voiceS.dataset.touched=1};
-function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
- if(synth)synth.cancel();
- if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
- const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
- let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
- u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
-
-/* ---------- player ---------- */
-let si=0,bi=-1,playing=false,timer=null;
-$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
-$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
-function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
- stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
- $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
- $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
-function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
-function beat(){const s=S[si];bi++;
- if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
-  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
- const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
-function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
-function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
-function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
- if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
-playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
-$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
-speedS.onchange=()=>{};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
-render();reveal(99);
-}
+window.LESSON={"name": "Fungal skin and nail infections", "walk": "fungal-infections-walkthrough.html", "qs": [["A 28-year-old has an itchy, annular plaque on his forearm with a scaly raised edge and central clearing. His cat has bald patches. What is the most appropriate first-line treatment?", ["Oral terbinafine for 3 months", "Topical hydrocortisone 1%", "Oral griseofulvin", "Ketoconazole tablets", "Topical terbinafine 1% cream"], 4, "Topical terbinafine 1% cream. Localised tinea corporis is treated topically (terbinafine or an imidazole). Advise a vet check for the cat."], ["A 7-year-old has scaly patches of hair loss with broken hairs on her scalp. What is the most appropriate management?", ["Topical clotrimazole", "Scalp samples, then an oral antifungal with specialist advice", "Ketoconazole shampoo alone", "Potent topical steroid", "Reassure: it will resolve"], 1, "Scalp samples, then an oral antifungal with specialist advice. Tinea capitis needs oral treatment; topical treatment alone doesn't penetrate the hair follicle. Shampoo reduces spread."], ["A 60-year-old has a thick, yellow, crumbly big toenail. What should be done before starting oral terbinafine?", ["Nothing: diagnosis is clinical", "Check thyroid function", "Send nail clippings for microscopy and culture", "Arrange an X-ray", "Refer to podiatry first"], 2, "Send nail clippings for microscopy and culture. Only about half of dystrophic nails are fungal. Confirm infection before a long course of oral treatment."], ["Fungal infection of a toenail is confirmed. What is the usual length of oral terbinafine treatment?", ["3 to 6 months", "1 week", "2 weeks", "6 weeks", "12 months"], 0, "3 to 6 months. Toenails need 3–6 months of terbinafine 250 mg daily; fingernails 6 weeks to 3 months."], ["A 22-year-old has pale, finely scaly patches on his upper back that became obvious after a holiday. What is the most appropriate treatment?", ["Oral terbinafine", "Hydrocortisone 1% cream", "Clotrimazole cream for 6 months", "Ketoconazole 2% shampoo applied as a lotion", "Oral aciclovir"], 3, "Ketoconazole 2% shampoo applied as a lotion. Pityriasis versicolor (Malassezia) is treated with ketoconazole shampoo; pigment recovery takes months."], ["An 82-year-old on warfarin has oral thrush after antibiotics. Which treatment should be avoided?", ["Nystatin oral suspension", "Good denture hygiene", "Fluconazole with INR monitoring", "Miconazole oral gel", "Treating dentures"], 3, "Miconazole oral gel. Miconazole (including oral gel) markedly raises INR with warfarin; nystatin is an alternative."], ["A woman has a moist, red, glazed rash under her breasts with satellite pustules. What is the most likely diagnosis?", ["Candida intertrigo", "Tinea corporis", "Psoriasis", "Erythrasma", "Contact dermatitis"], 0, "Candida intertrigo. Satellite papules and pustules beyond the edge are typical of candida."], ["A man used hydrocortisone on a groin rash for 6 weeks. It has spread, with a less obvious scaly edge. What should you do?", ["Switch to a potent steroid", "Add an oral antibiotic", "Stop the steroid, take scrapings and treat with an antifungal", "Continue and review in 4 weeks", "Refer for patch testing"], 2, "Stop the steroid, take scrapings and treat with an antifungal. This is tinea incognito: the steroid has modified and spread the fungal infection."], ["A child has a tender, boggy, pustular swelling on the scalp with hair loss. What is it?", ["Bacterial abscess", "Alopecia areata", "Seborrhoeic dermatitis", "Pilar cyst", "Kerion"], 4, "Kerion. A kerion is an inflammatory reaction to tinea capitis; it needs urgent specialist-guided oral antifungal treatment."], ["Which test should be done before starting oral terbinafine?", ["Renal ultrasound", "Liver function tests", "Thyroid function", "ECG", "Bone profile"], 1, "Liver function tests. Terbinafine can rarely cause liver injury: check LFTs before treatment and advise on symptoms."]], "bands": [[9, "Exam-ready", "You can treat fungal infections well. Move on, and re-test once in 2 weeks.", "var(--ok)", 14], [7, "Nearly there", "One area is slipping. Redo the questions you missed, then re-test within a week.", "var(--blue)", 7], [5, "Shaky", "Write out the treatment table and durations from memory daily for 3 days.", "var(--s3)", 0], [0, "Not yet", "Work through all four steps again, starting with Step 1.", "var(--red)", 0]], "radarHead": "What the AKT asks about this topic", "angle": "<p>Fungal questions test <b style=\"color:var(--red)\">which infections need oral treatment</b> (<b style=\"color:var(--red)\">scalp</b>, extensive nail disease), <b style=\"color:var(--red)\">sending samples before oral antifungals</b>, the <b style=\"color:var(--red)\">durations</b> (terbinafine 6 weeks for fingernails, 3 months for toenails), <b style=\"color:var(--red)\">pityriasis versicolor</b> with ketoconazole shampoo, and the <b style=\"color:var(--red)\">miconazole–warfarin</b> interaction.</p>", "radar": [{"t": "Skin tinea", "d": "Topical first; satellite lesions = candida; tinea incognito", "q": [1, 7, 8], "go": "st1"}, {"t": "Scalp and nails", "d": "Oral for scalp; sample first; durations; LFTs", "q": [2, 3, 4, 9, 10], "go": "st1"}, {"t": "Other", "d": "Ketoconazole shampoo; miconazole and warfarin", "q": [5, 6], "go": "st1"}]};
+document.getElementById("akey").innerHTML=LESSON.qs.map((q,i)=>`<tr><td>Q${i+1}</td><td>${"ABCDE"[q[2]]}</td><td><b>${q[1][q[2]]}.</b> ${q[3]}</td></tr>`).join("");
+(function(){const k="rtg-tick:"+location.pathname,s=JSON.parse(localStorage.getItem(k)||"[]");document.querySelectorAll("#tick li").forEach((l,i)=>{l.classList.toggle("y",s.includes(i));l.onclick=()=>{const j=s.indexOf(i);j<0?s.push(i):s.splice(j,1);l.classList.toggle("y");localStorage.setItem(k,JSON.stringify(s))}})})();
 </script>
+<script src="/lesson/full.js"></script>
 <script src="/time.js" defer></script>
 <script src="/studied.js"></script>
 </body>
