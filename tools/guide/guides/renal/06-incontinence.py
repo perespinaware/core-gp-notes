@@ -85,3 +85,58 @@ T = topic("urinary-incontinence", "Urinary incontinence and enuresis", "Stress v
   "Bladder training and antimuscarinic choice", "Mirabegron cautions", "Vaginal oestrogen role", "Bedwetting management"],
  "about 8 minutes. Decide stress vs urge from the trigger in the stem.",
  "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019); NICE CG111 Bedwetting in under 19s (2010); NICE CKS Incontinence – urinary, in women; NICE CKS Bedwetting (enuresis); MHRA/NHS England vaginal mesh high vigilance restriction (2018)")
+
+enrich(T,
+ basics=[
+  head("Why people leak urine"),
+  para("Urinary incontinence is common, under-reported and very treatable. **Stress incontinence** is leakage with **coughing, sneezing, lifting or exercise** because the pelvic floor and urethral sphincter are weak (childbirth, menopause, obesity, chronic cough). **Urge incontinence** (part of **overactive bladder**) is a sudden, strong urge then leakage, from involuntary bladder contractions. **Mixed** incontinence has both. **Overflow** incontinence (dribbling from a full bladder) suggests **retention** (prostate, neurological disease, anticholinergic drugs, constipation). **Functional** incontinence happens when mobility or cognition stops someone reaching the toilet."),
+  para("Assessment: history (which type?), **bladder diary** for at least 3 days, urine dip, pelvic exam (prolapse, atrophy, pelvic floor strength), post-void residual if retention suspected, review drugs (diuretics, anticholinergics, alpha-blockers in women), constipation, caffeine and BMI. Treatment is conservative first: **supervised pelvic floor muscle training for at least 3 months** (stress), **bladder training for at least 6 weeks** (urge), then medicines."),
+  table(["Stress", "Urge (OAB)"], [
+        ["Leak with cough, sneeze, exercise", "Sudden urgency, can't defer"],
+        ["Small volumes", "Larger volumes, frequency, nocturia"],
+        ["**Pelvic floor training 3 months+**", "**Bladder training 6 weeks+**"],
+        ["Then surgery/duloxetine (second line)", "Then **antimuscarinic** or **mirabegron**"]], title="Stress vs urge", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**OAB**", "Overactive bladder: urgency ± incontinence, frequency, nocturia"],
+        ["**PFMT**", "Pelvic floor muscle training (at least 8 contractions 3 times a day)"],
+        ["**Anticholinergic burden**", "Cumulative cognitive risk from antimuscarinics in older people"],
+        ["**Mirabegron**", "Beta-3 agonist for OAB: **check BP**; avoid in severe uncontrolled hypertension"],
+        ["**Enuresis**", "Bedwetting (children)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Avoid oxybutynin in frail older people**: anticholinergic burden worsens cognition.")],
+ example=[
+  head("The case"),
+  para("Mrs B, **58**, leaks when she **coughs, laughs and runs**, and also gets **sudden urgency** with leaks before reaching the toilet. BMI 31. Bladder diary: frequency 11/day, 6 mugs of coffee. Urine dip normal."),
+  flow(("Recognise", "Mixed incontinence (stress + urge)"),
+       ("Diagnose", "Bladder diary, dip, pelvic exam (atrophy, prolapse, PF strength)"),
+       ("Manage", "Treat the predominant type first: supervised PFMT 3 months + bladder training 6 weeks; reduce caffeine; weight loss; vaginal oestrogen if atrophy"),
+       ("Prescribe", "If urge persists: antimuscarinic (not oxybutynin in frail elderly) or mirabegron (check BP)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Stress incontinence persists after 3 months PFMT?", "Refer for **surgical** options (or duloxetine second-line if declines surgery)"],
+        ["78-year-old with dementia and urge incontinence?", "Avoid oxybutynin; consider **mirabegron** or trospium/solifenacin with care"],
+        ["Dribbling, palpable bladder?", "**Overflow**: post-void residual; review drugs; refer"],
+        ["Visible haematuria with urgency at 60?", "**Suspected cancer pathway**"],
+        ["7-year-old bedwetting?", "Reassure, fluids/toileting; **enuresis alarm** first-line; desmopressin short term"]], w=[44, 56]),
+  pearl("**Diary, type, conservative care for months, then medicines.**")],
+ summary=[
+  row(card("Recognise", [
+        "Stress: cough/sneeze/exercise",
+        "Urge: sudden urgency (OAB)",
+        "Overflow: dribbling, retention",
+        "Functional: mobility/cognition"]),
+       card("Diagnose", [
+        "**Bladder diary** (3 days+)",
+        "Urine dip; pelvic exam; PVR if retention",
+        "Drugs, constipation, caffeine",
+        "Red flags: haematuria, pain, recurrent UTI, neuro signs"], kind="soft")),
+  row(card("Manage", [
+        "Stress: **supervised PFMT 3 months+**",
+        "Urge: **bladder training 6 weeks+**",
+        "Weight loss, caffeine reduction",
+        "Refer: failed conservative care, prolapse, haematuria"]),
+       card("Prescribe", [
+        "OAB: antimuscarinic (**not oxybutynin** in frail/older)",
+        "**Mirabegron**: check BP",
+        "Vaginal oestrogen for atrophy",
+        "Duloxetine for stress (second line)"], kind="soft")),
+  pearl("**Pelvic floor for stress; bladder training for urge.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Identify the type of incontinence first.")

@@ -83,3 +83,59 @@ T = topic("scrotal-penile-problems", "Scrotal, penile and erectile problems", "T
   "Undescended testis timing", "Phimosis, paraphimosis and priapism", "ED assessment", "PDE-5 inhibitor contraindications"],
  "about 10 minutes. In any acute scrotum, ask first: could this be torsion?",
  "NICE CKS Scrotal pain and swelling; NICE CKS Epididymo-orchitis; BASHH 2020 UK national guideline for the management of epididymo-orchitis; NICE CKS Erectile dysfunction; British Society for Sexual Medicine guidelines on male sexual dysfunction (2023); NICE NG12; NICE CKS Undescended testes; MHRA fluoroquinolone restrictions (2024)")
+
+enrich(T,
+ basics=[
+  head("Scrotal, penile and erectile problems"),
+  para("**Acute scrotal pain** is an emergency until **testicular torsion** is excluded: the testis twists on its cord, cutting off its blood supply, and is usually lost after about **6 hours**. It's most common in **adolescents** (but can happen at any age): sudden severe pain, vomiting, a high-riding testis and **absent cremasteric reflex**. Don't wait for ultrasound. **Epididymo-orchitis** develops more gradually with fever and urinary symptoms; causes are **STIs** (chlamydia, gonorrhoea) in younger men and **urinary organisms** in older men."),
+  para("**Scrotal lumps**: you can 'get above' most benign lumps (hydrocele transilluminates; epididymal cyst separate from testis; **varicocele** 'bag of worms', usually left; a new right-sided or non-reducing varicocele may signal a renal tumour). A lump **in** the testis is cancer until proven otherwise. **Penile problems** include phimosis, **paraphimosis** (emergency reduction), **priapism** (erection over 4 hours: emergency) and Peyronie's disease. **Erectile dysfunction** is often **vascular** and can precede coronary disease by 2–5 years, so it's a cardiovascular risk marker."),
+  table(["Condition", "Clue", "Action"], [
+        ["**Testicular torsion**", "Sudden pain, vomiting, high testis, no cremasteric reflex", "**Immediate surgical referral**"],
+        ["**Epididymo-orchitis**", "Gradual, fever, dysuria, tender epididymis", "STI screen/culture; antibiotics by cause"],
+        ["**Hydrocele**", "Fluctuant, transilluminates", "Ultrasound if testis impalpable"],
+        ["**Varicocele**", "Bag of worms, left, disappears lying down", "Refer if right-sided, sudden, non-reducing"],
+        ["**Testicular tumour**", "Painless lump/enlargement of testis", "Suspected cancer pathway"],
+        ["**Priapism**", "Erection over 4 h", "Emergency"]], title="Quick guide", w=[22, 46, 32], k=0),
+  table(["Term", "Meaning"], [
+        ["**Cremasteric reflex**", "Stroking inner thigh raises testis; absent in torsion"],
+        ["**Paraphimosis**", "Retracted foreskin stuck behind glans: emergency reduction"],
+        ["**PDE5 inhibitor**", "Sildenafil, tadalafil: ED treatment"],
+        ["**Undescended testis**", "Refer if still undescended at **3 months**; bilateral impalpable at birth → urgent"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Acute scrotum in a young male = torsion until proven otherwise; theatre, not ultrasound.**")],
+ example=[
+  head("The case"),
+  para("Liam, **15**, woke with **sudden severe left testicular pain** and vomited twice. The left testis lies **high and horizontal**; **cremasteric reflex absent**. Pain began 2 hours ago."),
+  flow(("Recognise", "Sudden testicular pain, vomiting, high-riding testis, absent cremasteric reflex = torsion"),
+       ("Diagnose", "Clinical; don't delay for ultrasound"),
+       ("Manage", "Immediate referral to the on-call urology/surgical team (salvage best within 6 hours)"),
+       ("After", "Bilateral orchidopexy"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["24-year-old, 3 days of scrotal ache, dysuria, new partner?", "**Epididymo-orchitis** (STI): ceftriaxone + doxycycline; sexual health"],
+        ["65-year-old with epididymo-orchitis and UTI symptoms?", "Urinary organism: **ofloxacin** or levofloxacin (or per culture)"],
+        ["Man on GTN with erectile dysfunction?", "**PDE5 inhibitors contraindicated** (nitrates, nicorandil)"],
+        ["ED in a 52-year-old smoker?", "Assess **CV risk** (BP, lipids, HbA1c, QRISK3); testosterone if low libido"],
+        ["Erection for 5 hours?", "**Priapism**: emergency"]], w=[44, 56]),
+  pearl("**Torsion: theatre within 6 hours. ED: check the heart.**")],
+ summary=[
+  row(card("Recognise", [
+        "Torsion: sudden, vomiting, high testis, no cremasteric reflex",
+        "Epididymo-orchitis: gradual, fever, dysuria",
+        "Testicular tumour: painless change in testis",
+        "Paraphimosis, priapism: emergencies"]),
+       card("Diagnose", [
+        "Torsion: **clinical**, don't wait for scan",
+        "Epididymo-orchitis: NAAT for STIs, MSU",
+        "Lumps: ultrasound; tumour markers",
+        "ED: BP, HbA1c, lipids, testosterone"], kind="soft")),
+  row(card("Manage", [
+        "Torsion → **immediate surgery referral**",
+        "Testicular lump → suspected cancer pathway",
+        "Undescended testis: refer at **3 months**",
+        "Varicocele red flags → imaging"]),
+       card("Prescribe", [
+        "E-O STI: **ceftriaxone + doxycycline**",
+        "E-O enteric: **ofloxacin/levofloxacin**",
+        "ED: **PDE5 inhibitor**; **not with nitrates/nicorandil**",
+        "ED = CV risk marker"], kind="soft")),
+  pearl("**Sudden pain = torsion; lump in testis = cancer; ED = vascular.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check the onset and the cremasteric reflex.")

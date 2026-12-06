@@ -93,3 +93,58 @@ T = topic("chronic-kidney-disease", "Chronic kidney disease", "eGFR and ACR stag
   "ACE inhibitor/ARB thresholds", "SGLT-2 inhibitor criteria", "BP targets by ACR", "Prescribing cautions in CKD"],
  "about 10 minutes. Write down the G and A category first.",
  "NICE NG203 Chronic kidney disease: assessment and management (2021, surveillance review 2025); NICE TA775 Dapagliflozin for treating chronic kidney disease (2022); NICE TA942 Empagliflozin for treating chronic kidney disease (2023); NICE NG28; NICE NG136 Hypertension in adults; BNF")
+
+enrich(T,
+ basics=[
+  head("What chronic kidney disease is"),
+  para("**Chronic kidney disease (CKD)** means abnormal kidney function or structure for **more than 3 months**: an **eGFR under 60** or markers of kidney damage such as **albuminuria (ACR 3 mg/mmol or more)**, haematuria of renal origin or structural abnormalities. The main causes are **diabetes** and **hypertension**; others include glomerulonephritis, polycystic kidney disease, obstruction and drugs. Most people with CKD will **never need dialysis**, but CKD greatly increases **cardiovascular risk**, which is the main cause of death."),
+  para("CKD is classified by **G category** (eGFR) and **A category** (albumin:creatinine ratio, ACR). Albuminuria is a strong predictor of both progression and CVD. Management is about slowing progression and reducing CV risk: **BP control**, **ACE inhibitor/ARB** when albuminuria is present, **SGLT-2 inhibitors**, **statins**, avoiding nephrotoxins and adjusting drug doses. The **Kidney Failure Risk Equation (KFRE)** helps decide who to refer."),
+  table(["Category", "eGFR", "", "Category", "ACR (mg/mmol)"], [
+        ["G1", "90+ (with markers)", "", "**A1**", "Under 3"],
+        ["G2", "60–89 (with markers)", "", "**A2**", "3–30"],
+        ["G3a / G3b", "45–59 / 30–44", "", "**A3**", "Over 30"],
+        ["G4 / G5", "15–29 / under 15", "", "", ""]], title="G and A categories", w=[16, 26, 4, 18, 36], k=0),
+  table(["Term", "Meaning"], [
+        ["**eGFR**", "Estimated filtration rate from creatinine, age, sex (unreliable in extremes of muscle mass, pregnancy, AKI)"],
+        ["**ACR**", "Urine albumin:creatinine ratio: early-morning sample"],
+        ["**KFRE**", "5-year risk of kidney failure (needs ACR + eGFR)"],
+        ["**Cystatin C**", "Alternative filtration marker (unusual muscle mass)"],
+        ["**Renal anaemia / CKD-MBD**", "Anaemia and bone-mineral disorder in advanced CKD"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Always measure ACR as well as eGFR**: the albumin tells you about risk.")],
+ example=[
+  head("The case"),
+  para("Mr D, **63**, with **type 2 diabetes** and hypertension: eGFR **48** and **52** three months apart, ACR **42**. BP **146/88** on amlodipine. KFRE 5-year risk **3%**."),
+  flow(("Recognise", "eGFR 45–59 and ACR over 30 for 3+ months = CKD G3a A3"),
+       ("Diagnose", "Exclude other causes: urine dip for blood, consider ultrasound if indicated; KFRE under 5%: manage in primary care"),
+       ("Manage", "BP target under 140/90 (under 130/80 if ACR 70+); lifestyle; annual monitoring (more often if progressing)"),
+       ("Prescribe", "ACE inhibitor/ARB titrated (check U&E after 1–2 weeks); SGLT-2 inhibitor; atorvastatin 20 mg"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Creatinine rises 20% after starting ramipril?", "Continue; recheck (stop if **over 30%** rise or eGFR fall over 25%)"],
+        ["KFRE over 5%?", "**Refer** to nephrology"],
+        ["ACR 75, non-diabetic?", "**Refer** (ACR 70+ unless known cause, e.g. diabetes treated)"],
+        ["Haematuria with ACR 35?", "**Refer** (ACR 30+ with haematuria)"],
+        ["Hb 95, no other cause, eGFR 25?", "**Renal anaemia**: refer for iron/ESA"]], w=[44, 56]),
+  pearl("**Staging needs both numbers; treatment needs BP, ACEi/ARB, SGLT-2 and a statin.**")],
+ summary=[
+  row(card("Recognise", [
+        "eGFR **under 60** or **ACR 3+** for **over 3 months**",
+        "Causes: diabetes, hypertension, GN, PKD, obstruction",
+        "Often asymptomatic; CV risk high",
+        "Advanced: anaemia, itch, oedema, bone disease"]),
+       card("Diagnose", [
+        "Repeat eGFR + **ACR**; G and A category",
+        "Urine dip for haematuria",
+        "Ultrasound if progressive, haematuria, obstruction, PKD family history",
+        "**KFRE** 5-year risk"], kind="soft")),
+  row(card("Manage", [
+        "BP **under 140/90**; **under 130/80 if ACR 70+**",
+        "Refer: **KFRE over 5%**, **ACR 70+**, ACR 30+ with haematuria, eGFR fall 25%+ or 15+/year, uncontrolled BP on 4 drugs, genetic",
+        "Annual review; vaccines",
+        "Conservative care discussion if frail"]),
+       card("Prescribe", [
+        "**ACEi/ARB** if ACR 3+ with diabetes, 30+ with HTN, **70+ regardless**",
+        "**SGLT-2 inhibitor** (NICE criteria)",
+        "**Atorvastatin 20 mg**",
+        "Dose-adjust drugs; avoid NSAIDs"], kind="soft")),
+  pearl("**eGFR + ACR, then BP, ACEi/ARB, SGLT-2, statin.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Work out G and A categories first.")

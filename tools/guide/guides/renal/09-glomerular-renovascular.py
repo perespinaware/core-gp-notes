@@ -82,3 +82,57 @@ T = topic("glomerular-renovascular-inherited", "Glomerular, renovascular, inheri
   "Renal artery stenosis", "Alport and other inherited disease", "Congenital problems in children", "Nephrotoxic drugs"],
  "about 8 minutes. Protein-heavy = nephrotic; blood, BP and AKI = nephritic.",
  "UK Kidney Association guidance; KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases; NICE CKS Nephrotic syndrome; NICE NG203 Chronic kidney disease; NICE NG224 UTI in under 16s (imaging)")
+
+enrich(T,
+ basics=[
+  head("When the kidney filter itself is damaged"),
+  para("The **glomerulus** is the kidney's filter. When it's inflamed or damaged (**glomerulonephritis**), it leaks **protein** and/or **blood** into the urine. Two classic patterns: **nephrotic syndrome** (the filter leaks lots of **protein**: **heavy proteinuria, low albumin, oedema**, high cholesterol; risk of **VTE** and infection) and **nephritic syndrome** (inflammation lets **blood** through: **haematuria, hypertension, AKI**, oedema, less protein). Causes include minimal change disease (children), membranous nephropathy, diabetes, **IgA nephropathy** (visible haematuria 1–2 days after a sore throat), post-streptococcal GN (1–3 weeks after), and **ANCA vasculitis**."),
+  para("**Renovascular disease** (**renal artery stenosis**) reduces blood flow to the kidney, causing resistant hypertension, flash pulmonary oedema and a **big creatinine rise after starting an ACE inhibitor/ARB**. **Inherited** kidney diseases include **ADPKD** (polycystic kidneys: hypertension, haematuria, loin pain, family history, berry aneurysms) and **Alport syndrome** (haematuria + **sensorineural deafness** + eye changes). **Congenital** problems include vesicoureteric reflux and antenatal hydronephrosis."),
+  table(["Nephrotic", "Nephritic"], [
+        ["**Proteinuria** (PCR over 300 / ACR over 250)", "**Haematuria** (casts)"],
+        ["**Low albumin**, oedema", "**Hypertension**, AKI, oliguria"],
+        ["High lipids, **VTE and infection** risk", "Some proteinuria"],
+        ["Minimal change, membranous, FSGS, diabetes", "IgA, post-strep, **ANCA vasculitis**, anti-GBM, lupus"]], title="Two patterns", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**ADPKD**", "Autosomal dominant polycystic kidney disease"],
+        ["**IgA nephropathy**", "Haematuria soon after URTI (synpharyngitic)"],
+        ["**Post-streptococcal GN**", "Nephritic 1–3 weeks after strep infection (children)"],
+        ["**Renal artery stenosis**", "Atherosclerotic (older) or fibromuscular dysplasia (young women)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Haematuria + proteinuria + rising creatinine + hypertension = same-day nephrology.**")],
+ example=[
+  head("The case"),
+  para("Mr I, **67**, has had **nosebleeds and crusting**, a cough with **blood-streaked sputum**, joint aches and fatigue for 3 weeks. Dipstick: **blood 3+, protein 2+**. Creatinine **210** (95 three months ago)."),
+  flow(("Recognise", "Upper airway + lung + kidney involvement with active urine = possible ANCA vasculitis"),
+       ("Diagnose", "Urgent ANCA, U&E, FBC, CRP, urine ACR/PCR, CXR"),
+       ("Manage", "Same-day nephrology (rapidly progressive GN)"),
+       ("Why", "Kidney function can be lost within days without immunosuppression"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Child with periorbital oedema, frothy urine?", "**Nephrotic syndrome**: refer paediatrics immediately"],
+        ["Visible haematuria 2 days after a sore throat?", "**IgA nephropathy**: urine ACR, U&E, BP; refer"],
+        ["Creatinine up 40% after starting ramipril?", "Stop; consider **renal artery stenosis**"],
+        ["Family history of kidney cysts, haematuria, high BP?", "**ADPKD**: ultrasound; genetic counselling; BP control"],
+        ["Haematuria and hearing loss in a young man?", "**Alport syndrome**"]], w=[44, 56]),
+  pearl("**Protein = nephrotic; blood + BP + AKI = nephritic.**")],
+ summary=[
+  row(card("Recognise", [
+        "Nephrotic: oedema, low albumin, heavy proteinuria",
+        "Nephritic: haematuria, hypertension, AKI",
+        "ANCA: ENT, lung, kidney",
+        "ADPKD: family history, cysts; Alport: deafness"]),
+       card("Diagnose", [
+        "Dip: blood and protein; **ACR/PCR**",
+        "U&E trend, albumin, lipids",
+        "ANCA, complement, ANA (specialist)",
+        "Ultrasound for ADPKD"], kind="soft")),
+  row(card("Manage", [
+        "Active urine + rising creatinine → **same-day nephrology**",
+        "Child nephrotic → immediate paediatrics",
+        "BP control; ACEi/ARB for proteinuria",
+        "Nephrotic: VTE and infection risk"]),
+       card("Know", [
+        "Creatinine rise **over 30%** after ACEi → think RAS",
+        "IgA: haematuria **1–2 days** after URTI",
+        "Post-strep: **1–3 weeks** after",
+        "ADPKD: berry aneurysms, genetic counselling"], kind="soft")),
+  pearl("**Dip the urine in every unwell patient with a raised creatinine.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Sort protein vs blood.")

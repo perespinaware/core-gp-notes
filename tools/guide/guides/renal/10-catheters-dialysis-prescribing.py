@@ -87,3 +87,60 @@ T = topic("catheters-dialysis-transplant-prescribing", "Catheters, dialysis, tra
   "Transplant drugs, interactions and skin cancer", "Renal anaemia and bone disease", "Conservative kidney management", "Drug dosing in CKD"],
  "about 8 minutes. Check for fistula, PD or transplant before any prescription.",
  "NICE NG113 Urinary tract infection (catheter-associated); NICE QS90; RCN Catheter care guidance; NICE NG107 Renal replacement therapy and conservative management (2018); NICE NG203 Chronic kidney disease (anaemia, mineral bone disorder); UK Kidney Association; BNF Prescribing in renal impairment")
+
+enrich(T,
+ basics=[
+  head("Living with catheters, dialysis and transplants"),
+  para("**Urinary catheters** drain the bladder when someone can't empty it (retention, neurological disease, end of life). **Intermittent self-catheterisation** is preferred where possible because long-term **indwelling** catheters (urethral or suprapubic) always become colonised with bacteria and can block, bypass, cause infection and stones. Treat only **symptomatic** catheter UTIs, and **change the catheter** before starting antibiotics if it's been in over 7 days."),
+  para("When kidneys fail, options are **haemodialysis** (via an **arteriovenous fistula** in the arm, usually 3 sessions a week in a unit), **peritoneal dialysis** (fluid exchanged through a tube in the abdomen at home), **transplantation**, or **conservative kidney management** (symptom-focused care without dialysis, often chosen by frail older people). GPs manage the rest of these patients' health, so they need to know about fistula care, PD peritonitis, transplant drug interactions and dosing drugs in CKD."),
+  table(["Term", "Meaning"], [
+        ["**AV fistula**", "Surgically joined artery and vein for haemodialysis access"],
+        ["**PD peritonitis**", "Infection: **cloudy bags**, abdominal pain, fever"],
+        ["**Tacrolimus / ciclosporin**", "Transplant immunosuppressants: many interactions"],
+        ["**Renal anaemia**", "Low erythropoietin: iron and ESA (specialist)"],
+        ["**CKD-MBD**", "Mineral bone disorder: phosphate, PTH, vitamin D"],
+        ["**Conservative kidney management**", "Active care without dialysis"]], title="Key terms", w=[30, 70], k=0),
+  table(["Drug in CKD", "Rule"], [
+        ["**Metformin**", "Review dose at eGFR under 45; **stop under 30**"],
+        ["**Nitrofurantoin**", "Avoid if eGFR under 45 (short course possible 30–44 per BNF)"],
+        ["**NSAIDs**", "Avoid in CKD"],
+        ["**DOACs, gabapentinoids, opioids, digoxin, lithium**", "**Dose by kidney function** (use creatinine clearance for some)"],
+        ["**Trimethoprim**", "Raises creatinine and potassium"]], title="Prescribing in kidney disease", w=[34, 66], k=0),
+  pearl("**Fistula arm: no BP cuffs, cannulas or blood tests.**")],
+ example=[
+  head("The case"),
+  para("Mrs P, **55**, has a **kidney transplant** on **tacrolimus**. She has a chest infection and a pharmacist query about **clarithromycin**. She also asks about a mole on her arm that has changed."),
+  flow(("Recognise", "Transplant patient: interactions, infection risk, skin cancer risk"),
+       ("Prescribe", "Avoid clarithromycin (raises tacrolimus levels → toxicity); choose doxycycline/amoxicillin per guidance; check with renal team"),
+       ("Skin", "Very high risk of skin cancer (especially SCC): low threshold for suspected cancer referral; annual skin checks; sun protection"),
+       ("Liaise", "Inform the transplant team; check tacrolimus levels if needed"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["PD patient with cloudy bags and abdominal pain?", "**PD peritonitis**: urgent renal unit contact"],
+        ["Catheter for 3 months, fever and loin pain?", "**Change catheter**, culture from the new one, antibiotics"],
+        ["Catheter specimen grows bacteria, no symptoms?", "**Don't treat**"],
+        ["Haemodialysis patient's fistula has no thrill?", "Possible **thrombosis**: same-day vascular access team"],
+        ["Frail 88-year-old with eGFR 12 declines dialysis?", "**Conservative kidney management** and advance care planning"]], w=[44, 56]),
+  pearl("**Transplant + new drug = check interactions. Cloudy PD bag = peritonitis.**")],
+ summary=[
+  row(card("Catheters", [
+        "Intermittent self-catheterisation preferred",
+        "Treat **symptomatic** CAUTI only",
+        "**Change catheter (if 7+ days) before antibiotics**",
+        "Blocked/bypassing: check for constipation, change"]),
+       card("Dialysis", [
+        "Fistula arm: **no BP, cannulas, bloods**",
+        "Fistula without thrill/bruit → same day",
+        "PD: **cloudy bags + pain → renal unit**",
+        "Conservative kidney management is valid"], kind="soft")),
+  row(card("Transplant", [
+        "Tacrolimus/ciclosporin interactions: **clarithromycin**, erythromycin, azoles, grapefruit",
+        "Infection risk; avoid live vaccines",
+        "**Skin cancer** (SCC) very high risk",
+        "CV risk management"]),
+       card("Prescribing in CKD", [
+        "Metformin stop under 30",
+        "Avoid NSAIDs; caution nitrofurantoin",
+        "Dose DOACs, gabapentinoids, opioids",
+        "Renal anaemia and bone: specialist"], kind="soft")),
+  pearl("**Protect the access, check interactions, dose by kidney function.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the access type and the drug list.")

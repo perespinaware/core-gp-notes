@@ -90,3 +90,57 @@ T = topic("acute-kidney-injury", "Acute kidney injury", "KDIGO criteria, sick da
   "Admission criteria", "Drugs to withhold (SADMANS)", "When to restart", "Follow-up after AKI"],
  "about 10 minutes. Compare creatinine with baseline before anything else.",
  "NICE NG148 Acute kidney injury: prevention, detection and management (2019); Think Kidneys / UK Kidney Association primary care guidance; NICE CKS Acute kidney injury; NHS England AKI warning algorithm")
+
+enrich(T,
+ basics=[
+  head("What acute kidney injury is"),
+  para("**Acute kidney injury (AKI)** is a sudden fall in kidney function over hours to days, shown by a **rising creatinine** and/or **falling urine output**. It's common, often silent, and linked to longer hospital stays and death. Causes are grouped by where the problem is: **pre-renal** (not enough blood reaching the kidneys: dehydration, sepsis, heart failure, bleeding, **drugs** that reduce kidney blood flow), **renal** (damage to the kidney itself: drugs, glomerulonephritis, rhabdomyolysis), and **post-renal** (**obstruction**: enlarged prostate, stones, tumours, blocked catheter)."),
+  para("In primary care, most AKI is **pre-renal** in an older person with an illness causing dehydration (vomiting, diarrhoea, infection) who takes drugs such as **ACE inhibitors/ARBs, diuretics, NSAIDs, metformin or SGLT-2 inhibitors**. Prevention ('**sick day rules**') and early recognition matter. Always **dip the urine** (blood and protein suggest intrinsic kidney disease) and think of **obstruction** (palpable bladder, prostatic symptoms)."),
+  table(["Stage (KDIGO)", "Creatinine", "Urine output"], [
+        ["**1**", "Rise **26+ µmol/L in 48 h**, or **1.5–1.9 x** baseline (within 7 days)", "Under 0.5 mL/kg/h for 6+ h"],
+        ["**2**", "**2–2.9 x** baseline", "Under 0.5 mL/kg/h for 12+ h"],
+        ["**3**", "**3 x** baseline, or 354+ µmol/L, or dialysis", "Under 0.3 mL/kg/h for 24 h or anuria 12 h"]], title="Defining and staging AKI", w=[16, 54, 30], k=0),
+  table(["Term", "Meaning"], [
+        ["**Pre-renal**", "Reduced perfusion: dehydration, sepsis, drugs"],
+        ["**Post-renal**", "Obstruction (prostate, stones, catheter)"],
+        ["**Nephrotoxic**", "Drug that can damage the kidney (NSAIDs, aminoglycosides, lithium)"],
+        ["**Sick day rules**", "Pause certain drugs when dehydrated (SADMANS)"],
+        ["**Pyonephrosis**", "Infected obstructed kidney: emergency"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**AKI checklist: dip the urine, feel the bladder, review the drugs, check the potassium.**")],
+ example=[
+  head("The case"),
+  para("Mrs F, **81**, has had **diarrhoea for 3 days**. She takes **ramipril, furosemide, metformin and naproxen**. Creatinine **168** (baseline 85). K⁺ 5.6. She's drinking a little, BP 108/62, alert. Urine dip: no blood or protein."),
+  flow(("Recognise", "Creatinine doubled from baseline = AKI stage 2, likely pre-renal with nephrotoxic drugs"),
+       ("Diagnose", "Urinalysis (no blood/protein: less likely intrinsic); check for retention; repeat U&E within 24–48 h"),
+       ("Manage", "Stop ramipril, furosemide, metformin, naproxen; fluids; consider admission (age, K⁺, oral intake)"),
+       ("Restart", "Restart drugs 24–48 h after eating and drinking normally, once creatinine recovering"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["K⁺ 6.6?", "**Admit** (hyperkalaemia)"],
+        ["Fever, loin pain and hydronephrosis?", "**Infected obstructed kidney**: emergency urology"],
+        ["Urine dip shows blood and protein, rash and joint pains?", "Intrinsic (vasculitis/GN): **same-day nephrology**"],
+        ["Palpable bladder, poor stream?", "**Retention**: catheterise; ultrasound"],
+        ["How to prevent next time?", "Written **sick day rules**; review NSAID use"]], w=[44, 56]),
+  pearl("**Most community AKI is drugs + dehydration: stop, hydrate, recheck.**")],
+ summary=[
+  row(card("Recognise", [
+        "Creatinine **26+ in 48 h** or **1.5x in 7 days**; low urine output",
+        "Risk: age 65+, CKD, HF, diabetes, sepsis, drugs",
+        "Pre-renal, renal, post-renal",
+        "Often asymptomatic"]),
+       card("Diagnose", [
+        "**Urinalysis in every case**",
+        "U&E, K⁺; compare with baseline",
+        "**Ultrasound within 24 h** if obstruction suspected",
+        "Immediately if infected obstructed kidney"], kind="soft")),
+  row(card("Manage", [
+        "Admit: K⁺ 6+ , severe AKI, sepsis, obstruction, can't maintain fluids",
+        "Treat cause; fluids",
+        "Repeat U&E 24–48 h",
+        "Code AKI; follow up for CKD"]),
+       card("Prescribe", [
+        "Stop: **ACEi/ARB, diuretics, NSAIDs, metformin, SGLT-2**",
+        "Review: lithium, digoxin, gentamicin, trimethoprim",
+        "Dose-adjust renally cleared drugs",
+        "Restart 24–48 h after recovery"], kind="soft")),
+  pearl("**Dip, feel, stop, recheck.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Compare creatinine with baseline first.")

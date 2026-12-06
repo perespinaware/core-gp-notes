@@ -81,3 +81,53 @@ T = topic("childrens-urology-renal", "Children's urology and kidney problems", "
   "Enuresis", "Phimosis and balanitis", "Hypospadias, undescended testes, hydrocele", "Torsion and nephrotic syndrome"],
  "about 8 minutes. Age decides UTI management.",
  "NICE NG224 Urinary tract infection in under 16s: diagnosis and management (2022); NICE NG109 UTI (lower): antimicrobial prescribing; NICE CG111 Bedwetting in under 19s (2010); NICE CKS Balanitis; NICE CKS Scrotal pain and swelling; NHS NIPE screening programme")
+
+enrich(T,
+ basics=[
+  head("Children's kidneys and genitals"),
+  para("**UTIs in children** matter because they can be the first sign of an abnormal urinary tract (e.g. **vesicoureteric reflux**) and, rarely, cause kidney scarring. Infants present non-specifically (fever, poor feeding, vomiting, irritability); older children with dysuria, frequency, wetting or abdominal pain. Always get a **clean urine sample before antibiotics** in a child with suspected UTI; infants under 3 months with possible UTI go **straight to paediatrics**. NICE NG224 sets the antibiotics and when to image."),
+  para("Other common problems: **nocturnal enuresis** (bedwetting; normal under 5; enuresis alarm first-line), **physiological phimosis** (a non-retractile foreskin is normal in young boys), **hypospadias** (urethral opening on the underside; **don't circumcise**), **undescended testes** (refer if still undescended at 3 months), **testicular torsion**, **nephrotic syndrome** (periorbital oedema, frothy urine) and **antenatal hydronephrosis** found on pregnancy scans."),
+  table(["Term", "Meaning"], [
+        ["**VUR**", "Vesicoureteric reflux: urine flows back up to the kidney"],
+        ["**Atypical UTI**", "Seriously ill, poor flow, mass, raised creatinine, septic, non-E. coli, no response in 48 h"],
+        ["**Recurrent UTI (children)**", "2+ upper, or 1 upper + 1 lower, or 3+ lower"],
+        ["**Physiological phimosis**", "Normal non-retractile foreskin in young boys"],
+        ["**Balanitis xerotica obliterans**", "Scarring phimosis: refer"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Sample before antibiotics; under 3 months straight to paediatrics.**")],
+ example=[
+  head("The case"),
+  para("Ava, **18 months**, has a **fever of 39** for 2 days, poor feeding and irritability. No source on examination. Clean-catch urine: **nitrite positive, leucocytes positive**. She's alert and well hydrated."),
+  flow(("Recognise", "Febrile infant with positive urine = probable upper UTI (pyelonephritis)"),
+       ("Diagnose", "Send urine for culture (before antibiotics); assess for sepsis (NICE traffic light)"),
+       ("Manage", "Oral antibiotics (cefalexin or co-amoxiclav) for upper UTI if well; safety-net; admit if unwell"),
+       ("Imaging", "Ultrasound depends on age, atypical features and recurrence (NG224)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Baby of 8 weeks with fever and positive urine?", "**Refer immediately** to paediatrics"],
+        ["6-year-old with simple lower UTI, responds in 48 h?", "**No routine imaging**"],
+        ["4-year-old boy, non-retractile foreskin, no problems?", "**Physiological**: reassure; don't retract"],
+        ["Hypospadias at the newborn check?", "Refer; **don't circumcise**"],
+        ["Puffy eyes and frothy urine in a 4-year-old?", "**Nephrotic syndrome**: urine dip (heavy protein), same-day paediatrics"]], w=[44, 56]),
+  pearl("**Infants: sample, treat, and know who needs imaging.**")],
+ summary=[
+  row(card("Recognise", [
+        "Infant UTI: fever, poor feeding, vomiting",
+        "Older: dysuria, frequency, wetting, abdominal pain",
+        "Nephrotic: **periorbital oedema**, frothy urine",
+        "Torsion, undescended testes, hypospadias"]),
+       card("Diagnose", [
+        "**Clean sample before antibiotics**",
+        "Dipstick (over 3) + culture",
+        "Imaging per **NG224** (atypical, recurrent, age)",
+        "Under 3 months → paediatrics"], kind="soft")),
+  row(card("Manage", [
+        "Lower UTI (3 months+): **3 days** trimethoprim/nitrofurantoin",
+        "Upper UTI: cefalexin/co-amoxiclav; admit if unwell",
+        "Enuresis: **alarm first-line**; desmopressin short term",
+        "Exclude constipation, diabetes, UTI, safeguarding"]),
+       card("Genitals", [
+        "Physiological phimosis: reassure",
+        "Hypospadias: **don't circumcise**",
+        "Undescended testis: refer at **3 months**",
+        "Torsion: immediate surgery"], kind="soft")),
+  pearl("**Sample, treat, image selectively.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the age first.")

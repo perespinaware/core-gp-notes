@@ -85,3 +85,52 @@ T = topic("renal-colic-stones", "Renal colic and kidney stones", "NSAIDs first, 
   "Stone size and passage", "Analgesia ladder", "Medical expulsive therapy", "Prevention advice"],
  "about 8 minutes. Look for fever, age, single kidney, and pregnancy.",
  "NICE NG118 Renal and ureteric stones: assessment and management (2019); NICE CKS Renal or ureteric colic – acute; European Association of Urology Guidelines on urolithiasis")
+
+enrich(T,
+ basics=[
+  head("How kidney stones form and cause pain"),
+  para("Kidney stones form when substances in urine (calcium oxalate most often, also uric acid, struvite, cystine) **crystallise** and clump together, usually because urine is too **concentrated** (low fluid intake, hot climates) or contains too much of a substance (high urinary calcium, oxalate, urate; gout; hyperparathyroidism; some drugs). Stones sitting in the kidney may cause no symptoms. When a stone passes into the **ureter**, it causes **renal colic**: sudden, severe **loin-to-groin pain** that comes in waves, with nausea, restlessness and blood in the urine."),
+  para("Most ureteric stones under **5 mm** pass on their own. NICE NG118: **NSAIDs** (any route) first-line for pain, **low-dose non-contrast CT within 24 hours**, and **immediate admission** if there are signs of **sepsis**, AKI, a **solitary kidney**, pregnancy or uncontrolled pain. An **infected obstructed kidney** is a urological emergency. Always consider **ruptured AAA** in an older person with new 'renal colic'."),
+  table(["Term", "Meaning"], [
+        ["**Renal colic**", "Loin-to-groin pain from a ureteric stone"],
+        ["**Hydronephrosis**", "Kidney swelling from obstruction"],
+        ["**CT KUB**", "Non-contrast CT of kidneys, ureters and bladder"],
+        ["**Medical expulsive therapy**", "Alpha-blocker to help distal ureteric stones under 10 mm pass"],
+        ["**ESWL / ureteroscopy**", "Shock-wave lithotripsy / endoscopic stone removal"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Over 60 with first 'renal colic' = exclude AAA.**")],
+ example=[
+  head("The case"),
+  para("Mr S, **38**, has **sudden severe left loin pain radiating to the groin**, writhing, vomiting. Dipstick: blood 3+. Temp 36.9. eGFR normal last year. Two kidneys."),
+  flow(("Recognise", "Classic renal colic in a young man"),
+       ("Diagnose", "Low-dose non-contrast CT KUB within 24 hours; U&E"),
+       ("Manage", "Analgesia; admit if sepsis, AKI, solitary kidney, pregnancy, pain uncontrolled, or dehydration"),
+       ("Prescribe", "NSAID (IM diclofenac or oral) first; paracetamol/opioid if NSAID contraindicated; alpha-blocker if distal stone under 10 mm"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Fever 38.8 and rigors with renal colic?", "**Infected obstructed kidney**: **immediate admission**"],
+        ["Solitary kidney?", "**Admit**"],
+        ["66-year-old, first episode, BP 95/60?", "Consider **ruptured AAA**: 999"],
+        ["Prevention advice after a calcium stone?", "**2.5–3 L fluid daily**, add lemon juice, reduce salt; **don't restrict dietary calcium**"],
+        ["Antispasmodics for colic?", "**Not recommended**"]], w=[44, 56]),
+  pearl("**NSAID, CT within 24 hours, admit if infected or high risk.**")],
+ summary=[
+  row(card("Recognise", [
+        "Sudden loin-to-groin colicky pain, restless",
+        "Haematuria (dipstick) in most",
+        "Fever/rigors = infected obstruction",
+        "Older + new colic: think **AAA**"]),
+       card("Diagnose", [
+        "**Non-contrast CT KUB within 24 h** (ultrasound in pregnancy/children)",
+        "U&E, FBC, CRP, urine culture",
+        "Stone analysis, calcium, urate (recurrent)"], kind="soft")),
+  row(card("Manage", [
+        "**Admit**: sepsis, AKI, solitary kidney, pregnancy, uncontrolled pain, dehydration",
+        "Most stones under 5 mm pass",
+        "Urology for larger/non-passing stones",
+        "Prevention: **2.5–3 L fluid**, normal calcium, less salt"]),
+       card("Prescribe", [
+        "**NSAID** first-line (any route)",
+        "Paracetamol/opioid if NSAID unsuitable",
+        "**Alpha-blocker** for distal stones under 10 mm",
+        "**No antispasmodics**"], kind="soft")),
+  pearl("**Pain relief, scan, and watch for infection.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for fever and kidney number.")

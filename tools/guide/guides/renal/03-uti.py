@@ -85,3 +85,57 @@ T = topic("urinary-tract-infection", "Urinary tract infection", "Women, men, pre
   "Catheter UTI steps", "Pyelonephritis treatment and admission", "Children's UTI pathway", "Recurrent UTI options"],
  "about 10 minutes. Identify the group (woman, man, pregnant, over 65, catheter, child) first.",
  "NICE NG109 Urinary tract infection (lower): antimicrobial prescribing (2018); NICE NG111 Pyelonephritis (acute) (2018); NICE NG112 Urinary tract infection (recurrent) (2018); NICE NG113 Urinary tract infection (catheter-associated) (2018); NICE NG224 Urinary tract infection in under 16s (2022); UKHSA Diagnosis of urinary tract infections quick reference tool; MHRA fluoroquinolone restrictions (2024)")
+
+enrich(T,
+ basics=[
+  head("What a UTI is, and who's at risk"),
+  para("A **urinary tract infection** is bacterial infection of the bladder (**cystitis**, lower UTI) or kidney (**pyelonephritis**, upper UTI). **E. coli** causes most. Women get more UTIs because of a short urethra. **Lower UTI** causes dysuria, frequency, urgency, suprapubic pain and sometimes visible blood; **pyelonephritis** adds **fever, loin pain, rigors, vomiting**. In **older people**, typical symptoms may be absent, but **confusion alone is not enough** to diagnose UTI."),
+  para("Diagnosis depends on **age and setting**. Dipsticks help in **women under 65** with symptoms; they're **unreliable over 65** and in catheterised people because **asymptomatic bacteriuria** is common and shouldn't be treated (except in pregnancy). **Men**, **pregnant women**, **children** and people with **catheters** or **pyelonephritis** need a **culture**. Antibiotic choice and duration also differ."),
+  table(["Group", "Typical treatment"], [
+        ["**Non-pregnant women**", "**Nitrofurantoin** (if eGFR 45+) or pivmecillinam, **3 days**; back-up/delayed option"],
+        ["**Men**", "Nitrofurantoin or trimethoprim, **7 days**; culture"],
+        ["**Pregnant women**", "**Nitrofurantoin 7 days** (avoid near term); culture; avoid trimethoprim in first trimester; treat asymptomatic bacteriuria"],
+        ["**Pyelonephritis**", "Cefalexin, co-amoxiclav (if sensitive) or ciprofloxacin (non-pregnant); culture; admit if very unwell"],
+        ["**Catheter UTI**", "**Change the catheter** (if over 7 days) before antibiotics; culture from new catheter"]], title="Quick treatment guide (NICE NG109/NG111/NG112/NG113)", w=[26, 74], k=0),
+  table(["Term", "Meaning"], [
+        ["**Asymptomatic bacteriuria**", "Bacteria in urine without symptoms: don't treat (except pregnancy)"],
+        ["**Recurrent UTI**", "2+ in 6 months or 3+ in 12 months"],
+        ["**Back-up prescription**", "Delayed antibiotic to use if not improving"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Don't dip over 65s or catheters**: treat symptoms, not bacteria.")],
+ example=[
+  head("The case"),
+  para("Mrs K, **34**, has 2 days of **dysuria and frequency**. No fever or loin pain. Not pregnant. Dipstick: **nitrite positive, leucocytes positive**. eGFR normal."),
+  flow(("Recognise", "Lower UTI in a non-pregnant woman under 65"),
+       ("Diagnose", "Symptoms + dipstick (nitrite) are enough; culture not routinely needed"),
+       ("Manage", "Self-care: fluids, paracetamol/ibuprofen; safety-net for fever, loin pain"),
+       ("Prescribe", "Nitrofurantoin 100 mg MR twice daily for 3 days (or back-up prescription if mild)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She's 10 weeks pregnant?", "**Culture**; nitrofurantoin **7 days**"],
+        ["Fever, loin pain, vomiting?", "**Pyelonephritis**: culture; cefalexin; admit if unable to take fluids or septic"],
+        ["Man, 55, dysuria?", "**Culture**; **7 days**; consider prostatitis"],
+        ["Recurrent UTIs, postmenopausal?", "**Vaginal oestrogen**; then consider prophylaxis (trimethoprim/nitrofurantoin) or methenamine"],
+        ["Care-home resident, confused, dipstick positive, no urinary symptoms?", "**Don't treat** on dipstick; look for other causes"]], w=[44, 56]),
+  pearl("**Age, sex, pregnancy and catheter decide test and treatment.**")],
+ summary=[
+  row(card("Recognise", [
+        "Lower: dysuria, frequency, urgency, suprapubic pain",
+        "Upper: fever, loin pain, rigors",
+        "Older: new incontinence, rigors, delirium with urinary signs",
+        "Confusion alone ≠ UTI"]),
+       card("Diagnose", [
+        "Women under 65: symptoms ± dipstick",
+        "**No dipstick over 65 or catheterised**",
+        "**Culture**: men, pregnancy, pyelonephritis, children, catheter, recurrent, treatment failure",
+        "Children: see NG224"], kind="soft")),
+  row(card("Manage", [
+        "Self-care, back-up antibiotics if mild",
+        "Recurrent: behaviour, vaginal oestrogen, methenamine, prophylaxis",
+        "Pyelonephritis: admit if septic or can't take orally",
+        "Asymptomatic bacteriuria: **treat only in pregnancy**"]),
+       card("Prescribe", [
+        "Women: nitrofurantoin **3 days** (eGFR 45+)",
+        "Men: **7 days**; pregnancy: nitrofurantoin **7 days**",
+        "Trimethoprim: avoid first trimester",
+        "Catheter: **change catheter first**"], kind="soft")),
+  pearl("**Right group, right test, right days.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Identify the group first.")

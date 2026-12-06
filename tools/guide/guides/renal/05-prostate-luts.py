@@ -89,3 +89,59 @@ T = topic("prostate-luts", "Prostate and male LUTS", "LUTS drugs, retention, PSA
   "2026 targeted screening recommendation", "Alpha-blocker vs 5-ARI indications", "Acute retention and prostatitis management", "Drug side effects and cautions"],
  "about 10 minutes. Check age, PSA, and whether he's on a 5-ARI.",
  "NICE CG97 Lower urinary tract symptoms in men: management (2010, updated 2015); NICE NG12 Suspected cancer: recognition and referral (age-specific PSA thresholds); UKHSA Prostate Cancer Risk Management Programme; NICE NG110 Prostatitis (acute): antimicrobial prescribing (2018); NICE NG131 Prostate cancer: diagnosis and management; UK National Screening Committee prostate cancer screening recommendation (May 2026); MHRA finasteride Drug Safety Update")
+
+enrich(T,
+ basics=[
+  head("The prostate and lower urinary tract symptoms"),
+  para("The **prostate** surrounds the male urethra below the bladder. With age it commonly enlarges (**benign prostatic enlargement, BPE**), squeezing the urethra. That causes **voiding** symptoms (weak stream, hesitancy, straining, dribbling, incomplete emptying). An overactive or irritated bladder causes **storage** symptoms (frequency, urgency, **nocturia**, urge incontinence). Many men have both. **LUTS** aren't specific: they can come from the prostate, bladder, neurological disease, diabetes, drugs, or **nocturnal polyuria** (heart failure, evening fluids)."),
+  para("Assessment uses a symptom score (**IPSS**), **frequency–volume chart**, urine dipstick, **DRE**, U&E if retention suspected, and **PSA** after counselling if appropriate. Drugs: **alpha-blockers** (tamsulosin) relax prostate smooth muscle and work within days; **5-alpha reductase inhibitors** (finasteride) shrink the prostate over months and **halve the PSA**. **Prostate cancer** is often asymptomatic early; NICE NG12 uses **age-specific PSA thresholds** and DRE findings for referral."),
+  table(["Voiding (obstructive)", "Storage (irritative)"], [
+        ["Weak or intermittent stream", "**Frequency**"],
+        ["Hesitancy, straining", "**Urgency** ± urge incontinence"],
+        ["Terminal dribbling", "**Nocturia**"],
+        ["Incomplete emptying", "Suprapubic discomfort"],
+        ["→ **Alpha-blocker**; 5ARI if large prostate", "→ Antimuscarinic or mirabegron"]], title="Two kinds of LUTS", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**IPSS**", "International Prostate Symptom Score"],
+        ["**Acute urinary retention**", "Painful inability to pass urine: catheterise"],
+        ["**Chronic retention**", "Painless, large residual; risk of AKI (high-pressure)"],
+        ["**Acute bacterial prostatitis**", "Fever, perineal pain, tender prostate: 14 days antibiotics"],
+        ["**PCRMP**", "Prostate Cancer Risk Management Programme (PSA counselling)"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Finasteride halves the PSA**: double the value before comparing with thresholds.")],
+ example=[
+  head("The case"),
+  para("Mr G, **68**, has a **weak stream**, hesitancy and **nocturia x3**. IPSS 16 (moderate). DRE: smooth, moderately enlarged prostate. Dipstick normal. He takes **amitriptyline** and drinks tea late."),
+  flow(("Recognise", "Mainly voiding LUTS with an enlarged benign-feeling prostate = likely BPE"),
+       ("Diagnose", "Frequency–volume chart (nocturnal polyuria?), U&E; PSA after counselling"),
+       ("Manage", "Reduce evening fluids/caffeine, review amitriptyline (anticholinergic), bladder training"),
+       ("Prescribe", "Tamsulosin 400 micrograms daily; add finasteride if large prostate/high risk of progression"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Can't pass urine for 10 hours, painful bladder?", "**Acute retention**: catheterise and refer"],
+        ["Hard, irregular prostate on DRE?", "**Suspected cancer pathway** (regardless of PSA)"],
+        ["Fever, perineal pain, tender boggy prostate?", "**Acute prostatitis**: antibiotic **14 days**; culture"],
+        ["On finasteride, PSA 2.4?", "Interpret as about **4.8**"],
+        ["Dizziness after starting tamsulosin?", "**Postural hypotension**: take at night; warn about cataract surgery (floppy iris)"]], w=[44, 56]),
+  pearl("**Voiding = alpha-blocker; big prostate = add 5ARI; hard prostate = refer.**")],
+ summary=[
+  row(card("Recognise", [
+        "Voiding vs storage symptoms",
+        "Nocturia: think nocturnal polyuria, HF, diabetes",
+        "Retention: acute painful vs chronic painless",
+        "Prostatitis: fever, perineal pain"]),
+       card("Diagnose", [
+        "**IPSS**, frequency–volume chart, dip",
+        "**DRE**; U&E if chronic retention",
+        "**PSA** after counselling; age-specific thresholds",
+        "Drugs: anticholinergics, decongestants, diuretics"], kind="soft")),
+  row(card("Manage", [
+        "Lifestyle: fluid timing, caffeine, alcohol",
+        "Acute retention → **catheterise and refer**",
+        "Abnormal DRE/raised PSA → suspected cancer pathway",
+        "Targeted screening: BRCA2 + family history (2026 recommendation)"]),
+       card("Prescribe", [
+        "**Alpha-blocker** (tamsulosin) first for moderate–severe",
+        "**5ARI** (finasteride) if large prostate; **halves PSA**",
+        "Storage: antimuscarinic/mirabegron",
+        "Prostatitis: **14 days** antibiotic"], kind="soft")),
+  pearl("**Sort voiding from storage, then treat or refer.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Classify the LUTS first.")

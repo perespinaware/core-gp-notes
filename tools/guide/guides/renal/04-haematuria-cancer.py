@@ -82,3 +82,58 @@ T = topic("haematuria-urological-cancer", "Haematuria and urological cancers", "
   "Nephrology route for younger patients", "IgA vs post-streptococcal timing", "Renal cancer clues", "Drugs and haematuria"],
  "about 10 minutes. Note age, visible vs non-visible, and UTI exclusion.",
  "NICE NG12 Suspected cancer: recognition and referral (2015, updated); NICE CKS Haematuria; UK Kidney Association and BAUS joint consensus statement on the initial assessment of haematuria (2022); NICE NG2 Bladder cancer: diagnosis and management")
+
+enrich(T,
+ basics=[
+  head("Blood in the urine and urological cancer"),
+  para("**Haematuria** is **visible** (VH, the patient sees it) or **non-visible** (NVH, found on dipstick). NVH is significant if **1+ or more on 2 of 3 dipsticks** (urine microscopy isn't needed to confirm). Causes include **UTI**, stones, **bladder and kidney cancer**, prostate disease, glomerular disease and exercise or menstruation. Anticoagulants don't cause haematuria by themselves: they **unmask** an underlying cause, so investigate as normal."),
+  para("NICE NG12 sets the thresholds for urgent referral: **visible haematuria at 45+** (unexplained, or persisting after UTI treatment), and **non-visible haematuria at 60+ with dysuria or a raised white count**. Bladder cancer risk is higher with **smoking** and occupational dyes. Young people with NVH, **proteinuria**, hypertension or reduced eGFR need the **renal (nephrology)** route. **Testicular cancer** presents as a non-painful lump in a young man; **penile cancer** as a persistent lesion or ulcer."),
+  table(["Who", "Refer (NG12)"], [
+        ["**45+** with unexplained **visible haematuria** without UTI, or persisting after UTI treatment", "Suspected cancer pathway (bladder/renal)"],
+        ["**60+** with unexplained **NVH** + dysuria or raised WCC", "Suspected cancer pathway (bladder)"],
+        ["**60+** with recurrent/persistent unexplained UTI", "Consider non-urgent referral"],
+        ["Non-painful enlargement or change in shape/texture of a **testis**", "Suspected cancer pathway"],
+        ["Penile mass or ulcer (after STI excluded)", "Suspected cancer pathway"]], title="Referral thresholds", w=[62, 38], k=0),
+  table(["Term", "Meaning"], [
+        ["**Significant NVH**", "1+ blood on 2 of 3 dipsticks"],
+        ["**Glomerular haematuria**", "With proteinuria, casts, hypertension: renal cause"],
+        ["**Transient haematuria**", "Exercise, menstruation, infection"],
+        ["**AFP, hCG, LDH**", "Testicular tumour markers"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Anticoagulated patients with haematuria still need investigating.**")],
+ example=[
+  head("The case"),
+  para("Mr W, **67**, smoker, noticed **painless red urine** twice last week. Now clear. On **apixaban** for AF. No urinary symptoms. Dipstick: blood 2+, nitrite negative."),
+  flow(("Recognise", "Unexplained visible haematuria at 45+ = suspected bladder or kidney cancer"),
+       ("Diagnose", "Exclude UTI (culture); U&E/eGFR; don't attribute to apixaban"),
+       ("Manage", "Suspected cancer pathway referral (cystoscopy and imaging)"),
+       ("Support", "Smoking cessation; explain referral purpose"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["30-year-old with NVH, ACR 50, BP 150/95?", "**Renal** route: nephrology"],
+        ["62-year-old with NVH and dysuria, culture negative?", "**Suspected cancer pathway**"],
+        ["25-year-old with a painless firm testicular lump?", "**Suspected cancer pathway**; ultrasound"],
+        ["Haematuria during a confirmed UTI, 50-year-old?", "Treat; **recheck after**: refer if persists"],
+        ["Persistent penile ulcer, STI screen negative?", "**Suspected cancer pathway**"]], w=[44, 56]),
+  pearl("**45 and visible, 60 and non-visible with dysuria: refer.**")],
+ summary=[
+  row(card("Recognise", [
+        "VH: seen; NVH: 1+ on 2 of 3 dips",
+        "Bladder cancer: smoking, dyes",
+        "Testicular: painless lump, young",
+        "Penile: persistent lesion"]),
+       card("Diagnose", [
+        "Exclude UTI (culture), check U&E/eGFR, ACR, BP",
+        "Glomerular features → nephrology",
+        "Testis: ultrasound, AFP/hCG/LDH",
+        "Anticoagulants don't explain it"], kind="soft")),
+  row(card("Refer (NG12)", [
+        "**45+ unexplained VH** → cancer pathway",
+        "**60+ NVH + dysuria/raised WCC** → cancer pathway",
+        "Testicular change → cancer pathway",
+        "Young NVH + proteinuria/HTN → renal"]),
+       card("Know", [
+        "Transient causes: exercise, menstruation, UTI",
+        "Repeat dip after UTI treatment",
+        "Renal cancer: haematuria, loin pain, mass",
+        "Smoking cessation helps"], kind="soft")),
+  pearl("**Visible blood over 45: refer. Don't blame the anticoagulant.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note age and visible vs non-visible.")

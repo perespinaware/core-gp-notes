@@ -77,3 +77,5 @@ URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Round 4 Gastro: all 13 topics enriched; new 14 chronic diarrhoea/malabsorption/weight loss (BSG 2018, NG12 pancreas) and 15 GI drug effects, stomas, post-op, PEG, faecal incontinence (CG49). 144 pages.
 - [x] Round 4 MSK: all 11 topics enriched; new 12 bone/joint infection, reactive arthritis, sarcoma, myeloma (NG12/NG35) and 13 tests, imaging, steroid injections, muscle disease (statin CK, myositis, Duchenne, Down syndrome).
 - [x] Round 4 Neurology: all 9 topics enriched; new 10 examination/localisation (UMN/LMN, roots, III palsy, Horner's, fields, cerebellar) and 11 movement disorders, spinal cord (stenosis, dysreflexia), NF, CRPS, encephalitis, CVST.
+- [x] Round 4 Renal: all 11 topics enriched; new 12 kidney tests (eGFR validity, CrCl, cystatin C, ACR/PCR, imaging), polyuria/nocturia, haematospermia, CPPS, vasectomy.
+- [ ] Remaining Round 4 order: Gynae, Maternity, Haematology, ENT, Eyes, Sexual Health, Substances, Oncology, LTC, Neurodev, LD, Genomics; then convert Cardiology, Dermatology, Children, Older Adults, End of Life, Allergy (keep hand-made walkthroughs).
