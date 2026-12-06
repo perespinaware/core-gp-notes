@@ -50,7 +50,7 @@ T = topic("bronchiolitis", "Bronchiolitis", "RSV bronchiolitis in infants: typic
    card("Prevention", [
         "**Maternal RSV vaccine** (Abrysvo) offered in each pregnancy **from 28 weeks** (protects infant)",
         "**Nirsevimab** (or palivizumab) for high-risk infants (prematurity, CLD, CHD) per programme",
-        "RSV vaccine also offered to adults aged 75–79",
+        "RSV vaccine also offered to adults 75 and over, care home residents, and (from September 2026) 65–74-year-olds with immunosuppression or chronic respiratory disease",
         "Hand hygiene; avoid smoke; breastfeeding"], kind="soft")),
   step(4,
    trap("Traps the AKT sets", [

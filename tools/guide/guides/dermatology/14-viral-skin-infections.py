@@ -1,7 +1,7 @@
 from kit import *
 T = topic("viral-skin-infections", "Viral skin infections", "Warts and verrucae, molluscum contagiosum, herpes simplex (cold sores, whitlow, eczema herpeticum, keratitis), shingles with antiviral criteria, ophthalmic and Ramsay Hunt, post-herpetic neuralgia, the shingles vaccine, hand, foot and mouth disease and orf", 5,
  "NICE CKS Warts and verrucae; Molluscum contagiosum; Herpes simplex – oral; Shingles; Post-herpetic neuralgia · UKHSA Green Book chapter 28a (Shingles) and shingles programme (2023 onwards) · NICE CG173 Neuropathic pain · UKHSA exclusion table",
- "the AKT tests ==shingles antivirals: oral aciclovir (800 mg five times daily for 7 days) or valaciclovir within 72 hours if over 50, immunocompromised, non-truncal, moderate–severe pain or rash, or ophthalmic==, ==Hutchinson's sign (nose tip) → same-day ophthalmology==, ==Ramsay Hunt (ear vesicles + facial palsy)==, ==post-herpetic neuralgia: amitriptyline, duloxetine, gabapentin or pregabalin==, ==Shingrix vaccine (2 doses; at 65 and 70–79, and immunosuppressed from 50 or younger per programme)==, ==molluscum and warts: usually no treatment, no exclusion== and ==eczema herpeticum = same day==.",
+ "the AKT tests ==shingles antivirals: oral aciclovir (800 mg five times daily for 7 days) or valaciclovir within 72 hours if over 50, immunocompromised, non-truncal, moderate–severe pain or rash, or ophthalmic==, ==Hutchinson's sign (nose tip) → same-day ophthalmology==, ==Ramsay Hunt (ear vesicles + facial palsy)==, ==post-herpetic neuralgia: amitriptyline, duloxetine, gabapentin or pregabalin==, ==Shingrix vaccine (2 doses; at 65 and 70–79, and severely immunosuppressed adults from 18)==, ==molluscum and warts: usually no treatment, no exclusion== and ==eczema herpeticum = same day==.",
  [step(0,
    head("Why viral skin infections matter"),
    para("Viral skin infections range from harmless **warts** and **molluscum**, which clear on their own, to **shingles**, which causes acute pain, sight-threatening eye disease and long-term **post-herpetic neuralgia**, and **eczema herpeticum**, a dermatological emergency. The GP's role is mostly **reassurance and avoiding unnecessary treatment**, with prompt **antivirals** and **referral** when needed."),
@@ -49,7 +49,7 @@ T = topic("viral-skin-infections", "Viral skin infections", "Warts and verrucae,
         ["**Orf**", "Self-limiting in 6 weeks; protect from secondary infection"]], w=[22, 78]),
    card("Shingles vaccine (Shingrix, recombinant)", [
         "2 doses, 6–12 months apart (or 8 weeks apart if immunosuppressed)",
-        "Offered at **65** (rolling) and to those **70–79**; **severely immunosuppressed** from age 50 (and lower ages as the programme extends)",
+        "Offered to people turning **65** (and others 65–69 as the programme phases in) and those aged **70–79**; **severely immunosuppressed** adults from **18**",
         "Non-live: safe in immunosuppression (replaced live Zostavax)",
         "Can be given after shingles once recovered (wait at least a year typically)"], kind="soft")),
   step(4,

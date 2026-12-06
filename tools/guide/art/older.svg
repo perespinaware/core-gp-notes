@@ -1,0 +1,17 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- walking stick -->
+ <path d="M70 40 C70 20 104 20 104 40 L104 175" stroke="#f6c177" stroke-width="7"/>
+ <!-- pill organiser -->
+ <rect x="150" y="100" width="190" height="50" rx="8" stroke="#90cdf4" stroke-width="4"/>
+ <path d="M188 100 L188 150 M226 100 L226 150 M264 100 L264 150 M302 100 L302 150" stroke="#90cdf4" stroke-width="3"/>
+ <circle cx="169" cy="125" r="6" stroke="#fc8181" stroke-width="3"/>
+ <circle cx="245" cy="125" r="6" stroke="#68d391" stroke-width="3"/>
+ <circle cx="321" cy="125" r="6" stroke="#f6e05e" stroke-width="3"/>
+ <!-- reading glasses -->
+ <circle cx="196" cy="58" r="22" stroke="#b794f4" stroke-width="4"/>
+ <circle cx="266" cy="58" r="22" stroke="#b794f4" stroke-width="4"/>
+ <path d="M218 58 C226 48 236 48 244 58 M174 54 L150 44 M288 54 L312 44" stroke="#b794f4" stroke-width="4"/>
+ <!-- hand-holding heart -->
+ <path d="M470 70 C470 50 444 44 434 62 C424 80 440 102 470 124 C500 102 516 80 506 62 C496 44 470 50 470 70 Z" stroke="#fbb6ce" stroke-width="4"/>
+ <path d="M396 150 C420 138 444 140 470 150 C496 140 520 138 544 150" stroke="#f6c177" stroke-width="4"/>
+</svg>
