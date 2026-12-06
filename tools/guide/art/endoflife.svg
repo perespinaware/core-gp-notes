@@ -1,0 +1,15 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- setting sun over horizon -->
+ <path d="M40 150 L240 150" stroke="#81e6d9" stroke-width="4"/>
+ <path d="M80 150 C80 104 200 104 200 150" stroke="#f6c177" stroke-width="5"/>
+ <path d="M140 92 L140 74 M96 106 L84 94 M184 106 L196 94 M70 132 L54 128 M210 132 L226 128" stroke="#f6c177" stroke-width="3"/>
+ <path d="M60 168 L220 168 M90 184 L190 184" stroke="#81e6d9" stroke-width="3" opacity="0.7"/>
+ <!-- candle -->
+ <rect x="300" y="96" width="44" height="88" rx="6" stroke="#e2e8f0" stroke-width="4"/>
+ <path d="M322 96 L322 84" stroke="#e2e8f0" stroke-width="3"/>
+ <path d="M322 82 C310 66 322 50 322 44 C330 56 336 68 322 82 Z" stroke="#f6e05e" stroke-width="3"/>
+ <!-- two hands holding -->
+ <path d="M420 150 C440 120 470 110 500 116 C520 120 530 132 540 150" stroke="#fbb6ce" stroke-width="4"/>
+ <path d="M430 170 C452 150 480 146 506 150 C524 154 534 162 544 176" stroke="#b794f4" stroke-width="4"/>
+ <path d="M470 70 C470 56 452 52 446 64 C440 76 452 90 470 102 C488 90 500 76 494 64 C488 52 470 56 470 70 Z" stroke="#fbb6ce" stroke-width="3"/>
+</svg>
