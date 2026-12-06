@@ -41,7 +41,7 @@ h2{font:800 20px "Bricolage Grotesque",sans-serif;margin:0 0 8px}
 .mi details[open] .st{-webkit-line-clamp:unset;display:block}
 .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut);margin-top:4px}
 .pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.pill.act{background:var(--bad);color:var(--red)}.pill.fix{background:var(--ok);color:var(--teal)}.pill.rep{background:var(--soft);color:var(--amber);border:1px solid var(--amber)}
+.pill.act{background:var(--bad);color:var(--red)}.pill.rev{background:var(--soft);color:var(--acc);border:1px solid var(--acc)}.pill.fix{background:var(--ok);color:var(--teal)}.pill.rep{background:var(--soft);color:var(--amber);border:1px solid var(--amber)}
 .opts{list-style:none;padding:0;margin:10px 0;display:flex;flex-direction:column;gap:5px}.opts li{padding:7px 10px;border-radius:9px;background:var(--soft);font-size:15px}.opts li.r{background:var(--ok);font-weight:700}
 .ex{background:var(--soft);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:15px}
 .more{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
@@ -59,6 +59,7 @@ h2{font:800 20px "Bricolage Grotesque",sans-serif;margin:0 0 8px}
 <script src="../lessons.js"></script>
 <script src="../akt/cases.js"></script>
 <script src="/studied.js"></script>
+<script src="/review.js"></script>
 <script src="../akt/qload.js"></script>
 <script>
 {
@@ -74,40 +75,40 @@ let M=[];
 
 RTG_loadQuestions("../").then(({byId,topics})=>{
  let d={};try{d=JSON.parse(localStorage.getItem("cgn-v1"))||{}}catch(e){}
- const per={};(d.log||[]).forEach(x=>{if(!x.id||/^gen-/.test(x.id))return;(per[x.id]=per[x.id]||[]).push(x)});
- const inScope=q=>q.cat==="mybank"||STU.is(q.topic);
- M=Object.entries(per).map(([id,a])=>{const q=byId[id];if(!q||!inScope(q))return null;const wrong=a.filter(x=>!x.ok);if(!wrong.length)return null;
-  const last=a[a.length-1];return {id,q,n:a.length,w:wrong.length,lastWrong:wrong[wrong.length-1].t,lastT:last.t,active:!last.ok,repeat:wrong.length>=2}}).filter(Boolean);
+ const R=RTG_REVIEW.states(d.log||[]);
+ const inScope=q=>q.cat==="mybank"||q.stars||STU.is(q.topic);
+ M=Object.entries(R).map(([id,r])=>{const q=byId[id];if(!q||!inScope(q))return null;
+  return {id,q,n:r.n,w:r.w,st:r.st,g:r.g,k:r.k,lastWrong:Math.max(r.lw||0,r.gt||0),since:r.t,active:r.st==="active",repeat:r.repeat}}).filter(Boolean);
  render(topics)}).catch(()=>{$("app").innerHTML="<p>Couldn't load your mistakes. Please refresh.</p>"});
 
 function render(topics){
- const act=M.filter(m=>m.active),fixed=M.filter(m=>!m.active),rep=M.filter(m=>m.repeat&&m.active);
+ const act=M.filter(m=>m.active),revd=M.filter(m=>m.st==="reviewed"),fixed=M.filter(m=>m.st==="fixed"),rep=M.filter(m=>m.repeat);
  const fixRate=M.length?Math.round(fixed.length/M.length*100):null;
  const byTopic={};act.forEach(m=>{(byTopic[m.q.topic]=byTopic[m.q.topic]||{n:0,cat:m.q.cat}).n++});
  const hot=Object.entries(byTopic).sort((a,b)=>b[1].n-a[1].n).slice(0,5),hmax=hot.length?hot[0][1].n:1;
  const areas=[...new Set(M.map(m=>m.q.cat))];if(V.area!=="all"&&!areas.includes(V.area))V.area="all";
  const nStud=STU.all().length;
- $("app").innerHTML=`<h1>Mistakes tracker</h1><p class="sub">Every question you've got wrong in the ${nStud} topic${nStud===1?"":"s"} you've studied, from practice, lesson quizzes and cases. A mistake is <b>active</b> until you answer it right, then it's <b>fixed</b>.</p>
- <div class="kpis"><div class="kpi"><b style="color:var(--red)">${act.length}</b><span>active mistakes</span></div><div class="kpi"><b style="color:var(--teal)">${fixed.length}</b><span>fixed since</span></div><div class="kpi"><b style="color:var(--amber)">${rep.length}</b><span>repeat mistakes (missed 2+ times, still wrong)</span></div><div class="kpi"><b>${fixRate===null?"–":fixRate+"%"}</b><span>of mistakes fixed</span></div></div>
- ${act.length?`<div class="row" style="margin-bottom:12px"><a class="btn" href="../akt/?retry=mistakes">Retry ${act.length>20?"20 of my":"my"} ${act.length} active mistake${act.length===1?"":"s"}</a><a class="btn ghost" href="../retention/">Retention →</a></div>`:`<div class="row" style="margin-bottom:12px"><a class="btn ghost" href="../akt/">AKT practice</a><a class="btn ghost" href="../retention/">Retention →</a></div>`}
- ${hot.length?`<div class="card"><h2>Where your active mistakes are</h2><div class="hot">${hot.map(([t,v])=>`<button data-tp="${esc(t)}"><span><b>${esc(t)}</b><div class="bar"><i style="width:${v.n/hmax*100}%"></i></div></span><span class="note">${v.n} active · <a href="../akt/?retry=mistakes&topic=${encodeURIComponent(t)}" onclick="event.stopPropagation()">retry</a></span></button>`).join("")}</div></div>`:""}
+ $("app").innerHTML=`<h1>Mistakes tracker</h1><p class="sub">Every question you've got wrong, or said you guessed, in the ${nStud} topic${nStud===1?"":"s"} you've studied: from Daily Practice, lesson quizzes, cases, Quick-fire, mocks and the Study room. <b>Active</b> mistakes wait in Daily Review. Read why and answer right there and one becomes <b>Reviewed</b>, back in Daily Practice. Right again there and it's <b>Fixed</b>. Wrong again at any point and it goes back to Active as a <b>repeat</b>.</p>
+ <div class="kpis"><div class="kpi"><b style="color:var(--red)">${act.length}</b><span>active mistakes</span></div><div class="kpi"><b style="color:var(--acc)">${revd.length}</b><span>reviewed, back in Daily Practice</span></div><div class="kpi"><b style="color:var(--teal)">${fixed.length}</b><span>fixed${fixRate===null?"":` · ${fixRate}% of all`}</span></div><div class="kpi"><b style="color:var(--amber)">${rep.length}</b><span>repeat mistakes (active, missed 2+ times or wrong after review)</span></div></div>
+ ${act.length?`<div class="row" style="margin-bottom:12px"><a class="btn" href="../akt/?review">Daily Review (${act.length} active, up to ${RTG_REVIEW.CAP} a day)</a><a class="btn ghost" href="../retention/">Retention →</a></div>`:`<div class="row" style="margin-bottom:12px"><a class="btn ghost" href="../akt/">AKT practice</a><a class="btn ghost" href="../retention/">Retention →</a></div>`}
+ ${hot.length?`<div class="card"><h2>Where your active mistakes are</h2><div class="hot">${hot.map(([t,v])=>`<button data-tp="${esc(t)}"><span><b>${esc(t)}</b><div class="bar"><i style="width:${v.n/hmax*100}%"></i></div></span><span class="note">${v.n} active · <a href="../akt/?review&topic=${encodeURIComponent(t)}" onclick="event.stopPropagation()">review</a></span></button>`).join("")}</div></div>`:""}
  ${!M.length?`<div class="card empty">${nStud?"No mistakes yet in the topics you've studied. Keep practising: wrong answers will appear here so you can fix them.":"Nothing here yet. Mistakes are tracked only for topics you've studied: finish an interactive lesson, or mark it studied, then practise."}</div>`:
  `<div class="tools"><div class="chips" role="group" aria-label="Area">${[["all","All",M.length,""],...areas.map(a=>[a,AREA[a]||a,M.filter(m=>m.q.cat===a).length,COL[a]||"#888"])].map(([v,l,n,c])=>`<button class="chip" data-a="${v}" aria-pressed="${V.area===v}">${c?`<i style="background:${c}"></i>`:""}${esc(l)} <span>${n}</span></button>`).join("")}</div>
-  <div class="r2"><input id="q" type="search" placeholder="Search questions or topics" aria-label="Search mistakes"><select id="st" aria-label="Show"><option value="active">Active</option><option value="repeat">Repeat mistakes</option><option value="fixed">Fixed</option><option value="all">All mistakes</option></select>
+  <div class="r2"><input id="q" type="search" placeholder="Search questions or topics" aria-label="Search mistakes"><select id="st" aria-label="Show"><option value="active">Active</option><option value="repeat">Repeat</option><option value="reviewed">Reviewed</option><option value="fixed">Fixed</option><option value="all">All mistakes</option></select>
   <select id="so" aria-label="Sort"><option value="recent">Most recent</option><option value="missed">Most missed</option><option value="topic">By topic</option></select></div><div id="tpf"></div></div><div id="ml"></div>`}`;
  if(!M.length)return;
  $("st").value=V.status;$("so").value=V.sort;
  const tpf=()=>{$("tpf").innerHTML=V.topic?`<div class="row" style="margin-top:8px"><span class="note">Topic: <b>${esc(V.topic)}</b></span><button class="chip" id="tpx">Clear ×</button></div>`:"";if($("tpx"))$("tpx").onclick=()=>{V.topic="";tpf();shown=12;draw()}};
  function draw(){const q=V.q.trim().toLowerCase();
   let X=M.filter(m=>(V.area==="all"||m.q.cat===V.area)&&(!V.topic||m.q.topic===V.topic)&&(!q||(m.q.s+" "+m.q.topic).toLowerCase().includes(q))&&
-   (V.status==="all"||(V.status==="active"&&m.active)||(V.status==="fixed"&&!m.active)||(V.status==="repeat"&&m.repeat&&m.active)));
+   (V.status==="all"||(V.status==="active"&&m.active)||(V.status==="reviewed"&&m.st==="reviewed")||(V.status==="fixed"&&m.st==="fixed")||(V.status==="repeat"&&m.repeat)));
   X.sort(V.sort==="missed"?(a,b)=>b.w-a.w||b.lastWrong-a.lastWrong:V.sort==="topic"?(a,b)=>a.q.topic.localeCompare(b.q.topic)||b.lastWrong-a.lastWrong:(a,b)=>b.lastWrong-a.lastWrong);
   const vis=X.slice(0,shown);
-  $("ml").innerHTML=!X.length?`<div class="card empty">${V.status==="active"&&!V.q&&!V.topic&&V.area==="all"?"No active mistakes: everything you've got wrong has since been answered correctly.":"No mistakes match."}</div>`:
+  $("ml").innerHTML=!X.length?`<div class="card empty">${V.status==="active"&&!V.q&&!V.topic&&V.area==="all"?"No active mistakes: nothing waiting in Daily Review.":"No mistakes match."}</div>`:
    `<div class="list">${vis.map(m=>`<div class="mi"><i style="background:${COL[m.q.cat]||"#888"}"></i><details><summary><div class="st">${m.q.s}</div>
-   <div class="meta"><span class="pill ${m.active?"act":"fix"}">${m.active?"Active":"Fixed"}</span>${m.repeat?`<span class="pill rep">Missed ${m.w}×</span>`:""}<span>${esc(m.q.topic)}${m.q.isCase?" · case":""}</span><span>last wrong ${day(m.lastWrong)}</span></div></summary>
+   <div class="meta"><span class="pill ${m.active?"act":m.st==="reviewed"?"rev":"fix"}">${m.active?"Active":m.st==="reviewed"?"Reviewed":"Fixed"}</span>${m.repeat?`<span class="pill rep">Repeat${m.w>1?` · missed ${m.w}×`:""}</span>`:""}${m.g&&!m.w?`<span class="pill rep">Guessed</span>`:""}<span>${esc(m.q.topic)}${m.q.isCase?" · case":""}</span><span>${m.w?"last wrong":"guessed"} ${day(m.lastWrong)}</span></div></summary>
    <ol class="opts">${(m.q.o||[]).map((o,k)=>`<li class="${k===m.q.a?"r":""}">${L[k]}. ${o}${k===m.q.a?" ✓":""}</li>`).join("")}</ol><div class="ex">${m.q.e||""}</div>
-   <div class="row" style="margin-top:10px">${m.q.link?`<a class="btn ghost" href="${esc(m.q.link)}">${m.q.isCase?"Open the case":"Open the lesson"}</a>`:""}<a class="btn ghost" href="../akt/?retry=mistakes&topic=${encodeURIComponent(m.q.topic)}">Retry this topic's mistakes</a></div></details></div>`).join("")}</div>
+   <div class="row" style="margin-top:10px">${m.q.link?`<a class="btn ghost" href="${esc(m.q.link)}">${m.q.isCase?"Open the case":"Open the lesson"}</a>`:""}${m.active?`<a class="btn ghost" href="../akt/?review&topic=${encodeURIComponent(m.q.topic)}">Review this topic's mistakes</a>`:""}</div></details></div>`).join("")}</div>
    <div class="more"><span class="note">Showing ${vis.length} of ${X.length}</span>${X.length>shown?`<button class="btn ghost" id="mo">Show ${Math.min(12,X.length-shown)} more</button>`:""}</div>`;
   if($("mo"))$("mo").onclick=()=>{shown+=12;draw()}}
  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{V.area=b.dataset.a;document.querySelectorAll("[data-a]").forEach(x=>x.setAttribute("aria-pressed",x===b));shown=12;save();draw()});

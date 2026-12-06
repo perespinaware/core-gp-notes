@@ -81,6 +81,7 @@ table.pace th{font-size:13px;color:var(--mut)}
 <script src="../steps/data.js"></script>
 <script src="../steps/explain.js"></script>
 <script src="/studied.js"></script>
+<script src="/review.js"></script>
 <script src="../akt/qload.js"></script>
 <script>
 {
@@ -106,7 +107,7 @@ const dkey=(t=new Date())=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2
 const wkey=(t=new Date())=>{const x=new Date(t);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x)};
 function G(d){d.group=d.group||{};const g=d.group;g.days=g.days||{};g.plans=g.plans||{};g.debriefs=g.debriefs||{};g.teach=g.teach||[];g.calls=g.calls||{};return g}
 function markDay(field,val){const d=load(),g=G(d),k=dkey();g.days[k]={...(g.days[k]||{}),[field]:val===undefined?Date.now():val};save(d)}
-function record(q,ok){const d=load(),c=d.q[q.id]||{box:0,due:0,n:0,ok:0};c.n++;if(ok){c.ok++;c.box=Math.min(6,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+10*60000}d.q[q.id]=c;d.log.push({t:Date.now(),theme:q.topic,ok,id:q.id});save(d)}
+function record(q,ok,x){const d=load(),c=d.q[q.id]||{box:0,due:0,n:0,ok:0};c.n++;if(ok){c.ok++;c.box=Math.min(6,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+10*60000}d.q[q.id]=c;d.log.push(Object.assign({t:Date.now(),theme:q.topic,ok,id:q.id,src:"room"},x||{}));save(d)}
 
 /* ---------- questions ---------- */
 let QB=null,POOL=[];
@@ -122,8 +123,8 @@ function pickQuestions(n,filter){const d=load(),now=Date.now(),ts=topicStats(),w
  const fresh=shuffle(pool.filter(q=>!d.q[q.id])).sort((a,b)=>w(a)-w(b));
  const later=shuffle(pool.filter(q=>d.q[q.id]&&d.q[q.id].due>now));
  return [...new Set([...due,...fresh,...later])].slice(0,n)}
-function activeMistakes(){const d=load(),last={},wrongN={};(d.log||[]).forEach(x=>{if(!x.id)return;last[x.id]=x.ok;if(!x.ok)wrongN[x.id]=(wrongN[x.id]||0)+1});
- return POOL.filter(q=>last[q.id]===false).sort((a,b)=>(wrongN[b.id]||0)-(wrongN[a.id]||0))}
+function activeMistakes(){/* the same Active list as Daily Review and the Mistakes tracker (review.js), oldest first */
+ const S=window.RTG_REVIEW?RTG_REVIEW.states(load().log):{};return POOL.filter(q=>S[q.id]&&S[q.id].st==="active").sort((a,b)=>S[a.id].t-S[b.id].t)}
 
 /* ---------- scripted pals ---------- */
 function palPick(p,q){const n=q.o.length,r=hash(p+"|"+q.id);if(r<ACC[p][domainOf(q)])return q.a;const wrong=[...Array(n).keys()].filter(i=>i!==q.a);
@@ -200,7 +201,7 @@ async function discuss(stage,qs,{label,onDone,intro}){let i=0,score=0,res=[];
  const next=()=>{if(i>=qs.length){onDone(score,qs.length,res);return}const q=qs[i];
   stage.innerHTML=`${intro&&i===0?intro:""}<div class="bar"><span class="note">Question ${i+1} of ${qs.length}</span>${progress()}</div>`+qCard(q,i,qs.length,label);
   const box=$("c"+i),optBtns=stage.querySelectorAll(`#q${i} .opt`);
-  optBtns.forEach(b=>b.onclick=async()=>{const k=+b.dataset.k,ok=k===q.a;optBtns.forEach(x=>x.disabled=true);record(q,ok);res[i]=ok;if(ok)score++;
+  optBtns.forEach(b=>b.onclick=async()=>{const k=+b.dataset.k,ok=k===q.a;optBtns.forEach(x=>x.disabled=true);record(q,ok,{a:k});res[i]=ok;if(ok)score++;
    const tp=palPick("tare",q),ep=palPick("ebimo",q);
    optBtns.forEach(x=>{const kk=+x.dataset.k;if(kk===q.a)x.classList.add("right");else if(kk===k)x.classList.add("wrong");const w=x.querySelector(".who-picked");w.innerHTML=(kk===k?`<i style="background:var(--you)">Y</i>`:"")+(kk===tp?`<i style="background:var(--tare)">T</i>`:"")+(kk===ep?`<i style="background:var(--ebimo)">E</i>`:"")});
    msg(box,"me",`<b>${L[k]}</b>${ok?" ✓":" ✗"}`);
@@ -253,7 +254,7 @@ async function debrief(){const stage=shell("Weekly debrief","Dr Pere-ere reviews
 async function clinic(){const stage=shell("Mistake clinic","Dr Pere-ere guides you to the answer with questions, then you answer again");
  const ms=activeMistakes().slice(0,2);
  if(!ms.length){stage.innerHTML=`<div class="card"><p>No active mistakes in your studied topics: nothing to fix. 🎉</p><p class="note">Try a teach-back instead.</p><div class="row"><button class="btn" id="alt">Teach-back</button><button class="btn ghost" id="hm2">Study room</button></div></div>`;$("alt").onclick=teach;$("hm2").onclick=home;return}
- let i=0;const step=()=>{if(i>=ms.length){markDay("act","clinic");markDay("actDone");stage.innerHTML=`<div class="card"><h2>Clinic done</h2><p>Both questions are back in your review schedule. Fixed mistakes move to "fixed" in your Mistakes tracker.</p><div class="row"><a class="btn ghost" href="../mistakes/">Mistakes tracker</a><button class="btn" id="hm2">Study room</button></div></div>`;$("hm2").onclick=home;return}
+ let i=0;const step=()=>{if(i>=ms.length){markDay("act","clinic");markDay("actDone");stage.innerHTML=`<div class="card"><h2>Clinic done</h2><p>Answered right here, a mistake moves to <b>Reviewed</b> and comes back in Daily Practice. Wrong again, it stays in Daily Review.</p><div class="row"><a class="btn ghost" href="../mistakes/">Mistakes tracker</a><button class="btn" id="hm2">Study room</button></div></div>`;$("hm2").onclick=home;return}
   const q=ms[i];stage.innerHTML=`<div class="bar"><span class="note">Mistake ${i+1} of ${ms.length}</span></div><div class="q"><span class="k">You got this wrong before · ${esc(q.topic)}</span><div class="stem">${q.s}</div><div class="opts" id="ops" style="display:none">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`).join("")}</div></div><div class="chat" id="box" style="margin-top:10px"></div><div id="nn"></div>`;
   const box=$("box");let hist="";const ctx=`Mistake clinic. Peres previously got this question wrong.\n${qText(q)}\nThe options are hidden from Peres for now.`;
   msg(box,"ebimo",pickLine(["I think I got this one wrong too. Let's work it out.","This one caught me out as well.","Oh, I remember struggling with this."],q.id));
@@ -261,7 +262,7 @@ async function clinic(){const stage=shell("Mistake clinic","Dr Pere-ere guides y
    const rb=replyBox(box,{max:3,placeholder:"Think aloud: your reply…",onSend:async(v,n)=>{hist+=`\nPeres: ${v}`;const r=await drSay(box,`${ctx}\nConversation so far:\n${hist}\nTask: respond in at most 60 words. Do NOT reveal the answer letter. Build on what Peres said; correct any misconception; ${n>=2?"then tell him he's ready to answer.":"ask one more guiding question, or tell him he's ready to answer if he clearly has the principle."}`);if(r)hist+=`\nDr Pere-ere: ${r}`}});
    $("nn").innerHTML=`<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="ready">I'm ready to answer</button></div>`;
    $("ready").onclick=()=>{if(rb&&rb.isConnected)rb.remove();$("ready").remove();$("ops").style.display="flex";$("ops").scrollIntoView({behavior:"smooth",block:"center"});
-    stage.querySelectorAll("#ops .opt").forEach(b=>b.onclick=async()=>{const k=+b.dataset.k,ok=k===q.a;stage.querySelectorAll("#ops .opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add("right");else if(+x.dataset.k===k)x.classList.add("wrong")});record(q,ok);
+    stage.querySelectorAll("#ops .opt").forEach(b=>b.onclick=async()=>{const k=+b.dataset.k,ok=k===q.a;stage.querySelectorAll("#ops .opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add("right");else if(+x.dataset.k===k)x.classList.add("wrong")});record(q,ok,{a:k,rv:1});
      msg(box,"me",`<b>${L[k]}</b>${ok?" ✓":" ✗"}`);await drSay(box,`${ctx}\nConversation so far:\n${hist}\nPeres has now answered ${L[k]}, which is ${ok?"correct":"wrong"}.\nTask: in at most 60 words, ${ok?"confirm, and give the one-line takeaway to remember.":"explain the answer clearly and give the one-line takeaway."}`,esc(q.e||""));
      msg(box,"ebimo",ok?"That makes sense now. Thank you!":"Tricky one. I'll add it to my list too.");
      $("nn").innerHTML=`<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="nx">${i===ms.length-1?"Finish":"Next mistake →"}</button></div>`;$("nx").onclick=()=>{i++;step()}})}})()};
@@ -326,7 +327,7 @@ function mock(){const stage=shell("Mini mock","10 questions · 10 minutes · 80/
  let qs=[...by.clin.slice(0,8),...by.ebp.slice(0,1),...by.org.slice(0,1)];const short=10-qs.length;if(short>0)qs=qs.concat([...by.clin.slice(8),...by.ebp.slice(1),...by.org.slice(1)].slice(0,short));qs=shuffle(qs);
  if(!qs.length){stage.innerHTML=`<div class="card warn">No questions available yet from your studied topics.</div>`;return}
  const ans=[];let i=0;const end=Date.now()+qs.length*60000;let tm=null;
- const finish=async()=>{clearInterval(tm);qs.forEach((q,k)=>record(q,ans[k]===q.a));const you=qs.filter((q,k)=>ans[k]===q.a).length,tare=qs.filter(q=>palPick("tare",q)===q.a).length,eb=qs.filter(q=>palPick("ebimo",q)===q.a).length;
+ const finish=async()=>{clearInterval(tm);qs.forEach((q,k)=>record(q,ans[k]===q.a,ans[k]===undefined?{}:{a:ans[k]}));const you=qs.filter((q,k)=>ans[k]===q.a).length,tare=qs.filter(q=>palPick("tare",q)===q.a).length,eb=qs.filter(q=>palPick("ebimo",q)===q.a).length;
   const dom={clin:[0,0],ebp:[0,0],org:[0,0]};qs.forEach((q,k)=>{const x=dom[domainOf(q)];x[1]++;if(ans[k]===q.a)x[0]++});markDay("act","mock");markDay("actDone");
   stage.innerHTML=`<div class="card"><h2>Mini mock results</h2><table class="pace"><thead><tr><th></th><th>Score</th></tr></thead><tbody><tr><td><b>You</b></td><td><b>${you}/${qs.length}</b></td></tr><tr><td>Tare</td><td>${tare}/${qs.length}</td></tr><tr><td>Ebimo</td><td>${eb}/${qs.length}</td></tr></tbody></table>
    <p class="note">Your score by domain: clinical ${dom.clin[0]}/${dom.clin[1]} · evidence-based practice ${dom.ebp[0]}/${dom.ebp[1]} · organisation ${dom.org[0]}/${dom.org[1]}</p><div class="chat" id="box"></div>

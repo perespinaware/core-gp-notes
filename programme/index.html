@@ -131,7 +131,7 @@ function meas(n){const i=info(n),w=W(n),old=w.m||[],a=wkStart(n).getTime(),b=a+7
  // 4 Retention: questions first met this week, answered again at least 7 days later
  const first={};practice.log.forEach(x=>{if(first[x.id]===undefined)first[x.id]=x.t});
  const R=practice.log.filter(x=>first[x.id]>=a&&first[x.id]<b&&x.t-first[x.id]>=RET_GAP),rc=R.filter(x=>x.ok).length,ra=R.length?rc/R.length:0;
- out.push({v:R.length>=10&&ra>=.8?"Yes":R.length>=5&&ra>=.6?"Partial":"",why:R.length?`${R.length} re-answered 7+ days later, ${pct(ra)} right`:(Date.now()<b+RET_GAP?"Checked from "+fmt(new Date(b+RET_GAP))+" onwards, in Daily review":"No re-answers yet: do Daily review")});
+ out.push({v:R.length>=10&&ra>=.8?"Yes":R.length>=5&&ra>=.6?"Partial":"",why:R.length?`${R.length} re-answered 7+ days later, ${pct(ra)} right`:(Date.now()<b+RET_GAP?"Checked from "+fmt(new Date(b+RET_GAP))+" onwards, in Daily Practice":"No re-answers yet: do Daily review")});
  out.forEach((o,k)=>{if(!o.v&&old[k]&&!(k===0?i.must.some((x,j)=>tk["m"+j]):k===1?U.length:k===2?q.q:R.length)){o.v=old[k];o.why="Entered by you before measures became automatic"}});
  return out}
 const mastery=n=>meas(n).reduce((s,o)=>s+mscore(o.v),0)/4;
@@ -197,7 +197,7 @@ function weekView(n){const i=info(n),w=W(n),q=qs(n),cw=curWeek();
   <div class="timer" id="timer"></div>
   <h3>The four mastery measures</h3>
   ${meas(n).map((o,k)=>`<div class="meas"><span>${MEAS[k]}</span><span class="tag ${o.v==="Yes"?"done":o.v==="Partial"?"prog":""}">${o.v||"Not yet"}</span><div class="note">${esc(o.why)}</div></div>`).join("")}
-  <p class="note">These fill in automatically. Tick the lists to show coverage. Do cases or turn on recall first for understanding. Answer questions for application. Daily review brings questions back after a week for retention.</p>
+  <p class="note">These fill in automatically. Tick the lists to show coverage. Do cases or turn on recall first for understanding. Answer questions for application. Daily Practice brings questions back after a week for retention.</p>
   ${(()=>{if(typeof scaWeek!=="function")return "";const ws=new Date(new Date(S.start+"T00:00:00").getTime()+(n-1)*7*DAY+3*DAY),x=scaWeek(ws),G=SCA_GROUPS[x.group],cl=x.phase==="clinic",no=SCA_CYCLE.order.indexOf(x.group)+1;
    return `<h3>SCA (2 clinic weeks, then a live week)</h3><div class="meas"><span>${cl?`Clinic ${no}: ${esc(G.name)}`:`Live week: 3 random cases from clinics ${SCA_CYCLE.order.indexOf(x.pair[0])+1} and ${no}${x.practiced.length?", and earlier clinics":""}`}</span><div class="note">${cl?"Work through the taught cases and model consultations, one a day.":"Three 12-minute live cases with examiner feedback."} <a href="../sca/">Open the SCA clinic</a></div></div>`})()}
   <p class="note">Not sure which guide a topic belongs to? The <a href="../exam-map/">Exam map</a> sorts every topic into clinical, statistics and admin.</p>

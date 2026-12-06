@@ -168,7 +168,7 @@ function listCases(){
  $("css").onchange=e=>{V.status=e.target.value;shown=PAGE;save();draw()};
  $("cso").onchange=e=>{V.sort=e.target.value;shown=PAGE;save();draw()};
  draw()}
-function record(qid,ok){try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},c=D.q[qid]||{box:0,due:0,n:0,ok:0};c.n++;if(ok){c.ok++;c.box=Math.min(6,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+6e5}D.q[qid]=c;D.log.push({t:Date.now(),theme:C.topic,ok,id:qid});localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function record(qid,ok,k){try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},c=D.q[qid]||{box:0,due:0,n:0,ok:0};c.n++;if(ok){c.ok++;c.box=Math.min(6,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+6e5}D.q[qid]=c;D.log.push({t:Date.now(),theme:C.topic,ok,id:qid,a:k,src:"case"});localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 function saveCase(score){try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}};D.cases=D.cases||{};D.cases[id]={score,date:Date.now()};localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 function run(){window.onhashchange=()=>location.reload();document.title=C.title+" · AKT case";
  const STU=window.RTG_STUDIED;if(STU&&!STU.is(C.topic)&&!run.ok){$("app").innerHTML=`<h1>${esc(C.title)}</h1><div class="card" style="border-left:5px solid var(--amber)"><p style="margin-top:0">This case is on <b>${esc(C.topic)}</b>, which you haven't studied yet. Cases unlock once you've finished the lesson or marked it studied.</p>
@@ -197,7 +197,7 @@ function run(){window.onhashchange=()=>location.reload();document.title=C.title+
   if(hidden){$("rv").onclick=()=>decide(true);document.onkeydown=e=>{if(e.target.tagName==="INPUT"){if(e.key==="Enter")decide(true);return}if(e.key===" "||e.key==="Enter"){e.preventDefault();decide(true)}};return}
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
   document.onkeydown=e=>{let n="ABCDE".indexOf(e.key.toUpperCase());if(n<0&&/^[1-5]$/.test(e.key))n=+e.key-1;if(n>=0&&n<q.o.length&&S.res[S.step]===undefined)answer(n);else if(e.key==="Enter"&&$("nx")){e.preventDefault();$("nx").click()}}}
- function answer(k){const q=C.steps[S.step];if(S.res[S.step]!==undefined)return;const ok=k===q.a;S.res[S.step]=ok;record(`case-${id}#${S.step}`,ok);
+ function answer(k){const q=C.steps[S.step];if(S.res[S.step]!==undefined)return;const ok=k===q.a;S.res[S.step]=ok;record(`case-${id}#${S.step}`,ok,k);
   document.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("right");else if(i===k)b.classList.add("wrong")});
   const cons=!ok&&q.bad&&q.bad[k]?`<div class="cons"><div class="when">WHAT HAPPENED NEXT</div>${esc(q.bad[k])}</div><p class="note">Let's rewind: the case carries on as if you'd chosen ${L[q.a]}.</p>`:"";
   $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Correct.":"Not quite: the answer is "+L[q.a]+"."}</b>${esc(q.e)}${ok&&q.good?`<p style="margin:8px 0 0"><i>${esc(q.good)}</i></p>`:""}</div>${cons}
@@ -208,7 +208,7 @@ function run(){window.onhashchange=()=>location.reload();document.title=C.title+
  function debrief(){document.onkeydown=null;const right=S.res.filter(Boolean).length,keys=C.gather.items.filter(i=>i[2]),got=S.found.filter(i=>i[2]).length;saveCase(Math.round(right/N*100));
   $("app").innerHTML=head+bar()+`<div class="card"><h2>Debrief</h2><div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end"><div><div class="big" style="color:${right===N?"var(--teal)":right>=N/2?"var(--amber)":"var(--red)"}">${right}/${N}</div><div class="note">decisions right</div></div><div><b style="font-size:24px">${got}/${keys.length}</b><div class="note">key clues gathered</div></div></div>
   <h2 style="margin-top:16px">Take into the exam</h2><ul>${C.take.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
-  <p class="note">These ${N} decisions are now in your spaced review, so they'll come back in Daily review.</p>
+  <p class="note">These ${N} decisions are now in your spaced review, so they'll come back in Daily Practice. Any you got wrong go to Daily Review first.</p>
   <div class="row"><span class="row" style="margin:0"><button class="btn ghost" onclick="location.reload()">Try again</button>${C.lesson?`<a class="btn ghost" href="${esc(C.lesson)}">Open the lesson</a>`:""}</span>${todayNext()}</div></div>`}
  intro()}
 function todayNext(){try{const p=loadV().caseDay;if(!(p&&p.date===dk()&&p.ids.includes(id)))return `<a class="btn" href="./">Back to AKT practice</a>`;

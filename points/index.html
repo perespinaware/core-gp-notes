@@ -38,7 +38,7 @@
 <header class="band cat" style="--c:#6b4fb3"><div class="in">
 <a class="back" href="../">← Home</a>
 <h1>Learning points</h1>
-<p class="lead">Your private learning points bank, 10 a day. Tap <b>I knew this</b> and a point joins your Sure pool, which daily review sessions 5 and 6 test you on. Miss its question there and it comes back here as Not sure.</p>
+<p class="lead">Your private learning points bank, 10 a day. Tap <b>I knew this</b> and a point joins your Sure pool, which Daily Practice tests you on (10 from each source a day). Miss its question there and it comes back here as Not sure, and its question goes to Daily Review.</p>
 </div></header>
 <main><div class="in" id="app"></div></main>
 <script>
@@ -75,7 +75,7 @@ function home(){document.onkeydown=null;const d=load(),P=d.pts,n=Object.keys(P).
  if(!n){$("app").innerHTML=imp+`<p class="note">Private, like My bank: kept in this browser and your private sync, never on the public site.</p>`;wire();return}
  const p=plan(),left=p.ids.length-(p.done||0),ids=Object.keys(P),sure=ids.filter(id=>d.p[id]&&d.p[id].sure).length,unsure=ids.filter(id=>d.p[id]&&!d.p[id].sure).length,fresh=ids.length-sure-unsure,miss=ids.filter(id=>d.p[id]&&!d.p[id].sure&&d.p[id].miss).length;
  const nA=Object.values(P).filter(x=>x.bank==="A").length;
- $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${n}</b><span>learning points (A ${nA} · B ${n-nA})</span></div><button class="kpi kb" data-list="sure"><b style="color:var(--ok)">${sure}</b><span>Sure: tested in review sessions 5 and 6 · <u>see list</u></span></button><button class="kpi kb" data-list="unsure"><b style="color:var(--bad)">${unsure}</b><span>Not sure${miss?` (${miss} missed in review)`:""} · <u>see list</u></span></button><div class="kpi"><b>${fresh}</b><span>not reviewed yet</span></div></div>
+ $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${n}</b><span>learning points (A ${nA} · B ${n-nA})</span></div><button class="kpi kb" data-list="sure"><b style="color:var(--ok)">${sure}</b><span>Sure: tested in Daily Practice · <u>see list</u></span></button><button class="kpi kb" data-list="unsure"><b style="color:var(--bad)">${unsure}</b><span>Not sure${miss?` (${miss} missed in review)`:""} · <u>see list</u></span></button><div class="kpi"><b>${fresh}</b><span>not reviewed yet</span></div></div>
  <div class="card"><h2>Today's 10</h2>${left>0?`<p style="margin-top:0">${p.done?`${p.done} done, ${left} to go.`:"Due points first, then new ones from Source A and Source B in turn."} About 5 minutes.</p><button class="btn" id="go">${p.done?"Carry on":"Start today's 10"}</button>`:`<p style="margin-top:0">✓ Today's 10 are done. Tomorrow's set will be ready in the morning.</p><button class="btn ghost" id="more">10 more</button>`}</div>
  ${imp}${setsHtml}<p class="note">Private, like My bank: kept in this browser and your private sync, never on the public site.</p>`;
  document.querySelectorAll("[data-list]").forEach(b=>b.onclick=()=>listView(b.dataset.list,""));

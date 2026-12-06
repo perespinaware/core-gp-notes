@@ -1,5 +1,5 @@
 /* Road to GP · the daily routine: the same six items every day, in this order.
-   1 Study room · 2 Programme of the week (clinical area + the week's statistics and admin lessons, from streams.js) · 3 Review (30 questions) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT cases (2, from the week's programme) · 6 SCA (two clinic weeks, then a live week).
+   1 Study room · 2 Programme of the week (clinical area + the week's statistics and admin lessons, from streams.js) · 3 Daily Practice (60 questions) · 3a Daily Review (up to 15) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT cases (2, from the week's programme) · 6 SCA (two clinic weeks, then a live week).
    A minimum day (one tap, per date, saved in cgn-v1.dayMode so it syncs) keeps only items 2, 3 (first session) and 5; the rest show as optional.
    Nothing carries over: every day starts fresh. The 3-hour study target is shown separately, as time engaged on the site and the study timer.
    Ticks are worked out from progress the site already saves. */
@@ -33,9 +33,12 @@ function all(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},m=mode(k),out=[];
  const lessonToday=Object.values(v.studied||{}).some(s=>s.on&&s.via==="lesson"&&dk(s.t)===k);
  const pDone=tickToday||lessonToday;
  out.push({id:"prog",label:"Programme of the week",detail:(pDone?"Today's item done · ":"")+(wk?`Week ${cw} · Clinical: ${wk.f}${next&&!pDone?" ("+next.replace(/\s*★+$/,"")+")":""}${streamNext("stats","Statistics")}${streamNext("admin","Admin")}`:"This week's programme topic"),href:"/programme/",done:pDone});
- /* 3. Review: 30 questions in 6 sessions of 5 (4 from your guides, then My bank Source A and Source B). Minimum day: the first session */
- const dp=v.daily&&v.daily.date===k?v.daily:null,dl=dp?dp.done.filter(Boolean).length:0,tot=dp&&dp.v2?dp.done.length:6,need=m==="min"?1:tot;
- out.push({id:"review",label:m==="min"?"Review: one session":`Review: ${tot*5} questions`,detail:!studied?"Study a topic first to unlock questions":dl>=need?(dl>=tot?`All ${tot} sessions done`:"Today's session done"):`Session ${dl+1} of ${need} · 5 questions`,href:"/akt/",done:studied>0&&dl>=need,prog:[Math.min(dl,need),need]});
+ /* 3. Daily Practice: 60 questions in 6 sessions of 10 (cgn-v1.daily, built on the AKT practice page). Minimum day: the first session */
+ const dp=v.daily&&v.daily.date===k?v.daily:null,dl=dp?dp.done.filter(Boolean).length:0,tot=dp?dp.done.length:6,need=m==="min"?Math.min(1,tot):tot,sz=dp&&dp.v5?10:5;
+ out.push({id:"review",label:m==="min"?"Daily Practice: one session":`Daily Practice: ${dp&&dp.v5?dp.sessions.reduce((a,x)=>a+x.ids.length,0):60} questions`,detail:!studied?"Study a topic first to unlock questions":dl>=need?(dl>=tot?`All ${tot} sessions done`:"Today's session done"):`Session ${dl+1} of ${need} · ${sz} questions`,href:"/akt/",done:studied>0&&dl>=need,prog:[Math.min(dl,need),need]});
+ /* 3a. Daily Review: mistakes, guesses and Not sure points, at most 15 a day (cap worked out on the AKT practice page as cgn-v1.rvq) */
+ {const rd=new Set();(v.log||[]).forEach(x=>{if(x&&x.rv&&dk(x.t)===k)rd.add(x.id)});const rq=v.rvq&&v.rvq.date===k?v.rvq.cap:null,cap=rq===null?Math.max(rd.size,1):rq;
+  out.push({id:"dreview",label:`Daily Review${rq?": "+rq:""}`,detail:rq===0?"Nothing to review today":rd.size>=cap&&rq!==null?`${rd.size} reviewed today`:rq===null?"Your mistakes, read then retried, up to 15":`${rd.size} of ${cap} done`,href:"/akt/?review",done:rq===0||(rq!==null&&rd.size>=cap),prog:[Math.min(rd.size,cap),cap]})}
  /* 3b. Learning points (separate private bank in cgn-points): 10 a day */
  const lpb=get("cgn-points"),nlp=lpb&&lpb.pts?Object.keys(lpb.pts).length:0;
  if(!nlp)out.push({id:"lp",label:"Learning points: 10",detail:"Import your learning points file to start",href:"/points/",done:false});

@@ -123,6 +123,7 @@ kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bot
 <script src="cases.js"></script>
 <script src="calc.js"></script>
 <script src="/studied.js"></script>
+<script src="/review.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -172,7 +173,7 @@ Object.entries(window.CALC_GEN||{}).forEach(([k,g])=>{GEN[k]=g.f;GEN_T[k]=g.t});
 function r(n){return Math.floor(Math.random()*n)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 async function buildBank(){const live=[];(typeof CATS!=="undefined"?CATS:[]).forEach(c=>{if(c.id==="sca")return;c.lessons.forEach(l=>{if(l[2]&&!/^https?:/.test(l[2]))live.push({cat:c.id,name:l[0],file:l[2]})})});
- const got=await Promise.all(live.map(async t=>{try{const h=await (await fetch(`../${t.cat}/${t.file}`)).text();const m=h.match(/const QS=(\[[\s\S]*?\]);\s*\n/);if(!m)return null;const QS=JSON.parse(m[1]);const h1=(h.match(/<h1>([^<]+)<\/h1>/)||[])[1];
+ const got=await Promise.all(live.map(async t=>{try{const h=await (await fetch(`../${t.cat}/${t.file}`)).text();const m=h.match(/const QS=(\[[\s\S]*?\]);\s*\n/),ml=m?null:h.match(/window\.LESSON=(\{[\s\S]*?\});\s*\n/);if(!m&&!ml)return null;const QS=m?JSON.parse(m[1]):(JSON.parse(ml[1]).qs||[]);const h1=(h.match(/<h1>([^<]+)<\/h1>/)||[])[1];
   return {key:`${t.cat}/${t.file}`,name:h1?h1.replace(/&amp;/g,"&"):t.name,cat:t.cat,link:`../${t.cat}/${t.file}`,qs:QS.map((q,i)=>({id:`/${t.cat}/${t.file}#${i}`,s:q[0],o:q[1],a:q[2],e:q[3]}))}}catch(e){return null}}));
  TOPICS=got.filter(Boolean);
  const st={};const liveNames=new Set(TOPICS.map(t=>t.name));[...(typeof STATIC_BANK!=="undefined"?STATIC_BANK:[]),...(typeof DERM_BANK!=="undefined"?DERM_BANK:[])].filter(q=>!liveNames.has(q.topic)).forEach(q=>{(st[q.topic]=st[q.topic]||{key:"static/"+q.topic,name:q.topic,cat:q.cat,link:null,qs:[]}).qs.push({id:q.id,s:q.s,o:q.o,a:q.a,e:q.e})});
@@ -251,54 +252,145 @@ function mockPick(n,pool){const by={clin:[],ebp:[],org:[]};shuffle(pool.slice())
  const extra=[];if(short>0)DOMS.forEach(([k])=>{const rest=by[k].slice(take[k].length);while(short>0&&rest.length){extra.push(rest.shift());short--}});
  return {qs:shuffle([...take.clin,...take.ebp,...take.org,...extra]),want,got:{clin:take.clin.length,ebp:take.ebp.length,org:take.org.length},extra:extra.length,avail:{clin:by.clin.length,ebp:by.ebp.length,org:by.org.length}}}
 
-/* ---- Daily review: 30 questions a day in 6 sessions of 5. Sessions 1–4: guide questions from topics you've studied (never My bank).
-   Session 5: My bank Source A. Session 6: My bank Source B. If one source is short the other fills its session; with an empty My bank there are 4 sessions.
-   Saved in cgn-v1 so it carries across devices. ---- */
-const DSIZE=5,DGUIDE=4;
+/* ---- Daily Practice: 60 questions a day in 6 sessions of 10, for fast exposure to new questions.
+   19 guide questions (15 clinical, 2 evidence-based practice, 2 organisation and management), 1 calculation, 10 AKT case questions,
+   10 My bank Source A and 10 Source B (only learning points you've marked Sure), and 10 Reviewed questions (mistakes that passed Daily Review).
+   Within each source: questions you've never seen come first, then those due, then the rest. A short source is filled from unseen guide
+   questions, then calculations. Each session gets a share of every source. Active mistakes stay out: they belong to Daily Review.
+   Saved in cgn-v1.daily so it carries across devices. ---- */
+const NSESS=6,SSIZE=10,DP={guide:19,calc:1,cases:10,A:10,B:10,rev:10},DP_SPLIT={clin:15,ebp:2,org:2};
+const DP_LABEL={guide:"guide",calc:"calculation",cases:"case",A:"Source A",B:"Source B",rev:"Reviewed",fill:"guide"};
 const todayKey=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
-const guideQ=q=>q.gen?genOpen(q.gen):(!q.stars&&q.cat!=="mybank"&&studiedTopic(q.topic,q.cat));
-/* My bank sessions use only questions whose learning point you've marked Sure (cgn-points, id "lp-"+question id).
-   A wrong answer to a My bank question moves its learning point back to Not sure. */
+const isCase=q=>/^case-/.test(q.id);
+const guideQ=q=>q.gen?genOpen(q.gen):(!q.stars&&q.cat!=="mybank"&&!isCase(q)&&studiedTopic(q.topic,q.cat));
+/* My bank uses only questions whose learning point you've marked Sure (cgn-points, id "lp-"+question id).
+   A wrong answer to a My bank question moves its learning point back to Not sure, and so into Daily Review. */
 const PK="cgn-points",ptsLoad=()=>{try{const x=JSON.parse(localStorage.getItem(PK));return x&&x.pts?Object.assign({p:{},del:{},sets:{}},x):null}catch(e){return null}};
 const isSure=(P,q)=>!!(P&&P.pts["lp-"+q.id]&&P.p["lp-"+q.id]&&P.p["lp-"+q.id].sure);
-const bankPool=s=>{const P=ptsLoad();return BANK.filter(q=>!q.gen&&q.stars===s&&isSure(P,q))};
-const hasBank=s=>BANK.some(q=>!q.gen&&q.stars===s);
 function orderPool(pool,d,now,w){const due=pool.filter(q=>d.q[q.id]&&d.q[q.id].due<=now).sort((a,b)=>w(a)-w(b)),fresh=shuffle(pool.filter(q=>!d.q[q.id])).sort((a,b)=>w(a)-w(b)),later=pool.filter(q=>d.q[q.id]&&d.q[q.id].due>now).sort((a,b)=>d.q[a.id].due-d.q[b.id].due);return {due,fresh,later}}
-function pickSource(s){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
- const o=orderPool(bankPool(s),d,now,w);return [...o.due,...o.fresh,...o.later].slice(0,DSIZE).map(q=>q.id)}
-function dailyPlan(){const d=load();let p=d.daily;
- if(!p||p.date!==todayKey()||!p.v4){const g=pickDaily(DSIZE*DGUIDE,true).map(q=>q.id),S=[];for(let i=0;i<DGUIDE;i++)S.push({src:"guide",ids:g.slice(i*DSIZE,(i+1)*DSIZE)});
-  const keep=p&&p.date===todayKey()?p.done.slice(0,DGUIDE).filter(Boolean).length:0;
-  if(hasBank(5))S.push({src:"A",ids:[]});if(hasBank(3))S.push({src:"B",ids:[]});
-  p={date:todayKey(),v2:1,v3:1,v4:1,sessions:S,ids:g,done:S.map((x,i)=>i<Math.min(keep,DGUIDE))};d.daily=p;save(d)}return p}
-const sessLabel=(p,k)=>{const s=p.sessions[k];return s.src==="guide"?"guide questions":"My bank · Source "+s.src+" (Sure points)"};
 const byIdQ=id=>BANK.find(q=>q.id===id)||(/^gen-/.test(id)?TOPICS.find(t=>t.gen).qs.find(q=>q.id===id):null);
+const RV=window.RTG_REVIEW;
+/* in scope for review: a question that still exists, from a studied topic or My bank */
+const rvOK=id=>{const q=BANK.find(x=>x.id===id);return !!(q&&!q.gen&&(q.stars||studiedTopic(q.topic,q.cat)))};
+function buildPractice(){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
+ const R=RV?RV.states(d.log):{},hold=id=>R[id]&&(R[id].st==="active"||R[id].st==="reviewed"),P=ptsLoad();
+ const unseenFirst=a=>{const o=orderPool(a,d,now,w);return [...o.fresh,...o.due,...o.later]};
+ const real0=BANK.filter(q=>!q.gen&&!hold(q.id));
+ const G=real0.filter(q=>!q.stars&&q.cat!=="mybank"&&!isCase(q)&&studiedTopic(q.topic,q.cat)),by={clin:[],ebp:[],org:[]};G.forEach(q=>by[domainOf(q)].push(q));
+ const used=new Set(),take=(a,n)=>{const out=[];while(out.length<n&&a.length){const q=a.shift();if(!used.has(q.id)){used.add(q.id);out.push(q)}}return out};
+ const C=unseenFirst(by.clin),E=unseenFirst(by.ebp),O=unseenFirst(by.org);
+ const src={guide:[...take(C,DP_SPLIT.clin),...take(E,DP_SPLIT.ebp),...take(O,DP_SPLIT.org)]};
+ if(src.guide.length<DP.guide){/* a short domain is made up from the others, unseen first */const rest=unseenFirst([...C,...E,...O]);src.guide.push(...take(rest,DP.guide-src.guide.length))}
+ src.calc=calcOn()?[rndGen()].filter(Boolean):[];
+ src.cases=take(unseenFirst(real0.filter(q=>isCase(q)&&studiedTopic(q.topic,q.cat))),DP.cases);
+ src.A=take(unseenFirst(real0.filter(q=>q.stars===5&&isSure(P,q))),DP.A);
+ src.B=take(unseenFirst(real0.filter(q=>q.stars===3&&isSure(P,q))),DP.B);
+ const t0=new Date();t0.setHours(0,0,0,0);
+ src.rev=take(BANK.filter(q=>!q.gen&&R[q.id]&&R[q.id].st==="reviewed"&&rvOK(q.id)).sort((a,b)=>((R[a.id].rt>=t0)-(R[b.id].rt>=t0))||R[a.id].rt-R[b.id].rt),DP.rev);
+ /* fill: unseen guide questions, then calculations, then any guide question */
+ let short=Object.keys(DP).reduce((s,k)=>s+Math.max(0,DP[k]-src[k].length),0);src.fill=[];
+ if(short){const left=[...C,...E,...O].filter(q=>!used.has(q.id)),unseen=shuffle(left.filter(q=>!d.q[q.id]));src.fill.push(...take(unseen,short));short-=src.fill.length;
+  while(short>0&&calcOn()&&src.calc.length+src.fill.filter(q=>q.gen).length<6){const g=rndGen();if(!g)break;src.fill.push(g);short--}
+  if(short>0){src.fill.push(...take(unseenFirst(left),short))}}
+ /* deal: every source spread evenly across the sessions, then cut into sessions of 10 */
+ const items=[];Object.entries(src).forEach(([k,a])=>a.forEach((q,j)=>items.push({id:q.id,k,key:(j+.5)/a.length+Math.random()*1e-3})));
+ items.sort((a,b)=>a.key-b.key);const S=[];for(let i=0;i<items.length;i+=SSIZE){const part=shuffle(items.slice(i,i+SSIZE)),mix={};part.forEach(x=>mix[x.k]=(mix[x.k]||0)+1);S.push({ids:part.map(x=>x.id),src:part.map(x=>x.k),mix})}
+ return S.slice(0,NSESS)}
+function dailyPlan(){const d=load();let p=d.daily;
+ if(!p||p.date!==todayKey()||!p.v5){const S=buildPractice();p={date:todayKey(),v2:1,v5:1,size:SSIZE,sessions:S,done:S.map(()=>false)};d.daily=p;save(d)}return p}
+const sessLabel=(p,k)=>{const m=p.sessions[k].mix||{},o=["guide","fill","calc","cases","A","B","rev"],g=(m.guide||0)+(m.fill||0);
+ return [g?`${g} guide`:"",m.calc?`${m.calc} calculation`:"",m.cases?`${m.cases} case`:"",m.A?`${m.A} Source A`:"",m.B?`${m.B} Source B`:"",m.rev?`${m.rev} Reviewed`:""].filter(Boolean).join(" · ")};
 function dailyNext(){const p=dailyPlan();const k=p.done.indexOf(false);return k<0?null:k}
-function startDaily(k){const p=dailyPlan(),s=p.sessions[k];
- if(s.src!=="guide"){const ids=pickSource(s.src==="A"?5:3);if(!ids.length){markDaily(k);$("app").innerHTML=`<div class="card"><h2>No Sure points in Source ${s.src} yet</h2><p style="margin-top:0">This session only tests learning points you've marked <b>I knew this</b>. Review your <a href="../points/">learning points</a> first, and their questions will appear here. This session is counted as done for today.</p><button class="btn" id="bk">Back</button></div>`;$("bk").onclick=home;return}
-  s.ids=ids;const d=load();d.daily=p;save(d)}
- let qs=s.ids.map(byIdQ).filter(q=>q&&(s.src==="guide"?guideQ(q):true));
- if(!qs.length)qs=s.src==="guide"?pickDaily(DSIZE,true):[];if(!qs.length){markDaily(k);home();return}
- start(`Daily review · session ${k+1} of ${p.done.length} · ${sessLabel(p,k)}`,qs,{daily:k})}
+function startDaily(k){const p=dailyPlan(),s=p.sessions[k];let qs=s.ids.map(byIdQ).filter(Boolean);
+ if(!qs.length){markDaily(k);home();return}
+ start(`Daily Practice · session ${k+1} of ${p.done.length}`,qs,{daily:k,kind:"practice"})}
 function markDaily(k){const d=load();if(d.daily&&d.daily.date===todayKey()){d.daily.done[k]=true;save(d)}}
 
+/* ---- Daily Review: your mistakes, at most 15 a day, oldest first. Every item goes through the same steps:
+   1 the question and your previous answer · 2 a short explanation to read (the answer, why, the matching key point from the lesson,
+   your learning point) · 3 the question again with the options shuffled. Right: it graduates to Reviewed and comes back in Daily Practice.
+   Wrong: it stays in Daily Review. ---- */
+const LESSON_HTML={};
+const STOP=new Set("about above after again against also among and another any are because been before being below between both but can cannot could does doing down during each either else even every first from further have having here into its itself just least less more most much must need neither never next not now off once only other ought over own same should since some such than that the their them then there these they this those though through thus too under until upon very was were what when where whether which while who whom whose why will with within without would your you yours patient patients".split(" "));
+const words=s=>new Set(String(s).toLowerCase().replace(/<[^>]+>/g," ").match(/[a-z0-9]{4,}/g)?.filter(w=>!STOP.has(w))||[]);
+async function keyPoint(q){if(!q.link)return "";try{const url=q.link;LESSON_HTML[url]=LESSON_HTML[url]||fetch(url).then(r=>r.text());const h=await LESSON_HTML[url];
+ const doc=new DOMParser().parseFromString(h.replace(/<script[\s\S]*?<\/script>/gi,""),"text/html"),seen=new Set(),cand=[];
+ doc.querySelectorAll("#akey,.think,.wq,.qz,[data-case],table.ak").forEach(el=>el.remove());
+ doc.querySelectorAll("li,p,td,.pearl,.trap").forEach(el=>{if(el.querySelector("li,p"))return;const t=el.textContent.replace(/\s+/g," ").trim();if(t.length<30||t.length>280||seen.has(t)||/\?\s*$/.test(t)||/^(Q\d|Step \d|Answer)/.test(t))return;seen.add(t);cand.push(t)});
+ const target=words(q.o[q.a]+" "+q.o[q.a]+" "+q.e),stem=words(q.s),eW=words(q.e);let best="",bs=0;
+ cand.forEach(t=>{const W=words(t);let s=0;W.forEach(x=>{if(target.has(x))s+=2;else if(stem.has(x))s+=.5});s=s/Math.sqrt(Math.max(4,W.size));
+  const same=[...W].filter(x=>eW.has(x)).length;if(W.size&&same/W.size>.85)return;if(s>bs){bs=s;best=t}});
+ return bs>=1.2?best:""}catch(e){return ""}}
+const firstSentences=(s,n)=>{const m=String(s).match(/[^.!?]+[.!?]+(\s|$)/g);return m&&m.length>n?m.slice(0,n).join("").trim():String(s)};
+function reviewQueue(topic){if(!RV)return [];return RV.queue(id=>rvOK(id)&&(!topic||(BANK.find(x=>x.id===id)||{}).topic===topic),load().log)}
+function reviewToday(){const d=load(),done=RV?RV.doneToday(d.log):new Set(),q=reviewQueue().filter(x=>!done.has(x.id)),left=Math.max(0,RV.CAP-done.size);
+ try{d.rvq={date:todayKey(),cap:Math.min(RV.CAP,done.size+q.length)};save(d)}catch(e){}
+ return {done:done.size,left:Math.min(left,q.length),items:q.slice(0,left),waiting:q.length}}
+const WHY={wrong:"You got this wrong",relapse:"Wrong again after you'd reviewed it",guess:"You guessed this one",point:"A learning point you're not sure about"};
+const SRCN={practice:"Daily Practice",quick:"Quick-fire",mock:"a mock exam",drill:"a drill",lesson:"a lesson quiz",case:"a case",room:"the Study room"};
+let RVS=null;
+function startReview(topic){stopTimers();const T=reviewToday();let items=T.items;
+ if(topic){const q=reviewQueue(topic),done=RV.doneToday(load().log);items=q.filter(x=>!done.has(x.id)).slice(0,RV.CAP)}
+ if(!items.length){$("app").innerHTML=`<div class="card"><h2>${T.done&&!topic?"Daily Review done ✓":"Nothing to review"}</h2><p style="margin-top:0">${T.done&&!topic?`You've reviewed ${T.done} today, the daily limit is ${RV.CAP}.${T.waiting?` ${T.waiting} more wait for tomorrow, oldest first.`:""}`:"No active mistakes, guesses or Not sure learning points in your studied topics."}</p><button class="btn" id="bk">Back</button></div>`;$("bk").onclick=home;return}
+ RVS={items,i:0,res:[],topic};reviewStep(1)}
+async function reviewStep(stage){const it=RVS.items[RVS.i];if(!it){return reviewEnd()}const q=byIdQ(it.id);if(!q){RVS.i++;return reviewStep(1)}
+ const s=it.s||{},prev=s.a,ptxt=RV.pointText(q.id);
+ const head=`<div class="qbar"><span><b>Daily Review${RVS.topic?": "+esc(RVS.topic):""}</b> · ${RVS.i+1} of ${RVS.items.length}</span><span><a href="#" id="quit">Stop</a></span></div><div class="prog"><div style="width:${RVS.i/RVS.items.length*100}%"></div></div>`;
+ const tag=`<span class="tag" style="border-color:${COLORS[q.cat]||"var(--line)"}">${esc(q.topic)}</span>`;
+ document.onkeydown=null;
+ if(stage===1){
+  $("app").innerHTML=`${head}<div class="card"><div class="note" style="margin:0 0 8px;color:var(--red);font-weight:700">${WHY[it.why]}${s.lw&&it.why!=="point"?` · ${new Date(it.why==="guess"?s.gt:s.lw).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}${s.src&&SRCN[s.src]?` in ${SRCN[s.src]}`:""}`:""}${s.w>1?` · missed ${s.w}×`:""}</div>${tag}<div class="stem">${q.s}</div>
+  <div class="opts">${q.o.map((o,k)=>`<div class="opt${k===prev&&it.why!=="guess"?" wrong":""}" style="cursor:default"><span class="k">${L[k]}</span><span>${esc(o)}${k===prev&&it.why!=="guess"?" <b>· your answer</b>":""}</span></div>`).join("")}</div>
+  ${prev===undefined&&it.why!=="guess"&&it.why!=="point"?`<p class="note">Your answer wasn't recorded there.</p>`:""}
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="go">Show me why →</button></div></div>`;
+  $("go").onclick=()=>reviewStep(2)}
+ else if(stage===2){
+  $("app").innerHTML=`${head}<div class="card">${tag}<div class="fb no" style="margin-top:10px"><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+   <li><b>Answer ${L[q.a]}: ${esc(q.o[q.a])}</b></li><li>${esc(firstSentences(q.e,3))}</li><li id="kp" class="note">Finding the key point in your lesson…</li>
+   ${ptxt?`<li><b>Your learning point:</b> ${esc(ptxt)}</li>`:""}${q.link?`<li><a href="${esc(q.link)}" target="_blank" rel="noopener">Open the lesson</a></li>`:""}</ol></div>
+   <div class="row" style="justify-content:space-between;margin-top:12px"><span class="note" id="cd">Read it through first…</span><button class="btn" id="go" disabled>Try it again →</button></div></div>`;
+  $("quit").onclick=e=>{e.preventDefault();reviewEnd()};
+  keyPoint(q).then(t=>{const el=$("kp");if(!el)return;if(t){el.className="";el.innerHTML=`<b>From the guide:</b> ${esc(t)}`}else el.remove()});
+  let n=6;const tick=()=>{const b=$("go"),c=$("cd");if(!b)return;if(n<=0){b.disabled=false;c.textContent="";return}c.textContent=`Read it through first… ${n}`;n--;setTimeout(tick,1000)};tick();
+  $("go").onclick=()=>reviewStep(3);return}
+ else{const order=shuffle(q.o.map((_,k)=>k));
+  $("app").innerHTML=`${head}<div class="card">${tag}<div class="stem">${q.s}</div><div class="note">Options shuffled.</div>
+  <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${L[j]}</span><span>${esc(q.o[k])}</span></button>`).join("")}</div><div id="rf"></div></div>`;
+  const pickR=k=>{if(RVS.answered)return;RVS.answered=true;const ok=k===q.a;
+   document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v===q.a)b.classList.add("right");else if(v===k)b.classList.add("wrong")});
+   const d=load();d.log.push({t:Date.now(),id:q.id,ok,rv:1,a:k,tp:q.topic});if(ok){const c=d.q[q.id]||{box:0,due:0,n:0,ok:0};c.box=Math.max(c.box,1);c.due=Date.now()+DAY;d.q[q.id]=c}save(d);
+   if(ok&&it.why==="point")RV.markSure(q.id);
+   RVS.res.push({q,ok});
+   $("rf").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Right. It moves to Reviewed and comes back in Daily Practice.":"Not yet: the answer is "+esc(q.o[q.a])+". It stays in Daily Review."}</b></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="nx">${RVS.i===RVS.items.length-1?"Finish":"Next →"}</button></div>`;
+   $("nx").onclick=()=>{RVS.i++;RVS.answered=false;reviewStep(1)};document.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("nx").click()}}};
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickR(+b.dataset.k));
+  document.onkeydown=e=>{let j="ABCDE".indexOf(e.key.toUpperCase());if(j<0&&/^[1-5]$/.test(e.key))j=+e.key-1;if(j>=0&&j<order.length)pickR(order[j])}}
+ $("quit").onclick=e=>{e.preventDefault();reviewEnd()}}
+function reviewEnd(){document.onkeydown=null;const R=RVS?RVS.res:[],ok=R.filter(x=>x.ok).length,T=reviewToday();
+ if(!R.length){home();return}
+ $("app").innerHTML=`<h1>Daily Review: done</h1><div class="card"><div class="row" style="gap:24px;align-items:flex-end"><div><div class="big" style="color:${ok===R.length?"var(--teal)":"var(--amber)"}">${ok}/${R.length}</div><div class="note">moved to Reviewed</div></div></div>
+ ${R.length-ok?`<p>${R.length-ok} still active: ${R.length-ok===1?"it comes":"they come"} back in Daily Review.</p>`:""}<p class="note">${T.left?`${T.left} more left in today's review.`:T.waiting?`Today's limit of ${RV.CAP} is done. ${T.waiting} wait for tomorrow, oldest first.`:"Nothing else waiting."}</p>
+ <div class="row">${T.left&&!RVS.topic?`<button class="btn" id="more">Keep going (${T.left})</button>`:""}<a class="btn ghost" href="../mistakes/">Mistakes tracker</a><button class="btn ghost" id="hm">Back to AKT practice</button></div></div>`;
+ if($("more"))$("more").onclick=()=>startReview();$("hm").onclick=home;RVS=null}
+
 function home(){stopTimers();document.onkeydown=null;const d=load(),ts=topicStats(d),now=Date.now();
- const due=BANK.filter(q=>inSrc(q)&&d.q[q.id]&&d.q[q.id].due<=now).length,today=d.log.filter(x=>new Date(x.t).toDateString()===new Date().toDateString()).length;
- const last=d.log.slice(-100),acc=last.length?Math.round(last.filter(x=>x.ok).length/last.length*100):null,mis=mistakes(d).length;
+ const due=BANK.filter(q=>inSrc(q)&&d.q[q.id]&&d.q[q.id].due<=now).length,today=d.log.filter(x=>!x.rv&&!x.g&&new Date(x.t).toDateString()===new Date().toDateString()).length;
+ const last=d.log.filter(x=>!x.rv&&!x.g).slice(-100),acc=last.length?Math.round(last.filter(x=>x.ok).length/last.length*100):null,RT=reviewToday(),mis=RT.waiting+RT.done;
  const real_n=BANK.filter(q=>!q.gen&&inSrc(q)).length,nStud=TOPICS.filter(t=>!t.gen&&t.cat!=="mybank"&&STU.is(t.name)).length;
  $("app").innerHTML=`<h1>AKT practice</h1><p class="sub">Free, fast repetition at exam pace: one minute a question. ${real_n} questions from the ${nStud} topic${nStud===1?"":"s"} you've studied${calcOn()?", plus calculations with new numbers every time":""}. Finish a lesson, or mark it studied, to add its questions.</p>
  ${!real_n?`<div class="card" style="border-left:5px solid var(--amber)"><b>Nothing to practise yet.</b> Practice uses only topics you've studied. Finish an interactive lesson (or press <b>Mark as studied</b> on it) and its questions appear here. See <b>Not studied yet</b> below.</div>`:""}
  <div class="row" style="margin:0 0 14px"><a class="btn ghost" href="../group/">Study room →</a><a class="btn ghost" href="../retention/">Retention →</a><a class="btn ghost" href="../mistakes/">Mistakes tracker →</a></div>
  <div class="kpis"><div class="kpi"><b>${due}</b><span>due for review</span></div><div class="kpi"><b>${today}</b><span>answered today${streak(d)>1?` · ${streak(d)}-day streak`:""}</span></div><div class="kpi"><b>${acc===null?"–":acc+"%"}</b><span>accuracy, last 100</span></div><div class="kpi"><b>${BANK.filter(q=>inSrc(q)&&d.q[q.id]&&d.q[q.id].box>=4).length}</b><span>mastered</span></div></div>
  <div class="modes">
-  ${(()=>{const p=real_n?dailyPlan():null,k=p?p.done.indexOf(false):-1,dots=p?p.done.map((x,i)=>`<i style="display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:4px;background:${x?"var(--teal)":i===k?"var(--red)":"var(--line)"}"></i>`).join(""):"";
-   return `<button class="mode r" id="m-daily"><b>Daily review${p&&k<0?" ✓":""}</b><span>${!p?"30 questions a day in 6 sessions of 5: four from your guides, then one each from My bank Source A and Source B, using only learning points you&#39;ve marked Sure.":k<0?`All ${p.done.length} sessions done today. Tap for a bonus 5.`:`Session ${k+1} of ${p.done.length} · 5 ${sessLabel(p,k)}, about 5 minutes. Overdue first, then weakest topics, then new.`}</span>${p?`<span style="display:block;margin-top:6px">${dots}</span>`:""}</button>`})()}
+  ${(()=>{const p=real_n?dailyPlan():null,k=p?p.done.indexOf(false):-1,n=p?p.done.length:0,tot=p?p.sessions.reduce((a,x)=>a+x.ids.length,0):0,dots=p?p.done.map((x,i)=>`<i style="display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:4px;background:${x?"var(--teal)":i===k?"var(--red)":"var(--line)"}"></i>`).join(""):"";
+   return `<button class="mode r" id="m-daily"><b>Daily Practice${p&&k<0?" ✓":""}</b><span>${!p||!n?"60 questions a day in 6 sessions of 10: new guide questions first, plus a calculation, AKT cases, My bank Source A and B (Sure points) and your Reviewed mistakes.":k<0?`All ${n} sessions done today. Tap for a bonus 10.`:`Session ${k+1} of ${n} · ${p.sessions[k].ids.length} questions, about 10 minutes: ${sessLabel(p,k)}.${tot<60?` Only ${tot} today: study more topics to fill all 6 sessions.`:""}`}</span>${p?`<span style="display:block;margin-top:6px">${dots}</span>`:""}</button>`})()}
+  <button class="mode" id="m-rev" style="border-top-color:var(--red)"><b>Daily Review${RT.done&&!RT.left?" ✓":""}</b><span>${RT.left?`${RT.left} to review today${RT.done?` (${RT.done} done)`:""}: see your answer, read why, then try again. Oldest first, at most ${RV.CAP} a day.`:RT.done?`${RT.done} reviewed today.${RT.waiting?` ${RT.waiting} more wait for tomorrow.`:""}`:"Nothing to review. Wrong answers, guesses and Not sure learning points come here."}</span></button>
   <button class="mode" id="m-quick"><b>Quick-fire</b><span>Tick topics below (or none for a mix), then go. Instant feedback.</span></button>
   <button class="mode a" id="m-mock"><b>Mock exam</b><span>Timed, 80% clinical, 10% evidence-based practice, 10% organisation, like the real AKT. 1 minute per question.</span></button>
   <a class="mode" style="border-top-color:#7b46c7;text-decoration:none" href="case.html"><b>Cases</b><span>Short patient stories: gather clues, decide, see what happens. ${typeof CASES!=="undefined"?Object.keys(CASES).length:0} so far.</span></a>
   ${calcOn()?"":"<!--"}<button class="mode t" id="m-calc"><b>Calculation drill</b><span>Endless questions with new numbers, from the calculation topics you\'ve studied (${new Set(openGen().map(q=>GEN_T[q.gen])).size}).</span></button>${calcOn()?"":"-->"}
  </div>
- <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Settings</h2>${mis?`<button class="btn ghost" id="m-miss">Retry my mistakes (${mis})</button>`:""}</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Settings</h2>${RT.left?`<button class="btn ghost" id="m-miss">Review my mistakes (${RT.left})</button>`:""}</div>
  <div style="margin-top:8px"><div class="note" style="margin:0 0 6px">Questions to use</div><div class="row" role="group" aria-label="Questions to use">${["all","5","3","site","mine"].map(k=>{const n=BANK.filter(q=>!q.gen&&studiedTopic(q.topic,q.cat)&&(k==="all"||(k==="5"?q.stars===5:k==="3"?q.stars===3:k==="site"?!q.stars:!!q.stars))).length;return (k==="all"||k==="site"||n)?`<button class="srcb ${SET.src===k?"on":""}" data-src="${k}">${SRC_LABEL[k]} <small>${n}</small></button>`:""}).join("")}</div></div>
  <div class="set" style="margin-top:8px"><label><input type="checkbox" id="s-recall" ${SET.recall?"checked":""}> <span><b>Recall first</b>: think of your answer before the options appear</span></label><label><input type="checkbox" id="s-pace" ${SET.pace?"checked":""}> <span><b>Pace bar</b>: 60 seconds per question</span></label></div></div>
  <h2 style="margin:22px 0 0">Topics you've studied</h2><div id="tsec"></div>
@@ -306,28 +398,15 @@ function home(){stopTimers();document.onkeydown=null;const d=load(),ts=topicStat
   return `<details class="card" style="margin-top:14px"><summary style="cursor:pointer"><b>Not studied yet (${un.length})</b> <span class="note">Your reading list. Their questions and cases unlock once studied.</span></summary>
   <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">${un.map(t=>`<div class="row" style="justify-content:space-between;margin:0;padding:6px 0;border-bottom:1px solid var(--line)"><span><span class="dot" style="background:${COLORS[t.cat]||"#888"}"></span>${esc(t.name)}</span><span class="row" style="margin:0">${t.link?`<a class="note" href="${esc(t.link)}">Open lesson</a>`:""}<button class="go" data-mark="${esc(t.name)}">Mark studied</button></span></div>`).join("")}</div></details>`})()}
  <p class="note">Progress is saved in this browser. Your lesson quizzes count towards it too. <a href="#" id="reset">Reset progress</a></p>`;
- $("m-daily").onclick=()=>{const k=dailyNext();k===null?start("Daily review · bonus",pickDaily(5,true)):startDaily(k)};
+ $("m-daily").onclick=()=>{const k=dailyNext();k===null?start("Daily Practice · bonus",pickDaily(10,true),{kind:"practice"}):startDaily(k)};$("m-rev").onclick=()=>startReview();
  $("m-quick").onclick=()=>{const qs=(selTopics.size?[...selTopics].flatMap(i=>TOPICS[i].qs):BANK.filter(q=>!q.gen)).filter(inSrc);start("Quick-fire",pickQuick(qs,20))};
  $("m-mock").onclick=mockSetup;if($("m-calc"))$("m-calc").onclick=()=>startDrill();
- if($("m-miss"))$("m-miss").onclick=()=>start("Mistakes",shuffle(mistakes(load())).slice(0,20));
+ if($("m-miss"))$("m-miss").onclick=()=>startReview();
  $("s-recall").onchange=e=>{SET.recall=e.target.checked;saveSet()};document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{SET.src=b.dataset.src;saveSet();home()});$("s-pace").onchange=e=>{SET.pace=e.target.checked;saveSet()};
  if(document.getElementById("tsec"))topicSection(ts);
  document.querySelectorAll("[data-mark]").forEach(b=>b.onclick=()=>{STU.mark(b.dataset.mark,"manual");home()});
  $("reset").onclick=e=>{e.preventDefault();if(confirm("Reset all your AKT progress in this browser?")){try{localStorage.removeItem(KEY)}catch(x){}home()}}}
-/* Guide sessions follow the AKT split: of every 20, 16 clinical, 2 statistics/evidence and 2 admin/management.
-   Sessions 1 and 3 carry the statistics question, 2 and 4 the admin one. Shortfalls are filled from the other parts. */
-function pickDaily(n,guide){if(guide&&n===DSIZE*DGUIDE)return pickRatio();return pickDaily0(n,guide)}
-function pickRatio(){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
- const pool=BANK.filter(q=>!q.gen&&guideQ(q)),by={clin:[],ebp:[],org:[]};pool.forEach(q=>by[domainOf(q)].push(q));
- const ord=a=>{const o=orderPool(a,d,now,w);return [...o.due,...o.fresh,...o.later]};
- const C=ord(by.clin),E=ord(by.ebp),O=ord(by.org);if(calcOn()){const g1=rndGen(),g2=rndGen();if(g1)(CALC_EBP.includes(GEN_T[g1.gen])?E:C).splice(1,0,g1);if(g2)(CALC_EBP.includes(GEN_T[g2.gen])?E:C).splice(4,0,g2)}
- const take=(a,used)=>{while(a.length){const q=a.shift();if(!used.has(q.id)){used.add(q.id);return q}}return null};
- const used=new Set(),out=[];
- for(let s=0;s<DGUIDE;s++){const side=s%2===0?E:O,other=s%2===0?O:E,sess=[];
-  for(let k=0;k<DSIZE-1;k++){const q=take(C,used)||take(side,used)||take(other,used);if(q)sess.push(q)}
-  const x=take(side,used)||take(other,used)||take(C,used);if(x)sess.splice(Math.floor(Math.random()*(sess.length+1)),0,x);
-  out.push(...sess)}
- return out}
+function pickDaily(n,guide){return pickDaily0(n,guide)}
 function pickDaily0(n,guide){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{const p=ts[q.topic]&&ts[q.topic].p;return p===null||p===undefined?50:p};
  const pool=BANK.filter(q=>!q.gen&&(guide?guideQ(q):inSrc(q)));const due=pool.filter(q=>d.q[q.id]&&d.q[q.id].due<=now).sort((a,b)=>w(a)-w(b));
  const fresh=shuffle(pool.filter(q=>!d.q[q.id])).sort((a,b)=>w(a)-w(b));const later=pool.filter(q=>d.q[q.id]&&d.q[q.id].due>now).sort((a,b)=>d.q[a.id].due-d.q[b.id].due);
@@ -339,11 +418,11 @@ function pickQuick(qs,n){const d=load(),now=Date.now();return shuffle(qs.slice()
 /* ---------------- session ---------------- */
 let S=null,paceT=null,mockT=null;
 function stopTimers(){clearInterval(paceT);clearInterval(mockT)}
-function start(title,qs,opt={}){if(!qs.length){alert("No questions here yet.");return}S={title,qs:qs.map(real),i:0,ans:[],t0:Date.now(),endless:!!opt.endless,mock:!!opt.mock,daily:opt.daily,flags:new Set(),qt:Date.now()};
+function start(title,qs,opt={}){if(!qs.length){alert("No questions here yet.");return}S={title,qs:qs.map(real),i:0,ans:[],t0:Date.now(),endless:!!opt.endless,mock:!!opt.mock,daily:opt.daily,kind:opt.kind||(opt.mock?"mock":opt.endless?"drill":"quick"),flags:new Set(),qt:Date.now()};
  if(S.mock){S.end=Date.now()+S.qs.length*60000;mockT=setInterval(mockTick,1000)}show()}
 function demotePoint(q){try{const P=ptsLoad(),id="lp-"+q.id;if(!P||!P.pts[id])return;const c=P.p[id]||{box:0,due:0,n:0,ok:0};c.n=(c.n||0)+1;c.box=0;c.due=Date.now();c.sure=0;c.miss=Date.now();P.p[id]=c;localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
-function record(q,ok,ms){const d=load(),c=d.q[q.id]||{box:0,due:0,n:0,ok:0};if(!ok&&q.stars)demotePoint(q);c.n++;if(ok){c.ok++;c.box=Math.min(GAPS.length-1,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+10*60000}d.q[q.id]=c;
- d.log.push(Object.assign({t:Date.now(),theme:q.topic,ok,id:q.id,ms},SET.recall&&!S.mock?{r:1}:{}));if(d.log.length>5000)d.log=d.log.slice(-5000);save(d);return c}
+function record(q,ok,ms,x){const d=load(),c=d.q[q.id]||{box:0,due:0,n:0,ok:0};if(!ok&&q.stars)demotePoint(q);c.n++;if(ok){c.ok++;c.box=Math.min(GAPS.length-1,c.box+1);c.due=Date.now()+GAPS[c.box]*DAY}else{c.box=0;c.due=Date.now()+10*60000}d.q[q.id]=c;
+ d.log.push(Object.assign({t:Date.now(),theme:q.topic,ok,id:q.id,ms},x||{},SET.recall&&!S.mock?{r:1}:{}));if(d.log.length>5000)d.log=d.log.slice(-5000);save(d);return c}
 function show(){stopTimers();if(S.mock)mockT=setInterval(mockTick,1000);const q=S.qs[S.i],ans=S.ans[S.i],done=ans!==undefined&&!S.mock;S.qt=Date.now();
  const hidden=SET.recall&&ans===undefined&&!S.mock&&!S.revealed;
  $("app").innerHTML=`<div class="qbar"><span><b>${esc(S.title)}</b> · ${S.endless?`${S.i+1}`:`${S.i+1} of ${S.qs.length}`}${S.mock?"":` · ${S.ans.filter((a,i)=>a===S.qs[i].a).length} right`}</span><span>${S.mock?`<b id="mclk"></b> left · `:""}<a href="#" id="quit">${S.mock?"Finish":"Stop"}</a></span></div>
@@ -351,13 +430,13 @@ function show(){stopTimers();if(S.mock)mockT=setInterval(mockTick,1000);const q=
  <div class="card"><span class="tag" style="border-color:${COLORS[q.cat]||"var(--line)"}">${esc(q.topic)}</span><div class="stem">${q.s}</div>
  ${hidden?`<div class="recall" id="recall"><b>What's your answer?</b> Think it through first.<input id="rin" placeholder="Optional: jot your answer here" aria-label="Your answer"><button class="btn" id="reveal">Show options</button><div class="keys">or press <kbd>Space</kbd></div></div>`:
  `<div class="opts">${q.o.map((o,k)=>`<button class="opt${S.mock&&ans===k?" pick":""}${done?(k===q.a?" right":k===ans?" wrong":""):""}" data-k="${k}" ${done?"disabled":""}><span class="k">${L[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>`}
- ${done?`<div class="fb ${ans===q.a?"ok":"no"}"><b>${ans===q.a?"Correct.":"Not quite: the answer is "+L[q.a]+"."}</b>${esc(q.e)}${q.link?` <a href="${esc(q.link)}">Open the lesson</a>`:""}<div class="note" style="margin-top:6px">${S.nextNote||""}</div></div>`:""}
+ ${done?`<div class="fb ${ans===q.a?"ok":"no"}"><b>${ans===q.a?"Correct.":"Not quite: the answer is "+L[q.a]+"."}</b>${esc(q.e)}${q.link?` <a href="${esc(q.link)}">Open the lesson</a>`:""}<div class="note" style="margin-top:6px">${S.nextNote||""}</div>${ans===q.a&&!q.gen&&!S.endless?`<div style="margin-top:8px">${S.guessed?`<span class="note"><b>Sent to Daily Review.</b> You'll read why it's right and try it again.</span>`:`<button class="btn ghost" id="guess" style="min-height:36px;padding:6px 12px;font-size:14px">I guessed</button>`}</div>`:""}</div>`:""}
  ${S.mock?`<div class="row" style="margin-top:12px;justify-content:space-between"><span class="row"><button class="btn ghost" id="prev" ${S.i?"":"disabled"}>← Previous</button><button class="btn ghost" id="flag">${S.flags.has(S.i)?"Unflag":"Flag"}</button></span><button class="btn" id="nx">${S.i<S.qs.length-1?"Next →":"Finish mock"}</button></div><div class="grid-nav">${S.qs.map((x,i)=>`<button data-j="${i}" class="${S.ans[i]!==undefined?"a":""} ${i===S.i?"cur":""} ${S.flags.has(i)?"f":""}">${i+1}</button>`).join("")}</div>`:
  done?`<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="nx">${!S.endless&&S.i===S.qs.length-1?"See results":"Next question →"}</button></div>`:""}
  <div class="keys">Keys: <kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to answer${S.mock?"":", <kbd>Enter</kbd> for next"}</div></div>`;
  $("quit").onclick=e=>{e.preventDefault();S.mock?finishMock():results()};
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
- if($("reveal"))$("reveal").onclick=reveal;if($("nx"))$("nx").onclick=next;if($("prev"))$("prev").onclick=()=>{S.i--;show()};
+ if($("reveal"))$("reveal").onclick=reveal;if($("guess"))$("guess").onclick=()=>{guessed(q);S.guessed=true;show()};if($("nx"))$("nx").onclick=next;if($("prev"))$("prev").onclick=()=>{S.i--;show()};
  if($("flag"))$("flag").onclick=()=>{S.flags.has(S.i)?S.flags.delete(S.i):S.flags.add(S.i);show()};
  document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;show()});
  document.onkeydown=e=>{if(e.target.tagName==="INPUT"){if(e.key==="Enter")reveal();return}const k=e.key.toUpperCase();
@@ -367,9 +446,11 @@ function show(){stopTimers();if(S.mock)mockT=setInterval(mockTick,1000);const q=
  if(SET.pace&&!S.mock&&!done){const p=$("pace"),t0=Date.now();paceT=setInterval(()=>{const left=Math.max(0,60-(Date.now()-t0)/1000);if(p){p.style.width=left/60*100+"%";p.style.background=left<10?"var(--red)":left<25?"var(--amber)":"var(--teal)"}},250)}
  if(S.mock)mockTick()}
 function reveal(){S.revealed=true;show()}
-function pick(k){const q=S.qs[S.i];if(S.mock){S.ans[S.i]=k;show();return}if(S.ans[S.i]!==undefined)return;S.ans[S.i]=k;const ok=k===q.a;const c=record(q,ok,Date.now()-S.qt);
- const g=GAPS[c.box];S.nextNote=q.gen?"":ok?`You'll see this again ${g===1?"tomorrow":`in ${g} days`}.`:"You'll see this again later today.";S.revealed=false;show()}
-function next(){S.revealed=false;if(S.mock){if(S.i<S.qs.length-1){S.i++;show()}else finishMock();return}
+/* "I guessed": a right answer you weren't sure of goes to Daily Review, and its spacing starts again */
+function guessed(q){const d=load(),c=d.q[q.id]||{box:0,due:0,n:0,ok:0};c.box=0;c.due=Date.now()+DAY;d.q[q.id]=c;d.log.push({t:Date.now()+1,id:q.id,ok:true,g:1,tp:q.topic});save(d)}
+function pick(k){const q=S.qs[S.i];if(S.mock){S.ans[S.i]=k;show();return}if(S.ans[S.i]!==undefined)return;S.ans[S.i]=k;const ok=k===q.a;const c=record(q,ok,Date.now()-S.qt,{a:k,src:S.kind||"quick"});S.guessed=false;
+ const g=GAPS[c.box];S.nextNote=q.gen?"":ok?`You'll see this again ${g===1?"tomorrow":`in ${g} days`}.`:"It goes to Daily Review, where you'll read why and try it again.";S.revealed=false;show()}
+function next(){S.revealed=false;S.guessed=false;if(S.mock){if(S.i<S.qs.length-1){S.i++;show()}else finishMock();return}
  if(S.endless&&S.i===S.qs.length-1){S.qs.push(...Array.from({length:10},()=>real(rndGen(S.drillTopic)||rndGen())))}
  if(S.i<S.qs.length-1){S.i++;show()}else results()}
 function results(){stopTimers();document.onkeydown=null;const n=S.ans.filter(a=>a!==undefined).length,right=S.ans.filter((a,i)=>a===S.qs[i].a).length,secs=Math.round((Date.now()-S.t0)/1000);
@@ -381,11 +462,11 @@ function results(){stopTimers();document.onkeydown=null;const n=S.ans.filter(a=>
  $("app").innerHTML=`<h1>${esc(S.title)}: done</h1><div class="card"><div class="row" style="gap:24px;align-items:flex-end"><div><div class="big" style="color:${right/n>=.7?"var(--teal)":right/n>=.5?"var(--amber)":"var(--red)"}">${right}/${n}</div><div class="note">${Math.round(right/n*100)}% correct</div></div><div><b>${Math.round(secs/n)} s</b><div class="note">average per question (exam pace 60 s)</div></div></div>
  ${S.wasMock?`<h2 style="margin-top:14px">By AKT domain</h2>${DOMS.filter(([k])=>byD[k]).map(([k,l,f])=>{const [a,b]=byD[k];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${l} <span class="note">${b} questions · target ${Math.round(f*100)}%</span></span><b style="color:${a/b>=.7?"var(--teal)":a/b>=.5?"var(--amber)":"var(--red)"}">${a}/${b} · ${Math.round(a/b*100)}%</b></div>`}).join("")}`:""}
  <h2 style="margin-top:14px">By topic</h2>${Object.entries(byT).map(([t,[a,b]])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(t)}</span><b style="color:${a/b>=.7?"var(--teal)":a/b>=.5?"var(--amber)":"var(--red)"}">${a}/${b}</b></div>`).join("")}
- <div class="row" style="margin-top:14px">${nk===undefined?(S.wasMock?"":`<button class="btn" id="again">Another 20</button>`):nk===null?`<span class="note" style="font-size:15px">✓ All daily sessions done today.</span>`:`<button class="btn" id="again">Start session ${nk+1} of ${dailyPlan().done.length} now</button><span class="note">or come back later: your place is saved.</span>`}<button class="btn ghost" id="hm">Back to AKT practice</button></div></div>
+ <div class="row" style="margin-top:14px">${nk===undefined?(S.wasMock?"":`<button class="btn" id="again">Another 20</button>`):nk===null?`<span class="note" style="font-size:15px">✓ All daily sessions done today.</span>`:`<button class="btn" id="again">Start session ${nk+1} of ${dailyPlan().done.length} now</button><span class="note">or come back later: your place is saved.</span>`}${(()=>{const T=reviewToday();return T.left&&S.ans.some((x,i)=>x!==S.qs[i].a)?`<button class="btn ghost" id="torev">Daily Review (${T.left})</button>`:""})()}<button class="btn ghost" id="hm">Back to AKT practice</button></div></div>
  ${reviewList()}`;
- if($("again"))$("again").onclick=()=>nk!==undefined&&nk!==null?startDaily(nk):start("Daily review",pickDaily(20,true));$("hm").onclick=home}
+ if($("again"))$("again").onclick=()=>nk!==undefined&&nk!==null?startDaily(nk):start("Practice mix",pickDaily(20,true));$("hm").onclick=home;if($("torev"))$("torev").onclick=()=>startReview()}
 function reviewList(){const wrong=S.qs.map((q,i)=>[q,i]).filter(([q,i])=>S.ans[i]!==undefined&&S.ans[i]!==q.a);if(!wrong.length)return"";
- return `<div class="card"><h2>Review your wrong answers</h2><div class="rev">${wrong.map(([q,i])=>`<details><summary>${esc(q.topic)}: <span class="w">${S.ans[i]<0?"not answered":"you chose "+L[S.ans[i]]}</span>, <span class="c">answer ${L[q.a]}</span></summary><div class="stem" style="font-size:16px">${q.s}</div><p><b>${L[q.a]}. ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p></details>`).join("")}</div></div>`}
+ return `<div class="card"><h2>Your wrong answers</h2><p class="note" style="margin-top:0">They're in Daily Review now, where you read why and try them again.</p><div class="rev">${wrong.map(([q,i])=>`<details><summary>${esc(q.topic)}: <span class="w">${S.ans[i]<0?"not answered":"you chose "+L[S.ans[i]]}</span>, <span class="c">answer ${L[q.a]}</span></summary><div class="stem" style="font-size:16px">${q.s}</div><p><b>${L[q.a]}. ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p></details>`).join("")}</div></div>`}
 /* mock */
 function mockSetup(){ALLSCOPE=!!SET.mockAll;const pool=BANK.filter(q=>!q.gen&&inSrc(q));ALLSCOPE=false;
  const sizes=[20,40,80,160].filter(n=>n<=pool.length),pick=n=>mockPick(n,pool),ex=pick(Math.min(40,pool.length)||0);
@@ -399,10 +480,10 @@ function mockSetup(){ALLSCOPE=!!SET.mockAll;const pool=BANK.filter(q=>!q.gen&&in
  $("mall").onchange=e=>{SET.mockAll=e.target.checked;saveSet();mockSetup()};
  document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const m=pick(+b.dataset.n);start("Mock exam",m.qs,{mock:true})});$("hm").onclick=home}
 function mockTick(){const left=Math.max(0,Math.round((S.end-Date.now())/1000)),el=$("mclk");if(el){el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;el.style.color=left<300?"var(--red)":""}if(left<=0)finishMock()}
-function finishMock(){stopTimers();S.qs.forEach((q,i)=>{if(S.ans[i]!==undefined)record(q,S.ans[i]===q.a,0)});try{const d=load();d.mocks=d.mocks||[];d.mocks.push({t:Date.now(),q:S.qs.length,c:S.qs.filter((q,i)=>S.ans[i]===q.a).length,mins:Math.round((Date.now()-S.t0)/60000)});save(d)}catch(e){}S.mock=false;S.wasMock=true;const unanswered=S.qs.length-S.ans.filter(a=>a!==undefined).length;
+function finishMock(){stopTimers();S.qs.forEach((q,i)=>{if(S.ans[i]!==undefined)record(q,S.ans[i]===q.a,0,{a:S.ans[i],src:"mock"})});try{const d=load();d.mocks=d.mocks||[];d.mocks.push({t:Date.now(),q:S.qs.length,c:S.qs.filter((q,i)=>S.ans[i]===q.a).length,mins:Math.round((Date.now()-S.t0)/60000)});save(d)}catch(e){}S.mock=false;S.wasMock=true;const unanswered=S.qs.length-S.ans.filter(a=>a!==undefined).length;
  S.ans=S.qs.map((q,i)=>S.ans[i]===undefined?-1:S.ans[i]);results();if(unanswered)$("app").insertAdjacentHTML("afterbegin",`<p class="note">${unanswered} unanswered question${unanswered>1?"s":""} counted as wrong.</p>`)}
 
-buildBank().then(()=>{home();const u=new URLSearchParams(location.search);const pt=u.get("practise"),dr=u.get("drill");if(dr!==null){history.replaceState(null,"",location.pathname);startDrill(dr&&dr!=="all"?dr:null)}else if(pt){const t=TOPICS.find(x=>x.name===pt);history.replaceState(null,"",location.pathname);if(t&&t.qs.length)start(t.name,pickQuick(t.qs.filter(inSrc),t.qs.length));}else if(u.get("retry")==="mistakes"){const t=u.get("topic");const m=shuffle(mistakes(load()).filter(q=>!t||q.topic===t)).slice(0,20);history.replaceState(null,"",location.pathname);if(m.length)start(t?"Mistakes: "+t:"Mistakes",m)}}).catch(()=>{$("app").innerHTML=`<p>Couldn't load the questions. Please refresh.</p>`});
+buildBank().then(()=>{home();const u=new URLSearchParams(location.search);const pt=u.get("practise"),dr=u.get("drill");if(dr!==null){history.replaceState(null,"",location.pathname);startDrill(dr&&dr!=="all"?dr:null)}else if(pt){const t=TOPICS.find(x=>x.name===pt);history.replaceState(null,"",location.pathname);if(t&&t.qs.length)start(t.name,pickQuick(t.qs.filter(inSrc),t.qs.length));}else if(u.get("retry")==="mistakes"||u.get("review")!==null){const t=u.get("topic");history.replaceState(null,"",location.pathname);startReview(t||undefined)}}).catch(()=>{$("app").innerHTML=`<p>Couldn't load the questions. Please refresh.</p>`});
 }
 </script>
 <script src="/time.js" defer></script>
