@@ -90,3 +90,52 @@ T = topic("dyspepsia-gord-hpylori", "Dyspepsia, GORD and H. pylori", "Test and t
   "Eradication regimens and the penicillin-allergy option", "When to retest after eradication", "Long-term PPI risks", "PPI choice with clopidogrel"],
  "about 10 minutes. Look for age, weight loss and dysphagia before choosing a drug.",
  "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults (2014, updated 2019); NICE CKS Dyspepsia – unidentified cause; NICE CKS Helicobacter pylori infection; NICE NG12 Suspected cancer; BSG guidelines on Barrett's oesophagus (2014); BNF; MHRA PPI hypomagnesaemia (2012)")
+
+enrich(T,
+ basics=[
+  head("What dyspepsia and reflux are"),
+  para("**Dyspepsia** is a catch-all term for upper abdominal pain or discomfort, heartburn, acid reflux, bloating or nausea. Most people with dyspepsia have **functional dyspepsia** (no structural cause found), **GORD** (acid flowing back into the oesophagus through a weak lower oesophageal sphincter, often with a **hiatus hernia** or obesity) or **peptic ulcer disease**. Peptic ulcers are mostly caused by **Helicobacter pylori** (a stomach bacterium) or **NSAIDs/aspirin**."),
+  para("The GP's approach is simple: look for **alarm features** that need an endoscopy (age, weight loss, dysphagia, anaemia, mass, bleeding), review **drugs**, offer **lifestyle** changes, then either a **full-dose PPI for 4 weeks** or **H. pylori test and treat**. Tests for H. pylori (breath or stool antigen) need a **2-week PPI washout** and **4 weeks off antibiotics**, otherwise they can give false negatives."),
+  table(["Term", "Meaning"], [
+        ["**GORD**", "Gastro-oesophageal reflux disease: heartburn, regurgitation"],
+        ["**Functional dyspepsia**", "Dyspepsia with a normal endoscopy"],
+        ["**H. pylori**", "Stomach bacterium causing ulcers and gastric cancer/MALT lymphoma"],
+        ["**Urea breath test / stool antigen**", "Non-invasive H. pylori tests (not serology for re-testing)"],
+        ["**Barrett's oesophagus**", "Columnar change in the lower oesophagus from chronic reflux: cancer risk"],
+        ["**Alarm features**", "Dysphagia, weight loss, anaemia, GI bleeding, mass, persistent vomiting"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**PPI washout 2 weeks; antibiotics 4 weeks**: before any H. pylori test.")],
+ example=[
+  head("The case"),
+  para("Mr H, **48**, has had **epigastric burning** for 6 weeks, worse after meals. No weight loss, dysphagia or bleeding. Takes **ibuprofen** for back pain. Hb normal. He bought omeprazole from a pharmacy last week."),
+  flow(("Recognise", "Uninvestigated dyspepsia under 55 without alarm features; NSAID use"),
+       ("Diagnose", "Stop ibuprofen; stop omeprazole for 2 weeks, then H. pylori breath or stool test"),
+       ("Manage", "If positive: eradication (PPI + 2 antibiotics, 7 days); if negative: full-dose PPI 4 weeks"),
+       ("Review", "Re-test only if needed (e.g. ulcer); endoscopy if alarm features or refractory symptoms"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Same man, **56**, with weight loss?", "**Suspected cancer pathway** (urgent direct-access endoscopy)"],
+        ["Dysphagia at any age?", "**Urgent direct-access endoscopy**"],
+        ["Long-term PPI. Risks to mention?", "C. difficile, fractures, **hypomagnesaemia**, B12 deficiency, pneumonia"],
+        ["Penicillin allergic. Eradication?", "PPI + **clarithromycin + metronidazole**"],
+        ["Needs to continue NSAID?", "Add **PPI gastroprotection**"]], w=[44, 56]),
+  pearl("**Alarm features → endoscopy; otherwise drugs, lifestyle, PPI or test-and-treat.**")],
+ summary=[
+  row(card("Recognise", [
+        "Heartburn, epigastric pain, regurgitation",
+        "Drug causes: **NSAIDs**, aspirin, bisphosphonates, CCBs, nitrates, steroids",
+        "Alarm: dysphagia, weight loss, anaemia, bleeding, mass"]),
+       card("Diagnose", [
+        "**55+ with weight loss** + dyspepsia → suspected cancer pathway",
+        "**Dysphagia** → urgent endoscopy",
+        "H. pylori: breath/stool test after **2-week PPI** and **4-week antibiotic** washout"], kind="soft")),
+  row(card("Manage", [
+        "Lifestyle: weight, smoking, alcohol, late meals",
+        "**Full-dose PPI 4 weeks** or test-and-treat",
+        "Then step down to lowest effective dose / on demand",
+        "Barrett's: surveillance per specialist"]),
+       card("Prescribe", [
+        "Eradication: **PPI + amoxicillin + clarithromycin/metronidazole**, 7 days",
+        "Allergy: PPI + clarithromycin + metronidazole",
+        "PPI risks: C. diff, fractures, low Mg, B12",
+        "Gastroprotection with NSAIDs"], kind="soft")),
+  pearl("**Check for alarm features, check the drugs, then PPI or test.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for the alarm feature first.")

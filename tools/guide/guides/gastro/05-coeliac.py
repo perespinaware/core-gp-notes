@@ -87,3 +87,58 @@ T = topic("coeliac-disease", "Coeliac disease", "Who to test, tTG IgA, gluten ch
   "Complications", "Annual review contents", "Pneumococcal vaccine and bone health", "Causes of persistent symptoms"],
  "about 10 minutes. Check gluten intake and IgA status in every testing stem.",
  "NICE NG20 Coeliac disease: recognition, assessment and management (2015); NICE CKS Coeliac disease; BSG guidelines on the diagnosis and management of coeliac disease in adults (2014); ESPGHAN guidelines for diagnosing coeliac disease (2020)")
+
+enrich(T,
+ basics=[
+  head("What coeliac disease is"),
+  para("**Coeliac disease** is an **autoimmune** reaction to **gluten** (a protein in wheat, barley and rye) in genetically susceptible people (HLA-DQ2/DQ8). The immune reaction flattens the small bowel's **villi**, so nutrients aren't absorbed: iron, folate, calcium and vitamin D are commonly low. It affects about **1 in 100** people but many are undiagnosed because symptoms can be vague: tiredness, bloating, IBS-type symptoms, mouth ulcers, anaemia."),
+  para("The first test is **tTG IgA** (with **total IgA**, because IgA deficiency gives a false negative). The person must be **eating gluten** in more than one meal a day for at least **6 weeks** beforehand. Positive serology → **gastroenterology referral** for biopsy (in adults). Treatment is a **lifelong gluten-free diet**, with annual review."),
+  table(["Term", "Meaning"], [
+        ["**tTG IgA**", "Tissue transglutaminase antibody: first-line test"],
+        ["**EMA**", "Endomysial antibody: second-line if tTG equivocal"],
+        ["**Villous atrophy**", "Flattened small bowel lining on biopsy"],
+        ["**Dermatitis herpetiformis**", "Itchy blistering rash (elbows, knees, buttocks): skin form of coeliac"],
+        ["**Hyposplenism**", "Reduced spleen function in coeliac: pneumococcal vaccine"]], title="Key terms", w=[28, 72], k=0),
+  table(["Who to test (NICE NG20)", ""], [
+        ["**Symptoms**", "Persistent unexplained GI symptoms, IBS symptoms, fatigue, weight loss, mouth ulcers"],
+        ["**Findings**", "**Iron, B12 or folate deficiency**, raised LFTs, osteoporosis"],
+        ["**Conditions**", "**Type 1 diabetes**, **autoimmune thyroid disease**, Down's and Turner's"],
+        ["**Family**", "**First-degree relatives**"]], title="Who to test", w=[24, 76], k=0),
+  pearl("**Gluten in, then test**: never test someone already on a gluten-free diet.")],
+ example=[
+  head("The case"),
+  para("Ms K, **31**, has **iron-deficiency anaemia** and bloating. She has **type 1 diabetes**. She cut down on bread a month ago because it 'disagrees' with her."),
+  flow(("Recognise", "IDA + bloating + type 1 diabetes = test for coeliac"),
+       ("Diagnose", "Gluten in more than one meal a day for 6 weeks, then tTG IgA + total IgA"),
+       ("Manage", "Positive → gastroenterology for biopsy; then gluten-free diet with dietitian"),
+       ("Follow-up", "Annual review: weight, symptoms, diet adherence, bloods; DEXA if indicated; pneumococcal vaccine"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Total IgA low?", "Use **IgG-based** tests (IgG tTG/EMA/DGP)"],
+        ["Itchy blistering rash on elbows?", "**Dermatitis herpetiformis**: refer; gluten-free diet; dapsone"],
+        ["Symptoms persist on gluten-free diet?", "Check adherence (hidden gluten); consider other causes; refer"],
+        ["Long-term complication to warn about?", "**Small bowel lymphoma** (EATL), osteoporosis"],
+        ["Her sister asks to be tested?", "Yes: **first-degree relatives**"]], w=[44, 56]),
+  pearl("**tTG IgA + total IgA, on gluten, then refer.**")],
+ summary=[
+  row(card("Recognise", [
+        "Bloating, diarrhoea, fatigue, weight loss, mouth ulcers",
+        "IDA, B12/folate deficiency, raised LFT, osteoporosis",
+        "Dermatitis herpetiformis",
+        "Associated: T1DM, thyroid, Down's, Turner's"]),
+       card("Diagnose", [
+        "Gluten **2+ meals/day for 6 weeks**",
+        "**tTG IgA + total IgA**",
+        "Low IgA → IgG tests",
+        "Positive → refer for biopsy"], kind="soft")),
+  row(card("Manage", [
+        "**Lifelong gluten-free diet**; dietitian",
+        "Annual review",
+        "DEXA if risk; calcium/vitamin D",
+        "**Pneumococcal vaccine** (hyposplenism)"]),
+       card("Complications", [
+        "Osteoporosis, anaemia",
+        "Enteropathy-associated T-cell lymphoma",
+        "Refractory coeliac disease",
+        "Dapsone for DH (specialist)"], kind="soft")),
+  pearl("**Eat gluten, test, refer, then never eat gluten again.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Check whether the patient is eating gluten.")

@@ -100,3 +100,59 @@ T = topic("inflammatory-bowel-disease", "Inflammatory bowel disease", "Calprotec
   "First-line treatments for UC and Crohn's flares", "Thiopurine checks and warnings", "Monitoring for mesalazine and sulfasalazine", "Cancer surveillance timing"],
  "about 10 minutes. Count the stools and look for systemic features in every flare question.",
  "NICE NG130 Ulcerative colitis: management (2019); NICE NG129 Crohn's disease: management (2019); British Society of Gastroenterology consensus guidelines on IBD in adults (2019; 2025 update); NICE DG11 Faecal calprotectin (2013); NICE CKS Ulcerative colitis; NICE CKS Crohn's disease; BNF")
+
+enrich(T,
+ basics=[
+  head("What inflammatory bowel disease is"),
+  para("**IBD** is chronic, relapsing **immune-mediated inflammation** of the gut. **Ulcerative colitis (UC)** affects only the **colon**, starting in the **rectum** and spreading continuously upwards; it involves the inner lining (mucosa) and causes **bloody diarrhoea** and urgency. **Crohn's disease** can affect **any part from mouth to anus** (often the terminal ileum), in **patches** ('skip lesions'), through the **full thickness** of the bowel wall, so it causes pain, weight loss, strictures, **fistulas** and perianal disease."),
+  para("Both commonly start in young adults. Diagnosis is by colonoscopy and biopsy; the GP's key test is **faecal calprotectin**, which is raised by gut inflammation. Treatment aims to induce and then maintain **remission** with aminosalicylates (UC), steroids for flares, immunomodulators (**azathioprine**) and biologics. **Smoking** worsens Crohn's but is relatively protective in UC (never advise smoking)."),
+  table(["Ulcerative colitis", "Crohn's disease"], [
+        ["Colon only, from rectum, **continuous**", "Mouth to anus, **skip lesions**, often terminal ileum"],
+        ["Mucosal", "**Transmural**: fistulas, strictures"],
+        ["**Bloody diarrhoea**, urgency, tenesmus", "Pain, diarrhoea, **weight loss**, perianal disease"],
+        ["Smoking 'protective'", "**Smoking worsens**: stop"],
+        ["Associated: **PSC**", "Associated: gallstones, oxalate kidney stones, B12 deficiency"]], title="UC vs Crohn's", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Faecal calprotectin**", "Gut inflammation marker: raised in IBD, normal in IBS"],
+        ["**Truelove and Witts**", "Severity criteria for UC flares (6+ bloody stools + systemic upset = severe)"],
+        ["**5-ASA**", "Aminosalicylates (mesalazine): first-line in mild–moderate UC"],
+        ["**TPMT**", "Enzyme checked before azathioprine (toxicity risk)"],
+        ["**Extraintestinal features**", "Arthritis, uveitis/episcleritis, erythema nodosum, pyoderma gangrenosum, PSC"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Severe UC flare (6+ bloody stools/day + fever, tachycardia, anaemia or raised ESR) = admit.**")],
+ example=[
+  head("The case"),
+  para("Josh, **24**, has had **bloody diarrhoea** 4–5 times a day for 3 weeks with urgency. Afebrile, HR 88. Stool culture and C. difficile negative. Faecal calprotectin **620**."),
+  flow(("Recognise", "Young adult, bloody diarrhoea over 6 weeks or so, raised calprotectin = likely IBD (UC)"),
+       ("Diagnose", "Urgent gastroenterology referral for colonoscopy and biopsy; FBC, CRP, LFTs"),
+       ("Manage", "Assess severity: not severe (under 6 stools, systemically well); safety-net for severe flare"),
+       ("Treat", "Specialist: mesalazine (topical ± oral) for mild–moderate UC; steroids for flares"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["8 bloody stools/day, HR 104, temp 38?", "**Severe flare: admit**"],
+        ["Starting azathioprine. Pre-check?", "**TPMT** activity; FBC/LFT monitoring"],
+        ["On azathioprine with sore throat and fever?", "**Urgent FBC** (bone marrow suppression)"],
+        ["Crohn's patient who smokes?", "**Stop smoking**: reduces flares and surgery"],
+        ["UC with rising ALP?", "Think **PSC**: liver referral; annual colonoscopy if PSC"]], w=[44, 56]),
+  pearl("**Calprotectin guides referral; severity guides admission.**")],
+ summary=[
+  row(card("Recognise", [
+        "UC: bloody diarrhoea, urgency, tenesmus",
+        "Crohn's: pain, weight loss, perianal disease, mouth ulcers",
+        "Extraintestinal: joints, eyes, skin, liver",
+        "Children: growth failure"]),
+       card("Diagnose", [
+        "**Faecal calprotectin** (raised)",
+        "Stool culture + C. diff to exclude infection",
+        "FBC, CRP, LFT, ferritin",
+        "Colonoscopy + biopsy (specialist)"], kind="soft")),
+  row(card("Manage", [
+        "Severe flare (Truelove and Witts) → **admit**",
+        "Stop smoking (Crohn's)",
+        "Bone health on steroids; vaccinations",
+        "Colonoscopy surveillance (UC/Crohn's colitis)"]),
+       card("Prescribe", [
+        "UC mild–moderate: **mesalazine**",
+        "Flares: **prednisolone** (taper)",
+        "Azathioprine: **TPMT** first; FBC/LFT monitoring",
+        "Biologics (specialist); avoid live vaccines"], kind="soft")),
+  pearl("**Blood + diarrhoea + young = calprotectin and refer.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide UC vs Crohn's, then severity.")

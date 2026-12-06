@@ -91,3 +91,59 @@ T = topic("gastroenteritis-c-difficile", "Gastroenteritis, C. difficile and trav
   "Which GI infections are notifiable", "C. difficile risk factors and severity", "C. difficile treatment and recurrence", "Why antimotility drugs are avoided in STEC"],
  "about 10 minutes. Note recent antibiotics, travel and blood in the stool.",
  "NICE CKS Gastroenteritis; NICE NG199 Clostridioides difficile infection: antimicrobial prescribing (2021); UKHSA Health protection in children and young people settings (2023); UKHSA list of notifiable diseases; NICE CKS Giardiasis; NICE CKS Diarrhoea – prevention and advice for travellers")
+
+enrich(T,
+ basics=[
+  head("What gastroenteritis is"),
+  para("**Gastroenteritis** is infection of the gut causing **diarrhoea** (3 or more loose stools a day) with or without vomiting. Most cases are **viral** (norovirus in adults, rotavirus less often now because of vaccination) and settle within days. **Bacterial** causes (Campylobacter, Salmonella, Shigella, **E. coli O157**) and **parasites** (Giardia, Cryptosporidium) matter more when there's blood, fever, recent travel, an outbreak, or a vulnerable patient. The main danger is **dehydration**, especially in infants, older people and those on diuretics, ACE inhibitors, SGLT-2 inhibitors or metformin."),
+  para("**C. difficile** is different: an antibiotic-associated infection, usually after broad-spectrum antibiotics (clindamycin, cephalosporins, co-amoxiclav, quinolones) or with PPIs, causing watery diarrhoea and sometimes severe colitis. Stool samples are needed only in specific situations, and some infections are **notifiable** and need **exclusion** from work or school."),
+  table(["Clue", "Think of"], [
+        ["Vomiting outbreak in a care home or cruise ship", "**Norovirus**"],
+        ["Undercooked poultry, bloody diarrhoea", "**Campylobacter**"],
+        ["Eggs, poultry, fever", "**Salmonella**"],
+        ["Bloody diarrhoea, child, petting farm, then **pallor and low urine**", "**E. coli O157** → haemolytic uraemic syndrome"],
+        ["Prolonged diarrhoea, bloating, foul flatus, travel/camping", "**Giardia**"],
+        ["Recent antibiotics or PPI, older, hospital", "**C. difficile**"],
+        ["Vomiting within hours of reheated rice", "**Bacillus cereus** (toxin)"]], title="Organism clues", w=[52, 48], k=0),
+  table(["Term", "Meaning"], [
+        ["**Oral rehydration solution (ORS)**", "Glucose–salt solution to treat dehydration"],
+        ["**HUS**", "Haemolytic uraemic syndrome: anaemia, low platelets, AKI"],
+        ["**Notifiable disease**", "Must be reported to UKHSA on clinical suspicion"],
+        ["**48-hour rule**", "Stay off work/school until 48 hours after last diarrhoea/vomiting"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Most diarrhoea needs fluids, not tests or antibiotics.**")],
+ example=[
+  head("The case"),
+  para("Mrs P, **76**, on **ramipril**, **furosemide** and **metformin**, has had **watery diarrhoea** for 4 days, starting a week after **co-amoxiclav** for a chest infection. She takes **omeprazole**. Mildly dizzy on standing."),
+  flow(("Recognise", "Antibiotic- and PPI-associated diarrhoea in an older person = suspected C. difficile; dehydration risk"),
+       ("Diagnose", "Stool sample for C. difficile toxin; U&E (AKI)"),
+       ("Manage", "Hydration; temporarily stop ramipril, furosemide, metformin (sick day rules); review PPI; assess severity"),
+       ("Prescribe", "If confirmed: oral vancomycin 125 mg four times daily for 10 days; avoid antimotility drugs"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Child with bloody diarrhoea, now pale with reduced urine?", "**HUS**: same-day admission"],
+        ["When to send a stool sample?", "Blood/mucus, immunocompromised, recent travel, outbreak, persistent (over 7 days), suspected C. diff, food handler"],
+        ["Food handler with diarrhoea. Return to work?", "**48 hours** after last episode (longer for some organisms)"],
+        ["Campylobacter confirmed, well?", "Usually **no antibiotic**; clarithromycin if severe/immunocompromised"],
+        ["Suspected food poisoning outbreak?", "**Notify** the local health protection team on suspicion"]], w=[44, 56]),
+  pearl("**Antibiotics + PPI + older person + diarrhoea = C. difficile.**")],
+ summary=[
+  row(card("Recognise", [
+        "Viral: vomiting, watery diarrhoea, short-lived",
+        "Bacterial: blood, fever, travel, food",
+        "C. diff: recent antibiotics, PPI, older",
+        "HUS: pallor, oliguria after bloody diarrhoea"]),
+       card("Diagnose", [
+        "Stool sample: blood, immunocompromised, travel, outbreak, over 7 days, C. diff suspected",
+        "U&E if dehydrated or on risky drugs",
+        "Assess dehydration (children: NICE traffic lights)"], kind="soft")),
+  row(card("Manage", [
+        "Fluids: ORS for at-risk",
+        "**Sick day rules** (ACEi, diuretics, metformin, SGLT-2)",
+        "Exclusion: **48 hours** after last episode",
+        "**Notify** food poisoning/outbreaks on suspicion"]),
+       card("Prescribe", [
+        "Antibiotics rarely needed",
+        "C. diff: **oral vancomycin 125 mg QDS 10 days**; fidaxomicin second line",
+        "Avoid loperamide in bloody diarrhoea/C. diff",
+        "Travellers: loperamide for symptom relief if no blood/fever"], kind="soft")),
+  pearl("**Fluids first, tests selectively, antibiotics rarely.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for blood, travel and recent antibiotics.")

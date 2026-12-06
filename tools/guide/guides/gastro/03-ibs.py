@@ -91,3 +91,52 @@ T = topic("irritable-bowel-syndrome", "Irritable bowel syndrome", "Positive diag
   "Drugs by predominant symptom", "Why not lactulose", "Second-line TCA dosing and review", "Psychological therapies"],
  "about 10 minutes. Look for red flags before accepting IBS.",
  "NICE CG61 Irritable bowel syndrome in adults (2008, updated 2017); NICE CKS Irritable bowel syndrome; BSG guidelines on the management of IBS (2021); NICE DG11 Faecal calprotectin diagnostic tests (2013)")
+
+enrich(T,
+ basics=[
+  head("What IBS is"),
+  para("**Irritable bowel syndrome** is a common **disorder of gut–brain interaction**: the bowel is structurally normal but more sensitive and moves differently. People have **abdominal pain** linked to bowel movements, **bloating** and altered stool form (constipation, diarrhoea or mixed). Symptoms are often worse with stress, after eating and around periods. It's most common in women under 50."),
+  para("IBS is a **positive diagnosis** based on symptoms, supported by a few **tests to exclude** other conditions: FBC, ESR/CRP, **coeliac serology** and, if diarrhoea, **faecal calprotectin** (to exclude IBD). **Red flags** (age over 60 with change in bowel habit, weight loss, rectal bleeding, anaemia, family history of bowel or ovarian cancer) need different investigation. Remember **ovarian cancer** in women over 50 with new IBS-type symptoms (CA125)."),
+  table(["Term", "Meaning"], [
+        ["**Visceral hypersensitivity**", "Normal gut activity felt as pain"],
+        ["**Bristol stool chart**", "Type 1–2 constipation; 6–7 diarrhoea"],
+        ["**Low FODMAP diet**", "Specialist dietitian-led restriction of fermentable carbohydrates"],
+        ["**Antispasmodic**", "Mebeverine, hyoscine, peppermint oil"],
+        ["**Faecal calprotectin**", "Marker of gut inflammation: raised in IBD"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**New 'IBS' in a woman over 50 = check CA125** (ovarian cancer mimics IBS).")],
+ example=[
+  head("The case"),
+  para("Ms F, **27**, has had **cramping pain relieved by opening her bowels**, bloating and alternating loose and hard stools for a year. No weight loss or bleeding. FBC, CRP and coeliac serology normal; calprotectin **30**."),
+  flow(("Recognise", "Pain related to defecation, bloating, altered stool form for over 6 months"),
+       ("Diagnose", "Positive diagnosis; normal FBC, CRP, coeliac serology, calprotectin"),
+       ("Manage", "Explain, diet (regular meals, fibre adjustment, limit caffeine/alcohol/fizzy drinks), activity"),
+       ("Prescribe", "Antispasmodic; loperamide for diarrhoea; laxative (not lactulose) for constipation; low-dose TCA second line"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Symptoms persist after 12 months of drugs?", "Consider **CBT**, hypnotherapy; dietitian (low FODMAP)"],
+        ["Calprotectin 250?", "Refer for **IBD** assessment"],
+        ["New bloating in a 56-year-old woman?", "**CA125** (ovarian cancer)"],
+        ["Which laxative to avoid in IBS?", "**Lactulose** (bloating)"],
+        ["Second-line drug for pain?", "**Low-dose amitriptyline** (5–10 mg at night)"]], w=[44, 56]),
+  pearl("**Diagnose positively, exclude sensibly, treat in steps.**")],
+ summary=[
+  row(card("Recognise", [
+        "Pain/discomfort with **bowel habit change** for 6+ months",
+        "Bloating, urgency, mucus, worse after eating",
+        "Red flags: 60+, weight loss, bleeding, anaemia, family history"]),
+       card("Diagnose", [
+        "FBC, ESR/CRP, **coeliac serology**",
+        "**Faecal calprotectin** if diarrhoea",
+        "**CA125** in women 50+ with new symptoms",
+        "No need for routine colonoscopy"], kind="soft")),
+  row(card("Manage", [
+        "Explain and reassure; regular meals",
+        "Adjust fibre (oats, linseed), limit caffeine, alcohol",
+        "Activity; stress management",
+        "Dietitian / low FODMAP; CBT, hypnotherapy if refractory"]),
+       card("Prescribe", [
+        "**Antispasmodics**; peppermint oil",
+        "**Loperamide** for diarrhoea",
+        "Laxatives (**not lactulose**); linaclotide if refractory",
+        "**Low-dose TCA**, then SSRI"], kind="soft")),
+  pearl("**IBS is a diagnosis, not a dustbin**: red flags first.")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check for red flags before accepting IBS.")

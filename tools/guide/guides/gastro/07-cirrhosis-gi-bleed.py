@@ -91,3 +91,55 @@ T = topic("cirrhosis-gi-bleeding", "Cirrhosis, hepatitis and GI bleeding", "HCC 
   "Ascites and encephalopathy treatment", "Hepatitis B serology patterns", "Hepatitis C confirmation and treatment", "Upper GI bleed: scoring and no pre-endoscopy PPI"],
  "about 10 minutes. Decide: compensated or decompensated, and is there bleeding?",
  "NICE NG50 Cirrhosis in over 16s: assessment and management (2016, updated 2023); NICE CG141 Acute upper gastrointestinal bleeding in over 16s (2012, updated 2016); NICE CKS Hepatitis B; NICE CKS Hepatitis C; BASL/BSG guidance; UKHSA Green Book chapters on hepatitis A and B")
+
+enrich(T,
+ basics=[
+  head("What cirrhosis is and why it bleeds"),
+  para("**Cirrhosis** is the end stage of chronic liver injury: healthy liver is replaced by **scar tissue and regenerating nodules**. The main UK causes are **alcohol**, **MASLD** and **hepatitis B and C**. Scarring raises pressure in the portal vein (**portal hypertension**), which causes **varices** (swollen veins in the oesophagus that can bleed torrentially), **ascites** and a big spleen (low platelets). As function fails, albumin falls, INR rises, bilirubin rises (jaundice) and toxins reach the brain (**hepatic encephalopathy**). There's also a raised risk of **hepatocellular carcinoma (HCC)**."),
+  para("**Compensated** cirrhosis may cause no symptoms. **Decompensation** (jaundice, ascites, encephalopathy, variceal bleed) is a turning point and needs urgent assessment. **Upper GI bleeding** (haematemesis, melaena) is assessed with the **Glasgow-Blatchford score**: a score of **0** may be managed as an outpatient; anything else needs hospital assessment."),
+  table(["Term", "Meaning"], [
+        ["**Portal hypertension**", "High pressure in the portal circulation from scarring"],
+        ["**Varices**", "Dilated collateral veins (oesophageal/gastric) that can bleed"],
+        ["**Ascites**", "Fluid in the abdomen; risk of spontaneous bacterial peritonitis"],
+        ["**Hepatic encephalopathy**", "Confusion, drowsiness, flap (asterixis)"],
+        ["**Child-Pugh / MELD**", "Scores of cirrhosis severity"],
+        ["**Glasgow-Blatchford**", "Upper GI bleed risk score: 0 = low risk"],
+        ["**Melaena**", "Black, tarry, offensive stool from upper GI bleeding"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Cirrhosis care = surveillance (HCC every 6 months, varices), vaccination, nutrition, and spotting decompensation early.**")],
+ example=[
+  head("The case"),
+  para("Mr O, **58**, drinks **50 units a week**. He's noticed **ankle swelling and a bigger abdomen**, and his wife says he's been **muddled**. Spider naevi, palmar erythema, mild jaundice."),
+  flow(("Recognise", "Signs of chronic liver disease with ascites, jaundice and confusion = decompensated cirrhosis"),
+       ("Diagnose", "Same-day hospital assessment (decompensation); LFT, INR, FBC, U&E"),
+       ("Manage", "Admit; later: alcohol treatment, nutrition, HCC surveillance, variceal screening"),
+       ("Long term", "Ultrasound ± AFP every 6 months; endoscopy for varices; hepatitis A/B, flu, pneumococcal vaccines"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Vomiting fresh blood, HR 120?", "**999**: likely variceal bleed"],
+        ["Melaena, Glasgow-Blatchford 0?", "Can be managed as an **outpatient**"],
+        ["Who to assess for cirrhosis (NICE)?", "Harmful drinkers, hepatitis B/C, **MASLD with advanced fibrosis**"],
+        ["Analgesia in cirrhosis?", "**Paracetamol** (reduced dose if low weight); avoid NSAIDs and sedatives"],
+        ["Fever and abdominal pain with ascites?", "**SBP**: admit"]], w=[44, 56]),
+  pearl("**Decompensation or GI bleed with a score above 0 = hospital today.**")],
+ summary=[
+  row(card("Recognise", [
+        "Spider naevi, palmar erythema, gynaecomastia, jaundice",
+        "**Decompensation**: ascites, jaundice, encephalopathy, bleed",
+        "Upper GI bleed: haematemesis, melaena",
+        "Causes: alcohol, MASLD, hepatitis B/C"]),
+       card("Diagnose", [
+        "LFT, **albumin, INR**, FBC (low platelets)",
+        "Hepatitis B and C serology",
+        "Transient elastography / ELF",
+        "Glasgow-Blatchford score for bleeds"], kind="soft")),
+  row(card("Manage", [
+        "Decompensation → **same-day** hospital",
+        "**HCC surveillance**: ultrasound ± AFP **every 6 months**",
+        "Variceal screening endoscopy",
+        "Alcohol treatment; nutrition (late-evening snack)"]),
+       card("Prescribe", [
+        "Avoid **NSAIDs**, sedatives, opioids where possible",
+        "Varices: non-selective beta-blocker (specialist)",
+        "Encephalopathy: lactulose, rifaximin",
+        "Vaccinate: hepatitis A/B, flu, pneumococcal"], kind="soft")),
+  pearl("**Scan every 6 months; act on decompensation the same day.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for signs of decompensation.")

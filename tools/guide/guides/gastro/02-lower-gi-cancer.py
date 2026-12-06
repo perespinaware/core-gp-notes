@@ -91,3 +91,53 @@ T = topic("colorectal-cancer-fit", "Colorectal cancer, FIT and bowel screening",
   "Bowel screening ages and interval", "Lynch syndrome cancers and testing", "Family history referral criteria", "IBD surveillance timing"],
  "about 10 minutes. Ask: is there a mass, and has FIT been done?",
  "NICE NG12 Suspected cancer: recognition and referral (lower GI, updated 2023); NICE DG56 Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care (2023); NHS Bowel Cancer Screening Programme; BSG guidelines for iron deficiency anaemia (2021); NICE DG27 Molecular testing for Lynch syndrome in colorectal cancer (2017); BSG post-polypectomy surveillance (2020)")
+
+enrich(T,
+ basics=[
+  head("How bowel cancer develops and is found"),
+  para("Most **colorectal cancers** grow slowly from **adenomatous polyps** over about 10 years, which is why screening works: finding and removing polyps prevents cancer. Risk rises with **age**, family history, **Lynch syndrome**, **IBD**, obesity, smoking, alcohol, red and processed meat and inactivity. Right-sided cancers often present with **iron-deficiency anaemia** and weight loss; left-sided and rectal cancers with **change in bowel habit** and **rectal bleeding**."),
+  para("**FIT** (faecal immunochemical test) detects tiny amounts of human blood in stool. It's used in two ways: the **national screening programme** (ages 50–74, every 2 years) and, at a lower threshold, to **triage symptomatic patients** in primary care: a FIT of **10 µg Hb/g or more** means referral on the **suspected cancer pathway**. A rectal or abdominal **mass** is referred regardless."),
+  table(["Term", "Meaning"], [
+        ["**FIT**", "Faecal immunochemical test for human haemoglobin"],
+        ["**Adenoma**", "Benign polyp that can become cancer"],
+        ["**Lynch syndrome**", "Inherited mismatch-repair defect: bowel, endometrial and other cancers"],
+        ["**Suspected cancer pathway**", "Urgent referral (diagnosis or exclusion within 28 days)"],
+        ["**Iron-deficiency anaemia**", "Low Hb with low ferritin: look for GI blood loss"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**FIT 10 or more → suspected cancer pathway.** A negative FIT doesn't override a mass or strong clinical concern.")],
+ example=[
+  head("The case"),
+  para("Mrs D, **63**, has had **looser stools** for 8 weeks and feels tired. No rectal bleeding. Hb **98**, ferritin **8**. Abdominal and rectal examination normal."),
+  flow(("Recognise", "Change in bowel habit with iron-deficiency anaemia over 60"),
+       ("Diagnose", "FIT; coeliac serology; FBC/ferritin already abnormal"),
+       ("Manage", "FIT 10+ → suspected cancer pathway; IDA itself also warrants lower and upper GI investigation"),
+       ("Treat", "Oral iron while awaiting investigation (after FIT sample is taken)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Palpable rectal mass, FIT not done?", "Refer on the **suspected cancer pathway** (no FIT needed)"],
+        ["FIT negative but symptoms persist?", "Safety-net; re-assess; consider referral if ongoing concern"],
+        ["Screening age range in England?", "**50–74**, FIT every 2 years"],
+        ["Bowel cancer in a 45-year-old with mother and uncle affected?", "Consider **Lynch**: genetics referral"],
+        ["Anal ulceration?", "Suspected cancer pathway (anal cancer)"]], w=[44, 56]),
+  pearl("**FIT first for most symptoms; mass = refer anyway.**")],
+ summary=[
+  row(card("Recognise", [
+        "Change in bowel habit, rectal bleeding, weight loss",
+        "**Iron-deficiency anaemia** (right-sided)",
+        "Abdominal/rectal mass; anal ulceration",
+        "Risk: age, family history, Lynch, IBD"]),
+       card("Diagnose", [
+        "**FIT** in symptomatic patients",
+        "**10 µg Hb/g or more** → suspected cancer pathway",
+        "FBC, ferritin; coeliac serology if IDA",
+        "Mass → refer regardless of FIT"], kind="soft")),
+  row(card("Manage", [
+        "Screening **50–74**, every 2 years",
+        "Lynch: colonoscopy surveillance (specialist)",
+        "IBD: surveillance colonoscopy",
+        "Support after diagnosis; stoma care"]),
+       card("Know", [
+        "Most cancers arise from adenomas",
+        "FIT detects human Hb only",
+        "Negative FIT + ongoing concern → safety-net/re-assess",
+        "Aspirin lowers risk in Lynch (specialist)"], kind="soft")),
+  pearl("**FIT 10, mass anyway, screen 50 to 74.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note age, symptoms and FIT result.")

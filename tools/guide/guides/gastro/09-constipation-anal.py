@@ -97,3 +97,57 @@ T = topic("constipation-anal-conditions", "Constipation, haemorrhoids and anal c
   "Acute versus chronic fissure treatment", "Thrombosed external haemorrhoid timing", "Perianal abscess management", "Atypical fissure causes"],
  "about 10 minutes. Ask: opioid-induced? impacted? red flags?",
  "NICE CKS Constipation; NICE CKS Haemorrhoids; NICE CKS Anal fissure; NICE CKS Perianal abscess; NICE TA211 Prucalopride (2010); NICE TA345 Naloxegol (2015); NICE NG12 Suspected cancer; BNF")
+
+enrich(T,
+ basics=[
+  head("Constipation and the anal canal"),
+  para("**Constipation** means infrequent stools (fewer than 3 a week), hard stools, straining or a feeling of incomplete emptying. Most is **functional** (low fibre, low fluid, inactivity) or **drug-induced** (**opioids**, iron, calcium channel blockers, anticholinergics). New constipation in an older person, with weight loss or bleeding, needs investigation for **bowel cancer**; also check calcium and thyroid. Laxatives work in different ways: **bulk-forming** (ispaghula), **osmotic** (macrogol, lactulose), **stimulant** (senna, bisacodyl) and **softeners** (docusate)."),
+  para("The **anal canal** causes a lot of pain and bleeding that patients find embarrassing. **Haemorrhoids** are swollen vascular cushions (painless bright red bleeding unless **thrombosed**). An **anal fissure** is a tear in the anal lining causing **severe pain on defecation** and a streak of blood. A **perianal abscess** is a painful, hot swelling needing **drainage**. **Pilonidal disease** affects the natal cleft. Always consider **anal cancer** with a mass or ulcer."),
+  table(["Condition", "Pain", "Clue"], [
+        ["**Haemorrhoids**", "Painless (unless thrombosed)", "Bright red blood on paper, prolapse"],
+        ["**Thrombosed external haemorrhoid**", "Severe, acute", "Purple tender lump at anal verge"],
+        ["**Anal fissure**", "**Severe, tearing, on defecation**, lasting hours", "Usually posterior midline; anterior/lateral → think Crohn's, STI"],
+        ["**Perianal abscess**", "Constant, throbbing", "Hot, tender swelling, fever"],
+        ["**Anal cancer**", "Variable", "Mass, ulcer, bleeding; HPV, HIV"]], title="Anal conditions", w=[30, 32, 38], k=0),
+  table(["Term", "Meaning"], [
+        ["**Faecal impaction**", "Hard stool mass; overflow diarrhoea in older people"],
+        ["**Opioid-induced constipation**", "Use osmotic + stimulant; avoid bulk-forming"],
+        ["**Overflow incontinence**", "Liquid stool leaking around impaction"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**'Diarrhoea' in a frail older person may be overflow from impaction**: do a rectal exam.")],
+ example=[
+  head("The case"),
+  para("Ms T, **29**, had a **hard stool** 2 weeks ago and now has **severe pain on opening her bowels** lasting an hour, with fresh blood on the paper. She's frightened to go to the toilet. Inspection: a **posterior midline tear**."),
+  flow(("Recognise", "Painful defecation with posterior tear = acute anal fissure"),
+       ("Diagnose", "Clinical; no rectal exam if too painful"),
+       ("Manage", "Soften stools: fibre, fluids, bulk-forming or osmotic laxative; warm baths; topical anaesthetic short term"),
+       ("Chronic (over 6 weeks)", "Topical GTN 0.4% twice daily for 6–8 weeks (headache common); refer if not healed"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Hot, painful perianal swelling, fever?", "**Perianal abscess**: same-day surgical drainage"],
+        ["Severe pain from a purple lump at the anus for 2 days?", "**Thrombosed haemorrhoid**: consider excision **within 72 hours**"],
+        ["Constipated on morphine?", "**Osmotic + stimulant** laxative; avoid bulk-forming"],
+        ["New constipation, 70, weight loss?", "**FIT**/suspected cancer pathway; Ca, TFT"],
+        ["Fissure in a lateral position with diarrhoea?", "Consider **Crohn's** (or STI, cancer)"]], w=[44, 56]),
+  pearl("**Pain on defecation = fissure; painless bleeding = haemorrhoids; hot lump = abscess.**")],
+ summary=[
+  row(card("Recognise", [
+        "Constipation: hard, infrequent, straining",
+        "Drugs: **opioids**, iron, CCBs, anticholinergics",
+        "Red flags: age, weight loss, bleeding, anaemia",
+        "Anal pain on defecation = **fissure**"]),
+       card("Diagnose", [
+        "Rectal exam (impaction, mass)",
+        "Calcium, TFT if persistent",
+        "**FIT** if red flags",
+        "Lateral fissure → Crohn's, STI, cancer"], kind="soft")),
+  row(card("Manage", [
+        "Fibre, fluids, activity",
+        "Impaction: macrogol high dose or enemas",
+        "**Abscess → same-day drainage**",
+        "Thrombosed haemorrhoid: excision within **72 h**"]),
+       card("Prescribe", [
+        "Order: **bulk-forming → osmotic → stimulant**",
+        "Opioids: **osmotic + stimulant** (not bulk)",
+        "Chronic fissure: **GTN 0.4% for 6–8 weeks**",
+        "Haemorrhoids: topical preparations short term"], kind="soft")),
+  pearl("**Right laxative, right order; examine the anus.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the drug list and the pain pattern.")

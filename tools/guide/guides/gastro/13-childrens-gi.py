@@ -77,3 +77,54 @@ T = topic("childrens-gastro", "Children's gastrointestinal problems", "Infant re
   "Colic", "Constipation red flags", "Disimpaction and maintenance", "Appendicitis, jaundice, threadworm"],
  "about 9 minutes. Colour of vomit and age of child decide most answers.",
  "NICE NG1 Gastro-oesophageal reflux disease in children and young people (2015, updated 2019); NICE CG99 Constipation in children and young people (2010); NICE CKS Cow's milk allergy in children; iMAP Milk Allergy in Primary Care guideline (2019); NICE CKS Infantile colic; NICE CG98 Jaundice in newborn babies (updated 2023)")
+
+enrich(T,
+ basics=[
+  head("Children's gut problems: normal vs worrying"),
+  para("Babies often **posset** (bring up small amounts of milk), cry and have irregular stools: most is **normal**. **Infant reflux** peaks around **4 months** and settles by 1 year; **colic** (inconsolable crying in a well, thriving baby) peaks at about 6 weeks and settles by 3–4 months. The GP's job is to reassure where things are normal and to spot the **surgical emergencies**: **bilious (green) vomiting** (malrotation with volvulus), **projectile vomiting** at 2–8 weeks (**pyloric stenosis**), and colicky pain with **redcurrant jelly stool** at 6–18 months (**intussusception**)."),
+  para("**Cow's milk protein allergy** causes reflux, eczema, diarrhoea or blood in stool in infants and is managed with **extensively hydrolysed formula** (or maternal dairy exclusion if breastfed). **Constipation** in children is very common: treat with **macrogol** (Movicol Paediatric) and a **disimpaction** regimen if impacted, and look for red flags (delayed meconium over 48 hours → **Hirschsprung's**)."),
+  table(["Term", "Meaning"], [
+        ["**Bilious vomiting**", "Green vomit: bowel obstruction until proven otherwise"],
+        ["**Pyloric stenosis**", "Thickened pylorus: projectile non-bilious vomiting, hungry baby, olive mass"],
+        ["**Intussusception**", "Bowel telescopes into itself: colicky pain, pallor, redcurrant jelly stool"],
+        ["**CMPA**", "Cow's milk protein allergy (IgE or non-IgE)"],
+        ["**eHF / AAF**", "Extensively hydrolysed formula / amino acid formula"],
+        ["**Hirschsprung's**", "Absent ganglion cells: delayed meconium, distension"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Green vomit in a baby = same-day surgical emergency.**")],
+ example=[
+  head("The case"),
+  para("A **5-week-old boy** has had **projectile vomiting** after every feed for 4 days. The vomit is milky, not green. He feeds hungrily afterwards and is losing weight."),
+  flow(("Recognise", "Projectile non-bilious vomiting, hungry, 2–8 weeks, boy = pyloric stenosis"),
+       ("Diagnose", "Test feed (olive mass); ultrasound; bloods (hypochloraemic hypokalaemic alkalosis)"),
+       ("Manage", "Same-day paediatric surgical referral"),
+       ("Treat", "Fluid and electrolyte correction, then pyloromyotomy"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Baby with green vomiting?", "**Malrotation with volvulus**: emergency"],
+        ["9-month-old with episodic screaming, pallor and redcurrant jelly stool?", "**Intussusception**: emergency"],
+        ["Formula-fed baby with reflux, eczema and blood-streaked stools?", "**CMPA**: extensively hydrolysed formula"],
+        ["Thriving baby who regurgitates after feeds?", "**Reassure**; no PPI for uncomplicated regurgitation"],
+        ["4-year-old with hard stools and soiling?", "Impaction: **Movicol Paediatric disimpaction**, then maintenance"]], w=[44, 56]),
+  pearl("**Projectile = pylorus; green = volvulus; redcurrant jelly = intussusception.**")],
+ summary=[
+  row(card("Recognise", [
+        "Reflux: normal, peaks **4 months**, resolves by 1 year",
+        "Colic: well, thriving, settles by 3–4 months",
+        "Pyloric stenosis: **2–8 weeks**, projectile",
+        "Intussusception: **6–18 months**, redcurrant jelly"]),
+       card("Red flags", [
+        "**Bilious vomiting**",
+        "Faltering growth, blood in stool",
+        "Delayed meconium **over 48 h** (Hirschsprung's)",
+        "Distension, lethargy"], kind="soft")),
+  row(card("Manage", [
+        "Reassure normal reflux and colic",
+        "Surgical emergencies → **same day**",
+        "CMPA: dietitian; reintroduce via milk ladder later",
+        "Constipation: diet, toileting, laxatives for months"]),
+       card("Prescribe", [
+        "No PPI for uncomplicated regurgitation",
+        "CMPA: **eHF**; **AAF** if severe/anaphylaxis",
+        "Constipation: **Movicol Paediatric**, disimpaction regimen",
+        "Then maintenance; stimulant if needed"], kind="soft")),
+  pearl("**Most is normal; know the three surgical emergencies.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the age and the colour of the vomit.")

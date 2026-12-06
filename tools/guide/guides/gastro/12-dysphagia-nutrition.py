@@ -82,3 +82,55 @@ T = topic("dysphagia-oesophagus-nutrition", "Dysphagia, oesophageal disorders, m
   "Food first and ONS", "Refeeding syndrome", "Vitamin deficiencies"],
  "about 8 minutes. Dysphagia always gets urgent endoscopy.",
  "NICE NG12 Suspected cancer; BSG Guidelines on the diagnosis and management of Barrett's oesophagus; BSG Guideline on eosinophilic oesophagitis (2022); NICE CG32 Nutrition support for adults (updated 2017); BAPEN Malnutrition Universal Screening Tool; NICE CKS Malnutrition")
+
+enrich(T,
+ basics=[
+  head("Swallowing problems and nutrition"),
+  para("**Dysphagia** (difficulty swallowing) is always a **red flag**: it needs an **urgent direct-access endoscopy** to exclude **oesophageal cancer**. The history helps: **oropharyngeal** dysphagia (trouble starting the swallow, coughing, nasal regurgitation) suggests neurological causes (stroke, MND, Parkinson's); **oesophageal** dysphagia (food sticking in the chest) suggests a structural or motility problem. Progressive dysphagia for **solids then liquids** with weight loss suggests cancer; dysphagia for **solids and liquids from the start** suggests **achalasia**; intermittent food sticking in a young atopic man suggests **eosinophilic oesophagitis**."),
+  para("**Malnutrition** is common and under-recognised, especially in older people, cancer, COPD, dementia and after illness. Screen with **MUST**. Feed cautiously when someone has eaten very little for a long time: **refeeding syndrome** causes dangerous falls in **phosphate**, potassium and magnesium. In alcohol misuse and malnutrition, give **thiamine** to prevent **Wernicke's encephalopathy**."),
+  table(["Term", "Meaning"], [
+        ["**Achalasia**", "Failure of the lower oesophageal sphincter to relax"],
+        ["**Barrett's oesophagus**", "Metaplasia from chronic reflux; adenocarcinoma risk"],
+        ["**Pharyngeal pouch**", "Older person, regurgitation of undigested food, halitosis, gurgling"],
+        ["**MUST**", "Malnutrition Universal Screening Tool (BMI, weight loss, acute illness)"],
+        ["**Refeeding syndrome**", "Electrolyte shifts (low phosphate) when feeding restarts"],
+        ["**ONS**", "Oral nutritional supplements (sip feeds)"],
+        ["**PEG**", "Percutaneous endoscopic gastrostomy feeding tube"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Dysphagia = urgent endoscopy**, whatever the age.")],
+ example=[
+  head("The case"),
+  para("Mr V, **67**, smoker and heavy drinker with long-standing reflux, has **food sticking** behind his sternum for 6 weeks, now with soft foods too. He's lost **6 kg**."),
+  flow(("Recognise", "Progressive dysphagia with weight loss and risk factors = possible oesophageal cancer"),
+       ("Diagnose", "Urgent direct-access upper GI endoscopy (suspected cancer pathway)"),
+       ("Manage", "MUST screening; dietary advice and ONS; thiamine if alcohol misuse"),
+       ("Support", "Smoking and alcohol support; safety-net for total dysphagia (can't swallow saliva = same day)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Can't swallow saliva after eating steak?", "**Food bolus impaction**: same-day ED"],
+        ["25-year-old with asthma and intermittent food sticking?", "**Eosinophilic oesophagitis**: endoscopy with biopsies"],
+        ["Dysphagia to solids and liquids from the start, regurgitation?", "**Achalasia**: endoscopy then manometry"],
+        ["Malnourished woman starting to eat again: blood test to check?", "**Phosphate** (refeeding)"],
+        ["Confusion, ataxia and nystagmus in an alcohol user?", "**Wernicke's**: urgent IV thiamine"]], w=[44, 56]),
+  pearl("**Dysphagia, weight loss, older smoker: cancer until proven otherwise.**")],
+ summary=[
+  row(card("Recognise", [
+        "Progressive solids → liquids, weight loss: **cancer**",
+        "Solids and liquids from start: **achalasia**",
+        "Young atopic, bolus: **eosinophilic oesophagitis**",
+        "Older, regurgitation, halitosis: **pharyngeal pouch**"]),
+       card("Diagnose", [
+        "Dysphagia → **urgent direct-access endoscopy** (within 2 weeks)",
+        "Oropharyngeal: neurological assessment, SLT",
+        "**MUST** for malnutrition",
+        "Bloods: phosphate, K, Mg before refeeding"], kind="soft")),
+  row(card("Manage", [
+        "Total dysphagia/bolus → **same day**",
+        "Food-first advice, then **ONS**",
+        "Refeeding risk: start slowly",
+        "Barrett's: PPI + surveillance"]),
+       card("Prescribe", [
+        "**Thiamine** in alcohol misuse/malnutrition",
+        "B12 after gastrectomy/bypass",
+        "ONS: usually 2 a day; review",
+        "Avoid dry tablets in dysphagia: liquid forms"], kind="soft")),
+  pearl("**Endoscope dysphagia; screen and feed the malnourished carefully.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the pattern of dysphagia.")

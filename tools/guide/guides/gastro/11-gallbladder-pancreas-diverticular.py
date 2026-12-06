@@ -76,3 +76,59 @@ T = topic("gallstones-pancreatitis-diverticular-hernias", "Gallstones, pancreati
   "Diverticulitis without antibiotics", "Diverticulitis antibiotics and referral", "Inguinal and femoral hernias", "Hernias in children"],
  "about 9 minutes. Diverticulitis antibiotic rules are the commonest question.",
  "NICE CG188 Gallstone disease (2014); NICE NG104 Pancreatitis (2018); NICE NG147 Diverticular disease (2019); NICE CKS Diverticular disease; NICE CKS Hernia (inguinal, femoral, umbilical); NICE NG12 Suspected cancer")
+
+enrich(T,
+ basics=[
+  head("Gallstones, the pancreas and diverticula"),
+  para("**Gallstones** are very common and often silent. When a stone temporarily blocks the gallbladder outlet it causes **biliary colic** (RUQ/epigastric pain, often after fatty food, lasting hours, then settling). If the gallbladder becomes inflamed it's **acute cholecystitis** (constant pain, fever, **Murphy's sign**). A stone in the common bile duct can cause **jaundice**, **cholangitis** (Charcot's triad: fever, jaundice, RUQ pain) or **pancreatitis**."),
+  para("**Acute pancreatitis** (severe epigastric pain radiating to the back, vomiting) is mostly caused by **gallstones** and **alcohol**; it's an emergency. **Chronic pancreatitis** (usually alcohol) causes pain, **steatorrhoea** (fat malabsorption) and **diabetes**; test **faecal elastase** and treat with pancreatic enzymes. **Diverticula** are pouches in the colon wall (common with age and low fibre); **diverticulitis** is infection/inflammation, usually left iliac fossa pain with fever. **Hernias** are mostly managed electively, but **femoral hernias** and irreducible or painful hernias are urgent."),
+  table(["Condition", "Key features"], [
+        ["**Biliary colic**", "Episodic RUQ pain, no fever, normal bloods"],
+        ["**Acute cholecystitis**", "Constant pain, fever, **Murphy's sign** → admit"],
+        ["**Cholangitis**", "**Charcot's triad** → emergency"],
+        ["**Acute pancreatitis**", "Epigastric pain to back, vomiting → admit"],
+        ["**Diverticulitis**", "LIF pain, fever, change in bowel habit"],
+        ["**Femoral hernia**", "Below and lateral to pubic tubercle; women; strangulates"]], title="Quick recognition", w=[30, 70], k=0),
+  table(["Term", "Meaning"], [
+        ["**Murphy's sign**", "Arrest of inspiration on palpating RUQ"],
+        ["**Faecal elastase**", "Stool test for pancreatic insufficiency"],
+        ["**PERT**", "Pancreatic enzyme replacement therapy (Creon) with meals"],
+        ["**Diverticulosis vs diverticulitis**", "Pouches present vs inflamed/infected"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Pain + fever + jaundice = cholangitis: emergency.**")],
+ example=[
+  head("The case"),
+  para("Mrs G, **46**, BMI 32, has had three episodes of **RUQ pain after meals** lasting 2–3 hours over 2 months. Between attacks she's well. Today she's pain-free, afebrile, LFTs normal."),
+  flow(("Recognise", "Episodic post-prandial RUQ pain, well between = biliary colic"),
+       ("Diagnose", "Abdominal ultrasound; LFTs"),
+       ("Manage", "Refer for elective laparoscopic cholecystectomy if gallstones; analgesia for attacks"),
+       ("Safety-net", "Fever, persistent pain, jaundice or dark urine → urgent assessment"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Now constant pain, fever 38.5, Murphy's positive?", "**Acute cholecystitis**: admit"],
+        ["Severe epigastric pain to back, vomiting, heavy drinker?", "**Acute pancreatitis**: admit"],
+        ["Pale floating stools, weight loss, diabetes, alcohol history?", "**Chronic pancreatitis**: faecal elastase, **Creon**"],
+        ["Well 60-year-old with mild LIF pain, afebrile?", "Uncomplicated diverticulitis: **no antibiotics** (watch and wait)"],
+        ["Groin lump below and lateral to pubic tubercle in a woman?", "**Femoral hernia**: urgent surgical referral"]], w=[44, 56]),
+  pearl("**Colic → elective surgery; fever → admit; jaundice + fever → emergency.**")],
+ summary=[
+  row(card("Recognise", [
+        "Biliary colic: episodic, afebrile",
+        "Cholecystitis: fever, Murphy's",
+        "Cholangitis: **Charcot's triad**",
+        "Pancreatitis: epigastric → back; gallstones, alcohol"]),
+       card("Diagnose", [
+        "Ultrasound for gallstones",
+        "LFTs; amylase/lipase in hospital",
+        "**Faecal elastase** (chronic pancreatitis)",
+        "CT if diverticulitis uncertain"], kind="soft")),
+  row(card("Manage", [
+        "Cholecystitis, pancreatitis, cholangitis → **admit**",
+        "Biliary colic → elective cholecystectomy",
+        "Diverticulitis well → **no antibiotics**; unwell → co-amoxiclav **5 days**",
+        "Femoral/irreducible hernia → urgent; children's hernias refer all"]),
+       card("Prescribe", [
+        "Analgesia: NSAID/paracetamol for colic",
+        "**Creon** with meals and snacks",
+        "Diverticular disease: high fibre",
+        "Pancreatic cancer: new diabetes + weight loss over 60 → CT"], kind="soft")),
+  pearl("**Fever changes everything in RUQ pain.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note fever and jaundice.")

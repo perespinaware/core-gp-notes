@@ -94,3 +94,59 @@ T = topic("abnormal-lfts-fatty-liver", "Abnormal liver tests and fatty liver dis
   "The ELF threshold", "MASLD lifestyle and statin advice", "Drugs that cause abnormal LFTs", "When to refer urgently"],
  "about 10 minutes. Name the pattern first; then think of the commonest causes.",
  "BSG guidelines on the management of abnormal liver blood tests (Newsome et al., 2018); NICE NG49 Non-alcoholic fatty liver disease: assessment and management (2016); NICE CKS Non-alcoholic fatty liver disease; NICE CG100 Alcohol-use disorders: diagnosis and management of physical complications (2010, updated 2017); NICE NG12")
+
+enrich(T,
+ basics=[
+  head("Reading liver function tests"),
+  para("'Liver function tests' are mostly markers of **damage**, not function. **ALT** (and AST) rise when **liver cells (hepatocytes) are injured**: fatty liver, alcohol, viral hepatitis, drugs. **ALP** and **GGT** rise when **bile flow** is blocked or the bile ducts are inflamed (**cholestatic** pattern): gallstones, PBC/PSC, tumours, drugs. ALP also comes from **bone** (Paget's, metastases, growth, pregnancy), so a raised ALP with a normal GGT points to bone. True liver **function** shows in **albumin**, **bilirubin** and **clotting (INR)**."),
+  para("The commonest cause of abnormal LFTs in the UK is **metabolic dysfunction-associated steatotic liver disease (MASLD**, previously NAFLD): fat in the liver linked to obesity, type 2 diabetes and metabolic syndrome. Most people never progress, but some develop **fibrosis** and cirrhosis. NICE recommends checking fibrosis risk with **FIB-4** then **ELF** (or FibroScan) so the right people are referred."),
+  table(["Pattern", "Think of"], [
+        ["**ALT raised** (hepatocellular)", "MASLD, alcohol, viral hepatitis, drugs, autoimmune, haemochromatosis"],
+        ["**ALP + GGT raised** (cholestatic)", "Gallstones, PBC, PSC, malignancy, drugs (co-amoxiclav)"],
+        ["**ALP raised, GGT normal**", "Bone: Paget's, metastases, fractures, growth, pregnancy"],
+        ["**GGT raised alone**", "Alcohol, enzyme-inducing drugs, MASLD"],
+        ["**Isolated unconjugated bilirubin**", "**Gilbert's syndrome** (rises when fasting/unwell)"],
+        ["**AST:ALT over 2**", "Suggests alcohol-related liver disease"]], title="LFT patterns", w=[34, 66], k=0),
+  table(["Term", "Meaning"], [
+        ["**MASLD**", "Steatotic liver disease with metabolic risk factors"],
+        ["**FIB-4**", "Score from age, AST, ALT and platelets estimating fibrosis"],
+        ["**ELF test**", "Enhanced liver fibrosis blood test: 10.51+ = advanced fibrosis"],
+        ["**Liver screen**", "Hepatitis B/C, ferritin/transferrin saturation, autoantibodies, immunoglobulins, caeruloplasmin (young), alpha-1 antitrypsin"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**ALT = liver cells; ALP + GGT = bile ducts; ALP alone = bone.**")],
+ example=[
+  head("The case"),
+  para("Mr N, **52**, BMI **33**, type 2 diabetes, has an **ALT of 68** on routine bloods. Drinks 8 units a week. Ultrasound shows a **fatty liver**. Platelets normal."),
+  flow(("Recognise", "Raised ALT with metabolic risk factors and steatosis = likely MASLD"),
+       ("Diagnose", "Liver screen to exclude other causes; FIB-4 (then ELF if indeterminate)"),
+       ("Manage", "Low FIB-4 / ELF under 10.51: lifestyle, weight loss, re-check fibrosis every 3 years; advanced fibrosis: hepatology"),
+       ("Treat risk", "Optimise diabetes, statin (safe in MASLD), BP; alcohol advice"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["ELF 11.2?", "**Advanced fibrosis**: refer to hepatology"],
+        ["Can he take a statin?", "**Yes**: statins are safe in MASLD"],
+        ["Raised ALP and GGT, RUQ pain, after co-amoxiclav?", "**Drug-induced cholestasis**: stop; monitor"],
+        ["Isolated bilirubin 32, normal LFTs otherwise, after fasting?", "**Gilbert's**: reassure"],
+        ["Raised ALP, normal GGT, bone pain, 75-year-old?", "Bone cause: **Paget's** or metastases"]], w=[44, 56]),
+  pearl("**Pattern, screen, fibrosis score, then decide.**")],
+ summary=[
+  row(card("Recognise", [
+        "ALT: hepatocellular; ALP + GGT: cholestatic",
+        "ALP alone: bone",
+        "Isolated unconjugated bilirubin: Gilbert's",
+        "Drugs: co-amoxiclav, statins (mild), methotrexate, TB drugs"]),
+       card("Diagnose", [
+        "Repeat; **liver screen**",
+        "Ultrasound",
+        "MASLD: **FIB-4 → ELF** (10.51+ advanced)",
+        "Alcohol: AUDIT; AST:ALT"], kind="soft")),
+  row(card("Manage", [
+        "MASLD: weight loss 7–10%, activity, diabetes control",
+        "Re-check fibrosis every 3 years (low risk)",
+        "Refer: advanced fibrosis, cirrhosis signs, unexplained persistent abnormality",
+        "Hepatitis B/C → specialist"]),
+       card("Prescribe", [
+        "**Statins safe** in MASLD",
+        "Stop hepatotoxic drugs",
+        "Vaccinate hepatitis A/B if chronic liver disease",
+        "Avoid alcohol excess"], kind="soft")),
+  pearl("**Most raised ALT is fat; find the few with fibrosis.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Name the pattern before reading the options.")

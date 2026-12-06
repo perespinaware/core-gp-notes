@@ -77,3 +77,55 @@ T = topic("specific-liver-diseases", "Specific liver diseases: haemochromatosis,
  ["Liver screen", "Haemochromatosis", "PBC", "PSC", "Autoimmune hepatitis", "Wilson's", "Gilbert's and A1AT", "Drug-induced liver injury"],
  "about 9 minutes. Pair each condition with its key blood test.",
  "NICE CKS Haemochromatosis; BSG Guidelines on the management of haemochromatosis (2018); EASL Clinical Practice Guidelines on PBC; BSG/UK-PBC Guidelines for PBC (2018); BSG Guidelines on PSC (2019); BSG/BASL Guidelines on the management of abnormal liver blood tests (2018); BNF")
+
+enrich(T,
+ basics=[
+  head("Specific liver diseases: the patterns to recognise"),
+  para("After MASLD and alcohol, a handful of specific liver diseases come up repeatedly in the AKT. **Haemochromatosis** is inherited **iron overload** (HFE gene, C282Y): iron deposits damage the liver, pancreas (diabetes), heart, joints and skin (bronze). **Primary biliary cholangitis (PBC)** is autoimmune destruction of small bile ducts, mostly in **middle-aged women**: itch, fatigue, raised ALP, **anti-mitochondrial antibody (AMA)**. **Primary sclerosing cholangitis (PSC)** scars the larger bile ducts and is strongly linked with **ulcerative colitis**. **Autoimmune hepatitis** causes a hepatitic picture with raised **IgG** and autoantibodies."),
+  para("**Wilson's disease** is inherited **copper** overload in **young people** (liver disease plus **neuropsychiatric** symptoms, Kayser–Fleischer rings, low caeruloplasmin). **Alpha-1 antitrypsin deficiency** causes **emphysema in young non-smokers** and liver disease. **Gilbert's syndrome** is a harmless rise in unconjugated bilirubin. **Drug-induced liver injury** is common: co-amoxiclav (cholestatic, can appear weeks after the course), flucloxacillin, statins, methotrexate, anti-TB drugs, nitrofurantoin."),
+  table(["Condition", "Key test"], [
+        ["**Haemochromatosis**", "**Transferrin saturation** (over 50% men, 45% women) + ferritin → **HFE genotype**"],
+        ["**PBC**", "Raised ALP, **AMA positive**, raised IgM"],
+        ["**PSC**", "Cholestatic LFTs, MRCP; UC association"],
+        ["**Autoimmune hepatitis**", "Raised ALT, **raised IgG**, ANA/ASMA"],
+        ["**Wilson's**", "Low **caeruloplasmin**, high urinary copper"],
+        ["**Alpha-1 antitrypsin**", "Low A1AT level, phenotype"],
+        ["**Gilbert's**", "Isolated **unconjugated** bilirubin, normal FBC"]], title="One test to remember for each", w=[30, 70], k=0),
+  pearl("**Ferritin alone isn't enough**: it rises with inflammation, alcohol and MASLD. Check **transferrin saturation**.")],
+ example=[
+  head("The case"),
+  para("Mr I, **47**, has **joint pains** in his hands, tiredness, erectile dysfunction and a new diagnosis of **diabetes**. ALT 70. Ferritin **1,100**, transferrin saturation **68%**."),
+  flow(("Recognise", "Arthropathy, diabetes, hypogonadism and raised ferritin with high transferrin saturation = haemochromatosis"),
+       ("Diagnose", "HFE genotype (C282Y homozygous); assess liver (fibrosis)"),
+       ("Manage", "Refer: venesection to target ferritin; screen first-degree relatives"),
+       ("Advise", "Avoid iron and vitamin C supplements; limit alcohol"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Woman, 55, itch and tiredness, raised ALP, AMA positive?", "**PBC**: ursodeoxycholic acid (specialist)"],
+        ["UC patient with rising ALP?", "**PSC**: MRCP; annual colonoscopy"],
+        ["22-year-old with tremor, mood change and raised ALT?", "**Wilson's**: caeruloplasmin, slit-lamp"],
+        ["Cholestatic jaundice 3 weeks after co-amoxiclav?", "**Drug-induced** cholestasis"],
+        ["Emphysema at 38, never smoked?", "**Alpha-1 antitrypsin deficiency**"]], w=[44, 56]),
+  pearl("**Transferrin saturation, AMA, IgG, caeruloplasmin: four tests, four diseases.**")],
+ summary=[
+  row(card("Recognise", [
+        "Haemochromatosis: joints, diabetes, ED, bronze skin",
+        "PBC: middle-aged woman, itch",
+        "PSC: UC, cholestasis",
+        "Wilson's: under 40, liver + neuropsychiatric"]),
+       card("Diagnose", [
+        "Haemochromatosis: **TSAT + ferritin → HFE**",
+        "PBC: **AMA**; AIH: **IgG**, ANA/ASMA",
+        "Wilson's: **caeruloplasmin**",
+        "Gilbert's: isolated unconjugated bilirubin"], kind="soft")),
+  row(card("Manage", [
+        "Haemochromatosis: **venesection**; screen relatives",
+        "PBC: **ursodeoxycholic acid**",
+        "PSC: annual **colonoscopy** if UC",
+        "Gilbert's: **reassure**"]),
+       card("Drugs and liver", [
+        "Co-amoxiclav: delayed cholestasis",
+        "Flucloxacillin, nitrofurantoin, methotrexate, anti-TB drugs",
+        "Statins: mild ALT rise acceptable (under 3x)",
+        "AIH: steroids, azathioprine (specialist)"], kind="soft")),
+  pearl("**Match the patient to the pattern, then the one key test.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Age and sex point to the diagnosis.")
