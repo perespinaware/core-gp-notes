@@ -1,0 +1,21 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- growth chart: axes and centile curves -->
+ <path d="M40 30 L40 170 L200 170" stroke="#90cdf4" stroke-width="3"/>
+ <path d="M46 150 C90 120 130 95 196 70" stroke="#ffb86b" stroke-width="4"/>
+ <path d="M46 160 C90 136 130 115 196 95" stroke="#ffb86b" stroke-width="2" opacity="0.6"/>
+ <path d="M46 140 C90 104 130 75 196 45" stroke="#ffb86b" stroke-width="2" opacity="0.6"/>
+ <circle cx="150" cy="90" r="5" stroke="#fc8181" stroke-width="3"/>
+ <!-- building blocks -->
+ <rect x="250" y="110" width="56" height="56" rx="6" stroke="#68d391" stroke-width="4"/>
+ <rect x="312" y="110" width="56" height="56" rx="6" stroke="#f6e05e" stroke-width="4"/>
+ <rect x="281" y="50" width="56" height="56" rx="6" stroke="#b794f4" stroke-width="4"/>
+ <path d="M268 150 L278 126 L288 150 M272 142 L284 142" stroke="#68d391" stroke-width="3"/>
+ <path d="M330 126 L330 150 L346 150 C352 150 352 138 346 138 L330 138 M330 126 L344 126 C350 126 350 138 344 138" stroke="#f6e05e" stroke-width="3"/>
+ <path d="M318 68 C302 62 296 90 318 88" stroke="#b794f4" stroke-width="3"/>
+ <!-- rattle -->
+ <circle cx="470" cy="72" r="34" stroke="#fbb6ce" stroke-width="4"/>
+ <circle cx="460" cy="64" r="5" stroke="#fbb6ce" stroke-width="3"/>
+ <circle cx="482" cy="80" r="5" stroke="#fbb6ce" stroke-width="3"/>
+ <path d="M494 98 L540 150" stroke="#fbb6ce" stroke-width="8"/>
+ <circle cx="548" cy="160" r="12" stroke="#fbb6ce" stroke-width="4"/>
+</svg>
