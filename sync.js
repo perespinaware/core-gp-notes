@@ -48,7 +48,8 @@ const MERGE={
    const lat=(x,y)=>{const o={...(x||{})};for(const k in (y||{}))o[k]=!o[k]||(y[k].t||0)>=(o[k].t||0)?y[k]:o[k];return o};
    const calls={...(ga.calls||{})};for(const k in (gb.calls||{}))calls[k]=Math.max(calls[k]||0,gb.calls[k]);
    Object.assign(grp,{days,plans:lat(ga.plans,gb.plans),debriefs:lat(ga.debriefs,gb.debriefs),teach:by(ga.teach,gb.teach,x=>String(x.t)).sort((x,y)=>x.t-y.t),calls})}
-  return {...a,...b,q,cases,studied,...(a.group||b.group?{group:grp}:{}),...(si<Infinity?{studiedInit:si}:{}),log:by(a.log,b.log,x=>x.t+"|"+x.id).sort((x,y)=>x.t-y.t),mocks:by(a.mocks,b.mocks,x=>String(x.t)).sort((x,y)=>x.t-y.t)}},
+  const rules={...(a.rules||{})};for(const k in (b.rules||{}))if(!rules[k]||(b.rules[k].t||0)>(rules[k].t||0))rules[k]=b.rules[k];
+  return {...a,...b,q,cases,studied,rules,...(a.group||b.group?{group:grp}:{}),...(si<Infinity?{studiedInit:si}:{}),log:by(a.log,b.log,x=>x.t+"|"+x.id).sort((x,y)=>x.t-y.t),mocks:by(a.mocks,b.mocks,x=>String(x.t)).sort((x,y)=>x.t-y.t)}},
  "cgn-time":(a,b)=>{const d={...(a.d||{})};for(const day in (b.d||{})){d[day]={...(d[day]||{})};for(const p in b.d[day])d[day][p]=Math.max(d[day][p]||0,b.d[day][p])}return {...a,...b,d}},
  "sca-progress":(a,b)=>{const live={...(a.live||{})};for(const k in (b.live||{}))live[k]=Math.max(live[k]||0,b.live[k]);const notes={...(a.notes||{})};for(const k in (b.notes||{}))if(!notes[k]||((b.notes[k]||{}).m||0)>((notes[k]||{}).m||0))notes[k]=b.notes[k];return {...a,...b,read:{...(a.read||{}),...(b.read||{})},live,notes}},
  "cgn-steps":(a,b)=>{const t={...(a.t||{})};for(const k in (b.t||{}))t[k]=pickN(t[k],b.t[k]);const days={...(a.days||{})};for(const k in (b.days||{}))days[k]=Math.max(days[k]||0,b.days[k]);return {...a,...b,t,days}},

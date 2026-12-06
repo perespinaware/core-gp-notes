@@ -198,3 +198,7 @@ body.cardmode .step .cg.cur{min-height:200px}
 .bx.dash{border:2px dashed var(--bs,var(--line));background:var(--card)}
 .art{margin:0 0 12px;text-align:center}.art img{width:100%;height:auto;background:#fff;border-radius:8px;padding:4px}
 ul.b li:has(>b.nm:first-child){list-style:none;margin-left:-14px}
+
+/* passages linked from Daily Review */
+.rv-mark{background:#fff3b0 !important;box-shadow:inset 4px 0 0 #e0a800;border-radius:4px}
+.rv-mark td{background:#fff3b0 !important}

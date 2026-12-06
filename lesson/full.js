@@ -157,13 +157,18 @@ if(synth&&$("raplay")){$("raplay").onclick=()=>{if(prefs.all){prefs.all=false;$(
 $("rail").addEventListener("click",()=>reading&&stopRead(),true);document.querySelector(".pager").addEventListener("click",()=>reading&&stopRead(),true);
 
 const h=/^#s(\d+)$/.exec(location.hash);si=h?+h[1]-1:me.last||0;
+/* #st2 etc. (a step heading id, used by Daily Review links): open the step that contains it */
+{const t=/^#st\d+$/.test(location.hash)&&document.getElementById(location.hash.slice(1)),k=t?steps.findIndex(x=>x.contains(t)):-1;if(k>=0)si=k}
 quiz();if(L.radar)drawRadar();layout();
 /* arrived from site search: open the step, find the first block containing the words, and highlight it */
-try{const hit=JSON.parse(sessionStorage.getItem("rtg-hit")||"null");if(hit&&hit.p===PATH){sessionStorage.removeItem("rtg-hit");const s=steps[si],ts=hit.ts||[];
+/* also arrived from Daily Review (localStorage, so it survives opening in a new tab): same, and the passages stay highlighted */
+try{let hit=JSON.parse(sessionStorage.getItem("rtg-hit")||"null");if(!hit||hit.p!==PATH){const r=JSON.parse(localStorage.getItem("rtg-hit")||"null");if(r&&r.p===PATH&&Date.now()-(r.t||0)<6e5){hit=r;localStorage.removeItem("rtg-hit")}}
+ if(hit&&hit.p===PATH){sessionStorage.removeItem("rtg-hit");const s=steps[si],ts=hit.ts||[];
  if(s.classList.contains("locked")){s.dataset.open=1;lockState(s)}
  const n=t=>t.toLowerCase().normalize("NFKD").replace(/[^a-z0-9%.]+/g," ");
  const els=[...s.querySelectorAll("p,li,tr,.call,.pearl2,.trap,.pp,.tl3>div,.tchips>div,h3,h4")].filter(e=>!e.closest(".think,.chk"));
  const e=els.find(e=>ts.every(t=>n(e.textContent).includes(t)))||els.find(e=>ts.some(t=>n(e.textContent).includes(t)));
  if(e){const d=e.closest("details");if(d)d.open=true;const pp=e.closest(".pp");if(pp){const b=pp.closest(".pick").querySelector(`[data-k="${pp.dataset.k}"]:not(.pp)`);if(b)b.click()}
-  showCardOf(e);setTimeout(()=>{e.scrollIntoView({block:"center"});e.classList.add("flash")},150)}}}catch(e){}
+  showCardOf(e);setTimeout(()=>{e.scrollIntoView({block:"center"});e.classList.add("flash")},150)}
+ if(hit.mark){const nn=t=>n(t).replace(/ /g,""),marks=(hit.mark||[]).map(nn);els.forEach(x=>{const t=nn(x.textContent);if(marks.some(m=>m.length>20&&(t.includes(m.slice(0,80))||m.includes(t.slice(0,80))&&t.length>20)))x.classList.add("rv-mark")})}}}catch(e){}
 })();

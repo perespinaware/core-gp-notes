@@ -4,7 +4,8 @@
      active   – needs Daily Review: a wrong answer anywhere, an "I guessed" answer, or a relapse
      reviewed – passed Daily Review (read the explanation, then answered right); it now comes back in Daily Practice
      fixed    – answered right again later, outside Daily Review
-   Log entries this file reads: {id, ok, t, a (option chosen), src, rv:1 (Daily Review retry), g:1 ("I guessed" marker)}.
+   Log entries this file reads: {id, ok, t, a (option chosen), src, rv:1 (Daily Review: "I understand this now"),
+   rv:1+hold:1 ("Still not sure": stays active, hidden for 2 days), why (reason picked in review), g:1 ("I guessed" marker)}.
    Answers logged before RV0 follow the old rule: any right answer after a wrong one fixes it.
    Learning points (cgn-points) you've rated Not sure are also active, until you get their question right in Daily Review. */
 (function(){
@@ -17,11 +18,12 @@ function states(log){
  const S={},L=log.slice().sort((a,b)=>(a.t||0)-(b.t||0));
  for(const x of L){if(!x||!x.id||/^gen-/.test(x.id))continue;
   const s=S[x.id]||(S[x.id]={st:null,w:0,k:0,t:0,g:0,n:0});
-  const activate=()=>{if(s.st==="reviewed"||s.st==="fixed")s.k++;if(s.st!=="active"){s.st="active";s.t=x.t}};
+  const activate=()=>{s.snz=0;if(s.st==="reviewed"||s.st==="fixed")s.k++;if(s.st!=="active"){s.st="active";s.t=x.t}};
   if(x.g){activate();s.g=1;s.gt=x.t;continue}
+  if(x.hold){s.snz=x.t+2*864e5;if(x.why)s.why=x.why;continue}   /* "Still not sure": stays active, back in 2 days */
   if(!x.rv)s.n++;
   if(!x.ok){s.w++;s.lw=x.t;if(x.a!==undefined)s.a=x.a;s.src=x.src||"";activate();continue}
-  if(x.rv){if(s.st==="active"){s.st="reviewed";s.rt=x.t}continue}
+  if(x.rv){if(s.st==="active"){s.st="reviewed";s.rt=x.t;s.snz=0;if(x.why)s.why=x.why}continue}
   if(x.t<RV0){if(s.st==="active")s.st="fixed",s.ft=x.t;continue}
   if(s.st==="reviewed"){s.st="fixed";s.ft=x.t}}
  for(const id in S){const s=S[id];if(!s.st){delete S[id];continue}s.repeat=s.st==="active"&&(s.w>=2||s.k>0)}

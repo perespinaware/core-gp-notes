@@ -95,3 +95,11 @@ URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Older Adults converted: 10 topics (5 newly written: falls/syncope NG249, results, vaccines 2026, capacity/LPA/DoLS incl. June 2026 Supreme Court, adult safeguarding; 5 reuse) + 2 new (osteoporosis reuse; nutrition/senses/later life). Walkthroughs kept. 114 pages.
 - [x] End of Life converted: 8 topics (7 newly written incl. 2024 medical examiner system, assisted dying bill fell April 2026; palliative emergencies reuses oncology/04). Walkthroughs kept. 75 pages.
 - [x] Allergy converted: 10 topics (8 newly written incl. NG258 anaphylaxis 2026; urticaria reuses derm/15, asplenia reuses infection/07). Walkthroughs kept. 95 pages. Derm and Children rebuilt with 2026 Shingrix/RSV eligibility fixes. ALL SIX OLD-FORMAT GUIDES NOW CONVERTED.
+
+## To do with the guide-by-guide work (agreed 6 Dec 2026)
+- Split the topics that were combined; write AKT cases for each guide/topic; fix the 33 renamed topics and 50 cases with old names.
+- Daily Review full fix (replaces the stopgap in akt/index.html `studyLines`):
+  - a study card for every question, saved with it in the topic file (Q(...)): the rule, why the answer is right,
+    why each wrong option is wrong (and when it would be right), the exam trap; 5–8 lines; checked against NICE/the guide.
+  - tag each question to the exact passage that teaches it (card/table row/paragraph id), shown inline in Daily Review,
+    and "Open in lesson" jumps to it and highlights it.

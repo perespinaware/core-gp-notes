@@ -75,10 +75,10 @@ let M=[];
 
 RTG_loadQuestions("../").then(({byId,topics})=>{
  let d={};try{d=JSON.parse(localStorage.getItem("cgn-v1"))||{}}catch(e){}
- const R=RTG_REVIEW.states(d.log||[]);
+ const R=RTG_REVIEW.states(d.log||[]),WHYN={know:"didn't know it",mix:"mixed it up",read:"misread",rush:"rushed",guess:"guessed"};window.WHYN=WHYN;
  const inScope=q=>q.cat==="mybank"||q.stars||STU.is(q.topic);
  M=Object.entries(R).map(([id,r])=>{const q=byId[id];if(!q||!inScope(q))return null;
-  return {id,q,n:r.n,w:r.w,st:r.st,g:r.g,k:r.k,lastWrong:Math.max(r.lw||0,r.gt||0),since:r.t,active:r.st==="active",repeat:r.repeat}}).filter(Boolean);
+  return {id,q,rule:(d.rules||{})[id],n:r.n,w:r.w,st:r.st,g:r.g,k:r.k,lastWrong:Math.max(r.lw||0,r.gt||0),since:r.t,active:r.st==="active",repeat:r.repeat}}).filter(Boolean);
  render(topics)}).catch(()=>{$("app").innerHTML="<p>Couldn't load your mistakes. Please refresh.</p>"});
 
 function render(topics){
@@ -107,7 +107,7 @@ function render(topics){
   $("ml").innerHTML=!X.length?`<div class="card empty">${V.status==="active"&&!V.q&&!V.topic&&V.area==="all"?"No active mistakes: nothing waiting in Daily Review.":"No mistakes match."}</div>`:
    `<div class="list">${vis.map(m=>`<div class="mi"><i style="background:${COL[m.q.cat]||"#888"}"></i><details><summary><div class="st">${m.q.s}</div>
    <div class="meta"><span class="pill ${m.active?"act":m.st==="reviewed"?"rev":"fix"}">${m.active?"Active":m.st==="reviewed"?"Reviewed":"Fixed"}</span>${m.repeat?`<span class="pill rep">Repeat${m.w>1?` · missed ${m.w}×`:""}</span>`:""}${m.g&&!m.w?`<span class="pill rep">Guessed</span>`:""}<span>${esc(m.q.topic)}${m.q.isCase?" · case":""}</span><span>${m.w?"last wrong":"guessed"} ${day(m.lastWrong)}</span></div></summary>
-   <ol class="opts">${(m.q.o||[]).map((o,k)=>`<li class="${k===m.q.a?"r":""}">${L[k]}. ${o}${k===m.q.a?" ✓":""}</li>`).join("")}</ol><div class="ex">${m.q.e||""}</div>
+   <ol class="opts">${(m.q.o||[]).map((o,k)=>`<li class="${k===m.q.a?"r":""}">${L[k]}. ${o}${k===m.q.a?" ✓":""}</li>`).join("")}</ol><div class="ex">${m.q.e||""}</div>${m.rule?`<div class="ex" style="margin-top:6px"><b>Your rule:</b> <i>${esc(m.rule.txt)}</i>${m.rule.why&&WHYN[m.rule.why]?` <span class="note">· ${WHYN[m.rule.why]}</span>`:""}</div>`:""}
    <div class="row" style="margin-top:10px">${m.q.link?`<a class="btn ghost" href="${esc(m.q.link)}">${m.q.isCase?"Open the case":"Open the lesson"}</a>`:""}${m.active?`<a class="btn ghost" href="../akt/?review&topic=${encodeURIComponent(m.q.topic)}">Review this topic's mistakes</a>`:""}</div></details></div>`).join("")}</div>
    <div class="more"><span class="note">Showing ${vis.length} of ${X.length}</span>${X.length>shown?`<button class="btn ghost" id="mo">Show ${Math.min(12,X.length-shown)} more</button>`:""}</div>`;
   if($("mo"))$("mo").onclick=()=>{shown+=12;draw()}}

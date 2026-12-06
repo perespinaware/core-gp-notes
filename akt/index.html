@@ -108,6 +108,7 @@ kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bot
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .srcb{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer}.srcb small{font-weight:400;color:var(--mut)}.srcb.on{background:#16212a;color:#fff;border-color:#16212a}.srcb.on small{color:#fff}
 .stb{font-size:12px;font-weight:700;color:#8a5a00;background:color-mix(in srgb,#c28a00 16%,transparent);border-radius:10px;padding:1px 7px;white-space:nowrap}.stb.s3{color:var(--mut);background:var(--line)}
+.opt.sel{border-color:var(--acc);background:var(--soft);font-weight:600}
 </style>
 <script src="/sync.js"></script>
 </head>
@@ -286,7 +287,8 @@ function buildPractice(){const d=load(),now=Date.now(),ts=topicStats(d),w=q=>{co
  src.A=take(unseenFirst(real0.filter(q=>q.stars===5&&isSure(P,q))),DP.A);
  src.B=take(unseenFirst(real0.filter(q=>q.stars===3&&isSure(P,q))),DP.B);
  const t0=new Date();t0.setHours(0,0,0,0);
- src.rev=take(BANK.filter(q=>!q.gen&&R[q.id]&&R[q.id].st==="reviewed"&&rvOK(q.id)).sort((a,b)=>((R[a.id].rt>=t0)-(R[b.id].rt>=t0))||R[a.id].rt-R[b.id].rt),DP.rev);
+ /* reviewed at least 2 days ago, so Practice is a real test */
+ src.rev=take(BANK.filter(q=>!q.gen&&R[q.id]&&R[q.id].st==="reviewed"&&R[q.id].rt<t0-DAY&&rvOK(q.id)).sort((a,b)=>R[a.id].rt-R[b.id].rt),DP.rev);
  /* fill: unseen guide questions, then calculations, then any guide question */
  let short=Object.keys(DP).reduce((s,k)=>s+Math.max(0,DP[k]-src[k].length),0);src.fill=[];
  if(short){const left=[...C,...E,...O].filter(q=>!used.has(q.id)),unseen=shuffle(left.filter(q=>!d.q[q.id]));src.fill.push(...take(unseen,short));short-=src.fill.length;
@@ -306,72 +308,134 @@ function startDaily(k){const p=dailyPlan(),s=p.sessions[k];let qs=s.ids.map(byId
  start(`Daily Practice · session ${k+1} of ${p.done.length}`,qs,{daily:k,kind:"practice"})}
 function markDaily(k){const d=load();if(d.daily&&d.daily.date===todayKey()){d.daily.done[k]=true;save(d)}}
 
-/* ---- Daily Review: your mistakes, at most 15 a day, oldest first. Every item goes through the same steps:
-   1 the question and your previous answer · 2 a short explanation to read (the answer, why, the matching key point from the lesson,
-   your learning point) · 3 the question again with the options shuffled. Right: it graduates to Reviewed and comes back in Daily Practice.
-   Wrong: it stays in Daily Review. ---- */
+/* ---- Daily Review: how each mistake is reviewed (agreed 6 Dec 2026). Five screens, and it can't be skipped through:
+   1 the question with its options and your old answer: tap why you think you got it wrong.
+   2 study: the answer, why your choice was wrong, the explanation, your learning point, and the passages from the lesson step
+     that teaches it (open in lesson jumps to that step and highlights them). The next button waits a few seconds.
+   3 write the rule in your own words (saved, and shown next time and in the Mistakes tracker).
+   4 test the idea, not the same question: another question from the same lesson step, or a gap to fill in.
+   5 you decide: "I understand this now" moves it to Reviewed, back in Daily Practice after 2 days.
+     "Still not sure" keeps it in Daily Review and brings it back in 2 days.
+   Stopgap until the guide-by-guide work: study cards per question and an exact passage tag for each question are still to come. ---- */
 const LESSON_HTML={};
 const STOP=new Set("about above after again against also among and another any are because been before being below between both but can cannot could does doing down during each either else even every first from further have having here into its itself just least less more most much must need neither never next not now off once only other ought over own same should since some such than that the their them then there these they this those though through thus too under until upon very was were what when where whether which while who whom whose why will with within without would your you yours patient patients".split(" "));
 const words=s=>new Set(String(s).toLowerCase().replace(/<[^>]+>/g," ").match(/[a-z0-9]{4,}/g)?.filter(w=>!STOP.has(w))||[]);
-async function keyPoint(q){if(!q.link)return "";try{const url=q.link;LESSON_HTML[url]=LESSON_HTML[url]||fetch(url).then(r=>r.text());const h=await LESSON_HTML[url];
- const doc=new DOMParser().parseFromString(h.replace(/<script[\s\S]*?<\/script>/gi,""),"text/html"),seen=new Set(),cand=[];
- doc.querySelectorAll("#akey,.think,.wq,.qz,[data-case],table.ak").forEach(el=>el.remove());
- doc.querySelectorAll("li,p,td,.pearl,.trap").forEach(el=>{if(el.querySelector("li,p"))return;const t=el.textContent.replace(/\s+/g," ").trim();if(t.length<30||t.length>280||seen.has(t)||/\?\s*$/.test(t)||/^(Q\d|Step \d|Answer)/.test(t))return;seen.add(t);cand.push(t)});
- const target=words(q.o[q.a]+" "+q.o[q.a]+" "+q.e),stem=words(q.s),eW=words(q.e);let best="",bs=0;
- cand.forEach(t=>{const W=words(t);let s=0;W.forEach(x=>{if(target.has(x))s+=2;else if(stem.has(x))s+=.5});s=s/Math.sqrt(Math.max(4,W.size));
-  const same=[...W].filter(x=>eW.has(x)).length;if(W.size&&same/W.size>.85)return;if(s>bs){bs=s;best=t}});
- return bs>=1.2?best:""}catch(e){return ""}}
-const firstSentences=(s,n)=>{const m=String(s).match(/[^.!?]+[.!?]+(\s|$)/g);return m&&m.length>n?m.slice(0,n).join("").trim():String(s)};
-function reviewQueue(topic){if(!RV)return [];return RV.queue(id=>rvOK(id)&&(!topic||(BANK.find(x=>x.id===id)||{}).topic===topic),load().log)}
+const norm=s=>String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9%.]+/g," ").trim();
+/* the lesson step that teaches a question (new-format lessons mark each step with the question numbers it covers) and the best lines in it */
+async function studyLines(q){const out={lines:[],sid:null,step:0,link:q.link||null};if(!q.link)return out;
+ try{const url=q.link;LESSON_HTML[url]=LESSON_HTML[url]||fetch(url).then(r=>r.text());const h=await LESSON_HTML[url];
+  const doc=new DOMParser().parseFromString(h.replace(/<script[\s\S]*?<\/script>/gi,""),"text/html");
+  const m=/^\/[^#]+#(\d+)$/.exec(q.id);let scope=doc.body,sec=null;
+  if(m){const n=String(+m[1]+1),sh=[...doc.querySelectorAll(".sh[data-q]")].find(x=>x.dataset.q.split(",").map(s=>s.trim()).includes(n));
+   if(sh){sec=sh.closest("section.step");if(sec){scope=sec;out.sid=sh.id;out.step=sec.dataset.t||"this step";out.qn=sh.dataset.q.split(",").map(s=>+s.trim()-1).filter(k=>k!==+m[1])}}}
+  scope.querySelectorAll("#akey,.think,.chk,.wq,.qz,[data-case]").forEach(el=>el.remove());
+  const seen=new Set(),cand=[];
+  scope.querySelectorAll("tr,li,p,.pearl,.pearl2,.trap,.call").forEach((el,i)=>{if(el.querySelector("li,p,tr")||el.closest("thead"))return;
+   const t=(el.tagName==="TR"?[...el.children].map(c=>c.textContent.trim()).filter(Boolean).join(": "):el.textContent).replace(/\s+/g," ").trim();
+   if(t.length<25||t.length>320||seen.has(t)||/\?\s*$/.test(t)||/^(Q\d|Answer\b)/.test(t)||/\bQ\d+\b/.test(t))return;seen.add(t);cand.push({t,i})});
+  const target=words(q.o[q.a]+" "+q.e),stem=words(q.s),optT=(String(q.o[q.a]).toLowerCase().match(/[a-z0-9][a-z0-9-]*/g)||[]).filter(w=>w.length>=2&&!STOP.has(w)&&!/^(the|and|for|of|to|in|on|or|a)$/.test(w));
+  cand.forEach(c=>{const W=words(c.t),low=" "+c.t.toLowerCase().replace(/[^a-z0-9-]+/g," ")+" ";let s=0;W.forEach(x=>{if(target.has(x))s+=2;else if(stem.has(x))s+=.6});
+   optT.forEach(w=>{if(low.includes(" "+w+" "))s+=2.5});c.s=s/Math.sqrt(Math.max(4,W.size))});
+  const min=sec?.7:1.2;out.lines=cand.filter(c=>c.s>=min).sort((a,b)=>b.s-a.s).slice(0,3).sort((a,b)=>a.i-b.i).map(c=>c.t);
+  if(out.sid)out.link=q.link.split("#")[0]+"#"+out.sid}catch(e){}
+ return out}
+const REASONS=[["know","I didn't know it"],["mix","I mixed it up with something else"],["read","I misread the question"],["rush","I knew it but rushed"],["guess","I guessed"]];
+const REASON_TIP={know:"New to you: read the passages slowly and write the rule as if teaching it.",mix:"Mix-up: in your rule, say what tells the two apart.",read:"Misread: find the word in the question that decides the answer.",rush:"Rushed: you knew it. Name the clue you skipped.",guess:"Guessed: make sure you can say why the answer is right, not just which one."};
+function reviewQueue(topic){if(!RV)return [];const now=Date.now();return RV.queue(id=>rvOK(id)&&(!topic||(BANK.find(x=>x.id===id)||{}).topic===topic),load().log).filter(x=>!(x.s&&x.s.snz>now))}
 function reviewToday(){const d=load(),done=RV?RV.doneToday(d.log):new Set(),q=reviewQueue().filter(x=>!done.has(x.id)),left=Math.max(0,RV.CAP-done.size);
  try{d.rvq={date:todayKey(),cap:Math.min(RV.CAP,done.size+q.length)};save(d)}catch(e){}
  return {done:done.size,left:Math.min(left,q.length),items:q.slice(0,left),waiting:q.length}}
 const WHY={wrong:"You got this wrong",relapse:"Wrong again after you'd reviewed it",guess:"You guessed this one",point:"A learning point you're not sure about"};
-const SRCN={practice:"Daily Practice",quick:"Quick-fire",mock:"a mock exam",drill:"a drill",lesson:"a lesson quiz",case:"a case",room:"the Study room"};
+const SRCN={practice:"Daily Practice",quick:"Quick-fire",mock:"a mock exam",drill:"a drill",lesson:"a lesson quiz",case:"a case",room:"the Study room",review:"Daily Review"};
+const close=(a,b)=>{a=norm(a).replace(/\s/g,"");b=norm(b).replace(/\s/g,"");if(a===b)return true;if(b.length<6)return false;
+ const m=a.length,n=b.length;if(Math.abs(m-n)>2)return false;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]<=(n>=10?2:1)};
 let RVS=null;
 function startReview(topic){stopTimers();const T=reviewToday();let items=T.items;
  if(topic){const q=reviewQueue(topic),done=RV.doneToday(load().log);items=q.filter(x=>!done.has(x.id)).slice(0,RV.CAP)}
  if(!items.length){$("app").innerHTML=`<div class="card"><h2>${T.done&&!topic?"Daily Review done ✓":"Nothing to review"}</h2><p style="margin-top:0">${T.done&&!topic?`You've reviewed ${T.done} today, the daily limit is ${RV.CAP}.${T.waiting?` ${T.waiting} more wait for tomorrow, oldest first.`:""}`:"No active mistakes, guesses or Not sure learning points in your studied topics."}</p><button class="btn" id="bk">Back</button></div>`;$("bk").onclick=home;return}
  RVS={items,i:0,res:[],topic};reviewStep(1)}
 async function reviewStep(stage){const it=RVS.items[RVS.i];if(!it){return reviewEnd()}const q=byIdQ(it.id);if(!q){RVS.i++;return reviewStep(1)}
- const s=it.s||{},prev=s.a,ptxt=RV.pointText(q.id);
- const head=`<div class="qbar"><span><b>Daily Review${RVS.topic?": "+esc(RVS.topic):""}</b> · ${RVS.i+1} of ${RVS.items.length}</span><span><a href="#" id="quit">Stop</a></span></div><div class="prog"><div style="width:${RVS.i/RVS.items.length*100}%"></div></div>`;
+ const s=it.s||{},prev=s.a,ptxt=RV.pointText(q.id),d0=load(),oldRule=(d0.rules||{})[q.id],C=RVS.cur||(RVS.cur={why:it.why==="guess"?"guess":null});
+ const head=`<div class="qbar"><span><b>Daily Review${RVS.topic?": "+esc(RVS.topic):""}</b> · ${RVS.i+1} of ${RVS.items.length}</span><span>${["","See it","Study","Your rule","Test","Decide"][stage]} · step ${stage} of 5 · <a href="#" id="quit">Stop</a></span></div><div class="prog"><div style="width:${(RVS.i+(stage-1)/5)/RVS.items.length*100}%"></div></div>`;
  const tag=`<span class="tag" style="border-color:${COLORS[q.cat]||"var(--line)"}">${esc(q.topic)}</span>`;
+ const mine=prev!==undefined&&it.why!=="guess"&&it.why!=="point";
  document.onkeydown=null;
  if(stage===1){
   $("app").innerHTML=`${head}<div class="card"><div class="note" style="margin:0 0 8px;color:var(--red);font-weight:700">${WHY[it.why]}${s.lw&&it.why!=="point"?` · ${new Date(it.why==="guess"?s.gt:s.lw).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}${s.src&&SRCN[s.src]?` in ${SRCN[s.src]}`:""}`:""}${s.w>1?` · missed ${s.w}×`:""}</div>${tag}<div class="stem">${q.s}</div>
-  <div class="opts">${q.o.map((o,k)=>`<div class="opt${k===prev&&it.why!=="guess"?" wrong":""}" style="cursor:default"><span class="k">${L[k]}</span><span>${esc(o)}${k===prev&&it.why!=="guess"?" <b>· your answer</b>":""}</span></div>`).join("")}</div>
-  ${prev===undefined&&it.why!=="guess"&&it.why!=="point"?`<p class="note">Your answer wasn't recorded there.</p>`:""}
-  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="go">Show me why →</button></div></div>`;
+  <div class="opts">${q.o.map((o,k)=>`<div class="opt${k===prev&&mine?" wrong":""}" style="cursor:default"><span class="k">${L[k]}</span><span>${esc(o)}${k===prev&&mine?" <b>· your answer</b>":""}</span></div>`).join("")}</div>
+  ${prev===undefined&&it.why==="wrong"?`<p class="note">Your answer wasn't saved where you answered this.</p>`:""}
+  <h3 style="margin:16px 0 8px">Why do you think you got it wrong?</h3><div class="opts" id="rs">${REASONS.map(([k,t])=>`<button class="opt${C.why===k?" sel":""}" data-r="${k}" style="padding:10px 14px">${t}</button>`).join("")}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="go" ${C.why?"":"disabled"}>Study it →</button></div></div>`;
+  document.querySelectorAll("#rs [data-r]").forEach(b=>b.onclick=()=>{C.why=b.dataset.r;document.querySelectorAll("#rs [data-r]").forEach(x=>x.classList.toggle("sel",x===b));$("go").disabled=false});
   $("go").onclick=()=>reviewStep(2)}
  else if(stage===2){
-  $("app").innerHTML=`${head}<div class="card">${tag}<div class="fb no" style="margin-top:10px"><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
-   <li><b>Answer ${L[q.a]}: ${esc(q.o[q.a])}</b></li><li>${esc(firstSentences(q.e,3))}</li><li id="kp" class="note">Finding the key point in your lesson…</li>
-   ${ptxt?`<li><b>Your learning point:</b> ${esc(ptxt)}</li>`:""}${q.link?`<li><a href="${esc(q.link)}" target="_blank" rel="noopener">Open the lesson</a></li>`:""}</ol></div>
-   <div class="row" style="justify-content:space-between;margin-top:12px"><span class="note" id="cd">Read it through first…</span><button class="btn" id="go" disabled>Try it again →</button></div></div>`;
+  $("app").innerHTML=`${head}<div class="card">${tag}<div class="stem" style="font-size:15px">${q.s}</div>
+   <div class="fb ok" style="margin-top:10px"><b>Answer ${L[q.a]}: ${esc(q.o[q.a])}</b></div>
+   ${mine&&prev!==q.a?`<div class="fb no" style="margin-top:8px"><b>You picked ${L[prev]}: ${esc(q.o[prev])}.</b> Look below for what separates it from ${esc(q.o[q.a])}.</div>`:""}
+   <h3 style="margin:14px 0 6px">Why</h3><p style="margin:0">${esc(q.e)}</p>
+   ${ptxt?`<h3 style="margin:14px 0 6px">Your learning point</h3><p style="margin:0">${esc(ptxt)}</p>`:""}
+   ${oldRule?`<h3 style="margin:14px 0 6px">Your rule last time</h3><p style="margin:0;font-style:italic">${esc(oldRule.txt)}</p>`:""}
+   <h3 style="margin:14px 0 6px" id="lh">From the lesson</h3><div id="lines" class="note">Finding the part of the lesson that teaches this…</div>
+   <p class="note" style="margin-top:12px">${REASON_TIP[C.why]||""}</p>
+   <div class="row" style="justify-content:space-between;margin-top:12px"><span class="note" id="cd"></span><button class="btn" id="go" disabled>Write my rule →</button></div></div>`;
   $("quit").onclick=e=>{e.preventDefault();reviewEnd()};
-  keyPoint(q).then(t=>{const el=$("kp");if(!el)return;if(t){el.className="";el.innerHTML=`<b>From the guide:</b> ${esc(t)}`}else el.remove()});
-  let n=6;const tick=()=>{const b=$("go"),c=$("cd");if(!b)return;if(n<=0){b.disabled=false;c.textContent="";return}c.textContent=`Read it through first… ${n}`;n--;setTimeout(tick,1000)};tick();
+  studyLines(q).then(r=>{C.study=r;const el=$("lines");if(!el)return;
+   el.className="";el.innerHTML=(r.lines.length?`<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">${r.lines.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p class="note" style="margin:0">${r.step?`No single line matched: read “${esc(r.step)}” in the lesson.`:"No matching passage found: open the lesson."}</p>`)+
+    (r.link?`<p style="margin:8px 0 0"><a id="olink" href="${esc(r.link)}" target="_blank" rel="noopener">${r.step?`Open the lesson at “${esc(r.step)}”${r.lines.length?", passages highlighted":""}`:"Open the lesson"} ↗</a></p>`:"");
+   const a=$("olink");if(a)a.onclick=()=>{try{const u=new URL(r.link,location.href);localStorage.setItem("rtg-hit",JSON.stringify({p:u.pathname,ts:[...words(q.o[q.a])].slice(0,3),mark:r.lines,t:Date.now()}))}catch(e){}}});
+  let n=10;const tick=()=>{const b=$("go"),c=$("cd");if(!b)return;if(n<=0){b.disabled=false;c.textContent="";return}c.textContent=`Read it through first… ${n}`;n--;setTimeout(tick,1000)};tick();
   $("go").onclick=()=>reviewStep(3);return}
- else{const order=shuffle(q.o.map((_,k)=>k));
-  $("app").innerHTML=`${head}<div class="card">${tag}<div class="stem">${q.s}</div><div class="note">Options shuffled.</div>
-  <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${L[j]}</span><span>${esc(q.o[k])}</span></button>`).join("")}</div><div id="rf"></div></div>`;
-  const pickR=k=>{if(RVS.answered)return;RVS.answered=true;const ok=k===q.a;
-   document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v===q.a)b.classList.add("right");else if(v===k)b.classList.add("wrong")});
-   const d=load();d.log.push({t:Date.now(),id:q.id,ok,rv:1,a:k,tp:q.topic});if(ok){const c=d.q[q.id]||{box:0,due:0,n:0,ok:0};c.box=Math.max(c.box,1);c.due=Date.now()+DAY;d.q[q.id]=c}save(d);
-   if(ok&&it.why==="point")RV.markSure(q.id);
-   RVS.res.push({q,ok});
-   $("rf").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Right. It moves to Reviewed and comes back in Daily Practice.":"Not yet: the answer is "+esc(q.o[q.a])+". It stays in Daily Review."}</b></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="nx">${RVS.i===RVS.items.length-1?"Finish":"Next →"}</button></div>`;
-   $("nx").onclick=()=>{RVS.i++;RVS.answered=false;reviewStep(1)};document.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("nx").click()}}};
-  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickR(+b.dataset.k));
-  document.onkeydown=e=>{let j="ABCDE".indexOf(e.key.toUpperCase());if(j<0&&/^[1-5]$/.test(e.key))j=+e.key-1;if(j>=0&&j<order.length)pickR(order[j])}}
+ else if(stage===3){
+  $("app").innerHTML=`${head}<div class="card">${tag}<div class="note" style="margin-bottom:8px">${esc(q.s.replace(/<[^>]+>/g,""))}</div>
+   <h3 style="margin:6px 0">Write the rule in your own words</h3><p class="note" style="margin-top:0">One or two sentences you'd want to remember in the exam. ${C.why==="mix"?"Say what tells the two apart.":C.why==="read"?"Include the word in the question that decides it.":""}</p>
+   <textarea id="rule" rows="4" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line)" placeholder="e.g. Cushing's syndrome is usually from steroid medicines; Cushing's disease is the pituitary type.">${esc(C.rule||"")}</textarea>
+   <div class="note" id="rw"></div>
+   <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn ghost" id="back">← Study again</button><button class="btn" id="go" disabled>Test me →</button></div></div>`;
+  const chk=()=>{const v=$("rule").value.trim(),nw=v.split(/\s+/).filter(Boolean).length,copy=v.length>20&&norm(q.e).includes(norm(v));C.rule=v;
+   $("go").disabled=nw<6||copy;$("rw").textContent=copy?"That's copied from the explanation: put it in your own words.":nw<6?`At least 6 words (${nw} so far).`:""};
+  $("rule").oninput=chk;chk();$("rule").focus();$("back").onclick=()=>reviewStep(2);
+  $("go").onclick=()=>{const d=load();d.rules=d.rules||{};d.rules[q.id]={txt:C.rule,t:Date.now(),why:C.why};save(d);reviewStep(4)}}
+ else if(stage===4){
+  /* another question from the same lesson step, not one waiting in review; otherwise fill the gap */
+  if(C.test===undefined){const sl=C.study||await studyLines(q);C.study=sl;const R=RV.states(load().log);let sib=null;
+   if(sl.qn&&sl.qn.length){const base=q.id.split("#")[0],pool=shuffle(sl.qn.map(k=>BANK.find(x=>x.id===base+"#"+k)).filter(x=>x&&!(R[x.id]&&R[x.id].st==="active")));sib=pool[0]||null}
+   if(sib)C.test={kind:"q",q:sib,order:shuffle(sib.o.map((_,k)=>k))};
+   else{const ans=[...words(q.o[q.a])].sort((a,b)=>b.length-a.length),srcs=[C.rule,...sl.lines,q.e];let txt="",term="";
+    for(const src of srcs){const W=String(src||"");const hit=ans.find(w=>new RegExp("\\b"+w+"\\b","i").test(W));if(hit){txt=W;term=hit;break}}
+    if(!term){term=ans[0]||norm(q.o[q.a]).split(" ").sort((a,b)=>b.length-a.length)[0];txt=q.o[q.a]}
+    const rx=new RegExp("\\b"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i"),orig=(txt.match(rx)||[term])[0];
+    C.test={kind:"gap",txt:esc(txt).replace(rx,"<b style=\"letter-spacing:2px\">______</b>"),term:orig}}}
+  const T=C.test;
+  if(T.kind==="q"){const s2=T.q;
+   $("app").innerHTML=`${head}<div class="card"><div class="note" style="margin-bottom:6px">A different question on the same part of the lesson.</div><span class="tag">${esc(s2.topic)}</span><div class="stem">${s2.s}</div>
+    <div class="opts">${T.order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${L[j]}</span><span>${esc(s2.o[k])}</span></button>`).join("")}</div><div id="rf"></div></div>`;
+   const pickT=k=>{if(T.done)return;T.done=1;T.ok=k===s2.a;document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v===s2.a)b.classList.add("right");else if(v===k)b.classList.add("wrong")});
+    record(s2,T.ok,0,{a:k,src:"review"});
+    $("rf").innerHTML=`<div class="fb ${T.ok?"ok":"no"}"><b>${T.ok?"Right.":"Not this time: "+esc(s2.o[s2.a])+"."}</b> ${esc(s2.e)}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="go">Next →</button></div>`;$("go").onclick=()=>reviewStep(5)};
+   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickT(+b.dataset.k));
+   document.onkeydown=e=>{let j="ABCDE".indexOf(e.key.toUpperCase());if(j<0&&/^[1-5]$/.test(e.key))j=+e.key-1;if(j>=0&&j<T.order.length)pickT(T.order[j])}}
+  else{$("app").innerHTML=`${head}<div class="card"><h3 style="margin:0 0 8px">Fill the gap</h3><p style="font-size:17px;line-height:1.6">${T.txt}</p>
+    <input id="gap" autocomplete="off" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line)" placeholder="Type the missing word"><div id="rf"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="chk">Check</button></div></div>`;
+   const go=()=>{if(T.done){reviewStep(5);return}T.done=1;T.ok=close($("gap").value,T.term);$("gap").disabled=true;
+    $("rf").innerHTML=`<div class="fb ${T.ok?"ok":"no"}" style="margin-top:10px"><b>${T.ok?"Right":"The word is"}: ${esc(T.term)}</b></div>`;$("chk").textContent="Next →"};
+   $("chk").onclick=go;$("gap").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}};$("gap").focus()}}
+ else{const T=C.test||{};
+  $("app").innerHTML=`${head}<div class="card">${tag}<h3 style="margin:8px 0">Do you understand it now?</h3>
+   <p style="margin:0 0 6px"><b>Your rule:</b> <i>${esc(C.rule||"")}</i></p><p class="note" style="margin-top:0">Test: ${T.ok?"right ✓":"wrong ✗"}${T.ok?"":". Being honest here is what makes the review work."}</p>
+   <div class="opts"><button class="opt" id="yes" style="padding:12px 14px"><span><b>I understand this now</b><br><span class="note">It moves to Reviewed and comes back in Daily Practice in 2 days, as a real test.</span></span></button>
+   <button class="opt" id="no" style="padding:12px 14px"><span><b>Still not sure</b><br><span class="note">It stays in Daily Review and comes back in 2 days.</span></span></button></div></div>`;
+  const fin=yes=>{const d=load();d.log.push(Object.assign({t:Date.now(),id:q.id,rv:1,why:C.why,tp:q.topic},yes?{ok:true}:{ok:true,hold:1}));
+   if(yes){const c=d.q[q.id]||{box:0,due:0,n:0,ok:0};c.box=Math.max(c.box,1);c.due=Date.now()+2*DAY;d.q[q.id]=c}save(d);
+   if(yes&&it.why==="point")RV.markSure(q.id);RVS.res.push({q,ok:yes});RVS.i++;RVS.cur=null;reviewStep(1)};
+  $("yes").onclick=()=>fin(true);$("no").onclick=()=>fin(false)}
  $("quit").onclick=e=>{e.preventDefault();reviewEnd()}}
-function reviewEnd(){document.onkeydown=null;const R=RVS?RVS.res:[],ok=R.filter(x=>x.ok).length,T=reviewToday();
+function reviewEnd(){document.onkeydown=null;const R=RVS?RVS.res:[],ok=R.filter(x=>x.ok).length,T=reviewToday(),topic=RVS&&RVS.topic;RVS=null;
  if(!R.length){home();return}
- $("app").innerHTML=`<h1>Daily Review: done</h1><div class="card"><div class="row" style="gap:24px;align-items:flex-end"><div><div class="big" style="color:${ok===R.length?"var(--teal)":"var(--amber)"}">${ok}/${R.length}</div><div class="note">moved to Reviewed</div></div></div>
- ${R.length-ok?`<p>${R.length-ok} still active: ${R.length-ok===1?"it comes":"they come"} back in Daily Review.</p>`:""}<p class="note">${T.left?`${T.left} more left in today's review.`:T.waiting?`Today's limit of ${RV.CAP} is done. ${T.waiting} wait for tomorrow, oldest first.`:"Nothing else waiting."}</p>
- <div class="row">${T.left&&!RVS.topic?`<button class="btn" id="more">Keep going (${T.left})</button>`:""}<a class="btn ghost" href="../mistakes/">Mistakes tracker</a><button class="btn ghost" id="hm">Back to AKT practice</button></div></div>`;
- if($("more"))$("more").onclick=()=>startReview();$("hm").onclick=home;RVS=null}
+ $("app").innerHTML=`<h1>Daily Review</h1><div class="card"><div class="row" style="gap:24px;align-items:flex-end"><div><div class="big" style="color:var(--teal)">${ok}/${R.length}</div><div class="note">moved to Reviewed: back in Daily Practice in 2 days</div></div></div>
+ ${R.length-ok?`<p>${R.length-ok} still not sure: back in Daily Review in 2 days.</p>`:""}<p class="note">${T.left?`${T.left} more left in today's review.`:T.waiting?`Today's limit of ${RV.CAP} is done. ${T.waiting} wait for tomorrow, oldest first.`:"Nothing else waiting."}</p>
+ <div class="row">${T.left&&!topic?`<button class="btn" id="more">Keep going (${T.left})</button>`:""}<a class="btn ghost" href="../mistakes/">Mistakes tracker</a><button class="btn ghost" id="hm">Back to AKT practice</button></div></div>`;
+ if($("more"))$("more").onclick=()=>startReview();$("hm").onclick=home}
 
 function home(){stopTimers();document.onkeydown=null;const d=load(),ts=topicStats(d),now=Date.now();
  const due=BANK.filter(q=>inSrc(q)&&d.q[q.id]&&d.q[q.id].due<=now).length,today=d.log.filter(x=>!x.rv&&!x.g&&new Date(x.t).toDateString()===new Date().toDateString()).length;
