@@ -87,3 +87,60 @@ T = topic("anticoagulation", "Anticoagulation and VTE treatment", "DOAC dosing, 
   "High INR management", "Interactions raising/lowering INR", "VTE duration rules", "Thrombophilia testing rules"],
  "about 10 minutes. Note valve type, APS, renal function, weight and age first.",
  "NICE NG158 Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (2020, updated 2023); BNF warfarin and DOAC monographs; British Society for Haematology guidance on oral anticoagulation; MHRA Drug Safety Updates on DOACs (antiphospholipid syndrome 2019; dosing 2020); NICE CKS Anticoagulation – oral")
+
+enrich(T,
+ basics=[
+  head("How anticoagulants work"),
+  para("Clotting is a cascade of **clotting factors** ending in thrombin making fibrin. **Warfarin** blocks vitamin K-dependent factors (II, VII, IX, X); its effect is measured by the **INR** and is affected by diet, alcohol and many **drug interactions**. **DOACs** (apixaban, rivaroxaban, edoxaban, dabigatran) directly inhibit factor Xa or thrombin, need no INR monitoring, have fewer interactions, but must be **dosed by kidney function, age and weight**. **LMWH** (injected) is used in pregnancy and some cancers."),
+  para("Anticoagulants are used to **prevent stroke in AF**, to **treat and prevent VTE**, and for **mechanical heart valves** (warfarin only). The main risk is **bleeding**. Key GP tasks: choosing the drug, **dose checks** (creatinine clearance), interactions, **high INR** management, perioperative advice, VTE treatment duration, and knowing when **not** to test for thrombophilia."),
+  table(["Indication", "Usual choice"], [
+        ["**AF stroke prevention** (CHA₂DS₂-VASc)", "**DOAC** (apixaban, rivaroxaban, edoxaban, dabigatran)"],
+        ["**VTE treatment**", "**Apixaban or rivaroxaban** first line"],
+        ["**Mechanical valve**", "**Warfarin only**"],
+        ["**Antiphospholipid syndrome**", "**Warfarin** (avoid DOACs, especially triple positive)"],
+        ["**Pregnancy**", "**LMWH**"],
+        ["**Severe renal impairment**", "Specialist: dose-adjust or warfarin"]], title="Choosing an anticoagulant", w=[36, 64], k=0),
+  table(["Term", "Meaning"], [
+        ["**INR**", "International normalised ratio: target 2.5 (range 2–3) for most"],
+        ["**CrCl**", "Creatinine clearance (Cockcroft–Gault) for DOAC dosing"],
+        ["**ORBIT / HAS-BLED**", "Bleeding risk scores"],
+        ["**PCC**", "Prothrombin complex concentrate (warfarin reversal)"],
+        ["**Provoked VTE**", "With a temporary trigger (surgery, immobility)"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Mechanical valve or antiphospholipid syndrome = warfarin.**")],
+ example=[
+  head("The case"),
+  para("Mrs W, **82**, weight **55 kg**, creatinine **135**, has newly diagnosed **AF**. CHA₂DS₂-VASc 4. Takes **clarithromycin** occasionally for chest infections."),
+  flow(("Recognise", "AF with high stroke risk; older, low weight, renal impairment"),
+       ("Assess", "Bleeding risk (ORBIT), modifiable factors (BP, alcohol, NSAIDs), CrCl"),
+       ("Prescribe", "Apixaban: dose reduction to 2.5 mg twice daily if 2 of age 80+, weight 60 kg or less, creatinine 133+"),
+       ("Review", "Annual (or more often): renal function, weight, adherence, bleeding, interactions"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Warfarin INR 6.5, no bleeding?", "**Withhold 1–2 doses**, reduce maintenance; consider oral vitamin K if high bleeding risk"],
+        ["INR over 8, no bleeding?", "Stop warfarin; **oral vitamin K 1–5 mg**"],
+        ["Major bleed on warfarin?", "Stop; **IV vitamin K 5 mg + PCC** (hospital)"],
+        ["Provoked DVT after surgery: duration?", "**3 months**"],
+        ["Unprovoked PE: test for thrombophilia?", "**Not if continuing anticoagulation**"]], w=[44, 56]),
+  pearl("**Dose DOACs by age, weight and kidneys; check them every year.**")],
+ summary=[
+  row(card("Indications", [
+        "AF: **DOAC** (CHA₂DS₂-VASc)",
+        "VTE: **apixaban/rivaroxaban**",
+        "Mechanical valve, APS: **warfarin**",
+        "Pregnancy: **LMWH**"]),
+       card("Dosing and monitoring", [
+        "DOACs: **CrCl**, age, weight; annual U&E",
+        "Warfarin: INR target **2.5** (3.5 for some valves)",
+        "Interactions: macrolides, azoles, antiepileptics, St John's wort",
+        "Bleeding risk: ORBIT"], kind="soft")),
+  row(card("High INR / bleeding", [
+        "INR 5–8, no bleed: withhold 1–2 doses",
+        "INR **over 8**, no bleed: stop + **oral vitamin K 1–5 mg**",
+        "Major bleed: **IV vitamin K 5 mg + PCC**",
+        "DOAC bleed: hospital (reversal agents)"]),
+       card("VTE duration", [
+        "Provoked: **3 months**",
+        "Unprovoked: 3 months then consider long term",
+        "Cancer: 3–6 months+ (specialist)",
+        "**No thrombophilia testing** if continuing anticoagulation"], kind="soft")),
+  pearl("**Right drug, right dose, right duration.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check the indication first.")

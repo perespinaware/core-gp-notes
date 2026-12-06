@@ -88,3 +88,59 @@ T = topic("pancytopenia-marrow-failure", "Pancytopenia, myelodysplasia, aplastic
   "Urgency thresholds", "Pregnancy blood count norms", "Childhood norms and cow's milk", "Monitoring high-risk drugs"],
  "about 8 minutes. Check the drug list first.",
  "British Society for Haematology guidelines (myelodysplastic syndromes 2021; aplastic anaemia 2016); BSH UK guidelines on the management of iron deficiency in pregnancy (2019); NICE CKS Anaemia – iron deficiency; Clozapine Patient Monitoring Service guidance; BNF")
+
+enrich(T,
+ basics=[
+  head("When the bone marrow fails"),
+  para("The **bone marrow** makes red cells, white cells and platelets. When it fails, **two or three** cell lines fall together: **pancytopenia** (anaemia → fatigue; neutropenia → infections; thrombocytopenia → bruising and bleeding). Causes: **drugs** (methotrexate, azathioprine, carbimazole, clozapine, chemotherapy, co-trimoxazole), **B12/folate deficiency**, **alcohol** and liver disease with hypersplenism, viral infection, **myelodysplasia (MDS)** in older people, **aplastic anaemia** (empty marrow, often autoimmune), and marrow **infiltration** (leukaemia, lymphoma, myeloma, metastases)."),
+  para("Normal blood counts also **vary**: pregnancy lowers Hb (dilution) and platelets slightly and raises neutrophils; children have higher lymphocyte counts; people of African and Middle Eastern heritage may have **benign ethnic neutropenia**. So interpret results by **age, pregnancy and ethnicity** before acting."),
+  table(["Drug", "Cytopenia risk"], [
+        ["**Methotrexate**", "Pancytopenia (worse with trimethoprim, renal impairment)"],
+        ["**Azathioprine**", "Marrow suppression (check TPMT first)"],
+        ["**Carbimazole**", "**Agranulocytosis**"],
+        ["**Clozapine**", "Neutropenia/agranulocytosis (mandatory monitoring)"],
+        ["**Co-trimoxazole, chloramphenicol**", "Marrow suppression"],
+        ["**Chemotherapy**", "Neutropenic sepsis risk"]], title="Drugs that suppress the marrow", w=[30, 70], k=0),
+  table(["Term", "Meaning"], [
+        ["**Pancytopenia**", "Low Hb, white cells and platelets"],
+        ["**MDS**", "Myelodysplastic syndromes: ineffective marrow, older people, may transform to AML"],
+        ["**Aplastic anaemia**", "Marrow failure with empty marrow"],
+        ["**Hypersplenism**", "Big spleen sequesters cells (liver disease)"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Pancytopenia = drug review + B12/folate + urgent haematology.**")],
+ example=[
+  head("The case"),
+  para("Mrs M, **74**, on **methotrexate** for RA, was given **trimethoprim** for a UTI last week. Now she has **mouth ulcers**, a sore throat and bruising. WCC **1.2**, neutrophils **0.3**, Hb 92, platelets **38**."),
+  flow(("Recognise", "Methotrexate toxicity with pancytopenia, precipitated by trimethoprim"),
+       ("Act", "Stop methotrexate and trimethoprim; same-day admission (neutropenic, risk of sepsis)"),
+       ("Hospital", "Folinic acid rescue, antibiotics if febrile, supportive care"),
+       ("Prevent", "Avoid trimethoprim/co-trimoxazole with methotrexate; monitoring schedule; patient alert card"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Older man, macrocytosis, mild pancytopenia, B12 normal?", "Consider **MDS**: haematology referral"],
+        ["Young adult, pancytopenia, no drugs, recurrent infections?", "Possible **aplastic anaemia** or leukaemia: urgent haematology"],
+        ["Neutrophils 1.2 in a well Black African man, stable for years?", "Likely **benign ethnic neutropenia**"],
+        ["Hb 108 at 30 weeks pregnant?", "Normal threshold is 105 in second/third trimester: borderline; check ferritin"],
+        ["Clozapine with neutrophils 1.0?", "Follow clozapine monitoring rules: stop and urgent psychiatry/haematology"]], w=[44, 56]),
+  pearl("**Drugs first; then deficiency; then marrow.**")],
+ summary=[
+  row(card("Recognise", [
+        "Pancytopenia: fatigue, infections, bruising",
+        "Drug-induced: methotrexate, azathioprine, carbimazole, clozapine",
+        "MDS: older, macrocytosis",
+        "Aplastic anaemia: empty marrow"]),
+       card("Diagnose", [
+        "Repeat FBC + **film**",
+        "B12, folate, LFT, HIV, hepatitis",
+        "Drug review",
+        "Marrow biopsy (specialist)"], kind="soft")),
+  row(card("Manage", [
+        "Neutropenic + unwell/febrile → **same day**",
+        "Pancytopenia unexplained → **urgent haematology**",
+        "Stop culprit drugs",
+        "Interpret by age, pregnancy, ethnicity"]),
+       card("Know", [
+        "Methotrexate + **trimethoprim** = danger",
+        "TPMT before azathioprine",
+        "Pregnancy: Hb thresholds lower",
+        "Benign ethnic neutropenia"], kind="soft")),
+  pearl("**Two or three lines down: think marrow.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Review the drug list first.")

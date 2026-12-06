@@ -79,3 +79,59 @@ T = topic("haemoglobinopathies-bleeding-iron", "Sickle cell, thalassaemia, bleed
   "Bleeding disorder features and tests", "ITP in children vs adults", "Bruising and safeguarding", "Haemochromatosis diagnosis and treatment"],
  "about 8 minutes. Look for heritage, fever and bleeding pattern.",
  "NICE CKS Sickle cell disease; NHS Sickle Cell and Thalassaemia Screening Programme standards; NICE CKS Immune thrombocytopenia; British Society for Haematology guideline on haemochromatosis (2018); NICE CKS Haemochromatosis; NICE CG89 Child maltreatment; FSRH UKMEC")
+
+enrich(T,
+ basics=[
+  head("Inherited blood disorders and iron overload"),
+  para("**Sickle cell disease** is an inherited haemoglobin disorder (two copies of the sickle gene, autosomal recessive), most common in people of African and Caribbean heritage. Sickled red cells block small vessels, causing **painful crises**, **acute chest syndrome**, stroke, infections (the spleen stops working: **hyposplenism**), and chronic organ damage. **Thalassaemias** reduce haemoglobin production; carriers (**trait**) have a very low MCV with mild or no anaemia and need **no iron**, but should know their status for pregnancy planning. Both are screened antenatally and in newborns."),
+  para("**Bleeding disorders** include **von Willebrand disease** (the commonest inherited one: heavy periods, nosebleeds, easy bruising, bleeding after dental work) and **haemophilia** A/B (X-linked: joint and muscle bleeds in boys). **ITP** is immune destruction of platelets (children after a viral illness, usually self-limiting; adults more chronic). **Haemochromatosis** is inherited iron overload (HFE C282Y): high **transferrin saturation** and ferritin; treat by **venesection**."),
+  table(["Condition", "Key points"], [
+        ["**Sickle cell disease**", "Crises, acute chest, stroke; **penicillin prophylaxis**, vaccines, **hydroxycarbamide**, folic acid; avoid dehydration/cold"],
+        ["**Thalassaemia trait**", "Very low MCV, normal ferritin: **no iron**; partner testing in pregnancy"],
+        ["**von Willebrand disease**", "Mucosal bleeding, HMB; avoid NSAIDs/aspirin; tranexamic acid, desmopressin"],
+        ["**Haemophilia A/B**", "X-linked; joint bleeds; factor replacement; avoid IM injections"],
+        ["**ITP**", "Isolated low platelets, petechiae; children usually resolve"],
+        ["**Haemochromatosis**", "TSAT + ferritin → HFE; **venesection** to ferritin under 50"]], title="Conditions", w=[26, 74], k=0),
+  table(["Term", "Meaning"], [
+        ["**Hyposplenism**", "Reduced spleen function: risk of overwhelming infection (encapsulated bacteria)"],
+        ["**Acute chest syndrome**", "Chest pain, fever, hypoxia, new CXR changes in sickle cell: emergency"],
+        ["**Hydroxycarbamide**", "Reduces sickle crises (raises HbF)"],
+        ["**Venesection**", "Regular removal of blood to reduce iron"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Sickle cell + fever = urgent: hyposplenic patients get overwhelming sepsis.**")],
+ example=[
+  head("The case"),
+  para("Mr O, **22**, with **sickle cell disease**, has **pain in his back and legs** for 6 hours, not settling with his usual paracetamol and ibuprofen. He now has **chest pain and a temperature of 38.4**. SpO₂ 92%."),
+  flow(("Recognise", "Sickle crisis with chest pain, fever and hypoxia = possible acute chest syndrome"),
+       ("Act", "Same-day hospital (999 if hypoxic); oxygen; analgesia"),
+       ("Hospital", "Fluids, antibiotics, analgesia, possible transfusion"),
+       ("Long term", "Penicillin V prophylaxis, vaccines (pneumococcal, MenACWY/B, flu), hydroxycarbamide, folic acid, retinal and renal screening"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Woman with heavy periods, nosebleeds, bleeding after extractions?", "**von Willebrand**: clotting screen, VWF studies; avoid NSAIDs"],
+        ["Child with petechiae 2 weeks after a cold, well, isolated low platelets?", "**ITP**: same-day/urgent paediatric review; most resolve"],
+        ["Ferritin 900, TSAT 72%, joint pains?", "**Haemochromatosis**: HFE genotype; venesection"],
+        ["Boy with swollen painful knee after minor knock, maternal uncle affected?", "**Haemophilia**: urgent; avoid IM injections"],
+        ["Thalassaemia trait, pregnant?", "**Test partner**; folic acid; no iron unless deficient"]], w=[44, 56]),
+  pearl("**Know the pattern: sickle (pain, infection), vWD (mucosal), haemophilia (joints), ITP (petechiae).**")],
+ summary=[
+  row(card("Recognise", [
+        "Sickle: pain crises, chest syndrome, infection",
+        "Thal trait: low MCV, normal ferritin",
+        "vWD: mucosal bleeding, HMB",
+        "Haemophilia: joint bleeds (boys)"]),
+       card("Diagnose", [
+        "Hb electrophoresis; newborn/antenatal screening",
+        "Clotting screen, VWF, factor levels",
+        "ITP: isolated thrombocytopenia, film",
+        "Haemochromatosis: **TSAT + ferritin → HFE**"], kind="soft")),
+  row(card("Manage", [
+        "Sickle crisis not settling, fever, chest symptoms → **hospital**",
+        "ITP in children: usually observe (specialist)",
+        "Haemochromatosis: **venesection**; screen relatives",
+        "Bleeding disorders: dental and surgical plans"]),
+       card("Prescribe", [
+        "Sickle: **lifelong penicillin**, vaccines, hydroxycarbamide, folic acid",
+        "**Avoid NSAIDs, aspirin, IM injections** in bleeding disorders",
+        "vWD: tranexamic acid, desmopressin",
+        "No iron for thal trait"], kind="soft")),
+  pearl("**Inherited, lifelong, preventable complications.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Identify the bleeding or haemoglobin pattern.")

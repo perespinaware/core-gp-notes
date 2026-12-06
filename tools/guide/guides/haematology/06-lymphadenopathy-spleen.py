@@ -87,3 +87,57 @@ T = topic("lymphadenopathy-splenomegaly", "Lymphadenopathy, splenomegaly and lym
   "Splenomegaly causes by size", "Lymphoedema types and features", "Lymphoedema management", "Cellulitis prophylaxis"],
  "about 8 minutes. Size, site, consistency and duration decide the plan.",
  "NICE CKS Neck lump; NICE CKS Lymphadenopathy (generalised); NICE NG12 Suspected cancer; British Lymphology Society consensus guidance on cellulitis in lymphoedema; NICE CKS Splenomegaly")
+
+enrich(T,
+ basics=[
+  head("Lumps in the lymph nodes, and a big spleen"),
+  para("**Lymph nodes** filter lymph and enlarge when fighting infection (reactive) or when infiltrated by cancer (lymphoma, leukaemia, metastases). Most enlarged nodes in primary care are **reactive** (sore throats, dental infections, skin infections, glandular fever) and settle within **6 weeks**. Worrying features: **over 2 cm**, **hard or rubbery**, **fixed**, **supraclavicular**, **generalised**, persisting **over 6 weeks**, or with **B symptoms** (fever, night sweats, weight loss), unexplained itch or hepatosplenomegaly. **Left supraclavicular** (Virchow's) node suggests abdominal cancer; **right** suggests lung or oesophagus. **Always consider HIV** with generalised lymphadenopathy."),
+  para("The **spleen** filters blood and fights infection. **Splenomegaly** causes include infection (**glandular fever**, malaria), liver disease with portal hypertension, haemolysis and haematological disease (**CML**, **myelofibrosis**, lymphoma). An enlarged spleen can **rupture** with minor trauma (avoid contact sport in glandular fever). **Lymphoedema** is swelling from impaired lymph drainage: primary (congenital) or secondary (cancer treatment, infection, obesity). **Diuretics don't help**; compression and skin care do."),
+  table(["Feature", "Suggests"], [
+        ["Tender, small, recent infection", "**Reactive**: review in 2–6 weeks"],
+        ["**Over 2 cm**, hard, fixed, persisting 6+ weeks", "Malignancy"],
+        ["**Supraclavicular**", "Malignancy (left: abdominal; right: lung/oesophagus)"],
+        ["**Generalised** with fever, sweats, weight loss", "Lymphoma, HIV, TB"],
+        ["Young adult, sore throat, fatigue, posterior cervical nodes", "**Glandular fever**"]], title="Node features", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Virchow's node**", "Left supraclavicular node (gastric/abdominal cancer)"],
+        ["**Massive splenomegaly**", "CML, myelofibrosis, malaria, visceral leishmaniasis"],
+        ["**Lymphoedema**", "Protein-rich swelling; cellulitis risk"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Generalised lymphadenopathy: offer an HIV test.**")],
+ example=[
+  head("The case"),
+  para("Ms T, **28**, has a **painless 3 cm neck lump** for 8 weeks, **drenching night sweats** and itching. Lost 4 kg. No recent infection."),
+  flow(("Recognise", "Persistent, large node with B symptoms and itch = possible lymphoma (Hodgkin's)"),
+       ("Diagnose", "FBC, ESR/CRP, LDH, LFT, HIV, EBV serology; CXR"),
+       ("Manage", "Suspected cancer pathway (haematology or head and neck per local pathway)"),
+       ("Note", "Don't treat with repeated antibiotics"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Tender 1 cm node after tonsillitis 2 weeks ago?", "**Reactive**: review in 2–6 weeks"],
+        ["Left supraclavicular node in a 70-year-old with weight loss?", "**Suspected cancer pathway** (GI)"],
+        ["Splenomegaly in a teenager with sore throat?", "**Glandular fever**: no contact sport for 4–6 weeks"],
+        ["Swollen arm after breast cancer surgery?", "**Lymphoedema**: compression, skin care; **diuretics don't help**"],
+        ["Generalised nodes and oral candida?", "**HIV test**"]], w=[44, 56]),
+  pearl("**Size, site, persistence, symptoms.**")],
+ summary=[
+  row(card("Recognise", [
+        "Reactive: small, tender, recent infection",
+        "Red flags: **over 2 cm**, hard, fixed, **supraclavicular**, 6+ weeks, B symptoms",
+        "Splenomegaly: EBV, liver, haemolysis, CML/myelofibrosis",
+        "Lymphoedema: chronic swelling"]),
+       card("Diagnose", [
+        "FBC, film, ESR/CRP, LDH, LFT",
+        "**HIV**, EBV serology",
+        "CXR; ultrasound",
+        "Biopsy via referral"], kind="soft")),
+  row(card("Manage", [
+        "Reactive: review 2–6 weeks",
+        "Red flags → **suspected cancer pathway**",
+        "Splenomegaly: avoid contact sport; refer if unexplained",
+        "Lymphoedema service"]),
+       card("Know", [
+        "Left supraclavicular = abdominal cancer",
+        "Generalised = lymphoma, HIV, TB, EBV",
+        "Splenic rupture risk",
+        "Lymphoedema: compression, **no diuretics**"], kind="soft")),
+  pearl("**Most nodes are reactive; persistent hard ones aren't.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note size, site and duration.")

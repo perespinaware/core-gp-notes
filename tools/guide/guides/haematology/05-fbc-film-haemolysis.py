@@ -94,3 +94,61 @@ T = topic("fbc-film-haemolysis", "Reading the FBC and blood film; haemolysis and
   "Causes of haemolysis", "G6PD and spherocytosis", "Anti-D prophylaxis", "Transfusion thresholds and reactions"],
  "about 10 minutes. Learn the film-term table as flashcards.",
  "British Society for Haematology guidelines; NICE NG24 Blood transfusion (2015); NICE TA156 Routine antenatal anti-D prophylaxis (2008); RCOG Green-top Guideline 65 Management of women with red cell antibodies during pregnancy; NICE CKS Anaemia; NICE CKS Gilbert's syndrome")
+
+enrich(T,
+ basics=[
+  head("Reading the blood count and film"),
+  para("A **blood film** is a stained smear of blood looked at under the microscope. It explains abnormal counts: red cell size and shape (**target cells** in liver disease and thalassaemia, **spherocytes** in hereditary spherocytosis and autoimmune haemolysis, **schistocytes** (fragments) in microangiopathic haemolysis, **Howell–Jolly bodies** after splenectomy or hyposplenism), white cell types (**blasts**, atypical lymphocytes in glandular fever, **smear cells** in CLL, hypersegmented neutrophils in B12/folate deficiency) and platelets."),
+  para("**Haemolysis** is premature destruction of red cells. Clues: anaemia with **raised reticulocytes**, raised **unconjugated bilirubin** (jaundice), raised **LDH**, low **haptoglobin**. Causes are inherited (hereditary spherocytosis, **G6PD deficiency** triggered by drugs, fava beans or infection, sickle cell) or acquired (**autoimmune**, DAT positive; drugs; **microangiopathic**: HUS, TTP, DIC; mechanical valves). **Transfusion** is reserved for symptomatic or severe anaemia; iron deficiency should be treated with **iron**, not blood."),
+  table(["Film finding", "Meaning"], [
+        ["**Target cells**", "Liver disease, thalassaemia, hyposplenism"],
+        ["**Spherocytes**", "Hereditary spherocytosis, autoimmune haemolysis"],
+        ["**Schistocytes**", "**Microangiopathic haemolysis**: HUS, TTP, DIC"],
+        ["**Howell–Jolly bodies**", "**Hyposplenism**/splenectomy"],
+        ["**Blasts**", "**Acute leukaemia**: urgent"],
+        ["**Smear cells**", "CLL"],
+        ["**Hypersegmented neutrophils**", "B12/folate deficiency"],
+        ["**Atypical lymphocytes**", "Glandular fever (EBV)"]], title="Film terms", w=[30, 70], k=0),
+  table(["Term", "Meaning"], [
+        ["**Reticulocytes**", "Young red cells: high in haemolysis and bleeding"],
+        ["**DAT (Coombs)**", "Positive in **autoimmune** haemolysis"],
+        ["**Haptoglobin**", "Low in haemolysis"],
+        ["**TTP**", "Thrombotic thrombocytopenic purpura: emergency"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Anaemia + high reticulocytes + high bilirubin + low haptoglobin = haemolysis.**")],
+ example=[
+  head("The case"),
+  para("Mr A, **30**, of Mediterranean heritage, becomes **jaundiced and tired** 2 days after starting **nitrofurantoin** for a UTI. Hb **92** (was 145), reticulocytes raised, bilirubin raised (unconjugated), film shows **bite cells**."),
+  flow(("Recognise", "Acute haemolysis triggered by an oxidant drug = G6PD deficiency"),
+       ("Diagnose", "G6PD assay (may be falsely normal in acute haemolysis; repeat later); DAT negative"),
+       ("Manage", "Stop nitrofurantoin; urgent haematology advice; admit if severe"),
+       ("Prevent", "Avoid oxidant drugs (nitrofurantoin, primaquine, dapsone, some sulfonamides, quinolones) and fava beans"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Spherocytes, DAT positive?", "**Autoimmune haemolysis**: urgent haematology"],
+        ["Schistocytes, low platelets, AKI after bloody diarrhoea?", "**HUS**: admit"],
+        ["Fever, confusion, low platelets, schistocytes?", "**TTP**: emergency"],
+        ["Howell–Jolly bodies?", "**Hyposplenism**: vaccines, penicillin advice"],
+        ["Hb 78 from iron deficiency, well?", "**Iron**, not transfusion"]], w=[44, 56]),
+  pearl("**The film tells the story behind the numbers.**")],
+ summary=[
+  row(card("Recognise", [
+        "Haemolysis: anaemia, jaundice, dark urine",
+        "G6PD: after drugs/fava beans",
+        "Autoimmune: DAT positive",
+        "MAHA: schistocytes + low platelets"]),
+       card("Diagnose", [
+        "**Reticulocytes**, bilirubin, LDH, **haptoglobin**",
+        "**DAT**",
+        "Film: spherocytes, schistocytes, bite cells",
+        "G6PD assay (repeat after acute episode)"], kind="soft")),
+  row(card("Manage", [
+        "Blasts → urgent",
+        "HUS/TTP/DIC → emergency",
+        "Stop culprit drugs",
+        "Hyposplenism: vaccines, penicillin, travel advice"]),
+       card("Transfusion", [
+        "Reserve for symptomatic/severe anaemia",
+        "**Iron deficiency: give iron**",
+        "Reactions: fever, rash, breathlessness, haemolysis, TACO",
+        "RhD-negative women: **anti-D at 28 weeks**"], kind="soft")),
+  pearl("**Reticulocytes, bilirubin, haptoglobin, DAT, film.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for haemolysis markers first.")

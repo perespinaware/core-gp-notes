@@ -76,3 +76,56 @@ T = topic("haematology-pregnancy-children", "Haematology in pregnancy and childh
   "Anticoagulants in pregnancy and breastfeeding", "Petechiae and ITP in children", "Toddler iron deficiency", "Sickle cell and haemophilia in children"],
  "about 8 minutes. Learn the three Hb thresholds.",
  "BSH Guideline on the management of iron deficiency in pregnancy (2020); BSH Guideline for the use of anti-D immunoglobulin; NICE DG25 High-throughput non-invasive prenatal testing for fetal RhD genotype; RCOG Green-top guidelines 37a and 37b; BSH ITP guidance; NICE NG51 Sepsis and NG240 Meningitis; NICE NG12 Suspected cancer")
+
+enrich(T,
+ basics=[
+  head("Blood in pregnancy and childhood"),
+  para("**Pregnancy** expands plasma volume more than red cell mass, so Hb falls physiologically. Anaemia thresholds in pregnancy are **Hb under 110 g/L in the first trimester**, **under 105 in the second and third**, and **under 100 postpartum**; iron deficiency is the commonest cause. Pregnancy is **prothrombotic**, so VTE is a leading cause of maternal death, and anticoagulation uses **LMWH** (warfarin is teratogenic; DOACs avoided). Platelets fall mildly (**gestational thrombocytopenia**), but low platelets with hypertension suggest **HELLP**. **RhD-negative** women receive **anti-D** to prevent haemolytic disease of the newborn."),
+  para("In **children**, the common problems are **iron deficiency** in toddlers (often from **excess cow's milk**, over 500–600 mL/day), **ITP** after a viral illness, and the red flags for **leukaemia** (pallor, bruising, petechiae, bone pain, hepatosplenomegaly). **A child with fever and a non-blanching rash has meningococcal sepsis until proven otherwise**."),
+  table(["Pregnancy", "Threshold / action"], [
+        ["**Anaemia**", "Hb under **110** (1st), under **105** (2nd/3rd), under **100** postpartum: trial of iron"],
+        ["**Anti-D**", "RAADP at **28 weeks** (single) or 28 and 34; after sensitising events **within 72 hours**"],
+        ["**Thrombocytopenia**", "Mild, late: gestational; with hypertension/RUQ pain: **HELLP**"],
+        ["**Anticoagulation**", "**LMWH**; warfarin teratogenic; DOACs avoided"]], title="Pregnancy haematology", w=[26, 74], k=0),
+  table(["Term", "Meaning"], [
+        ["**HDFN**", "Haemolytic disease of the fetus and newborn (maternal antibodies)"],
+        ["**HELLP**", "Haemolysis, Elevated Liver enzymes, Low Platelets"],
+        ["**Toddler iron deficiency**", "Often excess cow's milk; pallor, irritability, poor appetite"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Non-blanching rash + fever in a child = benzylpenicillin and 999.**")],
+ example=[
+  head("The case"),
+  para("Leo, **2**, is pale, irritable and a fussy eater. He drinks about **1 litre of cow's milk a day**. Hb **88**, MCV 62, ferritin 4."),
+  flow(("Recognise", "Toddler iron-deficiency anaemia from excess cow's milk"),
+       ("Diagnose", "FBC, ferritin; consider coeliac if no clear dietary cause"),
+       ("Manage", "Reduce milk to under 500 mL/day; iron-rich foods; dietitian/health visitor"),
+       ("Prescribe", "Oral iron (weight-based) for about 3 months; recheck Hb"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Child with bruising, pallor and bone pain?", "**Very urgent FBC (within 48 hours)**; leukaemia"],
+        ["Unexplained petechiae or hepatosplenomegaly in a child?", "**Immediate referral**"],
+        ["Well child with petechiae after a cold, isolated low platelets?", "**ITP**: same-day/urgent paediatric review; most resolve in weeks–months"],
+        ["Pregnant, Hb 98 at 26 weeks?", "**Anaemia**: oral iron trial; recheck 2 weeks"],
+        ["RhD-negative woman with bleeding at 20 weeks?", "**Anti-D within 72 hours**"]], w=[44, 56]),
+  pearl("**Pregnancy: thresholds and anti-D. Children: milk, ITP and red flags.**")],
+ summary=[
+  row(card("Pregnancy", [
+        "Hb thresholds **110 / 105 / 100**",
+        "**Anti-D**: 28 weeks + sensitising events (72 h)",
+        "HELLP vs gestational thrombocytopenia",
+        "**LMWH** for anticoagulation"]),
+       card("Children", [
+        "Toddler IDA: **cow's milk over 500–600 mL**",
+        "ITP: post-viral, usually resolves",
+        "Leukaemia red flags → **very urgent FBC**",
+        "Petechiae/hepatosplenomegaly → **immediate referral**"], kind="soft")),
+  row(card("Emergencies", [
+        "Fever + non-blanching rash → **benzylpenicillin + 999**",
+        "HELLP → same-day obstetrics",
+        "Severe anaemia in pregnancy → specialist",
+        "Bleeding in pregnancy + RhD negative → anti-D"]),
+       card("Prescribe", [
+        "Iron in pregnancy and childhood",
+        "Folic acid in pregnancy",
+        "LMWH; avoid warfarin/DOACs",
+        "Vitamin D supplements"], kind="soft")),
+  pearl("**Different ranges, different risks.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note pregnancy status or age.")

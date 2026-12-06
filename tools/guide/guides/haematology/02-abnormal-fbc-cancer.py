@@ -75,3 +75,60 @@ T = topic("abnormal-fbc-haem-cancer", "Abnormal blood counts and haematological 
   "MGUS definition and monitoring", "Neutropenia thresholds and causes", "Polycythaemia causes and PV management", "Drug-induced blood disorders"],
  "about 10 minutes. Separate children from adults when applying NG12.",
  "NICE NG12 Suspected cancer: recognition and referral (2015, updated); NICE NG35 Myeloma: diagnosis and management (2016, updated 2018); NICE NG47 Haematological cancers: improving outcomes (2016); British Society for Haematology guidelines on MGUS, polycythaemia and neutropenia; NICE CKS")
+
+enrich(T,
+ basics=[
+  head("Abnormal counts and blood cancers"),
+  para("The **full blood count** measures red cells (Hb), **white cells** (with a differential: neutrophils, lymphocytes, monocytes, eosinophils, basophils) and **platelets**. Abnormal results are common and usually reactive (infection, inflammation, drugs, pregnancy, smoking), so the questions are: **is it isolated or are several lines affected? Is it new? Is the patient unwell?** Several abnormal lines, very high or very low counts, or **blasts** on the film suggest a **bone marrow** problem."),
+  para("**Haematological cancers** include **leukaemias** (acute: rapid, with marrow failure; chronic: often found incidentally, e.g. **CLL** with lymphocytosis in older people), **lymphomas** (lymph node and lymphoid tissue: lymphadenopathy, **B symptoms**: fever, drenching night sweats, weight loss; itch, alcohol-induced pain), **myeloma** (plasma cells: bone pain, anaemia, high calcium, kidney damage) and **myeloproliferative** disorders (polycythaemia vera, essential thrombocythaemia). **MGUS** is a small paraprotein without myeloma features (monitored)."),
+  table(["Finding", "Think of"], [
+        ["**Neutrophilia**", "Infection, steroids, smoking, inflammation, CML"],
+        ["**Lymphocytosis**", "Viral infection, **CLL** (older, persistent)"],
+        ["**Eosinophilia**", "Allergy/asthma, drugs, parasites, Hodgkin's"],
+        ["**Neutropenia**", "Drugs (carbimazole, clozapine, methotrexate), viral, ethnic benign neutropenia, B12/folate, marrow"],
+        ["**Thrombocytosis**", "Reactive (iron deficiency, infection, cancer), ET"],
+        ["**Thrombocytopenia**", "ITP, drugs, alcohol, liver disease, leukaemia, DIC"],
+        ["**High Hb/Hct**", "Smoking, dehydration, testosterone, OSA, **polycythaemia vera**"]], title="Reading single abnormalities", w=[26, 74], k=0),
+  table(["Term", "Meaning"], [
+        ["**B symptoms**", "Fever, drenching night sweats, weight loss over 10% (lymphoma)"],
+        ["**Blasts**", "Immature white cells: acute leukaemia"],
+        ["**Paraprotein**", "Monoclonal immunoglobulin (myeloma, MGUS)"],
+        ["**Benign ethnic neutropenia**", "Lower neutrophils in some people of African/Middle Eastern heritage"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Child with unexplained petechiae or hepatosplenomegaly = immediate referral.**")],
+ example=[
+  head("The case"),
+  para("Mr C, **74**, routine bloods: lymphocytes **12 × 10⁹/L** (repeat 3 months later: 13), Hb and platelets normal. No symptoms, no lymphadenopathy, no splenomegaly."),
+  flow(("Recognise", "Persistent isolated lymphocytosis in an older man = likely CLL"),
+       ("Diagnose", "Blood film; flow cytometry (lab/haematology advice)"),
+       ("Manage", "Non-urgent haematology referral (often watch and wait)"),
+       ("Safety-net", "B symptoms, lymph nodes, infections, falling Hb/platelets → urgent"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Bruising, fatigue, pallor in a 25-year-old?", "**Very urgent FBC (within 48 hours)**"],
+        ["FBC shows blasts?", "**Same-day** haematology/admission (acute leukaemia)"],
+        ["Back pain, anaemia, raised calcium at 70?", "**Myeloma**: protein electrophoresis + serum free light chains"],
+        ["Itchy after a hot bath, red face, Hct 0.55?", "Possible **polycythaemia vera**: JAK2; refer"],
+        ["Neutrophils 0.4 on carbimazole with sore throat?", "**Stop**; same-day (agranulocytosis)"]], w=[44, 56]),
+  pearl("**Isolated and stable → often benign; several lines or blasts → urgent.**")],
+ summary=[
+  row(card("Recognise", [
+        "Leukaemia: fatigue, infections, bruising, bleeding",
+        "Lymphoma: nodes, **B symptoms**, itch",
+        "Myeloma: bone pain, anaemia, Ca, renal",
+        "MPN: itch after bath, thrombosis, splenomegaly"]),
+       card("Diagnose (NG12)", [
+        "Symptoms → **very urgent FBC within 48 h**",
+        "Blasts/pancytopenia → **same-day**",
+        "Myeloma: **SPEP + serum free light chains**",
+        "Child: petechiae/hepatosplenomegaly → **immediate**"], kind="soft")),
+  row(card("Manage", [
+        "CLL: often watch and wait",
+        "MGUS: monitoring (risk of progression)",
+        "Neutropenic + unwell → same day",
+        "Drug review for cytopenias"]),
+       card("Know", [
+        "Reactive causes are common",
+        "Benign ethnic neutropenia",
+        "Smoking/testosterone raise Hct",
+        "Iron deficiency raises platelets"], kind="soft")),
+  pearl("**Pattern, persistence, patient: then urgency.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Count the lines affected.")

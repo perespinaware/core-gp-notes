@@ -78,3 +78,58 @@ T = topic("vte-diagnosis-thrombophilia", "VTE diagnosis, thrombophilia and antip
   "Thrombophilia testing rules", "APS features, tests, treatment", "Recurrent miscarriage work-up", "Hormones and VTE; INR self-testing"],
  "about 10 minutes. Score Wells first, then pick the test.",
  "NICE NG158 Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (2020, updated 2023); NICE DG14 Atrial fibrillation and heart valve disease: self-monitoring coagulation status using point-of-care coagulometers (2014); RCOG Green-top Guideline 17 Recurrent miscarriage (2023); BSH guideline on antiphospholipid syndrome; NICE NG89 VTE in over 16s (2018); FSRH UKMEC")
+
+enrich(T,
+ basics=[
+  head("Diagnosing clots"),
+  para("**Venous thromboembolism (VTE)** covers **deep vein thrombosis (DVT)** and **pulmonary embolism (PE)**. Clots form because of slow flow, vessel wall damage or hypercoagulability (**Virchow's triad**): surgery, immobility, cancer, pregnancy and the postpartum period, oestrogens, previous VTE, obesity, thrombophilia, long journeys. PE presents with **breathlessness**, **pleuritic chest pain**, tachycardia, haemoptysis, or collapse; DVT with a swollen, tender leg."),
+  para("Diagnosis follows a clear pathway: estimate **pre-test probability** with a **Wells score**, then use **D-dimer** to rule out when probability is low, and **imaging** (proximal leg vein ultrasound for DVT, **CTPA** for PE) when likely or D-dimer positive. The **PERC rule** can exclude PE without a D-dimer in very low-risk patients. **Thrombophilia testing** is rarely useful and shouldn't be done if anticoagulation continues. **Antiphospholipid syndrome** (thrombosis or pregnancy loss with antiphospholipid antibodies) needs **warfarin**, not DOACs."),
+  table(["Pathway", "Steps (NICE NG158)"], [
+        ["**Suspected DVT, Wells 2+**", "**Proximal leg vein ultrasound within 4 hours**; if not possible, D-dimer + interim anticoagulation, scan within 24 h"],
+        ["**Suspected DVT, Wells under 2**", "**D-dimer**; positive → ultrasound (as above)"],
+        ["**Suspected PE, Wells over 4**", "**CTPA immediately** (or interim anticoagulation if delay)"],
+        ["**Suspected PE, Wells 4 or less**", "**D-dimer**; positive → CTPA"],
+        ["**PERC negative** (low clinical suspicion)", "PE excluded without D-dimer"]], title="Diagnostic pathways", w=[34, 66], k=0),
+  table(["Term", "Meaning"], [
+        ["**Wells score**", "Clinical probability score for DVT/PE"],
+        ["**PERC**", "PE rule-out criteria (age under 50, HR under 100, SpO₂ 94%+, no haemoptysis, no oestrogen, no prior VTE, no unilateral leg swelling, no recent surgery/trauma)"],
+        ["**CTPA**", "CT pulmonary angiogram"],
+        ["**APS**", "Antiphospholipid syndrome (lupus anticoagulant, anticardiolipin, anti-β2GP1)"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**D-dimer rules out; it never rules in.**")],
+ example=[
+  head("The case"),
+  para("Ms E, **34**, on the **combined pill**, has **pleuritic chest pain** and breathlessness for 2 days after a long flight. HR **108**, SpO₂ 95%. No leg symptoms. Wells PE score **4.5**."),
+  flow(("Recognise", "Suspected PE with Wells over 4 (PE likely)"),
+       ("Diagnose", "Same-day CTPA (hospital pathway); PERC doesn't apply (HR, oestrogen)"),
+       ("Manage", "Interim anticoagulation if CTPA delayed; stop combined pill"),
+       ("Treat", "Apixaban or rivaroxaban; provoked (flight + pill): 3 months; switch contraception to non-oestrogen"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Wells PE 2, D-dimer negative?", "PE **excluded**; look for other cause"],
+        ["Recurrent miscarriage and previous DVT?", "Test for **antiphospholipid syndrome**; specialist"],
+        ["APS confirmed, on rivaroxaban?", "Switch to **warfarin** (specialist)"],
+        ["Unprovoked VTE, wants a thrombophilia screen?", "Don't test if continuing anticoagulation"],
+        ["Self-monitoring INR on warfarin?", "**CoaguChek** self-testing (NICE DG14) for suitable patients"]], w=[44, 56]),
+  pearl("**Wells first, then D-dimer or imaging.**")],
+ summary=[
+  row(card("Recognise", [
+        "DVT: unilateral swollen tender leg",
+        "PE: pleuritic pain, breathlessness, tachycardia, haemoptysis",
+        "Risk: surgery, immobility, cancer, pregnancy, oestrogen, previous VTE",
+        "APS: thrombosis + pregnancy loss"]),
+       card("Diagnose", [
+        "**Wells** score",
+        "DVT likely → **ultrasound within 4 h**",
+        "PE likely → **CTPA immediately**",
+        "Unlikely → **D-dimer**; PERC for very low risk"], kind="soft")),
+  row(card("Manage", [
+        "Interim anticoagulation if imaging delayed",
+        "Unprovoked: history and exam for cancer (no extensive screening)",
+        "Stop oestrogens",
+        "Thrombophilia testing: rarely; not if anticoagulation continues"]),
+       card("Prescribe", [
+        "**Apixaban/rivaroxaban** first line",
+        "APS: **warfarin**",
+        "Pregnancy: LMWH",
+        "Duration: provoked 3 months; unprovoked consider long term"], kind="soft")),
+  pearl("**Probability, D-dimer, imaging, treatment.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Calculate Wells first.")

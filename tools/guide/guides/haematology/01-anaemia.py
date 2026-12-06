@@ -81,3 +81,57 @@ T = topic("anaemia", "Anaemia", "Iron deficiency, B12 and folate, investigation 
   "Oral iron dosing and monitoring", "B12 regimens with and without neurology", "Folate rule", "Drug interactions and causes"],
  "about 10 minutes. Check MCV and ferritin, then age and sex.",
  "British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults (2021); NICE CKS Anaemia – iron deficiency; NICE CKS Anaemia – B12 and folate deficiency; NICE NG239 Vitamin B12 deficiency in over 16s (2024); NICE NG12 Suspected cancer: recognition and referral; NICE DG56 FIT (2023); BNF")
+
+enrich(T,
+ basics=[
+  head("What anaemia is, and how to sort it"),
+  para("**Anaemia** is a low **haemoglobin (Hb)** concentration: in the UK, roughly under **130 g/L in men** and under **120 g/L in non-pregnant women** (lab ranges vary). It's a sign, not a diagnosis, so the job is to find the cause. The quickest sorting tool is the **mean cell volume (MCV)**: **microcytic** (small cells: iron deficiency, thalassaemia trait, anaemia of chronic disease), **normocytic** (chronic disease, CKD, acute blood loss, haemolysis, marrow problems) and **macrocytic** (B12 or folate deficiency, alcohol, liver disease, hypothyroidism, drugs such as methotrexate and hydroxycarbamide, myelodysplasia, reticulocytosis)."),
+  para("**Iron deficiency** is the commonest cause worldwide; **ferritin** is the key test (under 30 µg/L confirms iron deficiency; ferritin rises with inflammation, so a 'normal' ferritin doesn't exclude it). In **men and postmenopausal women**, unexplained iron-deficiency anaemia means **GI blood loss until proven otherwise** (colorectal or gastric cancer): refer. **B12 deficiency** (pernicious anaemia, metformin, PPIs, gastrectomy, vegan diet) can cause **neurological damage**, so replace B12 before folate."),
+  table(["MCV", "Common causes"], [
+        ["**Low** (microcytic)", "**Iron deficiency**, thalassaemia trait, anaemia of chronic disease, sideroblastic"],
+        ["**Normal**", "Chronic disease, **CKD**, acute bleed, haemolysis, marrow infiltration, mixed deficiency"],
+        ["**High** (macrocytic)", "**B12/folate**, **alcohol**, liver disease, hypothyroidism, drugs, MDS, pregnancy, reticulocytosis"]], title="Classifying anaemia", w=[24, 76], k=0),
+  table(["Term", "Meaning"], [
+        ["**Ferritin**", "Iron store marker (acute-phase protein: rises with inflammation)"],
+        ["**Transferrin saturation**", "Low in iron deficiency; high in haemochromatosis"],
+        ["**Intrinsic factor antibodies**", "Confirm pernicious anaemia"],
+        ["**Thalassaemia trait**", "Very low MCV, near-normal Hb, normal ferritin"],
+        ["**Reticulocytes**", "Young red cells: raised in bleeding/haemolysis"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Iron deficiency in a man or postmenopausal woman = look for GI cancer.**")],
+ example=[
+  head("The case"),
+  para("Mr P, **66**, is tired. Hb **102**, MCV **74**, ferritin **6**. No GI symptoms. Diet normal. On low-dose aspirin. Coeliac serology negative."),
+  flow(("Recognise", "Iron-deficiency anaemia in a man over 60"),
+       ("Diagnose", "Coeliac serology (done); FIT may support but IDA 60+ itself triggers referral"),
+       ("Manage", "Suspected cancer pathway for lower GI investigation (bidirectional endoscopy)"),
+       ("Prescribe", "Ferrous sulfate 200 mg once daily (or alternate days); recheck Hb in 2–4 weeks; continue 3 months after normal"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Premenopausal woman with heavy periods and IDA?", "Treat iron; investigate HMB; GI tests only if other features or age"],
+        ["MCV 64, Hb 118, ferritin normal, South Asian family?", "**Thalassaemia trait**: Hb electrophoresis; **don't give iron**"],
+        ["Macrocytic anaemia with tingling feet?", "Check **B12 and folate**; treat **B12 first**"],
+        ["Pernicious anaemia confirmed?", "**IM hydroxocobalamin** (loading then every 2–3 months) for life"],
+        ["Hb not rising after 4 weeks of iron?", "Check adherence, absorption (coeliac), ongoing loss; consider IV iron"]], w=[44, 56]),
+  pearl("**MCV sorts it; ferritin confirms iron; B12 before folate.**")],
+ summary=[
+  row(card("Recognise", [
+        "Fatigue, breathlessness, pallor",
+        "Microcytic, normocytic, macrocytic",
+        "Neuro symptoms → B12",
+        "Pica, koilonychia, angular stomatitis → iron"]),
+       card("Diagnose", [
+        "**Ferritin** (under 30 = iron deficiency)",
+        "B12, folate, coeliac serology, U&E, TFT",
+        "Hb electrophoresis if very low MCV with normal ferritin",
+        "Reticulocytes, film if haemolysis"], kind="soft")),
+  row(card("Manage", [
+        "IDA in men/postmenopausal women → **GI investigation**",
+        "**IDA 60+** → suspected cancer pathway",
+        "HMB → treat cause",
+        "Very low Hb, symptomatic → urgent haematology/admission"]),
+       card("Prescribe", [
+        "**Ferrous sulfate 200 mg once daily** (or alternate days)",
+        "Continue **3 months** after Hb normal",
+        "B12: **IM hydroxocobalamin**; **never folate alone in B12 deficiency**",
+        "Folate 5 mg for 4 months"], kind="soft")),
+  pearl("**Find the cause, then replace.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Start with the MCV.")
