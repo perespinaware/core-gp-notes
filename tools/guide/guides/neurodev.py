@@ -7,5 +7,5 @@ GUIDE = {"full_title": "Core Neurodevelopmental Conditions for the GP AKT", "cov
   "subtitle": "Autism, ADHD, developmental delay and tics, neurodivergent adults and the law, and speech, language and specific learning difficulties",
   "cover_note": "Based on NICE, NICE CKS, RCPCH, DVLA and BNF guidance · check current sources before clinical use",
   "art": f'<div style="position:absolute;top:348pt;left:54pt">{_art}</div>',
-  "toc_note": "Every topic follows Recognise, Diagnose, Manage, Prescribe / Refer, then ten AKT questions and a readiness guide."}
+  "toc_note": "Every topic opens with The basics (a plain-English explainer and key terms), then Recognise, Diagnose, Manage, Prescribe / Refer, a worked example, a one-page summary, ten AKT questions and a readiness guide."}
 TOPICS = load_topics(__file__)

@@ -74,3 +74,53 @@ T = topic("chromosomal-disorders", "Chromosomal disorders", "Down, Edwards, Pata
   "22q11 deletion", "Fragile X and carriers", "Antenatal screening pathway", "Diagnostic vs screening tests"],
  "about 8 minutes. Link each syndrome to its one 'must-check' item.",
  "NHS Fetal Anomaly Screening Programme handbook; Down Syndrome Medical Interest Group guidelines; Turner Syndrome Support Society clinical guidelines; NICE CKS Male hypogonadism; Genomics Education Programme; RCOG Green-top 8 Amniocentesis and CVS")
+
+enrich(T,
+ basics=[
+  head("Chromosomal conditions"),
+  para("Humans have **23 pairs of chromosomes**. Extra, missing or rearranged chromosomal material causes characteristic syndromes. **Down syndrome (trisomy 21)**: learning disability, congenital heart disease (AVSD), hypothyroidism, hearing and vision problems, coeliac, leukaemia, early Alzheimer's, atlantoaxial instability. **Edwards' (trisomy 18)** and **Patau's (trisomy 13)**: severe, most die in infancy. **Turner syndrome (45,X)**: short stature, ovarian failure (primary amenorrhoea), **coarctation and bicuspid aortic valve**, webbed neck, hypothyroidism. **Klinefelter (47,XXY)**: tall, small firm testes, hypogonadism, infertility, gynaecomastia."),
+  para("**22q11.2 deletion** (DiGeorge): congenital heart disease, cleft palate, low calcium (hypoparathyroidism), immune deficiency, learning and psychiatric problems. **Fragile X** (trinucleotide repeat on X): the commonest inherited cause of learning disability in boys (long face, large ears, macroorchidism, autism features); female premutation carriers risk **premature ovarian insufficiency**. Antenatal screening (combined test, NIPT) targets trisomies 21, 18 and 13."),
+  table(["Condition", "Key features"], [
+        ["**Down (T21)**", "LD, AVSD, hypothyroid, early Alzheimer's"],
+        ["**Turner (45,X)**", "Short, primary amenorrhoea, **coarctation/bicuspid valve**"],
+        ["**Klinefelter (XXY)**", "Tall, small testes, infertility"],
+        ["**22q11 deletion**", "Heart, cleft, **low calcium**, immune"],
+        ["**Fragile X**", "LD in boys, large ears, macroorchidism; POI in carriers"]], title="Chromosomal disorders", w=[24, 76], k=0),
+  pearl("**Short girl with no periods = karyotype (Turner).**")],
+ example=[
+  head("The case"),
+  para("Sophie, **15**, is short (below 2nd centile), has **no periods** and no breast development. She has a webbed neck. BP higher in arms than legs."),
+  flow(("Recognise", "Short stature, primary amenorrhoea, webbed neck = Turner syndrome; possible coarctation"),
+       ("Diagnose", "Karyotype; FSH (high); echo"),
+       ("Manage", "Paediatric endocrine: growth hormone, oestrogen replacement; cardiology"),
+       ("Long term", "Thyroid, hearing, BP, aortic monitoring, fertility counselling"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Tall teenage boy, small firm testes, gynaecomastia?", "**Klinefelter**: karyotype"],
+        ["Baby with heart defect, cleft palate, seizures from low calcium?", "**22q11 deletion**"],
+        ["Boy with LD and large ears; mother has POI?", "**Fragile X**"],
+        ["Down syndrome annual blood test?", "**TFTs**"],
+        ["Turner: cardiac risk?", "**Coarctation, bicuspid valve**, aortic dissection"]], w=[44, 56]),
+  pearl("**Recognise the pattern; surveillance prevents harm.**")],
+ summary=[
+  row(card("Trisomies", [
+        "Down: AVSD, thyroid, dementia",
+        "Edwards, Patau: severe",
+        "Antenatal screening",
+        "NIPT"]),
+       card("Sex chromosomes", [
+        "Turner: short, amenorrhoea, coarctation",
+        "Klinefelter: tall, infertility",
+        "Karyotype to diagnose",
+        "Hormone replacement"], kind="soft")),
+  row(card("Others", [
+        "**22q11**: heart, cleft, Ca, immune",
+        "**Fragile X**: LD boys; POI carriers",
+        "Microarray testing",
+        "Genetics referral"]),
+       card("Surveillance", [
+        "Down: annual TFTs, hearing, vision",
+        "Turner: BP, aorta, thyroid",
+        "Klinefelter: bone, testosterone",
+        "Family counselling"], kind="soft")),
+  pearl("**Pattern → karyotype → surveillance.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

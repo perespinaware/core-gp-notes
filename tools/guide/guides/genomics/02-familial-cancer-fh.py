@@ -82,3 +82,51 @@ T = topic("familial-cancer-fh", "Familial cancer and familial hypercholesterolae
   "FH thresholds and criteria", "Cascade testing", "FH treatment and pregnancy", "BRCA2 targeted prostate screening"],
  "about 10 minutes. Count affected relatives and their ages.",
  "NICE CG164 Familial breast cancer (2013, updated 2023); NICE DG27 Molecular testing strategies for Lynch syndrome in people with colorectal cancer (2017); NICE DG42 Testing strategies for Lynch syndrome in people with endometrial cancer (2020); NICE NG151 Colorectal cancer (2020); NICE CG71 Familial hypercholesterolaemia (2008, updated 2019); NICE NG238 (2023); UK NSC prostate cancer screening recommendation (2026); BSG/ACPGBI/UKCGG hereditary colorectal cancer guidelines (2019)")
+
+enrich(T,
+ basics=[
+  head("Inherited cancer and cholesterol"),
+  para("A minority of cancers come from **inherited** mutations. **BRCA1/2** raise lifetime risks of **breast** and **ovarian** cancer (and prostate/pancreatic in BRCA2). **Lynch syndrome** (mismatch repair genes) raises **colorectal** and **endometrial** cancer risk; **all colorectal and endometrial cancers are now tested** for mismatch repair deficiency to find families. Clues to inherited cancer: **young age at diagnosis**, **multiple relatives** on one side, **multiple primaries**, **bilateral** cancer, **male breast cancer**, Ashkenazi Jewish ancestry."),
+  para("Management of carriers: **surveillance** (breast MRI/mammography; Lynch: **colonoscopy every 2 years**), **chemoprevention** (Lynch: **daily aspirin**; breast: tamoxifen/anastrozole), and **risk-reducing surgery**. **Familial hypercholesterolaemia (FH)** is the commonest inherited cardiovascular condition (about 1 in 250): suspect if **total cholesterol over 7.5 mmol/L** in adults with family history of premature CHD; diagnose with **Simon Broome** or **DLCN** criteria and genetic testing; **cascade testing** of first-, second- (and third-) degree relatives."),
+  table(["Condition", "Management"], [
+        ["**BRCA1/2**", "Enhanced breast surveillance; risk-reducing surgery; chemoprevention"],
+        ["**Lynch**", "**Colonoscopy every 2 years**; **daily aspirin**; gynae options"],
+        ["**FH**", "High-intensity statin; specialist; **cascade testing**"]], title="Familial conditions", w=[18, 82], k=0),
+  pearl("**Young, many, bilateral, male, Ashkenazi: think inherited.**")],
+ example=[
+  head("The case"),
+  para("Ms L, **38**, has a mother who had **endometrial cancer at 48** and an uncle with **bowel cancer at 44**. She's well."),
+  flow(("Recognise", "Family history suggestive of Lynch syndrome"),
+       ("Assess", "Three-generation pedigree; were relatives' tumours MMR-tested?"),
+       ("Manage", "Refer clinical genetics"),
+       ("If confirmed", "Colonoscopy every 2 years; aspirin; gynae risk discussion"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Which cancers are routinely MMR-tested?", "**All colorectal and endometrial**"],
+        ["Lynch chemoprevention?", "**Daily aspirin**"],
+        ["Cholesterol 9.2 with father's MI at 45?", "Suspect **FH**: Simon Broome/DLCN, refer"],
+        ["FH confirmed: who to test?", "**First-, second- (and third-) degree relatives**"],
+        ["Brother had breast cancer?", "Refer (BRCA2)"]], w=[44, 56]),
+  pearl("**Find one, test the family.**")],
+ summary=[
+  row(card("BRCA", [
+        "Breast, ovarian (prostate, pancreas)",
+        "Young onset, bilateral, male",
+        "Surveillance, surgery",
+        "Chemoprevention"]),
+       card("Lynch", [
+        "Colorectal, endometrial",
+        "**MMR testing of all CRC/endometrial cancers**",
+        "**Colonoscopy 2-yearly**",
+        "**Daily aspirin**"], kind="soft")),
+  row(card("FH", [
+        "**TC over 7.5** + premature CHD",
+        "Simon Broome/DLCN",
+        "High-intensity statin",
+        "**Cascade testing**"]),
+       card("GP role", [
+        "Three-generation history",
+        "Refer clinical genetics",
+        "Support relatives",
+        "Record carrier status"], kind="soft")),
+  pearl("**Inherited risk is shared: test the family.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

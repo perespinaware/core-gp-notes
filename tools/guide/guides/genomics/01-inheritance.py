@@ -75,3 +75,52 @@ T = topic("inheritance-family-history", "Inheritance, the family history and gen
   "Consanguinity counselling", "When to refer to genetics", "Screening programmes", "Insurance, confidentiality and DTC tests"],
  "about 8 minutes. Draw the pedigree before calculating risk.",
  "NHS England Genomic Medicine Service; National Genomic Test Directory; GMC Confidentiality: good practice in handling patient information (2017); ABC v St George's Healthcare NHS Trust (2020); Code on Genetic Testing and Insurance (HM Government and ABI, 2018); UK NSC antenatal and newborn screening programmes; HEE Genomics Education Programme")
+
+enrich(T,
+ basics=[
+  head("How conditions are inherited"),
+  para("Genes come in pairs, one from each parent. In **autosomal dominant** conditions (e.g. Huntington's, ADPKD, NF1, FH, BRCA, Marfan), one faulty copy causes the condition: each child of an affected parent has a **50%** chance; it often appears in every generation, with **variable expression**. In **autosomal recessive** conditions (cystic fibrosis, sickle cell, thalassaemia, haemochromatosis), both copies must be faulty: two **carrier** parents have, for each pregnancy, a **25%** chance of an affected child, **50%** carrier, 25% unaffected. **X-linked recessive** conditions (Duchenne, haemophilia, G6PD, colour blindness) mainly affect **males**; an affected father's **daughters are all carriers and no sons are affected**; a carrier mother's sons have a 50% chance."),
+  para("A **three-generation family history (pedigree)** is the key primary care tool. **Consanguinity** (parents related, e.g. first cousins) roughly **doubles** the background risk of a congenital or recessive condition (about 2–3% → 4–6%). The **NHS Genomic Medicine Service** provides testing through specialist clinical genetics. Ethics: consent, implications for relatives, the right not to know, and the **Code on Genetic Testing and Insurance** (predictive tests only need disclosure for Huntington's for very large policies)."),
+  table(["Pattern", "Risk to child", "Examples"], [
+        ["**Autosomal dominant**", "**50%** if one parent affected", "Huntington's, ADPKD, NF1, FH, BRCA"],
+        ["**Autosomal recessive**", "**25%** affected if both carriers", "CF, sickle cell, haemochromatosis"],
+        ["**X-linked recessive**", "Sons of carrier mother **50%**", "Duchenne, haemophilia, G6PD"],
+        ["**Mitochondrial**", "Maternal transmission", "m.1555A>G (aminoglycoside deafness)"]], title="Inheritance patterns", w=[24, 34, 42], k=0),
+  pearl("**Draw three generations before you calculate risk.**")],
+ example=[
+  head("The case"),
+  para("Mr and Mrs K are **first cousins**. Both are **carriers** of cystic fibrosis. They ask about the chance their baby will be affected."),
+  flow(("Recognise", "Autosomal recessive; both carriers"),
+       ("Calculate", "Each pregnancy: 25% affected, 50% carrier, 25% unaffected"),
+       ("Manage", "Refer clinical genetics; prenatal diagnosis/PGT options"),
+       ("Consanguinity", "Also roughly doubles background risk of other recessive conditions"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Father has haemophilia: risk to sons?", "**None**; all daughters carriers"],
+        ["Mother has Huntington's: child's risk?", "**50%**"],
+        ["Unaffected sibling of CF child: chance carrier?", "**2/3**"],
+        ["Insurance after predictive test?", "Code: only Huntington's for very large policies"],
+        ["Teen wants Huntington's test?", "Usually deferred until adulthood; genetic counselling"]], w=[44, 56]),
+  pearl("**25, 50, and 'daughters carriers, sons unaffected'.**")],
+ summary=[
+  row(card("Patterns", [
+        "AD: **50%**",
+        "AR: **25%** affected, 50% carriers",
+        "X-linked: sons of carriers 50%",
+        "Mitochondrial: maternal"]),
+       card("Family history", [
+        "**Three generations**",
+        "Ages at diagnosis",
+        "Consanguinity (risk **doubles**)",
+        "Ethnicity"], kind="soft")),
+  row(card("Services", [
+        "NHS Genomic Medicine Service",
+        "Clinical genetics referral",
+        "Genetic counselling",
+        "Cascade testing"]),
+       card("Ethics", [
+        "Consent; right not to know",
+        "Relatives' interests",
+        "Insurance Code",
+        "Children: defer predictive tests"], kind="soft")),
+  pearl("**Pedigree, pattern, probability.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

@@ -79,3 +79,56 @@ T = topic("adhd", "ADHD", "Diagnosis, stimulant choice in children and adults, b
   "First-line drugs by age", "Monitoring schedule", "Side effects by drug", "Shared care and controlled drugs"],
  "about 8 minutes. Note age and whether the patient is already on medication.",
  "NICE NG87 Attention deficit hyperactivity disorder: diagnosis and management (2018, updated 2019); NICE CKS Attention deficit hyperactivity disorder; BNF; MHRA Drug Safety Updates (atomoxetine, methylphenidate); DVLA Assessing fitness to drive; DHSC ADHD medicine supply updates")
+
+enrich(T,
+ basics=[
+  head("What ADHD is"),
+  para("**Attention deficit hyperactivity disorder (ADHD)** is a neurodevelopmental condition with persistent **inattention** and/or **hyperactivity–impulsivity**, starting in childhood and affecting functioning in **more than one setting** (home, school, work). In adults, hyperactivity often becomes inner restlessness, and problems show as disorganisation, forgetfulness, impulsive decisions, job and relationship difficulties. It is diagnosed by a **specialist**; it's common, often co-occurs with autism, anxiety, depression and substance use."),
+  para("Treatment: environmental and parenting support (children), psychoeducation, and **medication**. First-line in children 5+ is **methylphenidate**; in adults **lisdexamfetamine or methylphenidate**. Stimulants are **Schedule 2 controlled drugs**. Baseline: **heart rate, BP, height and weight**, cardiac history (ECG if indicated). Monitor **heart rate and BP** before and after dose changes and **every 6 months**, **height every 6 months** in children, weight, appetite, sleep, mood and tics. GPs often prescribe under **shared care** after stabilisation."),
+  table(["Monitoring", "Frequency"], [
+        ["**Heart rate and BP**", "Baseline, after dose changes, **every 6 months**"],
+        ["**Height** (children)", "**Every 6 months**"],
+        ["**Weight**", "3-monthly (under 10), 6-monthly older"],
+        ["**Sleep, appetite, mood, tics**", "Each review"]], title="Stimulant monitoring", w=[30, 70], k=0),
+  table(["Term", "Meaning"], [
+        ["**Stimulant**", "Methylphenidate, lisdexamfetamine, dexamfetamine"],
+        ["**Atomoxetine/guanfacine**", "Non-stimulants (guanfacine: rebound hypertension if stopped abruptly)"],
+        ["**ASRS**", "Adult ADHD Self-Report Scale"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**Stimulants: pulse, BP and growth.**")],
+ example=[
+  head("The case"),
+  para("Jake, **9**, started **methylphenidate** under the paediatrician. At review: appetite poor, weight dropped from 50th to 25th centile, BP 108/68, HR 92."),
+  flow(("Recognise", "Stimulant side effect: appetite and weight loss"),
+       ("Assess", "Height, weight, BP, HR, sleep"),
+       ("Manage", "Give dose after breakfast, larger evening meal, snacks; discuss with specialist (dose change, drug holiday)"),
+       ("Monitor", "Height every 6 months; BP/HR"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["First-line drug in adults?", "**Lisdexamfetamine or methylphenidate**"],
+        ["Prescription rules?", "**Schedule 2 CD**: 30 days' supply"],
+        ["Stopping guanfacine abruptly?", "**Rebound hypertension**"],
+        ["Adult with lifelong inattention, ASRS positive?", "Refer adult ADHD service"],
+        ["Palpitations and BP 150/95 on stimulant?", "Review dose; specialist"]], w=[44, 56]),
+  pearl("**Diagnose by specialist; monitor by GP.**")],
+ summary=[
+  row(card("Recognise", [
+        "Inattention, hyperactivity, impulsivity",
+        "More than one setting",
+        "Adults: disorganisation, restlessness",
+        "Co-occurring conditions"]),
+       card("Diagnose", [
+        "Specialist assessment",
+        "ASRS (adults)",
+        "Baseline HR, BP, height, weight",
+        "Cardiac history"], kind="soft")),
+  row(card("Treat", [
+        "Children: **methylphenidate** first",
+        "Adults: **lisdexamfetamine/methylphenidate**",
+        "Non-stimulants: atomoxetine, guanfacine",
+        "Psychoeducation, parenting"]),
+       card("Monitor", [
+        "**HR/BP 6-monthly**",
+        "**Height 6-monthly**",
+        "Weight, sleep, mood",
+        "**Schedule 2**; shared care"], kind="soft")),
+  pearl("**Measure what stimulants change.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

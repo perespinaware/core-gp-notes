@@ -82,3 +82,53 @@ T = topic("capacity-best-interests", "Capacity, consent and best interests", "MC
   "Best interests checklist", "IMCA role", "DoLS acid test", "DNACPR and learning disability"],
  "about 8 minutes. Ask: which decision, now, and who holds authority?",
  "Mental Capacity Act 2005 and Code of Practice; NICE NG108 Decision-making and mental capacity (2018); GMC Decision making and consent (2020); Deprivation of Liberty Safeguards (Cheshire West, 2014); NHS England and LeDeR guidance on DNACPR")
+
+enrich(T,
+ basics=[
+  head("Capacity and consent"),
+  para("The **Mental Capacity Act 2005** applies to people 16 and over. Its principles: **assume capacity**; take **all practicable steps** to help someone decide (easy read, pictures, time, the right setting); an **unwise decision** doesn't mean someone lacks capacity; decisions for those who lack capacity must be in their **best interests** and the **least restrictive** option. Capacity is **decision-specific** and **time-specific**: a person may be able to choose what to eat but not consent to surgery."),
+  para("The test: does an impairment of mind or brain mean the person can't **understand**, **retain**, **use or weigh** the information, or **communicate** a decision? If they lack capacity, the decision-maker (doctor for treatment) acts in **best interests**, consulting family, carers and any **LPA** (health and welfare attorney decides if valid and registered) or **advance decision**. If there's no one appropriate to consult for serious decisions, instruct an **IMCA**. Deprivation of liberty needs authorisation (**DoLS**, Liberty Protection Safeguards planned). **DNACPR decisions must never be based on learning disability**."),
+  table(["Situation", "Who decides"], [
+        ["Has capacity", "The person"],
+        ["Lacks capacity, valid **LPA (health)**", "**Attorney**"],
+        ["Lacks capacity, valid advance refusal", "Follow it"],
+        ["Lacks capacity, no LPA", "Clinician in **best interests**, consulting others"],
+        ["No one to consult, serious decision", "Instruct an **IMCA**"]], title="Who decides", w=[44, 56], k=0),
+  pearl("**Capacity is about this decision, now, with help.**")],
+ example=[
+  head("The case"),
+  para("Ms J, **26**, with moderate learning disability, needs a **dental extraction under general anaesthetic**. With pictures and time, she can't retain or weigh the information. Her mother is not an LPA."),
+  flow(("Recognise", "Lacks capacity for this decision despite support"),
+       ("Assess", "Two-stage test documented"),
+       ("Decide", "Best interests: consult mother, carers; consider her wishes; least restrictive"),
+       ("Safeguards", "IMCA if no appropriate person to consult; record decision"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She refuses vegetables but has capacity for diet?", "Respect: **unwise ≠ incapacity**"],
+        ["Her brother holds health and welfare LPA?", "**Attorney decides**"],
+        ["No family, serious treatment?", "**IMCA**"],
+        ["DNACPR because of LD?", "**Never**"],
+        ["Kept in care home locked for her safety?", "**DoLS** authorisation"]], w=[44, 56]),
+  pearl("**Support the decision before making it for them.**")],
+ summary=[
+  row(card("Principles", [
+        "Assume capacity",
+        "All practicable steps",
+        "Unwise ≠ lacking capacity",
+        "Best interests, least restrictive"]),
+       card("Test", [
+        "Impairment of mind/brain",
+        "**Understand, retain, weigh, communicate**",
+        "Decision- and time-specific",
+        "Document"], kind="soft")),
+  row(card("Decision-makers", [
+        "LPA (health) attorney",
+        "Advance decisions",
+        "Clinician best interests",
+        "**IMCA** if no one"]),
+       card("Safeguards", [
+        "DoLS",
+        "**No DNACPR for LD alone**",
+        "Court of Protection",
+        "Safeguarding"], kind="soft")),
+  pearl("**Help, test, then decide in best interests.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

@@ -80,3 +80,54 @@ T = topic("single-gene-conditions", "Single-gene conditions in primary care", "A
   "Duchenne and CK", "Inherited cardiac conditions referral", "Penetrance, expression, anticipation", "Carrier and predictive testing"],
  "about 8 minutes. Name the inheritance pattern for every condition.",
  "NICE NG203 Chronic kidney disease; NICE TA358 Tolvaptan for ADPKD (2015); NICE CKS Cystic fibrosis; Genomics Education Programme; Muscular Dystrophy UK; Cardiac Risk in the Young; NHS England National Genomic Test Directory")
+
+enrich(T,
+ basics=[
+  head("Single-gene conditions in practice"),
+  para("Single-gene (monogenic) conditions are individually rare but collectively common. GPs meet them as diagnoses to recognise, families to counsel and patients to support. **Autosomal dominant**: **ADPKD** (kidney cysts, hypertension, berry aneurysms), **NF1** (café-au-lait, neurofibromas), **Marfan** (tall, long limbs, lens dislocation, **aortic dilatation/dissection**), **Huntington's** (chorea, psychiatric, dementia), **HHT** (nosebleeds, telangiectasia, AVMs), **FH**, **inherited cardiac conditions** (hypertrophic cardiomyopathy, long QT: sudden death in young). **Autosomal recessive**: **cystic fibrosis**, sickle cell, haemochromatosis. **X-linked**: **Duchenne** (CK in boys not walking by 18 months), haemophilia. **Factor V Leiden** increases VTE risk (oestrogen caution)."),
+  para("Dominant conditions show **variable expression** in a family (mild in one, severe in another) and sometimes **reduced penetrance**. A **sudden unexplained death** in a young relative should prompt referral for **inherited cardiac condition** screening of family members."),
+  table(["Condition", "Clue", "GP action"], [
+        ["**ADPKD**", "Family history, hypertension, haematuria", "Ultrasound; BP; aneurysm screening if family history"],
+        ["**Marfan**", "Tall, lens dislocation, chest deformity", "Echo (aorta); genetics"],
+        ["**HHT**", "Recurrent nosebleeds, telangiectasia", "Screen for AVMs; genetics"],
+        ["**HCM / long QT**", "Young sudden death, syncope", "ECG; cardiac genetics; family screening"],
+        ["**Duchenne**", "Boys late walking, Gowers'", "**CK**"],
+        ["**Factor V Leiden**", "VTE family history", "Avoid oestrogen if confirmed + VTE history"]], title="Conditions", w=[18, 40, 42], k=0),
+  pearl("**Sudden young death in a family = screen the relatives.**")],
+ example=[
+  head("The case"),
+  para("Mr T, **28**, says his brother **died suddenly at 26** while running; post-mortem unexplained. Mr T is well."),
+  flow(("Recognise", "Possible inherited cardiac condition in the family"),
+       ("Assess", "12-lead ECG; family history"),
+       ("Manage", "Refer to inherited cardiac conditions clinic (family screening)"),
+       ("Advise", "Report palpitations, syncope, chest pain urgently"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Tall man with lens dislocation?", "**Marfan**: echo for aortic root"],
+        ["ADPKD and severe headache?", "**SAH** (berry aneurysm): emergency"],
+        ["Recurrent nosebleeds, red spots on lips, family history?", "**HHT**"],
+        ["Father has Huntington's, son 25 wants testing?", "Genetic counselling; predictive test"],
+        ["Factor V Leiden + previous DVT wants the pill?", "**Avoid combined** methods"]], w=[44, 56]),
+  pearl("**Recognise, refer, screen the family.**")],
+ summary=[
+  row(card("Dominant", [
+        "ADPKD, NF1, Marfan, Huntington's",
+        "HHT, FH, HCM, long QT",
+        "Variable expression",
+        "50% risk to children"]),
+       card("Recessive/X-linked", [
+        "CF, sickle cell, haemochromatosis",
+        "Duchenne (**CK**), haemophilia",
+        "Carrier testing",
+        "Antenatal options"], kind="soft")),
+  row(card("Red flags", [
+        "Young sudden death",
+        "Multiple affected relatives",
+        "Early-onset disease",
+        "Dysmorphic features"]),
+       card("Action", [
+        "Genetics/specialist referral",
+        "Family screening (cardiac)",
+        "Surveillance (aorta, kidneys)",
+        "Counselling"], kind="soft")),
+  pearl("**One diagnosis, a whole family.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

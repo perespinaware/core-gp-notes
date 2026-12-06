@@ -88,3 +88,4 @@ URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Round 4 Substances: all 7 topics enriched (SCCG covered). 66 pages.
 - [x] Round 4 Oncology: all 9 topics enriched. 86 pages.
 - [x] Round 4 LTC: all 9 topics enriched (deepened). 83 pages.
+- [x] Round 4 Neurodev (48p), Learning disability (48p), Genomics (57p): all topics enriched. All new-format guides now complete. Next: convert old-format guides (Cardiology, Dermatology, Children, Older Adults, End of Life, Allergy) keeping hand-made walkthroughs.

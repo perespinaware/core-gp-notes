@@ -80,3 +80,55 @@ T = topic("pharmacogenomics", "Pharmacogenomics", "HLA-B alleles, DPYD, CYP2C19 
   "m.1555A>G and aminoglycosides", "TPMT and G6PD", "SJS/TEN warning signs", "Recording results"],
  "about 8 minutes. Match each gene to its drug before reading the stem.",
  "MHRA Drug Safety Updates: DPD testing before fluoropyrimidines (2020), aminoglycosides and m.1555A>G (2023), carbamazepine and HLA-B*15:02; NICE DG59 CYP2C19 genotype testing to guide clopidogrel use after ischaemic stroke or TIA (2024); MHRA codeine restrictions (2013, 2015); BNF; HEE Genomics Education Programme")
+
+enrich(T,
+ basics=[
+  head("How genes change drug responses"),
+  para("**Pharmacogenomics** studies how inherited genetic variation alters drug effects. Some variants affect **drug metabolism** (enzymes such as **CYP2D6**, **CYP2C19**, **DPYD**); others affect **immune reactions** (HLA types) or the drug target. Testing before prescribing prevents severe harm in a few well-established examples, and NHS pharmacogenomic testing is expanding."),
+  para("Key examples: **HLA-B*15:02** (common in Han Chinese, Thai, Malaysian people) predicts **carbamazepine Stevens–Johnson syndrome/TEN**: test first. **HLA-B*58:01** predicts allopurinol SJS; **HLA-B*57:01** predicts **abacavir** hypersensitivity. **DPYD** deficiency causes **severe/fatal toxicity** with fluoropyrimidines (5-FU, capecitabine): test before starting. **CYP2C19** poor metabolisers don't activate **clopidogrel** well. **CYP2D6 ultra-rapid** metabolisers turn **codeine** into morphine quickly (toxicity; codeine contraindicated under 12 and in breastfeeding). Mitochondrial **m.1555A>G** causes **profound irreversible hearing loss with aminoglycosides** (rapid test before gentamicin in neonates)."),
+  table(["Gene", "Drug", "Effect"], [
+        ["**HLA-B*15:02**", "Carbamazepine", "**SJS/TEN**"],
+        ["**HLA-B*58:01**", "Allopurinol", "SJS/TEN"],
+        ["**HLA-B*57:01**", "Abacavir", "Hypersensitivity"],
+        ["**DPYD**", "5-FU, capecitabine", "**Severe/fatal toxicity**"],
+        ["**CYP2C19**", "Clopidogrel", "Reduced effect"],
+        ["**CYP2D6**", "Codeine, tramadol", "Toxicity (ultra-rapid) or no effect (poor)"],
+        ["**m.1555A>G**", "Aminoglycosides", "**Irreversible deafness**"]], title="Key pairs", w=[22, 34, 44], k=0),
+  pearl("**Carbamazepine in Han Chinese or Thai people: test HLA-B*15:02 first.**")],
+ example=[
+  head("The case"),
+  para("Mr W, **45**, of **Han Chinese** heritage, has trigeminal neuralgia. You plan to start **carbamazepine**."),
+  flow(("Recognise", "Population at risk of HLA-B*15:02"),
+       ("Test", "HLA-B*15:02 before starting"),
+       ("Manage", "If positive: avoid carbamazepine (and oxcarbazepine/phenytoin caution); alternatives"),
+       ("Counsel", "Rash warning regardless"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Starting capecitabine?", "**DPYD** test first"],
+        ["Breastfeeding mother wants codeine?", "**Avoid** (CYP2D6 ultra-rapid risk to baby)"],
+        ["Clopidogrel poor response?", "Consider **CYP2C19** status"],
+        ["Neonate needing gentamicin, family deafness?", "**m.1555A>G** rapid test"],
+        ["Abacavir starting?", "**HLA-B*57:01**"]], w=[44, 56]),
+  pearl("**Genes can make a safe drug dangerous.**")],
+ summary=[
+  row(card("Immune (HLA)", [
+        "**B*15:02**: carbamazepine SJS",
+        "B*58:01: allopurinol",
+        "B*57:01: abacavir",
+        "Ethnicity guides testing"]),
+       card("Metabolism", [
+        "**DPYD**: fluoropyrimidines",
+        "**CYP2C19**: clopidogrel",
+        "**CYP2D6**: codeine",
+        "Codeine **not under 12**"], kind="soft")),
+  row(card("Mitochondrial", [
+        "**m.1555A>G**",
+        "Aminoglycoside deafness",
+        "Neonatal rapid testing",
+        "Maternal inheritance"]),
+       card("Practice", [
+        "Check before high-risk drugs",
+        "Record results",
+        "Counsel on side effects",
+        "Expanding NHS testing"], kind="soft")),
+  pearl("**Test first where it matters.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

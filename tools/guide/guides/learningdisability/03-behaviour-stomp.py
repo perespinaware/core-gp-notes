@@ -79,3 +79,53 @@ T = topic("behaviour-challenges-stomp", "Behaviour that challenges, mental healt
   "NG11 antipsychotic rules", "STOMP review", "Antipsychotic monitoring", "Restrictive practice principles"],
  "about 8 minutes. Rule out pain before any medicine.",
  "NICE NG11 Challenging behaviour and learning disabilities: prevention and interventions (2015); NICE NG54 Mental health problems in people with learning disabilities (2016); NHS England STOMP-STAMP; NICE NG93 Learning disabilities and behaviour that challenges: service design and delivery (2018)")
+
+enrich(T,
+ basics=[
+  head("Behaviour that challenges"),
+  para("**Behaviour that challenges** (aggression, self-injury, destruction, withdrawal) is a form of **communication**, often of **pain, illness, distress, sensory overload, unmet needs or environmental change**. The first step is to look for **physical causes**: **pain** (dental, ear, reflux, **constipation**, fractures, menstrual), infection, epilepsy, sleep problems, medication side effects. Then consider mental illness (which may present atypically) and environment. **Functional assessment** and **positive behaviour support** are the mainstays."),
+  para("**STOMP** (Stopping Over-Medication of People with a learning disability, autism or both) aims to reduce inappropriate psychotropic prescribing: antipsychotics should be used **only when other approaches have failed and risk is severe**, at the lowest dose, with a clear review and **stop if no response at 6 weeks**, plus **metabolic monitoring** (weight, glucose, lipids, ECG as needed)."),
+  table(["Cause to check", "Examples"], [
+        ["**Pain**", "Dental, ear, reflux, **constipation**, fractures, periods"],
+        ["**Illness**", "Infection, epilepsy, thyroid, sleep apnoea"],
+        ["**Drugs**", "Side effects, akathisia"],
+        ["**Mental health**", "Depression, anxiety, psychosis (atypical)"],
+        ["**Environment**", "Changes, staff, noise, routine"]], title="Look for", w=[24, 76], k=0),
+  pearl("**Behaviour change = look for pain first.**")],
+ example=[
+  head("The case"),
+  para("Mr S, **42**, non-verbal with severe LD, has started **hitting his head** and refusing food for 2 weeks. Carers ask for 'something to calm him'. He's on **risperidone** already."),
+  flow(("Recognise", "New self-injury: communication of distress"),
+       ("Assess", "Pain (teeth, ears, abdomen), **constipation**, infection, reflux; medication review"),
+       ("Manage", "Treat causes (e.g. dental abscess, constipation); positive behaviour support; LD team"),
+       ("STOMP", "Review risperidone need and dose; avoid adding sedatives"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["When to stop a new antipsychotic?", "If **no response at 6 weeks**"],
+        ["Monitoring on antipsychotics?", "Weight, glucose, lipids, ECG as needed"],
+        ["Head-banging in a person with ear infection?", "Treat **pain**"],
+        ["First-line approach?", "**Positive behaviour support**"],
+        ["Mental illness presentation in LD?", "Often atypical: behaviour change, sleep, appetite"]], w=[44, 56]),
+  pearl("**Find the message in the behaviour.**")],
+ summary=[
+  row(card("Recognise", [
+        "Behaviour = communication",
+        "Pain, illness, environment",
+        "Atypical mental illness",
+        "Drug effects"]),
+       card("Assess", [
+        "**Physical causes first**",
+        "Functional assessment",
+        "Medication review",
+        "Carer observations"], kind="soft")),
+  row(card("Manage", [
+        "**Positive behaviour support**",
+        "LD team",
+        "Treat causes",
+        "Environment changes"]),
+       card("STOMP", [
+        "Antipsychotics only if severe risk",
+        "Lowest dose",
+        "**Stop if no response at 6 weeks**",
+        "Metabolic monitoring"], kind="soft")),
+  pearl("**Cause, then support, then (rarely) medicine.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

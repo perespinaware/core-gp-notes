@@ -80,3 +80,54 @@ T = topic("developmental-delay-tics", "Developmental delay, tics and specific le
   "Global delay vs learning disability", "Tics and Tourette's", "Speech, dyslexia and DCD", "School support and EHCP"],
  "about 8 minutes. Check corrected age and look for regression.",
  "NICE CKS Developmental delay; NICE CKS Tics; Healthy Child Programme; RCPCH developmental milestones guidance; British Dyslexia Association; Muscular Dystrophy UK/NHS guidance on CK testing in late-walking boys; Children and Families Act 2014 (EHCP)")
+
+enrich(T,
+ basics=[
+  head("How children develop, and when to worry"),
+  para("Development progresses in four domains: **gross motor**, **fine motor and vision**, **speech, language and hearing**, and **social and self-care**. Children vary, so look at **patterns and red flags** rather than single late milestones. **Global developmental delay** means significant delay in two or more domains (often an early sign of learning disability); **loss of skills** (regression) suggests a progressive neurological or genetic condition and needs urgent referral. Early **hand preference** (before 12–18 months) suggests a weakness on the other side (e.g. cerebral palsy)."),
+  para("**Tics** are sudden, repetitive movements or sounds, common in childhood and often transient; **Tourette's syndrome** is **multiple motor plus at least one vocal tic for over a year**. **Specific learning differences** (dyslexia, dyscalculia, developmental coordination disorder) affect particular skills despite normal intelligence."),
+  table(["Red flag", "Action"], [
+        ["**Loss of skills** at any age", "**Urgent** referral"],
+        ["Not walking by **18 months**", "Refer; **CK in boys** (Duchenne)"],
+        ["No words by **18 months**", "Hearing test + SLT/paediatrics"],
+        ["Hand preference before **12 months**", "Refer (hemiplegia)"],
+        ["Not sitting by **9 months**", "Refer"],
+        ["Persistent toe-walking, asymmetric tone", "Refer"]], title="Developmental red flags", w=[40, 60], k=0),
+  pearl("**Regression is never normal.**")],
+ example=[
+  head("The case"),
+  para("Noah, **20 months**, isn't walking yet. He sits well, has a few words, and his calves look big. He 'climbs up his legs' to stand."),
+  flow(("Recognise", "Delayed walking with Gowers' sign and calf pseudohypertrophy"),
+       ("Diagnose", "**CK** (very high in Duchenne)"),
+       ("Manage", "Urgent paediatric/neuromuscular referral"),
+       ("Genetics", "X-linked: family counselling"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Child stops talking and using hands at 2?", "**Regression**: urgent"],
+        ["Blinking and sniffing tics for 3 months, otherwise well?", "Transient tics: reassure"],
+        ["Motor and vocal tics for 2 years?", "**Tourette's**: CBIT; refer if severe"],
+        ["Reaches with left hand only at 9 months?", "Refer (right-sided weakness)"],
+        ["Clumsy 7-year-old, poor handwriting?", "Possible **DCD**: OT"]], w=[44, 56]),
+  pearl("**CK for boys not walking by 18 months.**")],
+ summary=[
+  row(card("Recognise", [
+        "Four domains",
+        "Global delay: 2+ domains",
+        "**Regression → urgent**",
+        "Early hand preference"]),
+       card("Investigate", [
+        "Hearing (language delay)",
+        "**CK in boys** not walking",
+        "Genetic tests (specialist)",
+        "TFT, lead (pica) as indicated"], kind="soft")),
+  row(card("Tics", [
+        "Common, often transient",
+        "Tourette's: **motor + vocal over 1 year**",
+        "CBIT/habit reversal",
+        "Co-occurring ADHD, OCD"]),
+       card("Learning differences", [
+        "Dyslexia, dyscalculia",
+        "DCD: OT",
+        "School/SENCO support",
+        "EHCP if needed"], kind="soft")),
+  pearl("**Pattern, red flags, refer.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

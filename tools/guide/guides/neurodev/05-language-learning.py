@@ -81,3 +81,53 @@ T = topic("language-specific-learning", "Speech, language and specific learning 
   "Bilingualism myths", "Dyslexia and dyscalculia support", "DCD", "SEND, SENCo and EHCP"],
  "about 8 minutes. Hearing first, then other domains.",
  "RCSLT guidance; CATALISE consensus statements on developmental language disorder (2016–2017); British Dyslexia Association; NICE CKS Speech and language delay; Movement Matters DCD consensus; Children and Families Act 2014; SEND Code of Practice (2015)")
+
+enrich(T,
+ basics=[
+  head("Speech, language and learning"),
+  para("**Speech** is producing sounds; **language** is understanding and using words and sentences. Language delay is common and has many causes: **hearing loss** (always test), global developmental delay, autism, social deprivation, and **developmental language disorder (DLD)** (persistent language difficulties without another explanation). Red flags: **no words by 18 months**, not combining words by 2 years, **loss of language** (regression → urgent). **Stammering** often starts at 2–5 years and many recover; persistent stammering benefits from early speech and language therapy. **Selective mutism** is anxiety-based failure to speak in certain settings."),
+  para("**Specific learning difficulties**: **dyslexia** (reading, spelling, phonological processing), **dyscalculia** (numbers) and **developmental coordination disorder (DCD/dyspraxia)** (motor coordination). They're identified through schools; support comes via the **SENCO** and, for significant needs, an **Education, Health and Care Plan (EHCP)**."),
+  table(["Concern", "Action"], [
+        ["Any speech/language concern", "**Hearing test**"],
+        ["**No words by 18 months**", "SLT/paediatric assessment"],
+        ["**Loss of language**", "**Urgent**"],
+        ["Persistent stammer", "SLT referral"],
+        ["Reading difficulty", "School assessment (dyslexia)"]], title="Actions", w=[34, 66], k=0),
+  pearl("**Always check hearing first.**")],
+ example=[
+  head("The case"),
+  para("Ava, **2½**, uses only 5 single words, understands simple instructions, plays imaginatively, good eye contact. Had recurrent ear infections."),
+  flow(("Recognise", "Expressive language delay; possible glue ear"),
+       ("Diagnose", "**Hearing test**; otoscopy"),
+       ("Manage", "SLT referral; ENT if glue ear with hearing loss"),
+       ("Support", "Language-rich environment; nursery"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Child stopped speaking at 3?", "**Urgent** (regression)"],
+        ["Speaks at home but never at school?", "**Selective mutism**: anxiety-based; SLT/CAMHS"],
+        ["Stammer at 3 for 4 months?", "Monitor/SLT advice; refer if persistent or distressed"],
+        ["Bright child struggling to read?", "**Dyslexia** assessment via school"],
+        ["Significant needs at school?", "**EHCP**"]], w=[44, 56]),
+  pearl("**Hearing, then speech therapy, then school support.**")],
+ summary=[
+  row(card("Recognise", [
+        "Speech vs language",
+        "DLD, stammering, selective mutism",
+        "Dyslexia, dyscalculia, DCD",
+        "Regression"]),
+       card("Act", [
+        "**Hearing test** always",
+        "No words by **18 months** → refer",
+        "Regression → **urgent**",
+        "SLT referral"], kind="soft")),
+  row(card("Support", [
+        "SENCO",
+        "**EHCP**",
+        "OT for DCD",
+        "Parent strategies"]),
+       card("Know", [
+        "Glue ear common cause",
+        "Bilingualism doesn't cause delay",
+        "Autism differentials",
+        "Many stammers resolve"], kind="soft")),
+  pearl("**Hear, assess, support.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

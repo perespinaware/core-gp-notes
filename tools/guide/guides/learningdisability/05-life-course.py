@@ -85,3 +85,52 @@ T = topic("ld-life-course", "Learning disability across the life course", "Puber
   "Common comorbidities", "Carers' rights", "Transition planning", "Dementia and end of life"],
  "about 8 minutes. Whose decision is it, and do they have capacity?",
  "RCGP Learning disability topic guide (2025); NICE NG96 Care and support of people growing older with learning disabilities (2018); FSRH Clinical guidance; Care Act 2014; Mental Capacity Act 2005 Code of Practice; NHS England transition guidance; LeDeR reports")
+
+enrich(T,
+ basics=[
+  head("Learning disability across life"),
+  para("Needs change with age. **Childhood**: education, EHCP, behaviour, sleep, epilepsy. **Adolescence**: puberty, periods (menstrual management), **contraception and sexual health** (capacity, consent, exploitation risk), and **transition** from children's to adult services (planning from 14). **Adulthood**: work, relationships, independent living, **carers' needs** (a **carer's assessment** under the Care Act 2014). **Older age**: earlier ageing, **dementia** (especially Down syndrome), and **end of life** care with advance care planning."),
+  para("People with learning disability face a **higher risk of abuse and exploitation** (financial, sexual, 'mate crime'): stay alert and follow safeguarding procedures. **Annual health checks** start at **14** and continue throughout life."),
+  table(["Stage", "Key issues"], [
+        ["**Teenage years**", "Puberty, periods, contraception, exploitation, transition planning"],
+        ["**Adult**", "Health checks, work, relationships, carers"],
+        ["**Older**", "Dementia, frailty, end of life planning"],
+        ["**Carers**", "Carer's assessment, respite, ageing parents"]], title="Life stages", w=[22, 78], k=0),
+  pearl("**Plan transitions early; support carers always.**")],
+ example=[
+  head("The case"),
+  para("Mrs B, **78**, cares for her son **Tom, 50**, who has moderate LD. She's exhausted and worried about who will care for him when she can't."),
+  flow(("Recognise", "Ageing carer, future planning needed"),
+       ("Assess", "Carer's assessment (Care Act); Tom's needs and wishes"),
+       ("Manage", "Social care referral; respite; future housing/support planning; capacity and LPA discussions"),
+       ("Health", "Tom's annual check; dementia screening if Down syndrome"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["When do annual checks start?", "**Age 14**"],
+        ["Teen with LD wants contraception?", "Assess **capacity**; safeguarding; best options"],
+        ["Unexplained money missing, new 'friends'?", "**Exploitation**: safeguarding"],
+        ["Transition planning starts when?", "Around **14**"],
+        ["End of life: DNACPR?", "Individual decision; **never because of LD**"]], w=[44, 56]),
+  pearl("**Every life stage needs a plan.**")],
+ summary=[
+  row(card("Young", [
+        "Puberty, periods",
+        "Contraception, consent",
+        "Transition from 14",
+        "Education, EHCP"]),
+       card("Adult", [
+        "**Annual health checks**",
+        "Work, relationships",
+        "Exploitation awareness",
+        "Independence"], kind="soft")),
+  row(card("Older", [
+        "Dementia (Down syndrome early)",
+        "Frailty",
+        "Advance care planning",
+        "End of life"]),
+       card("Carers", [
+        "**Carer's assessment (Care Act 2014)**",
+        "Respite",
+        "Future planning",
+        "LPA and capacity"], kind="soft")),
+  pearl("**Lifelong, person-centred, planned.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

@@ -84,3 +84,53 @@ T = topic("genomic-tests-screening", "Genomic tests, screening and new developme
   "WGS and the Test Directory", "Polygenic scores and pathogen genomics", "Genetic red flags", "Consent, DTC tests and children"],
  "about 8 minutes. Classify each test before deciding what it can tell you.",
  "NHS England Genomic Medicine Service; National Genomic Test Directory; UK NSC newborn blood spot and antenatal screening programmes; Genomics England Generation Study; UKHSA pathogen genomics; RCGP Genomic medicine topic guide (2025); Code on Genetic Testing and Insurance")
+
+enrich(T,
+ basics=[
+  head("Types of genetic test"),
+  para("Genetic tests answer different questions. **Diagnostic** tests confirm a suspected condition in someone with features. **Predictive** tests show whether a well person carries a variant that will or may cause disease later (Huntington's, BRCA); they need **genetic counselling**. **Carrier** tests show whether someone carries a recessive variant (CF, sickle cell). **Prenatal** tests (CVS, amniocentesis, NIPT) look at the fetus. **Whole genome sequencing (WGS)** is used for rare disease and some cancers in the NHS; it can find **incidental findings**."),
+  para("Population screening uses genetics too: **antenatal sickle cell and thalassaemia screening by 10 weeks**, the **newborn bloodspot** (sickle cell, CF, congenital hypothyroidism, and inherited metabolic diseases), and **NIPT** after a higher-chance result. **Direct-to-consumer tests** have limited accuracy and clinical value; positive results need confirmation in an accredited lab. **Polygenic risk scores** and **pathogen sequencing** (e.g. TB, outbreak tracking) are newer developments."),
+  table(["Test type", "Question answered"], [
+        ["**Diagnostic**", "Does this person have the condition?"],
+        ["**Predictive**", "Will this well person develop it? (counselling)"],
+        ["**Carrier**", "Could their children be affected?"],
+        ["**Prenatal**", "Is the fetus affected?"],
+        ["**Pharmacogenomic**", "Will this drug be safe/effective?"]], title="Types of test", w=[24, 76], k=0),
+  pearl("**Know which question the test answers.**")],
+ example=[
+  head("The case"),
+  para("Ms R, **35**, bought a **direct-to-consumer** test showing a 'BRCA variant'. No family history. She's frightened."),
+  flow(("Recognise", "Unconfirmed DTC result"),
+       ("Assess", "Family history; what exactly was reported"),
+       ("Manage", "Explain limits; arrange confirmation in an accredited lab via clinical genetics if appropriate"),
+       ("Support", "Address anxiety; avoid acting on unconfirmed results"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Sickle/thal antenatal screen timing?", "**By 10 weeks**"],
+        ["Newborn bloodspot includes?", "Sickle cell, CF, hypothyroidism, inherited metabolic diseases"],
+        ["Huntington's test for a well 30-year-old?", "**Predictive**: counselling first"],
+        ["WGS found an unrelated cancer risk variant?", "**Incidental finding**: consent and counselling"],
+        ["Pathogen sequencing use?", "TB resistance, outbreak tracking"]], w=[44, 56]),
+  pearl("**Confirm DTC results before acting.**")],
+ summary=[
+  row(card("Tests", [
+        "Diagnostic, predictive, carrier, prenatal",
+        "Pharmacogenomic",
+        "WGS (rare disease, cancer)",
+        "Incidental findings"]),
+       card("Screening", [
+        "Sickle/thal **by 10 weeks**",
+        "Newborn bloodspot",
+        "NIPT after higher chance",
+        "Cascade testing"], kind="soft")),
+  row(card("Cautions", [
+        "**DTC tests**: confirm",
+        "Counselling for predictive tests",
+        "Consent and relatives",
+        "Insurance code"]),
+       card("New", [
+        "Polygenic risk scores",
+        "Pathogen sequencing",
+        "Genomic Medicine Service",
+        "Expanding pharmacogenomics"], kind="soft")),
+  pearl("**Right test, right question, right counselling.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

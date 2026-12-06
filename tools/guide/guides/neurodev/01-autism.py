@@ -78,3 +78,55 @@ T = topic("autism", "Autism", "Recognition in children and adults, referral, co-
   "Co-occurring conditions", "No medication for core features", "Interventions to avoid", "Reasonable adjustments"],
  "about 8 minutes. Look for regression, age and speech.",
  "NICE CG128 Autism spectrum disorder in under 19s: recognition, referral and diagnosis (2011, updated 2017); NICE CG170 Autism spectrum disorder in under 19s: support and management (2013, updated 2021); NICE CG142 Autism spectrum disorder in adults: diagnosis and management (2012, updated 2021); Equality Act 2010; NHS England reasonable adjustments")
+
+enrich(T,
+ basics=[
+  head("What autism is"),
+  para("**Autism** is a lifelong **neurodevelopmental difference** affecting **social communication and interaction**, with **restricted, repetitive patterns** of behaviour, interests or activities, and often **sensory differences** (over- or under-sensitivity to noise, light, touch, taste). It's a spectrum: some autistic people need lots of support, others live independently. It's diagnosed by a specialist multidisciplinary assessment; many people, especially **women and girls**, are diagnosed late because they **mask** their differences."),
+  para("Early signs in children: limited eye contact, not responding to name, few gestures or pointing, delayed or unusual language, little shared interest, repetitive play, distress at change. **Regression** of language or social skills at any age needs urgent referral. Every child with speech or language delay needs a **hearing test**. **Co-occurring conditions** are common: ADHD, learning disability, epilepsy, anxiety, depression, sleep and GI problems. There are **no medicines for the core features**; support focuses on communication, environment and co-occurring conditions."),
+  table(["Domain", "Examples"], [
+        ["**Social communication**", "Limited eye contact, few gestures, literal understanding, difficulty with conversation"],
+        ["**Restricted/repetitive**", "Routines, intense interests, repetitive movements, distress at change"],
+        ["**Sensory**", "Noise, light, texture sensitivities"]], title="Core features", w=[28, 72], k=0),
+  table(["Term", "Meaning"], [
+        ["**Masking**", "Hiding autistic traits to fit in (exhausting)"],
+        ["**AQ-10**", "Adult screening questionnaire: 6+ → assessment"],
+        ["**Reasonable adjustments**", "Changes to services so autistic people can access care"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**Loss of skills at any age = urgent referral.**")],
+ example=[
+  head("The case"),
+  para("Ella, **2½**, has **few words**, doesn't point to show things, lines up toys, gets very distressed with changes, and doesn't respond consistently to her name."),
+  flow(("Recognise", "Social communication differences + repetitive behaviours = possible autism"),
+       ("Diagnose", "Hearing test; development check; refer to local autism assessment pathway"),
+       ("Manage", "Support while waiting: health visitor, speech and language therapy, nursery support"),
+       ("Watch", "Regression → urgent"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Adult woman with lifelong social difficulty, AQ-10 of 7?", "Refer for **adult autism assessment**"],
+        ["Medicines for core autism features?", "**None**"],
+        ["Autistic adult with anxiety in waiting rooms?", "**Reasonable adjustments**: quiet space, first appointment"],
+        ["Child lost words she had?", "**Urgent referral**"],
+        ["Autistic child, poor sleep?", "Sleep hygiene; melatonin (specialist)"]], w=[44, 56]),
+  pearl("**Check hearing, refer, adjust.**")],
+ summary=[
+  row(card("Recognise", [
+        "Social communication differences",
+        "Restricted/repetitive behaviour",
+        "Sensory differences",
+        "Girls/women: masking, late diagnosis"]),
+       card("Diagnose", [
+        "**Hearing test** for language delay",
+        "Specialist MDT assessment",
+        "Adults: **AQ-10 ≥6** → refer",
+        "Regression → urgent"], kind="soft")),
+  row(card("Manage", [
+        "Reasonable adjustments",
+        "Education/EHCP support",
+        "Treat co-occurring conditions",
+        "Carer support"]),
+       card("Know", [
+        "No drugs for core features",
+        "Co-occurring: ADHD, epilepsy, anxiety, GI, sleep",
+        "Diagnostic overshadowing",
+        "Autism Act; Oliver McGowan training"], kind="soft")),
+  pearl("**Difference, not disease: adjust the environment.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

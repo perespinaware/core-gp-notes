@@ -84,3 +84,51 @@ T = topic("ld-causes-pmld", "Causes of learning disability, cerebral palsy and P
   "CP red flags (regression)", "CP management: spasticity, hips, drooling", "Pain assessment without words", "Prevention and genetic counselling"],
  "about 8 minutes. Sort causes into before, during and after birth.",
  "RCGP Learning disability topic guide (2025); NICE NG62 Cerebral palsy in under 25s (2017); NICE NG119 Cerebral palsy in adults (2019); NICE QS204 Fetal alcohol spectrum disorder (2022); Mencap PMLD guidance; NHS Fetal Anomaly Screening Programme; DisDAT")
+
+enrich(T,
+ basics=[
+  head("Why learning disabilities happen"),
+  para("Learning disability has many causes, grouped by **timing**. **Prenatal**: genetic (**Down syndrome**, **fragile X**, other chromosomal and single-gene conditions), infections (CMV, rubella, toxoplasmosis), **fetal alcohol spectrum disorder (FASD)**, drugs (valproate). **Perinatal**: prematurity, hypoxic-ischaemic injury, severe jaundice. **Postnatal**: meningitis/encephalitis, head injury, hypoglycaemia, deprivation. In many people no cause is found, though **genetic testing** (microarray, genome sequencing) increasingly finds one, which helps with prognosis, associated conditions and family planning."),
+  para("**Cerebral palsy** is a non-progressive brain injury affecting movement and posture (spastic, dyskinetic, ataxic), often with epilepsy, learning disability, swallowing and hip problems (**hip surveillance**). **Loss of skills** suggests a progressive condition, not CP: refer. **Profound and multiple learning disability (PMLD)** combines severe LD with physical disabilities and complex health needs (epilepsy, dysphagia, aspiration, reflux, constipation, scoliosis), needing intensive coordinated care."),
+  table(["Timing", "Causes"], [
+        ["**Prenatal**", "Down syndrome, fragile X, FASD, infections, valproate"],
+        ["**Perinatal**", "Prematurity, hypoxia, kernicterus"],
+        ["**Postnatal**", "Meningitis, head injury, hypoglycaemia"]], title="Causes", w=[20, 80], k=0),
+  pearl("**Regression points away from cerebral palsy.**")],
+ example=[
+  head("The case"),
+  para("Kai, **6**, has learning difficulties, hyperactivity, a **smooth philtrum, thin upper lip** and short stature. His mother drank heavily in pregnancy."),
+  flow(("Recognise", "Possible fetal alcohol spectrum disorder"),
+       ("Diagnose", "Paediatric assessment (FASD criteria); genetic tests to exclude others"),
+       ("Manage", "Education support, ADHD assessment, family support"),
+       ("Prevent", "Alcohol advice in future pregnancies"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Boy with LD, long face, large ears, family history?", "**Fragile X**: genetic testing"],
+        ["Child with CP losing skills?", "**Not CP**: refer (progressive)"],
+        ["CP child: hip check?", "**Hip surveillance** X-rays"],
+        ["PMLD, recurrent chest infections?", "**Aspiration**: swallow assessment"],
+        ["Why test for a genetic cause?", "Prognosis, comorbidities, family planning"]], w=[44, 56]),
+  pearl("**A cause helps the family and the plan.**")],
+ summary=[
+  row(card("Causes", [
+        "Prenatal: genetic, FASD, infection",
+        "Perinatal: hypoxia, prematurity",
+        "Postnatal: infection, injury",
+        "Often unknown"]),
+       card("CP", [
+        "Non-progressive",
+        "Spastic, dyskinetic, ataxic",
+        "**Hip surveillance**",
+        "Epilepsy, swallowing"], kind="soft")),
+  row(card("PMLD", [
+        "Complex health needs",
+        "Aspiration, reflux, constipation",
+        "Scoliosis, epilepsy",
+        "Coordinated MDT"]),
+       card("Genetics", [
+        "Microarray, genome sequencing",
+        "Family counselling",
+        "Fragile X carriers",
+        "**Regression → refer**"], kind="soft")),
+  pearl("**Know the cause, plan the care.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

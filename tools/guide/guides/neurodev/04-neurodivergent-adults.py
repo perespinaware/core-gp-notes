@@ -85,3 +85,52 @@ T = topic("neurodivergent-adults-health", "Neurodivergent adults: presentation, 
   "Diagnostic overshadowing and examination", "Vulnerability and risk", "Support while waiting", "Relevant legislation"],
  "about 8 minutes. Ask: could neurodivergence explain this pattern?",
  "NICE CG142 Autism spectrum disorder in adults (2012, updated 2021); NICE NG87 ADHD (2018, updated 2019); RCGP Neurodiversity and neurodevelopmental conditions topic guide (2025); Autism Act 2009 and statutory guidance; Equality Act 2010; Care Act 2014; Mental Capacity Act 2005; Mental Health Act 2025")
+
+enrich(T,
+ basics=[
+  head("Neurodivergent adults in primary care"),
+  para("Many adults are diagnosed with autism or ADHD **late**, often after years of anxiety, depression, burnout, eating disorders or misdiagnosis; **women** are especially likely to be missed because of masking. Screening tools (**AQ-10** for autism: **6+** → assessment; **ASRS** for ADHD) support referral. Neurodivergent adults have higher rates of mental illness, **hypermobility**, **dysautonomia/PoTS**, GI problems, sleep disorders and epilepsy (autism), and may present illness **atypically** (unusual pain responses, difficulty describing symptoms)."),
+  para("The law requires **reasonable adjustments** (Equality Act 2010) such as quiet waiting spaces, written information, longer or first appointments, and communication preferences; the **Autism Act 2009** sets strategy and the **Oliver McGowan** training is mandatory for health staff. Neurodivergent people are more **vulnerable** to exploitation and contact with the criminal justice system. **Diagnostic overshadowing** is a risk: **examine fully**."),
+  table(["Issue", "What to do"], [
+        ["Late diagnosis", "AQ-10/ASRS, referral"],
+        ["Atypical illness", "**Examine fully**; ask about communication"],
+        ["Associations", "Hypermobility, PoTS, GI, sleep, epilepsy, mental health"],
+        ["Access", "**Reasonable adjustments**; flag in records"]], title="Key points", w=[28, 72], k=0),
+  pearl("**Adjust the consultation, not the expectation.**")],
+ example=[
+  head("The case"),
+  para("Ms N, **34**, has recurrent depression, social exhaustion, sensory overload in shops and has 'never fitted in'. AQ-10 score **7**."),
+  flow(("Recognise", "Possible undiagnosed autism contributing to mental health"),
+       ("Diagnose", "Refer for adult autism assessment"),
+       ("Manage", "Treat depression; reasonable adjustments; workplace support"),
+       ("Record", "Communication preferences in records"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["AQ-10 threshold?", "**6 or more**"],
+        ["Autistic adult with fainting on standing, hypermobile?", "Consider **PoTS**"],
+        ["Patient can't describe pain well?", "Avoid overshadowing; **examine fully**"],
+        ["Reasonable adjustments legal basis?", "**Equality Act 2010**"],
+        ["Vulnerable to exploitation?", "Safeguarding awareness"]], w=[44, 56]),
+  pearl("**Late diagnosis is common: ask.**")],
+ summary=[
+  row(card("Recognise", [
+        "Late diagnosis; masking",
+        "Mental health presentations",
+        "Associations: hypermobility, PoTS",
+        "Atypical illness"]),
+       card("Screen", [
+        "**AQ-10 ≥6**",
+        "ASRS",
+        "Refer to adult services",
+        "Examine fully"], kind="soft")),
+  row(card("Adjust", [
+        "Quiet spaces, first appointments",
+        "Written information",
+        "Record preferences",
+        "Oliver McGowan training"]),
+       card("Law", [
+        "**Equality Act 2010**",
+        "**Autism Act 2009**",
+        "Safeguarding",
+        "Mental Capacity Act"], kind="soft")),
+  pearl("**Recognise, adjust, protect.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

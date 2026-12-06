@@ -79,3 +79,57 @@ T = topic("ld-health-checks", "Annual health checks and physical health", "LD re
   "Diagnostic overshadowing", "Down syndrome surveillance", "Constipation, dysphagia, epilepsy", "Oliver McGowan training"],
  "about 8 minutes. Always ask: could this be a physical illness?",
  "NHS England Learning disability annual health checks; LeDeR annual reports; NICE NG96 Care and support of people growing older with learning disabilities (2018); Down Syndrome Medical Interest Group guidelines; Equality Act 2010; Health and Care Act 2022 (Oliver McGowan training)")
+
+enrich(T,
+ basics=[
+  head("Why people with learning disability need proactive health care"),
+  para("A **learning disability** means significantly reduced intellectual ability and difficulty with everyday activities, starting before adulthood. People with learning disability die on average **20 years earlier** than the general population, often from **avoidable** causes: **aspiration pneumonia**, sepsis, constipation, epilepsy, cancers found late, and **diagnostic overshadowing** (blaming symptoms on the disability). The **LeDeR** programme reviews deaths to learn lessons."),
+  para("Practices keep an **LD register** and offer an **annual health check from age 14** with a **health action plan**. Checks include weight, BP, vision and hearing, dental health, epilepsy review, constipation, swallowing, mental health, medicines (STOMP), screening uptake, vaccinations and carer support. **Reasonable adjustments** (longer appointments, easy-read information, desensitisation) are a legal duty. **Down syndrome** needs extra surveillance: **annual TFTs**, hearing and vision, cardiac, coeliac, **early-onset Alzheimer's (40s–50s)**, obstructive sleep apnoea, atlantoaxial instability."),
+  table(["Annual health check covers", ""], [
+        ["**Physical**", "Weight, BP, bloods as needed, vision, hearing, teeth, epilepsy, constipation, swallowing"],
+        ["**Mental**", "Mood, behaviour, dementia (Down syndrome)"],
+        ["**Medicines**", "STOMP; anticholinergic load"],
+        ["**Prevention**", "Screening, vaccines, sexual health"],
+        ["**Plan**", "**Health action plan**; hospital passport"]], title="Annual health check", w=[20, 80], k=0),
+  table(["Term", "Meaning"], [
+        ["**LeDeR**", "Learning from lives and deaths review programme"],
+        ["**Diagnostic overshadowing**", "Attributing symptoms to the learning disability"],
+        ["**Hospital passport**", "Document of needs, communication, likes/dislikes"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**From 14, every year, with a plan.**")],
+ example=[
+  head("The case"),
+  para("Mr A, **38**, with **Down syndrome**, attends his annual check. Carers say he's **slower, forgetful and more tired** this year and has gained weight."),
+  flow(("Recognise", "Possible hypothyroidism, depression, sleep apnoea or early dementia"),
+       ("Diagnose", "**TFTs**, FBC, B12, glucose, hearing and vision, sleep history"),
+       ("Manage", "Treat reversible causes; establish dementia baseline; refer memory/LD team if decline persists"),
+       ("Plan", "Update health action plan; carer support"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["When do LD annual checks start?", "**Age 14**"],
+        ["Leading cause of avoidable death in LD?", "**Aspiration pneumonia** (and others)"],
+        ["Down syndrome thyroid check?", "**Annual TFTs**"],
+        ["New behaviour change in non-verbal adult?", "Look for **pain/illness** (overshadowing)"],
+        ["Can't tolerate blood tests?", "**Reasonable adjustments** (desensitisation, sedation plan)"]], w=[44, 56]),
+  pearl("**Look for illness, not just disability.**")],
+ summary=[
+  row(card("Recognise", [
+        "Premature, avoidable deaths",
+        "**Diagnostic overshadowing**",
+        "Aspiration, constipation, epilepsy",
+        "Down syndrome surveillance"]),
+       card("Annual check", [
+        "From **14**",
+        "**Health action plan**",
+        "Vision, hearing, teeth, weight, BP",
+        "Epilepsy, swallowing, bowels"], kind="soft")),
+  row(card("Down syndrome", [
+        "**Annual TFTs**",
+        "Hearing, vision, heart",
+        "**Early Alzheimer's** (40s–50s)",
+        "OSA, coeliac, atlantoaxial"]),
+       card("Adjust", [
+        "Longer appointments",
+        "Easy read",
+        "Hospital passport",
+        "LeDeR learning"], kind="soft")),
+  pearl("**Proactive, adjusted, planned.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")
