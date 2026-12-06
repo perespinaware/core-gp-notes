@@ -91,3 +91,59 @@ T = topic("pregnancy-bleeding-miscarriage", "Bleeding in pregnancy and miscarria
   "Recurrent miscarriage definition and tests", "Placenta praevia versus abruption", "Anti-D rules before and after 12 weeks", "Molar pregnancy features"],
  "about 10 minutes. Gestation and pain decide almost every early pregnancy question.",
  "NICE NG126 Ectopic pregnancy and miscarriage: diagnosis and initial management (2019, updated 2023); RCOG Green-top Guideline 17: Recurrent miscarriage (2023); RCOG Green-top Guideline 63: Antepartum haemorrhage (2011); NICE NG140 Abortion care (2019); BSH guideline for the use of anti-D immunoglobulin (2014)")
+
+enrich(T,
+ basics=[
+  head("Bleeding in pregnancy"),
+  para("**Early pregnancy bleeding** (before 24 weeks) is common; many pregnancies continue. Causes: **threatened miscarriage** (bleeding, closed cervix, ongoing pregnancy), **miscarriage** (inevitable, incomplete, complete or missed), **ectopic pregnancy** (implantation outside the uterus, usually a tube: can rupture and cause life-threatening bleeding), molar pregnancy, and cervical causes. **Ectopic pregnancy** classically presents at **6–8 weeks** with pain, bleeding, shoulder-tip pain, dizziness or collapse; it must be excluded in any woman with a positive test and pain."),
+  para("NICE NG126: refer to an **early pregnancy assessment service (EPAS)** if **pregnant 6 weeks or more** with bleeding, or **any pain** (or a pain/tenderness on examination). Under 6 weeks with bleeding and **no pain**: expectant management, repeat pregnancy test in 7–10 days. **Later bleeding** (antepartum haemorrhage, after 24 weeks) suggests **placental abruption** (painful) or **placenta praevia** (painless): **no digital vaginal examination**, same-day obstetric assessment. **Anti-D** may be needed for RhD-negative women in some situations."),
+  table(["Situation", "Action (NG126)"], [
+        ["Positive test + **pain** (any gestation)", "**EPAS / emergency gynaecology** (999 if unstable)"],
+        ["Bleeding, **6+ weeks**", "**EPAS** referral"],
+        ["Bleeding **under 6 weeks**, no pain, no risk factors", "Expectant; **repeat pregnancy test 7–10 days**"],
+        ["Threatened miscarriage with previous miscarriage", "**Vaginal micronised progesterone** 400 mg twice daily (specialist/EPAS)"],
+        ["Bleeding **after 24 weeks**", "Same-day obstetric unit; **no digital VE**"]], title="Early pregnancy pathway", w=[46, 54], k=0),
+  table(["Term", "Meaning"], [
+        ["**Missed miscarriage**", "Non-viable pregnancy on scan without bleeding"],
+        ["**PUL**", "Pregnancy of unknown location: positive test, nothing seen on scan"],
+        ["**Recurrent miscarriage**", "3+ consecutive (or 2+ in newer guidance) losses: specialist clinic"],
+        ["**Placental abruption**", "Separation of placenta: painful bleeding, tense uterus"],
+        ["**Placenta praevia**", "Low-lying placenta: painless bleeding"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Positive test + pain = ectopic until proven otherwise.**")],
+ example=[
+  head("The case"),
+  para("Ms K, **29**, **7 weeks** by dates, has **light bleeding and left iliac fossa pain** for a day, now with **shoulder-tip pain**. HR 104, BP 108/70. Pregnancy test positive."),
+  flow(("Recognise", "Early pregnancy, pain, shoulder-tip pain, tachycardia = suspected ectopic (possible rupture)"),
+       ("Diagnose", "Hospital: TVUS, serum hCG"),
+       ("Manage", "Immediate referral to emergency gynaecology (999 if unstable/collapse)"),
+       ("After", "Anti-D if surgical management and RhD negative; support; future early scan"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["5 weeks, light bleeding, no pain?", "Expectant; **repeat test in 7–10 days**"],
+        ["Painless bright red bleeding at 32 weeks?", "**Placenta praevia**: same day; **no VE**"],
+        ["Painful bleeding, hard uterus at 34 weeks?", "**Abruption**: emergency"],
+        ["Third miscarriage in a row?", "**Recurrent miscarriage clinic** (antiphospholipid, karyotype)"],
+        ["Anti-D for threatened miscarriage at 9 weeks?", "**Not needed**"]], w=[44, 56]),
+  pearl("**6 weeks or pain → EPAS. After 24 weeks → no VE, same day.**")],
+ summary=[
+  row(card("Recognise", [
+        "Threatened, inevitable, incomplete, missed miscarriage",
+        "**Ectopic**: pain, bleeding, shoulder tip, collapse",
+        "APH: abruption (painful), praevia (painless)",
+        "Molar: very high hCG, hyperemesis"]),
+       card("Diagnose", [
+        "Pregnancy test",
+        "EPAS: TVUS, serial hCG",
+        "**No digital VE** in APH",
+        "Recurrent: specialist tests"], kind="soft")),
+  row(card("Manage", [
+        "**6+ weeks or pain → EPAS**",
+        "Under 6 weeks, no pain → repeat test **7–10 days**",
+        "Unstable → **999**",
+        "Bereavement support"]),
+       card("Prescribe", [
+        "Threatened miscarriage + previous loss: **vaginal progesterone**",
+        "**Anti-D**: not for threatened/medical management under 12 weeks (per NG126)",
+        "Analgesia",
+        "Folic acid for next pregnancy"], kind="soft")),
+  pearl("**Pain changes everything in early pregnancy.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note gestation and pain.")

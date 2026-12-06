@@ -88,3 +88,53 @@ T = topic("infertility", "Fertility problems", "When to refer, initial tests, li
   "Referral timing by age and risk", "Lifestyle advice for both partners", "NHS IVF criteria", "Drugs that reduce fertility"],
  "about 10 minutes. Calculate the progesterone day from the cycle length in every stem.",
  "NICE CG156 Fertility problems: assessment and treatment (2013, updated 2017); NICE CKS Infertility; Human Fertilisation and Embryology Authority; WHO laboratory manual for semen analysis (2021)")
+
+enrich(T,
+ basics=[
+  head("Why couples struggle to conceive"),
+  para("About **84%** of couples conceive within **1 year** of regular unprotected sex (every 2–3 days), and over 90% within 2 years. **Subfertility** is usually defined as not conceiving after **1 year**. Causes are shared: **ovulatory** problems (PCOS, thyroid, prolactin, low weight, POI), **tubal** damage (previous PID/chlamydia, endometriosis, surgery), **uterine** problems (fibroids, adhesions), **male factor** (low sperm count or motility: varicocele, previous infection, drugs such as anabolic steroids, heat, smoking, alcohol, obesity) and **unexplained** (about a quarter). Female **age** is the strongest factor."),
+  para("Primary care assessment: history from **both** partners, lifestyle advice, **folic acid**, rubella immunity, cervical screening, **chlamydia** testing, **mid-luteal progesterone** (day 21 of a 28-day cycle: **over 30 nmol/L confirms ovulation**), and **semen analysis** (repeat after 3 months if abnormal). Refer after **1 year**, or after **6 months if the woman is 36 or over**, or **earlier** with a known cause (amenorrhoea, previous pelvic surgery/PID, cancer treatment, abnormal semen)."),
+  table(["Term", "Meaning"], [
+        ["**Mid-luteal progesterone**", "Day 21 (or 7 days before expected period): over 30 nmol/L = ovulation"],
+        ["**Semen analysis**", "Count, motility, morphology (abstain 2–7 days)"],
+        ["**HSG / HyCoSy**", "Tests of tubal patency (specialist)"],
+        ["**IVF / ICSI**", "In vitro fertilisation / intracytoplasmic sperm injection"],
+        ["**OHSS**", "Ovarian hyperstimulation syndrome: complication of fertility drugs (abdominal pain, bloating, breathlessness)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Investigate both partners; refer at 1 year (6 months if 36+).**")],
+ example=[
+  head("The case"),
+  para("Ms and Mr B, **37** and 39, have tried for **8 months**. Her cycles are regular (28 days). He smokes and uses a hot tub weekly. BMI 27 and 31."),
+  flow(("Recognise", "Woman 36+ trying for 6+ months = refer now"),
+       ("Diagnose", "Day 21 progesterone, rubella, chlamydia, cervical screening; semen analysis"),
+       ("Manage", "Refer to fertility clinic; lifestyle: stop smoking, alcohol limits, weight, avoid heat"),
+       ("Supplements", "Folic acid 400 mcg (5 mg if BMI 30+ for her); vitamin D"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Progesterone 12 on day 21 of a 35-day cycle?", "Mistimed: repeat **7 days before expected period** (day 28)"],
+        ["Semen analysis abnormal?", "**Repeat in 3 months** (or sooner if severe); refer"],
+        ["History of PID?", "**Refer early** (tubal factor)"],
+        ["NHS IVF for woman under 40?", "Up to **3 full cycles** after 2 years trying (local criteria vary)"],
+        ["Bloating, pain and breathlessness during IVF?", "**OHSS**: urgent fertility clinic/hospital"]], w=[44, 56]),
+  pearl("**Age is the clock: 36+ → 6 months.**")],
+ summary=[
+  row(card("Recognise", [
+        "Subfertility: no pregnancy after **1 year**",
+        "Ovulatory, tubal, uterine, male, unexplained",
+        "Female age strongest factor",
+        "Male: drugs (anabolic steroids), heat, smoking"]),
+       card("Diagnose", [
+        "**Mid-luteal progesterone over 30** = ovulation",
+        "**Semen analysis** (repeat 3 months if abnormal)",
+        "Chlamydia, rubella, cervical screening",
+        "TFT/prolactin if irregular cycles"], kind="soft")),
+  row(card("Refer", [
+        "After **1 year**",
+        "After **6 months if woman 36+**",
+        "**Early**: amenorrhoea, PID/pelvic surgery, cancer treatment, abnormal semen",
+        "IVF criteria by age (NICE CG156)"]),
+       card("Advise", [
+        "Sex every 2–3 days",
+        "Folic acid; stop smoking; alcohol limits",
+        "BMI 19–30 ideal",
+        "OHSS: urgent if symptoms during treatment"], kind="soft")),
+  pearl("**Two people, simple tests, timely referral.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note the woman's age and months trying.")

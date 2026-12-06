@@ -91,3 +91,56 @@ T = topic("preconception-antenatal-care", "Preconception and antenatal care", "F
   "The screening timetable from 10 to 28 weeks", "GDM risk factors", "High and moderate risk factors for aspirin", "Vaccines in pregnancy and their timing"],
  "about 10 minutes. Note the gestation in every stem: the answer often depends on it.",
  "NICE NG201 Antenatal care (2021); NICE NG133 Hypertension in pregnancy (2019, updated 2023); NICE NG3 Diabetes in pregnancy (2015, updated 2020); NHS Fetal Anomaly Screening Programme; NHS Infectious Diseases in Pregnancy Screening Programme; UKHSA Green Book; NICE CKS Pre-conception – advice and management")
+
+enrich(T,
+ basics=[
+  head("Preparing for and supporting a healthy pregnancy"),
+  para("**Preconception care** gives the best start: **folic acid** (to prevent **neural tube defects**), optimising long-term conditions (diabetes, epilepsy, thyroid, hypertension), reviewing **medicines** (stopping or switching teratogens such as valproate, ACE inhibitors, statins, methotrexate, isotretinoin, warfarin), stopping smoking and alcohol, vaccinations (MMR, varicella if non-immune) and weight. **Antenatal care** is led by midwives, with GPs managing other health problems, prescribing safely and spotting complications."),
+  para("The **booking appointment** (ideally by **10 weeks**) assesses risk, offers **screening** (blood tests, infections, sickle cell and thalassaemia, the **combined test** for Down's, Edwards' and Patau's at 11–14 weeks, the **anomaly scan** at 18–21 weeks) and plans care. Women at **high risk of pre-eclampsia** take **aspirin 75–150 mg from 12 weeks**. Recommended vaccines: **flu** (any stage), **pertussis** (from 16 weeks) and **RSV** (from 28 weeks)."),
+  table(["Folic acid dose", "Who"], [
+        ["**400 micrograms** daily", "Everyone, from preconception to **12 weeks**"],
+        ["**5 mg** daily", "Previous NTD (self/partner/child), **diabetes**, **antiepileptic drugs**, **BMI 30+**, coeliac/malabsorption, sickle cell, thalassaemia trait"]], title="Folic acid", w=[30, 70], k=0),
+  table(["Term", "Meaning"], [
+        ["**Booking**", "First antenatal appointment (by 10 weeks)"],
+        ["**Combined test**", "Nuchal translucency + PAPP-A + hCG at 11–14 weeks"],
+        ["**NIPT**", "Non-invasive prenatal testing (cell-free DNA) after higher-chance result"],
+        ["**Anomaly scan**", "18–21 weeks structural scan"],
+        ["**High-risk pre-eclampsia factors**", "Previous hypertensive pregnancy, CKD, autoimmune disease, diabetes, chronic hypertension"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**5 mg folic acid for diabetes, epilepsy drugs and BMI 30+.**")],
+ example=[
+  head("The case"),
+  para("Ms D, **33**, with **type 1 diabetes** and BMI **31**, plans pregnancy. She takes **ramipril** for microalbuminuria and **atorvastatin**."),
+  flow(("Recognise", "Pre-existing diabetes: higher risk of congenital anomaly, pre-eclampsia, stillbirth"),
+       ("Optimise", "HbA1c under 48 (avoid pregnancy if over 86); retinal and renal assessment; refer to preconception diabetes service"),
+       ("Medicines", "Stop atorvastatin; switch ramipril (stop when pregnant / plan per specialist); folic acid 5 mg"),
+       ("Plan", "Aspirin from 12 weeks; early booking; joint diabetes–antenatal clinic"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Woman on sodium valproate wants to conceive?", "Urgent specialist review: **don't stop abruptly**; PPP"],
+        ["When is pertussis vaccine given?", "From **16 weeks** (ideally 20–32)"],
+        ["RSV vaccine?", "From **28 weeks**"],
+        ["Previous pre-eclampsia?", "**Aspirin from 12 weeks** to birth"],
+        ["Non-immune to rubella?", "**MMR after birth** (live vaccine: not in pregnancy)"]], w=[44, 56]),
+  pearl("**Folic acid, medicine review, early booking, aspirin if high risk.**")],
+ summary=[
+  row(card("Preconception", [
+        "Folic acid: **400 mcg**; **5 mg** if high risk",
+        "Stop/switch teratogens",
+        "Optimise diabetes (HbA1c under 48), epilepsy, thyroid, BP",
+        "Smoking, alcohol, weight; MMR/varicella"]),
+       card("Antenatal screening", [
+        "Booking by **10 weeks**",
+        "Bloods: FBC, group, antibodies, HIV, hep B, syphilis, sickle/thal",
+        "Combined test **11–14 weeks**; anomaly scan **18–21**",
+        "GDM risk: OGTT 24–28 weeks"], kind="soft")),
+  row(card("Prevention", [
+        "**Aspirin 75–150 mg from 12 weeks** if high pre-eclampsia risk",
+        "Vaccines: **flu**, **pertussis 16+ weeks**, **RSV 28+ weeks**",
+        "Vitamin D 10 micrograms",
+        "Food safety advice"]),
+       card("Avoid", [
+        "Valproate, isotretinoin, methotrexate, warfarin, ACEi/ARB, statins",
+        "Live vaccines",
+        "Alcohol, smoking",
+        "Unpasteurised foods, liver (vitamin A)"], kind="soft")),
+  pearl("**Prepare, screen, protect.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Identify the woman's risk factors first.")

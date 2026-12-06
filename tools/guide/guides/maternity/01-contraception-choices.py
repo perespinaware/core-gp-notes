@@ -88,3 +88,58 @@ T = topic("contraception-choices", "Choosing contraception and UKMEC", "LARC, CH
   "Extra precautions for each method", "Quick start after LNG and after UPA", "Methods unaffected by enzyme inducers", "Fraser criteria and safeguarding"],
  "about 10 minutes. For every contraception stem, list the woman's risk factors and current drugs.",
  "FSRH UK Medical Eligibility Criteria for Contraceptive Use (2016, amended 2019); FSRH Clinical Guidelines: Combined Hormonal Contraception (2019, amended 2023), Progestogen-only Pills (2022), Progestogen-only Implant (2021), Progestogen-only Injectable (2019), Intrauterine Contraception (2023), Quick Starting Contraception (2017); NICE CG30 Long-acting reversible contraception (2005, updated 2019)")
+
+enrich(T,
+ basics=[
+  head("How contraceptive methods work"),
+  para("Contraceptive methods prevent pregnancy in different ways. **Combined hormonal contraception (CHC: pill, patch, ring)** contains oestrogen and progestogen and **stops ovulation**. **Progestogen-only** methods thicken cervical mucus and some stop ovulation: the **desogestrel POP**, the **implant** (3 years), the **injection** (DMPA, 13 weeks) and the **LNG-IUS** (3–8 years by brand). The **copper IUD** (5–10 years) is non-hormonal and toxic to sperm and eggs. **Long-acting reversible contraception (LARC)** is the most effective because it doesn't depend on daily use."),
+  para("The **UK Medical Eligibility Criteria (UKMEC)** grade each method for each health condition: **1** no restriction, **2** benefits outweigh risks, **3** risks usually outweigh benefits, **4** unacceptable risk. The commonest exam point is **UKMEC 4 for combined methods**: **migraine with aura**, VTE history or thrombogenic mutation, **smoker 35+ smoking 15+ a day**, **BP 160/100+**, under 6 weeks postpartum breastfeeding, major surgery with immobilisation, ischaemic heart disease/stroke, breast cancer. **Enzyme-inducing drugs** reduce the effectiveness of CHC, POP and implant."),
+  table(["Method", "Typical-use failure", "Duration"], [
+        ["**Implant**", "Under 1%", "**3 years**"],
+        ["**LNG-IUS / copper IUD**", "Under 1%", "IUS 3–8 years; Cu-IUD 5–10 years"],
+        ["**Injection (DMPA)**", "About 4%", "**13 weeks**"],
+        ["**Pill (CHC/POP), patch, ring**", "About 7–9%", "Daily / weekly / monthly"],
+        ["**Condoms**", "About 13% (male)", "Each use; protect against STIs"]], title="Effectiveness", w=[34, 30, 36], k=0),
+  table(["Term", "Meaning"], [
+        ["**LARC**", "Long-acting reversible contraception"],
+        ["**UKMEC**", "UK Medical Eligibility Criteria (1–4)"],
+        ["**Quick start**", "Starting a method at any time if pregnancy reasonably excluded, with extra precautions"],
+        ["**Fraser guidelines**", "Criteria for providing contraception to under-16s without parental consent"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**LARC is most effective; UKMEC 4 for combined methods is the exam's favourite table.**")],
+ example=[
+  head("The case"),
+  para("Ms T, **36**, smokes **20 a day**, has **migraine with aura** and takes **carbamazepine** for epilepsy. She wants reliable contraception."),
+  flow(("Recognise", "Several reasons to avoid CHC (UKMEC 4: aura; smoker 35+ with 15+/day) and enzyme inducer"),
+       ("Assess", "Enzyme inducer reduces CHC, POP and implant effectiveness"),
+       ("Choose", "Copper IUD, LNG-IUS or DMPA injection (not affected by enzyme inducers)"),
+       ("Support", "Smoking cessation; STI advice"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Starting an implant on day 10 of cycle?", "**7 days** extra precautions (immediate if days 1–5)"],
+        ["Starting desogestrel POP on day 10?", "**2 days** extra precautions"],
+        ["DMPA long term, concerns?", "**Bone density** loss; delayed return of fertility (up to 1 year)"],
+        ["15-year-old requests the pill?", "Assess **Fraser** competence; safeguarding"],
+        ["BP 145/92 on the combined pill?", "UKMEC 3: consider switching"]], w=[44, 56]),
+  pearl("**Check UKMEC, check interactions, offer LARC.**")],
+ summary=[
+  row(card("Methods", [
+        "CHC: pill, patch, ring",
+        "POP (desogestrel), implant (3 y), DMPA (13 wk)",
+        "LNG-IUS, Cu-IUD (5–10 y)",
+        "Condoms for STI protection"]),
+       card("UKMEC 4 for CHC", [
+        "**Migraine with aura**",
+        "VTE history, thrombogenic mutation",
+        "**Smoker 35+ (15+/day)**; **BP 160/100+**",
+        "IHD/stroke; breast cancer; <6 weeks postpartum breastfeeding"], kind="soft")),
+  row(card("Starting rules", [
+        "CHC days 1–5: immediate; otherwise **7 days**",
+        "POP days 1–5: immediate; otherwise **2 days**",
+        "Implant/DMPA days 1–5: immediate; otherwise **7 days**",
+        "Cu-IUD: immediate any time"]),
+       card("Special groups", [
+        "**Enzyme inducers**: Cu-IUD, IUS, DMPA",
+        "Under 16: **Fraser** + safeguarding",
+        "Over 40: contraception until menopause rules",
+        "Obesity: avoid CHC if BMI 35+ (UKMEC 3)"], kind="soft")),
+  pearl("**Match the method to the person and their medicines.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check UKMEC 4 first.")

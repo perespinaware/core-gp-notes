@@ -93,3 +93,55 @@ T = topic("missed-pills-emergency-contraception", "Missed pills, interactions an
   "When to double the levonorgestrel dose", "Why ulipristal fails after recent progestogen", "Enzyme inducers and which methods to use", "Follow-up after EC"],
  "about 10 minutes. Write down the pill day, hours late and weight before answering.",
  "FSRH Clinical Guideline: Emergency contraception (2017, amended 2023); FSRH Clinical Guideline: Combined hormonal contraception (2019, amended 2023); FSRH Clinical Guideline: Progestogen-only pills (2022); FSRH Clinical Guidance: Drug interactions with hormonal contraception (2022)")
+
+enrich(T,
+ basics=[
+  head("When contraception goes wrong"),
+  para("Most pregnancies on the pill happen because pills are **missed** or absorption fails (vomiting, interactions). The FSRH rules depend on the pill type. For **combined pills**, the riskiest time to miss pills is at the **start or end of the pill-free interval**, because it extends the hormone-free gap and allows ovulation. For **progestogen-only pills**, timing matters: traditional POPs are 'late' after **3 hours**, **desogestrel** after **12 hours**."),
+  para("**Emergency contraception (EC)** options: the **copper IUD** is the **most effective**, up to **5 days** after unprotected sex (or up to 5 days after the earliest likely ovulation). **Ulipristal acetate** (up to **120 hours**) and **levonorgestrel** (up to **72 hours**) delay ovulation. **Double-dose levonorgestrel** if **BMI over 26 or weight over 70 kg**. **Ulipristal is less effective if progestogen was taken in the previous 7 days**, and hormonal contraception should not be restarted for **5 days** after ulipristal."),
+  table(["EC", "Window", "Key points"], [
+        ["**Copper IUD**", "Up to **5 days** (120 h) or 5 days after earliest ovulation", "**Most effective**; ongoing contraception"],
+        ["**Ulipristal 30 mg**", "Up to **120 h**", "Wait **5 days** before starting hormones; less effective after recent progestogen; breastfeeding: express and discard 1 week"],
+        ["**Levonorgestrel 1.5 mg**", "Up to **72 h**", "**3 mg** if BMI over 26/weight over 70 kg or on enzyme inducers; can start hormones immediately"]], title="Emergency contraception", w=[22, 36, 42], k=0),
+  table(["Term", "Meaning"], [
+        ["**Pill-free interval**", "7-day break (or shortened/omitted in tailored regimens)"],
+        ["**UPSI**", "Unprotected sexual intercourse"],
+        ["**Enzyme inducer**", "Drug reducing hormonal contraceptive levels (carbamazepine, rifampicin, St John's wort)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Copper IUD first: most effective EC and ongoing contraception.**")],
+ example=[
+  head("The case"),
+  para("Ms O, **22**, BMI **28**, had **unprotected sex 60 hours ago**. She missed 3 combined pills in **week 1** after the pill-free interval. She doesn't want an IUD."),
+  flow(("Recognise", "Missed 2+ pills in week 1 with UPSI = EC needed"),
+       ("Choose", "Offer Cu-IUD first; if declined: ulipristal (but she's been taking progestogen in the last 7 days, which can reduce efficacy) or levonorgestrel 3 mg (BMI over 26)"),
+       ("Restart", "After levonorgestrel: continue pills immediately, 7 days condoms; after ulipristal: wait 5 days then restart, condoms for 7 days after restarting"),
+       ("Follow up", "Pregnancy test in 3 weeks; STI screen"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Missed 1 combined pill?", "Take it now; **no extra precautions or EC**"],
+        ["Desogestrel POP taken 14 hours late, UPSI since?", "Take it; condoms **2 days**; **EC** if UPSI in that time"],
+        ["On rifampicin, wants EC?", "**Cu-IUD** or levonorgestrel **3 mg** (ulipristal not recommended)"],
+        ["Vomited 2 hours after levonorgestrel?", "Repeat dose (or Cu-IUD)"],
+        ["UPSI 6 days ago, cycle day 12?", "Cu-IUD possible if within 5 days of earliest ovulation"]], w=[44, 56]),
+  pearl("**Know the windows: 72 h, 120 h, 5 days.**")],
+ summary=[
+  row(card("Missed pills", [
+        "CHC 1 missed: take it, no EC",
+        "CHC 2+ missed: condoms 7 days; EC if week 1 UPSI",
+        "POP late: 3 h (traditional), **12 h** (desogestrel): 2 days condoms",
+        "Vomiting within 2 h (pill) / 3 h (EC): repeat"]),
+       card("Emergency contraception", [
+        "**Cu-IUD**: up to **5 days**, most effective",
+        "**Ulipristal**: **120 h**; wait **5 days** to restart hormones",
+        "**Levonorgestrel**: **72 h**; **double** if BMI 26+/70 kg+ or enzyme inducer",
+        "Pregnancy test 3 weeks later"], kind="soft")),
+  row(card("Interactions", [
+        "Enzyme inducers: carbamazepine, phenytoin, rifampicin, St John's wort",
+        "Lamotrigine levels fall with CHC",
+        "Ulipristal less effective after recent progestogen",
+        "Antibiotics (non-inducers) don't affect pill"]),
+       card("Safety", [
+        "STI screen after UPSI",
+        "Under 16: Fraser, safeguarding",
+        "Sexual assault: SARC",
+        "Offer ongoing LARC"], kind="soft")),
+  pearl("**Most effective first, then the right pill for the window.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note pill type, timing and hours since UPSI.")

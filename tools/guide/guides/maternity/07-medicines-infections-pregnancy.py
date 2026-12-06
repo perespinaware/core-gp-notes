@@ -99,3 +99,58 @@ T = topic("medicines-infections-pregnancy", "Medicines, infections and rashes in
   "Parvovirus and measles exposure", "Food-borne infections to avoid", "GBS indications for intrapartum antibiotics", "Live vaccine rules"],
  "about 10 minutes. For exposures, ask: immune or not, and how many weeks pregnant?",
  "UK Teratology Information Service (bumps); BNF Appendix 4 (pregnancy) and breastfeeding advice; UKHSA Guidance on the investigation, diagnosis and management of viral illness or exposure to viral rash illness in pregnancy (2019, updated); UKHSA Guidance for varicella post-exposure prophylaxis (2023); RCOG Green-top 13 Chickenpox in pregnancy (2015); RCOG Green-top 36 Group B streptococcal disease (2017)")
+
+enrich(T,
+ basics=[
+  head("Medicines and infections in pregnancy"),
+  para("Most medicines cross the placenta. The **first trimester** (organ formation, weeks 3–10 after conception) is the highest risk for **structural birth defects**; later exposure can affect growth, function or the newborn. Some medicines are known **teratogens**: **valproate** (neural tube defects, neurodevelopmental disorders in 30–40%), **isotretinoin**, **methotrexate**, **warfarin**, **ACE inhibitors/ARBs** (fetal kidney damage in later pregnancy), **lithium** (cardiac), **mycophenolate**, **topiramate**, tetracyclines (teeth), and **trimethoprim** (folate antagonist, first trimester). When in doubt, check the **UKTIS/BUMPS** resources."),
+  para("Infections matter because some harm the baby: **chickenpox** (severe maternal pneumonia; fetal varicella syndrome), **rubella**, **parvovirus B19** (fetal anaemia, hydrops), **CMV**, **toxoplasmosis**, **listeria**, **syphilis**, **HIV**, **hepatitis B** and **group B streptococcus** (neonatal sepsis). **Live vaccines** (MMR, varicella, BCG, yellow fever) are avoided in pregnancy. Any **rash illness** in pregnancy needs specific testing and advice (UKHSA guidance)."),
+  table(["Exposure", "What to do"], [
+        ["**Chickenpox contact**, not immune (no history/VZV IgG negative)", "**Oral aciclovir or valaciclovir from day 7 to day 14** after exposure (UKHSA)"],
+        ["**Chickenpox** in pregnancy", "Oral aciclovir within 24 h of rash if 20+ weeks (consider earlier); seek advice"],
+        ["**Parvovirus** exposure or rash", "Test IgG/IgM; positive → fetal medicine (anaemia, hydrops)"],
+        ["**Rash illness**", "Test per UKHSA (measles, rubella, parvovirus, VZV); isolate if measles suspected"],
+        ["**GBS** found in this pregnancy", "**Intrapartum antibiotics** (not treated antenatally unless UTI)"]], title="Infection exposures", w=[40, 60], k=0),
+  table(["Term", "Meaning"], [
+        ["**Teratogen**", "Agent causing birth defects"],
+        ["**UKTIS / BUMPS**", "UK Teratology Information Service / Best Use of Medicines in Pregnancy"],
+        ["**Fetal varicella syndrome**", "Limb, skin, eye, brain defects after early maternal chickenpox"],
+        ["**Hydrops fetalis**", "Fetal fluid accumulation (parvovirus anaemia)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Name the teratogen; check immunity; avoid live vaccines.**")],
+ example=[
+  head("The case"),
+  para("Ms J, **28**, **16 weeks** pregnant, spent 3 hours with her nephew who developed **chickenpox** the next day. She doesn't remember having chickenpox."),
+  flow(("Recognise", "Significant chickenpox exposure in pregnancy, immunity uncertain"),
+       ("Diagnose", "Urgent VZV IgG (booking sample can be tested)"),
+       ("Manage", "If non-immune: oral aciclovir or valaciclovir from day 7 to day 14 after exposure"),
+       ("Safety-net", "If rash develops: contact same day for antivirals; avoid contact with other pregnant women/neonates"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["On lithium and pregnant?", "Specialist perinatal psychiatry; **don't stop abruptly**; cardiac scan; levels"],
+        ["Needs antibiotic for UTI at 8 weeks?", "**Nitrofurantoin** or cefalexin; **avoid trimethoprim**"],
+        ["Rash at 12 weeks, recent contact with slapped cheek child?", "**Parvovirus** serology; fetal medicine if infected"],
+        ["Isotretinoin and pregnancy prevention?", "**Pregnancy prevention programme**; stop; specialist"],
+        ["Pain relief in pregnancy?", "**Paracetamol**; avoid NSAIDs (especially from 20 weeks/third trimester)"]], w=[44, 56]),
+  pearl("**Chickenpox contact + non-immune = antivirals day 7–14.**")],
+ summary=[
+  row(card("Teratogens", [
+        "**Valproate** (NTD, neurodevelopment), topiramate",
+        "Isotretinoin, methotrexate, mycophenolate",
+        "Warfarin, **ACEi/ARB**, statins",
+        "Lithium; trimethoprim (1st trimester)"]),
+       card("Infections", [
+        "VZV: **antivirals day 7–14** if non-immune",
+        "Parvovirus: fetal anaemia/hydrops",
+        "GBS: **intrapartum antibiotics**",
+        "Rash: UKHSA testing"], kind="soft")),
+  row(card("Manage", [
+        "Check UKTIS/BUMPS",
+        "Don't stop psychiatric/epilepsy drugs abruptly",
+        "Specialist advice for high-risk drugs",
+        "Food safety (listeria, toxoplasma)"]),
+       card("Safe choices", [
+        "Analgesia: **paracetamol**",
+        "Antibiotics: penicillins, cephalosporins, nitrofurantoin (not at term)",
+        "Antihypertensive: labetalol, nifedipine",
+        "**No live vaccines**"], kind="soft")),
+  pearl("**Safer drug, right time, right test.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Identify the drug or exposure first.")

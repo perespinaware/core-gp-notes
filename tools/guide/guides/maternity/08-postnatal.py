@@ -94,3 +94,58 @@ T = topic("postnatal-care", "Postnatal care and the 6–8 week check", "Contrace
   "LAM criteria", "Secondary PPH definition and action", "Nipple thrush management", "Postnatal antihypertensives"],
  "about 10 minutes. Note the weeks since birth and breastfeeding status.",
  "NICE NG194 Postnatal care (2021); FSRH Clinical Guideline: Contraception after pregnancy (2017, amended 2020); FSRH UKMEC (2016, amended 2019); RCOG Green-top Guideline 52: Postpartum haemorrhage (2016); NHS Newborn and Infant Physical Examination programme")
+
+enrich(T,
+ basics=[
+  head("After the birth"),
+  para("The **postnatal period** (first 6–8 weeks) is a time of rapid physical and emotional change. The uterus shrinks, lochia (bleeding) settles over weeks, breastfeeding establishes, and mood can be affected. The **maternal 6–8 week check** reviews physical recovery (bleeding, perineum, continence, BP, wound), **mental health**, contraception, infant feeding, and long-term issues after complications (pre-eclampsia, GDM). **Domestic abuse** often starts or escalates in pregnancy and after birth: ask safely."),
+  para("Danger signs include **secondary PPH** (heavy bleeding from 24 hours to 12 weeks: retained tissue or infection), **sepsis** (endometritis, mastitis, wound, UTI), **VTE** (highest risk in the postnatal period), **postpartum pre-eclampsia** and serious **perinatal mental illness** (postpartum psychosis is a psychiatric emergency). Contraception planning matters because ovulation can return from **day 21**."),
+  table(["Contraception after birth", "When"], [
+        ["**POP, implant**", "**Any time** (including immediately)"],
+        ["**IUD / IUS**", "**Within 48 hours** of birth, or **from 4 weeks**"],
+        ["**Combined methods**", "**Not before 6 weeks** if breastfeeding (UKMEC 4); from 3 weeks if not breastfeeding and no VTE risk factors (6 weeks if risk factors)"],
+        ["**LAM**", "Up to 6 months if fully breastfeeding, amenorrhoeic"],
+        ["**Needed from**", "**Day 21** after birth"]], title="Postnatal contraception", w=[30, 70], k=0),
+  table(["Term", "Meaning"], [
+        ["**Lochia**", "Postnatal vaginal discharge (blood, tissue), settles over weeks"],
+        ["**Secondary PPH**", "Abnormal bleeding 24 h–12 weeks after birth"],
+        ["**Baby blues**", "Tearfulness days 3–10, self-limiting"],
+        ["**Postpartum psychosis**", "Rapid onset psychosis in the first weeks: emergency"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Contraception from day 21; no combined methods before 6 weeks if breastfeeding.**")],
+ example=[
+  head("The case"),
+  para("Mrs F, **31**, attends her **6-week check**. She had pre-eclampsia and an emergency caesarean. She's **breastfeeding**, sleeping poorly and tearful most days for 3 weeks. BP **138/88** on labetalol. She asks about the pill."),
+  flow(("Recognise", "Possible postnatal depression; postpartum hypertension follow-up; contraception"),
+       ("Assess", "Mood (PHQ, thoughts of self-harm, bonding, psychosis features), domestic abuse, sleep, support"),
+       ("Manage", "Psychological support/talking therapies; consider antidepressant compatible with breastfeeding (sertraline); review BP (reduce/stop antihypertensive); future CV risk and aspirin next pregnancy"),
+       ("Contraception", "Breastfeeding at 6 weeks: POP, implant, IUS/IUD; CHC now UKMEC 2 at 6+ weeks if no other risks"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Heavy fresh bleeding and fever at 10 days?", "**Secondary PPH/endometritis**: same-day obstetric assessment"],
+        ["Confused, hallucinating, not sleeping at day 5?", "**Postpartum psychosis**: emergency perinatal psychiatry"],
+        ["Swollen painful calf at 2 weeks?", "**DVT**: same day"],
+        ["Severe headache day 4 after pre-eclampsia?", "**Postpartum pre-eclampsia**: same day"],
+        ["Pelvic floor exercises?", "Advise all; incontinence → supervised PFMT"]], w=[44, 56]),
+  pearl("**At 6 weeks: mood, BP, bleeding, contraception, safety.**")],
+ summary=[
+  row(card("Recognise", [
+        "Secondary PPH, sepsis, VTE, postpartum pre-eclampsia",
+        "Baby blues vs depression vs psychosis",
+        "Domestic abuse",
+        "Continence, perineum, wound"]),
+       card("6–8 week check", [
+        "Mood, sleep, support, safety",
+        "BP (after hypertension), wound, bleeding",
+        "Contraception plan",
+        "GDM: glucose test; pre-eclampsia: CV risk"], kind="soft")),
+  row(card("Manage", [
+        "Psychosis → **emergency**",
+        "Secondary PPH/sepsis → same day",
+        "Depression: talking therapies ± medication",
+        "Cervical screening: 12 weeks postnatal if due"]),
+       card("Contraception", [
+        "POP/implant **any time**",
+        "IUD/IUS **within 48 h or from 4 weeks**",
+        "**No CHC under 6 weeks if breastfeeding**",
+        "Needed from **day 21**"], kind="soft")),
+  pearl("**Physical, mental, contraception, safety.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note weeks since birth and breastfeeding.")

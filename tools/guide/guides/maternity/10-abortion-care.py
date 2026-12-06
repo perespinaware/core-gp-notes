@@ -86,3 +86,52 @@ T = topic("unplanned-pregnancy-abortion", "Unplanned pregnancy and abortion care
   "Early medical abortion regimen and home use", "Anti-D rules", "Contraception timing after abortion", "Complication warning signs"],
  "about 10 minutes. Legal questions turn on gestation and grounds; professional questions turn on not obstructing access.",
  "Abortion Act 1967 (as amended by the Human Fertilisation and Embryology Act 1990); NICE NG140 Abortion care (2019); RCOG Best practice in abortion care (2022); GMC Personal beliefs and medical practice (2024); FSRH Contraception after pregnancy (2017, amended 2020)")
+
+enrich(T,
+ basics=[
+  head("Abortion care and the law"),
+  para("Abortion is common and safe when provided by regulated services. In England, Wales and Scotland it is governed by the **Abortion Act 1967**: legal up to **24 weeks** when continuing the pregnancy would risk the woman's physical or mental health more than ending it (two doctors certify), and **without time limit** in some situations (risk to life, grave permanent injury, or **substantial risk of serious fetal abnormality**). In practice, most abortions are **early medical abortions** (mifepristone then misoprostol), including at home up to 10 weeks, and women can **self-refer** to providers."),
+  para("The GP's role: non-judgemental options counselling (continue, adopt, abortion), quick **referral or signposting**, safeguarding (under-16s, coercion, abuse), STI testing, **contraception** planning (can start at the time of abortion), and aftercare. Doctors may have a **conscientious objection** to participating, but must **not obstruct access**: tell the patient they have the right to see another doctor and make sure they can, and not express personal beliefs in a way that causes distress (GMC)."),
+  table(["Term", "Meaning"], [
+        ["**Early medical abortion (EMA)**", "Mifepristone then misoprostol; at home up to 10 weeks"],
+        ["**Surgical abortion**", "Vacuum aspiration or D&E"],
+        ["**Conscientious objection**", "Right to opt out of participation, not of referral obligations"],
+        ["**Anti-D**", "For RhD-negative women having abortion from 10 weeks (per NICE)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Conscientious objection never allows obstruction.**")],
+ example=[
+  head("The case"),
+  para("Ms G, **19**, is **7 weeks** pregnant and wants an abortion. Her partner is pressuring her about it. Her GP has a conscientious objection."),
+  flow(("Recognise", "Unplanned pregnancy requesting abortion; possible coercion"),
+       ("Duty", "Objecting GP must tell her she has a right to see another doctor and ensure she can promptly; no judgement"),
+       ("Manage", "Explain self-referral to local provider; explore coercion/domestic abuse safely; STI test"),
+       ("Contraception", "Plan ongoing contraception (can start with abortion)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Legal time limit for most abortions?", "**24 weeks**"],
+        ["Serious fetal abnormality at 28 weeks?", "Lawful **without time limit**"],
+        ["15-year-old requests abortion without parents?", "Can consent if **Gillick competent**; safeguarding assessment"],
+        ["Heavy bleeding and fever after home EMA?", "Possible **retained products/infection**: same-day provider/gynae"],
+        ["When can an implant be inserted?", "On the day of **mifepristone**"]], w=[44, 56]),
+  pearl("**Signpost promptly, safeguard, plan contraception.**")],
+ summary=[
+  row(card("Law", [
+        "Abortion Act 1967: up to **24 weeks** (two doctors)",
+        "No limit: risk to life, grave injury, serious fetal abnormality",
+        "Self-referral allowed",
+        "Northern Ireland: separate framework"]),
+       card("GP role", [
+        "Non-directive options",
+        "**Conscientious objection**: refer on, don't obstruct",
+        "Safeguarding, coercion, under-16s (Gillick)",
+        "STI testing"], kind="soft")),
+  row(card("Methods", [
+        "EMA: mifepristone + misoprostol (home up to 10 weeks)",
+        "Surgical: vacuum aspiration",
+        "Anti-D from 10 weeks if RhD negative",
+        "Aftercare: bleeding, infection, ongoing pregnancy"]),
+       card("Contraception", [
+        "Implant/injection on day of mifepristone",
+        "IUD/IUS after surgical or after EMA complete",
+        "Pills from day of misoprostol",
+        "Discuss LARC"], kind="soft")),
+  pearl("**Respect, refer, protect.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note gestation and any safeguarding concern.")

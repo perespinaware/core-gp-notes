@@ -80,3 +80,53 @@ T = topic("newborn-infant-feeding", "The newborn and infant feeding", "NIPE and 
   "Breastfeeding, vitamin D, drugs", "Mastitis and abscess", "Formula, cow's milk, weaning", "Faltering growth thresholds"],
  "about 9 minutes. Jaundice timings and mastitis are the favourites.",
  "NHS Newborn and Infant Physical Examination screening programme standards; NICE CG98 Jaundice in newborn babies under 28 days (updated 2023); NICE NG194 Postnatal care (2021); NICE CKS Mastitis and breast abscess; NICE NG75 Faltering growth (2017); SACN/DHSC vitamin D advice; NHS Start for Life weaning guidance")
+
+enrich(T,
+ basics=[
+  head("The newborn and feeding"),
+  para("Every baby has a **newborn and infant physical examination (NIPE)** within 72 hours and again at **6–8 weeks** (GP): **hips** (DDH), **heart** (murmurs, femoral pulses), **eyes** (red reflex: cataract, retinoblastoma) and **testes** (undescended). The 6–8 week check also covers weight and growth, feeding, development, immunisations and parental mood. All babies are offered **vitamin K** at birth to prevent bleeding."),
+  para("**Breastfeeding** is recommended exclusively for around **6 months**; support solves most problems (positioning and attachment, sore nipples, engorgement, **mastitis**, tongue-tie, low supply). Breastfed babies need **vitamin D 8.5–10 micrograms daily** from birth. **Jaundice** is common in the first week; jaundice in the **first 24 hours** is pathological (same-day), and **prolonged jaundice** (over **14 days** term, **21 days** preterm) needs a **split bilirubin** to exclude biliary atresia. Solids start around **6 months**; whole cow's milk as the main drink from **12 months**."),
+  table(["Term", "Meaning"], [
+        ["**NIPE**", "Newborn and infant physical examination (72 h and 6–8 weeks)"],
+        ["**Red reflex**", "Absent/white = cataract or retinoblastoma: urgent ophthalmology"],
+        ["**Prolonged jaundice**", "Over 14 days (term) / 21 days (preterm)"],
+        ["**Conjugated bilirubin**", "Raised in biliary atresia (pale stools, dark urine)"],
+        ["**Faltering growth**", "Fall across centiles (1+ if under 9th; 2+ if 9th–91st)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Pale stools + prolonged jaundice = biliary atresia until proven otherwise.**")],
+ example=[
+  head("The case"),
+  para("Baby M, **3 weeks**, breastfed, is still **yellow**. He's feeding well and gaining weight. Mum mentions his **stools look pale** and urine is dark."),
+  flow(("Recognise", "Prolonged jaundice with pale stools and dark urine = possible conjugated hyperbilirubinaemia"),
+       ("Diagnose", "Split (conjugated) bilirubin, LFTs, FBC; stool colour chart"),
+       ("Manage", "Same-day/urgent paediatric referral (biliary atresia: surgery best before 6–8 weeks)"),
+       ("Reassure", "Breast milk jaundice is common but a diagnosis of exclusion"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Jaundice at 12 hours of age?", "**Pathological**: same-day (within 2 hours) bilirubin"],
+        ["Absent red reflex at 6 weeks?", "**Urgent ophthalmology** (retinoblastoma/cataract)"],
+        ["Mother with red, hot, painful breast area?", "**Continue breastfeeding/expressing**; flucloxacillin if no improvement in 12–24 h"],
+        ["Clicky hip with risk factors?", "**Hip ultrasound**"],
+        ["Weight fallen from 50th to 9th centile?", "**Faltering growth**: assess feeding, illness"]], w=[44, 56]),
+  pearl("**Hips, heart, eyes, testes; jaundice timing matters.**")],
+ summary=[
+  row(card("6–8 week check", [
+        "**Hips** (DDH), **heart**, **eyes** (red reflex), **testes**",
+        "Weight and growth",
+        "Feeding, development, immunisations",
+        "Maternal mood"]),
+       card("Jaundice", [
+        "**First 24 h** → same day",
+        "**Prolonged**: over 14 days (term), 21 (preterm)",
+        "Split bilirubin; pale stools → biliary atresia",
+        "Breast milk jaundice: exclusion"], kind="soft")),
+  row(card("Feeding", [
+        "Exclusive breastfeeding ~**6 months**",
+        "Vitamin D **8.5–10 mcg** from birth (breastfed)",
+        "Solids around **6 months**",
+        "Cow's milk as main drink from **12 months**"]),
+       card("Problems", [
+        "Mastitis: continue feeding; flucloxacillin if needed",
+        "Tongue-tie: assess feeding impact",
+        "Faltering growth: centile falls",
+        "CMPA: see Gastro"], kind="soft")),
+  pearl("**Check, feed, grow.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the baby's age.")

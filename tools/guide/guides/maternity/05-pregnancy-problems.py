@@ -98,3 +98,58 @@ T = topic("common-pregnancy-problems", "Common problems in pregnancy", "Nausea a
   "Reduced fetal movements advice before and after 24 weeks", "UTI antibiotics by trimester and duration", "NSAID risks in pregnancy", "VTE treatment in pregnancy"],
  "about 10 minutes. The trimester often decides the drug.",
  "RCOG Green-top Guideline 69: Nausea and vomiting of pregnancy and hyperemesis gravidarum (2016, updated 2024); NICE CKS Nausea/vomiting in pregnancy; NICE NG109 Urinary tract infection (lower): antimicrobial prescribing (2018); RCOG Green-top Guideline 43: Intrahepatic cholestasis of pregnancy (2022); RCOG Green-top 57 Reduced fetal movements (2011); RCOG Green-top 37a/37b VTE in pregnancy; MHRA ondansetron (2019)")
+
+enrich(T,
+ basics=[
+  head("Common symptoms in pregnancy, and when they're not common"),
+  para("Pregnancy brings many normal symptoms: **nausea and vomiting** (usually settles by 16–20 weeks), heartburn, constipation, back and pelvic girdle pain, leg cramps, varicose veins, haemorrhoids, carpal tunnel and itch. The GP's job is to reassure and treat safely, while spotting the serious conditions that look like normal symptoms: **hyperemesis gravidarum** (dehydration, weight loss), **intrahepatic cholestasis of pregnancy** (itch on palms and soles without rash), **UTI/pyelonephritis**, **VTE** (pregnancy is a hypercoagulable state), **pre-eclampsia** and **reduced fetal movements**."),
+  para("Medicines need care. First-line antiemetics include **cyclizine, promethazine, prochlorperazine** and **doxylamine/pyridoxine**; **ondansetron** is second line (small cleft lip/palate risk in the first trimester). For UTI, **nitrofurantoin** (avoid at term) or cefalexin; avoid **trimethoprim in the first trimester**. Any **reduced fetal movements after 24 weeks** need **same-day assessment** at the maternity unit (not home Dopplers)."),
+  table(["Symptom", "Normal or worrying?"], [
+        ["Nausea/vomiting, first trimester", "Normal; worrying if can't keep fluids down, ketones, weight loss over 5%"],
+        ["Itch", "Common; **palms and soles without rash** → cholestasis (bile acids, LFTs)"],
+        ["Leg swelling", "Common; **unilateral, painful** → DVT"],
+        ["Headache", "Common early; **after 20 weeks** with BP/visual symptoms → pre-eclampsia"],
+        ["Fewer movements", "**Never normal after 24 weeks**: same day"]], title="Normal vs worrying", w=[30, 70], k=0),
+  table(["Term", "Meaning"], [
+        ["**Hyperemesis gravidarum**", "Severe vomiting with dehydration, ketosis, 5%+ weight loss"],
+        ["**ICP**", "Intrahepatic cholestasis of pregnancy (raised bile acids)"],
+        ["**PUQE score**", "Severity score for nausea and vomiting"],
+        ["**Pelvic girdle pain**", "Pain over the symphysis/sacroiliac joints"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Reduced fetal movements after 24 weeks: same-day maternity assessment.**")],
+ example=[
+  head("The case"),
+  para("Ms H, **26**, **10 weeks** pregnant, has **vomited 10 times a day** for 4 days, can't keep fluids down and has lost **3 kg** (5%). Urine ketones 3+. HR 108."),
+  flow(("Recognise", "Hyperemesis gravidarum with dehydration"),
+       ("Diagnose", "PUQE score, weight, ketones, U&E; exclude UTI, molar/multiple pregnancy (scan)"),
+       ("Manage", "Admit or ambulatory day-unit IV fluids (can't keep fluids down, ketones, weight loss 5%+)"),
+       ("Prescribe", "Antiemetics: cyclizine/prochlorperazine/promethazine first; ondansetron second line; thiamine if prolonged; VTE prophylaxis if admitted"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Itchy palms and soles at 32 weeks, no rash?", "**Cholestasis**: bile acids, LFTs; obstetric referral"],
+        ["Dysuria at 8 weeks?", "Culture; **nitrofurantoin** (avoid trimethoprim in first trimester)"],
+        ["Painful swollen left calf at 20 weeks?", "**DVT**: same-day assessment; LMWH (not DOACs)"],
+        ["Baby moving less at 30 weeks?", "**Same-day** maternity unit"],
+        ["Heartburn?", "Antacids/alginates; omeprazole if needed"]], w=[44, 56]),
+  pearl("**Reassure the common, act on the dangerous lookalikes.**")],
+ summary=[
+  row(card("Recognise", [
+        "Hyperemesis: dehydration, ketones, 5%+ weight loss",
+        "Cholestasis: itch palms/soles, no rash",
+        "DVT: unilateral painful leg",
+        "Reduced movements after 24 weeks"]),
+       card("Diagnose", [
+        "PUQE; U&E; ketones",
+        "**Bile acids** + LFTs for itch",
+        "Urine culture for UTI",
+        "Compression ultrasound for DVT"], kind="soft")),
+  row(card("Manage", [
+        "Hyperemesis admission: can't keep fluids, ketones, weight loss",
+        "**Reduced movements → same day**",
+        "VTE: LMWH, hospital assessment",
+        "Common symptoms: reassurance, simple measures"]),
+       card("Prescribe", [
+        "Antiemetics: **cyclizine, promethazine, prochlorperazine**; ondansetron 2nd line",
+        "UTI: **nitrofurantoin** (not at term); no trimethoprim 1st trimester",
+        "VTE: **LMWH** (no DOACs/warfarin)",
+        "Heartburn: alginates, omeprazole"], kind="soft")),
+  pearl("**Normal symptoms, abnormal patterns.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note gestation and red flags.")

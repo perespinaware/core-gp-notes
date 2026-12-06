@@ -80,3 +80,4 @@ URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Round 4 Renal: all 11 topics enriched; new 12 kidney tests (eGFR validity, CrCl, cystatin C, ACR/PCR, imaging), polyuria/nocturia, haematospermia, CPPS, vasectomy.
 - [ ] Remaining Round 4 order: Gynae, Maternity, Haematology, ENT, Eyes, Sexual Health, Substances, Oncology, LTC, Neurodev, LD, Genomics; then convert Cardiology, Dermatology, Children, Older Adults, End of Life, Allergy (keep hand-made walkthroughs).
 - [x] Round 4 Gynae: all 13 topics enriched; new 14 intimate examination, FGM (mandatory reporting), sexual pain, trans health.
+- [x] Round 4 Maternity: all 12 topics enriched; new 13 pre-existing conditions, VTE (GTG37a), domestic abuse/safeguarding, maternity rights and 14 screening timetable, NIPT/CVS/amnio, SFH/SGA, anti-D, stillbirth, sterilisation.

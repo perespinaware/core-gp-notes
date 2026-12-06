@@ -78,3 +78,58 @@ T = topic("labour-birth-obstetric-emergencies", "Labour, birth complications and
   "Primary and secondary PPH", "Perineal tears", "Postpartum pre-eclampsia, sepsis, VTE", "MBRRACE lessons"],
  "about 9 minutes. Timing defines PPH type.",
  "NICE NG235 Intrapartum care (2023); NICE NG207 Inducing labour (2021); NICE NG25 Preterm labour and birth; RCOG Green-top guidelines: reduced fetal movements, PPH (52), VBAC (45), third- and fourth-degree perineal tears (29), sepsis following pregnancy (64b); NICE NG133 Hypertension in pregnancy; MBRRACE-UK Saving Lives, Improving Mothers' Care")
+
+enrich(T,
+ basics=[
+  head("Labour and its complications: what GPs need to know"),
+  para("GPs don't usually manage labour, but they must recognise complications, give the right advice and look after women afterwards. **Reduced fetal movements**, **prelabour rupture of membranes** (PROM), **preterm labour** (before 37 weeks), **antepartum haemorrhage**, **pre-eclampsia** and **maternal sepsis** need **same-day maternity assessment**. **Induction of labour** is offered from **41 weeks**. Most women with one previous caesarean can choose **vaginal birth after caesarean (VBAC)**."),
+  para("After birth: **postpartum haemorrhage** (primary: over **500 mL within 24 hours**; secondary: 24 hours to **12 weeks**), **perineal tears** (3rd degree: anal sphincter; 4th: plus rectal mucosa) with risks of faecal incontinence, **VTE** (the postnatal period is the **highest risk** time), **postpartum pre-eclampsia** and **sepsis**. MBRRACE reports highlight VTE, sepsis, cardiac disease and mental health as leading causes of maternal death."),
+  table(["Situation", "Action"], [
+        ["**Reduced fetal movements** (after 24 weeks)", "**Same-day maternity assessment unit** (CTG); no home Dopplers"],
+        ["**PPROM** (preterm prelabour rupture)", "Admit; **erythromycin**"],
+        ["**Contractions before 37 weeks**", "Same-day obstetric assessment"],
+        ["**Post-dates**", "Induction offered from **41 weeks**"],
+        ["**3rd/4th degree tear**", "Pelvic floor follow-up; ask about faecal incontinence"]], title="Key actions", w=[40, 60], k=0),
+  table(["Term", "Meaning"], [
+        ["**PROM / PPROM**", "Rupture of membranes before labour / before 37 weeks"],
+        ["**VBAC**", "Vaginal birth after caesarean"],
+        ["**OASI**", "Obstetric anal sphincter injury (3rd/4th degree tear)"],
+        ["**MBRRACE**", "National confidential enquiry into maternal deaths"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Reduced movements: CTG today, not a home Doppler.**")],
+ example=[
+  head("The case"),
+  para("Ms R, **28**, **33 weeks**, phones: a **gush of clear fluid** an hour ago, now trickling. No contractions. Baby moving."),
+  flow(("Recognise", "Possible preterm prelabour rupture of membranes"),
+       ("Act", "Same-day maternity assessment (speculum, infection screen, fetal monitoring)"),
+       ("Hospital", "Admit; erythromycin; steroids for fetal lung maturity; monitor for infection"),
+       ("Safety-net", "Fever, offensive discharge, pain, reduced movements"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["At 39 weeks with clear fluid and no contractions?", "**Term PROM**: maternity unit for assessment; induction or expectant (up to 24 h)"],
+        ["Two days postnatal, heavy bleeding with clots?", "**PPH**: emergency"],
+        ["Faecal urgency after 3rd-degree tear?", "**Pelvic floor/colorectal** follow-up; physio"],
+        ["Previous caesarean, asks about next birth?", "**VBAC** usually an option; individual counselling"],
+        ["Fever and offensive lochia at day 5?", "**Maternal sepsis**: same day"]], w=[44, 56]),
+  pearl("**Most labour complications = same-day maternity unit.**")],
+ summary=[
+  row(card("Recognise", [
+        "Reduced movements, PROM, preterm labour",
+        "APH, pre-eclampsia, sepsis",
+        "PPH: **500 mL+ in 24 h**; secondary up to **12 weeks**",
+        "OASI: 3rd/4th degree"]),
+       card("Act", [
+        "**Same-day maternity unit** for most",
+        "PPROM: admit, **erythromycin**",
+        "Induction from **41 weeks**",
+        "PPH/sepsis: emergency"], kind="soft")),
+  row(card("After birth", [
+        "**VTE**: highest risk postnatally",
+        "Postpartum pre-eclampsia",
+        "Pelvic floor, continence",
+        "Mood and trauma"]),
+       card("Know", [
+        "VBAC options",
+        "MBRRACE: VTE, sepsis, cardiac, mental health",
+        "No home Dopplers",
+        "Debrief after traumatic birth"], kind="soft")),
+  pearl("**Recognise, refer the same day, follow up after.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note gestation and symptom.")

@@ -102,3 +102,59 @@ T = topic("hypertension-diabetes-pregnancy", "Hypertension and diabetes in pregn
   "Drugs to avoid in pregnancy", "GDM diagnostic thresholds and treatment targets", "When to start insulin", "Postnatal follow-up after GDM and pre-eclampsia"],
  "about 10 minutes. Gestation over 20 weeks plus a raised BP should make you think pre-eclampsia first.",
  "NICE NG133 Hypertension in pregnancy: diagnosis and management (2019, updated 2023); NICE NG3 Diabetes in pregnancy: management from preconception to the postnatal period (2015, updated 2020); NICE DG49 PlGF-based testing to help diagnose suspected preterm pre-eclampsia (2022); NICE CKS Hypertension in pregnancy; BNF")
+
+enrich(T,
+ basics=[
+  head("High blood pressure and high glucose in pregnancy"),
+  para("Pregnancy changes the cardiovascular and metabolic systems. **Hypertension in pregnancy** comes in three forms: **chronic hypertension** (present before pregnancy or before 20 weeks), **gestational hypertension** (new after 20 weeks without proteinuria) and **pre-eclampsia** (new hypertension after 20 weeks with **proteinuria** or other organ involvement: kidneys, liver, brain, blood, placenta). Pre-eclampsia is caused by an abnormal placenta and can progress to **eclampsia** (seizures), **HELLP** (haemolysis, elevated liver enzymes, low platelets), stroke and fetal growth restriction. It can also occur **after birth**."),
+  para("**Gestational diabetes (GDM)** happens when placental hormones cause insulin resistance the mother can't overcome. It raises risks of a large baby, birth injury, stillbirth and neonatal hypoglycaemia, and later **type 2 diabetes** for the mother. NICE NG3: diagnose with a **75 g OGTT** (usually 24–28 weeks for women with risk factors): **fasting 5.6 mmol/L or more**, or **2-hour 7.8 mmol/L or more**. Treatment: diet and exercise, then **metformin**, then **insulin**."),
+  table(["Pre-eclampsia warning signs", "Action"], [
+        ["**Severe headache**, **visual disturbance** (flashing lights)", "Same-day maternity assessment"],
+        ["**Epigastric/RUQ pain**, vomiting", "Same-day (HELLP)"],
+        ["**Sudden swelling** of face, hands, feet", "Check BP and urine"],
+        ["BP **160/110** or more", "Admit"],
+        ["BP **140/90+** with proteinuria", "Same-day assessment"]], title="Red flags", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Pre-eclampsia**", "New hypertension after 20 weeks + proteinuria or organ dysfunction"],
+        ["**uPCR**", "Urine protein:creatinine ratio (30+ mg/mmol significant)"],
+        ["**PlGF test**", "Placental growth factor: helps rule out pre-eclampsia (specialist)"],
+        ["**GDM**", "Gestational diabetes"],
+        ["**Labetalol**", "First-line antihypertensive in pregnancy"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Headache + visual symptoms + BP after 20 weeks = pre-eclampsia until proven otherwise.**")],
+ example=[
+  head("The case"),
+  para("Mrs A, **32**, **34 weeks** pregnant, has a **headache** and sees **flashing lights**. BP **152/98**. Urine dip: **protein 2+**. Face looks puffy."),
+  flow(("Recognise", "New hypertension after 20 weeks + proteinuria + headache and visual symptoms = pre-eclampsia with red flags"),
+       ("Diagnose", "Same-day maternity assessment: uPCR, bloods (FBC, LFT, U&E), PlGF, fetal monitoring"),
+       ("Manage", "Same-day obstetric referral (consider ambulance if severe)"),
+       ("After birth", "BP checks; antihypertensives may continue; postnatal review; long-term CV risk; aspirin in future pregnancies"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["First-line antihypertensive in pregnancy?", "**Labetalol** (nifedipine if asthma; methyldopa alternative)"],
+        ["On ramipril and newly pregnant?", "**Stop** ACEi/ARB; switch (labetalol/nifedipine)"],
+        ["OGTT fasting 5.8, 2-hour 7.2?", "**GDM** (fasting 5.6+)"],
+        ["GDM after birth?", "Stop treatment; **fasting plasma glucose at 6–13 weeks** (or HbA1c after 13 weeks), then annual HbA1c"],
+        ["Pre-existing diabetes, HbA1c 90?", "**Avoid pregnancy** (over 86)"]], w=[44, 56]),
+  pearl("**BP + protein after 20 weeks: same day. Glucose 5.6/7.8: GDM.**")],
+ summary=[
+  row(card("Recognise", [
+        "Chronic, gestational, pre-eclampsia",
+        "Pre-eclampsia: headache, visual, epigastric pain, swelling",
+        "HELLP: RUQ pain, low platelets, raised LFTs",
+        "GDM: risk factors (BMI 30+, previous GDM/big baby, family history, ethnicity)"]),
+       card("Diagnose", [
+        "BP + **uPCR** (30+)",
+        "Bloods: FBC, LFT, U&E; PlGF",
+        "GDM: **OGTT fasting 5.6+ or 2-h 7.8+**",
+        "Booking glucose if previous GDM"], kind="soft")),
+  row(card("Manage", [
+        "Pre-eclampsia symptoms → **same-day maternity**",
+        "**160/110 → admit**",
+        "Aspirin from 12 weeks if high risk",
+        "Postnatal BP monitoring; future CV risk"]),
+       card("Prescribe", [
+        "**Labetalol** first line; nifedipine, methyldopa",
+        "**Stop ACEi/ARB**, statins",
+        "GDM: **metformin then insulin**",
+        "Postnatal: enalapril, amlodipine OK in breastfeeding"], kind="soft")),
+  pearl("**Measure BP and urine at every check.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note gestation and symptoms.")
