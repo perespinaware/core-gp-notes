@@ -7,5 +7,5 @@ GUIDE = {"full_title": "Core Smoking, Alcohol and Substance Misuse for the GP AK
   "subtitle": "Stopping smoking and vaping, alcohol use and withdrawal, drug misuse and opioid substitution, dependence-forming medicines, and harms, families and special groups",
   "cover_note": "Based on NICE, NICE CKS, OHID/UK clinical guidelines on drug misuse, NCSCT, DVLA, MHRA and BNF guidance · check current sources before clinical use",
   "art": f'<div style="position:absolute;top:348pt;left:54pt">{_art}</div>',
-  "toc_note": "Every topic follows Recognise, Diagnose, Manage, Prescribe / Refer, then ten AKT questions and a readiness guide."}
+  "toc_note": "Every topic opens with The basics (a plain-English explainer and key terms), then Recognise, Diagnose, Manage, Prescribe / Refer, a worked example, a one-page summary, ten AKT questions and a readiness guide."}
 TOPICS = load_topics(__file__)

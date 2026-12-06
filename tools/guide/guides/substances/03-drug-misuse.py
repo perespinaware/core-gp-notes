@@ -83,3 +83,59 @@ T = topic("drug-misuse-ost", "Drug misuse and opioid substitution", "Methadone, 
   "Precipitated withdrawal", "Cocaine chest pain", "Harm reduction measures", "Controlled drugs and DVLA"],
  "about 10 minutes. Identify the substance, then the risk.",
  "Department of Health and Social Care: Drug misuse and dependence: UK guidelines on clinical management (2017); NICE CG52 Drug misuse in over 16s: opioid detoxification (2007); NICE TA114 Methadone and buprenorphine for the management of opioid dependence (2007); UKHSA/OHID Widening the availability of naloxone; DVLA Assessing fitness to drive: drug misuse; NICE CKS Opioid dependence")
+
+enrich(T,
+ basics=[
+  head("Drug use and treatment"),
+  para("Drug use ranges from occasional recreational use to **dependence**. The GP's role is **harm reduction** and access to treatment: assessment, testing for blood-borne viruses, vaccination (hepatitis B), wound care, mental health, safeguarding (children), and **opioid substitution therapy (OST)** with **methadone** or **buprenorphine**, usually with specialist drug services. OST reduces deaths, crime and HIV/hepatitis transmission."),
+  para("**Opioid overdose** (pinpoint pupils, respiratory depression, reduced consciousness) is reversed by **naloxone**: offer **take-home naloxone** to everyone using opioids and their families. Other drugs: **cocaine** (chest pain from MI, spasm or dissection; **avoid beta-blockers**), **cannabis** (psychosis, hyperemesis), **GHB** (dangerous sedation; withdrawal can be severe), **nitrous oxide** (**inactivates B12**: myelopathy). **Methadone** prolongs the **QT** interval and interacts with many drugs."),
+  table(["Drug", "Key harms / points"], [
+        ["**Heroin/opioids**", "Overdose, BBV, abscesses; **naloxone**; OST"],
+        ["**Methadone**", "**QT prolongation**; supervised consumption initially"],
+        ["**Buprenorphine**", "Partial agonist; safer in overdose; precipitated withdrawal if started too early"],
+        ["**Cocaine**", "**Chest pain**, stroke; **avoid beta-blockers**"],
+        ["**Cannabis**", "Psychosis, hyperemesis syndrome"],
+        ["**Nitrous oxide**", "**B12 inactivation** → neuropathy, myelopathy"],
+        ["**GHB/GBL**", "Coma; **withdrawal rapid and severe**: hospital"]], title="Drugs and harms", w=[24, 76], k=0),
+  table(["Term", "Meaning"], [
+        ["**OST**", "Opioid substitution therapy"],
+        ["**Take-home naloxone**", "Kit for bystanders to reverse overdose"],
+        ["**Precipitated withdrawal**", "Sudden withdrawal when buprenorphine displaces full agonists"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Naloxone for everyone who uses opioids.**")],
+ example=[
+  head("The case"),
+  para("Ms D, **34**, uses **heroin daily** and wants help. She has a 4-year-old son. She injects."),
+  flow(("Recognise", "Opioid dependence with injecting and a child at home"),
+       ("Assess", "Drug history, urine test, BBV tests (HIV, hep B/C), hep B vaccine, injection sites, mental health"),
+       ("Manage", "Refer/shared care with drug service: OST (methadone or buprenorphine); take-home naloxone"),
+       ("Safeguard", "Consider child's welfare; safe storage of OST (child-proof, locked)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Unresponsive, pinpoint pupils, slow breathing?", "**Naloxone** + 999"],
+        ["Cocaine user with chest pain?", "999; **avoid beta-blockers**"],
+        ["Methadone and new clarithromycin?", "**QT** risk: check interactions/ECG"],
+        ["Tingling legs, unsteady, heavy nitrous oxide use?", "**B12 deficiency/myelopathy**: urgent B12, neurology"],
+        ["GHB user wants to stop suddenly?", "**Hospital-supervised** withdrawal"]], w=[44, 56]),
+  pearl("**Treatment saves lives; naloxone saves the rest.**")],
+ summary=[
+  row(card("Recognise", [
+        "Dependence; injecting risks",
+        "Overdose: pinpoint pupils, slow breathing",
+        "Cocaine chest pain; N₂O neuropathy",
+        "GHB withdrawal: severe"]),
+       card("Assess", [
+        "Urine drug screen",
+        "**BBV tests**; hep B vaccination",
+        "Mental health; suicide",
+        "**Children** at home"], kind="soft")),
+  row(card("Manage", [
+        "Drug service referral; shared care",
+        "**OST**: methadone/buprenorphine",
+        "**Take-home naloxone**",
+        "Harm reduction: needle exchange"]),
+       card("Prescribe", [
+        "Methadone: **QT**, interactions",
+        "Buprenorphine: start in withdrawal",
+        "Cocaine: **no beta-blockers**",
+        "N₂O: **B12**"], kind="soft")),
+  pearl("**Engage, treat, protect.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions.")

@@ -80,3 +80,57 @@ T = topic("smoking-cessation", "Stopping smoking and vaping", "Very brief advice
   "Combination NRT", "Bupropion contraindications", "Pregnancy and young people", "Smoking-related drug interactions"],
  "about 8 minutes. Check age, pregnancy, epilepsy and interacting drugs.",
  "NICE NG209 Tobacco: preventing uptake, promoting quitting and treating dependence (2021, updated February 2025); NCSCT Very Brief Advice training; BNF varenicline, cytisinicline, bupropion and NRT monographs; MHRA e-cigarette regulation; UKHSA/OHID nicotine vaping evidence review")
+
+enrich(T,
+ basics=[
+  head("Why stopping smoking is hard, and what helps"),
+  para("**Nicotine** is highly addictive: it acts on brain reward pathways within seconds, and withdrawal (irritability, cravings, poor concentration, low mood, increased appetite) peaks in the first week and fades over about a month. **Smoke**, not nicotine, causes most harm (cancers, COPD, cardiovascular disease). Stopping at any age helps, and people are **about three times more likely to succeed** with **behavioural support plus medication** (e.g. NHS Stop Smoking Services) than alone."),
+  para("**Very brief advice (VBA)**: **Ask** (record smoking status), **Advise** (the best way to stop is with support and medication), **Act** (refer or prescribe). Medicines: **combination NRT** (patch + short-acting product), **varenicline** (start 1–2 weeks before quit date), **cytisinicline**, and **bupropion** (contraindicated with seizure risk, eating disorders, bipolar disorder). **Nicotine vapes (e-cigarettes)** are much less harmful than smoking and an effective quit aid. When people stop, **CYP1A2** induction ends, so **clozapine, olanzapine and theophylline levels rise**."),
+  table(["Option", "Key points"], [
+        ["**Combination NRT**", "Patch + gum/lozenge/inhalator/spray; safe in CVD and pregnancy"],
+        ["**Varenicline**", "Start **1–2 weeks before** quit date; nausea, vivid dreams"],
+        ["**Cytisinicline**", "Plant-derived partial agonist; **not for under 18s or 66+**"],
+        ["**Bupropion**", "**Contraindicated in epilepsy/seizure risk**, eating disorders, bipolar"],
+        ["**Vapes**", "Far less harmful than smoking; useful quit aid; not for non-smokers/children"]], title="Stop smoking options", w=[26, 74], k=0),
+  table(["Term", "Meaning"], [
+        ["**VBA**", "Very brief advice: Ask, Advise, Act"],
+        ["**Pack-years**", "(Cigarettes per day ÷ 20) × years smoked"],
+        ["**CO monitoring**", "Carbon monoxide breath test to confirm abstinence"]], title="Key terms", w=[22, 78], k=0),
+  pearl("**Stopping smoking raises clozapine levels: reduce the dose and monitor.**")],
+ example=[
+  head("The case"),
+  para("Mr R, **48**, smokes 25 a day and has **schizophrenia** controlled on **clozapine**. He wants to quit and asks about tablets."),
+  flow(("Recognise", "Motivated smoker on clozapine"),
+       ("Act", "VBA; refer to stop smoking service; behavioural support"),
+       ("Prescribe", "Combination NRT or varenicline (monitor mood); vaping is an option"),
+       ("Safety", "Clozapine levels rise when smoking stops: inform psychiatry, check levels, reduce dose as advised"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Pregnant smoker?", "**NRT** (with support); CO monitoring; vapes better than smoking"],
+        ["Epilepsy patient asks for bupropion?", "**Contraindicated**"],
+        ["When to start varenicline?", "**1–2 weeks before** quit date"],
+        ["Takes theophylline and stops smoking?", "Levels **rise**: monitor"],
+        ["Teenager wants to vape?", "Not for non-smokers/under 18s"]], w=[44, 56]),
+  pearl("**Support plus medicine triples success.**")],
+ summary=[
+  row(card("Recognise", [
+        "Record smoking status",
+        "Nicotine withdrawal: first week worst",
+        "Pack-years for risk",
+        "Smoking and mental illness"]),
+       card("Act", [
+        "**VBA**: Ask, Advise, Act",
+        "Stop smoking service",
+        "CO monitoring",
+        "Vaping as a quit aid"], kind="soft")),
+  row(card("Prescribe", [
+        "**Combination NRT**",
+        "**Varenicline** 1–2 weeks before quit date",
+        "**Cytisinicline** (18–65)",
+        "**Bupropion**: not with seizure risk"]),
+       card("Interactions", [
+        "Clozapine, olanzapine, theophylline **rise** on stopping",
+        "Insulin needs may change",
+        "Warfarin minor effect",
+        "Caffeine effects increase"], kind="soft")),
+  pearl("**Ask everyone; help everyone who wants it.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

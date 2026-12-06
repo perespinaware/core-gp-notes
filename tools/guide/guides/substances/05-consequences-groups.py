@@ -80,3 +80,57 @@ T = topic("substance-harms-families-groups", "Harms, families and special groups
   "Pregnancy and substances", "Young people and older adults", "Chemsex and GHB", "Gambling disorder and professionals"],
  "about 8 minutes. Always ask who else is affected.",
  "RCGP Smoking, alcohol and substance misuse topic guide (2025); NICE CG115; NICE CG100; NICE NG58 Coexisting severe mental illness and substance misuse (2016); NICE guideline on harmful gambling (2025); Practitioner Health; Department of Health Hidden Harm guidance")
+
+enrich(T,
+ basics=[
+  head("The wider harms of substance use"),
+  para("Substance use affects the **whole person and their family**. Physical harms include liver disease, blood-borne viruses, infections, cardiovascular disease and injury. **Mental health** problems often coexist (**dual diagnosis**): depression, anxiety, psychosis, PTSD, and a markedly raised **suicide** risk. **Children** of parents who misuse substances face neglect and harm, so **ask about children in every substance-using adult**. Particular groups need tailored care: **pregnant women** (don't stop opioids abruptly; neonatal abstinence), **young people**, **older adults** (alcohol and prescribed drugs, falls), people engaged in **chemsex**, and **doctors** with addiction (confidential support services)."),
+  para("Tests support care: **AUDIT**, urine drug screens, LFTs/GGT/MCV, BBV testing, ECG (methadone, cocaine), and near-patient tests where available. **Gambling** shares features with substance addiction and has its own topic."),
+  table(["Group", "Key points"], [
+        ["**Pregnancy**", "Continue OST; specialist midwife; neonatal abstinence; safeguarding"],
+        ["**Young people**", "Specialist young people's services; exploitation (county lines)"],
+        ["**Older adults**", "Alcohol, benzodiazepines, opioids; falls, cognition"],
+        ["**Chemsex**", "GHB, mephedrone, crystal meth; STIs, PEP/PrEP, consent"],
+        ["**Doctors**", "Practitioner Health; GMC duties"]], title="Special groups", w=[22, 78], k=0),
+  table(["Term", "Meaning"], [
+        ["**Dual diagnosis**", "Co-existing mental illness and substance use"],
+        ["**County lines**", "Exploitation of young people to supply drugs"],
+        ["**Neonatal abstinence syndrome**", "Withdrawal in babies exposed in pregnancy"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Ask about the children.**")],
+ example=[
+  head("The case"),
+  para("Mr L, **38**, drinks heavily and uses cocaine. He's low in mood, separated, with **two children** who stay with him at weekends. He says 'sometimes I wonder what's the point'."),
+  flow(("Recognise", "Dual diagnosis with suicidal ideation; children in his care"),
+       ("Assess", "Suicide risk (plans, means, protective factors); substance use; children's safety"),
+       ("Manage", "Crisis/mental health team as risk requires; drug and alcohol service; safety plan"),
+       ("Safeguard", "Consider children's welfare; share with safeguarding if risk"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Pregnant woman on methadone wants to stop?", "**Don't stop abruptly**: specialist"],
+        ["Teenager carrying drugs for older men?", "**County lines** exploitation: safeguarding"],
+        ["Older woman falling, drinks 40 units, on zopiclone?", "Alcohol and sedative review"],
+        ["GBMSM using GHB at parties?", "Chemsex: harm reduction, PrEP, STI testing"],
+        ["Doctor colleague drinking at work?", "Patient safety: **Practitioner Health**; GMC duties"]], w=[44, 56]),
+  pearl("**Substance use rarely travels alone: look for mental illness and children.**")],
+ summary=[
+  row(card("Recognise", [
+        "Physical, mental, social harms",
+        "**Dual diagnosis**; suicide risk",
+        "Children at risk",
+        "Special groups"]),
+       card("Assess", [
+        "AUDIT, drug history, urine screen",
+        "BBVs, LFTs, ECG",
+        "Mood and suicide",
+        "Children and safeguarding"], kind="soft")),
+  row(card("Manage", [
+        "Integrated care: drug/alcohol + mental health",
+        "Safeguarding referrals",
+        "Pregnancy: specialist, continue OST",
+        "Young people: specialist services"]),
+       card("Know", [
+        "Chemsex: GHB, mephedrone, crystal meth",
+        "County lines",
+        "Practitioner Health for doctors",
+        "Gambling: see next topic"], kind="soft")),
+  pearl("**Treat the person, protect the family.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

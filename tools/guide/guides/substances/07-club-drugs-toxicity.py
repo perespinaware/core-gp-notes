@@ -76,3 +76,56 @@ T = topic("club-drugs-acute-toxicity", "Club drugs, new psychoactive substances 
   "Cannabis and synthetic cannabinoids", "Nitazenes and adulterants", "Anabolic steroids and IPEDs"],
  "about 8 minutes. Match each drug to its signature harm.",
  "NEPTUNE (Novel Psychoactive Treatment UK Network) guidance on club drugs and NPS (2015); TOXBASE (National Poisons Information Service); OHID/UKHSA national drug alerts (nitazenes, xylazine); UK Clinical Guidelines on drug misuse and dependence (2017); BAUS information on ketamine uropathy")
+
+enrich(T,
+ basics=[
+  head("Club drugs and their physical harms"),
+  para("'Club drugs' and **new psychoactive substances** are used recreationally and in **chemsex**. Each has typical harms. **Cocaine**: **chest pain** (vasospasm, ACS, aortic dissection), arrhythmias, stroke; avoid beta-blockers. **MDMA (ecstasy)**: **hyperthermia**, **hyponatraemia** (excess water plus ADH release), serotonin syndrome. **Ketamine**: **bladder damage** (ketamine uropathy: frequency, pain, haematuria, hydronephrosis) and 'K-cramps'. **GHB/GBL**: sudden unconsciousness, especially with alcohol; dangerous withdrawal. **Nitrous oxide**: inactivates **B12** → neuropathy and myelopathy."),
+  para("**Cannabis**: anxiety, paranoia, psychosis, and **cannabinoid hyperemesis syndrome** (cyclical vomiting relieved by **hot showers**). **Synthetic cannabinoids** ('spice') cause severe agitation, seizures and psychosis. **Nitazenes** are synthetic opioids **far more potent than heroin**: overdose risk is high, and more naloxone may be needed. **Anabolic steroids**: acne, gynaecomastia, testicular atrophy, infertility, polycythaemia, liver problems, mood changes and cardiovascular risk."),
+  table(["Drug", "Typical harm"], [
+        ["**Cocaine**", "Chest pain, stroke, arrhythmia"],
+        ["**MDMA**", "Hyperthermia, **hyponatraemia**, serotonin syndrome"],
+        ["**Ketamine**", "**Bladder** (uropathy), hydronephrosis"],
+        ["**GHB/GBL**", "Coma; severe withdrawal"],
+        ["**Nitrous oxide**", "**B12** inactivation → myelopathy"],
+        ["**Cannabis**", "Psychosis; **hyperemesis** (hot showers help)"],
+        ["**Nitazenes**", "Potent opioid overdose"],
+        ["**Anabolic steroids**", "Infertility, polycythaemia, CV risk, mood"]], title="Drug harms", w=[24, 76], k=0),
+  pearl("**Match the drug to its signature harm.**")],
+ example=[
+  head("The case"),
+  para("Mr V, **24**, has **painful urinary frequency** and visible blood in the urine for months. Urine cultures negative. He uses **ketamine** several times a week."),
+  flow(("Recognise", "Ketamine uropathy"),
+       ("Diagnose", "U&E (hydronephrosis/AKI), urine culture, ultrasound KUB"),
+       ("Manage", "Stopping ketamine is key; drug service; urology referral"),
+       ("Escalate", "Raised creatinine or hydronephrosis → urgent urology"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Cyclical vomiting relieved by hot showers, daily cannabis?", "**Cannabinoid hyperemesis**: stop cannabis"],
+        ["Confused after festival, drank lots of water, Na 122?", "**MDMA hyponatraemia**: emergency"],
+        ["Leg numbness and unsteady gait, uses balloons?", "**Nitrous oxide B12 myelopathy**: urgent B12"],
+        ["Bodybuilder with Hct 0.56 and small testes?", "**Anabolic steroids**"],
+        ["Opioid overdose not responding to one dose of naloxone?", "Possible **nitazenes**: repeat doses, 999"]], w=[44, 56]),
+  pearl("**Ask about drugs in young people with odd presentations.**")],
+ summary=[
+  row(card("Stimulants", [
+        "Cocaine: chest pain, stroke; **no beta-blockers**",
+        "MDMA: hyperthermia, hyponatraemia",
+        "Mephedrone/crystal meth: chemsex harms",
+        "Serotonin syndrome"]),
+       card("Depressants", [
+        "GHB/GBL: coma, severe withdrawal",
+        "Nitazenes: potent opioid overdose",
+        "Ketamine: bladder",
+        "Alcohol combinations worsen risk"], kind="soft")),
+  row(card("Others", [
+        "Nitrous oxide: **B12** myelopathy",
+        "Cannabis: psychosis, hyperemesis",
+        "Synthetic cannabinoids: seizures, psychosis",
+        "Anabolic steroids: fertility, Hct, CV"]),
+       card("Manage", [
+        "Harm reduction advice",
+        "Drug service referral",
+        "Treat complications",
+        "Naloxone; 999 for emergencies"], kind="soft")),
+  pearl("**Know the signature harm of each drug.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

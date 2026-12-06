@@ -74,3 +74,57 @@ T = topic("gambling-behavioural-addictions", "Gambling and other behavioural add
   "NHS clinics and helplines", "CBT and self-exclusion", "Affected others", "Gaming and online harms"],
  "about 6 minutes. Ask about gambling, ask about suicide.",
  "NICE NG248 Gambling-related harms (2025); WHO ICD-11 gambling disorder and gaming disorder; NHS National Problem Gambling Clinic and NHS gambling services; GamCare and National Gambling Helpline; GAMSTOP; BNF dopamine agonists (impulse control disorders)")
+
+enrich(T,
+ basics=[
+  head("Gambling and behavioural addictions"),
+  para("**Gambling disorder** is a behavioural addiction: persistent gambling causing harm, with loss of control, chasing losses, lying, and continuing despite consequences. Online gambling makes it easily accessible. Harms include **debt**, relationship breakdown, crime, depression and a **markedly raised suicide risk**; families ('**affected others**') also suffer. Screening uses the **Problem Gambling Severity Index (PGSI)**; NICE NG248 (2025) advises asking people at higher risk, including at health checks."),
+  para("Treatment is psychological: **CBT** (group first, individual if unsuitable), via **NHS gambling clinics** (national network; **self-referral** accepted) and support organisations (GamCare, National Gambling Helpline). **Dopamine agonists** (pramipexole, ropinirole, rotigotine; also levodopa, aripiprazole) can cause **impulse control disorders** including gambling: ask and review the drug. **Gaming disorder** and other online harms are recognised too."),
+  table(["Feature", "Detail"], [
+        ["**Screening**", "PGSI; ask at-risk groups"],
+        ["**Harms**", "Debt, relationships, crime, depression, **suicide**"],
+        ["**Treatment**", "**CBT** (NG248); NHS gambling clinics; self-exclusion tools; debt advice"],
+        ["**Drug-induced**", "**Dopamine agonists**, levodopa, aripiprazole"],
+        ["**Affected others**", "Family support, safeguarding of children"]], title="Gambling disorder", w=[24, 76], k=0),
+  table(["Term", "Meaning"], [
+        ["**PGSI**", "Problem Gambling Severity Index"],
+        ["**Chasing losses**", "Gambling more to win back money"],
+        ["**GAMSTOP**", "Online self-exclusion scheme"]], title="Key terms", w=[22, 78], k=0),
+  pearl("**New compulsive behaviour on a dopamine agonist = drug effect until proven otherwise.**")],
+ example=[
+  head("The case"),
+  para("Mr P, **64**, with **Parkinson's disease** on **ropinirole**, has started **online gambling** and spent his savings. His wife is distressed. He feels ashamed and low."),
+  flow(("Recognise", "Impulse control disorder from a dopamine agonist; gambling harm"),
+       ("Assess", "PGSI, mood and **suicide risk**, debts, family impact"),
+       ("Manage", "Review ropinirole with Parkinson's specialist (reduce/switch); NHS gambling clinic; debt advice; GAMSTOP and bank gambling blocks"),
+       ("Support", "Support for his wife (affected others)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["First-line treatment for gambling disorder?", "**CBT** (group first)"],
+        ["Can patients self-refer to NHS gambling clinics?", "**Yes**"],
+        ["Gambler says life isn't worth living?", "Full **suicide risk** assessment"],
+        ["Teenager gaming 12 hours a day, failing school?", "Consider **gaming disorder**; family support"],
+        ["Restless legs on pramipexole, now shopping compulsively?", "**Impulse control disorder**: review drug"]], w=[44, 56]),
+  pearl("**Ask about gambling; ask about suicide; check the drug list.**")],
+ summary=[
+  row(card("Recognise", [
+        "Loss of control, chasing losses, secrecy",
+        "Debt, relationships, crime",
+        "**Suicide risk**",
+        "Dopamine agonist-induced"]),
+       card("Assess", [
+        "**PGSI**",
+        "Mood and suicide",
+        "Finances, family, children",
+        "Drug review"], kind="soft")),
+  row(card("Manage", [
+        "**CBT** (NG248)",
+        "**NHS gambling clinics** (self-referral)",
+        "GAMSTOP, bank blocks, debt advice",
+        "Support for affected others"]),
+       card("Drugs", [
+        "Pramipexole, ropinirole, rotigotine",
+        "Levodopa, aripiprazole",
+        "Review/switch with specialist",
+        "No licensed medicine for gambling"], kind="soft")),
+  pearl("**Gambling harms are hidden: ask.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

@@ -89,3 +89,57 @@ T = topic("alcohol-use", "Alcohol: harmful use, dependence and withdrawal", "AUD
   "Thiamine rules and Wernicke's", "Relapse prevention drugs and cautions", "Physical complications and elastography", "DVLA rules"],
  "about 10 minutes. Note units per day, previous seizures/DTs and other drugs.",
  "NICE CG115 Alcohol-use disorders: diagnosis, assessment and management of harmful drinking and alcohol dependence (2011); NICE CG100 Alcohol-use disorders: diagnosis and management of physical complications (2010, updated 2017); NICE NG50 Cirrhosis in over 16s (2016); NICE TA325 Nalmefene (2014); UK Chief Medical Officers' Low Risk Drinking Guidelines (2016); DVLA Assessing fitness to drive: alcohol")
+
+enrich(T,
+ basics=[
+  head("Alcohol: from risky drinking to dependence"),
+  para("UK low-risk guidance is **no more than 14 units a week**, spread over 3 or more days. Drinking above this is **hazardous**; **harmful** drinking means harm is already happening; **dependence** means craving, tolerance, loss of control, withdrawal and continuing despite harm. Alcohol causes liver disease, cancers (breast, bowel, mouth, throat, liver), hypertension, AF, pancreatitis, neuropathy, falls, depression, and harm to families. **AUDIT-C** is a quick screen; full **AUDIT** (score **20+** suggests possible dependence)."),
+  para("**Brief interventions** reduce drinking in people who aren't dependent. **Dependent drinkers must not stop suddenly**: **withdrawal** (tremor, sweating, anxiety, then **seizures** and **delirium tremens**) can kill. Assisted withdrawal uses **chlordiazepoxide** in a fixed reducing regimen, in the community if low risk, or in hospital if severe dependence, previous seizures/DTs, or significant comorbidity. **Thiamine** prevents **Wernicke's encephalopathy** (confusion, ataxia, ophthalmoplegia/nystagmus: urgent **parenteral Pabrinex**). Relapse prevention: **acamprosate**, **oral naltrexone**, disulfiram, plus psychosocial support."),
+  table(["AUDIT score", "Meaning / action"], [
+        ["**0–7**", "Lower risk: positive feedback"],
+        ["**8–15**", "Increasing risk: brief advice"],
+        ["**16–19**", "Higher risk: extended brief intervention"],
+        ["**20+**", "Possible dependence: specialist assessment, assisted withdrawal"]], title="AUDIT", w=[22, 78], k=0),
+  table(["Term", "Meaning"], [
+        ["**Delirium tremens**", "Severe withdrawal: confusion, hallucinations, autonomic instability (48–72 h)"],
+        ["**Wernicke's encephalopathy**", "Thiamine deficiency: confusion, ataxia, eye signs"],
+        ["**Korsakoff's syndrome**", "Chronic memory loss with confabulation"],
+        ["**Pabrinex**", "IV/IM high-dose B vitamins (thiamine)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Never advise a dependent drinker to stop suddenly.**")],
+ example=[
+  head("The case"),
+  para("Mr B, **52**, drinks **a bottle of vodka a day**, shakes in the mornings and drinks to settle them. He had a **withdrawal seizure** last year. He wants to stop."),
+  flow(("Recognise", "Severe alcohol dependence (AUDIT likely 20+); previous withdrawal seizure"),
+       ("Assess", "LFTs, FBC, U&E; liver fibrosis (elastography); mood and suicide risk; social support"),
+       ("Manage", "Inpatient/specialist-supervised withdrawal (seizure history); don't stop abruptly at home"),
+       ("Prescribe", "Chlordiazepoxide reducing regimen (specialist); thiamine; then acamprosate or naltrexone with support"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Confused, ataxic, nystagmus?", "**Wernicke's**: urgent **parenteral Pabrinex**"],
+        ["AUDIT-C 6, no dependence?", "**Brief intervention**"],
+        ["Hallucinating, sweating, tachycardic 2 days after stopping?", "**Delirium tremens**: emergency"],
+        ["Relapse prevention options?", "**Acamprosate**, **naltrexone**, disulfiram"],
+        ["Driving with alcohol dependence?", "Must **notify DVLA**"]], w=[44, 56]),
+  pearl("**Screen, intervene, withdraw safely, prevent relapse.**")],
+ summary=[
+  row(card("Recognise", [
+        "**14 units/week** low-risk limit",
+        "Dependence: tolerance, withdrawal, craving",
+        "Wernicke's: confusion, ataxia, eye signs",
+        "DTs: 48–72 h after stopping"]),
+       card("Diagnose", [
+        "**AUDIT-C**, AUDIT (**20+** dependence)",
+        "LFT, GGT, MCV, FBC",
+        "Fibrosis assessment (elastography)",
+        "Mood, suicide, safeguarding (children)"], kind="soft")),
+  row(card("Manage", [
+        "Brief intervention for hazardous/harmful",
+        "Community vs inpatient withdrawal",
+        "Inpatient: seizures/DTs history, severe dependence, comorbidity",
+        "DVLA notification"]),
+       card("Prescribe", [
+        "**Chlordiazepoxide** fixed reducing",
+        "**Thiamine**; **Pabrinex** if Wernicke's risk",
+        "Relapse: **acamprosate**, **naltrexone**",
+        "Avoid long benzodiazepine courses"], kind="soft")),
+  pearl("**Withdrawal can kill; thiamine saves brains.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions.")

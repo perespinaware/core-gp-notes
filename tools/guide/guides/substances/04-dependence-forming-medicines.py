@@ -82,3 +82,57 @@ T = topic("dependence-forming-medicines", "Dependence-forming medicines", "Opioi
   "Tapering schedules", "Controlled drug schedules and prescription rules", "Codeine restrictions", "Dangerous combinations"],
  "about 8 minutes. Identify the medicine group and its schedule.",
  "NICE NG215 Medicines associated with dependence or withdrawal symptoms: safe prescribing and withdrawal management for adults (2022); NICE NG193 Chronic pain (primary and secondary) in over 16s (2021); Faculty of Pain Medicine Opioids Aware; MHRA Drug Safety Updates: opioids (2020), gabapentinoids (2019), codeine (2013); Misuse of Drugs Regulations 2001; BNF")
+
+enrich(T,
+ basics=[
+  head("Medicines that cause dependence"),
+  para("Some prescribed medicines cause **dependence** (the body adapts, so stopping causes withdrawal) and sometimes **addiction** (compulsive use, harm). The main groups are **opioids**, **benzodiazepines**, **Z-drugs** (zopiclone, zolpidem) and **gabapentinoids** (gabapentin, pregabalin: **Schedule 3 controlled drugs** since 2019). They're useful short term but often harmful long term: falls, sedation, cognitive impairment, overdose (especially combined with each other or alcohol), and for opioids, little benefit in chronic pain."),
+  para("NICE NG215 and NG193: **don't start opioids for chronic primary pain**; above **120 mg oral morphine equivalent a day**, harms rise without extra benefit. When reducing, **taper gradually** with a shared plan (benzodiazepines can be switched to **diazepam** and reduced slowly). **Codeine** is contraindicated in **under 12s** and in breastfeeding. Controlled drug prescriptions: **no more than 30 days' supply** (good practice), valid for **28 days**."),
+  table(["Medicine", "Key points"], [
+        ["**Opioids**", "Not for chronic primary pain; 120 mg MME threshold; taper slowly; naloxone if high dose"],
+        ["**Benzodiazepines**", "2–4 weeks max for anxiety/insomnia; switch to diazepam and taper"],
+        ["**Z-drugs**", "Short courses; falls in older people"],
+        ["**Gabapentinoids**", "Schedule 3; misuse/diversion; respiratory depression with opioids"],
+        ["**Codeine**", "**Contraindicated under 12**; avoid in breastfeeding (CYP2D6 ultra-metabolisers)"]], title="Dependence-forming medicines", w=[24, 76], k=0),
+  table(["Term", "Meaning"], [
+        ["**Dependence**", "Physical adaptation with withdrawal on stopping"],
+        ["**MME**", "Morphine milligram equivalent"],
+        ["**Schedule 2/3 CDs**", "Controlled drugs with prescription requirements"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Start low, review early, stop slowly.**")],
+ example=[
+  head("The case"),
+  para("Mrs J, **71**, has taken **zopiclone 7.5 mg** nightly and **pregabalin 300 mg** twice daily for 4 years, and **co-codamol 30/500**. She had two falls this year."),
+  flow(("Recognise", "Multiple dependence-forming medicines and falls"),
+       ("Assess", "Indications, benefit, harms, withdrawal history; mood; falls risk"),
+       ("Manage", "Shared decision; slow taper one drug at a time; non-drug help (CBT-I for sleep)"),
+       ("Safety", "Avoid abrupt stops (seizures with pregabalin/benzodiazepines); review regularly"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Fibromyalgia: start morphine?", "**No**: chronic primary pain"],
+        ["Patient on 160 mg MME morphine?", "Harms outweigh benefit: plan a **taper**"],
+        ["Codeine for an 8-year-old's tonsillectomy pain?", "**Contraindicated** under 12"],
+        ["Lorazepam long term: how to stop?", "Switch to **diazepam**, taper gradually"],
+        ["Maximum CD supply?", "**30 days** (good practice); prescription valid **28 days**"]], w=[44, 56]),
+  pearl("**Review every dependence-forming prescription regularly.**")],
+ summary=[
+  row(card("Recognise", [
+        "Opioids, benzos, Z-drugs, gabapentinoids",
+        "Harms: falls, sedation, overdose",
+        "Combinations raise risk",
+        "Misuse and diversion"]),
+       card("Assess", [
+        "Indication and benefit",
+        "MME total",
+        "Mood, sleep, pain",
+        "Withdrawal history"], kind="soft")),
+  row(card("Manage", [
+        "**No opioids for chronic primary pain**",
+        "**120 mg MME**: harms rise",
+        "Taper gradually; one at a time",
+        "Non-drug alternatives"]),
+       card("Prescribing rules", [
+        "Benzos: **2–4 weeks** max",
+        "Codeine: **not under 12**",
+        "CDs: **30 days** supply; valid 28 days",
+        "Gabapentinoids: **Schedule 3**"], kind="soft")),
+  pearl("**Short, reviewed, tapered.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")
