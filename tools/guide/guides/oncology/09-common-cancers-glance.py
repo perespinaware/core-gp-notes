@@ -88,3 +88,54 @@ T = topic("common-cancers-at-a-glance", "Common cancers at a glance: risk factor
   "Ovary and pancreas", "Haematological cancers", "Skin, brain, testis, thyroid, head and neck", "PPV, FDS, prevention"],
  "about 10 minutes. Revise this as a comparison table, row by row.",
  "NICE NG12 Suspected cancer: recognition and referral (updated 2025); Cancer Research UK cancer statistics; NICE NG101 Early and locally advanced breast cancer; NICE NG131 Prostate cancer; NICE NG122 Lung cancer; NICE NG151 Colorectal cancer; NICE NG2 Bladder cancer; NICE NG14 Melanoma; NICE NG35 Myeloma; UK NSC prostate screening recommendation (2026)")
+
+enrich(T,
+ basics=[
+  head("Why a 'glance' page helps"),
+  para("AKT questions often hinge on **one number**: the age or the threshold at which a symptom triggers referral. This topic gathers the common cancers in one place with their **main risk factors**, **NG12 triggers** and one or two key facts. The most common UK cancers are **breast, prostate, lung and bowel**; **lung cancer** is the biggest cancer killer, and **smoking** causes most cases."),
+  para("Patterns help memory: **age thresholds** (30 breast lump, 40 jaundice, 45 visible haematuria/hoarseness, 55 PMB/dyspepsia with weight loss, 60 NVH/weight loss + symptoms), **tests that gate referral** (FIT 10, CA125 35, CXR, PSA by age), and **'any age' red flags** (dysphagia, unexplained testicular lump, child with petechiae)."),
+  table(["Age", "Trigger"], [
+        ["**Any age**", "Dysphagia → OGD; testicular change; abnormal cervix"],
+        ["**30+**", "Unexplained breast lump"],
+        ["**40+**", "Jaundice (pancreas); CXR for lung symptoms in some"],
+        ["**45+**", "Visible haematuria; hoarseness/neck lump"],
+        ["**55+**", "PMB; weight loss + dyspepsia (OGD)"],
+        ["**60+**", "NVH + dysuria; IDA; weight loss + GI symptoms (CT pancreas)"]], title="Age thresholds", w=[16, 84], k=0),
+  pearl("**Learn the ages; most questions turn on them.**")],
+ example=[
+  head("The case"),
+  para("Mr R, **47**, smoker, has had **hoarseness for 4 weeks** without a cold. Also a cough for 3 weeks."),
+  flow(("Recognise", "Persistent hoarseness 45+; cough 3+ weeks in a smoker"),
+       ("Diagnose", "Urgent CXR (lung); examine neck"),
+       ("Manage", "Suspected cancer pathway (laryngeal) for hoarseness 45+"),
+       ("Prevent", "Smoking cessation"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["32-year-old with a breast lump?", "**Suspected cancer pathway** (30+)"],
+        ["44-year-old with visible haematuria?", "Below 45: assess; refer if persists or other features"],
+        ["FIT 12?", "**Colorectal pathway**"],
+        ["Melanoma risk factors?", "Sunburn, fair skin, many moles, family history"],
+        ["Thyroid lump?", "Suspected cancer pathway"]], w=[44, 56]),
+  pearl("**A number and a symptom: that's the referral.**")],
+ summary=[
+  row(card("Big four", [
+        "Breast: lump **30+**",
+        "Prostate: DRE/PSA",
+        "Lung: smoking; CXR",
+        "Bowel: **FIT 10+**"]),
+       card("Urology", [
+        "VH **45+**",
+        "NVH **60+** + dysuria/WCC",
+        "Testicular change any age",
+        "Bladder: smoking, dyes"], kind="soft")),
+  row(card("GI/gynae", [
+        "Dysphagia any age",
+        "Jaundice **40+**",
+        "PMB **55+**",
+        "CA125 **35+** → US"]),
+       card("Others", [
+        "Hoarseness/neck lump **45+**",
+        "Myeloma: CRAB",
+        "Lymphoma: nodes, B symptoms",
+        "Children: petechiae → immediate"], kind="soft")),
+  pearl("**Ages, thresholds, any-age red flags.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

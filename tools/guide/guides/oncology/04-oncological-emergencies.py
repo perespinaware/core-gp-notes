@@ -83,3 +83,54 @@ T = topic("oncological-emergencies", "Oncological emergencies", "Neutropenic sep
   "Hypercalcaemia of malignancy", "Tumour lysis", "Raised ICP and seizures", "Steroid side effects"],
  "about 10 minutes. Treatment recently? Neurology? Calcium? Then decide the speed.",
  "NICE CG151 Neutropenic sepsis: prevention and management in people with cancer (2012); NICE NG234 Spinal metastases and metastatic spinal cord compression (2023); UKONS Oncology/Haematology 24-hour triage tool; NICE CKS Hypercalcaemia; Acute Oncology Service guidance; BNF")
+
+enrich(T,
+ basics=[
+  head("Emergencies caused by cancer or its treatment"),
+  para("People with cancer can deteriorate quickly from complications. **Neutropenic sepsis**: after chemotherapy (usually 7–14 days), neutrophils fall and infection can kill within hours; anyone with a **temperature over 38°C** or **feeling unwell** after chemotherapy needs **immediate referral** to acute oncology, **without waiting for an FBC** and **without oral antibiotics** in primary care. **Metastatic spinal cord compression (MSCC)**: back pain (thoracic, worse lying/coughing, night pain) progressing to weakness, sensory level and sphincter loss; **MRI within 24 hours** if neurological signs."),
+  para("**Superior vena cava obstruction (SVCO)**: facial and arm swelling, distended neck veins, breathlessness (lung cancer, lymphoma). **Hypercalcaemia**: thirst, polyuria, confusion, constipation, vomiting. **Tumour lysis syndrome**: after treatment of fast-growing tumours (high K, phosphate, urate, AKI). **Raised intracranial pressure** from brain metastases: headache, vomiting, seizures. Every chemotherapy patient has a **24-hour acute oncology helpline**."),
+  table(["Emergency", "Recognise", "Action"], [
+        ["**Neutropenic sepsis**", "Fever 38+ or unwell after chemo", "**Immediate** acute oncology/999"],
+        ["**MSCC**", "Back pain + neuro signs", "**MRI within 24 h**; dexamethasone 16 mg (per protocol)"],
+        ["**Suspected spinal mets, no neuro**", "Spinal pain red flags", "**MRI whole spine within 1 week**"],
+        ["**SVCO**", "Facial swelling, neck veins", "Same day; sit up"],
+        ["**Hypercalcaemia**", "Thirst, confusion, vomiting", "**Same-day admission**"],
+        ["**Raised ICP**", "Headache, vomiting, seizures", "Same day; dexamethasone"]], title="Emergencies", w=[22, 34, 44], k=0),
+  pearl("**After chemo, fever or feeling unwell = immediate referral. Don't wait for bloods.**")],
+ example=[
+  head("The case"),
+  para("Mrs P, **54**, had **chemotherapy for breast cancer 9 days ago**. She feels **shivery and unwell**; temperature **37.9**. HR 102."),
+  flow(("Recognise", "Possible neutropenic sepsis (unwell after chemo, even below 38)"),
+       ("Act", "Immediate referral via acute oncology helpline / 999"),
+       ("Avoid", "Don't wait for FBC; don't start oral antibiotics in primary care"),
+       ("Hospital", "IV antibiotics within 1 hour of arrival"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Prostate cancer, new back pain, leg weakness?", "**MSCC**: MRI within 24 h; dexamethasone"],
+        ["Lung cancer, swollen face and arms?", "**SVCO**: same day"],
+        ["Myeloma, confused and thirsty?", "**Hypercalcaemia**: admit"],
+        ["Back pain, known breast cancer, no neuro signs?", "**MRI whole spine within 1 week**; safety-net"],
+        ["Lymphoma started treatment, low urine output?", "**Tumour lysis**: urgent"]], w=[44, 56]),
+  pearl("**Know the helpline; act on fever, back pain and swelling.**")],
+ summary=[
+  row(card("Recognise", [
+        "Neutropenic sepsis: fever/unwell post-chemo",
+        "MSCC: back pain + neuro",
+        "SVCO: facial swelling",
+        "Hypercalcaemia: thirst, confusion"]),
+       card("Act", [
+        "Neutropenic sepsis → **immediate**",
+        "MSCC with neuro → **MRI 24 h**",
+        "Spinal pain without neuro → MRI **1 week**",
+        "Hypercalcaemia → **admit**"], kind="soft")),
+  row(card("Avoid", [
+        "Waiting for FBC",
+        "Oral antibiotics post-chemo fever",
+        "Attributing back pain to OA in cancer",
+        "Delaying dexamethasone in MSCC"]),
+       card("Know", [
+        "**24-hour acute oncology helpline**",
+        "Dexamethasone **16 mg** for MSCC (protocol)",
+        "Tumour lysis after treatment",
+        "Raised ICP: brain mets"], kind="soft")),
+  pearl("**Fast recognition saves lives and limbs.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

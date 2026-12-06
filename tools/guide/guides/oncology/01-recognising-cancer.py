@@ -88,3 +88,58 @@ T = topic("recognising-cancer", "Recognising cancer and referral pathways", "NG1
   "Non-specific symptoms pathway", "Thrombocytosis and unprovoked VTE rules", "Unknown primary work-up", "Safety-netting and referral communication"],
  "about 10 minutes. Note age, smoking and whether the symptom is persistent or repeated.",
  "NICE NG12 Suspected cancer: recognition and referral (2015, updated); NHS England Faster Diagnosis Standard; NHS England Rapid Diagnostic Centres / non-specific symptoms pathways; NICE CG104 Metastatic malignant disease of unknown primary origin in adults (2010); NICE NG158 Venous thromboembolic diseases (2020, updated 2023); NICE DG56 FIT (2023)")
+
+enrich(T,
+ basics=[
+  head("How GPs spot cancer"),
+  para("Cancer is common, but each GP sees only a handful of new cancers a year among thousands of people with similar symptoms. **NICE NG12** helps by setting referral thresholds based on the **positive predictive value (PPV)** of symptoms: referral is recommended when the risk of cancer is about **3% or more**. Some symptoms are 'alarm' features (a breast lump at 30+, visible haematuria at 45+, dysphagia); others are **vague** (fatigue, weight loss, appetite loss) and need tests or the **non-specific symptoms (NSS) / rapid diagnostic centre** pathway."),
+  para("Levels of urgency: **immediate** (same day), **very urgent** (within 48 hours: mainly children), **urgent / suspected cancer pathway** (diagnosis or exclusion within the **28-day Faster Diagnosis Standard**), **direct access tests** (GP-ordered CT, ultrasound, endoscopy, X-ray, FIT) and non-urgent. **Safety-netting** (agreed follow-up, explaining what to do if symptoms persist) and avoiding **diagnostic overshadowing** are as important as referral."),
+  table(["Urgency", "Examples"], [
+        ["**Immediate**", "Child with unexplained petechiae/hepatosplenomegaly; spinal cord compression"],
+        ["**Very urgent (48 h)**", "Bone pain/swelling X-ray in young people; child brain/retinoblastoma concern"],
+        ["**Suspected cancer pathway**", "Breast lump 30+, VH 45+, FIT 10+, PMB 55+"],
+        ["**Direct access test**", "CXR, CT pancreas, OGD, pelvic ultrasound, FIT"],
+        ["**NSS pathway**", "Unexplained weight loss, fatigue, vague abdominal symptoms"]], title="Urgency levels", w=[30, 70], k=0),
+  table(["Term", "Meaning"], [
+        ["**PPV**", "Chance a symptom means cancer"],
+        ["**FDS**", "Faster Diagnosis Standard: diagnosis/exclusion within 28 days"],
+        ["**Safety-netting**", "Planned follow-up and advice if symptoms persist"],
+        ["**Diagnostic overshadowing**", "Attributing new symptoms to known conditions"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Persistent, unexplained, or recurring symptoms deserve a second look.**")],
+ example=[
+  head("The case"),
+  para("Mrs T, **67**, has felt **tired, lost her appetite** and lost **5 kg** in 3 months. No specific symptoms. Bloods normal apart from platelets **480**. FIT 4."),
+  flow(("Recognise", "Non-specific but concerning symptoms; raised platelets"),
+       ("Diagnose", "Bloods (FBC, U&E, LFT, Ca, HbA1c, CRP), urine dip, CXR, FIT (done), CA125 if abdominal symptoms"),
+       ("Manage", "Refer via non-specific symptoms pathway (rapid diagnostic centre)"),
+       ("Safety-net", "Review in 2–4 weeks; re-refer if new symptoms"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Thrombocytosis at 40+ with weight loss?", "Consider lung (CXR), colorectal, gastric, uterine cancers"],
+        ["Cancer of unknown primary suspected?", "Acute oncology/CUP team; don't do extensive screening"],
+        ["Patient with learning disability, new behaviour change and weight loss?", "Avoid **overshadowing**: investigate"],
+        ["FIT 15?", "**Suspected cancer pathway** (colorectal)"],
+        ["Patient declines referral?", "Explore reasons; document; safety-net; offer again"]], w=[44, 56]),
+  pearl("**Vague symptoms still need a pathway.**")],
+ summary=[
+  row(card("Recognise", [
+        "Alarm vs vague symptoms",
+        "PPV **3%** threshold",
+        "Thrombocytosis, anaemia, raised Ca as clues",
+        "Diagnostic overshadowing"]),
+       card("Diagnose", [
+        "Direct access tests (CXR, CT, OGD, US, FIT)",
+        "Bloods for vague symptoms",
+        "FIT **10+** → pathway",
+        "NSS pathway for unexplained symptoms"], kind="soft")),
+  row(card("Manage", [
+        "Immediate / very urgent / suspected cancer / non-urgent",
+        "**28-day Faster Diagnosis Standard**",
+        "Explain the referral honestly",
+        "Safety-net and follow up"]),
+       card("Know", [
+        "Children: very urgent/immediate",
+        "Don't over-investigate CUP",
+        "Record decisions",
+        "Re-refer if symptoms persist"], kind="soft")),
+  pearl("**Think cancer, refer appropriately, follow up.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

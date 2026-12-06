@@ -85,3 +85,54 @@ T = topic("childhood-tya-cancer-sarcoma", "Cancer in children and young people, 
   "Bone pain vs growing pains", "Soft tissue sarcoma rules (children and adults)", "TYA cancers", "Late effects of childhood cancer"],
  "about 10 minutes. Child's age plus persistence of symptoms decide the speed.",
  "NICE NG12 Suspected cancer: recognition and referral (children and young people; sarcoma); HeadSmart: Be Brain Tumour Aware (RCPCH/Brain Tumour Charity); Children's Cancer and Leukaemia Group; NICE CSG7 Improving outcomes in children and young people with cancer (2005); Teenage Cancer Trust")
+
+enrich(T,
+ basics=[
+  head("Cancer in children and young people"),
+  para("Cancer in children is **rare** and presents with **non-specific symptoms** that overlap with common illnesses, so persistence and **parental concern** matter. The commonest childhood cancers are **leukaemia** (pallor, bruising, petechiae, bone pain, hepatosplenomegaly), **brain tumours** (persistent headache, vomiting, unsteadiness, visual or behaviour change: **HeadSmart**), **lymphoma**, **neuroblastoma** (abdominal mass in young children), **Wilms' tumour** (abdominal mass), **retinoblastoma** (white pupil) and **bone and soft tissue sarcomas** (teenagers: persistent bone pain, night pain, swelling)."),
+  para("NICE NG12 sets short timescales for children: **immediate** referral for unexplained **petechiae or hepatosplenomegaly**; **very urgent (48 hours)** referral or tests for others (e.g. **very urgent direct access X-ray** for unexplained bone swelling or pain; abdominal mass → very urgent ultrasound). **Teenagers and young adults (TYA)** have their own services and often present late (sarcoma, testicular cancer, lymphoma, melanoma)."),
+  table(["Cancer", "Clue", "Action"], [
+        ["**Leukaemia**", "Pallor, bruising, petechiae, bone pain", "**Very urgent FBC (48 h)**; petechiae/HSM → immediate"],
+        ["**Brain tumour**", "Persistent headache, vomiting, ataxia, vision", "Very urgent referral (HeadSmart)"],
+        ["**Neuroblastoma/Wilms'**", "Abdominal mass", "Very urgent ultrasound/referral"],
+        ["**Retinoblastoma**", "**White pupil**, squint", "Urgent ophthalmology"],
+        ["**Bone sarcoma**", "Night bone pain, swelling", "**X-ray within 48 h**"],
+        ["**Soft tissue sarcoma**", "Growing lump, over 5 cm, deep", "Urgent ultrasound/referral"]], title="Childhood cancers", w=[22, 40, 38], k=0),
+  pearl("**Listen to parents; persistent symptoms in children need a short timescale.**")],
+ example=[
+  head("The case"),
+  para("Leah, **7**, has had **headaches on waking with vomiting** for 4 weeks, and her teacher says she's become clumsy. Fundoscopy difficult."),
+  flow(("Recognise", "Persistent morning headache, vomiting and ataxia = possible brain tumour"),
+       ("Diagnose", "Neuro exam, growth, vision"),
+       ("Manage", "Very urgent referral (within 48 hours) per NG12/HeadSmart"),
+       ("Support", "Explain sensitively"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Child with petechiae and big spleen?", "**Immediate** referral"],
+        ["Teenager with knee pain waking him at night for 6 weeks?", "**X-ray within 48 h**"],
+        ["White pupil in a photo?", "**Urgent ophthalmology**"],
+        ["Toddler with abdominal mass?", "Very urgent referral/ultrasound (Wilms'/neuroblastoma)"],
+        ["Young man with painless testicular swelling?", "Suspected cancer pathway"]], w=[44, 56]),
+  pearl("**Rare but time-critical.**")],
+ summary=[
+  row(card("Recognise", [
+        "Leukaemia: pallor, bruising, bone pain",
+        "Brain: **HeadSmart** symptoms",
+        "Abdominal mass: Wilms'/neuroblastoma",
+        "Bone: night pain, swelling"]),
+       card("Act (NG12)", [
+        "Petechiae/HSM → **immediate**",
+        "Bone pain/swelling → **X-ray 48 h**",
+        "Most others → **very urgent (48 h)**",
+        "White pupil → urgent ophthalmology"], kind="soft")),
+  row(card("TYA", [
+        "Sarcoma, lymphoma, testicular, melanoma",
+        "Often delayed diagnosis",
+        "TYA services",
+        "Fertility preservation"]),
+       card("Know", [
+        "Parental concern is a red flag",
+        "Re-review persistent symptoms",
+        "Soft tissue lump over 5 cm or growing → refer",
+        "Late effects in survivors"], kind="soft")),
+  pearl("**Persistent symptoms + child = short timescale.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

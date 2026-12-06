@@ -81,3 +81,58 @@ T = topic("cancer-screening-prevention", "Cancer screening and prevention", "Scr
   "Cervical screening details", "Lung and prostate screening", "High-risk surveillance", "Preventable causes and vaccines"],
  "about 10 minutes. Write each programme's age, interval and test in a table first.",
  "UK National Screening Committee; NHS Bowel Cancer Screening Programme and UK NSC blog on FIT threshold (January 2026); NHS Breast Screening Programme; NHS Cervical Screening Programme (interval change July 2025); NHS England Lung Cancer Screening Programme; UK NSC prostate cancer screening recommendation (May 2026); Cancer Research UK preventable cancers data")
+
+enrich(T,
+ basics=[
+  head("How cancer screening works"),
+  para("**Screening** tests apparently healthy people to find cancer (or pre-cancer) early, when treatment works better. A good programme meets the **Wilson–Jungner** principles: an important condition, a detectable early stage, an acceptable test, effective treatment and benefit outweighing harm. Screening has **harms**: **false positives** (anxiety, invasive tests), **false negatives**, and **overdiagnosis** (finding cancers that would never have caused harm). Survival statistics can mislead because of **lead-time bias** (earlier diagnosis lengthens apparent survival) and **length-time bias** (screening finds slower-growing cancers)."),
+  para("NHS cancer screening (England): **bowel** (FIT every 2 years, **50–74**), **breast** (mammography every **3 years**, **50 to 71st birthday**), **cervical** (HPV primary, **25–64**, **every 5 years if HPV negative**), and **targeted lung cancer screening** (low-dose CT for people **55–74 who have ever smoked**, by risk). There is **no national prostate screening**; informed-choice PSA testing applies. **Prevention**: stop smoking, alcohol, weight, activity, sun protection, **HPV vaccine**, hepatitis B vaccine, H. pylori eradication."),
+  table(["Programme", "Who / how often"], [
+        ["**Bowel**", "**50–74**, home **FIT every 2 years**"],
+        ["**Breast**", "**50 to 71st birthday**, every **3 years**"],
+        ["**Cervical**", "**25–64**, every **5 years** if HPV negative"],
+        ["**Lung**", "**55–74, ever smoked**: risk-based LDCT"],
+        ["**Prostate**", "No population programme; informed choice"]], title="NHS screening", w=[20, 80], k=0),
+  table(["Term", "Meaning"], [
+        ["**Overdiagnosis**", "Detecting cancers that wouldn't cause harm"],
+        ["**Lead-time bias**", "Earlier detection without longer life"],
+        ["**Length-time bias**", "Screening finds slow-growing tumours"],
+        ["**Sensitivity / specificity**", "True positive rate / true negative rate"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**Screening is for people without symptoms; symptoms need diagnosis.**")],
+ example=[
+  head("The case"),
+  para("Mr B, **62**, ex-smoker (30 pack-years), asks whether he should do the **bowel kit** and if there's a 'lung scan'. He also asks for a PSA 'to be safe'."),
+  flow(("Recognise", "Eligible for bowel and targeted lung screening; PSA is informed choice"),
+       ("Explain", "Benefits and harms of each test"),
+       ("Act", "Encourage FIT kit; lung health check eligibility; PSA counselling (PCRMP) then test if he chooses"),
+       ("Prevent", "Smoking already stopped; alcohol, weight, activity"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["What is overdiagnosis?", "Finding cancers that wouldn't have harmed"],
+        ["Breast screening at 73?", "Can **self-refer**"],
+        ["Has rectal bleeding but did FIT last year?", "**Symptomatic**: assess, don't rely on screening"],
+        ["HPV vaccine for GBMSM?", "Offered up to **45**"],
+        ["Why might screening survival look better?", "**Lead-time** and **length-time** bias"]], w=[44, 56]),
+  pearl("**Know the ages and intervals, and the harms.**")],
+ summary=[
+  row(card("Programmes", [
+        "Bowel: **50–74**, FIT **2-yearly**",
+        "Breast: **50–71**, **3-yearly**",
+        "Cervical: **25–64**, **5-yearly** (HPV−)",
+        "Lung: **55–74 ever smoked**"]),
+       card("Principles", [
+        "Wilson–Jungner",
+        "False positives/negatives",
+        "**Overdiagnosis**",
+        "Lead-time and length-time bias"], kind="soft")),
+  row(card("Prevention", [
+        "Smoking, alcohol, weight, activity",
+        "Sun protection",
+        "**HPV**, hepatitis B vaccines",
+        "H. pylori eradication"]),
+       card("Know", [
+        "No prostate screening programme",
+        "Self-referral breast screening over 71",
+        "Symptoms → diagnose, not screen",
+        "Informed choice"], kind="soft")),
+  pearl("**Screen the well, investigate the unwell.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

@@ -81,3 +81,53 @@ T = topic("cancer-treatment-effects", "Cancer treatment side effects", "Chemothe
   "Tamoxifen, aromatase inhibitor and ADT effects", "Targeted therapy effects", "Vaccines during treatment", "Fertility, VTE and interactions"],
  "about 10 minutes. Ask: which treatment, when, and has acute oncology been contacted?",
  "UKONS Oncology/Haematology 24-hour triage tool (2023); ESMO guideline on management of toxicities from immunotherapy; MHRA Drug Safety Updates; UKHSA Green Book chapter 7; NICE CG156 Fertility problems (cryopreservation); BNF")
+
+enrich(T,
+ basics=[
+  head("Side effects of cancer treatment"),
+  para("Cancer treatments damage fast-dividing cells and the immune system. **Chemotherapy** causes neutropenia (infection risk), anaemia, thrombocytopenia, nausea, mucositis, hair loss, fatigue, neuropathy (platinum, taxanes), cardiomyopathy (**anthracyclines**, cumulative) and **VTE**. **Immunotherapy** (checkpoint inhibitors) causes **immune-related** effects that can occur **months later**: **colitis**, **pneumonitis**, **hepatitis**, **endocrinopathies** (thyroiditis, hypophysitis, adrenal insufficiency, type 1 diabetes), rashes. **Diarrhoea on immunotherapy isn't simple gastroenteritis**: contact acute oncology."),
+  para("**Radiotherapy** causes local effects (skin reactions, mucositis, proctitis, cystitis) and late effects (fibrosis, secondary cancers). **Hormone therapies** (tamoxifen, aromatase inhibitors, androgen deprivation) cause menopausal symptoms, bone loss, VTE and metabolic effects. **Vaccines**: inactivated vaccines (flu, COVID, pneumococcal) are fine; **avoid live vaccines**. **Fertility preservation** should be discussed before treatment."),
+  table(["Treatment", "Key effects"], [
+        ["**Chemotherapy**", "Neutropenia, nausea, mucositis, neuropathy, VTE; anthracycline cardiomyopathy"],
+        ["**Immunotherapy**", "**Colitis, pneumonitis, hepatitis, endocrinopathies**"],
+        ["**Radiotherapy**", "Skin, mucositis, proctitis, cystitis; late fibrosis"],
+        ["**Hormone therapy**", "Flushes, bone loss, VTE (tamoxifen), metabolic (ADT)"],
+        ["**Targeted therapy**", "Rash, diarrhoea, hypertension, cardiotoxicity (trastuzumab)"]], title="Treatment effects", w=[24, 76], k=0),
+  pearl("**On immunotherapy, new symptoms are immune effects until proven otherwise.**")],
+ example=[
+  head("The case"),
+  para("Mr I, **63**, on **pembrolizumab** for melanoma, has **6 loose stools a day** for 3 days and abdominal cramps."),
+  flow(("Recognise", "Possible immune-related colitis"),
+       ("Act", "Contact acute oncology helpline the same day"),
+       ("Avoid", "Don't treat as simple gastroenteritis or just give loperamide"),
+       ("Hospital", "Steroids often needed; stool tests"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["On immunotherapy, tired, low Na, low BP?", "**Adrenal insufficiency/hypophysitis**: urgent"],
+        ["Breathless and dry cough on immunotherapy?", "**Pneumonitis**: urgent"],
+        ["Flu vaccine during chemotherapy?", "**Yes** (inactivated)"],
+        ["Shingles vaccine (live Zostavax) during chemo?", "**Avoid live**; Shingrix is non-live"],
+        ["Young man starting chemo?", "Discuss **sperm banking**"]], w=[44, 56]),
+  pearl("**Know the treatment; ring the helpline.**")],
+ summary=[
+  row(card("Chemo", [
+        "Neutropenia, nausea, mucositis",
+        "Neuropathy (platinum, taxanes)",
+        "Anthracycline cardiomyopathy",
+        "VTE"]),
+       card("Immunotherapy", [
+        "**Colitis**, **pneumonitis**, **hepatitis**",
+        "Thyroid, pituitary, adrenal, T1DM",
+        "Can occur months later",
+        "Acute oncology same day"], kind="soft")),
+  row(card("Radio/hormone", [
+        "Skin, proctitis, cystitis",
+        "Late fibrosis, second cancers",
+        "Tamoxifen: VTE, endometrium",
+        "AI/ADT: bone loss"]),
+       card("Vaccines and fertility", [
+        "Inactivated vaccines **fine**",
+        "**Avoid live vaccines**",
+        "Fertility preservation before treatment",
+        "Contraception during treatment"], kind="soft")),
+  pearl("**Side effects can be emergencies.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

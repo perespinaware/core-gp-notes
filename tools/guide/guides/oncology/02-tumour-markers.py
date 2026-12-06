@@ -87,3 +87,54 @@ T = topic("tumour-markers", "Tumour markers", "PSA, CA125, CEA, CA19-9, AFP, hCG
   "Germ cell markers", "HCC surveillance", "Monitoring vs diagnosis", "Why not to screen with markers"],
  "about 10 minutes. Make a two-column marker table from memory first.",
  "NICE NG12 Suspected cancer: recognition and referral; NICE CG122 Ovarian cancer: recognition and initial management (2011); UKHSA Prostate Cancer Risk Management Programme; NICE CKS Cirrhosis; Association for Clinical Biochemistry and Laboratory Medicine tumour marker guidance; NICE NG35 Myeloma")
+
+enrich(T,
+ basics=[
+  head("What tumour markers can and can't do"),
+  para("**Tumour markers** are substances made by cancers (or the body in response) measurable in blood. Most are **not specific**: they rise in benign conditions too, and many cancers don't raise them. So they are mostly used for **monitoring** known cancer and only in a few **specific diagnostic pathways** in primary care, never as general 'cancer screens'."),
+  para("Primary care uses: **PSA** (prostate, after counselling), **CA125** (ovarian symptoms: **35 IU/mL or more → pelvic and abdominal ultrasound**), **AFP** (with 6-monthly ultrasound for **HCC surveillance** in cirrhosis), and **hCG/AFP/LDH** for suspected testicular germ cell tumours (secondary care usually). **CEA** and **CA19-9** are for monitoring colorectal and pancreatic cancers, not diagnosis. **Paraproteins** (electrophoresis, free light chains) for myeloma."),
+  table(["Marker", "Cancer", "False positives"], [
+        ["**PSA**", "Prostate", "BPE, prostatitis, UTI, ejaculation, exercise, catheter"],
+        ["**CA125**", "Ovarian", "Endometriosis, fibroids, PID, pregnancy, liver disease, ascites"],
+        ["**CEA**", "Colorectal (monitoring)", "Smoking, IBD, liver disease"],
+        ["**CA19-9**", "Pancreatic/biliary (monitoring)", "Cholestasis, pancreatitis"],
+        ["**AFP**", "HCC, germ cell", "Pregnancy, liver regeneration"],
+        ["**hCG**", "Germ cell, choriocarcinoma", "Pregnancy"]], title="Markers", w=[16, 34, 50], k=0),
+  pearl("**Markers monitor; few diagnose. CA125 35+ → ultrasound.**")],
+ example=[
+  head("The case"),
+  para("Mrs A, **58**, has had **bloating** for 6 weeks and feels full quickly. CA125 **82**."),
+  flow(("Recognise", "Persistent ovarian-type symptoms over 50 with raised CA125"),
+       ("Diagnose", "Urgent pelvic and abdominal ultrasound"),
+       ("Manage", "Ultrasound suggests cancer → suspected cancer pathway"),
+       ("Note", "Ascites or mass → refer immediately without waiting"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Patient asks for a 'cancer blood test'?", "Explain markers aren't screening tests"],
+        ["CEA raised in a smoker with no symptoms?", "**Not diagnostic**; don't chase"],
+        ["Cirrhosis surveillance?", "**6-monthly ultrasound ± AFP**"],
+        ["PSA after vigorous cycling and ejaculation yesterday?", "Repeat after **48 hours** of abstinence"],
+        ["Young man with testicular lump: markers?", "**AFP, hCG, LDH** (but refer on the lump)"]], w=[44, 56]),
+  pearl("**Order a marker only when you know what you'll do with the result.**")],
+ summary=[
+  row(card("Uses", [
+        "PSA: prostate (counselled)",
+        "**CA125 35+ → ultrasound**",
+        "AFP + US: HCC surveillance",
+        "AFP/hCG/LDH: testicular"]),
+       card("Limits", [
+        "Not population screening",
+        "False positives common",
+        "Normal doesn't exclude",
+        "CEA/CA19-9 for monitoring"], kind="soft")),
+  row(card("Pitfalls", [
+        "PSA: UTI, ejaculation, exercise",
+        "CA125: endometriosis, pregnancy",
+        "CEA: smoking",
+        "Finasteride halves PSA"]),
+       card("Know", [
+        "Paraproteins for myeloma",
+        "Monitoring trends matter",
+        "Refer on symptoms, not markers",
+        "Explain uncertainty"], kind="soft")),
+  pearl("**Markers support decisions; they don't make them.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

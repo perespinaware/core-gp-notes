@@ -79,3 +79,53 @@ T = topic("upper-gi-hepatobiliary-cancer", "Oesophageal, gastric, pancreatic, li
   "Barrett's surveillance", "HCC surveillance", "Painless jaundice approach", "Supportive care in pancreatic cancer"],
  "about 10 minutes. Age plus weight loss plus GI symptom: decide endoscopy, CT or ultrasound.",
  "NICE NG12 Suspected cancer: recognition and referral; NICE NG83 Oesophago-gastric cancer (2018); NICE NG85 Pancreatic cancer in adults (2018); BSG guidelines on Barrett's oesophagus; NICE CG184 GORD and dyspepsia in adults (2014, updated 2019); NICE NG50 Cirrhosis in over 16s (2016)")
+
+enrich(T,
+ basics=[
+  head("Upper GI and hepatobiliary cancers"),
+  para("**Oesophageal cancer** (adenocarcinoma linked to reflux, **Barrett's**, obesity; squamous linked to smoking and alcohol) presents with **dysphagia** and weight loss. **Gastric cancer** (H. pylori, smoking, family history) presents with dyspepsia, weight loss, anaemia, early satiety. **Pancreatic cancer** often presents late with **painless obstructive jaundice**, weight loss, back pain or **new diabetes**. **Hepatocellular carcinoma** arises in **cirrhosis** (alcohol, hepatitis B/C, MASLD), hence **6-monthly ultrasound ± AFP** surveillance. **Cholangiocarcinoma** is linked to PSC."),
+  para("NICE NG12: **dysphagia** at any age, or **55+ with weight loss** plus upper abdominal pain, reflux or dyspepsia → **urgent direct access upper GI endoscopy (within 2 weeks)**. **40+ with jaundice** → suspected cancer pathway for pancreatic cancer. **60+ with weight loss** plus GI symptoms or **new-onset diabetes** → **urgent direct access CT**."),
+  table(["Trigger", "Action"], [
+        ["**Dysphagia**, any age", "Urgent direct access OGD"],
+        ["**55+ weight loss** + upper abdominal pain/reflux/dyspepsia", "Urgent direct access OGD"],
+        ["**40+ jaundice**", "Suspected cancer pathway (pancreas)"],
+        ["**60+ weight loss** + diarrhoea, back/abdominal pain, nausea, vomiting, constipation or **new diabetes**", "**Urgent direct access CT**"],
+        ["**Cirrhosis**", "**6-monthly ultrasound ± AFP**"]], title="NG12 triggers", w=[56, 44], k=0),
+  pearl("**Painless jaundice in an older person = pancreatic cancer until proven otherwise.**")],
+ example=[
+  head("The case"),
+  para("Mr G, **71**, has **yellow skin**, dark urine and pale stools for 10 days, with itch and 4 kg weight loss. No pain."),
+  flow(("Recognise", "Painless obstructive jaundice with weight loss, 40+"),
+       ("Diagnose", "LFTs (cholestatic), FBC, U&E"),
+       ("Manage", "Suspected cancer pathway (pancreatic/HPB); same day if cholangitis features (fever, rigors)"),
+       ("Support", "Itch relief; explain"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Food sticking for 3 weeks at 45?", "**Urgent OGD**"],
+        ["Barrett's oesophagus?", "**Endoscopic surveillance**; PPI"],
+        ["New diabetes and weight loss at 66?", "**Urgent direct access CT**"],
+        ["Hepatitis B carrier with cirrhosis?", "**6-monthly ultrasound ± AFP**"],
+        ["Dyspepsia at 58 with weight loss?", "**Urgent OGD**"]], w=[44, 56]),
+  pearl("**Dysphagia, jaundice, new diabetes with weight loss: three upper GI red flags.**")],
+ summary=[
+  row(card("Recognise", [
+        "Oesophagus: dysphagia",
+        "Stomach: dyspepsia, anaemia, satiety",
+        "Pancreas: **painless jaundice**, new diabetes",
+        "Liver: cirrhosis; PSC → cholangiocarcinoma"]),
+       card("Refer (NG12)", [
+        "Dysphagia → **OGD**",
+        "**55+ weight loss** + dyspepsia → OGD",
+        "**40+ jaundice** → pathway",
+        "**60+ weight loss** + symptoms/new DM → CT"], kind="soft")),
+  row(card("Surveillance", [
+        "Barrett's: endoscopy",
+        "Cirrhosis: **6-monthly US ± AFP**",
+        "PSC: specialist",
+        "H. pylori eradication"]),
+       card("Prevention", [
+        "Smoking, alcohol",
+        "Weight; reflux treatment",
+        "Hepatitis B vaccination",
+        "Treat hepatitis C"], kind="soft")),
+  pearl("**Know the ages and the triggers.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

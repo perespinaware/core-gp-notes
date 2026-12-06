@@ -86,3 +86,4 @@ URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Round 4 Eyes: all 8 topics enriched (SCCG already covered). 75 pages. ENT toc updated.
 - [x] Round 4 Sexual health: all 8 topics enriched (SCCG covered). 75 pages.
 - [x] Round 4 Substances: all 7 topics enriched (SCCG covered). 66 pages.
+- [x] Round 4 Oncology: all 9 topics enriched. 86 pages.

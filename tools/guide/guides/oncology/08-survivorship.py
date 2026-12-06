@@ -83,3 +83,54 @@ T = topic("cancer-survivorship-support", "Living with and beyond cancer", "Cance
   "Cancer care review content", "Work and the Equality Act", "Financial support", "Moving to palliative care"],
  "about 8 minutes. Think whole person: body, mind, money, work, family.",
  "NHS England Personalised care and improving quality of life outcomes for people with cancer; Macmillan Cancer Support: Recovery Package, cancer care review guidance; NHS England QOF guidance 2026/27; Equality Act 2010; DWP SR1 form guidance; NICE CG140 and NG31 (palliative care); see Core End of Life guide")
+
+enrich(T,
+ basics=[
+  head("Living with and beyond cancer"),
+  para("More people than ever live with or after cancer. Many have long-term effects: **fatigue** (the most common; **graded physical activity** helps most), pain, neuropathy, lymphoedema, bowel and bladder changes, sexual and fertility problems, heart and bone effects from treatment, anxiety, depression and **fear of recurrence**. Practical issues include **work** (cancer counts as a **disability from diagnosis** under the **Equality Act 2010**), finances (benefits, free prescriptions for cancer patients), and support for **carers**."),
+  para("The practice offers a **cancer care review** within **12 months of diagnosis** (QOF), covering symptoms, support, information, and the **treatment summary** from the hospital. GPs keep a **low threshold to re-refer** for possible recurrence or new problems (don't attribute everything to 'treatment effects'), and help with **transition to palliative care** when needed (advance care planning, Gold Standards Framework)."),
+  table(["Issue", "Support"], [
+        ["**Fatigue**", "Exclude anaemia/thyroid/depression; **graded activity**"],
+        ["**Fear of recurrence**", "Information, psychological support"],
+        ["**Work**", "Equality Act: reasonable adjustments; fit notes"],
+        ["**Finances**", "Macmillan benefits advice; **free prescriptions**"],
+        ["**Late effects**", "Cardiac, bone, second cancers, fertility"],
+        ["**Cachexia**", "Weight and muscle loss: dietitian, palliative input"]], title="Survivorship issues", w=[24, 76], k=0),
+  pearl("**Cancer care review within 12 months; low threshold to re-refer.**")],
+ example=[
+  head("The case"),
+  para("Mrs K, **49**, finished treatment for bowel cancer 8 months ago. She's **exhausted**, anxious about every ache, and worried about returning to work."),
+  flow(("Recognise", "Survivorship: fatigue, fear of recurrence, work concerns"),
+       ("Assess", "FBC, TFT, mood; review treatment summary; red flags for recurrence"),
+       ("Manage", "Cancer care review; graded physical activity; psychological support; phased return with adjustments"),
+       ("Support", "Macmillan, benefits advice, carers"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Best intervention for cancer-related fatigue?", "**Graded physical activity**"],
+        ["Is she protected at work?", "**Yes**: disability from diagnosis (Equality Act)"],
+        ["New persistent abdominal pain and weight loss?", "**Re-refer** (possible recurrence)"],
+        ["When is the cancer care review due?", "Within **12 months** of diagnosis"],
+        ["Prescription charges?", "**Free** (exemption certificate)"]], w=[44, 56]),
+  pearl("**Survivorship is a long-term condition.**")],
+ summary=[
+  row(card("Recognise", [
+        "Fatigue, pain, neuropathy, lymphoedema",
+        "Fear of recurrence, depression",
+        "Work and money worries",
+        "Late effects of treatment"]),
+       card("Review", [
+        "**Cancer care review within 12 months**",
+        "Treatment summary",
+        "Red flags for recurrence",
+        "Carer needs"], kind="soft")),
+  row(card("Manage", [
+        "**Graded activity** for fatigue",
+        "Psychological support",
+        "Equality Act adjustments",
+        "Low threshold to re-refer"]),
+       card("Support", [
+        "Macmillan; benefits",
+        "Free prescriptions",
+        "Palliative transition when needed",
+        "Advance care planning"], kind="soft")),
+  pearl("**Support the person, watch for recurrence.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")
