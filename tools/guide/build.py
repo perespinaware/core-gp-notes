@@ -26,7 +26,7 @@ def topic_html(no, T):
            f'<div class="tcard"><span class="mark">TOPIC-{no:02d}-START</span><div class="no">{no:02d}</div><h1>{ink(T.title)}</h1><div class="src">{ink(T.sources)}</div></div>'
            f'<div class="angle"><span class="k">The AKT angle:</span> {ink(T.angle)}</div>']
     for s in T.steps:
-        out.append(f'<div class="k{s.n}"><div class="sh"><span class="bd">STEP {s.n}</span><h2>{ink(s.t)}</h2><span class="rt">{ink(s.sub)}</span></div>'
+        out.append(f'<div class="k{s.n}"><div class="sh"><span class="bd">{s.badge}</span><h2>{ink(s.t)}</h2><span class="rt">{ink(s.sub)}</span></div>'
                    + "".join(b.pdf(s.n) for b in s.blocks) + "</div>")
     qs = "".join(f'<div class="q"><div class="qn">Q{i+1}</div><div class="stem">{ink(q.stem)}</div><div class="opts">'
                  + "".join(f'<div><i>{"ABCDE"[j]}</i>{ink(o)}</div>' for j, o in enumerate(q.opts)) + "</div></div>" for i, q in enumerate(T.qs))
@@ -70,7 +70,7 @@ def build_pdfs(g, out):
 
 # ---------------------------------------------------------------- lessons
 def lesson_info(no, T):
-    steps = [{"n": s.n, "t": s.t, "sub": s.sub, "html": [b.les(s.n) for b in s.blocks]} for s in T.steps]
+    steps = [{"n": s.n, "badge": s.badge, "t": s.t, "sub": s.sub, "html": [b.les(s.n) for b in s.blocks]} for s in T.steps]
     themes = [{"t": plain(t), "d": plain(gap), "q": list(q), "go": plain(go)} for t, q, go, gap in T.themes]
     qs = [[plain(q.stem), [plain(o) for o in q.opts], q.ans, plain((q.lead or q.opts[q.ans]) + ". " + q.why)] for q in T.qs]
     return {"steps": steps, "themes": themes, "qs": qs, "bands": [[a, b, l, plain(t), d] for a, b, l, t, d in T.bands],

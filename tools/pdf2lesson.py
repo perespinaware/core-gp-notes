@@ -603,7 +603,7 @@ def build(info, cat, catname, lesson_name, lesson_file, walk_file, guide_name):
         n = s["n"]; hs = [str(i + 1) for i, r in enumerate(radar) if n in r["steps"]]
         qn = sorted({q for r in radar if n in r["steps"] for q in r["q"]})
         hsattr = f' data-hs="{",".join(hs)}" data-q="{",".join(map(str, qn))}"' if hs else ""
-        head = f'<div class="sh" id="st{n}"{hsattr}><span class="badge">STEP {n}</span><span class="t">{E(s["t"])}</span><span class="r">{E(s["sub"])}</span></div>' if n else ""
+        head = f'<div class="sh" id="st{n}"{hsattr}><span class="badge">{E(s.get("badge") or "STEP " + str(n))}</span><span class="t">{E(s["t"])}</span><span class="r">{E(s["sub"])}</span></div>' if (n or s.get("badge")) else ""
         if T.get("styleA") and n: head = f'<h2 class="sh" id="st{n}"{hsattr}>{E(s.get("barA") or (str(n) + ". " + s["t"].upper()))}</h2>'
         # case first: a question that tests this step
         cq = next((q for r in radar if n in r["steps"] for q in r["q"]), None)
@@ -613,7 +613,7 @@ def build(info, cat, catname, lesson_name, lesson_file, walk_file, guide_name):
             think = f'<div class="think" data-case="{html.escape(stem)}" data-q="How would you answer this? Open the step and check."></div>'
         elif n and s["sub"]:
             think = f'<div class="think" data-q="{html.escape(s["sub"].rstrip("?") + "?" if s["sub"].endswith("?") else "Before you read: " + s["sub"].lower() + ". What do you already know?")}"></div>'
-        label = f'{n} {s["t"]}' if n else "Intro"
+        label = f'{n} {s["t"]}' if 1 <= n <= 4 else (s["t"] if s.get("badge") else "Intro")
         sec.append(f'<section class="step" data-t="{E(label)}">{head}{think}<div class="body">{"".join(s["html"])}</div></section>')
     nq = len(T["qs"])
     sec.append(f'''<section class="step" data-t="5 Questions"><div class="sh" id="st5"><span class="badge">STEP 5</span><span class="t">AKT Questions</span><span class="r">Choose the single best answer</span></div>

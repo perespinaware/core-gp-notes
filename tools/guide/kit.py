@@ -8,9 +8,12 @@ Each block renders twice: as guide HTML (WeasyPrint → PDF, Cardiology layout) 
 Inline shorthand in any text: **bold**, ==red key phrase==, ->  becomes →, >= <= become ≥ ≤."""
 import re, html
 
-COL = {1: "#2f66d0", 2: "#0b8577", 3: "#b86e00", 4: "#7b46c7", 5: "#b3263a", 0: "#16212a"}
+COL = {1: "#2f66d0", 2: "#0b8577", 3: "#b86e00", 4: "#7b46c7", 5: "#b3263a", 0: "#16212a", 6: "#0e7490", 7: "#4a5568"}
 DSTEP = {1: ("Recognise", "How does it present?"), 2: ("Diagnose", "Criteria and investigations"),
-         3: ("Manage", "Next best step"), 4: ("Prescribe / Refer", "Treatment, dose, monitoring, referral")}
+         3: ("Manage", "Next best step"), 4: ("Prescribe / Refer", "Treatment, dose, monitoring, referral"),
+         0: ("The basics", "What it is, and why it happens"), 6: ("Worked example", "One exam case, step by step"),
+         7: ("One-page summary", "What to remember")}
+BADGE = {0: "START HERE", 6: "WORKED EXAMPLE", 7: "SUMMARY"}
 
 def ink(s):
     s = html.escape(str(s), quote=False)
@@ -141,9 +144,10 @@ class para(Block):
     def text(self): return plain(self.t)
 
 class step:
-    def __init__(self, n, *blocks, t=None, sub=None):
+    def __init__(self, n, *blocks, t=None, sub=None, badge=None):
         self.n, self.blocks = n, blocks
         self.t = t or DSTEP[n][0]; self.sub = sub or DSTEP[n][1]
+        self.badge = badge or BADGE.get(n) or f"STEP {n}"
 
 class Q:
     def __init__(self, stem, opts, ans, why, lead=None):

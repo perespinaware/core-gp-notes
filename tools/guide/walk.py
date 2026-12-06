@@ -7,7 +7,8 @@ sys.path.insert(0, os.path.join(ROOT, "tools")); sys.path.insert(0, HERE)
 import kit
 from kit import plain
 
-TAG = {1: "STEP 1 · ", 2: "STEP 2 · ", 3: "STEP 3 · ", 4: "STEP 4 · "}
+TAG = {1: "STEP 1 · ", 2: "STEP 2 · ", 3: "STEP 3 · ", 4: "STEP 4 · ", 0: "START HERE · ", 6: "WORKED EXAMPLE · ", 7: "SUMMARY · "}
+CHMAP = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 6: 4, 7: 6}
 CH = 'const CH=["Intro","1 {0}","2 {1}","3 {2}","4 {3}","5 Quiz","Recap"];'
 COL = ["", "teal", "", "red"]
 
@@ -23,7 +24,11 @@ def html_item(s, n=170):
 def cards_from(blocks):
     """Flatten a step's blocks into (title, [items], hot) cards plus pearls and traps."""
     out, pearls, traps = [], [], []
+    lasth = None
     for b in blocks:
+        if isinstance(b, kit.head): lasth = b.t; continue
+        if isinstance(b, kit.para):
+            out.append((short(lasth or "Key idea", 70), [html_item(b.t, 260)], "==" in b.t)); continue
         if isinstance(b, kit.table):
             for r in b.rows:
                 cells = [c for c in r if plain(c)]
@@ -47,19 +52,20 @@ def say_card(t, items):
     return f"{t}. " + " ".join(plain(x).rstrip(".") + "." for x in items)
 
 def spec_for(T, num, g):
-    stitles = [s.t for s in T.steps]
+    stitles = [s.t for s in sorted([s for s in T.steps if 1 <= s.n <= 4], key=lambda s: s.n)]
     hl = re.findall(r"==(.+?)==", T.angle)
     intro_items = [kit.lk("**" + plain(h) + "**") for h in hl[:5]] or [kit.lk(T.meta)]
     scenes = [dict(kind="intro", h="What the AKT tests", items=intro_items,
                    say=[f"Topic {num}: {plain(T.title)}."] + [plain(h).rstrip(".") + "." for h in hl[:5]])]
     all_traps, all_pearls = [], []
     for s in T.steps:
+        if s.n == 7: continue  # the summary is covered by the recap
         cards, pearls, traps = cards_from(s.blocks)
         all_traps += traps; all_pearls += pearls
         chunks = [cards[i:i + 4] for i in range(0, len(cards), 4)][:3]
         for k, ch in enumerate(chunks):
             cs = [(t, it, "red" if hot else COL[(j + k) % 4]) for j, (t, it, hot) in enumerate(ch)]
-            sc = dict(kind="cards", ch=s.n, tag=TAG[s.n] + s.t.upper(), h=s.t + ("" if k == 0 else " (continued)"),
+            sc = dict(kind="cards", ch=CHMAP.get(s.n, 4), tag=TAG[s.n] + s.t.upper(), h=s.t + ("" if k == 0 else " (continued)"),
                       grid="g2", cards=cs, say=[say_card(t, it) for t, it, _ in cs])
             if k == len(chunks) - 1 and pearls:
                 sc["pearl"] = kit.lk(pearls[0]); sc["say"].append(plain(pearls[0]))
