@@ -90,3 +90,56 @@ T = topic("osteoarthritis", "Osteoarthritis", "Clinical diagnosis, exercise, top
   "First-line drug for knee OA", "Oral NSAID precautions", "Intra-articular steroid use", "Joint replacement referral criteria"],
  "about 10 minutes. Check the stiffness duration in each stem.",
  "NICE NG226 Osteoarthritis in over 16s: diagnosis and management (2022); NICE CKS Osteoarthritis; NICE NG157 Joint replacement (primary): hip, knee and shoulder (2020)")
+
+enrich(T,
+ basics=[
+  head("What osteoarthritis is"),
+  para("**Osteoarthritis (OA)** is the most common joint condition. It isn't simply 'wear and tear' but an active process involving the whole joint: cartilage thinning, bone remodelling (osteophytes), synovial inflammation and weakened muscles. It mainly affects the **knees, hips, hands** (distal and proximal interphalangeal joints, base of thumb) and spine. Risk rises with **age**, **obesity**, previous **joint injury**, occupation, family history and female sex."),
+  para("NICE NG226 (2022) says diagnose OA **clinically, without imaging**, if someone is **45 or over** with **activity-related joint pain** and **no morning stiffness or stiffness lasting 30 minutes or less**. The core treatment is **therapeutic exercise** and **weight loss**, with **topical NSAIDs** for knee OA. NICE advises **not** routinely offering paracetamol or weak opioids. Referral for **joint replacement** depends on symptoms and function, not on scores, age, BMI or smoking."),
+  table(["OA", "Inflammatory arthritis"], [
+        ["Pain worse with use, better with rest", "Pain and stiffness worse after rest"],
+        ["Morning stiffness **30 min or less**", "Morning stiffness **over 30–60 min**"],
+        ["Bony swelling (Heberden's DIP, Bouchard's PIP nodes)", "Soft, boggy synovial swelling (MCPs, wrists)"],
+        ["Older, 45+", "Any age; systemic features"]], title="OA vs inflammatory arthritis", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Heberden's / Bouchard's nodes**", "Bony swellings at DIP / PIP joints"],
+        ["**Osteophyte**", "Bony spur at joint margin"],
+        ["**Therapeutic exercise**", "Strengthening and aerobic exercise tailored to the person"],
+        ["**Intra-articular steroid**", "Short-term relief only"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Exercise is treatment, not just advice**: it reduces pain as much as many drugs.")],
+ example=[
+  head("The case"),
+  para("Mrs A, **66**, BMI **31**, has right **knee pain** walking downstairs for a year. Stiffness for 10 minutes in the morning. Crepitus and bony enlargement on exam. She asks for an X-ray and 'strong painkillers'."),
+  flow(("Recognise", "45+, activity-related pain, short morning stiffness = OA"),
+       ("Diagnose", "Clinical diagnosis; no X-ray needed"),
+       ("Manage", "Therapeutic exercise (physio/ESCAPE-pain), weight loss, footwear, walking aids"),
+       ("Prescribe", "Topical NSAID first; oral NSAID + PPI short term if needed; avoid routine paracetamol/weak opioids"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Severe pain, poor function despite non-surgical care?", "Refer for **joint replacement** (no BMI/age/smoking barriers)"],
+        ["Hot swollen knee with fever?", "**Septic arthritis**: same-day"],
+        ["Short-term relief for a flare?", "**Intra-articular steroid** injection"],
+        ["Base of thumb pain?", "Hand OA: exercise, splint, topical NSAID"],
+        ["Glucosamine or arthroscopic washout?", "**Not recommended**"]], w=[44, 56]),
+  pearl("**Diagnose clinically, exercise and lose weight, topical NSAID for the knee.**")],
+ summary=[
+  row(card("Recognise", [
+        "45+, activity-related pain",
+        "Morning stiffness **30 min or less**",
+        "Knees, hips, hands (DIP, PIP, CMC thumb)",
+        "Crepitus, bony swelling, reduced range"]),
+       card("Diagnose", [
+        "**Clinical, no imaging**",
+        "Image only if atypical or red flags",
+        "Consider inflammatory arthritis, gout, septic arthritis"], kind="soft")),
+  row(card("Manage", [
+        "**Therapeutic exercise** for all",
+        "**Weight loss** (5–10%)",
+        "Aids, footwear; manual therapy only with exercise",
+        "Refer for replacement on symptoms/function"]),
+       card("Prescribe", [
+        "**Topical NSAID** (knee) first",
+        "Oral NSAID + PPI: lowest dose, shortest time",
+        "**Don't routinely** offer paracetamol or weak opioids",
+        "IA steroid for short-term relief"], kind="soft")),
+  pearl("**Move more, weigh less, rub on an NSAID.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check age and morning stiffness.")

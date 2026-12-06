@@ -85,3 +85,59 @@ T = topic("osteoporosis", "Osteoporosis and fragility fracture prevention", "FRA
   "First-line treatment and how to take it", "Glucocorticoid bone protection rules", "Drug holiday criteria", "Denosumab stopping rule"],
  "about 10 minutes. Check steroid dose and duration in every bone question.",
  "NOGG Clinical guideline for the prevention and treatment of osteoporosis (2022, updated 2024); NICE CG146 Osteoporosis: assessing the risk of fragility fracture (2012, updated 2017); NICE TA464 Bisphosphonates for treating osteoporosis (2017); NICE CKS Osteoporosis – prevention of fragility fractures; MHRA bisphosphonates and denosumab safety updates")
+
+enrich(T,
+ basics=[
+  head("What osteoporosis is"),
+  para("Bone is constantly remodelled: **osteoclasts** remove old bone and **osteoblasts** lay down new bone. After the menopause (oestrogen loss), with age, steroids and some diseases, removal outpaces formation. Bones become thinner and more porous (**osteoporosis**) and break with little force: a **fragility fracture** (from standing height or less), typically the **wrist, vertebrae and hip**. Osteoporosis itself causes **no symptoms** until a fracture. Vertebral fractures often go unnoticed apart from height loss or back pain."),
+  para("We estimate fracture risk with **FRAX** or **QFracture** (10-year probability), measure bone density with a **DEXA** scan (**T-score -2.5 or lower = osteoporosis**), and use national guidance (**NOGG**) to decide on treatment. First-line drugs are **bisphosphonates** (alendronate weekly), which slow bone removal. Everyone needs adequate **calcium and vitamin D**, exercise, falls prevention, and review of drugs that raise risk."),
+  table(["Risk factor", "Examples"], [
+        ["**Age, sex**", "Women after menopause, older men"],
+        ["**Previous fragility fracture**", "Strongest predictor"],
+        ["**Drugs**", "**Glucocorticoids**, aromatase inhibitors, androgen deprivation, antiepileptics, PPIs (long term), excess levothyroxine"],
+        ["**Conditions**", "RA, early menopause, hyperthyroidism, hyperparathyroidism, coeliac, IBD, anorexia, CKD, diabetes"],
+        ["**Lifestyle**", "Low BMI, smoking, alcohol over 3 units/day, immobility, family history of hip fracture"]], title="Risk factors", w=[30, 70], k=0),
+  table(["Term", "Meaning"], [
+        ["**T-score**", "BMD compared with young adults: -1 to -2.5 osteopenia; **-2.5 or lower osteoporosis**"],
+        ["**Z-score**", "BMD compared with age-matched people (secondary causes if low)"],
+        ["**FRAX / QFracture**", "10-year fracture risk calculators"],
+        ["**Drug holiday**", "Pause in bisphosphonate after 5 years (oral) or 3 years (IV) in lower-risk people"],
+        ["**Atypical femoral fracture / ONJ**", "Rare bisphosphonate/denosumab complications"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**A fragility fracture over 50 is osteoporosis until proven otherwise**: assess and treat.")],
+ example=[
+  head("The case"),
+  para("Mrs J, **71**, fractured her **wrist** falling from standing. She takes **prednisolone 7.5 mg** for PMR (6 months), and omeprazole. BMI 20. eGFR 55."),
+  flow(("Recognise", "Fragility fracture + glucocorticoids + low BMI = high fracture risk"),
+       ("Diagnose", "FRAX; DEXA (may treat without DEXA at very high risk); bloods for secondary causes (Ca, vitamin D, TFT, U&E, LFT, coeliac, myeloma screen if indicated)"),
+       ("Manage", "Falls assessment, exercise, calcium/vitamin D, reduce steroid where possible"),
+       ("Prescribe", "Alendronic acid 70 mg once weekly with counselling; correct vitamin D first"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["How to take alendronate?", "Morning, empty stomach, **upright 30 min** with full glass of water"],
+        ["Dysphagia or retrosternal pain on alendronate?", "**Stop** (oesophagitis); alternative"],
+        ["Can't tolerate oral bisphosphonates?", "IV **zoledronate** or **denosumab** (specialist/shared)"],
+        ["On denosumab and wants to stop?", "**Never stop without follow-on therapy** (rebound vertebral fractures)"],
+        ["5 years of alendronate, low risk now?", "Consider a **drug holiday**; reassess"]], w=[44, 56]),
+  pearl("**Fracture + steroids = treat. Denosumab must never just stop.**")],
+ summary=[
+  row(card("Recognise", [
+        "Fragility fracture: wrist, vertebra, hip",
+        "Height loss, kyphosis, back pain",
+        "Risk: age, steroids, low BMI, early menopause, smoking, alcohol",
+        "Silent until fracture"]),
+       card("Diagnose", [
+        "**FRAX / QFracture**",
+        "**DEXA: T-score -2.5 or lower**",
+        "Secondary causes: Ca, vit D, TFT, LFT, U&E, coeliac, myeloma",
+        "Steroids **7.5 mg+ for 3 months+**: assess"], kind="soft")),
+  row(card("Manage", [
+        "Falls prevention; strength and balance exercise",
+        "Calcium and vitamin D; stop smoking, limit alcohol",
+        "Review drugs",
+        "Drug holiday review: **5 years** oral, **3 years** IV"]),
+       card("Prescribe", [
+        "**Alendronic acid 70 mg weekly** (counselling)",
+        "Correct vitamin D **before** antiresorptives",
+        "Dental check (ONJ risk)",
+        "**Denosumab: don't stop without follow-on**"], kind="soft")),
+  pearl("**Find the fracture, fix the risk, follow up the drug.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for steroids and previous fractures.")

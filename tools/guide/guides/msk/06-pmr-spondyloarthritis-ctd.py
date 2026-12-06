@@ -89,3 +89,59 @@ T = topic("pmr-spondyloarthritis-ctd", "PMR, spondyloarthritis and connective ti
   "Psoriatic and reactive arthritis clues", "SLE features and antibodies", "Primary versus secondary Raynaud's", "Myositis and cancer"],
  "about 10 minutes. Age and pattern of stiffness separate PMR, SpA and RA.",
  "BSR/BHPR guideline for the management of polymyalgia rheumatica (2015); NICE NG65 Spondyloarthritis in over 16s: diagnosis and management (2017); NICE CKS Polymyalgia rheumatica; NICE CKS Systemic lupus erythematosus; NICE CKS Raynaud's phenomenon; NICE CKS Psoriasis (PEST)")
+
+enrich(T,
+ basics=[
+  head("Inflammatory conditions beyond RA"),
+  para("**Polymyalgia rheumatica (PMR)** is an inflammatory condition of people **over 50** causing **bilateral shoulder and hip girdle pain and stiffness**, worse in the morning, with raised ESR/CRP. It responds dramatically to low-dose **prednisolone (15 mg)**; a poor response suggests another diagnosis. About 1 in 5 have or develop **giant cell arteritis**. **Spondyloarthritis** is a family of conditions (axial spondyloarthritis/ankylosing spondylitis, **psoriatic arthritis**, reactive arthritis, IBD-associated arthritis) linked to **HLA-B27**, causing **inflammatory back pain**, enthesitis, dactylitis and uveitis."),
+  para("**Connective tissue diseases** are multisystem autoimmune conditions: **SLE** (rash, arthralgia, mouth ulcers, serositis, kidney disease, ANA and anti-dsDNA), **systemic sclerosis** (Raynaud's, skin thickening), **Sjögren's** (dry eyes and mouth), and **myositis** (proximal weakness, raised CK). **Raynaud's phenomenon** (white–blue–red fingers in the cold) is usually primary and benign, but new Raynaud's in an older person or with other features suggests a connective tissue disease."),
+  table(["Inflammatory back pain", "Mechanical back pain"], [
+        ["Onset **under 40–45**, insidious", "Any age, often sudden"],
+        ["**Over 3 months**", "Often short"],
+        ["**Better with exercise**, not rest", "Worse with activity"],
+        ["Night pain (second half), morning stiffness **over 30 min**", "Brief stiffness"],
+        ["Alternating buttock pain; uveitis, psoriasis, IBD", "No systemic features"]], title="Spotting axial spondyloarthritis", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Enthesitis**", "Inflammation where tendon meets bone (Achilles, plantar fascia)"],
+        ["**Dactylitis**", "Whole-digit swelling ('sausage digit')"],
+        ["**HLA-B27**", "Genetic marker linked to spondyloarthritis"],
+        ["**ANA**", "Antinuclear antibody: screening test for CTD (not specific)"],
+        ["**Anti-dsDNA**", "Specific for SLE"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**PMR that doesn't respond to prednisolone 15 mg within a week or so isn't PMR.**")],
+ example=[
+  head("The case"),
+  para("Mrs W, **72**, has 3 weeks of **painful, stiff shoulders and hips**, worse in the morning for 2 hours; she can't get out of bed easily. ESR **58**, CRP 34. No headache or visual symptoms. CK normal."),
+  flow(("Recognise", "Over 50, bilateral girdle pain and stiffness, raised inflammatory markers = PMR"),
+       ("Diagnose", "Exclude mimics: FBC, U&E, LFT, Ca, TFT, CK, protein electrophoresis, RF, urinalysis; ask about GCA symptoms"),
+       ("Manage", "Prednisolone 15 mg daily; expect rapid response; slow taper over 1–2 years"),
+       ("Protect", "Bone protection, BP, glucose; safety-net for GCA symptoms"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["New headache, jaw pain or visual disturbance?", "**GCA**: high-dose steroids today; visual symptoms → **same-day ophthalmology**"],
+        ["No improvement after 1 week on 15 mg?", "Reconsider diagnosis; **refer**"],
+        ["28-year-old with back pain improving with exercise, 2 hours stiffness?", "**Axial SpA**: refer rheumatology"],
+        ["Psoriasis with swollen DIPs and nail pitting?", "**Psoriatic arthritis**: refer"],
+        ["Young woman, photosensitive rash, arthralgia, mouth ulcers?", "**SLE**: ANA, dsDNA, FBC, urine; refer"]], w=[44, 56]),
+  pearl("**PMR: 15 mg, rapid response, slow taper, watch for GCA.**")],
+ summary=[
+  row(card("Recognise", [
+        "PMR: **over 50**, shoulder + hip girdle stiffness",
+        "Axial SpA: young, inflammatory back pain",
+        "Psoriatic: DIP, dactylitis, nail changes",
+        "SLE: rash, joints, ulcers, serositis, kidneys"]),
+       card("Diagnose", [
+        "PMR: ESR/CRP; exclude mimics (myeloma, thyroid, CK)",
+        "SpA: HLA-B27, MRI sacroiliac (specialist)",
+        "CTD: **ANA**, dsDNA, ENA, complement, urine",
+        "Raynaud's: nailfold, ANA if secondary features"], kind="soft")),
+  row(card("Manage", [
+        "PMR: **prednisolone 15 mg**, slow taper",
+        "GCA symptoms → same-day high-dose steroids",
+        "SpA, psoriatic, CTD → rheumatology",
+        "Raynaud's: keep warm, stop smoking"]),
+       card("Prescribe", [
+        "Steroids: **bone protection**, BP, glucose, steroid card if 4+ weeks",
+        "SpA: NSAIDs first-line, exercise",
+        "Raynaud's: **nifedipine** if needed",
+        "SLE: hydroxychloroquine (specialist)"], kind="soft")),
+  pearl("**Age, pattern of stiffness, extra-articular features: they sort the diagnosis.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check age and morning stiffness first.")

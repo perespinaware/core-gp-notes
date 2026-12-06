@@ -91,3 +91,58 @@ T = topic("regional-msk-problems", "Shoulder, elbow, hand, hip, knee and foot pr
   "Dupuytren's table-top test", "Knee red flags: locking, rapid haemarthrosis", "Plantar fasciitis and Morton's neuroma", "Steroid injection cautions"],
  "about 10 minutes. The examination sign in the stem usually names the diagnosis.",
  "NICE CKS Shoulder pain; NICE CKS Tennis elbow; NICE CKS Carpal tunnel syndrome; NICE CKS Trigger finger; NICE CKS De Quervain's tenosynovitis; NICE CKS Dupuytren's disease; NICE CKS Knee pain – assessment; NICE CKS Plantar fasciitis; NICE CKS Morton's neuroma; BESS/BOA guidance on acute rotator cuff tears")
+
+enrich(T,
+ basics=[
+  head("Regional problems: think anatomy"),
+  para("Most regional MSK problems are **soft tissue** conditions: tendons (tendinopathy), bursae (bursitis), nerves (entrapment) or capsules (frozen shoulder). They're diagnosed from the **history and examination**, by knowing which structure produces pain in which movement. Imaging is usually unnecessary at first. Management is mainly **activity modification, exercise/physiotherapy, analgesia** and sometimes a **steroid injection**, with referral for persisting or specific problems."),
+  para("A few exam favourites: **frozen shoulder** (loss of **external rotation**), **rotator cuff** problems (painful arc, weakness), **tennis elbow** (lateral epicondyle), **carpal tunnel syndrome** (median nerve: numbness of thumb, index, middle fingers at night; pregnancy, hypothyroidism, diabetes, RA), **trigger finger**, **De Quervain's** (thumb tendon), **Dupuytren's**, **meniscal** and **ligament** knee injuries, **greater trochanteric pain**, **plantar fasciitis** and **Morton's neuroma**."),
+  table(["Region", "Key condition", "Clue"], [
+        ["Shoulder", "**Frozen shoulder**", "Pain then stiffness; **external rotation lost**; diabetes"],
+        ["Shoulder", "**Rotator cuff tendinopathy/tear**", "Painful arc 60–120°; weakness (tear)"],
+        ["Elbow", "**Lateral epicondylitis**", "Pain gripping; resisted wrist extension"],
+        ["Wrist", "**Carpal tunnel**", "Night tingling, thumb to ring finger (radial half); Phalen's, Tinel's"],
+        ["Wrist", "**De Quervain's**", "Radial wrist pain; **Finkelstein's** positive"],
+        ["Hand", "**Dupuytren's**", "Palmar cord, fixed flexion of ring/little finger"],
+        ["Knee", "**Meniscal tear**", "Twisting injury, locking, joint-line tenderness"],
+        ["Hip", "**Greater trochanteric pain**", "Lateral hip pain, lying on that side"],
+        ["Foot", "**Plantar fasciitis**", "First-step heel pain in the morning"],
+        ["Foot", "**Morton's neuroma**", "Burning between 3rd and 4th toes; tight shoes"]], title="Regional quick guide", w=[14, 30, 56], k=0),
+  pearl("**Shoulder: if external rotation is lost, think frozen shoulder (or OA, or posterior dislocation).**")],
+ example=[
+  head("The case"),
+  para("Mrs C, **54**, with **type 2 diabetes**, has had a **painful left shoulder** for 3 months, now **stiff**. She can't reach behind her back. Passive **external rotation** is markedly reduced. X-ray normal."),
+  flow(("Recognise", "Pain then stiffness, global restriction with loss of external rotation, diabetes = frozen shoulder"),
+       ("Diagnose", "Clinical; X-ray only to exclude OA/dislocation if uncertain"),
+       ("Manage", "Explain natural history (1–3 years); analgesia; physio; intra-articular steroid injection for pain"),
+       ("Refer", "If severe or not improving: hydrodilatation or surgery"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Painful arc and weak abduction after a fall at 70?", "Possible **rotator cuff tear**: urgent ultrasound/referral (traumatic)"],
+        ["Pregnant woman with night tingling in the thumb and fingers?", "**Carpal tunnel**: splint; often resolves after delivery"],
+        ["Carpal tunnel with thenar wasting?", "**Refer** for nerve conduction/surgery"],
+        ["Morning heel pain for 6 weeks?", "**Plantar fasciitis**: stretching, footwear, weight loss"],
+        ["Knee locking after twisting?", "**Meniscal tear**: refer (true locking)"]], w=[44, 56]),
+  pearl("**Know the one test for each: external rotation, painful arc, Finkelstein's, Phalen's.**")],
+ summary=[
+  row(card("Recognise", [
+        "Frozen shoulder: **external rotation lost**",
+        "Cuff: painful arc; tear: weakness",
+        "Carpal tunnel: night tingling, Phalen's/Tinel's",
+        "Plantar fasciitis: first-step heel pain"]),
+       card("Diagnose", [
+        "History + examination",
+        "Imaging only if red flags, trauma, or not settling",
+        "Nerve conduction for carpal tunnel before surgery",
+        "Associations: diabetes, hypothyroidism, pregnancy, RA"], kind="soft")),
+  row(card("Manage", [
+        "Activity modification, exercise, physio",
+        "Splints (carpal tunnel at night)",
+        "Steroid injection for short-term relief",
+        "Refer: weakness, wasting, locking, acute tears"]),
+       card("Prescribe", [
+        "Topical/oral NSAIDs short term",
+        "Steroid injection: counsel (flare, skin, sugar rise)",
+        "Avoid repeated injections into tendons",
+        "Fluoroquinolones: tendinopathy risk"], kind="soft")),
+  pearl("**Find the structure, then treat the structure.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Identify the structure from the movement.")

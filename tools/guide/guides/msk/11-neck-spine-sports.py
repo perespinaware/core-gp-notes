@@ -77,3 +77,57 @@ T = topic("neck-pain-spine-sports", "Neck pain, cervical radiculopathy and myelo
   "Sprains and PRICE", "Tendinopathy and rupture", "Physical activity guidelines", "Work and pre-participation"],
  "about 8 minutes. Myelopathy and cauda equina are the must-not-miss cases.",
  "NICE CKS Neck pain – non-specific; NICE CKS Neck pain – cervical radiculopathy; NICE CKS Whiplash injury; GIRFT National suspected cauda equina syndrome pathway (2023); NICE NG234 Spinal metastases and MSCC; NICE CKS Sprains and strains; NICE CKS Achilles tendinopathy; UK Chief Medical Officers' Physical Activity Guidelines (2019)")
+
+enrich(T,
+ basics=[
+  head("Necks, spines and sports injuries"),
+  para("Most **neck pain** is non-specific and settles with activity and time. **Cervical radiculopathy** (an irritated nerve root) causes arm pain, tingling and sometimes weakness in a dermatomal pattern. **Cervical myelopathy** is compression of the **spinal cord** itself (degenerative disease in older people): **clumsy hands**, difficulty with buttons, **unsteady gait** and **upper motor neurone signs**. It's often missed and needs urgent spinal referral. **Whiplash** is a soft-tissue neck injury after sudden acceleration (car accidents)."),
+  para("**Sports and soft tissue injuries**: sprains (ligaments), strains (muscles) and **tendinopathies** (overuse; Achilles, patellar, tennis elbow). Early care is **protection, relative rest, ice, compression and elevation**, avoiding NSAIDs in the first 48 hours for muscle injuries in some guidance, then progressive loading. Tendinopathies respond to **eccentric loading** exercises over about **12 weeks**. **Fluoroquinolones** increase the risk of tendon rupture. **Physical activity** is also a treatment: adults should aim for **150 minutes moderate or 75 minutes vigorous** activity a week plus strength work twice weekly."),
+  table(["Radiculopathy", "Myelopathy"], [
+        ["Nerve root", "**Spinal cord**"],
+        ["Arm pain, dermatomal tingling", "**Clumsy hands**, gait disturbance"],
+        ["Lower motor neurone signs (reduced reflex)", "**Upper motor neurone signs** (brisk reflexes, Hoffmann's, Babinski)"],
+        ["Usually settles", "Progressive: **urgent spinal referral**"]], title="Root vs cord", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Tendinopathy**", "Painful, degenerative tendon from overload"],
+        ["**Eccentric loading**", "Exercise lengthening the muscle under load"],
+        ["**Return to play**", "Graded progression before competitive sport"],
+        ["**Fit note**", "'May be fit' with adjustments supports return to work"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Clumsy hands + unsteady gait in an older person = cervical myelopathy.**")],
+ example=[
+  head("The case"),
+  para("Mr F, **68**, has had **neck stiffness** for years. Over 4 months he's been dropping things, finds **buttons hard**, and feels **unsteady walking**. Reflexes in the arms and legs are **brisk**; Hoffmann's sign positive."),
+  flow(("Recognise", "Progressive hand clumsiness, gait disturbance and UMN signs = cervical myelopathy"),
+       ("Diagnose", "Urgent MRI cervical spine via spinal team"),
+       ("Manage", "Urgent spinal surgical referral; avoid neck manipulation"),
+       ("Safety-net", "Rapid deterioration, falls, bladder problems → emergency"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Neck pain radiating to the thumb with reduced biceps reflex?", "**C6 radiculopathy**: analgesia, physio; refer if progressive weakness"],
+        ["Bilateral sciatica and saddle numbness?", "**Cauda equina**: immediate emergency"],
+        ["Achilles pain in a runner for 2 months?", "**Eccentric loading** programme ~12 weeks"],
+        ["On ciprofloxacin and prednisolone with heel pain?", "Stop fluoroquinolone: **tendon rupture risk**"],
+        ["Whiplash after a car accident, no red flags?", "Reassure, keep moving, analgesia; no collar"]], w=[44, 56]),
+  pearl("**Roots hurt; cords cause clumsiness.**")],
+ summary=[
+  row(card("Recognise", [
+        "Non-specific neck pain: common, settles",
+        "Radiculopathy: dermatomal arm pain",
+        "**Myelopathy**: clumsy hands, gait, UMN signs",
+        "Cauda equina: bilateral sciatica, saddle, bladder"]),
+       card("Diagnose", [
+        "Neuro exam: reflexes, power, sensation, Hoffmann's",
+        "Canadian C-spine rule after trauma",
+        "MRI for myelopathy/progressive deficit",
+        "Red flags: cancer, infection, fracture"], kind="soft")),
+  row(card("Manage", [
+        "Myelopathy → **urgent spinal referral**",
+        "Cauda equina → **same-day emergency**",
+        "Soft tissue: PRICE then progressive loading",
+        "Tendinopathy: **eccentric loading 12 weeks**"]),
+       card("Prescribe / advise", [
+        "Analgesia; avoid NSAIDs early for muscle injury (some guidance)",
+        "**Fluoroquinolones → tendinopathy/rupture**",
+        "Activity: **150 min moderate / 75 vigorous**",
+        "Fit note with adjustments"], kind="soft")),
+  pearl("**Check the reflexes: brisk means cord.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Separate root, cord and soft tissue.")

@@ -78,3 +78,59 @@ T = topic("childrens-msk-limp", "Children's musculoskeletal problems and the lim
   "Transient synovitis vs septic arthritis", "JIA and uveitis", "Osgood–Schlatter, Sever's, scoliosis", "Normal variants and rickets"],
  "about 9 minutes. Sort each condition by age band first.",
  "NICE CKS Limp in children; NICE CKS Developmental dysplasia of the hip (via NIPE screening programme standards); NICE NG12 Suspected cancer (children and young people); Paediatric Musculoskeletal Matters (pmmonline.org); BSCOS guidance")
+
+enrich(T,
+ basics=[
+  head("Children's bones and joints"),
+  para("Children's skeletons are still growing: **growth plates** (physes) are weak points, bones bend before they break, and many shapes that look odd are **normal variants** that resolve (bow legs under 2, knock knees at 3–7, flat feet, in-toeing). The key skill is spotting the few **serious** conditions, which are strongly **age-related**, and remembering that **knee pain can come from the hip**."),
+  para("A **limp** in a child needs a structured approach: is the child **unwell** (fever → **septic arthritis** or osteomyelitis, same-day), what's their **age**, and is there anything that doesn't fit (bruising, a vague story → **non-accidental injury**; night pain, weight loss → **malignancy**, e.g. leukaemia or bone tumour)?"),
+  table(["Age", "Think of"], [
+        ["**Newborn–1**", "**DDH** (hip screening at newborn and 6–8 week checks; ultrasound if risk factors)"],
+        ["**1–3**", "Toddler's fracture, septic arthritis, **NAI**"],
+        ["**3–8**", "**Transient synovitis** (post-viral, well), **Perthes** (4–8)"],
+        ["**10–15**", "**SUFE** (overweight, knee/hip pain, external rotation), **Osgood–Schlatter** (tibial tubercle)"],
+        ["**Any**", "Septic arthritis, **JIA**, malignancy, NAI, fracture"]], title="Limp by age", w=[22, 78], k=0),
+  table(["Term", "Meaning"], [
+        ["**DDH**", "Developmental dysplasia of the hip"],
+        ["**Perthes disease**", "Avascular necrosis of the femoral head (4–8 years)"],
+        ["**SUFE**", "Slipped upper femoral epiphysis (adolescents)"],
+        ["**JIA**", "Juvenile idiopathic arthritis: arthritis over 6 weeks under 16; **uveitis** risk"],
+        ["**Kocher criteria**", "Fever, non-weight-bearing, raised ESR/WCC: septic arthritis likelihood"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Feverish child who won't weight-bear = septic arthritis until proven otherwise.**")],
+ example=[
+  head("The case"),
+  para("Ethan, **13**, BMI on the 98th centile, has had **left knee pain** and a limp for 3 weeks. Knee exam normal. Left hip: **reduced internal rotation**; the leg rolls into **external rotation** when the hip is flexed."),
+  flow(("Recognise", "Overweight adolescent, knee pain, hip signs = SUFE"),
+       ("Diagnose", "Examine the hip in all knee pain; AP and frog-leg lateral hip X-rays"),
+       ("Manage", "Urgent same-day orthopaedic referral; non-weight-bearing (crutches)"),
+       ("Why urgent", "Further slip risks avascular necrosis; the other hip may slip too"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["5-year-old, limp after a cold, well, afebrile?", "**Transient synovitis**: if under 3 or features atypical, same-day; otherwise review in 48 h"],
+        ["Fever 38.9, refuses to walk?", "**Septic arthritis**: same-day"],
+        ["Teenager with painful tibial tubercle after sport?", "**Osgood–Schlatter**: reassure, activity modification"],
+        ["JIA diagnosis: what screening?", "**Uveitis** screening (ophthalmology)"],
+        ["Night pain and bone swelling in a 14-year-old?", "**Urgent X-ray** (bone sarcoma)"]], w=[44, 56]),
+  pearl("**Examine the hip in every child with knee pain.**")],
+ summary=[
+  row(card("Recognise", [
+        "Normal variants: bow legs, knock knees, flat feet",
+        "Limp by age: DDH, Perthes, transient synovitis, SUFE",
+        "Fever + not weight-bearing → septic arthritis",
+        "Night pain, weight loss → malignancy"]),
+       card("Diagnose", [
+        "DDH: Barlow/Ortolani; **hip ultrasound** if risk",
+        "SUFE: frog-leg lateral X-ray",
+        "JIA: over 6 weeks; uveitis screening",
+        "Safeguarding if story doesn't fit"], kind="soft")),
+  row(card("Manage", [
+        "Septic arthritis / SUFE → **urgent same-day**",
+        "Transient synovitis: under 3 or atypical → same day",
+        "Perthes → orthopaedics",
+        "Osgood–Schlatter: reassure"]),
+       card("Know", [
+        "DDH risks: breech, family history, first-born girls",
+        "Scoliosis: forward bend test; refer",
+        "Growing pains: night, both legs, normal exam",
+        "Bone swelling/pain → **X-ray within 48 h**"], kind="soft")),
+  pearl("**Age, fever and the hip exam sort most children's limps.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the age first.")

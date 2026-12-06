@@ -96,3 +96,59 @@ T = topic("low-back-pain-sciatica", "Low back pain and sciatica", "Red flags, ST
   "NG59 recommended non-drug treatments", "Treatments NICE says not to offer", "NG59 drug rules for LBP and sciatica", "When to refer"],
  "about 10 minutes. Screen every back pain stem for red flags first.",
  "NICE NG59 Low back pain and sciatica in over 16s: assessment and management (2016, updated 2020); NICE CKS Back pain – low (without radiculopathy); NICE CKS Sciatica (lumbar radiculopathy); GIRFT National suspected cauda equina syndrome pathway (2023); NICE NG173 Neuropathic pain (2013, updated 2020)")
+
+enrich(T,
+ basics=[
+  head("Why backs hurt"),
+  para("Most low back pain is **non-specific**: pain from the muscles, ligaments, discs and facet joints without a single identifiable cause. It's extremely common, usually improves within **6 weeks**, but often recurs. Imaging rarely helps because disc bulges and 'wear and tear' are common in people **without** pain, and finding them can make people more fearful and less active. **Sciatica** is leg pain (usually below the knee, in a dermatomal pattern) from an irritated **nerve root**, often by a disc prolapse; it often settles within weeks too."),
+  para("The GP's job is to: **screen for red flags** (cancer, infection, fracture, **cauda equina**, inflammatory disease), **stratify risk** (the **STarT Back** tool identifies people at risk of chronic disability from psychosocial factors), and support **self-management** and staying active. NICE NG59 is strict about drugs: **NSAIDs** first-line (with gastroprotection where needed); **don't offer paracetamol alone**, opioids for chronic pain, or **gabapentinoids, antiepileptics, oral steroids or benzodiazepines** for sciatica."),
+  table(["Red flag", "Think of"], [
+        ["History of cancer, weight loss, night pain, age over 50", "**Metastases**, myeloma"],
+        ["Fever, IV drug use, immunosuppression, recent infection", "**Discitis**, epidural abscess"],
+        ["Trauma, osteoporosis, long-term steroids", "**Vertebral fracture**"],
+        ["**Bilateral sciatica**, **saddle anaesthesia**, bladder/bowel/sexual dysfunction", "**Cauda equina syndrome**"],
+        ["Under 40, morning stiffness over 30 min, improves with exercise, night waking", "**Axial spondyloarthritis**"],
+        ["Progressive neurological deficit (foot drop)", "Severe nerve compression"]], title="Red flags", w=[55, 45], k=0),
+  table(["Term", "Meaning"], [
+        ["**Non-specific low back pain**", "No specific pathology identified"],
+        ["**Radiculopathy / sciatica**", "Nerve root pain ± numbness, weakness, reflex change"],
+        ["**STarT Back**", "Tool stratifying risk of persistent disability (low/medium/high)"],
+        ["**Cauda equina syndrome**", "Compression of lumbosacral roots: surgical emergency"],
+        ["**Yellow flags**", "Psychosocial factors predicting chronicity (fear-avoidance, low mood, work issues)"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Stay active.** Bed rest and imaging make most back pain worse, not better.")],
+ example=[
+  head("The case"),
+  para("Mr K, **42**, a delivery driver, has had **low back pain** for 2 weeks after lifting. No leg pain, no red flags. He's worried he's 'damaged a disc' and wants an MRI. He's off work."),
+  flow(("Recognise", "Acute non-specific low back pain; no red flags"),
+       ("Diagnose", "Clinical; STarT Back (fear and work concerns may raise his risk); no imaging"),
+       ("Manage", "Explain good prognosis; stay active; return to work plan (fit note with adjustments); exercise programme or physio if medium/high risk"),
+       ("Prescribe", "Oral NSAID at lowest dose, shortest time (+ PPI if needed); not paracetamol alone"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["New urinary retention and saddle numbness?", "**Cauda equina**: immediate emergency referral"],
+        ["Sciatica for 3 weeks, no red flags. Gabapentin?", "**No** (NG59): NSAID; consider spinal assessment if severe/persistent"],
+        ["68-year-old with prostate cancer history and new back pain?", "**Urgent** assessment for **spinal metastases** (MRI per MSCC pathway)"],
+        ["High STarT Back score?", "Physical + **psychological** (CBT-informed) programme"],
+        ["Fit note advice?", "'May be fit for work' with adjustments (lighter duties, altered hours)"]], w=[44, 56]),
+  pearl("**Red flags out, reassure, keep moving, NSAID if needed.**")],
+ summary=[
+  row(card("Recognise", [
+        "Non-specific: most cases, settles in weeks",
+        "Sciatica: leg pain below knee, dermatomal",
+        "Red flags: cancer, infection, fracture, **cauda equina**, inflammatory"]),
+       card("Diagnose", [
+        "Clinical; **no routine imaging**",
+        "**STarT Back** risk stratification",
+        "MRI only if it will change management (specialist)",
+        "Cauda equina → **immediate** emergency"], kind="soft")),
+  row(card("Manage", [
+        "Reassure, **stay active**, return to work",
+        "Group exercise; manual therapy only with exercise",
+        "Psychological approaches for high risk",
+        "No acupuncture, belts, orthotics (NG59)"]),
+       card("Prescribe", [
+        "**NSAID** first-line (+ PPI if at risk)",
+        "**Not paracetamol alone**; weak opioid ± paracetamol only if NSAID unsuitable, short term",
+        "**No gabapentinoids, antiepileptics, oral steroids, benzodiazepines** for sciatica",
+        "No opioids for chronic back pain"], kind="soft")),
+  pearl("**Check the red flags, then reassure and mobilise.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for red flags first.")

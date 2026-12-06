@@ -92,3 +92,54 @@ T = topic("rheumatoid-arthritis", "Rheumatoid arthritis and DMARD monitoring", "
   "Methotrexate monitoring schedule and folic acid", "Drugs to avoid with methotrexate", "Hydroxychloroquine eye screening", "Annual review contents"],
  "about 10 minutes. DMARD questions are usually about safety: look for a new drug or symptom.",
  "NICE NG100 Rheumatoid arthritis in adults: management (2018, updated 2020); BSR and BHPR guideline for the prescription and monitoring of non-biologic DMARDs (2017, updated 2023); Royal College of Ophthalmologists Hydroxychloroquine and chloroquine retinopathy recommendations (2020); NICE CKS Rheumatoid arthritis; BNF")
+
+enrich(T,
+ basics=[
+  head("What rheumatoid arthritis is"),
+  para("**Rheumatoid arthritis (RA)** is an autoimmune disease where the immune system attacks the **synovium** (joint lining). The inflamed synovium swells and, if untreated, **erodes cartilage and bone**, permanently damaging joints within months. It typically affects the **small joints of the hands and feet symmetrically** (MCPs, PIPs, wrists, MTPs) with **prolonged morning stiffness**. It's also systemic: fatigue, anaemia, raised **cardiovascular risk**, lung disease, eyes (dry eyes, scleritis), vasculitis."),
+  para("Because early treatment prevents damage, NICE says: **refer urgently** anyone with **persistent synovitis** of unknown cause, **even if blood tests are normal**. Tests are **rheumatoid factor** then **anti-CCP** (more specific). Treatment is with **DMARDs**, usually **methotrexate** first, plus short-term steroids, then biologics if needed. GPs share care: **monitoring bloods** and spotting side effects and interactions (**no trimethoprim or co-trimoxazole with methotrexate**)."),
+  table(["Term", "Meaning"], [
+        ["**Synovitis**", "Inflamed joint lining: soft, boggy, warm swelling"],
+        ["**RF / anti-CCP**", "Antibodies supporting RA; anti-CCP more specific and predicts erosions"],
+        ["**DMARD**", "Disease-modifying antirheumatic drug (methotrexate, sulfasalazine, hydroxychloroquine, leflunomide)"],
+        ["**Biologic**", "Targeted drug (anti-TNF, rituximab, etc.)"],
+        ["**DAS28**", "Disease activity score (28 joints)"],
+        ["**Squeeze test**", "Pain on squeezing MCPs/MTPs suggests synovitis"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Persistent synovitis = urgent rheumatology, even with negative RF.**")],
+ example=[
+  head("The case"),
+  para("Ms R, **38**, has **painful swollen hands** for 8 weeks, with **morning stiffness for 2 hours**. Both wrists and several MCPs are **boggy and tender**; MCP squeeze test positive. CRP 28. RF **negative**."),
+  flow(("Recognise", "Symmetrical small-joint synovitis with long morning stiffness = possible RA"),
+       ("Diagnose", "Anti-CCP, ESR/CRP, X-rays of hands and feet; negative RF doesn't exclude"),
+       ("Manage", "Urgent rheumatology referral (seen within 3 weeks of referral); NSAID + PPI meanwhile"),
+       ("Long term", "Methotrexate + folic acid (specialist); shared-care monitoring; CV risk; vaccines"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["On methotrexate with a UTI?", "**Avoid trimethoprim** (marrow toxicity): use nitrofurantoin/other"],
+        ["Methotrexate dosing frequency?", "**Once weekly** (same day); folic acid on a different day"],
+        ["Mouth ulcers, sore throat on methotrexate?", "**Urgent FBC** (bone marrow suppression)"],
+        ["Hydroxychloroquine for 5 years?", "Annual **retinal screening** (earlier if risk factors)"],
+        ["Pregnancy plans on methotrexate?", "Stop **at least 3 months** before conception (specialist)"]], w=[44, 56]),
+  pearl("**Methotrexate: once weekly, folic acid, no trimethoprim, regular bloods.**")],
+ summary=[
+  row(card("Recognise", [
+        "Symmetrical small joints, **morning stiffness over 30–60 min**",
+        "Boggy synovitis; positive squeeze test",
+        "Fatigue, anaemia, nodules, dry eyes",
+        "Raised CV risk"]),
+       card("Diagnose", [
+        "**RF then anti-CCP**; ESR/CRP",
+        "X-ray hands and feet",
+        "**Refer even if tests normal**",
+        "Differentials: psoriatic, viral, gout, SLE"], kind="soft")),
+  row(card("Manage", [
+        "**Urgent referral** for persistent synovitis",
+        "Annual review: CV risk, bone, mood, function",
+        "Vaccines (flu, pneumococcal, COVID, shingles)",
+        "Physio, OT, podiatry"]),
+       card("Prescribe", [
+        "**Methotrexate weekly + folic acid**",
+        "Monitor FBC, U&E, LFT (frequent then 3-monthly)",
+        "**No trimethoprim/co-trimoxazole**",
+        "Hydroxychloroquine: retinal screening"], kind="soft")),
+  pearl("**Early referral saves joints.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for synovitis and morning stiffness.")

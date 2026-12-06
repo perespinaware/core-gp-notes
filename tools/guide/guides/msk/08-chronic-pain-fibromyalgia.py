@@ -91,3 +91,56 @@ T = topic("chronic-pain-fibromyalgia", "Chronic primary pain, fibromyalgia and h
   "Drugs not to start in chronic primary pain", "NG173 first-line neuropathic drugs and trigeminal neuralgia", "Gabapentinoid controlled status", "Opioid tapering"],
  "about 10 minutes. Decide primary or secondary pain before choosing treatment.",
  "NICE NG193 Chronic pain (primary and secondary) in over 16s (2021); NICE CKS Fibromyalgia; NICE NG173 Neuropathic pain in adults: pharmacological management (2013, updated 2020); Faculty of Pain Medicine Opioids Aware; MHRA Pregabalin and gabapentin reclassification (2019)")
+
+enrich(T,
+ basics=[
+  head("Understanding chronic pain"),
+  para("Pain lasting more than **3 months** is **chronic**. In **chronic secondary pain**, the pain is explained by another condition (OA, RA, neuropathy). In **chronic primary pain** (including **fibromyalgia**, chronic widespread pain, some chronic back pain), pain is itself the condition: the nervous system has become **sensitised**, amplifying signals, and there is significant distress or disability. This is real pain, not 'all in the mind', but it doesn't respond like acute pain: **painkillers often don't help and can harm**."),
+  para("NICE NG193 recommends **exercise programmes**, **psychological therapy (CBT or ACT)**, **acupuncture** and, if appropriate, an **antidepressant** (amitriptyline, citalopram, duloxetine, fluoxetine, paroxetine or sertraline). It advises **not starting** paracetamol, NSAIDs, opioids, gabapentinoids, benzodiazepines, ketamine or local anaesthetics for chronic primary pain. **Neuropathic pain** (burning, shooting, electric) is different: amitriptyline, duloxetine, gabapentin or pregabalin; **carbamazepine** for trigeminal neuralgia."),
+  table(["Pain type", "Examples", "Approach"], [
+        ["**Nociceptive**", "Injury, OA, inflammation", "Treat cause; NSAIDs/paracetamol (acute)"],
+        ["**Neuropathic**", "Diabetic neuropathy, post-herpetic, sciatica, trigeminal neuralgia", "Amitriptyline, duloxetine, gabapentin, pregabalin; carbamazepine (TN)"],
+        ["**Nociplastic / chronic primary**", "Fibromyalgia, chronic widespread pain", "Exercise, CBT/ACT, antidepressant; avoid analgesics"]], title="Types of pain", w=[22, 40, 38], k=0),
+  table(["Term", "Meaning"], [
+        ["**Central sensitisation**", "Nervous system amplifies pain signals"],
+        ["**Fibromyalgia**", "Widespread pain, fatigue, poor sleep, cognitive 'fog'; normal tests"],
+        ["**Hypermobility spectrum / hEDS**", "Joint hypermobility with pain; Beighton score"],
+        ["**Opioid tapering**", "Gradual dose reduction (e.g. 10% every 2–4 weeks) with support"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Opioids don't work well for chronic pain**: over 120 mg morphine equivalent a day, harms clearly outweigh benefits.")],
+ example=[
+  head("The case"),
+  para("Ms L, **41**, has had **widespread pain** for 2 years, fatigue, unrefreshing sleep and poor concentration. Examination is normal apart from widespread tenderness. FBC, ESR, CRP, TFT, CK, vitamin D, calcium are normal. She takes **co-codamol 30/500** daily and **pregabalin** prescribed elsewhere."),
+  flow(("Recognise", "Chronic widespread pain with fatigue, sleep and cognitive symptoms, normal tests = fibromyalgia (chronic primary pain)"),
+       ("Diagnose", "Positive diagnosis; limited tests to exclude mimics; explore mood, sleep, life impact"),
+       ("Manage", "Explain the condition; graded exercise; CBT/ACT; pain management programme"),
+       ("Prescribe", "Consider an antidepressant (e.g. amitriptyline or duloxetine); plan slow taper of co-codamol and pregabalin"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She asks to increase pregabalin?", "Not recommended for primary pain; **Schedule 3 CD**, dependence; taper"],
+        ["Burning feet in diabetes?", "**Neuropathic**: amitriptyline, duloxetine, gabapentin or pregabalin"],
+        ["Electric shocks in the face when brushing teeth?", "**Trigeminal neuralgia**: carbamazepine"],
+        ["How to reduce opioids?", "Shared plan, **slow taper** (e.g. 10% every 2–4 weeks), support"],
+        ["Hypermobile teenager with joint pains?", "Beighton score; physio, strength training; consider hEDS features"]], w=[44, 56]),
+  pearl("**Chronic primary pain: move, think differently, consider an antidepressant; don't escalate analgesics.**")],
+ summary=[
+  row(card("Recognise", [
+        "Chronic = **over 3 months**",
+        "Primary (fibromyalgia) vs secondary pain",
+        "Neuropathic: burning, shooting, allodynia",
+        "Impact: sleep, mood, work, relationships"]),
+       card("Diagnose", [
+        "Fibromyalgia: positive diagnosis",
+        "Limited tests: FBC, ESR/CRP, TFT, CK, Ca, vit D",
+        "Screen mood and sleep",
+        "Hypermobility: Beighton score"], kind="soft")),
+  row(card("Manage", [
+        "**Exercise programmes**",
+        "**CBT or ACT**; pain management programme",
+        "Acupuncture (single course)",
+        "Self-management, work support"]),
+       card("Prescribe", [
+        "Primary pain: **antidepressant** if appropriate",
+        "**Don't start** paracetamol, NSAIDs, opioids, gabapentinoids, benzos",
+        "Neuropathic: amitriptyline, duloxetine, gabapentin, pregabalin",
+        "Trigeminal neuralgia: **carbamazepine**"], kind="soft")),
+  pearl("**Different pain, different plan.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide primary, secondary or neuropathic.")

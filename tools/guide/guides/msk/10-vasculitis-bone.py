@@ -76,3 +76,57 @@ T = topic("vasculitis-paget-metabolic-bone", "Vasculitis, giant cell arteritis, 
   "Behçet's", "Bone biochemistry patterns", "Paget's disease", "Osteomalacia, myeloma, metastases"],
  "about 9 minutes. Learn the calcium/phosphate/ALP table.",
  "BSR guideline on the diagnosis and management of giant cell arteritis (2020); NICE CKS Giant cell arteritis; BSR guideline for ANCA-associated vasculitis; NICE CKS Henoch–Schönlein purpura; RCPCH/NICE guidance on Kawasaki disease; NICE CKS Paget's disease of bone; NICE CKS Vitamin D deficiency in adults")
+
+enrich(T,
+ basics=[
+  head("Vasculitis and metabolic bone disease"),
+  para("**Vasculitis** means inflamed blood vessels, which narrow or leak, so organs downstream are starved of blood. The type depends on vessel size. **Giant cell arteritis (GCA)** affects large arteries in people **over 50** (temporal headache, scalp tenderness, **jaw claudication**, visual disturbance) and can cause **permanent blindness**, so it's treated with steroids **the same day**. Small-vessel **ANCA vasculitis** affects kidneys, lungs and nose (so **dip the urine**). In children, **IgA vasculitis (HSP)** causes a purpuric rash on the legs and buttocks, and **Kawasaki disease** causes prolonged fever with coronary artery risk."),
+  para("**Metabolic bone disease** includes **Paget's disease** (disorganised bone turnover in older people: bone pain, deformity, deafness, **isolated raised ALP** with normal calcium), **osteomalacia** (vitamin D deficiency: aches, proximal weakness, low calcium/phosphate, raised ALP) and **bone metastases** (from breast, prostate, lung, kidney, thyroid)."),
+  table(["Vessel size", "Examples", "Clues"], [
+        ["**Large**", "**GCA**, Takayasu", "Over 50, headache, jaw claudication, visual loss"],
+        ["**Medium**", "**Kawasaki**, polyarteritis nodosa", "Child, fever 5+ days, red eyes, lips, rash, hands"],
+        ["**Small**", "ANCA (GPA, MPA, EGPA), **IgA vasculitis**", "Nosebleeds, haemoptysis, **haematuria**, purpura"],
+        ["**Variable**", "**Behçet's**", "Oral and genital ulcers, uveitis"]], title="Vasculitis by vessel size", w=[16, 34, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Jaw claudication**", "Jaw pain on chewing: GCA"],
+        ["**ANCA**", "Antibodies in small-vessel vasculitis"],
+        ["**Palpable purpura**", "Raised non-blanching rash of small-vessel vasculitis"],
+        ["**Isolated raised ALP**", "Paget's (with normal Ca, phosphate, GGT)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**GCA: steroids today. Vasculitis: dip the urine.**")],
+ example=[
+  head("The case"),
+  para("Mr P, **74**, has a new **right temporal headache**, pain on chewing and **blurred vision in the right eye** for an hour this morning. ESR **82**."),
+  flow(("Recognise", "Over 50, temporal headache, jaw claudication, visual symptoms = GCA with visual involvement"),
+       ("Diagnose", "Clinical; ESR/CRP; temporal artery ultrasound or biopsy via fast-track pathway"),
+       ("Manage", "Same-day ophthalmology/emergency assessment (IV methylprednisolone may be given)"),
+       ("Long term", "High-dose prednisolone, slow taper; bone protection, PPI, steroid card"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["GCA symptoms without visual symptoms?", "**Prednisolone 40–60 mg same day**; fast-track GCA pathway"],
+        ["Child with purpuric rash on buttocks and legs, abdominal pain?", "**IgA vasculitis**: dip urine, BP; monitor"],
+        ["Child with fever 6 days, red eyes, cracked lips, rash?", "**Kawasaki**: same-day paediatrics (echo, IV immunoglobulin)"],
+        ["Older man, raised ALP, normal Ca, bowed tibia, deafness?", "**Paget's**: X-ray, bisphosphonate for pain"],
+        ["Haemoptysis, nosebleeds, haematuria?", "**ANCA vasculitis**: urgent rheumatology/renal"]], w=[44, 56]),
+  pearl("**Over 50 + new headache = ESR and think GCA.**")],
+ summary=[
+  row(card("Recognise", [
+        "GCA: over 50, temporal pain, **jaw claudication**, vision",
+        "ANCA: ENT, lungs, kidneys",
+        "IgA vasculitis: purpura, joints, abdomen, kidneys",
+        "Kawasaki: **fever 5+ days**"]),
+       card("Diagnose", [
+        "ESR/CRP; temporal artery ultrasound/biopsy",
+        "**Dip the urine**; U&E; ANCA",
+        "Paget's: **isolated raised ALP**, X-ray",
+        "Osteomalacia: low Ca/PO₄, raised ALP, low vit D"], kind="soft")),
+  row(card("Manage", [
+        "GCA visual symptoms → **same-day ophthalmology**",
+        "GCA otherwise → **pred 40–60 mg today**, fast track",
+        "Kawasaki → same-day paediatrics",
+        "ANCA → urgent rheumatology/renal"]),
+       card("Prescribe", [
+        "Steroids: bone protection, PPI, steroid card",
+        "Paget's: **bisphosphonate** for pain",
+        "Osteomalacia: vitamin D loading",
+        "Bone metastases: urgent oncology; MSCC awareness"], kind="soft")),
+  pearl("**Treat GCA before the test; dip the urine in every vasculitis.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note age and vessel size.")

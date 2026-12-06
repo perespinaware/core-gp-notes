@@ -93,3 +93,56 @@ T = topic("gout-pseudogout", "Gout and pseudogout", "Flare treatment, urate-lowe
   "NG219 ULT indications", "Urate targets", "Allopurinol titration and safety", "Febuxostat cardiovascular warning"],
  "about 10 minutes. Separate flare questions from ULT questions before choosing a drug.",
  "NICE NG219 Gout: diagnosis and management (2022); BSR guideline for the management of gout (2017); NICE CKS Gout; NICE CKS Pseudogout; MHRA Drug Safety Update: febuxostat (2019); BNF")
+
+enrich(T,
+ basics=[
+  head("What gout is"),
+  para("**Gout** happens when **uric acid** (urate) builds up in the blood and forms **needle-shaped crystals** in and around joints. The crystals trigger intense inflammation: a **hot, red, swollen, exquisitely painful joint**, classically the **big toe** (first MTP), developing over hours, often overnight. Urate rises with **genetics**, **CKD**, **diuretics** (thiazides, loops), low-dose aspirin, **alcohol** (especially beer and spirits), sugary drinks, purine-rich food (red meat, offal, seafood), obesity and metabolic syndrome. Repeated attacks can cause **tophi** and joint damage."),
+  para("Treatment has two parts: **treat the flare** (NSAID, colchicine or a short steroid course) and **lower urate long term** with **urate-lowering therapy (ULT)**: allopurinol or febuxostat, titrated to a **target under 360 µmol/L** (under 300 with tophi or frequent flares). NICE NG219 says offer ULT to **everyone** with gout, discussing a treat-to-target approach. **Pseudogout** is similar but caused by **calcium pyrophosphate** crystals (often knees/wrists of older people)."),
+  table(["Gout", "Pseudogout (CPPD)", "Septic arthritis"], [
+        ["Urate crystals (negatively birefringent needles)", "Calcium pyrophosphate (positively birefringent rhomboids)", "Bacteria"],
+        ["First MTP, foot, ankle, knee", "Knee, wrist; older", "Any joint; often knee"],
+        ["Urate may be normal during a flare", "Chondrocalcinosis on X-ray", "Fever, unwell; **aspirate same day**"]], title="Hot swollen joint", w=[34, 34, 32], k=0),
+  table(["Term", "Meaning"], [
+        ["**ULT**", "Urate-lowering therapy: allopurinol, febuxostat"],
+        ["**Treat to target**", "Titrate ULT to urate under 360 (or 300)"],
+        ["**Tophi**", "Chalky urate deposits (ears, fingers, elbows)"],
+        ["**Colchicine cover**", "Low-dose colchicine when starting ULT to prevent flares"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**A hot joint with fever: aspirate to exclude septic arthritis.** Gout and infection can coexist.")],
+ example=[
+  head("The case"),
+  para("Mr B, **56**, has a **hot, swollen, red first MTP** that started overnight. Second episode this year. He takes **bendroflumethiazide**, drinks 30 units/week. eGFR 65. Afebrile."),
+  flow(("Recognise", "Acute monoarthritis of the big toe, recurrent = gout"),
+       ("Diagnose", "Clinical; urate 2 weeks after the flare settles; U&E, HbA1c, lipids (CV risk)"),
+       ("Manage", "Flare: NSAID + PPI or colchicine; rest, ice, elevate; review thiazide; alcohol advice"),
+       ("Long term", "Offer allopurinol (start low, titrate monthly) to urate under 360, with colchicine cover"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["When to start allopurinol?", "Usually **2–4 weeks after the flare settles** (can start sooner if frequent flares)"],
+        ["Gets a flare while on allopurinol?", "**Continue** allopurinol; treat the flare"],
+        ["Taking azathioprine?", "**Avoid allopurinol** (toxicity): specialist"],
+        ["Major cardiovascular disease, needs ULT?", "**Allopurinol** first (febuxostat caution)"],
+        ["Fever 38.8 and hot knee?", "**Same-day aspiration** (septic arthritis)"]], w=[44, 56]),
+  pearl("**Treat the flare, then treat the urate: under 360.**")],
+ summary=[
+  row(card("Recognise", [
+        "Hot, red, swollen joint over hours; **first MTP**",
+        "Risk: diuretics, CKD, alcohol, obesity, diet",
+        "Tophi; recurrent flares",
+        "Pseudogout: older, knee/wrist"]),
+       card("Diagnose", [
+        "Clinical; aspirate if doubt (crystals)",
+        "**Urate 2 weeks after flare** (can be normal in flare)",
+        "Fever/unwell → **same-day aspiration**",
+        "Check U&E, HbA1c, lipids, BP"], kind="soft")),
+  row(card("Manage", [
+        "Offer **ULT to everyone** with gout",
+        "Target **under 360** (under 300 tophi/frequent)",
+        "Review diuretics; lifestyle",
+        "Monitor urate during titration"]),
+       card("Prescribe", [
+        "Flare: **NSAID**, **colchicine** or steroid",
+        "**Allopurinol** or febuxostat; allopurinol if major CVD",
+        "**Colchicine cover** when starting",
+        "**Allopurinol + azathioprine** = dangerous"], kind="soft")),
+  pearl("**Flare first, then urate to target for life.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Exclude infection in a hot joint.")
