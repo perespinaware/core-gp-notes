@@ -45,3 +45,18 @@ SCCG URLs: https://www.rcgp.org.uk/mrcgp-exams/gp-curriculum/super-condensed-gui
 1. Build narrated walkthroughs (<slug>-walkthrough.html via tools/make_lesson.py) for every new-pipeline topic, auto-generated from the kit topic (tools/guide/walk.py), and link them from the lesson (pdf2lesson walk_file).
 2. Put the PDFs on the site: copy light + dark to guides/, add each to PDFS in lessons.js (file, pages) so category pages show "Open the PDF guide".
 3. Expand every guide with 1-, 2- and 3-star topics too. Infection first: dedicated topics on human and animal bites, TB (latent and active, screening, contacts), HIV (link/overlap with sexual health), Lyme disease (own topic). Then go guide by guide (mentalhealth, respiratory, urgentcare, gynaebreast, maternity, gastro, msk, neurology, endocrine, renal, sexualhealth, ent, eyes, haematology, substances, neurodev, learningdisability, genomics, longterm, oncology) adding lower-yield but examinable topics.
+
+## Round 3 progress (6 Dec 2026)
+- [x] Walkthroughs for every topic (auto via walk.py); PDFs on site (guides/, PDFS)
+- [x] Infection +4: bites, TB, HIV natural history/OIs, Lyme (14)
+- [x] MSK +3 (children's MSK, vasculitis/Paget's/bone, neck/spine/sports) = 11
+- [x] Neurology +2 (dementia/delirium, sleep/RLS/IIH/DVLA) = 9
+- [x] Gastro +4 (specific liver, gallstones/pancreas/diverticular/hernia, dysphagia/nutrition, children's GI) = 13
+- [x] Respiratory +2 (children's respiratory, breathlessness/oxygen/flying) = 14
+- [x] Mental health +3 (CYP, somatic/health anxiety/ME-CFS, grief/stress/work/special groups) = 15
+- [x] Urgent care +3 (resus/anaphylaxis/choking, palpitations/breathlessness, environmental) = 15
+- [x] Gynae +1 (gynae cancers) = 13; Maternity +2 (newborn/feeding, labour/obstetric emergencies) = 12
+- [x] Endocrine +1 (growth/puberty) = 11; Renal +1 (children's urology) = 11
+- [x] ENT +2 (children's ENT, dental/facial pain) = 9; Eyes +1 (neuro-ophthalmology) = 8
+- [x] Haematology +1 (pregnancy/children) = 9; Substances +2 (gambling NG248, club drugs) = 7; Oncology +1 (cancers at a glance) = 9
+- [ ] Next: deepen Long-Term Conditions; sexual health/genomics/neurodev/LD extras; older-format guides (cardiology, dermatology, children, older adults, end of life, allergy) into the new pipeline with PDFs
