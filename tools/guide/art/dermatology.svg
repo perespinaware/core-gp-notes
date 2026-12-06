@@ -1,0 +1,21 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- skin cross-section: epidermis, dermis, fat -->
+ <path d="M40 70 C70 58 100 82 130 70 C160 58 190 82 220 70" stroke="#38d9a9" stroke-width="5"/>
+ <path d="M40 100 C70 90 100 110 130 100 C160 90 190 110 220 100" stroke="#38d9a9" stroke-width="3"/>
+ <circle cx="70" cy="140" r="12" stroke="#f6e05e" stroke-width="3"/>
+ <circle cx="110" cy="146" r="12" stroke="#f6e05e" stroke-width="3"/>
+ <circle cx="150" cy="140" r="12" stroke="#f6e05e" stroke-width="3"/>
+ <circle cx="190" cy="146" r="12" stroke="#f6e05e" stroke-width="3"/>
+ <!-- hair follicle and hair -->
+ <path d="M168 128 C164 110 162 90 166 70 L172 30" stroke="#f6ad55" stroke-width="3"/>
+ <ellipse cx="168" cy="128" rx="7" ry="9" stroke="#f6ad55" stroke-width="3"/>
+ <!-- mole under dermatoscope -->
+ <path d="M330 92 C318 78 334 62 350 70 C366 60 384 78 372 94 C380 110 356 122 344 110 C326 116 318 102 330 92 Z" stroke="#fc8181" stroke-width="4"/>
+ <circle cx="350" cy="92" r="46" stroke="#90cdf4" stroke-width="4"/>
+ <path d="M383 125 L420 162" stroke="#90cdf4" stroke-width="9"/>
+ <!-- cream tube -->
+ <rect x="470" y="70" width="90" height="40" rx="8" stroke="#b794f4" stroke-width="4"/>
+ <path d="M470 78 L452 84 L452 96 L470 102" stroke="#b794f4" stroke-width="4"/>
+ <path d="M440 90 C432 90 428 98 432 104" stroke="#b794f4" stroke-width="3"/>
+ <path d="M560 72 L560 108" stroke="#b794f4" stroke-width="3"/>
+</svg>
