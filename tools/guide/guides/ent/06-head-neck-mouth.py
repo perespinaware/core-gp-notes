@@ -86,3 +86,59 @@ T = topic("head-neck-cancer-mouth", "Head and neck cancer, neck lumps, voice and
   "Children's lymphadenopathy", "Mouth ulcers and when to refer", "Oral candida and miconazole interaction", "Drugs affecting the mouth"],
  "about 8 minutes. Check age, smoking and duration before deciding on referral.",
  "NICE NG12 Suspected cancer: recognition and referral (2015, updated); NICE NG36 Cancer of the upper aerodigestive tract: assessment and management (2016); NICE CKS Hoarseness; NICE CKS Mouth ulcers; NICE CKS Neck lump; NICE CKS Candida – oral; MHRA bisphosphonates and osteonecrosis of the jaw")
+
+enrich(T,
+ basics=[
+  head("Head and neck cancer and the mouth"),
+  para("**Head and neck cancers** include cancers of the **mouth, larynx, pharynx, salivary glands** and **thyroid**. Traditional risk factors are **smoking** and **alcohol** (strongly synergistic), betel/paan chewing; **HPV** now drives many **oropharyngeal** cancers in younger, non-smoking people. They present with a **persistent mouth ulcer**, a **red or white patch**, a **neck lump**, **persistent hoarseness**, dysphagia, ear pain referred from the throat, or a unilateral blocked nose."),
+  para("NICE NG12: refer on the suspected cancer pathway for **laryngeal cancer** if **45+** with **persistent unexplained hoarseness** or an **unexplained neck lump**; for **oral cancer** with **unexplained oral ulceration over 3 weeks** or a persistent unexplained neck lump; ask a **dentist** to assess red or white patches urgently. **Oral candida** is common (inhaled steroids, dentures, antibiotics, diabetes, immunosuppression); **miconazole** interacts with **warfarin** (raised INR)."),
+  table(["Feature", "Action (NG12)"], [
+        ["**Hoarseness 45+**, persistent, unexplained", "Suspected cancer pathway (laryngeal)"],
+        ["**Neck lump** 45+, unexplained", "Suspected cancer pathway"],
+        ["**Oral ulcer over 3 weeks**", "Suspected cancer pathway (oral)"],
+        ["**Red/white patch** (erythroplakia/leukoplakia)", "Urgent dental assessment"],
+        ["**Thyroid lump**, unexplained", "Suspected cancer pathway (thyroid)"],
+        ["**Stridor**", "Emergency"]], title="Referral triggers", w=[44, 56], k=0),
+  table(["Term", "Meaning"], [
+        ["**Leukoplakia / erythroplakia**", "White / red oral patches: premalignant (red more so)"],
+        ["**HPV-related oropharyngeal cancer**", "Younger, neck lump, tonsil/tongue base"],
+        ["**Sialolithiasis**", "Salivary stone: swelling and pain with meals"],
+        ["**Referred otalgia**", "Ear pain from throat cancer"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Ulcer over 3 weeks, hoarseness 45+, unexplained neck lump: refer.**")],
+ example=[
+  head("The case"),
+  para("Mr B, **58**, smokes and drinks 40 units a week. He's been **hoarse for 5 weeks** without a cold, and has a **painless 2 cm lump** in the left neck. Ear ache on the left."),
+  flow(("Recognise", "Persistent hoarseness and neck lump in a smoker and drinker, 45+"),
+       ("Diagnose", "Examine mouth, throat, neck; no need to wait for tests"),
+       ("Manage", "Suspected cancer pathway (head and neck/laryngeal)"),
+       ("Support", "Smoking and alcohol cessation"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Mouth ulcer for 4 weeks?", "**Suspected cancer pathway** (oral)"],
+        ["White patch on the tongue that can't be wiped off?", "**Leukoplakia**: urgent dentist/oral surgery"],
+        ["Oral thrush in a man on warfarin?", "**Nystatin** rather than miconazole (INR rise)"],
+        ["Submandibular swelling with meals?", "**Salivary stone**: hydration, sialogogues; refer if persistent"],
+        ["Noisy breathing and voice change?", "**Stridor**: emergency"]], w=[44, 56]),
+  pearl("**Persistent symptoms in the head and neck deserve a look and a referral.**")],
+ summary=[
+  row(card("Recognise", [
+        "Ulcer, red/white patch, neck lump, hoarseness",
+        "Dysphagia, referred otalgia",
+        "Risk: smoking, alcohol, HPV",
+        "Oral candida: inhaled steroids, dentures"]),
+       card("Refer (NG12)", [
+        "Hoarseness **45+**; neck lump **45+**",
+        "Oral ulcer **over 3 weeks**",
+        "Red/white patches → urgent dentist",
+        "Thyroid lump; stridor → emergency"], kind="soft")),
+  row(card("Manage", [
+        "Smoking/alcohol cessation",
+        "Salivary stones: hydration, massage",
+        "Dental review for oral lesions",
+        "HPV vaccination prevents oropharyngeal cancer"]),
+       card("Prescribe", [
+        "Candida: nystatin, **miconazole (avoid with warfarin)**",
+        "Rinse mouth after inhaled steroids",
+        "Treat denture stomatitis",
+        "No antibiotics for persistent neck lumps"], kind="soft")),
+  pearl("**Three weeks and 45: the numbers to remember.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note duration and age.")

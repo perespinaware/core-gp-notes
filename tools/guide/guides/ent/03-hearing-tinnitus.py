@@ -81,3 +81,55 @@ T = topic("hearing-loss-tinnitus", "Hearing loss and tinnitus", "Sudden hearing 
   "Tinnitus referral rules", "Pulsatile tinnitus causes", "Ototoxic drugs", "Hearing aids and dementia"],
  "about 8 minutes. Draw the tuning fork table before answering.",
  "NICE NG98 Hearing loss in adults: assessment and management (2018); NICE NG155 Tinnitus: assessment and management (2020); NICE CKS Hearing loss in adults; NICE CKS Tinnitus; BNF; MHRA aminoglycosides and m.1555A>G variant (2023)")
+
+enrich(T,
+ basics=[
+  head("How we hear, and how hearing fails"),
+  para("Sound passes through the ear canal and eardrum, is amplified by the middle ear bones, and is converted to nerve signals in the **cochlea**, travelling via the **auditory nerve**. **Conductive** hearing loss is a problem getting sound to the cochlea (wax, glue ear, perforation, otosclerosis). **Sensorineural** loss is in the cochlea or nerve (**presbycusis** with age, noise damage, **ototoxic drugs**, Ménière's, **acoustic neuroma**). **Rinne and Weber** tuning fork tests help separate them."),
+  para("**Sudden sensorineural hearing loss** (over 72 hours or less) is an emergency: **immediate referral** to be seen **within 24 hours** if it developed within the last 30 days. **Unilateral** sensorineural hearing loss or tinnitus needs an **MRI** to exclude **acoustic neuroma**. **Tinnitus** (ringing or other noise) is common; **pulsatile** tinnitus suggests a vascular cause and needs investigation."),
+  table(["Test", "Conductive loss (left)", "Sensorineural loss (left)"], [
+        ["**Rinne (left)**", "**Negative** (bone louder than air)", "Positive (air louder than bone)"],
+        ["**Weber**", "Lateralises **to** the affected (left) ear", "Lateralises **away** (to the right)"]], title="Tuning fork tests", w=[20, 40, 40], k=0),
+  table(["Term", "Meaning"], [
+        ["**Presbycusis**", "Age-related bilateral high-frequency SNHL"],
+        ["**Acoustic neuroma**", "Vestibular schwannoma: unilateral hearing loss, tinnitus"],
+        ["**Ototoxic drugs**", "Aminoglycosides, loop diuretics (high dose), cisplatin, aspirin (high dose)"],
+        ["**Otosclerosis**", "Fixed stapes: conductive loss, young adults, family history"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Sudden SNHL: refer today, seen within 24 hours.**")],
+ example=[
+  head("The case"),
+  para("Mr J, **52**, woke **2 days ago** with **left-sided hearing loss** and tinnitus. Ear canal and drum normal. Rinne positive both sides; Weber lateralises **to the right**."),
+  flow(("Recognise", "Sudden sensorineural hearing loss (left)"),
+       ("Diagnose", "Normal otoscopy; tuning forks confirm SNHL"),
+       ("Manage", "Immediate ENT/emergency referral, seen within 24 hours (steroids considered by specialist)"),
+       ("Follow up", "Audiology and MRI for unilateral SNHL"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Gradual unilateral hearing loss and tinnitus?", "**MRI** (acoustic neuroma)"],
+        ["Pulsatile tinnitus?", "Investigate (vascular): refer"],
+        ["Bilateral gradual high-frequency loss at 75?", "**Presbycusis**: audiology for hearing aids"],
+        ["Tinnitus on high-dose furosemide and gentamicin?", "**Ototoxicity**: review drugs"],
+        ["Weber lateralises to the left, Rinne negative left?", "**Conductive** loss on the left"]], w=[44, 56]),
+  pearl("**Conductive: Weber towards, Rinne negative. Sensorineural: Weber away.**")],
+ summary=[
+  row(card("Recognise", [
+        "Conductive: wax, OME, perforation, otosclerosis",
+        "SNHL: presbycusis, noise, drugs, neuroma",
+        "Sudden SNHL: emergency",
+        "Pulsatile tinnitus: vascular"]),
+       card("Diagnose", [
+        "Otoscopy; **Rinne and Weber**",
+        "Audiology",
+        "Unilateral SNHL/tinnitus → **MRI**",
+        "Drug review"], kind="soft")),
+  row(card("Manage", [
+        "Sudden SNHL (within 30 days) → **seen within 24 h**",
+        "Hearing aids via audiology",
+        "Tinnitus: explanation, sound therapy, CBT",
+        "Hearing loss and dementia risk: treat it"]),
+       card("Know", [
+        "Ototoxic: aminoglycosides, loop diuretics, cisplatin",
+        "Cochlear implants for severe loss",
+        "Noise protection",
+        "Driving unaffected by hearing loss alone (Group 1)"], kind="soft")),
+  pearl("**Type the loss, time the loss, image the unilateral.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Interpret Rinne and Weber first.")

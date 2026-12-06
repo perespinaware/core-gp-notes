@@ -76,3 +76,58 @@ T = topic("nose-sinuses", "Nose and sinuses", "Sinusitis, allergic rhinitis, epi
   "Epistaxis first aid and referral", "Naseptin caution", "Nasal injury and septal haematoma", "Unilateral nasal red flags"],
  "about 8 minutes. Note symptom duration and whether symptoms are unilateral.",
  "NICE NG79 Sinusitis (acute): antimicrobial prescribing (2017); NICE CKS Sinusitis; NICE CKS Allergic rhinitis; NICE CKS Epistaxis (nosebleeds); BSACI guideline for the diagnosis and management of allergic and non-allergic rhinitis (2017); EPOS 2020 European position paper on rhinosinusitis and nasal polyps")
+
+enrich(T,
+ basics=[
+  head("The nose and sinuses"),
+  para("The **sinuses** are air-filled spaces around the nose that drain into it. When the lining swells (usually from a **cold**), drainage blocks and fluid builds up: **acute sinusitis** causes facial pain or pressure, nasal blockage and discoloured discharge. Almost all are **viral** and settle within **2–3 weeks**; NICE NG79 says **no antibiotic** for symptoms under **10 days**. **Chronic rhinosinusitis** (over 12 weeks) may come with **nasal polyps** (loss of smell, blockage), especially with asthma or aspirin sensitivity."),
+  para("**Allergic rhinitis** (sneezing, itch, watery discharge, blockage) is treated with allergen avoidance, **intranasal corticosteroids** and **non-sedating antihistamines**; **avoid depot steroid injections**. **Epistaxis** usually comes from **Little's area** (front of the septum): first aid is sitting up, leaning forward and **pinching the soft part of the nose for 10–15 minutes**. **Unilateral** nasal symptoms (blockage, bloody discharge, a polyp) need ENT assessment to exclude tumours."),
+  table(["Situation", "Action"], [
+        ["**Sinusitis under 10 days**", "**No antibiotic**; analgesia, saline"],
+        ["**Over 10 days, no improvement**", "High-dose **nasal corticosteroid** for **14 days**; consider back-up antibiotic"],
+        ["**Systemically very unwell / complications**", "**Phenoxymethylpenicillin 5 days**; admit if orbital/intracranial signs"],
+        ["**Periorbital swelling, visual change**", "**Orbital cellulitis**: same day"],
+        ["**Unilateral polyp/bloody discharge**", "**Urgent ENT**"]], title="Sinus decisions", w=[36, 64], k=0),
+  table(["Term", "Meaning"], [
+        ["**Little's area**", "Kiesselbach's plexus: anterior septum bleeding point"],
+        ["**Naseptin**", "Chlorhexidine–neomycin cream: contains **peanut oil**"],
+        ["**Septal haematoma**", "Boggy septal swelling after injury: same-day ENT (necrosis risk)"],
+        ["**Samter's triad**", "Asthma, nasal polyps, aspirin sensitivity"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**Unilateral nasal symptoms in an adult = ENT.**")],
+ example=[
+  head("The case"),
+  para("Mr S, **70**, on **apixaban**, has a **nosebleed** for 20 minutes despite pinching. BP 158/90. He's not light-headed."),
+  flow(("Recognise", "Anterior epistaxis in an anticoagulated older man"),
+       ("First aid", "Sit up, lean forward, firm pressure on the soft part for 10–15 minutes; ice to mouth"),
+       ("Escalate", "Still bleeding after 15 minutes of pressure, or posterior/heavy bleed → ED/ENT (packing, cautery)"),
+       ("After", "Naseptin (if no peanut allergy) for recurrent anterior bleeds; review anticoagulation only with specialist advice"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Sinusitis for 5 days, wants antibiotics?", "**No antibiotic**; self-care"],
+        ["Hay fever, uses Kenalog injection yearly?", "**Avoid depot steroids**; intranasal steroid + antihistamine"],
+        ["Boxer with a boggy septal swelling after a punch?", "**Septal haematoma**: same-day ENT"],
+        ["Peanut allergy and recurrent nosebleeds?", "**Avoid Naseptin**; alternatives (e.g. mupirocin)"],
+        ["Unilateral blocked nose with blood-stained discharge at 60?", "**Urgent ENT** (sinonasal tumour)"]], w=[44, 56]),
+  pearl("**Sinusitis: wait; nosebleed: pinch; unilateral: refer.**")],
+ summary=[
+  row(card("Recognise", [
+        "Acute sinusitis: pain, blockage, discharge after cold",
+        "Chronic rhinosinusitis, polyps",
+        "Allergic rhinitis: sneezing, itch",
+        "Epistaxis: anterior (Little's) vs posterior"]),
+       card("Diagnose", [
+        "Clinical; anterior rhinoscopy",
+        "Unilateral symptoms → ENT",
+        "Orbital signs → same day",
+        "Nasal fracture: review at 5–7 days for deformity"], kind="soft")),
+  row(card("Manage", [
+        "Sinusitis under 10 days: **no antibiotic**",
+        "Epistaxis: **pinch soft part 10–15 min**, lean forward",
+        "Septal haematoma → same day",
+        "Allergic rhinitis: avoidance, saline"]),
+       card("Prescribe", [
+        "Nasal steroid (high dose **14 days** for sinusitis over 10 days)",
+        "Antibiotic: **phenoxymethylpenicillin 5 days** if indicated",
+        "**Naseptin: peanut oil**",
+        "Avoid **depot steroid injections**"], kind="soft")),
+  pearl("**Most noses need time and a spray.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Check duration and laterality.")

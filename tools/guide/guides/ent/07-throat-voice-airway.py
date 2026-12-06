@@ -81,3 +81,57 @@ T = topic("throat-voice-salivary-airway", "Throat, voice, salivary glands, airwa
   "Croup severity and dexamethasone", "Tracheostomy vs laryngectomy emergencies", "Hearing aids, BAHA, cochlear implants", "Congenital ENT problems"],
  "about 8 minutes. In stridor, decide fast: emergency or not?",
  "NICE CKS Globus sensation; NICE CKS Hoarseness; NICE CKS Croup; ENT UK guidance; National Tracheostomy Safety Project; NICE TA566 Cochlear implants for children and adults with severe to profound deafness (2019); NICE IPG149 Division of ankyloglossia (tongue-tie) for breastfeeding")
+
+enrich(T,
+ basics=[
+  head("Throat sensations, voice and airway"),
+  para("**Globus** is a feeling of a lump or tightness in the throat, often worse with stress or swallowing saliva but **not** with eating, and **without** dysphagia, pain, weight loss or voice change. It's benign and common; reflux and anxiety contribute. True **dysphagia** (food sticking) needs urgent endoscopy. **Hoarseness (dysphonia)** usually follows a cold or voice overuse; hoarseness **over 3 weeks** needs laryngoscopy (urgent if 45+ or risk factors)."),
+  para("**Airway** problems matter most. **Stridor** (a high-pitched noise on breathing in) means upper airway narrowing: in children, **croup** (barking cough, after a cold; **single dose dexamethasone 0.15 mg/kg**) or **laryngomalacia** (floppy larynx in infants, commonest congenital stridor, usually resolves); **epiglottitis** and foreign bodies are emergencies. Patients with a **laryngectomy** breathe only through their **neck stoma**: give **oxygen and resuscitation via the stoma**. Hearing technology (hearing aids, cochlear implants) and **parotid lumps** (pleomorphic adenoma; facial weakness, rapid growth or pain suggests malignancy) also feature."),
+  table(["Feature", "Globus", "Dysphagia"], [
+        ["Sensation", "Lump in throat, between meals", "Food sticks when swallowing"],
+        ["Eating", "Often **improves**", "Worse"],
+        ["Red flags", "None (pain, weight loss, voice change absent)", "Often present"],
+        ["Action", "Reassure; treat reflux/anxiety", "**Urgent endoscopy**"]], title="Globus vs dysphagia", w=[18, 40, 42], k=0),
+  table(["Term", "Meaning"], [
+        ["**Stridor**", "Inspiratory noise from upper airway narrowing"],
+        ["**Laryngomalacia**", "Floppy supraglottic tissue in infants"],
+        ["**Laryngectomy stoma**", "Only airway after laryngectomy"],
+        ["**Pleomorphic adenoma**", "Commonest benign parotid tumour"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**Laryngectomy: oxygen to the neck, not the mouth.**")],
+ example=[
+  head("The case"),
+  para("Ms G, **45**, has a **feeling of a lump in her throat** for 3 months, worse when stressed, better when eating. No dysphagia, pain, weight loss or voice change. Examination normal."),
+  flow(("Recognise", "Globus pharyngeus (no red flags)"),
+       ("Diagnose", "Clinical; examine neck and mouth; no endoscopy needed without red flags"),
+       ("Manage", "Explain and reassure; address reflux and anxiety; speech therapy if persistent"),
+       ("Safety-net", "Dysphagia, pain, weight loss, voice change → urgent referral"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Hoarse for 6 weeks, smoker, 60?", "**Suspected cancer pathway**"],
+        ["Toddler with barking cough and stridor at rest?", "**Croup**: dexamethasone 0.15 mg/kg; admit if stridor at rest/severe"],
+        ["Infant with noisy breathing since birth, worse feeding, thriving?", "**Laryngomalacia**: usually resolves; refer if feeding/growth problems"],
+        ["Collapse in a man with a neck stoma?", "**Oxygen and resuscitation via the stoma**"],
+        ["Parotid lump with facial weakness?", "**Malignancy**: urgent referral"]], w=[44, 56]),
+  pearl("**Red flags separate globus from cancer.**")],
+ summary=[
+  row(card("Recognise", [
+        "Globus: lump sensation, better eating",
+        "Dysphonia: over 3 weeks needs scope",
+        "Stridor: croup, laryngomalacia, epiglottitis, FB",
+        "Parotid: lump; facial weakness = malignant"]),
+       card("Diagnose", [
+        "Look for red flags",
+        "Laryngoscopy for persistent hoarseness",
+        "Ultrasound for salivary lumps",
+        "Don't examine throat in epiglottitis"], kind="soft")),
+  row(card("Manage", [
+        "Globus: reassure, reflux, anxiety",
+        "Croup: **dexamethasone 0.15 mg/kg**",
+        "Laryngectomy: **oxygen via stoma**",
+        "Hearing aids, cochlear implants for severe loss"]),
+       card("Know", [
+        "Laryngomalacia: commonest congenital stridor",
+        "Voice hygiene for overuse",
+        "Hoarseness 45+ → cancer pathway",
+        "Tracheostomy: emergency box, suction"], kind="soft")),
+  pearl("**Airway first; then red flags.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Look for red flags first.")

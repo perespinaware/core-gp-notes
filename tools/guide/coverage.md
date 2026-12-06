@@ -82,3 +82,4 @@ URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Round 4 Gynae: all 13 topics enriched; new 14 intimate examination, FGM (mandatory reporting), sexual pain, trans health.
 - [x] Round 4 Maternity: all 12 topics enriched; new 13 pre-existing conditions, VTE (GTG37a), domestic abuse/safeguarding, maternity rights and 14 screening timetable, NIPT/CVS/amnio, SFH/SGA, anti-D, stillbirth, sterilisation.
 - [x] Round 4 Haematology: all 9 topics enriched (SCCG already covered by earlier expansion). 85 pages.
+- [x] Round 4 ENT: all 9 topics enriched (halitosis added; SCCG already covered). 84 pages.

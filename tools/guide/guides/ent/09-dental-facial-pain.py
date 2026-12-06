@@ -79,3 +79,59 @@ T = topic("dental-facial-pain-mouth", "Dental problems, facial pain and the mout
   "TMJ and other facial pain", "Mouth ulcers and oral cancer", "White and red patches, thrush, lichen planus", "Prescribing points"],
  "about 8 minutes. Three weeks for ulcers, under 40 for TN imaging.",
  "NICE CKS Dental abscess; SDCEP Drug Prescribing for Dentistry (3rd edition); NICE CKS Trigeminal neuralgia; NICE CKS Temporomandibular disorders; NICE CKS Aphthous ulcer; NICE NG12 Suspected cancer; International Association of Dental Traumatology guidelines")
+
+enrich(T,
+ basics=[
+  head("The mouth, teeth and face"),
+  para("Dental problems are common in GP surgeries, but **dentists** are the right professionals to treat them: GPs advise seeing a dentist or **NHS 111** for urgent dental care, and shouldn't routinely prescribe for dental problems. The GP's role is to spot **dangerous spread**: a **dental abscess** with **facial swelling, fever or difficulty swallowing**, and **Ludwig's angina** (bilateral floor-of-mouth swelling, raised tongue, drooling, stridor: **airway emergency**). Other emergencies: **avulsed permanent tooth** (reimplant immediately) and facial fractures."),
+  para("**Facial pain** has several patterns: **trigeminal neuralgia** (brief electric shock-like pain in V2/V3 triggered by touch, eating or wind; **carbamazepine** first-line), **TMJ disorder** (jaw pain, clicking, worse chewing, bruxism), sinusitis, dental pain, GCA (jaw claudication over 50) and post-herpetic neuralgia. Mouth problems include **ulcers** (aphthous, trauma, coeliac, IBD, Behçet's; **over 3 weeks unexplained → suspected cancer pathway**), **oral candida**, **oral lichen planus**, **dry mouth** (drugs, Sjögren's) and **halitosis** (usually poor oral hygiene or gum disease; consider tonsil stones, sinus infection, reflux; rarely systemic causes)."),
+  table(["Pain pattern", "Think of"], [
+        ["Seconds, electric shocks, triggered", "**Trigeminal neuralgia**"],
+        ["Jaw ache, clicking, worse chewing", "**TMJ disorder**"],
+        ["Throbbing tooth, swelling", "**Dental abscess**"],
+        ["Jaw pain chewing, over 50, headache", "**GCA**"],
+        ["Pain after shingles", "**Post-herpetic neuralgia**"],
+        ["Facial pressure after cold, bending worsens", "**Sinusitis**"]], title="Facial pain", w=[46, 54], k=0),
+  table(["Term", "Meaning"], [
+        ["**Ludwig's angina**", "Spreading floor-of-mouth cellulitis: airway emergency"],
+        ["**Dry socket**", "Painful alveolar osteitis 2–4 days after extraction: dentist"],
+        ["**Aphthous ulcers**", "Recurrent small painful benign ulcers"],
+        ["**Halitosis**", "Bad breath: mostly oral hygiene/gum disease"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**Dental problems → dentist; spreading swelling or airway → same day.**")],
+ example=[
+  head("The case"),
+  para("Mrs N, **62**, has **stabbing, electric shock-like pain** in her right cheek lasting seconds, many times a day, triggered by **brushing her teeth** and cold wind. Neurological exam normal."),
+  flow(("Recognise", "Classic trigeminal neuralgia (V2)"),
+       ("Diagnose", "Clinical; red flags (sensory loss, under 40, bilateral, MS, deafness) → MRI/referral"),
+       ("Manage", "Carbamazepine (start low, titrate); refer if not controlled or atypical"),
+       ("Monitor", "Carbamazepine: hyponatraemia, rash (HLA-B*1502 in Han Chinese/Thai), interactions"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Toothache with facial swelling and fever?", "**Same-day** maxillofacial/ED"],
+        ["Floor-of-mouth swelling, drooling, stridor?", "**Ludwig's angina**: 999"],
+        ["Knocked-out adult front tooth?", "**Reimplant immediately** (or store in milk), dentist urgently"],
+        ["Persistent bad breath, healthy otherwise?", "Oral hygiene, dentist; consider tonsil stones, sinus, reflux"],
+        ["Mouth ulcer for 5 weeks?", "**Suspected cancer pathway**"]], w=[44, 56]),
+  pearl("**Shock-like facial pain = carbamazepine; spreading dental infection = same day.**")],
+ summary=[
+  row(card("Recognise", [
+        "Dental abscess; Ludwig's angina (airway)",
+        "Trigeminal neuralgia: shocks, triggers",
+        "TMJ: clicking, jaw ache",
+        "Ulcers, candida, lichen planus, dry mouth, halitosis"]),
+       card("Diagnose", [
+        "Clinical; dental referral for teeth",
+        "TN red flags → MRI/neurology",
+        "Ulcer **over 3 weeks** → suspected cancer pathway",
+        "Dry mouth: drugs, Sjögren's"], kind="soft")),
+  row(card("Manage", [
+        "Dental problems → **dentist / NHS 111**",
+        "Spreading swelling/systemic → **same day**",
+        "Avulsed tooth → **reimplant now**",
+        "TMJ: soft diet, NSAIDs, splint (dentist)"]),
+       card("Prescribe", [
+        "TN: **carbamazepine** first line",
+        "Candida: nystatin/miconazole (**warfarin** interaction)",
+        "Aphthous: topical steroids/analgesics",
+        "Avoid routine GP antibiotics for dental pain"], kind="soft")),
+  pearl("**Teeth to the dentist; airway and spread to hospital.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Identify the pain pattern.")

@@ -81,3 +81,59 @@ T = topic("vertigo-dizziness", "Vertigo and dizziness", "BPPV, vestibular neurit
   "Central red flags", "Non-vertigo dizziness", "Vestibular sedative rules", "DVLA and dizziness"],
  "about 8 minutes. Ask: how long do episodes last, and is hearing affected?",
  "NICE CKS Vertigo; NICE CKS Benign paroxysmal positional vertigo; NICE CKS Vestibular neuritis and labyrinthitis; NICE CKS Ménière's disease; DVLA Assessing fitness to drive: neurological disorders (vertigo and dizziness); ENT UK guidance")
+
+enrich(T,
+ basics=[
+  head("Dizziness or vertigo?"),
+  para("'Dizziness' means different things: **vertigo** (a false sense of movement, usually spinning), **presyncope** (light-headed, about to faint: cardiovascular or postural), **disequilibrium** (unsteady on the feet: neuropathy, Parkinson's, multiple causes) or vague light-headedness (anxiety, hyperventilation). Asking what the patient means comes first. True **vertigo** comes from the **vestibular system**: **peripheral** (inner ear and vestibular nerve: common, benign) or **central** (brainstem and cerebellum: stroke, MS, tumour; dangerous)."),
+  para("The common peripheral causes are distinguished by **timing**: **BPPV** (seconds, triggered by head movement such as rolling in bed; **Dix–Hallpike** positive, treated by **Epley manoeuvre**), **vestibular neuritis** (days of constant vertigo after a viral illness, no hearing loss; **labyrinthitis** if hearing is affected) and **Ménière's disease** (attacks lasting hours with **fluctuating hearing loss, tinnitus and aural fullness**). **Central red flags**: new headache, diplopia, dysarthria, dysphagia, ataxia (can't walk), limb weakness, vascular risk."),
+  table(["Cause", "Duration", "Clues"], [
+        ["**BPPV**", "**Seconds**", "Head movement, rolling over; Dix–Hallpike positive"],
+        ["**Vestibular neuritis**", "**Days**", "After viral illness; no hearing loss"],
+        ["**Labyrinthitis**", "Days", "+ hearing loss"],
+        ["**Ménière's**", "**Hours**", "**Fluctuating SNHL, tinnitus, aural fullness**"],
+        ["**Vestibular migraine**", "Minutes–hours", "Migraine history"],
+        ["**Posterior circulation stroke**", "Sudden, persistent", "**Central signs**, can't walk, vascular risk"]], title="Vertigo by timing", w=[26, 18, 56], k=0),
+  table(["Term", "Meaning"], [
+        ["**Dix–Hallpike**", "Diagnostic manoeuvre for posterior canal BPPV"],
+        ["**Epley manoeuvre**", "Repositioning treatment for BPPV"],
+        ["**HINTS exam**", "Head impulse, nystagmus, test of skew: separates central from peripheral (specialist)"],
+        ["**Vestibular sedatives**", "Prochlorperazine, cyclizine, betahistine (Ménière's)"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**Timing sorts the cause: seconds (BPPV), hours (Ménière's), days (neuritis).**")],
+ example=[
+  head("The case"),
+  para("Mrs V, **64**, has **brief spinning** lasting about 20 seconds whenever she **rolls over in bed** or looks up. No hearing change, no neuro symptoms. Dix–Hallpike to the right: **torsional nystagmus** with vertigo."),
+  flow(("Recognise", "Positional brief vertigo = BPPV"),
+       ("Diagnose", "Positive Dix–Hallpike; normal neurological exam"),
+       ("Manage", "Epley manoeuvre (repeat if needed); Brandt–Daroff exercises; reassure"),
+       ("Avoid", "Vestibular sedatives don't help BPPV; falls advice"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Constant vertigo for 2 days after a cold, normal hearing?", "**Vestibular neuritis**: short course of prochlorperazine; vestibular rehab"],
+        ["Attacks for hours with fluctuating hearing and fullness?", "**Ménière's**: ENT; betahistine; DVLA if sudden attacks"],
+        ["Sudden vertigo, can't walk, slurred speech?", "**Posterior circulation stroke**: 999"],
+        ["How long should vestibular sedatives be used?", "**Short term only** (3–7 days): delay compensation"],
+        ["Light-headed on standing, on doxazosin?", "**Postural hypotension**, not vertigo"]], w=[44, 56]),
+  pearl("**Ask what 'dizzy' means, then check for central signs.**")],
+ summary=[
+  row(card("Recognise", [
+        "Vertigo vs presyncope vs disequilibrium",
+        "BPPV: seconds, positional",
+        "Neuritis: days; labyrinthitis: + hearing loss",
+        "Ménière's: hours + hearing, tinnitus, fullness"]),
+       card("Diagnose", [
+        "**Dix–Hallpike**",
+        "Neuro exam: central red flags",
+        "Lying/standing BP for presyncope",
+        "Audiology for Ménière's"], kind="soft")),
+  row(card("Manage", [
+        "BPPV: **Epley**",
+        "Central signs → **999/stroke pathway**",
+        "Vestibular rehabilitation",
+        "DVLA: sudden disabling vertigo → stop driving"]),
+       card("Prescribe", [
+        "Prochlorperazine/cyclizine **short term only**",
+        "Ménière's: **betahistine** (specialist)",
+        "No sedatives for BPPV",
+        "Review drugs causing hypotension"], kind="soft")),
+  pearl("**Timing plus central signs.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note the duration of each episode.")

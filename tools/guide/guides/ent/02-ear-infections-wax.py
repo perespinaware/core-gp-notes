@@ -81,3 +81,57 @@ T = topic("ear-infections-wax", "Ear infections, glue ear and earwax", "Otitis m
   "Necrotising otitis externa", "Cholesteatoma and mastoiditis", "Earwax pathway and irrigation contraindications", "Foreign bodies"],
  "about 10 minutes. Check age, bilateral, discharge and drum integrity.",
  "NICE NG91 Otitis media (acute): antimicrobial prescribing (2018, updated 2022); NICE NG233 Otitis media with effusion in under 12s (2023); NICE NG98 Hearing loss in adults: assessment and management (2018); NICE CKS Otitis externa; NICE CKS Earwax")
+
+enrich(T,
+ basics=[
+  head("The ear and its infections"),
+  para("The ear has three parts. The **outer ear** (pinna and canal) can be infected (**otitis externa**: itchy, painful canal, discharge, often after swimming or with eczema) or blocked by **wax**. The **middle ear**, behind the eardrum, connects to the throat via the **Eustachian tube**. Young children's short, horizontal tubes let infection in: **acute otitis media (AOM)** (ear pain, fever, red bulging drum) usually follows a cold and settles in **3 days**. Persistent fluid without infection is **otitis media with effusion (glue ear)**, which causes **hearing loss** and is usually watched for **3 months**."),
+  para("Dangerous ear problems: **cholesteatoma** (skin growing into the middle ear: foul-smelling persistent discharge, hearing loss; erodes bone), **mastoiditis** (swelling and redness behind the ear, pushing the pinna forward), **necrotising (malignant) otitis externa** (older people with diabetes or immunosuppression: severe pain, granulation tissue, facial nerve palsy) and, in adults, **unilateral glue ear** (exclude **nasopharyngeal carcinoma**)."),
+  table(["Condition", "Treatment (NICE)"], [
+        ["**AOM**", "Analgesia; most settle in 3 days; **amoxicillin 5–7 days** if systemically unwell, **under 2 with bilateral AOM**, or **otorrhoea** (perforation)"],
+        ["**Otitis externa**", "**Topical antibiotic ± steroid 7 days**; keep ear dry"],
+        ["**Glue ear**", "**Active observation 3 months**; refer if persistent hearing loss"],
+        ["**Earwax**", "**Olive oil or sodium bicarbonate drops 3–5 days**, then irrigation/microsuction if needed"]], title="Common ear problems", w=[26, 74], k=0),
+  table(["Term", "Meaning"], [
+        ["**OME**", "Otitis media with effusion (glue ear)"],
+        ["**Grommets**", "Ventilation tubes for persistent glue ear"],
+        ["**Cholesteatoma**", "Keratinising skin in the middle ear: refer"],
+        ["**Necrotising otitis externa**", "Skull-base osteomyelitis: same-day ENT"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Older diabetic with severe ear pain and granulation tissue = necrotising otitis externa.**")],
+ example=[
+  head("The case"),
+  para("Ava, **18 months**, has **fever and pulls both ears** for 1 day. Both drums **red and bulging**. Drinking, alert, no meningism."),
+  flow(("Recognise", "Bilateral AOM in a child under 2"),
+       ("Diagnose", "Otoscopy; assess for systemic illness, mastoiditis, meningitis"),
+       ("Manage", "Analgesia; antibiotics reasonable (under 2 with bilateral AOM)"),
+       ("Prescribe", "Amoxicillin 5–7 days (clarithromycin if allergic); safety-net"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Swelling behind the ear, pinna pushed forward?", "**Mastoiditis**: same-day ENT"],
+        ["Foul-smelling discharge for months, hearing loss?", "Possible **cholesteatoma**: ENT referral"],
+        ["Adult with unilateral glue ear?", "ENT to exclude **nasopharyngeal carcinoma**"],
+        ["Itchy painful ear canal after swimming?", "**Otitis externa**: topical antibiotic + steroid 7 days"],
+        ["Button battery in the ear?", "**Emergency removal**"]], w=[44, 56]),
+  pearl("**Most ear infections settle; know the five that don't.**")],
+ summary=[
+  row(card("Recognise", [
+        "AOM: pain, fever, bulging drum",
+        "OE: itchy painful canal, discharge",
+        "Glue ear: hearing loss, dull drum",
+        "Cholesteatoma, mastoiditis, necrotising OE"]),
+       card("Diagnose", [
+        "Otoscopy",
+        "Hearing tests for persistent glue ear",
+        "Swab if recurrent/resistant OE",
+        "Adult unilateral OME → ENT"], kind="soft")),
+  row(card("Manage", [
+        "AOM: analgesia, back-up antibiotics",
+        "Glue ear: **observe 3 months**",
+        "Mastoiditis, necrotising OE → same day",
+        "Button battery → emergency"]),
+       card("Prescribe", [
+        "AOM: **amoxicillin 5–7 days** when indicated",
+        "OE: **topical antibiotic ± steroid 7 days**",
+        "Wax: **olive oil/bicarbonate 3–5 days**",
+        "Avoid aminoglycoside drops with perforation (specialist)"], kind="soft")),
+  pearl("**Look at the drum; know when to worry.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Locate outer vs middle ear first.")

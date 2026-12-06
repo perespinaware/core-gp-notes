@@ -73,3 +73,58 @@ T = topic("childrens-ent", "Children's ENT: tonsils, adenoids, sleep apnoea, for
   "Button batteries and magnets", "Nasal and ear foreign bodies", "Newborn hearing and glue ear", "Neck lumps in children"],
  "about 8 minutes. Batteries and post-tonsillectomy bleeds are emergencies.",
  "SIGN 117 Management of sore throat and indications for tonsillectomy (2010); ENT UK guidance on paediatric obstructive sleep apnoea; NICE CG60 Otitis media with effusion in under 12s; NHS Newborn Hearing Screening Programme; RCEM/NHS England patient safety alerts on button batteries; NICE NG12 Suspected cancer")
+
+enrich(T,
+ basics=[
+  head("Children's ears, noses and throats"),
+  para("Children get frequent ENT infections because their immune systems are developing and their **adenoids and tonsils** are relatively large. Enlarged adenoids and tonsils can cause **obstructive sleep apnoea (OSA)**: snoring with **witnessed pauses**, gasping, restless sleep, bedwetting, daytime tiredness or **behaviour and attention problems**, and sometimes **faltering growth**. Children with Down syndrome, craniofacial conditions or obesity are at higher risk."),
+  para("**Glue ear** is the commonest cause of hearing loss in children: watch for **3 months**, then refer if persistent with hearing loss (grommets or hearing aids; hearing aids are often preferred in **Down syndrome and cleft palate**). Every newborn has a **hearing screen**; a missed screen or parental concern about hearing needs **audiology**. **Foreign bodies** are common: a **button battery** anywhere (swallowed, nose, ear) is an **emergency**. Bleeding after **tonsillectomy** (up to 2 weeks) needs same-day ENT."),
+  table(["Problem", "Action"], [
+        ["**OSA features** (apnoeas, gasping, behaviour, growth)", "Refer ENT (sleep study as needed)"],
+        ["**Glue ear**", "Watchful waiting **3 months**, then audiology/ENT"],
+        ["**Recurrent tonsillitis**", "Tonsillectomy if **7 in 1 year, 5/year for 2 years or 3/year for 3 years**"],
+        ["**Button battery**", "**Emergency (999/ED)**"],
+        ["**Post-tonsillectomy bleed**", "**Same-day ENT/999**"],
+        ["**Missed hearing screen / concern**", "Audiology"]], title="Key actions", w=[40, 60], k=0),
+  table(["Term", "Meaning"], [
+        ["**Adenotonsillectomy**", "Removal of tonsils and adenoids (OSA, recurrent tonsillitis)"],
+        ["**Newborn hearing screen**", "Automated otoacoustic emission/ABR tests in first weeks"],
+        ["**Unilateral nasal discharge (child)**", "Foreign body until proven otherwise"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Foul unilateral nasal discharge in a toddler = foreign body.**")],
+ example=[
+  head("The case"),
+  para("Sam, **5**, **snores loudly** every night; his parents see him **stop breathing** for a few seconds and gasp. He wets the bed, is tired and his teacher reports poor attention. Tonsils large; growth on the 9th centile (was 50th)."),
+  flow(("Recognise", "Features of OSA from adenotonsillar hypertrophy with faltering growth and behaviour effects"),
+       ("Diagnose", "Clinical history; examine tonsils, nose; plot growth"),
+       ("Manage", "ENT referral (adenotonsillectomy often curative; sleep study if needed)"),
+       ("Safety-net", "Breathing difficulty when unwell → urgent"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["3-year-old with foul smelling discharge from one nostril?", "**Nasal foreign body**: remove (parent's kiss/ENT)"],
+        ["Child swallowed a button battery?", "**Emergency**: 999/ED"],
+        ["Bleeding 7 days after tonsillectomy?", "**Same-day ENT/999**"],
+        ["Glue ear for 4 months with hearing loss?", "Refer: grommets or hearing aids"],
+        ["Missed newborn hearing screen?", "Refer to **audiology**"]], w=[44, 56]),
+  pearl("**Snoring with pauses is not normal.**")],
+ summary=[
+  row(card("Recognise", [
+        "OSA: apnoeas, gasping, enuresis, behaviour, growth",
+        "Glue ear: hearing, speech, behaviour",
+        "Foreign bodies: unilateral discharge",
+        "Stridor: croup, laryngomalacia"]),
+       card("Diagnose", [
+        "History, tonsils, growth chart",
+        "Audiology for hearing concerns",
+        "Sleep study (specialist)",
+        "Newborn hearing screen results"], kind="soft")),
+  row(card("Manage", [
+        "OSA → ENT",
+        "Glue ear → **3 months** then refer",
+        "Tonsillectomy: **7 / 5 / 3**",
+        "Button battery, post-tonsillectomy bleed → emergency"]),
+       card("Know", [
+        "Down syndrome/cleft: hearing aids often preferred",
+        "Higher OSA risk: Down syndrome, obesity, craniofacial",
+        "Parent's kiss for nasal FB",
+        "Newborn hearing screen for all"], kind="soft")),
+  pearl("**Sleep, hearing, foreign bodies, bleeding.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note the child's age and symptoms.")

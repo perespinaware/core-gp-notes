@@ -80,3 +80,57 @@ T = topic("sore-throat-tonsils", "Sore throat, tonsillitis and glandular fever",
   "Glandular fever features and advice", "Amoxicillin rash", "Tonsillectomy criteria", "Post-tonsillectomy bleed"],
  "about 8 minutes. Score FeverPAIN in the margin first.",
  "NICE NG84 Sore throat (acute): antimicrobial prescribing (2018); SIGN 117 Management of sore throat and indications for tonsillectomy (2010); NICE CKS Sore throat – acute; NICE CKS Glandular fever (infectious mononucleosis); UKHSA Group A streptococcal infections guidance")
+
+enrich(T,
+ basics=[
+  head("Why throats get sore"),
+  para("Most sore throats are **viral** (common cold viruses, adenovirus, EBV) and settle within **a week**. About a third are caused by **group A streptococcus**, which can respond to antibiotics, though even strep throats usually get better on their own; antibiotics shorten symptoms only slightly and cause side effects and resistance. So the GP's job is to identify people **more likely to have strep** (scoring tools), those who are **systemically very unwell**, and those with **complications**: **quinsy** (peritonsillar abscess), airway compromise, dehydration, or rarely rheumatic fever."),
+  para("**FeverPAIN** (Fever, Purulence, Attend rapidly within 3 days, Inflamed tonsils, No cough/coryza) and **Centor** (exudate, tender anterior nodes, fever, no cough) estimate the chance of strep. **Glandular fever** (EBV) mostly affects teenagers and young adults: sore throat, fever, **posterior cervical nodes**, fatigue, splenomegaly; **amoxicillin causes a rash**, and contact sport should be avoided for at least 4 weeks."),
+  table(["Score", "Action (NICE NG84)"], [
+        ["**FeverPAIN 0–1** / **Centor 0–2**", "**No antibiotic**; self-care"],
+        ["**FeverPAIN 2–3**", "No antibiotic or **back-up** prescription"],
+        ["**FeverPAIN 4–5** / **Centor 3–4**", "Immediate antibiotic or back-up"],
+        ["**Antibiotic**", "**Phenoxymethylpenicillin 5–10 days** (clarithromycin/erythromycin if allergic)"]], title="Scoring and antibiotics", w=[38, 62], k=0),
+  table(["Term", "Meaning"], [
+        ["**Quinsy**", "Peritonsillar abscess: unilateral swelling, uvula deviation, trismus, 'hot potato' voice"],
+        ["**Trismus**", "Difficulty opening the mouth"],
+        ["**Glandular fever**", "EBV infection; heterophile antibody (Monospot) test"],
+        ["**Epiglottitis**", "Drooling, stridor, toxic: don't examine the throat; 999"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Score it, safety-net it, and examine for quinsy.**")],
+ example=[
+  head("The case"),
+  para("Ms L, **19**, has had a sore throat for **2 days**, fever **38.5**, pus on enlarged tonsils, no cough. Eating and drinking. No trismus; uvula central."),
+  flow(("Recognise", "Acute tonsillitis with FeverPAIN 5 (fever, purulence, attended within 3 days, inflamed tonsils, no cough)"),
+       ("Diagnose", "Clinical; no swab routinely; check for quinsy, airway, hydration"),
+       ("Manage", "Analgesia (paracetamol/ibuprofen), fluids, medicated lozenges"),
+       ("Prescribe", "Phenoxymethylpenicillin 500 mg four times daily for 5–10 days; safety-net"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Unilateral swelling, uvula pushed across, trismus?", "**Quinsy**: same-day ENT"],
+        ["Penicillin allergic?", "**Clarithromycin** (or erythromycin in pregnancy) 5 days"],
+        ["Rash after amoxicillin, posterior nodes, tired for weeks?", "**Glandular fever**: Monospot; no contact sport 4 weeks"],
+        ["7 episodes this year, missing school?", "Meets **tonsillectomy** criteria: refer"],
+        ["Drooling, stridor, sitting forward?", "**Epiglottitis**: don't examine; 999"]], w=[44, 56]),
+  pearl("**Most sore throats need no antibiotic; quinsy and airway need same day.**")],
+ summary=[
+  row(card("Recognise", [
+        "Viral vs strep: FeverPAIN/Centor",
+        "Quinsy: trismus, uvula deviation",
+        "Glandular fever: teenager, posterior nodes, fatigue",
+        "Epiglottitis: drooling, stridor"]),
+       card("Diagnose", [
+        "Clinical scores",
+        "Monospot if glandular fever suspected (after 1 week)",
+        "FBC/LFT in glandular fever",
+        "Don't examine throat if epiglottitis suspected"], kind="soft")),
+  row(card("Manage", [
+        "Analgesia, fluids",
+        "Admit: airway, quinsy, severe dehydration, systemically very unwell",
+        "Tonsillectomy: **7 / 5 / 3** rule",
+        "Glandular fever: no contact sport **4 weeks**"]),
+       card("Prescribe", [
+        "**Phenoxymethylpenicillin 5–10 days**",
+        "Allergy: clarithromycin/erythromycin",
+        "**Avoid amoxicillin** (EBV rash)",
+        "Back-up prescriptions where appropriate"], kind="soft")),
+  pearl("**Score, treat selectively, spot the abscess.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Calculate FeverPAIN first.")
