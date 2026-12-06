@@ -84,7 +84,7 @@ T = topic("immunisation-schedule", "Immunisation", "How vaccines work, live vs n
         ["**Cold chain**", "Store at **2–8°C**; record fridge temperatures daily; breach → discuss with manufacturer/UKHSA before use"],
         ["**Route**", "Most IM (anterolateral thigh in infants, deltoid in older children/adults); rotavirus **oral**; LAIV **nasal**; BCG **intradermal**"],
         ["**Bleeding disorders / anticoagulation**", "IM with fine needle and firm pressure for 2 minutes (or deep subcutaneous for some)"],
-        ["**Shingrix**", "2 doses 8 weeks–6 months apart (immunosuppressed: 8 weeks); non-live so safe in immunosuppression"]], w=[28, 72]),
+        ["**Shingrix**", "2 doses **6–12 months apart** (severely immunosuppressed: **8 weeks–6 months** apart); non-live so safe in immunosuppression"]], w=[28, 72]),
    trap("Traps the AKT sets", [
         "Delaying vaccines in a preterm baby to corrected age",
         "Giving rotavirus first dose to a 17-week-old",
