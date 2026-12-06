@@ -93,3 +93,58 @@ T = topic("breast-screening-family-history", "Breast screening and familial brea
   "Surveillance for moderate, high and BRCA", "Chemoprevention by menopausal status", "Tamoxifen and anastrozole adverse effects", "Risk-reducing surgery options"],
  "about 10 minutes. Draw the family tree for every family history stem.",
  "NHS Breast Screening Programme; NICE CG164 Familial breast cancer: classification, care and managing breast cancer and related risks (2013, updated 2023); NICE CKS Breast cancer – managing family history; UK NSC; FSRH UKMEC (2016, amended 2019)")
+
+enrich(T,
+ basics=[
+  head("Screening and family risk"),
+  para("The **NHS Breast Screening Programme** invites women **50 to their 71st birthday** for **mammography every 3 years**; older women can self-refer. Screening finds cancers earlier, but also causes **overdiagnosis** (finding cancers that would never cause harm) and false positives, so informed choice matters. Trans men who still have breast tissue and trans women on oestrogen may need individual arrangements."),
+  para("About 5–10% of breast cancers are linked to inherited genes such as **BRCA1, BRCA2, PALB2** and **TP53**. NICE CG164 uses **family history** to classify risk as **near-population, moderate or high**. Moderate and high-risk women are referred to secondary care/genetics for **enhanced surveillance** (earlier or more frequent mammography; MRI for some), **genetic testing**, and options like **chemoprevention** (**tamoxifen** premenopausal, **anastrozole** postmenopausal) and **risk-reducing surgery**."),
+  table(["Family history clue (refer to secondary care)", "Why"], [
+        ["Breast cancer in a relative **under 40**", "Young onset suggests genetic cause"],
+        ["**Bilateral** breast cancer", "Genetic risk"],
+        ["**Male** breast cancer", "BRCA2"],
+        ["**Ovarian cancer** in the family", "BRCA1/2"],
+        ["Jewish ancestry (Ashkenazi)", "Founder BRCA mutations"],
+        ["Two or more relatives on the same side", "Moderate/high risk"]], title="CG164 red flags", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Overdiagnosis**", "Detecting cancers that wouldn't have caused harm"],
+        ["**Chemoprevention**", "Tamoxifen/anastrozole to reduce risk in moderate/high-risk women"],
+        ["**Risk-reducing mastectomy / BSO**", "Surgery to reduce risk in carriers"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**A single relative over 40 usually means near-population risk**: reassure and screen as normal.")],
+ example=[
+  head("The case"),
+  para("Ms P, **35**, asks about her risk: her **mother** had breast cancer at **38** and her **maternal aunt** had **ovarian cancer** at 50."),
+  flow(("Recognise", "Young-onset breast cancer + ovarian cancer on the same side = possible BRCA"),
+       ("Assess", "Take a 3-generation family history; use referral criteria/tools"),
+       ("Manage", "Refer to secondary care/genetics for risk assessment and testing"),
+       ("Options", "Enhanced surveillance (MRI), chemoprevention, risk-reducing surgery"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Grandmother had breast cancer at 75 only?", "**Near-population risk**: reassure; routine screening from 50"],
+        ["Postmenopausal high-risk woman wants chemoprevention?", "**Anastrozole** (unless severe osteoporosis)"],
+        ["Premenopausal high-risk woman?", "**Tamoxifen** (VTE, endometrial risk)"],
+        ["72-year-old asks for screening?", "Can **self-refer** every 3 years"],
+        ["Brother had breast cancer?", "**Refer** (male breast cancer)"]], w=[44, 56]),
+  pearl("**Young, bilateral, male, ovarian, Ashkenazi: refer.**")],
+ summary=[
+  row(card("Screening", [
+        "**50 to 71st birthday, every 3 years**",
+        "Over 71: self-refer",
+        "Benefits vs overdiagnosis",
+        "Trans patients: individual arrangements"]),
+       card("Family history", [
+        "Near-population: reassure",
+        "Moderate/high: **refer** (CG164)",
+        "Red flags: under 40, bilateral, male, ovarian, Jewish ancestry",
+        "3-generation history"], kind="soft")),
+  row(card("Manage", [
+        "Genetics: BRCA1/2, PALB2, TP53 testing",
+        "Enhanced surveillance (mammogram/MRI)",
+        "Risk-reducing surgery",
+        "Lifestyle: alcohol, weight, activity"]),
+       card("Prescribe", [
+        "Premenopausal: **tamoxifen**",
+        "Postmenopausal: **anastrozole**",
+        "Tamoxifen: VTE, endometrial cancer",
+        "Anastrozole: bone loss"], kind="soft")),
+  pearl("**Screen at 50; refer the strong family histories.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Draw the family tree.")

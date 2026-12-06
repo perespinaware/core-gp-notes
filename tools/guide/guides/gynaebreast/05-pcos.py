@@ -93,3 +93,52 @@ T = topic("pcos", "Polycystic ovary syndrome", "Rotterdam criteria, long-term ri
   "Endometrial protection rule", "Treatment for cycles and hirsutism", "First-line ovulation induction", "Glycaemic monitoring"],
  "about 10 minutes. Identify the patient's goal (cycles, hair, fertility, metabolic) before choosing a drug.",
  "International evidence-based guideline for the assessment and management of polycystic ovary syndrome (2023); NICE CKS Polycystic ovary syndrome; RCOG Green-top Guideline 33 (2014); NICE CG156 Fertility problems (2013, updated 2017); BNF")
+
+enrich(T,
+ basics=[
+  head("What PCOS is"),
+  para("**Polycystic ovary syndrome (PCOS)** is a common hormonal condition (up to 1 in 10 women) driven by **insulin resistance** and excess **androgens** (male-type hormones). The ovaries contain many small follicles that don't mature and release an egg, so ovulation is irregular. Features: **irregular or absent periods**, **hirsutism**, **acne**, scalp hair thinning, weight gain and **subfertility**. The 'cysts' are follicles; they aren't harmful and aren't needed for diagnosis if the other criteria are met."),
+  para("Diagnosis uses the **Rotterdam criteria** (2 of 3): **oligo/anovulation**, **clinical or biochemical hyperandrogenism**, **polycystic ovaries on ultrasound** (not used under about 20 years after menarche), after excluding mimics (thyroid, prolactin, non-classical CAH, androgen-secreting tumour, Cushing's). Long-term risks: **type 2 diabetes**, gestational diabetes, dyslipidaemia, **endometrial hyperplasia/cancer** (from infrequent periods), sleep apnoea and depression."),
+  table(["Term", "Meaning"], [
+        ["**Rotterdam criteria**", "2 of: anovulation, hyperandrogenism, polycystic ovaries"],
+        ["**Hyperandrogenism**", "Hirsutism, acne, raised testosterone/free androgen index"],
+        ["**Endometrial protection**", "Induce a bleed at least every 3–4 months (progestogen/COC)"],
+        ["**Letrozole**", "First-line ovulation induction (specialist)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Fewer than 3–4 periods a year = protect the endometrium.**")],
+ example=[
+  head("The case"),
+  para("Ms A, **26**, has **periods every 2–4 months**, acne and hirsutism. BMI **32**. Testosterone mildly raised; prolactin and TSH normal. Not planning pregnancy now."),
+  flow(("Recognise", "Oligomenorrhoea + hyperandrogenism = PCOS (Rotterdam: 2 of 3 already)"),
+       ("Diagnose", "Exclude mimics; testosterone over about 5 nmol/L or rapid virilisation → tumour work-up"),
+       ("Manage", "Weight loss 5–10%; HbA1c/OGTT and lipids; mood; OSA screen"),
+       ("Prescribe", "COC for cycles, acne and hirsutism (endometrial protection); eflornithine cream for facial hair"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Wants to conceive?", "Weight loss; refer: **letrozole** (or clomifene) under specialist"],
+        ["Amenorrhoea for 6 months, not on hormones?", "Induce a withdrawal bleed (progestogen); ultrasound endometrium if prolonged"],
+        ["Pregnant with PCOS?", "Screen for **gestational diabetes** (OGTT)"],
+        ["Spironolactone for hirsutism?", "Specialist; needs **effective contraception** (teratogenic)"],
+        ["Rapid virilisation, deep voice?", "**Androgen-secreting tumour**: urgent"]], w=[44, 56]),
+  pearl("**PCOS care is long term: weight, glucose, endometrium, mood.**")],
+ summary=[
+  row(card("Recognise", [
+        "Irregular periods, hirsutism, acne, weight gain",
+        "Subfertility",
+        "Rotterdam: **2 of 3**",
+        "Virilisation = not PCOS"]),
+       card("Diagnose", [
+        "Testosterone, SHBG, LH/FSH, prolactin, TSH, 17-OHP",
+        "Pelvic ultrasound (adults)",
+        "HbA1c/OGTT, lipids",
+        "Exclude Cushing's, tumour"], kind="soft")),
+  row(card("Manage", [
+        "**5–10% weight loss**",
+        "Annual glycaemic check if risk",
+        "Endometrial protection",
+        "Mood, OSA, CV risk"]),
+       card("Prescribe", [
+        "**COC** for cycles and hirsutism",
+        "Progestogen bleeds if not on COC",
+        "**Letrozole** for ovulation (specialist)",
+        "Spironolactone: **teratogenic**"], kind="soft")),
+  pearl("**Two of three, exclude mimics, manage risk for life.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Apply Rotterdam then exclude mimics.")

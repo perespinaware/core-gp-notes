@@ -97,3 +97,56 @@ T = topic("vaginal-discharge-vulval", "Vaginal discharge and vulval conditions",
   "Recurrent thrush workup and maintenance", "Trichomonas treatment and STI screen", "Lichen sclerosus features, regimen and cancer risk", "Vulval cancer referral criteria"],
  "about 10 minutes. Pin down the discharge type and pregnancy status first.",
  "BASHH UK national guidelines on bacterial vaginosis, vulvovaginal candidiasis (2019) and Trichomonas vaginalis (2021); NICE CKS Vaginal discharge; NICE CKS Lichen sclerosus; NICE NG12 Suspected cancer; BNF")
+
+enrich(T,
+ basics=[
+  head("Vaginal discharge and vulval problems"),
+  para("Some vaginal discharge is **normal** and varies with the cycle. Abnormal discharge has three common non-STI causes. **Bacterial vaginosis (BV)**: overgrowth of anaerobes; thin grey discharge with a **fishy odour**, **pH over 4.5**, not itchy. **Vulvovaginal candidiasis (thrush)**: thick white 'cottage cheese' discharge, **itch**, soreness, pH normal. **Trichomonas vaginalis (TV)**: an STI; frothy yellow-green discharge, itch, pH raised. **Chlamydia and gonorrhoea** may cause discharge too; assess **STI risk**."),
+  para("**Vulval** symptoms include **lichen sclerosus** (white, shiny, thinned skin, itching, figure-of-eight pattern; small risk of vulval cancer; treat with potent topical steroid), lichen planus, eczema/dermatitis, **vulvodynia** (pain without visible cause) and **vulval cancer** (lump, ulcer, bleeding, persistent itch in older women). **Pregnancy** changes treatment choices: avoid oral fluconazole."),
+  table(["", "BV", "Candida", "TV"], [
+        ["Discharge", "Thin, grey/white, **fishy**", "Thick, white, curdy", "Frothy, yellow-green"],
+        ["Itch", "No", "**Yes**", "Yes"],
+        ["pH", "**Over 4.5**", "Normal (4.5 or less)", "Over 4.5"],
+        ["Treatment", "**Metronidazole**", "Clotrimazole pessary / fluconazole", "**Metronidazole**; treat partner"]], title="Common discharge causes", w=[16, 28, 28, 28], k=0),
+  table(["Term", "Meaning"], [
+        ["**Recurrent thrush**", "4+ episodes a year: induction-maintenance fluconazole"],
+        ["**Lichen sclerosus**", "Chronic inflammatory skin condition of the vulva"],
+        ["**Vulvodynia**", "Chronic vulval pain without visible cause"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**pH helps: over 4.5 = BV or TV; normal = candida.**")],
+ example=[
+  head("The case"),
+  para("Ms V, **29**, has a **thin grey discharge with a fishy smell**, worse after sex. No itch. pH **5.5**. Regular partner, low STI risk; she's **18 weeks pregnant**."),
+  flow(("Recognise", "BV (fishy, raised pH, no itch)"),
+       ("Diagnose", "Clinical with pH; STI testing if risk; high vaginal swab if recurrent or pregnant with symptoms"),
+       ("Manage", "Treat symptomatic BV in pregnancy; advise avoiding douching and perfumed products"),
+       ("Prescribe", "Oral metronidazole (avoid high-dose single dose in pregnancy) or intravaginal gel/clindamycin"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Itch and curdy discharge in pregnancy?", "**Clotrimazole pessary** (no oral fluconazole)"],
+        ["Frothy discharge, new partner?", "**TV**: NAAT; metronidazole; treat partner; full STI screen"],
+        ["70-year-old with itchy white shiny vulval skin?", "**Lichen sclerosus**: clobetasol propionate 0.05%; long-term follow-up"],
+        ["Persistent vulval ulcer at 75?", "**Suspected cancer pathway**"],
+        ["Thrush 5 times a year?", "Check glucose; **fluconazole induction then weekly for 6 months**"]], w=[44, 56]),
+  pearl("**Fishy = BV; itchy = thrush; frothy = TV (treat the partner).**")],
+ summary=[
+  row(card("Recognise", [
+        "BV: fishy, thin, no itch",
+        "Candida: itch, curdy",
+        "TV: frothy, STI",
+        "Vulval: LS (white, shiny), cancer (lump, ulcer)"]),
+       card("Diagnose", [
+        "**pH**; STI risk assessment and NAATs",
+        "HVS if recurrent, pregnant, treatment failure",
+        "Glucose if recurrent thrush",
+        "Biopsy for atypical vulval lesions"], kind="soft")),
+  row(card("Manage", [
+        "Avoid douching/perfumed products",
+        "TV: treat partner, full STI screen",
+        "LS: long-term follow-up (cancer risk)",
+        "Vulval lump/ulcer → suspected cancer pathway"]),
+       card("Prescribe", [
+        "BV/TV: **metronidazole**",
+        "Thrush: clotrimazole; **fluconazole** (not in pregnancy)",
+        "LS: **clobetasol propionate 0.05%**",
+        "Recurrent thrush: induction + maintenance"], kind="soft")),
+  pearl("**Match the discharge, check the pH, consider STIs and pregnancy.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note pH, itch and pregnancy.")

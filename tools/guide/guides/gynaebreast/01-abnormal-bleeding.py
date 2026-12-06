@@ -97,3 +97,59 @@ T = topic("abnormal-uterine-bleeding", "Heavy, irregular and postmenopausal blee
   "Endometrial thickness threshold", "Endometrial cancer risk factors", "Causes and workup of IMB and PCB", "Tranexamic acid dose and contraindication"],
  "about 10 minutes. Note age and menopausal status first.",
  "NICE NG88 Heavy menstrual bleeding: assessment and management (2018, updated 2021); NICE NG12 Suspected cancer: recognition and referral; NICE CKS Menorrhagia; NICE CKS Post-menopausal bleeding; BNF; FSRH guidance on problematic bleeding with hormonal contraception (2015)")
+
+enrich(T,
+ basics=[
+  head("Understanding abnormal uterine bleeding"),
+  para("A normal menstrual cycle lasts **21–35 days**, with bleeding for up to about 8 days. **Heavy menstrual bleeding (HMB)** is defined by its **impact on quality of life**, not by measuring blood loss: flooding, clots, changing protection hourly, time off work. Causes are summarised by **PALM–COEIN**: structural (**P**olyps, **A**denomyosis, **L**eiomyoma/fibroids, **M**alignancy) and non-structural (**C**oagulopathy, **O**vulatory dysfunction such as PCOS or perimenopause, **E**ndometrial, **I**atrogenic such as anticoagulants or hormones, **N**ot yet classified). Most HMB has no structural cause."),
+  para("**Intermenstrual** and **postcoital bleeding** need an STI screen and a look at the **cervix** (ectropion, polyps, cervicitis, cancer). **Postmenopausal bleeding** (bleeding 12+ months after the last period) is **endometrial cancer until proven otherwise** in women 55+: suspected cancer pathway. NICE NG88 puts the **LNG-IUS** first for HMB without significant structural disease."),
+  table(["Term", "Meaning"], [
+        ["**HMB**", "Heavy menstrual bleeding affecting quality of life"],
+        ["**IMB / PCB**", "Intermenstrual / postcoital bleeding"],
+        ["**PMB**", "Postmenopausal bleeding: 12+ months after last period"],
+        ["**LNG-IUS**", "52 mg levonorgestrel intrauterine system (Mirena)"],
+        ["**Endometrial thickness**", "On TVUS; 4 mm or more in PMB → biopsy/hysteroscopy"],
+        ["**Tranexamic acid / mefenamic acid**", "Non-hormonal HMB treatments (taken during periods)"]], title="Key terms", w=[28, 72], k=0),
+  table(["Bleeding pattern", "First thoughts"], [
+        ["**Heavy, regular**", "Fibroids, adenomyosis, no cause; anaemia"],
+        ["**Irregular**", "Anovulation (PCOS, perimenopause, thyroid), pregnancy, hormones"],
+        ["**IMB/PCB**", "STI (chlamydia), cervical ectropion/polyp, cervical cancer"],
+        ["**PMB**", "Atrophy commonest; **endometrial cancer** must be excluded"]], title="Patterns", w=[30, 70], k=0),
+  pearl("**PMB at 55+ = suspected cancer pathway.** Every time.")],
+ example=[
+  head("The case"),
+  para("Ms N, **42**, has **heavy regular periods** with flooding and clots; she's tired. Uterus not enlarged on exam. Hb **104**, ferritin **9**. She has completed her family and doesn't want surgery."),
+  flow(("Recognise", "HMB with iron-deficiency anaemia; no suggestion of large fibroids"),
+       ("Diagnose", "FBC (done); ultrasound only if large/palpable fibroids or suspected adenomyosis/pathology; coagulation if history suggests"),
+       ("Manage", "Offer LNG-IUS first; alternatives: tranexamic acid, NSAID, COC, cyclical progestogen"),
+       ("Prescribe", "Iron replacement; LNG-IUS; review in 3–6 months"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Postcoital bleeding at 32?", "**STI screen**, examine cervix; abnormal-looking cervix → suspected cancer pathway"],
+        ["PMB at 58?", "**Suspected cancer pathway** (TVUS: 4 mm+ → biopsy)"],
+        ["PMB at 52 on HRT?", "Unscheduled bleeding on HRT: review; persistent beyond 3–6 months or heavy → refer"],
+        ["Heavy bleeding with a fibroid uterus of 16 weeks size?", "**Ultrasound**; gynae referral"],
+        ["Wants non-hormonal treatment during periods?", "**Tranexamic acid** ± mefenamic acid"]], w=[44, 56]),
+  pearl("**HMB: LNG-IUS first. PMB: refer.**")],
+ summary=[
+  row(card("Recognise", [
+        "HMB: impact on life",
+        "IMB/PCB: cervix and STI",
+        "PMB: 12+ months after last period",
+        "PALM–COEIN causes"]),
+       card("Diagnose", [
+        "**FBC** for all HMB; pregnancy test",
+        "Ultrasound if fibroids/pathology suspected",
+        "STI screen + speculum for IMB/PCB",
+        "PMB: TVUS (4 mm+ → biopsy)"], kind="soft")),
+  row(card("Manage", [
+        "**PMB 55+ → suspected cancer pathway**",
+        "Abnormal cervix → suspected cancer pathway",
+        "Persistent IMB → gynae",
+        "Refer if treatment fails or large fibroids"]),
+       card("Prescribe", [
+        "**LNG-IUS** first-line HMB",
+        "Tranexamic acid, NSAIDs, COC, progestogens",
+        "Iron for anaemia",
+        "Ulipristal: restricted (liver)"], kind="soft")),
+  pearl("**Impact defines HMB; age defines PMB urgency.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Define the bleeding pattern first.")

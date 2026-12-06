@@ -93,3 +93,58 @@ T = topic("cervical-screening-cancer", "Cervical screening and cervical cancer",
   "HPV vaccination schedule and eligibility", "CIN grades and LLETZ", "Cervical cancer risk factors", "Test of cure timing"],
  "about 10 minutes. For result questions, ask: HPV status, then cytology.",
  "NHS Cervical Screening Programme guidance and Extended Screening Interval Clinical Pathway protocol (UKHSA/NHS England, July 2025); NICE NG12 Suspected cancer; UKHSA Green Book chapter 18a HPV; NICE CKS Cervical screening")
+
+enrich(T,
+ basics=[
+  head("How cervical screening works"),
+  para("Almost all cervical cancers are caused by persistent infection with **high-risk human papillomavirus (HPV)**, a common sexually transmitted virus that usually clears by itself. In some people it persists and causes **cell changes (CIN)** that can progress to cancer over years. Screening finds and treats these changes before cancer develops. In England, samples are **tested for high-risk HPV first**; only HPV-positive samples go on to **cytology** (looking at the cells). If HPV is negative, the risk is very low, which is why screening intervals have lengthened."),
+  para("From **July 2025**, people aged **25–64** who test HPV-negative are invited **every 5 years**. HPV-positive with normal cytology → **repeat in 12 months**; HPV-positive with abnormal cytology → **colposcopy**. Screening is **for people without symptoms**: someone with symptoms (postcoital or intermenstrual bleeding, abnormal-looking cervix) needs **examination and referral**, not a smear. **HPV vaccination** reduces risk but vaccinated people still need screening."),
+  table(["Result", "Next step"], [
+        ["**HPV negative**", "Routine recall (5 years, 25–64)"],
+        ["**HPV positive, cytology normal**", "Repeat in **12 months** (then colposcopy if still positive at 24 months)"],
+        ["**HPV positive, cytology abnormal** (any grade)", "**Colposcopy**"],
+        ["**Inadequate**", "Repeat in 3 months"]], title="Results pathway", w=[40, 60], k=0),
+  table(["Term", "Meaning"], [
+        ["**hrHPV**", "High-risk HPV types (16, 18 most important)"],
+        ["**CIN 1–3**", "Cervical intraepithelial neoplasia (pre-cancer grades)"],
+        ["**Dyskaryosis**", "Abnormal cells on cytology (borderline, low-grade, high-grade)"],
+        ["**LLETZ**", "Loop excision of the transformation zone"],
+        ["**Test of cure**", "HPV test 6 months after treatment"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Symptoms need examination, not a screening test.**")],
+ example=[
+  head("The case"),
+  para("Ms R, **31**, receives a result: **HPV positive, cytology normal**. She's anxious and asks if she has cancer. She was vaccinated at school."),
+  flow(("Recognise", "HPV positive with normal cells: common, usually clears"),
+       ("Explain", "HPV is very common, usually cleared by the immune system; no abnormal cells now"),
+       ("Manage", "Repeat test in 12 months; colposcopy if abnormal or HPV persists at 24 months"),
+       ("Support", "Smoking cessation (helps clear HPV); safety-net for symptoms"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["HPV positive, borderline dyskaryosis?", "**Colposcopy**"],
+        ["Postcoital bleeding and a normal smear last year?", "**Examine cervix**; abnormal-looking → suspected cancer pathway"],
+        ["Age 66, never had an abnormal result?", "Ceased screening (only if recent abnormal)"],
+        ["Trans man with a cervix?", "**Eligible**: invite if registered as male (may need manual recall)"],
+        ["Pregnant and due screening?", "Defer until **12 weeks postnatal** (unless previous abnormal)"]], w=[44, 56]),
+  pearl("**HPV first: negative = 5 years; positive = cytology decides.**")],
+ summary=[
+  row(card("Recognise", [
+        "HPV causes almost all cervical cancer",
+        "Symptoms: PCB, IMB, discharge, pain",
+        "Screening is for asymptomatic people",
+        "Smoking and immunosuppression increase risk"]),
+       card("Screen", [
+        "**25–64**, **every 5 years** if HPV negative (from July 2025)",
+        "HPV+ normal cytology → **12 months**",
+        "HPV+ abnormal cytology → **colposcopy**",
+        "Inadequate → repeat 3 months"], kind="soft")),
+  row(card("Manage", [
+        "Symptoms → examine; abnormal cervix → suspected cancer pathway",
+        "Pregnancy: defer to 12 weeks postnatal",
+        "Trans men with a cervix: eligible",
+        "Immunosuppressed (HIV): more frequent"]),
+       card("Know", [
+        "Vaccinated people still screen",
+        "LLETZ: small preterm birth risk",
+        "Test of cure at 6 months",
+        "Over 65: only if recent abnormal"], kind="soft")),
+  pearl("**Screen the well; examine the symptomatic.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Read the HPV result first.")

@@ -99,3 +99,52 @@ T = topic("ovarian-cysts-cancer-fibroids", "Fibroids, ovarian cysts and ovarian 
   "Management of premenopausal and postmenopausal cysts", "RMI components", "Fibroid symptoms and treatment options", "Ovarian cancer risk and protective factors"],
  "about 10 minutes. Ask: age over 50, persistent symptoms, CA125 done?",
  "NICE CG122 Ovarian cancer: recognition and initial management (2011, updated 2023); NICE NG12 Suspected cancer: recognition and referral; RCOG Green-top Guidelines 62 and 34; NICE NG88 Heavy menstrual bleeding (2018, updated 2021); MHRA ulipristal acetate (Esmya) restrictions (2021)")
+
+enrich(T,
+ basics=[
+  head("Fibroids, cysts and ovarian cancer"),
+  para("**Fibroids** (leiomyomas) are benign smooth-muscle tumours of the uterus, very common (especially in Black women), oestrogen-dependent and shrinking after menopause. Many cause no symptoms; others cause **heavy bleeding**, pressure symptoms (urinary frequency, constipation), pain or subfertility. **Ovarian cysts** are mostly **functional** (follicular or corpus luteum) in premenopausal women and resolve; others are benign tumours (dermoid, endometrioma). Complications: **torsion** and rupture."),
+  para("**Ovarian cancer** is often found late because symptoms are vague: **persistent bloating**, early satiety, pelvic or abdominal pain, **urinary urgency/frequency**, and new **IBS-type symptoms in women over 50**. NICE NG12: in women with these symptoms (especially **50+**), check **CA125**; if **35 IU/mL or more**, arrange **pelvic ultrasound**; refer on the suspected cancer pathway if ultrasound suggests cancer, or immediately if there's **ascites or a pelvic/abdominal mass** (not obviously fibroids)."),
+  table(["Term", "Meaning"], [
+        ["**CA125**", "Tumour marker: also raised in endometriosis, fibroids, PID, pregnancy, liver disease"],
+        ["**RMI**", "Risk of malignancy index (ultrasound, menopausal status, CA125)"],
+        ["**Simple cyst**", "Thin-walled, fluid-filled, usually benign"],
+        ["**BRCA1/2**", "Inherited mutations raising ovarian and breast cancer risk"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**New 'IBS' over 50 = CA125.**")],
+ example=[
+  head("The case"),
+  para("Mrs H, **61**, has had **bloating most days for 6 weeks**, feels full quickly and needs to pass urine more often. Abdominal exam: no mass, no ascites."),
+  flow(("Recognise", "Persistent bloating, early satiety, urinary frequency over 50 = possible ovarian cancer"),
+       ("Diagnose", "CA125; if 35+ → pelvic ultrasound"),
+       ("Manage", "Ultrasound suggests cancer → suspected cancer pathway; normal → assess other causes, safety-net"),
+       ("Note", "Ascites or a pelvic mass → refer immediately without waiting for CA125"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["CA125 20, symptoms persist?", "Look for other causes; **safety-net**; re-test if symptoms continue"],
+        ["Premenopausal woman, 4 cm simple cyst?", "Usually functional: repeat ultrasound (6–12 weeks) or gynae per size"],
+        ["Sudden severe pain and vomiting with a known cyst?", "**Torsion**: same day"],
+        ["Fibroids with HMB, wants to keep fertility?", "Medical options; myomectomy referral"],
+        ["Mother and sister had ovarian cancer?", "Familial risk: **genetics referral** (BRCA)"]], w=[44, 56]),
+  pearl("**CA125 35+ → ultrasound; mass or ascites → refer now.**")],
+ summary=[
+  row(card("Recognise", [
+        "Fibroids: HMB, pressure, bulky uterus",
+        "Cysts: often incidental; torsion = sudden pain",
+        "Ovarian cancer: **persistent bloating, early satiety, pain, urinary symptoms**",
+        "New IBS **over 50**"]),
+       card("Diagnose", [
+        "**CA125** → if **35+**, pelvic ultrasound",
+        "Ascites/mass → suspected cancer pathway directly",
+        "Pelvic ultrasound for fibroids/cysts",
+        "CA125 false positives: endometriosis, PID, pregnancy"], kind="soft")),
+  row(card("Manage", [
+        "Ovarian cancer suspicion → suspected cancer pathway",
+        "Simple cysts: follow up by size/menopausal status",
+        "Torsion → same day",
+        "Family history → genetics"]),
+       card("Fibroids", [
+        "LNG-IUS (if cavity not distorted), tranexamic acid",
+        "GnRH analogue pre-surgery (specialist)",
+        "Myomectomy, embolisation, hysterectomy",
+        "Shrink after menopause"], kind="soft")),
+  pearl("**Persistent vague symptoms over 50: CA125, then scan.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note age and persistence of symptoms.")

@@ -92,3 +92,58 @@ T = topic("breast-symptoms-referral", "Breast symptoms and breast cancer referra
   "Signs of abscess and inflammatory cancer", "Nipple discharge patterns", "Paget's disease features", "Drugs causing gynaecomastia"],
  "about 10 minutes. Age and laterality decide most breast referral questions.",
  "NICE NG12 Suspected cancer: recognition and referral (breast); NICE CKS Breast cancer – recognition and referral; NICE CKS Mastitis and breast abscess; NICE CKS Breast pain – cyclical; Association of Breast Surgery best practice diagnostic guidelines")
+
+enrich(T,
+ basics=[
+  head("Making sense of breast symptoms"),
+  para("Most breast symptoms are **benign**. Breast tissue changes with the menstrual cycle, pregnancy, breastfeeding and menopause. Common benign problems: **fibroadenoma** (smooth, mobile 'breast mouse' in young women), **cysts** (smooth, often sudden, in women 35–55), **cyclical breast pain**, **fibrocystic change**, **duct ectasia** (nipple discharge, older women), **mastitis** and **breast abscess** (usually while breastfeeding). **Breast cancer** most often presents as a **painless, hard, irregular lump**, but also as skin tethering, nipple retraction, peau d'orange, a unilateral bloody discharge or an axillary lump."),
+  para("NICE NG12 makes referral age-based: refer on the suspected cancer pathway anyone **30 and over** with an **unexplained breast lump** (with or without pain), and **50 and over** with nipple **discharge, retraction or other concerning change in one nipple only**. Under 30 with a lump: consider non-urgent referral. Skin changes suggesting cancer or an unexplained **axillary lump** at 30+ also need referral. **Men** get breast cancer too (unilateral firm subareolar mass, 50+)."),
+  table(["Condition", "Typical features"], [
+        ["**Fibroadenoma**", "Young, smooth, mobile, rubbery, painless"],
+        ["**Cyst**", "35–55, smooth, may be tender, sudden"],
+        ["**Cyclical mastalgia**", "Bilateral, premenstrual, diffuse"],
+        ["**Mastitis / abscess**", "Breastfeeding, red, hot, tender, fever; abscess = fluctuant"],
+        ["**Duct ectasia**", "Older, multiple-duct discharge, nipple inversion (slit-like)"],
+        ["**Breast cancer**", "Hard, irregular, fixed, skin/nipple changes, axillary nodes"]], title="Breast conditions", w=[28, 72], k=0),
+  table(["Term", "Meaning"], [
+        ["**Triple assessment**", "Clinical exam + imaging (mammography/ultrasound) + biopsy"],
+        ["**Peau d'orange**", "Dimpled orange-peel skin (lymphatic involvement)"],
+        ["**Paget's disease of the nipple**", "Eczema-like nipple change: underlying cancer"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**30+ with an unexplained lump → suspected cancer pathway.** Nipple eczema that doesn't respond = Paget's until proven otherwise.")],
+ example=[
+  head("The case"),
+  para("Mrs L, **47**, found a **lump** in her right breast 2 weeks ago. Examination: **2 cm hard, irregular, non-tender** lump in the upper outer quadrant; no skin change; small palpable axillary node."),
+  flow(("Recognise", "Unexplained breast lump at 30+ with concerning features"),
+       ("Diagnose", "Triple assessment in breast clinic"),
+       ("Manage", "Suspected cancer pathway referral; explain and support"),
+       ("Note", "Don't arrange imaging yourself first; refer directly"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["24-year-old, smooth mobile lump?", "Likely **fibroadenoma**: consider non-urgent referral"],
+        ["Breastfeeding, red hot wedge, fever?", "**Mastitis**: continue breastfeeding/expressing; **flucloxacillin** if not settling or infected"],
+        ["Fluctuant tender mass while breastfeeding?", "**Abscess**: same-day/urgent drainage"],
+        ["Cyclical bilateral pain, normal exam?", "Reassure; well-fitting bra; topical NSAID"],
+        ["Unilateral bloody nipple discharge at 55?", "**Suspected cancer pathway**"]], w=[44, 56]),
+  pearl("**Age and features decide urgency; refer, don't scan.**")],
+ summary=[
+  row(card("Recognise", [
+        "Benign: fibroadenoma, cyst, mastalgia, duct ectasia",
+        "Infection: mastitis, abscess (breastfeeding)",
+        "Cancer: hard irregular lump, skin/nipple changes, axillary node",
+        "Men: subareolar mass 50+"]),
+       card("Refer (NG12)", [
+        "**30+ unexplained lump** → suspected cancer pathway",
+        "**50+ unilateral nipple discharge/retraction/change**",
+        "Skin changes of cancer; **30+ axillary lump**",
+        "Under 30 lump → consider non-urgent"], kind="soft")),
+  row(card("Manage", [
+        "Triple assessment in breast clinic",
+        "Mastitis: keep feeding; analgesia",
+        "Abscess → drainage",
+        "Mastalgia: bra, reassurance"]),
+       card("Prescribe", [
+        "Mastitis: **flucloxacillin** (erythromycin/clarithromycin if allergic)",
+        "Mastalgia: topical NSAID",
+        "Avoid hormones that worsen pain if possible",
+        "Paget's nipple: don't treat as eczema repeatedly"], kind="soft")),
+  pearl("**Over 30 with a lump: refer.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note age and features.")

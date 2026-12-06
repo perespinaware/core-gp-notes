@@ -77,3 +77,56 @@ T = topic("gynaecological-cancers", "Gynaecological cancers: endometrial, cervic
   "Cervical cancer and examining the cervix", "Lichen sclerosus and vulval cancer", "Lynch syndrome", "Prevention and screening"],
  "about 8 minutes. PMB over 55 is always an urgent referral.",
  "NICE NG12 Suspected cancer: recognition and referral (updated 2025); BGCS Uterine cancer guidelines; BGCS Vulval cancer guidelines; RCOG/BSGE Management of endometrial hyperplasia; NICE CKS Lichen sclerosus; NHS Cervical Screening Programme; UKHSA HPV vaccination programme")
+
+enrich(T,
+ basics=[
+  head("The gynaecological cancers GPs must spot"),
+  para("**Endometrial cancer** is the most common gynaecological cancer in the UK. It usually presents early with **postmenopausal bleeding**. Risk is driven by **unopposed oestrogen**: obesity, PCOS, nulliparity, late menopause, tamoxifen, oestrogen-only HRT with a uterus, diabetes and **Lynch syndrome**. **Cervical cancer** affects younger women (HPV): postcoital or intermenstrual bleeding, discharge, an abnormal-looking cervix. **Vulval cancer** mostly affects older women, often on a background of **lichen sclerosus**: lump, ulcer, bleeding, persistent itch or pain. **Vaginal cancer** is rare. (Ovarian cancer is in the Fibroids and ovarian topic.)"),
+  para("NICE NG12: **PMB at 55+** → suspected cancer pathway; under 55 → consider. Transvaginal ultrasound: **endometrial thickness 4 mm or more** (or irregular) → hysteroscopy/biopsy. An abnormal-looking cervix → suspected cancer pathway **regardless of smear history**. An unexplained vulval lump, ulcer or bleeding → suspected cancer pathway."),
+  table(["Cancer", "Presents with", "Risk factors"], [
+        ["**Endometrial**", "**PMB**, IMB in perimenopause, abnormal discharge", "Obesity, PCOS, tamoxifen, unopposed oestrogen, diabetes, **Lynch**"],
+        ["**Cervical**", "PCB, IMB, discharge, pelvic pain", "**HPV**, smoking, immunosuppression, no screening"],
+        ["**Vulval**", "Lump, ulcer, bleeding, itch", "Older age, **lichen sclerosus**, VIN, HPV"],
+        ["**Ovarian** (see topic 6)", "Bloating, satiety, pain, urinary symptoms", "BRCA, age, nulliparity"]], title="Gynaecological cancers", w=[16, 40, 44], k=0),
+  table(["Term", "Meaning"], [
+        ["**Endometrial hyperplasia**", "Thickened endometrium; atypical hyperplasia is pre-cancer"],
+        ["**Lynch syndrome**", "Inherited: endometrial, colorectal, ovarian cancers"],
+        ["**VIN**", "Vulval intraepithelial neoplasia (pre-cancer)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**An abnormal-looking cervix needs referral, not a smear.**")],
+ example=[
+  head("The case"),
+  para("Mrs Y, **63**, BMI **38**, type 2 diabetes, has **vaginal bleeding** for 2 weeks, 12 years after her menopause. She took tamoxifen for 5 years in the past."),
+  flow(("Recognise", "PMB at 55+ with endometrial cancer risk factors (obesity, diabetes, tamoxifen)"),
+       ("Diagnose", "Suspected cancer pathway; TVUS → 4 mm+ or irregular → hysteroscopy/biopsy"),
+       ("Manage", "Refer promptly; examine (speculum) to exclude other sources"),
+       ("Support", "Explain; manage weight and diabetes"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["34-year-old with postcoital bleeding, cervix looks ulcerated?", "**Suspected cancer pathway** (don't wait for a smear)"],
+        ["78-year-old with lichen sclerosus and a new vulval ulcer?", "**Suspected cancer pathway**"],
+        ["Woman with Lynch syndrome asks about risk?", "Endometrial/ovarian surveillance discussion; risk-reducing surgery options (specialist)"],
+        ["PMB on continuous combined HRT?", "Assess; persistent → refer"],
+        ["Endometrial thickness 3 mm, no further bleeding?", "Low risk; safety-net; refer if recurs"]], w=[44, 56]),
+  pearl("**PMB, abnormal cervix, vulval lump: three doors to the cancer pathway.**")],
+ summary=[
+  row(card("Recognise", [
+        "Endometrial: **PMB**",
+        "Cervical: PCB, IMB, abnormal cervix",
+        "Vulval: lump, ulcer, itch (LS)",
+        "Risk: obesity, tamoxifen, Lynch, HPV"]),
+       card("Diagnose", [
+        "PMB 55+ → **suspected cancer pathway**",
+        "TVUS: **4 mm+** → biopsy",
+        "Speculum exam always",
+        "Vulval biopsy (specialist)"], kind="soft")),
+  row(card("Manage", [
+        "Abnormal cervix → refer **regardless of smear**",
+        "LS: long-term follow-up",
+        "Lynch: specialist surveillance",
+        "Support and information"]),
+       card("Know", [
+        "Unopposed oestrogen = endometrial risk",
+        "Progestogen protects the endometrium",
+        "HPV vaccine and screening prevent cervical cancer",
+        "Ovarian cancer: see topic 6"], kind="soft")),
+  pearl("**Bleeding after the menopause is never normal.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note age and bleeding pattern.")

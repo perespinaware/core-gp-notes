@@ -95,3 +95,53 @@ T = topic("incontinence-prolapse", "Urinary incontinence and pelvic organ prolap
   "Antimuscarinic cautions and the frail older woman rule", "Mirabegron and BP", "Prolapse symptoms and treatments", "When to refer"],
  "about 10 minutes. Decide the incontinence type before treatment.",
  "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019); NICE CKS Incontinence – urinary, in women; NICE CKS Prolapse – female genital; NICE TA290 Mirabegron (2013); BNF")
+
+enrich(T,
+ basics=[
+  head("Pelvic floor problems in women"),
+  para("The **pelvic floor** is a hammock of muscles and connective tissue supporting the bladder, uterus and bowel and helping to keep the urethra closed. Pregnancy and vaginal birth, menopause (oestrogen loss), obesity, chronic cough, constipation and heavy lifting weaken it. Results: **stress urinary incontinence**, **overactive bladder** (urgency), and **pelvic organ prolapse** (bladder, uterus or rectum bulging into the vagina, causing a dragging feeling, a lump, or urinary/bowel symptoms)."),
+  para("Treatment starts conservatively: **supervised pelvic floor muscle training for at least 3 months** (stress), **bladder training for at least 6 weeks** (urge), weight loss, treating constipation and cough, **vaginal oestrogen** for atrophy. Prolapse options are watchful waiting, pelvic floor training, a **pessary**, or surgery. Avoid **immediate-release oxybutynin** in frail older women (anticholinergic burden)."),
+  table(["Term", "Meaning"], [
+        ["**Cystocele**", "Bladder prolapse into the anterior vaginal wall"],
+        ["**Rectocele**", "Rectum into the posterior wall"],
+        ["**Uterine prolapse**", "Descent of the uterus/cervix"],
+        ["**Ring pessary**", "Device supporting prolapse; change periodically (vaginal oestrogen helps)"],
+        ["**Mirabegron**", "Beta-3 agonist for OAB: check BP"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Conservative first: 3 months pelvic floor, 6 weeks bladder training.**")],
+ example=[
+  head("The case"),
+  para("Mrs K, **64**, has a **dragging sensation** and feels a **lump** at the vaginal entrance, worse by the evening. She also leaks with coughing. Examination: **cystocele** to the introitus, atrophic vaginal skin."),
+  flow(("Recognise", "Pelvic organ prolapse (cystocele) with stress incontinence"),
+       ("Diagnose", "Examination; urine dip; bladder diary; post-void residual if voiding symptoms"),
+       ("Manage", "Supervised pelvic floor training; weight, constipation, cough; vaginal oestrogen"),
+       ("Options", "Pessary (fitted and reviewed) or gynae referral for surgery if symptomatic and wants it"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Pessary with bleeding or discharge?", "Examine for **ulceration**; vaginal oestrogen; review fit"],
+        ["Urge incontinence after 6 weeks bladder training?", "Antimuscarinic (not IR oxybutynin in frail) or **mirabegron** (check BP)"],
+        ["Voiding difficulty with large prolapse?", "Check **residual**; risk of retention/hydronephrosis"],
+        ["Stress incontinence after failed PFMT?", "Refer: surgery; duloxetine second line"],
+        ["Haematuria with urinary symptoms at 62?", "Suspected cancer pathway (bladder)"]], w=[44, 56]),
+  pearl("**Pelvic floor, oestrogen, pessary, then surgery.**")],
+ summary=[
+  row(card("Recognise", [
+        "Stress: leak with cough",
+        "Urge: sudden urgency",
+        "Prolapse: dragging, lump, voiding/bowel issues",
+        "Risk: childbirth, menopause, obesity, cough"]),
+       card("Diagnose", [
+        "**Bladder diary** (3 days)",
+        "Urine dip; pelvic exam",
+        "Post-void residual if voiding symptoms",
+        "Red flags: haematuria, pain, recurrent UTI"], kind="soft")),
+  row(card("Manage", [
+        "**PFMT 3 months+** (supervised)",
+        "**Bladder training 6 weeks+**",
+        "Weight loss; constipation; caffeine",
+        "Prolapse: pessary or surgery"]),
+       card("Prescribe", [
+        "**Vaginal oestrogen** for atrophy",
+        "OAB: antimuscarinic or **mirabegron** (BP)",
+        "Avoid IR oxybutynin in frail older women",
+        "Duloxetine for stress (second line)"], kind="soft")),
+  pearl("**Strengthen, train, support.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Identify stress, urge or prolapse.")

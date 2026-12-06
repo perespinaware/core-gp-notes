@@ -97,3 +97,58 @@ T = topic("endometriosis-pelvic-pain", "Endometriosis, dysmenorrhoea and chronic
   "When to refer and to where", "Fertility and hormonal treatment", "PID features and BASHH regimen", "Why CA125 isn't used"],
  "about 10 minutes. Look for the cyclical pattern and any fertility wishes.",
  "NICE NG73 Endometriosis: diagnosis and management (2017, updated 2024); NICE CKS Dysmenorrhoea; RCOG Green-top Guideline 41: Initial management of chronic pelvic pain (2012); BASHH UK national guideline for the management of pelvic inflammatory disease (2019)")
+
+enrich(T,
+ basics=[
+  head("What endometriosis is"),
+  para("**Endometriosis** is the growth of endometrium-like tissue **outside the uterus** (ovaries, pelvic peritoneum, bowel, bladder). It responds to hormonal cycles, bleeding and causing inflammation, scarring and adhesions. Symptoms: **painful periods** that affect daily life, **deep dyspareunia**, chronic pelvic pain, painful bowel movements or urination during periods, and **subfertility**. **Adenomyosis** is similar tissue within the uterine muscle, causing heavy, painful periods and a bulky uterus. Diagnosis is often delayed by years."),
+  para("NICE NG73 (updated 2024): a **normal examination, ultrasound or MRI doesn't exclude endometriosis**. Offer analgesia (NSAIDs, paracetamol) and **hormonal treatment** (combined pill, progestogen) as first line, and refer to gynaecology (or an endometriosis centre for deep disease) if symptoms persist or fertility is a priority. Hormonal treatment **doesn't improve fertility**. Chronic pelvic pain has many other causes: **PID**, IBS, interstitial cystitis, adhesions, musculoskeletal, psychological factors."),
+  table(["Cause of pelvic pain", "Clue"], [
+        ["**Endometriosis**", "Cyclical pain, deep dyspareunia, dyschezia, subfertility"],
+        ["**PID**", "Pain, cervical motion tenderness, discharge, fever; STI risk"],
+        ["**Ectopic pregnancy**", "Positive pregnancy test, pain, bleeding"],
+        ["**Ovarian torsion**", "Sudden severe pain, vomiting, adnexal mass"],
+        ["**IBS / bladder pain**", "Bowel or bladder symptoms predominate"]], title="Pelvic pain differentials", w=[28, 72], k=0),
+  table(["Term", "Meaning"], [
+        ["**Dysmenorrhoea**", "Painful periods (primary: no pathology; secondary: pathology)"],
+        ["**Deep dyspareunia**", "Pain deep in the pelvis on penetration"],
+        ["**Dyschezia**", "Painful defecation"],
+        ["**Endometrioma**", "Ovarian 'chocolate' cyst"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Normal scan ≠ no endometriosis.**")],
+ example=[
+  head("The case"),
+  para("Ms E, **27**, has **severe period pain** since her teens, now with **pain during sex** and painful bowel movements during periods. Examination normal; transvaginal ultrasound normal. Not trying to conceive."),
+  flow(("Recognise", "Cyclical pelvic pain, deep dyspareunia, dyschezia = suspected endometriosis"),
+       ("Diagnose", "Clinical suspicion; normal imaging doesn't exclude; STI screen"),
+       ("Manage", "Analgesia + hormonal treatment (COC, continuous or tricycling; or progestogen); symptom diary"),
+       ("Refer", "Gynaecology if not controlled, deep disease suspected or fertility a priority"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She wants to conceive?", "Refer: hormonal treatment **doesn't improve fertility**"],
+        ["Fever, cervical motion tenderness, discharge?", "**PID**: STI tests, antibiotics (BASHH)"],
+        ["Sudden severe unilateral pain with vomiting?", "**Ovarian torsion**: same day"],
+        ["Positive pregnancy test with pain?", "**Ectopic** until proven otherwise"],
+        ["Teenager with painful periods, normal exam?", "Primary dysmenorrhoea: **NSAIDs**, COC"]], w=[44, 56]),
+  pearl("**Treat empirically; refer if not controlled or fertility matters.**")],
+ summary=[
+  row(card("Recognise", [
+        "Cyclical pain, deep dyspareunia, dyschezia, dysuria",
+        "Subfertility",
+        "Adenomyosis: heavy painful periods, bulky uterus",
+        "Delay in diagnosis is common"]),
+       card("Diagnose", [
+        "Clinical; TVUS may show endometrioma",
+        "**Normal exam/imaging doesn't exclude**",
+        "Pregnancy test; STI screen",
+        "Laparoscopy (specialist)"], kind="soft")),
+  row(card("Manage", [
+        "First line: analgesia + hormones",
+        "Refer: persistent, deep disease, fertility",
+        "Same day: torsion, ectopic",
+        "Chronic pelvic pain: MDT, psychological support"]),
+       card("Prescribe", [
+        "NSAIDs, paracetamol",
+        "**COC** or **progestogen** (POP, implant, LNG-IUS)",
+        "GnRH analogues (specialist)",
+        "PID: antibiotics per BASHH"], kind="soft")),
+  pearl("**Believe the pain, treat it, and refer when needed.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check for cyclical pattern and pregnancy.")

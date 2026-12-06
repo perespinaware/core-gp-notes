@@ -86,3 +86,56 @@ T = topic("breast-cancer-survivorship", "Living with and after breast cancer", "
   "Hot flush options and the drugs to avoid with tamoxifen", "Symptoms of recurrence and MSCC", "Lymphoedema management", "Mammographic follow-up after treatment"],
  "about 10 minutes. Identify the endocrine drug in the stem first.",
  "NICE NG101 Early and locally advanced breast cancer: diagnosis and management (2018, updated 2023); NICE CKS Breast cancer – managing following treatment; NICE NG23 Menopause (updated 2024); FSRH UKMEC (2016, amended 2019); BNF")
+
+enrich(T,
+ basics=[
+  head("Life after breast cancer treatment"),
+  para("Most women diagnosed with breast cancer survive, so GPs care for many people living with and after it. Most breast cancers are **hormone receptor-positive**, so after surgery (± radiotherapy and chemotherapy) many take **endocrine therapy for 5–10 years**: **tamoxifen** (blocks oestrogen receptors; pre- and postmenopausal) or **aromatase inhibitors** (anastrozole, letrozole, exemestane: block oestrogen production; postmenopausal). HER2-positive cancers get targeted drugs such as trastuzumab (cardiotoxic)."),
+  para("GP issues: **side effects** (hot flushes, joint pain, vaginal dryness), **bone loss** with aromatase inhibitors (DEXA, bone protection), **VTE and endometrial cancer** risk with tamoxifen (investigate abnormal bleeding), **drug interactions** (some SSRIs such as paroxetine/fluoxetine reduce tamoxifen activation), **contraception** (non-hormonal: **copper IUD**), **avoiding HRT**, **lymphoedema**, psychological impact, fear of recurrence and spotting **recurrence** (new lumps, bone pain, breathlessness, headache, jaundice)."),
+  table(["Drug", "Main issues"], [
+        ["**Tamoxifen**", "Hot flushes, **VTE**, **endometrial cancer** (PMB → investigate), cataracts; avoid paroxetine/fluoxetine"],
+        ["**Aromatase inhibitors**", "Arthralgia, **bone loss** (DEXA, bisphosphonates), vaginal dryness"],
+        ["**Trastuzumab**", "Cardiotoxicity (echo monitoring)"],
+        ["**Chemotherapy**", "Neutropenic sepsis risk during treatment"]], title="Breast cancer drugs", w=[24, 76], k=0),
+  table(["Term", "Meaning"], [
+        ["**ER/PR positive**", "Hormone receptor-positive: endocrine therapy"],
+        ["**HER2 positive**", "Growth-factor receptor: targeted therapy"],
+        ["**Lymphoedema**", "Arm swelling after axillary surgery/radiotherapy"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**After breast cancer: copper IUD for contraception, no HRT, protect the bones.**")],
+ example=[
+  head("The case"),
+  para("Mrs S, **58**, finished treatment for ER-positive breast cancer and takes **letrozole**. She has **joint pains**, hot flushes, vaginal dryness and low mood. She asks about HRT."),
+  flow(("Recognise", "Aromatase inhibitor side effects; menopausal symptoms; mood"),
+       ("Assess", "DEXA (bone loss); mood screen; fear of recurrence; red flags for recurrence"),
+       ("Manage", "Avoid systemic HRT; non-hormonal options (CBT, SNRIs avoiding interactions); exercise for arthralgia; lubricants"),
+       ("Liaise", "Discuss vaginal oestrogen and switching endocrine therapy with oncology"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["On tamoxifen, postmenopausal bleeding?", "**Suspected cancer pathway** (endometrial)"],
+        ["Wants contraception, premenopausal on tamoxifen?", "**Copper IUD** (tamoxifen is teratogenic)"],
+        ["Depressed on tamoxifen?", "Avoid **paroxetine/fluoxetine**; sertraline/citalopram/venlafaxine preferred"],
+        ["New back pain and raised ALP?", "Possible **bone metastases**: urgent"],
+        ["Arm swelling after axillary clearance?", "**Lymphoedema**: lymphoedema service; avoid injury/infection"]], w=[44, 56]),
+  pearl("**Know the endocrine drug, its risks and its interactions.**")],
+ summary=[
+  row(card("Recognise", [
+        "Side effects: flushes, arthralgia, dryness",
+        "Recurrence: new lump, bone pain, breathlessness, headache, jaundice",
+        "Lymphoedema",
+        "Psychological: fear, mood, body image"]),
+       card("Monitor", [
+        "AI: **DEXA**; bone protection",
+        "Tamoxifen: **PMB → investigate**",
+        "Trastuzumab: echo (specialist)",
+        "Annual review"], kind="soft")),
+  row(card("Manage", [
+        "**No systemic HRT**",
+        "Non-hormonal menopausal options; CBT",
+        "Contraception: **copper IUD**",
+        "Lymphoedema service"]),
+       card("Prescribe", [
+        "Tamoxifen: **avoid paroxetine/fluoxetine**",
+        "AI: bisphosphonate if bone loss",
+        "Vaginal oestrogen: discuss with oncology",
+        "VTE awareness on tamoxifen"], kind="soft")),
+  pearl("**Support, protect bones, watch for recurrence.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Identify the endocrine drug first.")

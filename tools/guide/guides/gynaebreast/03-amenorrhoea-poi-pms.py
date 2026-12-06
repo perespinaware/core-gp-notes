@@ -97,3 +97,57 @@ T = topic("amenorrhoea-poi-pms", "Amenorrhoea, premature ovarian insufficiency a
   "Why HRT continues until 51 in POI", "Primary amenorrhoea referral ages", "PMS diagnosis and treatment tiers", "Drugs that cause amenorrhoea"],
  "about 10 minutes. Start with: could she be pregnant?",
  "NICE CKS Amenorrhoea; NICE NG23 Menopause: identification and management (updated 2024); ESHRE Guideline: Premature ovarian insufficiency (2024); RCOG Green-top Guideline 48: Management of premenstrual syndrome (2016); NICE CKS Premenstrual syndrome")
+
+enrich(T,
+ basics=[
+  head("Why periods stop, and why they can make life hard"),
+  para("**Primary amenorrhoea** means periods haven't started: by **15** with normal secondary sexual characteristics, or by **13** with none. **Secondary amenorrhoea** is no periods for **3–6 months** in someone who previously menstruated (or 6–12 months with previous oligomenorrhoea). The commonest cause is **pregnancy**, so test first. Others follow the hormone pathway: **hypothalamic** (low weight, excessive exercise, stress, eating disorders), **pituitary** (high **prolactin**), **thyroid**, **ovarian** (**PCOS**, **premature ovarian insufficiency**) and **uterine** (Asherman's after surgery)."),
+  para("**Premenstrual syndrome (PMS)** is psychological and physical symptoms (low mood, irritability, bloating, breast tenderness) in the **luteal phase**, easing after the period starts. **PMDD** is a severe form. A **symptom diary** for 2 cycles confirms the cyclical pattern."),
+  table(["Pattern", "Results", "Cause"], [
+        ["**Hypothalamic**", "Low/normal FSH and LH, low oestrogen", "Low BMI, exercise, stress, eating disorder"],
+        ["**Pituitary**", "High **prolactin**", "Prolactinoma, antipsychotics"],
+        ["**Ovarian (POI)**", "**High FSH** (on 2 occasions 4–6 weeks apart), low oestradiol", "Autoimmune, genetic (Turner, fragile X premutation), chemo"],
+        ["**PCOS**", "Normal/high LH, mildly raised testosterone", "Rotterdam criteria"],
+        ["**Thyroid**", "Abnormal TSH", "Hypo/hyperthyroidism"]], title="Causes by hormone pattern", w=[20, 40, 40], k=0),
+  table(["Term", "Meaning"], [
+        ["**POI**", "Loss of ovarian function before 40"],
+        ["**PMDD**", "Premenstrual dysphoric disorder: severe mood symptoms"],
+        ["**Asherman's syndrome**", "Intrauterine adhesions after surgery/infection"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Amenorrhoea: pregnancy test first, always.**")],
+ example=[
+  head("The case"),
+  para("Ms J, **24**, a distance runner, BMI **17.5**, hasn't had a period for **8 months**. Pregnancy test negative. FSH and LH low, oestradiol low, prolactin and TSH normal."),
+  flow(("Recognise", "Secondary amenorrhoea with low gonadotrophins and low BMI = functional hypothalamic amenorrhoea"),
+       ("Diagnose", "Exclude pregnancy (done), prolactin, TSH; screen for eating disorder (SCOFF)"),
+       ("Manage", "Address energy deficit: nutrition, reduce training, dietitian; eating disorder service if indicated"),
+       ("Protect", "Bone health: DEXA if prolonged; consider HRT/COC per specialist; contraception still needed"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Age 36, amenorrhoea, hot flushes, FSH high twice?", "**POI**: HRT or COC until **51**; karyotype, fragile X, autoimmune screen"],
+        ["Galactorrhoea and raised prolactin?", "Check drugs, TSH, pregnancy; pituitary MRI/endocrine"],
+        ["15-year-old with breast development, no periods?", "**Refer** (primary amenorrhoea)"],
+        ["Severe premenstrual mood symptoms affecting work?", "Diary; CBT; **COC** (continuous) or **SSRI** (luteal or continuous)"],
+        ["No periods after a D&C?", "Consider **Asherman's**"]], w=[44, 56]),
+  pearl("**Pregnancy, then prolactin, TSH, FSH/LH.**")],
+ summary=[
+  row(card("Recognise", [
+        "Primary: no periods by **15** (or **13** without breasts)",
+        "Secondary: none for **3–6 months**",
+        "PMS: luteal symptoms, relief with period",
+        "POI: under 40, menopausal symptoms"]),
+       card("Diagnose", [
+        "**Pregnancy test first**",
+        "Prolactin, TSH, FSH/LH, oestradiol, testosterone",
+        "POI: **high FSH twice** 4–6 weeks apart",
+        "PMS: **2-cycle symptom diary**"], kind="soft")),
+  row(card("Manage", [
+        "Hypothalamic: nutrition, exercise, eating disorder screen",
+        "Primary amenorrhoea → refer",
+        "POI: HRT/COC until 51, bone and CV health",
+        "PMS: lifestyle, CBT"]),
+       card("Prescribe", [
+        "POI: **HRT or COC**",
+        "PMS: COC (drospirenone), **SSRI**",
+        "Prolactinoma: cabergoline (specialist)",
+        "Contraception if not wanting pregnancy"], kind="soft")),
+  pearl("**Follow the hormones: hypothalamus, pituitary, ovary, uterus.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Start with a pregnancy test.")

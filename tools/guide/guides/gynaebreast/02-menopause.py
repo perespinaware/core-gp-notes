@@ -96,3 +96,58 @@ T = topic("menopause-hrt", "Menopause and HRT", "Diagnosis without FSH, HRT risk
   "Vaginal oestrogen use", "Non-hormonal options and tamoxifen interactions", "Contraception rules around the menopause", "Review timing on HRT"],
  "about 10 minutes. In HRT questions, check for a uterus first.",
  "NICE NG23 Menopause: identification and management (2015, updated 2024); NICE CKS Menopause; FSRH Clinical Guideline: Contraception for women aged over 40 years (2017, amended 2023); British Menopause Society; MHRA Drug Safety Update: HRT and breast cancer risk (2019)")
+
+enrich(T,
+ basics=[
+  head("What happens at the menopause"),
+  para("The **menopause** is the last period, confirmed after **12 months** without one; the average age in the UK is **51**. As ovarian follicles run out, **oestrogen** levels fall and fluctuate, causing **vasomotor symptoms** (hot flushes, night sweats), sleep disturbance, mood change, poor concentration, joint aches, low libido and **genitourinary syndrome of menopause** (vaginal dryness, painful sex, urinary frequency, recurrent UTIs). **Perimenopause** is the years of irregular cycles and symptoms before. Longer term, oestrogen loss increases **osteoporosis** and cardiovascular risk."),
+  para("NICE NG23 says diagnose menopause/perimenopause **clinically in women over 45** without measuring **FSH**. **HRT** is the most effective treatment for symptoms. Women with a **uterus** need **oestrogen plus progestogen** (to protect the endometrium); women without a uterus take oestrogen alone. **Transdermal** oestrogen doesn't increase VTE risk. Contraception is still needed: **2 years** after the last period if under 50, **1 year** if over 50 (or until 55)."),
+  table(["HRT risk/benefit", "Key message"], [
+        ["**Breast cancer**", "Small increase with combined HRT (duration-related); little/no increase with oestrogen-only"],
+        ["**VTE**", "Increased with **oral** oestrogen; **not** with transdermal"],
+        ["**Stroke**", "Small increase with oral; not with transdermal"],
+        ["**CVD**", "No increase if started under 60"],
+        ["**Osteoporosis**", "Reduced fracture risk while taking"],
+        ["**Endometrial cancer**", "Unopposed oestrogen increases risk: give progestogen if uterus"]], title="HRT risks and benefits (NG23)", w=[26, 74], k=0),
+  table(["Term", "Meaning"], [
+        ["**Sequential (cyclical) HRT**", "Progestogen 12–14 days a month: monthly bleed (perimenopause)"],
+        ["**Continuous combined HRT**", "Daily progestogen: no bleed (postmenopause, 12+ months)"],
+        ["**Vaginal oestrogen**", "Local treatment for GSM; can be used long term, even with breast cancer history (specialist advice)"],
+        ["**POI**", "Premature ovarian insufficiency: menopause under 40"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Over 45 with symptoms: diagnose clinically. FSH only under 45 (or POI under 40).**")],
+ example=[
+  head("The case"),
+  para("Mrs C, **49**, has **irregular periods** for a year, **hot flushes** and night sweats, poor sleep and low mood. She has a uterus, BMI 33, and her mother had a **DVT**. She still needs contraception."),
+  flow(("Recognise", "Perimenopause (over 45, irregular periods, vasomotor symptoms)"),
+       ("Diagnose", "Clinical; no FSH needed"),
+       ("Manage", "Discuss HRT benefits and risks; CBT for mood/sleep; lifestyle"),
+       ("Prescribe", "Transdermal oestrogen (BMI and family VTE history) + progestogen (LNG-IUS gives endometrial protection and contraception)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She's 12 months without a period now?", "Switch to **continuous combined** HRT"],
+        ["Vaginal dryness and painful sex only?", "**Vaginal oestrogen** (or moisturisers/lubricants)"],
+        ["Unscheduled bleeding persisting after 6 months of HRT?", "Assess; refer (endometrial pathology)"],
+        ["HRT contraindicated (breast cancer)?", "Non-hormonal options (specialist advice in breast cancer): **CBT**, SNRIs/SSRIs (avoid paroxetine/fluoxetine with tamoxifen), gabapentin, clonidine"],
+        ["Age 38, periods stopped, FSH raised twice?", "**POI**: HRT or COC until **51**"]], w=[44, 56]),
+  pearl("**Uterus = progestogen. VTE risk = transdermal. Under 50 = contraception for 2 years.**")],
+ summary=[
+  row(card("Recognise", [
+        "Average age **51**; perimenopause irregular cycles",
+        "Flushes, sweats, sleep, mood, joints, GSM",
+        "POI under 40; early menopause 40–45",
+        "Long term: bone and CV risk"]),
+       card("Diagnose", [
+        "**Over 45: clinical, no FSH**",
+        "Under 45: consider FSH; under 40: POI work-up",
+        "Exclude thyroid, pregnancy as appropriate"], kind="soft")),
+  row(card("Manage", [
+        "Shared decision on HRT",
+        "CBT for vasomotor and mood",
+        "Contraception: **2 years** if under 50, **1 year** if over 50",
+        "Review annually"]),
+       card("Prescribe", [
+        "**Oestrogen + progestogen** if uterus",
+        "**Transdermal** if VTE risk, obesity, migraine",
+        "Vaginal oestrogen for GSM",
+        "POI: HRT/COC until 51"], kind="soft")),
+  pearl("**Clinical diagnosis, individual risks, right route.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note age, uterus and VTE risk.")

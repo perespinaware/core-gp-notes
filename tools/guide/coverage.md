@@ -79,3 +79,4 @@ URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Round 4 Neurology: all 9 topics enriched; new 10 examination/localisation (UMN/LMN, roots, III palsy, Horner's, fields, cerebellar) and 11 movement disorders, spinal cord (stenosis, dysreflexia), NF, CRPS, encephalitis, CVST.
 - [x] Round 4 Renal: all 11 topics enriched; new 12 kidney tests (eGFR validity, CrCl, cystatin C, ACR/PCR, imaging), polyuria/nocturia, haematospermia, CPPS, vasectomy.
 - [ ] Remaining Round 4 order: Gynae, Maternity, Haematology, ENT, Eyes, Sexual Health, Substances, Oncology, LTC, Neurodev, LD, Genomics; then convert Cardiology, Dermatology, Children, Older Adults, End of Life, Allergy (keep hand-made walkthroughs).
+- [x] Round 4 Gynae: all 13 topics enriched; new 14 intimate examination, FGM (mandatory reporting), sexual pain, trans health.
