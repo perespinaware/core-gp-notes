@@ -78,3 +78,56 @@ T = topic("sexual-dysfunction", "Sexual dysfunction in men and women", "Low desi
   "Drug causes", "Treatments including dapoxetine, testosterone, dilators", "PLISSIT and referral", "Pubic lice"],
  "about 8 minutes. Always review the drug list.",
  "British Society for Sexual Medicine guidelines on male sexual dysfunction (2023); NICE NG23 Menopause: identification and management (updated 2024); NICE CKS Erectile dysfunction; NICE CKS Premature ejaculation; College of Sexual and Relationship Therapists (COSRT); BASHH UK national guideline on the management of Phthirus pubis infestation")
+
+enrich(T,
+ basics=[
+  head("Understanding sexual difficulties"),
+  para("Sexual problems are common and often unmentioned unless asked. They arise from **physical** causes (vascular disease, diabetes, neurological disease, hormonal changes, menopause, pelvic surgery), **drugs** (SSRIs, beta-blockers, thiazides, antipsychotics, finasteride, opioids, alcohol), **psychological** factors (anxiety, depression, trauma, body image) and **relationship** issues. In men, **erectile dysfunction (ED)** is often an early marker of **cardiovascular disease**; organic ED tends to be gradual with loss of morning erections, psychological ED sudden and situational."),
+  para("The **PLISSIT** model guides GP care: Permission (to talk), Limited Information, Specific Suggestions, Intensive Therapy (psychosexual referral). Treatments: **PDE5 inhibitors** for ED (contraindicated with nitrates), **SSRIs/dapoxetine** for premature ejaculation, **psychosexual therapy and dilators** for vaginismus, vaginal oestrogen for genitourinary syndrome of menopause, and **testosterone** for low desire in menopausal women when HRT alone hasn't helped (NG23). Pubic lice also appear in this topic."),
+  table(["Clue", "Organic", "Psychological"], [
+        ["Onset", "Gradual", "Sudden"],
+        ["Morning erections", "**Lost**", "**Present**"],
+        ["Situational", "No", "Yes"],
+        ["Risk factors", "Diabetes, CVD, smoking, drugs", "Stress, anxiety, relationship"]], title="Erectile dysfunction clues", w=[22, 39, 39], k=0),
+  table(["Term", "Meaning"], [
+        ["**PLISSIT**", "Stepped model of sexual health care"],
+        ["**Dapoxetine**", "Licensed on-demand SSRI for premature ejaculation"],
+        ["**Vaginismus**", "Involuntary spasm preventing penetration"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**ED = check the heart: BP, lipids, HbA1c, QRISK.**")],
+ example=[
+  head("The case"),
+  para("Mr K, **55**, has had **gradually worsening erections** for a year, no morning erections. Smoker, BP 152/94, takes bendroflumethiazide. Not on nitrates."),
+  flow(("Recognise", "Organic ED with vascular risk factors and a culprit drug"),
+       ("Diagnose", "BP, HbA1c, lipids, QRISK3; morning testosterone if low libido"),
+       ("Manage", "Lifestyle, smoking cessation; review thiazide"),
+       ("Prescribe", "PDE5 inhibitor (sildenafil/tadalafil); counsel on use"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["On isosorbide mononitrate?", "**PDE5 inhibitors contraindicated**"],
+        ["Ejaculates within a minute, distressed?", "Behavioural techniques; **dapoxetine** or SSRI"],
+        ["Low desire after SSRI started?", "Consider switching (e.g. mirtazapine/bupropion per specialist)"],
+        ["Menopausal woman with low desire despite HRT?", "Consider **testosterone** (NG23)"],
+        ["Itchy pubic area with tiny moving specks?", "**Pubic lice**: permethrin 5% or malathion, repeat in 7 days; STI screen"]], w=[44, 56]),
+  pearl("**Ask, assess risk, treat the cause and the symptom.**")],
+ summary=[
+  row(card("Recognise", [
+        "ED: organic vs psychological",
+        "Premature ejaculation",
+        "Low desire, arousal, orgasm problems",
+        "Dyspareunia, vaginismus"]),
+       card("Diagnose", [
+        "Drug review",
+        "BP, HbA1c, lipids, **QRISK3**",
+        "Testosterone if low libido (morning)",
+        "Mood, relationship, trauma"], kind="soft")),
+  row(card("Manage", [
+        "**PLISSIT** model",
+        "Psychosexual therapy",
+        "Lifestyle; treat comorbidities",
+        "Pubic lice: treat and screen"]),
+       card("Prescribe", [
+        "ED: **PDE5 inhibitor** (**not with nitrates/nicorandil**)",
+        "PE: **dapoxetine**, SSRIs",
+        "GSM: vaginal oestrogen",
+        "Women's low desire: testosterone (NG23)"], kind="soft")),
+  pearl("**Sexual health is health.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

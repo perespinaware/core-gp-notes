@@ -84,3 +84,53 @@ T = topic("hiv-primary-care", "HIV in primary care", "Who to test, seroconversio
   "Vaccines and cervical screening", "CVD and other long-term care", "Booster interactions", "Advanced HIV infections"],
  "about 10 minutes. Ask: should this patient have an HIV test, and does any new drug interact with ART?",
  "BHIVA/BASHH/BIA Adult HIV testing guidelines (2020); NICE NG60 HIV testing: increasing uptake among people who may have undiagnosed HIV (2016); BHIVA guidelines on antiretroviral treatment for adults living with HIV-1 (2022); BHIVA standards of care (2018); University of Liverpool HIV Drug Interactions; NHS England HIV opt-out testing in emergency departments")
+
+enrich(T,
+ basics=[
+  head("HIV today"),
+  para("**HIV** infects CD4 T cells, gradually weakening the immune system. Untreated, it progresses over years to **AIDS** (opportunistic infections such as PCP, cancers). Today, **antiretroviral therapy (ART)** taken daily gives near-normal life expectancy, and people with an **undetectable viral load cannot pass HIV on sexually (U=U)**. The biggest problem in the UK is **late diagnosis**, so GPs should test widely: anyone with an **indicator condition**, from a **high-prevalence group**, or when local prevalence is high (opt-out testing)."),
+  para("**Seroconversion illness** (2–6 weeks after infection) looks like glandular fever: fever, rash, sore throat, lymphadenopathy, mouth ulcers. **Indicator conditions** include recurrent pneumonia, TB, shingles in young people, oral candida, seborrhoeic dermatitis (severe), unexplained weight loss or lymphadenopathy, hepatitis B/C, any STI, lymphoma and cervical cancer. GP care includes **drug interactions** with ART (boosters such as **ritonavir/cobicistat**: avoid **simvastatin**; inhaled/intranasal **fluticasone or budesonide** can cause **iatrogenic Cushing's and adrenal suppression**), vaccinations (**avoid live vaccines if CD4 under 200**), **annual cervical screening**, CV risk and mental health."),
+  table(["Term", "Meaning"], [
+        ["**U=U**", "Undetectable = untransmittable"],
+        ["**CD4 count**", "Immune strength; under 200 = high risk of opportunistic infection"],
+        ["**Viral load**", "Amount of HIV in blood; goal undetectable"],
+        ["**Indicator condition**", "Condition that should prompt an HIV test"],
+        ["**Boosted ART**", "Regimens containing ritonavir/cobicistat: many interactions"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Test anyone with an indicator condition; check every new drug against ART (Liverpool HIV interactions).**")],
+ example=[
+  head("The case"),
+  para("Mr N, **29**, has a **fever, sore throat, widespread rash and mouth ulcers** for 5 days, 3 weeks after condomless sex with a new partner. Monospot negative."),
+  flow(("Recognise", "Glandular fever-like illness after a risk = possible HIV seroconversion"),
+       ("Diagnose", "4th-generation HIV test now (antigen detects early); repeat at 45 days if negative; full STI screen"),
+       ("Manage", "Positive → same-week HIV specialist referral; partner notification"),
+       ("Note", "Early ART reduces transmission and protects immune function"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["On ritonavir-boosted ART, needs a statin?", "Avoid **simvastatin**; use low-dose atorvastatin/rosuvastatin (check interactions)"],
+        ["Cushingoid on fluticasone inhaler and cobicistat?", "**Iatrogenic Cushing's**: switch inhaled steroid (specialist)"],
+        ["CD4 150, wants yellow fever vaccine?", "**Live vaccine: avoid**"],
+        ["Cervical screening in HIV?", "**Annual**"],
+        ["Shingles at 25?", "**Offer HIV test** (indicator)"]], w=[44, 56]),
+  pearl("**Test widely, treat early, U=U.**")],
+ summary=[
+  row(card("Recognise", [
+        "Seroconversion: fever, rash, sore throat, nodes",
+        "Indicator conditions",
+        "Late presentation: opportunistic infections",
+        "High-prevalence groups"]),
+       card("Diagnose", [
+        "4th-generation test: window **45 days**",
+        "Repeat if early",
+        "Opt-out testing in high-prevalence areas",
+        "Full STI and hepatitis screen"], kind="soft")),
+  row(card("Manage", [
+        "Positive → specialist promptly",
+        "**U=U**",
+        "**Annual cervical screening**; CV risk; mental health",
+        "Vaccines: flu, pneumococcal, HPV, hepatitis B"]),
+       card("Prescribe", [
+        "Check interactions (boosters)",
+        "**Avoid simvastatin**",
+        "Inhaled/nasal fluticasone/budesonide + booster → Cushing's",
+        "**No live vaccines if CD4 under 200**"], kind="soft")),
+  pearl("**An HIV test is a routine test.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Look for indicator conditions.")

@@ -76,3 +76,56 @@ T = topic("prep-pep-prevention", "PrEP, PEP and STI prevention", "HIV PrEP dosin
   "PEPSE timing and indications", "U=U and PEP", "STI prevention vaccines", "Limits of condoms"],
  "about 8 minutes. Look for type of sex, partner status and time since exposure.",
  "BHIVA/BASHH guidelines on the use of HIV pre-exposure prophylaxis (2018, updated); BASHH/BHIVA UK guideline for the use of HIV post-exposure prophylaxis (2021); UKHSA 4CMenB vaccine for prevention of gonorrhoea: information for healthcare practitioners (2025); UKHSA Green Book HPV chapter; UKHSA mpox vaccination programme")
+
+enrich(T,
+ basics=[
+  head("Preventing HIV and STIs"),
+  para("**PrEP (pre-exposure prophylaxis)** is HIV medication taken by HIV-negative people **before** possible exposure: **tenofovir disoproxil/emtricitabine**, taken daily or (for anal sex in cis men) **event-based '2-1-1'**. It is highly effective when taken correctly and is provided free through **sexual health clinics** in England. Before starting: **HIV test**, kidney function, hepatitis B status; then **3-monthly HIV tests** and STI screens."),
+  para("**PEPSE (post-exposure prophylaxis after sexual exposure)** is a 28-day course of HIV medicines started **as soon as possible, ideally within 24 hours and no later than 72 hours** after a high-risk exposure (via sexual health clinic or ED). Other prevention: **condoms**, **vaccines** (hepatitis A and B, **HPV**, **mpox** for eligible GBMSM, **4CMenB** for gonorrhoea prevention in eligible people), regular testing and partner notification."),
+  table(["Method", "Key points"], [
+        ["**PrEP**", "Daily or 2-1-1; HIV test before; 3-monthly HIV tests; renal monitoring"],
+        ["**PEPSE**", "Start **within 72 hours** (ideally 24); 28 days"],
+        ["**Condoms**", "Protect against HIV and most STIs"],
+        ["**Vaccines**", "Hep A/B, **HPV**, **mpox**, **4CMenB** (gonorrhoea)"]], title="Prevention toolkit", w=[22, 78], k=0),
+  table(["Term", "Meaning"], [
+        ["**2-1-1 dosing**", "2 tablets 2–24 h before sex, 1 at 24 h and 1 at 48 h"],
+        ["**PEPSE**", "Post-exposure prophylaxis after sexual exposure"],
+        ["**Doxy-PEP**", "Doxycycline after sex to reduce bacterial STIs (selected groups, specialist)"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**PEP: hours matter; PrEP: test first.**")],
+ example=[
+  head("The case"),
+  para("Mr T, **26**, had **condomless anal sex** with a man of unknown HIV status **36 hours ago** after a condom broke. He asks what to do."),
+  flow(("Recognise", "High-risk exposure within 72 hours"),
+       ("Act", "Same-day sexual health clinic or ED for PEPSE (ideally within 24 h; no later than 72 h)"),
+       ("Test", "Baseline HIV and STI tests; repeat HIV test after window"),
+       ("Prevent", "Discuss PrEP for the future; vaccines (hep A/B, HPV, mpox)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Exposure was 4 days ago?", "**Too late for PEPSE**: testing at windows; PrEP discussion"],
+        ["Starting PrEP: essential test first?", "**HIV test** (avoid resistance)"],
+        ["PrEP monitoring?", "**3-monthly HIV tests**, STI screens, kidney function"],
+        ["Vaccine that reduces gonorrhoea?", "**4CMenB** (eligible groups)"],
+        ["Sexual assault 2 days ago?", "**SARC** + PEPSE + EC"]], w=[44, 56]),
+  pearl("**Within 72 hours: PEPSE. Ongoing risk: PrEP.**")],
+ summary=[
+  row(card("PrEP", [
+        "Tenofovir disoproxil/emtricitabine",
+        "Daily or **2-1-1**",
+        "**HIV test before**; 3-monthly after",
+        "Via sexual health clinics"]),
+       card("PEPSE", [
+        "**ASAP, ideally 24 h, max 72 h**",
+        "28-day course",
+        "Sexual health clinic/ED",
+        "Baseline and follow-up tests"], kind="soft")),
+  row(card("Vaccines", [
+        "Hepatitis A and B",
+        "**HPV**",
+        "**Mpox** (eligible GBMSM)",
+        "**4CMenB** for gonorrhoea (eligible)"]),
+       card("Other", [
+        "Condoms",
+        "Regular testing",
+        "Partner notification",
+        "Doxy-PEP: specialist, selected"], kind="soft")),
+  pearl("**Prevention is a package.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note hours since exposure.")

@@ -87,3 +87,56 @@ T = topic("young-people-consent-sexual-assault", "Young people, consent and sexu
   "Confidentiality limits", "SARC referral and police involvement", "Forensic windows, EC, PEPSE", "FGM mandatory reporting"],
  "about 8 minutes. Note the age first, then competence and risk.",
  "GMC 0–18 years: guidance for all doctors (2018); Department of Health best practice guidance on sexual health for under-16s (Fraser guidelines); Sexual Offences Act 2003; FSRH Service standards; NHS England Sexual assault and abuse services; Faculty of Forensic and Legal Medicine guidance on forensic sample timings; Serious Crime Act 2015 FGM mandatory reporting duty")
+
+enrich(T,
+ basics=[
+  head("Young people, consent and sexual assault"),
+  para("Young people under 16 can receive confidential sexual health advice and contraception if they are **competent**. **Gillick competence** is the general test of whether a child understands a treatment; the **Fraser guidelines** apply specifically to contraception: the young person understands the advice, can't be persuaded to tell parents, is likely to have sex anyway, their health would suffer without contraception, and it's in their best interests. **Children under 13 cannot consent** to sexual activity: any sexual activity is **rape of a child** and requires safeguarding action."),
+  para("Confidentiality is important but **can be breached** if there's a **risk of serious harm** to the young person or others (e.g. exploitation, abuse). Red flags for **child sexual exploitation (CSE)**: older partner, gifts, money, missing from home/school, drugs/alcohol, multiple STIs, secrecy. After **sexual assault**, offer referral to a **sexual assault referral centre (SARC)**: forensic samples (best within **72 hours**, some up to 7 days), **emergency contraception**, **PEPSE** (within 72 hours), STI care and emotional support."),
+  table(["Age", "Rule"], [
+        ["**Under 13**", "**Cannot consent**: always safeguarding referral (and police)"],
+        ["**13–15**", "Fraser/Gillick; assess for exploitation; share with safeguarding lead if concern"],
+        ["**16–17**", "Can consent; still children for safeguarding"],
+        ["**Any age**", "Breach confidentiality if risk of serious harm"]], title="Consent by age", w=[18, 82], k=0),
+  table(["Term", "Meaning"], [
+        ["**SARC**", "Sexual assault referral centre"],
+        ["**CSE**", "Child sexual exploitation"],
+        ["**Forensic window**", "Time limit for useful samples (often 72 h; up to 7 days)"]], title="Key terms", w=[20, 80], k=0),
+  pearl("**Under 13 = no consent, always safeguard.**")],
+ example=[
+  head("The case"),
+  para("Jade, **14**, asks for the pill. Her boyfriend is **19**, buys her gifts and she sometimes stays out overnight. She doesn't want her mum to know."),
+  flow(("Recognise", "Under 16 requesting contraception with CSE red flags (older partner, gifts, staying out)"),
+       ("Assess", "Fraser criteria; explore relationship, coercion, drugs, school"),
+       ("Safeguard", "Explain confidentiality limits; discuss with safeguarding lead; refer if concern"),
+       ("Treat", "Contraception if Fraser competent and appropriate; STI testing; EC if needed"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["12-year-old in a sexual relationship?", "**Safeguarding referral**: cannot consent"],
+        ["16-year-old, consensual relationship with peer?", "Confidential care; usual safeguarding awareness"],
+        ["Woman assaulted 30 hours ago?", "**SARC**, EC, PEPSE, STI care, support"],
+        ["Can Jade's confidentiality be broken?", "**Yes, if risk of serious harm**; tell her first if safe"],
+        ["Teenager with 3 STIs this year?", "Explore **exploitation**"]], w=[44, 56]),
+  pearl("**Competence for consent; vigilance for exploitation.**")],
+ summary=[
+  row(card("Recognise", [
+        "Fraser and Gillick",
+        "**Under 13: cannot consent**",
+        "CSE red flags: older partner, gifts, missing, drugs",
+        "Assault: often delayed disclosure"]),
+       card("Assess", [
+        "Fraser criteria for contraception",
+        "Risk of serious harm",
+        "Safeguarding lead discussion",
+        "Document carefully"], kind="soft")),
+  row(card("Manage", [
+        "Safeguarding referrals",
+        "Confidentiality with limits",
+        "SARC after assault",
+        "Support: ISVA, counselling"]),
+       card("Treat", [
+        "EC: Cu-IUD/ulipristal/levonorgestrel",
+        "**PEPSE within 72 h**",
+        "STI testing and treatment",
+        "Hepatitis B vaccination"], kind="soft")),
+  pearl("**Protect, respect, treat.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note age and red flags.")

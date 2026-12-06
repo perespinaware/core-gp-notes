@@ -76,3 +76,56 @@ T = topic("gonorrhoea-pid-urethritis", "Gonorrhoea, other STIs and PID", "Ceftri
   "MG approach", "PID regimen and duration", "PID admission criteria", "IUD in PID"],
  "about 8 minutes. In pelvic pain, check pregnancy status first.",
  "BASHH UK national guideline for the management of infection with Neisseria gonorrhoeae (2025); BASHH UK national guideline on the management of Trichomonas vaginalis (2021); BASHH UK national guideline for Mycoplasma genitalium (2018); BASHH UK national guideline for the management of pelvic inflammatory disease (2019); NICE CKS Pelvic inflammatory disease")
+
+enrich(T,
+ basics=[
+  head("Gonorrhoea, other STIs and pelvic infection"),
+  para("**Gonorrhoea** causes urethral discharge and dysuria in men, often no symptoms in women, and can infect the rectum and throat. Resistance is a growing problem, so treatment is **ceftriaxone 1 g IM** single dose after **culture** is taken where possible (usually in a sexual health clinic), with **test of cure** in selected cases. **Trichomonas** causes frothy discharge (metronidazole). **Mycoplasma genitalium** causes urethritis and PID and is increasingly resistant (specialist)."),
+  para("**Pelvic inflammatory disease (PID)** is infection ascending from the cervix to the uterus and tubes (chlamydia, gonorrhoea, M. genitalium, anaerobes). It causes **lower abdominal pain**, deep dyspareunia, abnormal bleeding or discharge, **cervical motion tenderness**, and can lead to **infertility, ectopic pregnancy and chronic pelvic pain**. Because the consequences are serious, there's a **low threshold to treat empirically**; always **exclude ectopic pregnancy**."),
+  table(["Infection", "Treatment (BASHH)"], [
+        ["**Gonorrhoea**", "**Ceftriaxone 1 g IM** single dose (culture first); test of cure"],
+        ["**Trichomonas**", "**Metronidazole 500 mg BD 7 days**; treat partner"],
+        ["**PID (outpatient)**", "**Ceftriaxone 1 g IM** + **doxycycline 100 mg BD + metronidazole 400 mg BD for 14 days**"],
+        ["**M. genitalium**", "Specialist (resistance testing)"]], title="Treatments", w=[26, 74], k=0),
+  table(["Term", "Meaning"], [
+        ["**Cervical motion tenderness**", "Pain on moving the cervix: PID (or ectopic)"],
+        ["**Fitz-Hugh–Curtis**", "Perihepatitis with PID: RUQ pain"],
+        ["**Test of cure**", "Repeat test after treatment to confirm clearance"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**PID: pregnancy test first, then treat empirically for 14 days.**")],
+ example=[
+  head("The case"),
+  para("Ms P, **24**, has **lower abdominal pain** and deep dyspareunia for 5 days, with discharge. Temp 37.9. **Cervical motion tenderness**. Pregnancy test **negative**. Not severely unwell."),
+  flow(("Recognise", "Clinical PID"),
+       ("Diagnose", "NAATs (chlamydia, gonorrhoea, M. genitalium); negative tests don't exclude PID"),
+       ("Manage", "Treat now; partner notification; review in 72 hours; admit if severe, pregnant, tubo-ovarian abscess"),
+       ("Prescribe", "Ceftriaxone 1 g IM + doxycycline + metronidazole for 14 days"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Positive pregnancy test with pain?", "**Ectopic** until proven otherwise: same day"],
+        ["She has an IUD?", "Can usually **stay in**; remove if no improvement in 72 h"],
+        ["RUQ pain with PID?", "**Fitz-Hugh–Curtis** syndrome"],
+        ["Man with purulent discharge?", "**Gonorrhoea**: GUM for culture and ceftriaxone"],
+        ["Frothy green discharge?", "**Trichomonas**: metronidazole; treat partner"]], w=[44, 56]),
+  pearl("**Treat PID early to protect fertility.**")],
+ summary=[
+  row(card("Recognise", [
+        "Gonorrhoea: discharge, dysuria; often silent in women",
+        "PID: pain, dyspareunia, CMT, fever",
+        "TV: frothy discharge",
+        "M. genitalium: persistent urethritis"]),
+       card("Diagnose", [
+        "NAATs; **culture** for gonorrhoea before treatment",
+        "**Pregnancy test** in PID",
+        "Negative swabs don't exclude PID",
+        "Full STI screen"], kind="soft")),
+  row(card("Manage", [
+        "Low threshold to treat PID",
+        "Admit: severe, pregnant, abscess, no response",
+        "Partner notification; abstain",
+        "Test of cure (gonorrhoea, pregnancy)"]),
+       card("Prescribe", [
+        "Gonorrhoea: **ceftriaxone 1 g IM**",
+        "PID: **ceftriaxone + doxycycline + metronidazole 14 days**",
+        "TV: **metronidazole 7 days**",
+        "M. genitalium: specialist"], kind="soft")),
+  pearl("**Culture, ceftriaxone, and protect the tubes.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Check pregnancy status in pelvic pain.")

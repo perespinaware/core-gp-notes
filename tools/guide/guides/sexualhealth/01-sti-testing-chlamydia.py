@@ -78,3 +78,57 @@ T = topic("sti-testing-chlamydia", "STI testing and chlamydia", "Sexual history,
   "NCSP focus", "Treatment including pregnancy", "Partner notification look-back", "Retesting and test of cure"],
  "about 8 minutes. Note sex, pregnancy and time since exposure.",
  "BASHH UK national guideline for the management of infection with Chlamydia trachomatis (2018, updated); UKHSA National Chlamydia Screening Programme standards (2021 changes); BASHH 2015 UK national guideline on testing for STIs; NICE CKS Chlamydia – uncomplicated genital; BNF")
+
+enrich(T,
+ basics=[
+  head("How STI testing works"),
+  para("Sexually transmitted infections are often **asymptomatic**, so testing is based on **risk**, not just symptoms. A good **sexual history** covers partners (number, gender, regular/casual), types of sex (vaginal, anal, oral), condom use, symptoms, contraception, previous STIs, drug use (including **chemsex**), sex work, travel and safeguarding. **Nucleic acid amplification tests (NAATs)** detect **chlamydia and gonorrhoea** from a **vulvovaginal swab** (women, self-taken is fine) or **first-void urine** (men), plus **rectal and pharyngeal** swabs depending on the sex had. Blood tests cover **HIV, syphilis** and hepatitis B/C when at risk."),
+  para("Tests have **window periods**: chlamydia and gonorrhoea NAATs are reliable about **2 weeks** after exposure; 4th-generation HIV tests at **45 days**; syphilis serology up to 12 weeks. **Chlamydia** is the commonest bacterial STI: often silent, can cause PID, ectopic pregnancy and infertility. Treatment is **doxycycline 100 mg twice daily for 7 days** (azithromycin in pregnancy), with **partner notification** and abstaining from sex until both treated."),
+  table(["Test", "Sample", "Window"], [
+        ["**Chlamydia/gonorrhoea NAAT**", "Vulvovaginal swab; **first-void urine** (men); rectal/pharyngeal as indicated", "**2 weeks**"],
+        ["**HIV** (4th generation)", "Blood", "**45 days**"],
+        ["**Syphilis**", "Blood", "Up to 12 weeks"],
+        ["**Hepatitis B/C**", "Blood", "Up to 3 months+"]], title="Tests and windows", w=[26, 50, 24], k=0),
+  table(["Term", "Meaning"], [
+        ["**NAAT**", "Nucleic acid amplification test"],
+        ["**Partner notification**", "Informing and treating sexual contacts"],
+        ["**NCSP**", "National Chlamydia Screening Programme (focus: young women)"],
+        ["**LGV**", "Lymphogranuloma venereum: invasive chlamydia (proctitis in MSM)"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Test by sites exposed, and retest after the window period.**")],
+ example=[
+  head("The case"),
+  para("Ms C, **20**, had **unprotected sex with a new partner 3 weeks ago**. No symptoms. She asks for 'a check-up'."),
+  flow(("Recognise", "Asymptomatic, at risk: offer full STI screen"),
+       ("Diagnose", "Self-taken vulvovaginal NAAT (chlamydia, gonorrhoea); HIV and syphilis bloods"),
+       ("Manage", "If chlamydia positive: doxycycline 7 days, partner notification, no sex for 7 days after both treated"),
+       ("Prevent", "Condoms; contraception review; retest in 3 months if under 25 and positive"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Pregnant with chlamydia?", "**Azithromycin** regimen; **test of cure** at least 3 weeks later"],
+        ["Exposure 5 days ago?", "Test now and **repeat at 2 weeks**"],
+        ["MSM with rectal symptoms and chlamydia?", "Test for **LGV**; sexual health clinic"],
+        ["Man with dysuria?", "**First-void urine** NAAT"],
+        ["HIV test 3 weeks after exposure negative?", "Repeat at **45 days**"]], w=[44, 56]),
+  pearl("**History, sites, windows, partners.**")],
+ summary=[
+  row(card("Recognise", [
+        "Most STIs asymptomatic",
+        "Risk-based testing from sexual history",
+        "Chlamydia complications: PID, ectopic, infertility",
+        "Chemsex, sex work, safeguarding"]),
+       card("Diagnose", [
+        "Women: **vulvovaginal swab**; men: **first-void urine**",
+        "Extragenital swabs by exposure",
+        "Windows: NAAT **2 weeks**, HIV **45 days**",
+        "Bloods: HIV, syphilis, hepatitis"], kind="soft")),
+  row(card("Manage", [
+        "**Partner notification**",
+        "No sex until 7 days after both treated",
+        "Retest under 25s at 3 months",
+        "Refer complex cases to GUM"]),
+       card("Prescribe", [
+        "Chlamydia: **doxycycline 100 mg BD 7 days**",
+        "Pregnancy: **azithromycin**; test of cure",
+        "LGV: longer doxycycline (GUM)",
+        "Condoms, PrEP discussion"], kind="soft")),
+  pearl("**Ask, test, treat, notify.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note exposure date and sites.")

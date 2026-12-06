@@ -81,3 +81,56 @@ T = topic("genital-ulcers-warts", "Genital herpes, syphilis, warts and mpox", "U
   "Syphilis treatment and reaction", "Wart treatments and pregnancy", "Mpox features", "Testing an ulcer"],
  "about 8 minutes. Painful or painless? Single or multiple? Then decide.",
  "BASHH UK national guideline for the management of anogenital herpes (2024); BASHH UK guidelines for the management of syphilis (2024); BASHH UK national guidelines on the management of anogenital warts (2015); RCOG/BASHH Management of genital herpes in pregnancy (2014, updated); UKHSA mpox clinical and public health guidance; NICE CKS Genital herpes; NICE CKS Warts – anogenital")
+
+enrich(T,
+ basics=[
+  head("Genital ulcers and lumps"),
+  para("**Genital ulcers** in the UK are most often **herpes simplex** (HSV-1 or 2): **multiple painful** vesicles and ulcers, with flu-like symptoms in a first episode, recurrences milder. **Syphilis** (Treponema pallidum) is rising: **primary** syphilis is a **single painless indurated ulcer (chancre)**; **secondary** syphilis causes a rash (including **palms and soles**), mouth ulcers, lymphadenopathy, condylomata lata; it can then become latent and later cause cardiovascular and neurological disease. Other causes: trauma, Behçet's, fixed drug eruptions, LGV, cancer."),
+  para("**Genital warts** (HPV types 6 and 11) are benign; treatment is cosmetic (podophyllotoxin or imiquimod creams, cryotherapy). **Mpox** causes painful lesions, often genital/anal, with fever and lymphadenopathy, mainly in GBMSM; vaccination is offered to those at risk. **Herpes in pregnancy**: a **first episode after 28 weeks** usually means planned caesarean."),
+  table(["Ulcer", "Pain", "Clue", "Treatment"], [
+        ["**Herpes**", "**Painful**, multiple", "Vesicles, dysuria", "**Aciclovir 400 mg TDS 5 days**"],
+        ["**Primary syphilis**", "**Painless**, single", "Indurated chancre", "**Benzathine benzylpenicillin 2.4 MU IM**"],
+        ["**Secondary syphilis**", "—", "Rash on palms/soles", "As above; GUM"],
+        ["**Mpox**", "Painful", "Fever, nodes, lesions", "Isolation advice; GUM"]], title="Genital ulcers", w=[20, 20, 30, 30], k=0),
+  table(["Term", "Meaning"], [
+        ["**Jarisch–Herxheimer reaction**", "Fever, myalgia after treating syphilis"],
+        ["**Podophyllotoxin**", "Wart treatment: **not in pregnancy**"],
+        ["**Suppressive aciclovir**", "For 6+ recurrences a year"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Painful and many = herpes; painless and single = syphilis.**")],
+ example=[
+  head("The case"),
+  para("Mr H, **32**, has a **single painless ulcer** on the penis for 10 days with firm, non-tender groin nodes. New male partners recently."),
+  flow(("Recognise", "Painless indurated ulcer = primary syphilis until proven otherwise"),
+       ("Diagnose", "GUM: dark-ground microscopy/PCR of ulcer, syphilis serology, full STI and HIV screen"),
+       ("Manage", "Same-week GUM referral; partner notification"),
+       ("Prescribe", "Benzathine benzylpenicillin 2.4 MU IM (GUM); warn about Jarisch–Herxheimer"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Painful vesicles, first episode, dysuria?", "**Herpes**: aciclovir 400 mg TDS 5 days; salt baths, analgesia"],
+        ["First herpes episode at 32 weeks pregnant?", "Obstetric referral: **caesarean** usually advised"],
+        ["Rash on palms and soles, mouth ulcers?", "**Secondary syphilis**"],
+        ["Genital warts in pregnancy?", "**Avoid podophyllotoxin**; cryotherapy"],
+        ["Six herpes recurrences a year?", "**Suppressive aciclovir**"]], w=[44, 56]),
+  pearl("**Every genital ulcer needs syphilis serology and an HIV test.**")],
+ summary=[
+  row(card("Recognise", [
+        "Herpes: painful, multiple",
+        "Syphilis: painless chancre; secondary rash",
+        "Warts: HPV 6/11",
+        "Mpox: painful lesions, fever"]),
+       card("Diagnose", [
+        "Swab ulcer (HSV PCR; syphilis PCR)",
+        "**Syphilis serology** + HIV",
+        "Full STI screen",
+        "GUM for confirmation"], kind="soft")),
+  row(card("Manage", [
+        "Partner notification",
+        "Herpes: salt baths, analgesia, education",
+        "Pregnancy: first episode after **28 weeks** → caesarean",
+        "Mpox: isolation, vaccine for at-risk"]),
+       card("Prescribe", [
+        "Herpes: **aciclovir 400 mg TDS 5 days**",
+        "Syphilis: **benzathine benzylpenicillin 2.4 MU IM**",
+        "Warts: podophyllotoxin (**not in pregnancy**), imiquimod, cryo",
+        "Suppressive aciclovir for frequent recurrences"], kind="soft")),
+  pearl("**Pain sorts the ulcer; serology confirms.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Is it painful or painless?")

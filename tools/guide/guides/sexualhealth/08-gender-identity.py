@@ -76,3 +76,56 @@ T = topic("gender-identity-trans-health", "Gender identity and trans health in p
   "Masculinising monitoring", "Screening by organs present", "Fertility and contraception", "Children and young people after Cass"],
  "about 8 minutes. Think organs, hormones, risks, and who prescribes.",
  "NHS England service specifications for adult gender dysphoria services; GMC ethical guidance on gender dysphoria; RCGP position statement on the role of the GP in caring for gender-questioning and transgender patients; Independent review of gender identity services for children and young people (Cass, 2024); NHS population screening: information for trans and non-binary people; Gender Recognition Act 2004; Equality Act 2010")
+
+enrich(T,
+ basics=[
+  head("Caring for trans and gender-diverse people"),
+  para("**Gender identity** is a person's internal sense of their gender, which may differ from the sex assigned at birth. **Gender incongruence** can cause significant distress (**gender dysphoria**). Trans and non-binary people face health inequalities, discrimination and long waits for **NHS gender services**. GPs refer to adult gender identity clinics, provide **respectful care** (chosen name and pronouns), support mental health, and often prescribe and monitor hormones under **shared care** with specialist advice."),
+  para("Hormone therapy has specific risks: **oestrogen** (trans women): **VTE** (lower with transdermal), raised prolactin, breast development; **testosterone** (trans men): **polycythaemia** (monitor **haematocrit**), acne, lipid changes, and it is **not a contraceptive**. Screening follows the **organs present**. **Puberty blockers** are not prescribed for gender incongruence in under-18s outside a research setting in England. Fertility preservation should be discussed before hormones."),
+  table(["Hormone", "Monitor / risks"], [
+        ["**Oestradiol** (trans women)", "**VTE** (prefer transdermal), prolactin, LFTs, BP; breast screening individually"],
+        ["**Anti-androgens/GnRH analogues**", "Bone density, mood"],
+        ["**Testosterone** (trans men)", "**Haematocrit (polycythaemia)**, lipids, LFTs; contraception needed; cervical screening if cervix"]], title="Hormone monitoring", w=[32, 68], k=0),
+  table(["Term", "Meaning"], [
+        ["**Gender dysphoria**", "Distress from gender incongruence"],
+        ["**Non-binary**", "Gender identity outside man/woman"],
+        ["**Shared care**", "Specialist recommends; GP prescribes and monitors"],
+        ["**Gender Recognition Certificate**", "Legal change of gender (affects records and screening invitations)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Screen the organs present; monitor haematocrit on testosterone.**")],
+ example=[
+  head("The case"),
+  para("Alex, **28**, a trans man on **testosterone** for 3 years, has new headaches. Haematocrit **0.56**. He has a cervix and hasn't been invited for screening since changing his gender marker."),
+  flow(("Recognise", "Testosterone-induced polycythaemia; missed cervical screening"),
+       ("Diagnose", "Repeat FBC; BP; review dose and timing"),
+       ("Manage", "Discuss with gender service: dose reduction/interval change; consider venesection if very high"),
+       ("Screen", "Arrange cervical screening (manual invitation); contraception if needed"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Trans woman on oral oestrogen, smoker, BMI 34?", "**VTE risk**: switch to transdermal; stop smoking"],
+        ["Does testosterone prevent pregnancy?", "**No**: contraception needed (non-oestrogen)"],
+        ["15-year-old asks for puberty blockers?", "Not prescribed outside research; refer to children's gender service; support"],
+        ["Fertility before hormones?", "Discuss **gamete storage**"],
+        ["Patient distressed by wrong name on letters?", "Update records; respectful care"]], w=[44, 56]),
+  pearl("**Respect, refer, monitor, screen.**")],
+ summary=[
+  row(card("Recognise", [
+        "Gender incongruence and dysphoria",
+        "Health inequalities, mental health",
+        "Long waits for gender services",
+        "Young people: specialist services"]),
+       card("Monitor", [
+        "Oestrogen: **VTE**, prolactin, BP",
+        "Testosterone: **haematocrit**, lipids",
+        "Bone health with GnRH analogues",
+        "Mood"], kind="soft")),
+  row(card("Manage", [
+        "Refer to gender services",
+        "**Shared care** prescribing",
+        "Screening by **organs present**",
+        "Fertility preservation"]),
+       card("Know", [
+        "Testosterone **not contraceptive**",
+        "No puberty blockers outside research (under 18)",
+        "Use chosen name/pronouns",
+        "Records and confidentiality"], kind="soft")),
+  pearl("**Organs for screening; respect for everything.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")
