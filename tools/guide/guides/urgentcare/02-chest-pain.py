@@ -104,3 +104,57 @@ T = topic("acute-chest-pain", "Acute chest pain in primary care", "ACS timing ru
   "GTN and PDE-5 inhibitor timing", "Features of aortic dissection", "ECG and treatment of pericarditis", "Why not to send a troponin in current suspected ACS"],
  "about 10 minutes. Write down when the pain started in each stem.",
  "NICE CG95 Recent-onset chest pain of suspected cardiac origin (2010, updated 2016); NICE NG185 Acute coronary syndromes (2020); NICE CKS Chest pain; ESC Guidelines for the diagnosis and management of pericardial diseases (2015); BNF")
+
+enrich(T,
+ basics=[
+  head("Why chest pain is a timing question"),
+  para("Most chest pain in general practice is **musculoskeletal**, reflux or anxiety, but a small number of patients have a condition that can kill within hours: **acute coronary syndrome (ACS)**, aortic dissection, pulmonary embolism, tension pneumothorax or oesophageal rupture. **ACS** happens when an atherosclerotic plaque in a coronary artery ruptures and a clot forms. If the artery is blocked completely, heart muscle dies (**STEMI**); partial blockage causes **NSTEMI** or **unstable angina**."),
+  para("NICE CG95 makes the GP's decision mostly about **timing**: pain in the **last 12 hours** with ongoing pain or an abnormal ECG needs **999**; pain **12–72 hours** ago needs **same-day** hospital assessment; pain more than **72 hours** ago without complications can be assessed in primary care (ECG, troponin pathway as per local services). Give **aspirin 300 mg** unless allergic, and **GTN** for ongoing pain. A normal ECG doesn't exclude ACS."),
+  table(["Typical cardiac pain", "Less likely cardiac"], [
+        ["Central, **heavy, tight, pressing**", "Sharp, stabbing, localised to a fingertip"],
+        ["Radiates to **arm, jaw, neck, back**", "Reproduced by pressing on the chest wall"],
+        ["With **sweating, nausea, breathlessness**", "Worse with movement or breathing (but think pericarditis, PE)"],
+        ["Brought on by exertion or at rest (ACS)", "Lasting seconds or constant for days"]], title="Features of the pain", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**ACS**", "STEMI, NSTEMI or unstable angina"],
+        ["**Troponin**", "Released by damaged heart muscle; rises over hours"],
+        ["**Stable angina**", "Predictable exertional pain relieved by rest/GTN"],
+        ["**Aortic dissection**", "Tear in the aortic wall: tearing pain to the back, unequal arm BPs"],
+        ["**Pericarditis**", "Sharp pain, better leaning forward, worse lying; saddle-shaped ST elevation"]], title="Key terms", w=[25, 75], k=0),
+  pearl("**Atypical presentations**: women, older people and people with diabetes may have breathlessness, nausea or fatigue without classic pain.")],
+ example=[
+  head("The case"),
+  para("Mr J, **61**, smoker with type 2 diabetes, phones at 10 am: **central chest tightness** since 7 am, now easing, with sweating. He's in the surgery car park. ECG: **ST depression** in V4–V6."),
+  flow(("Recognise", "Cardiac-sounding pain within 12 hours with an abnormal ECG = suspected ACS"),
+       ("Diagnose", "ECG (don't let it delay); obs; no troponin in primary care for this timing"),
+       ("Manage", "999 ambulance; stay with him; defibrillator nearby"),
+       ("Prescribe", "Aspirin 300 mg (chewed) unless allergic; GTN for pain; oxygen only if SpO₂ under 94%"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Pain 2 days ago, now pain-free, ECG normal?", "**Same-day** hospital assessment (12–72 hours)"],
+        ["Tearing pain to the back, BP 170/90 right vs 130/80 left?", "**Aortic dissection**: 999, **no aspirin**"],
+        ["Sharp pain better leaning forward after a viral illness?", "**Pericarditis**: NSAID + colchicine if well; ECG"],
+        ["Pain 5 days ago, well, normal ECG?", "Assess in primary care; consider troponin pathway/rapid access chest pain clinic per local policy"],
+        ["SpO₂ 97% in suspected ACS. Oxygen?", "**No** (only if under 94%)"]], w=[44, 56]),
+  pearl("**12 hours / 72 hours** decides the speed; aspirin 300 mg unless dissection or allergy.")],
+ summary=[
+  row(card("Recognise", [
+        "ACS: heavy central pain, radiation, sweating, nausea",
+        "Dissection: **tearing** to back, unequal BPs",
+        "PE: pleuritic pain, breathless, tachycardic",
+        "Pericarditis: better leaning forward"]),
+       card("Diagnose", [
+        "ECG (a normal ECG doesn't exclude ACS)",
+        "Obs; consider PE (Wells), pneumothorax",
+        "Don't do troponin in primary care for pain within 72 hours"], kind="soft")),
+  row(card("Manage", [
+        "**Under 12 h** + ongoing pain or abnormal ECG → **999**",
+        "**12–72 h** → same-day hospital",
+        "**Over 72 h** → primary care assessment",
+        "Stable angina → rapid access chest pain clinic"]),
+       card("Prescribe", [
+        "**Aspirin 300 mg** (not in dissection/allergy)",
+        "GTN for ongoing pain",
+        "**Oxygen only if SpO₂ under 94%**",
+        "Pericarditis: NSAID + **colchicine**"], kind="soft")),
+  pearl("**Time since pain + ECG = speed of referral.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note when the pain happened first.")

@@ -97,3 +97,57 @@ T = topic("injuries-fractures", "Injuries, fractures and orthopaedic emergencies
   "Compartment syndrome features", "Septic arthritis action", "PRICE and HARM", "Fractures that should trigger safeguarding"],
  "about 10 minutes. Ask yourself: what injury would be dangerous to miss here?",
  "NICE NG38 Fractures (non-complex): assessment and management (2016); NICE CKS Sprains and strains; NICE CKS Achilles tendinopathy; Ottawa ankle and knee rules; GIRFT National suspected cauda equina pathway (2023); MHRA fluoroquinolone safety (2019, 2024)")
+
+enrich(T,
+ basics=[
+  head("Approaching injuries in primary care"),
+  para("Most sprains and strains heal with simple measures, but some injuries **threaten a limb or function** if missed: open fractures, neurovascular compromise, **compartment syndrome** (swelling in a closed muscle compartment cutting off blood supply), **septic arthritis**, **cauda equina syndrome** and fractures that are easy to miss on first X-ray (**scaphoid**) or on examination (**Achilles rupture**). **Clinical decision rules** such as the **Ottawa ankle and foot rules** tell you who needs an X-ray."),
+  para("Children are different: growing bones fracture in particular patterns, limps have specific causes by age (transient synovitis, **Perthes**, **SUFE**), and any injury that doesn't fit the story, especially in a **non-mobile infant**, raises **safeguarding** concerns."),
+  table(["Term", "Meaning"], [
+        ["**Ottawa rules**", "X-ray only if bony tenderness at set points or unable to weight-bear 4 steps"],
+        ["**Anatomical snuffbox**", "Tenderness = suspected scaphoid fracture (avascular necrosis risk)"],
+        ["**Simmonds' test**", "Calf squeeze: no plantar flexion = Achilles rupture"],
+        ["**Compartment syndrome**", "Pain out of proportion, pain on **passive stretch**"],
+        ["**PRICE**", "Protect, rest, ice, compression, elevation"],
+        ["**NAI**", "Non-accidental injury"]], title="Key terms", w=[28, 72], k=0),
+  table(["Age", "Limp causes to know"], [
+        ["Any age", "**Septic arthritis**, NAI, fracture"],
+        ["3–8", "Transient synovitis (well, recent viral illness)"],
+        ["4–8", "**Perthes** (avascular necrosis of femoral head)"],
+        ["10–15 (often overweight)", "**SUFE**: knee/hip pain, externally rotated leg"]], title="Children's limp", w=[30, 70], k=0),
+  pearl("**Knee pain in an adolescent may come from the hip**: examine the hip (SUFE).")],
+ example=[
+  head("The case"),
+  para("Ms V, **34**, fell on an outstretched hand. Her wrist X-ray at the walk-in centre was 'normal', but she has **tenderness in the anatomical snuffbox** 3 days later."),
+  flow(("Recognise", "FOOSH with snuffbox tenderness = suspected scaphoid fracture"),
+       ("Diagnose", "Initial X-ray often normal; MRI or repeat imaging per fracture clinic"),
+       ("Manage", "Immobilise in a splint and refer to fracture clinic/virtual fracture clinic"),
+       ("Why", "Missed scaphoid fracture → non-union and avascular necrosis"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Ankle injury, can walk 4 steps, no bony tenderness?", "**No X-ray** (Ottawa); PRICE"],
+        ["Felt kicked in the calf playing squash, Simmonds' positive?", "**Achilles rupture**: same-day orthopaedics"],
+        ["On ciprofloxacin, heel pain?", "**Fluoroquinolone tendinopathy**: stop"],
+        ["Back pain with saddle numbness and urinary retention?", "**Cauda equina**: emergency"],
+        ["Plaster cast, severe pain on passive toe stretch?", "**Compartment syndrome**: emergency"]], w=[44, 56]),
+  pearl("**Normal X-ray doesn't clear a scaphoid. Pain on passive stretch = compartment syndrome.**")],
+ summary=[
+  row(card("Recognise", [
+        "Scaphoid: snuffbox tenderness",
+        "Achilles: snap, positive **Simmonds'**",
+        "Hip fracture: shortened, externally rotated",
+        "Compartment: pain out of proportion, passive stretch"]),
+       card("Diagnose", [
+        "**Ottawa**: bony tenderness at malleolus posterior edge/tip, navicular, 5th metatarsal base, or can't weight-bear 4 steps",
+        "Cauda equina: bladder, bowel, saddle, sex",
+        "Child: hip exam for knee pain"], kind="soft")),
+  row(card("Manage", [
+        "Open fracture, NV compromise, compartment, cauda equina → **emergency**",
+        "Scaphoid → **immobilise and refer**",
+        "Achilles → same day",
+        "Unexplained injury in infant → **safeguarding**"]),
+       card("Prescribe", [
+        "Topical NSAID for sprains; paracetamol",
+        "Avoid **fluoroquinolones** with steroids/over 60 (tendons)",
+        "Septic arthritis: don't give antibiotics before aspiration (hospital)"], kind="soft")),
+  pearl("**Rules for X-rays, red flags for emergencies, safeguarding for children.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for the limb-threatening feature.")

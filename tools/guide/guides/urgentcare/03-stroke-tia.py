@@ -103,3 +103,52 @@ T = topic("stroke-tia", "Stroke and TIA", "FAST, aspirin 300 mg, 24-hour TIA cli
   "Why ABCD2 is no longer used", "Thrombolysis and thrombectomy windows", "Secondary prevention: antiplatelet, statin, BP, carotids, AF", "DVLA rules after TIA and stroke"],
  "about 10 minutes. Decide: resolved or not, and when, before reading the options.",
  "NICE NG128 Stroke and transient ischaemic attack in over 16s: diagnosis and initial management (2019, updated); NICE CKS Stroke and TIA; Intercollegiate Stroke Working Party National Clinical Guideline for Stroke (2023); DVLA Assessing fitness to drive: neurological disorders")
+
+enrich(T,
+ basics=[
+  head("What happens in a stroke and a TIA"),
+  para("A **stroke** is sudden loss of brain function from interrupted blood supply: **ischaemic** (about 85%, a clot or embolus, often from carotid plaque or **AF**) or **haemorrhagic** (a bleed, often from hypertension or anticoagulants). Brain cells die quickly, so treatment is **time-critical**: thrombolysis within 4.5 hours and thrombectomy (up to 24 hours in selected people) can reverse disability. Speed starts with recognising **FAST** (Face, Arms, Speech, Time to call 999)."),
+  para("A **TIA** is the same process but symptoms **resolve completely** (usually within minutes to an hour) without lasting damage. It's a **warning**: the risk of stroke is highest in the next few days. NICE no longer uses risk scores (ABCD2): **everyone** with a suspected TIA gets **aspirin 300 mg** and specialist assessment **within 24 hours**. Always check **glucose**, because hypoglycaemia mimics stroke."),
+  table(["Term", "Meaning"], [
+        ["**FAST / BE-FAST**", "Face, Arms, Speech, Time (+ Balance, Eyes)"],
+        ["**ROSIER**", "Stroke recognition tool used in ED"],
+        ["**Thrombolysis**", "Clot-busting drug (alteplase/tenecteplase) within 4.5 h"],
+        ["**Thrombectomy**", "Mechanical clot removal for large-vessel occlusion"],
+        ["**Amaurosis fugax**", "Transient monocular visual loss: a retinal TIA"],
+        ["**Stroke mimics**", "Hypoglycaemia, migraine aura, seizure (Todd's), Bell's palsy, sepsis"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Symptoms still present = stroke = 999. Symptoms gone = TIA = aspirin 300 mg + clinic within 24 hours.**")],
+ example=[
+  head("The case"),
+  para("Mrs R, **74**, with **AF** not on anticoagulation, had **slurred speech and right arm weakness** for 20 minutes this morning; now completely normal. Glucose 6.2. BP 162/90."),
+  flow(("Recognise", "Sudden focal deficit, fully resolved = TIA"),
+       ("Diagnose", "Check glucose; no ABCD2; specialist assessment within 24 hours"),
+       ("Manage", "Aspirin 300 mg now (unless bleeding disorder or on anticoagulant); TIA clinic within 24 hours; no driving for 1 month"),
+       ("Prevent", "Specialist: anticoagulation for AF, statin, BP control, carotid imaging"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Her weakness returns and persists?", "**Stroke**: 999 (no aspirin before imaging)"],
+        ["She was on apixaban?", "Don't give aspirin; **urgent admission** (risk of bleed)"],
+        ["TIA 10 days ago, presenting now?", "Specialist assessment **within 7 days**"],
+        ["Group 1 driver after a single TIA?", "**Don't drive for 1 month**; no need to tell DVLA if fully recovered"],
+        ["Long-term antiplatelet after ischaemic stroke (no AF)?", "**Clopidogrel 75 mg**"]], w=[44, 56]),
+  pearl("**Check glucose, give aspirin 300 mg, 24 hours to clinic, no driving for a month.**")],
+ summary=[
+  row(card("Recognise", [
+        "FAST; sudden focal deficit",
+        "TIA: complete resolution",
+        "Mimics: **hypoglycaemia**, migraine, Todd's, Bell's"]),
+       card("Diagnose", [
+        "**Capillary glucose** always",
+        "**No ABCD2** or risk scores",
+        "Imaging in hospital"], kind="soft")),
+  row(card("Manage", [
+        "Stroke → **999**",
+        "TIA in last 7 days → **aspirin 300 mg + specialist within 24 h**",
+        "TIA over 7 days ago → specialist **within 7 days**",
+        "On anticoagulant → urgent admission"]),
+       card("Prescribe / driving", [
+        "Long term: **clopidogrel 75 mg** (ischaemic stroke)",
+        "AF: anticoagulate; statin; BP",
+        "Group 1: **1 month** off driving",
+        "Group 2: 1 year (TIA/stroke)"], kind="soft")),
+  pearl("**Time is brain: 999 for stroke, 24 hours for TIA.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide whether symptoms have resolved.")

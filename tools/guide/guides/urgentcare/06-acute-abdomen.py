@@ -109,3 +109,59 @@ T = topic("acute-abdomen", "The acute abdomen", "AAA, ectopic, appendicitis, obs
   "Renal colic: first-line drug and same-day referral criteria", "Diverticulitis: when no antibiotic and which antibiotic", "AAA screening thresholds", "Charcot's triad"],
  "about 10 minutes. Note age, sex and haemodynamics first: they narrow the differential fast.",
  "NICE NG126 Ectopic pregnancy and miscarriage (2019, updated 2023); NICE NG156 Abdominal aortic aneurysm (2020); NICE NG118 Renal and ureteric stones (2019); NICE NG147 Diverticular disease (2019); NICE CKS Appendicitis; NICE CKS Scrotal pain and swelling; NHS AAA Screening Programme")
+
+enrich(T,
+ basics=[
+  head("Thinking about the acute abdomen"),
+  para("Abdominal pain arises from **organs** (visceral pain: dull, poorly localised, central, with nausea) and from the **lining of the abdomen** (parietal peritoneum: sharp, well localised, worse on movement or coughing). That's why **appendicitis** starts as central pain and moves to the **right iliac fossa** once the inflamed appendix irritates the peritoneum. **Peritonitis** (rigid abdomen, guarding, lying still) means a perforation or severe inflammation and needs surgery."),
+  para("The GP's job is to spot the **surgical and vascular emergencies** and the **non-abdominal mimics** (inferior MI, DKA, pneumonia, testicular torsion). Always ask three questions: **could she be pregnant?** (do a **pregnancy test** in every woman of childbearing age), **could this be vascular?** (AAA in an older smoker; mesenteric ischaemia with pain out of proportion to signs in AF), and **is this person septic?**"),
+  table(["Region", "Think of"], [
+        ["**Right upper quadrant**", "Biliary colic, cholecystitis (Murphy's sign), cholangitis, hepatitis"],
+        ["**Epigastric**", "Peptic ulcer/perforation, pancreatitis, inferior MI, AAA"],
+        ["**Right iliac fossa**", "Appendicitis, ectopic, ovarian torsion/cyst, Crohn's"],
+        ["**Left iliac fossa**", "Diverticulitis, ectopic, ovarian pathology"],
+        ["**Loin to groin**", "Renal colic (but **AAA** in over 60s!), pyelonephritis"],
+        ["**Diffuse**", "Obstruction, perforation, mesenteric ischaemia, DKA, gastroenteritis"]], title="Where the pain is", w=[28, 72], k=0),
+  table(["Term", "Meaning"], [
+        ["**Peritonism**", "Guarding, rebound, rigidity: peritoneal irritation"],
+        ["**Obstruction**", "Colicky pain, vomiting, distension, **absolute constipation**"],
+        ["**Murphy's sign**", "Inspiratory catch on RUQ palpation: cholecystitis"],
+        ["**Pregnancy of unknown location**", "Positive test, no intrauterine pregnancy seen: treat as possible ectopic"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Woman + abdominal pain = pregnancy test. Older man + 'renal colic' = think AAA.**")],
+ example=[
+  head("The case"),
+  para("Mr W, **71**, ex-smoker, rings with sudden **left loin pain radiating to the groin**, feeling faint. He's never had kidney stones. BP **95/60**, HR 110."),
+  flow(("Recognise", "New 'renal colic' over 60 with hypotension = ruptured or symptomatic AAA until proven otherwise"),
+       ("Diagnose", "Don't wait for imaging; palpate for pulsatile mass if possible"),
+       ("Manage", "999 for immediate vascular surgical assessment"),
+       ("Prevent", "Men are invited for AAA ultrasound at 65; 5.5 cm or more = urgent vascular referral"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Woman, 6 weeks amenorrhoea, RIF pain, shoulder-tip pain?", "**Ectopic**: immediate referral (999 if unstable)"],
+        ["14-year-old boy, sudden testicular pain and vomiting?", "**Testicular torsion**: immediate urology"],
+        ["Pain out of proportion to signs in a man with AF?", "**Mesenteric ischaemia**: emergency"],
+        ["Well 55-year-old, LIF pain, mild fever, known diverticula?", "**Uncomplicated diverticulitis**: consider no antibiotic if well; review"],
+        ["Young man, classic renal colic, well?", "**NSAID** first-line; urgent CT KUB within 24 hours"]], w=[44, 56]),
+  pearl("**Pregnancy test, AAA in the over-60s, torsion in boys: the three you must not miss.**")],
+ summary=[
+  row(card("Recognise", [
+        "Appendicitis: central → **RIF**, anorexia, fever",
+        "Obstruction: colic, vomiting, distension, absolute constipation",
+        "Perforation: rigid, still patient",
+        "AAA: abdo/back pain, collapse; mesenteric ischaemia: pain > signs"]),
+       card("Diagnose", [
+        "**Pregnancy test** in women of childbearing age",
+        "Obs (sepsis), urine dip, glucose (DKA), ECG (MI)",
+        "Examine **external genitalia** in boys/men",
+        "Renal colic: CT KUB within 24 h"], kind="soft")),
+  row(card("Manage", [
+        "Suspected ruptured AAA → **999**",
+        "Ectopic / PUL with pain → **immediate** gynae",
+        "Torsion → **immediate** urology",
+        "Renal colic: admit if septic, AKI, single kidney, uncontrolled pain"]),
+       card("Prescribe", [
+        "Renal colic: **NSAID** first; no tamsulosin routinely for pain",
+        "Analgesia doesn't mask surgical signs: give it",
+        "Diverticulitis (unwell): **co-amoxiclav**",
+        "AAA screening: men at **65**"], kind="soft")),
+  pearl("**Pregnancy, aorta, testes, sepsis: check all four.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note age, sex and pregnancy status first.")

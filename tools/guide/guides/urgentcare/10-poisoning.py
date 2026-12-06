@@ -37,7 +37,7 @@ T = topic("poisoning-overdose", "Poisoning and overdose", "TOXBASE, opioids, TCA
    table(["Situation", "Next best step"], [
         ["**Opioid toxicity** with respiratory depression", "Airway, oxygen, ==naloxone== (IM 400 micrograms, repeat), 999; observe: naloxone wears off before long-acting opioids"],
         ["**Suspected TCA overdose**", "999; ECG; IV sodium bicarbonate in hospital for broad QRS/arrhythmia"],
-        ["**Child swallowed a button battery**", "==Immediate ED== for X-ray, even if asymptomatic; can give **honey** (over 1 year, 10 mL every 10 minutes) on the way if within 12 hours, per CAPT/RCEM advice"],
+        ["**Child swallowed a button battery**", "==Immediate ED== for X-ray, even if asymptomatic; can give **honey** (over 1 year, 10 mL every 10 minutes) on the way if within 12 hours (NHS paediatric ED guidance), but never delay transfer"],
         ["**Suspected CO poisoning**", "Leave the property, fresh air; 999 if severe; 100% oxygen; tell the gas emergency service (0800 111 999)"],
         ["**Accidental ingestion, small amount, asymptomatic**", "Check **TOXBASE/NPIS**: may be safe to observe at home with safety-net"],
         ["**Intentional overdose**", "Hospital assessment; mental health assessment; limit future supplies"]], w=[32, 68]),
@@ -102,3 +102,58 @@ T = topic("poisoning-overdose", "Poisoning and overdose", "TOXBASE, opioids, TCA
   "Why flumazenil is avoided", "Button battery and magnet advice", "Where to get poisons advice", "Antidote–poison pairs"],
  "about 10 minutes. Name the toxidrome from the pupils and breathing before reading the options.",
  "TOXBASE and National Poisons Information Service; NICE CKS Poisoning or overdose; NICE NG225 Self-harm (2022); Child Accident Prevention Trust / RCEM button battery guidance; UKHSA carbon monoxide guidance; BNF Emergency treatment of poisoning")
+
+enrich(T,
+ basics=[
+  head("Approaching poisoning"),
+  para("Poisoning can be **intentional** (self-harm), **accidental** (children, older people muddling medicines) or **environmental** (carbon monoxide). The approach is always the same: **what, how much, when** (and by which route), then look for a **toxidrome**: a pattern of signs that points to a class of drug. UK clinicians use **TOXBASE** (the National Poisons Information Service database) for specific advice; members of the public use **NHS 111**."),
+  para("Some poisons are dangerous even in small amounts or with a delay before symptoms: **paracetamol** (liver damage after 1–3 days, symptom-free at first), **tricyclic antidepressants** (seizures and arrhythmias, broad QRS), **aspirin**, **iron**, **digoxin**, **lithium** and **button batteries**. **Every intentional overdose** needs same-day medical and psychosocial assessment, even if the person looks well."),
+  table(["Toxidrome", "Signs", "Examples"], [
+        ["**Opioid**", "**Pinpoint pupils**, drowsiness, slow breathing", "Morphine, heroin, codeine"],
+        ["**Anticholinergic**", "**Hot, dry, flushed**, dilated pupils, confusion, retention", "TCAs, antihistamines"],
+        ["**Sympathomimetic**", "Agitated, sweaty, tachycardic, hypertensive, dilated pupils", "Cocaine, amphetamines"],
+        ["**Serotonergic**", "Clonus, hyperreflexia, agitation, fever", "SSRIs + tramadol, MDMA"],
+        ["**Sedative**", "Drowsy, normal pupils, mild respiratory depression", "Benzodiazepines, Z-drugs"]], title="Toxidromes", w=[22, 46, 32], k=0),
+  table(["Term", "Meaning"], [
+        ["**TOXBASE / NPIS**", "UK poisons advice for clinicians"],
+        ["**Staggered overdose**", "Tablets taken over more than 1 hour: treat paracetamol regardless of level"],
+        ["**Antidote**", "Specific reversal agent (naloxone, acetylcysteine)"],
+        ["**Take-home naloxone**", "Supplied to people at risk of opioid overdose and their families"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**What, how much, when.** And: is this intentional?")],
+ example=[
+  head("The case"),
+  para("Zoe, **19**, tells you she took **24 paracetamol tablets** (500 mg) 3 hours ago after an argument. She feels fine and wants to go home."),
+  flow(("Recognise", "Intentional paracetamol overdose; asymptomatic doesn't mean safe"),
+       ("Assess", "Weight (dose per kg), timing, other substances, suicide risk"),
+       ("Manage", "Same-day ED: 4-hour paracetamol level; acetylcysteine per nomogram; psychosocial assessment"),
+       ("Capacity", "If she refuses, assess capacity and risk; involve crisis team"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Toddler swallowed a button battery 1 hour ago?", "**Immediate ED** for X-ray; honey en route if over 1 year (never delay)"],
+        ["Pinpoint pupils, RR 6, drowsy?", "**Naloxone** IM/IV; 999"],
+        ["Amitriptyline overdose, broad QRS on ECG?", "**999**; IV sodium bicarbonate in hospital"],
+        ["Older man on digoxin with nausea, yellow vision, new arrhythmia?", "**Digoxin toxicity**: digoxin level, K⁺; antibody fragments in hospital"],
+        ["Child ate one of grandma's tablets, asymptomatic?", "Check **TOXBASE** (GP) / NHS 111: some single tablets are dangerous"]], w=[44, 56]),
+  pearl("**Every intentional overdose goes to hospital the same day.**")],
+ summary=[
+  row(card("Recognise", [
+        "Opioid: pinpoint pupils, slow breathing",
+        "Anticholinergic: hot, dry, flushed, mydriasis",
+        "TCA: seizures, **broad QRS**",
+        "Aspirin: tinnitus, hyperventilation"]),
+       card("Assess", [
+        "**What, how much, when**, route",
+        "Intentional? Suicide risk",
+        "Obs, glucose, ECG",
+        "TOXBASE (clinicians); NHS 111 (public)"], kind="soft")),
+  row(card("Manage", [
+        "Intentional overdose → **same-day ED**",
+        "Button battery → **immediate ED**",
+        "CO → remove from source, 100% oxygen",
+        "Laundry capsules, bleach: check TOXBASE"]),
+       card("Antidotes", [
+        "**Naloxone** (opioids); **acetylcysteine** (paracetamol)",
+        "**Flumazenil** (rarely; seizure risk)",
+        "**Sodium bicarbonate** (TCA)",
+        "Digoxin Fab; glucagon (beta-blocker); fomepizole (ethylene glycol)"], kind="soft")),
+  pearl("**Toxidrome + timing + intent = the answer.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Identify the toxidrome first.")

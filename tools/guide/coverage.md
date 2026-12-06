@@ -73,3 +73,4 @@ URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Mental Health (17 topics, 171 pages): + 16 Assessment, organic/drug causes, therapies, ECT, driving; + 17 Domestic abuse and safeguarding; phobias, trichotillomania, cyclothymia, narcissistic PD, sleepwalking added
 
 - [x] Round 4 Endocrine: all 11 topics enriched (basics, worked example, summary); thyroid storm/myxoedema coma, sick euthyroid, SADMANS added; new 12 lipids, metabolic syndrome, FH, triglycerides, drug-induced metabolic effects, PKU/MCADD/newborn screening (NG238 verified). 116 pages.
+- [x] Round 4 Urgent Care: all 15 topics enriched; new 16 delirium/frail/capacity (4AT, CG103 2023, MCA) and 17 remote triage, near-patient tests, vaccine reactions, LA toxicity, palliative emergencies, death verification/2024 MCCD reforms. 169 pages.

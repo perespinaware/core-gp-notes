@@ -98,3 +98,55 @@ T = topic("metabolic-emergencies", "Diabetic and metabolic emergencies", "Hypogl
   "HHS versus DKA", "Potassium and calcium admission thresholds", "Adrenal crisis treatment and steroid sick day rules", "Diabetes sick day rules and DVLA hypo rules"],
  "about 10 minutes. In every unwell patient with diabetes, ask: glucose, ketones, which drugs?",
  "NICE NG17 Type 1 diabetes in adults (2015, updated); NICE NG28 Type 2 diabetes in adults (updated); Joint British Diabetes Societies Inpatient Care guidelines (hypoglycaemia, DKA, HHS); NICE CKS Hyperkalaemia; NICE CKS Hypercalcaemia; Society for Endocrinology Adrenal crisis guidance and Emergency Steroid Card (2020); MHRA SGLT2 inhibitor DKA advice; DVLA Assessing fitness to drive")
+
+enrich(T,
+ basics=[
+  head("Why metabolic emergencies matter in urgent care"),
+  para("Several common chronic conditions can turn into emergencies within hours. **Hypoglycaemia** (insulin or sulfonylureas) can cause confusion, fits and coma but is quickly reversible. **DKA** (too little insulin, ketones and acid) and **HHS** (very high glucose and dehydration in type 2 diabetes) need hospital fluids and insulin. **Hyperkalaemia** can stop the heart without warning. **Hypercalcaemia** (often cancer or hyperparathyroidism) causes confusion, vomiting and AKI. **Adrenal crisis** in someone steroid-dependent causes shock."),
+  para("In urgent care, most of these present as a **vague unwell or confused patient**: always check a **capillary glucose**, look for **ketones** in anyone with diabetes who is unwell (especially on an **SGLT-2 inhibitor**, where glucose may be near normal), ask about **steroids**, and review recent bloods. The detailed diabetes and electrolyte rules are in the Endocrine guide; this topic is about **recognising and acting fast**."),
+  table(["Emergency", "Quick clue"], [
+        ["**Hypoglycaemia**", "Glucose under 4, sweaty, confused, on insulin/SU"],
+        ["**DKA**", "Ketones 3+, vomiting, abdominal pain, deep breathing"],
+        ["**Euglycaemic DKA**", "On **SGLT-2**, unwell, ketones high, glucose under 11"],
+        ["**HHS**", "Older T2DM, glucose 30+, very dehydrated, confused"],
+        ["**Hyperkalaemia**", "K 6.5+ or ECG changes: peaked T, broad QRS"],
+        ["**Hypercalcaemia**", "Thirst, vomiting, confusion, constipation; cancer"],
+        ["**Adrenal crisis**", "Steroid-dependent + vomiting, hypotension, collapse"]], title="Spotting the emergency", w=[30, 70], k=0),
+  pearl("**Glucose, ketones, steroids, potassium**: four checks for the unwell patient with a chronic condition.")],
+ example=[
+  head("The case"),
+  para("Mr A, **58**, type 2 diabetes on **empagliflozin** and metformin, has had **vomiting and abdominal pain** for a day after gastroenteritis. Breathing fast. Capillary glucose **9.8**. Blood ketones **4.5**."),
+  flow(("Recognise", "SGLT-2 user, unwell, ketones over 3 with near-normal glucose = euglycaemic DKA"),
+       ("Diagnose", "Don't be reassured by glucose; ketones are the key"),
+       ("Manage", "Same-day emergency admission (999 if very unwell)"),
+       ("Prevent", "Sick day rules: stop SGLT-2 and metformin when vomiting or not eating; restart 24–48 h after eating normally"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Unconscious woman on insulin, glucose 1.9?", "**Glucagon 1 mg IM**; 999"],
+        ["Routine K 6.8 in a man on ramipril and spironolactone?", "**Same-day admission** (ECG, repeat in hospital)"],
+        ["Steroid-dependent woman vomiting, BP 80/50?", "**IM hydrocortisone 100 mg**; 999"],
+        ["Older man with lung cancer, confused, thirsty, Ca 3.4?", "**Admit** (symptomatic hypercalcaemia)"],
+        ["Hypo on gliclazide, now recovered, 84 years old?", "Consider **admission** (recurrent hypos)"]], w=[44, 56]),
+  pearl("**SGLT-2 + unwell = ketones.** Glucose can lie.")],
+ summary=[
+  row(card("Recognise", [
+        "Confused/collapsed: **check glucose**",
+        "Diabetes + unwell: **ketones**",
+        "Steroid-dependent + vomiting: **adrenal crisis**",
+        "K 6.5+ or ECG change: **hyperkalaemia**"]),
+       card("Diagnose", [
+        "DKA: ketones **3+**, glucose 11+ (or known DM), acidosis",
+        "HHS: glucose **30+**, osmolality 320+",
+        "Hypercalcaemia: corrected Ca; PTH later",
+        "Repeat K if haemolysed"], kind="soft")),
+  row(card("Manage", [
+        "DKA/HHS/euglycaemic DKA → **admit**",
+        "Hyperkalaemia **6.5+** → admit",
+        "Ca over 3.5 or over 3.0 with symptoms → admit",
+        "Sulfonylurea hypo in frail → consider admit"]),
+       card("Prescribe", [
+        "Hypo: 15–20 g glucose; **glucagon 1 mg IM** if unconscious",
+        "Adrenal crisis: **hydrocortisone 100 mg IM/IV**",
+        "Sick day rules: stop SGLT-2, metformin, SU, ACEi/ARB, diuretics",
+        "Never stop basal insulin"], kind="soft")),
+  pearl("**Check glucose, ketones, steroids, potassium.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Ask which drug the patient takes.")

@@ -102,3 +102,53 @@ T = topic("collapse-seizures", "Transient loss of consciousness, first seizure a
   "First seizure referral and advice", "Status epilepticus definition and buccal midazolam doses by age", "DVLA rules: faint, first seizure, epilepsy, Group 2", "Seizure in pregnancy: think eclampsia"],
  "about 10 minutes. Ask: what was the trigger, what happened before, during and after?",
  "NICE CG109 Transient loss of consciousness ('blackouts') in over 16s (2010, updated 2023); NICE NG217 Epilepsies in children, young people and adults (2022); BNF and BNF for Children (buccal midazolam); DVLA Assessing fitness to drive")
+
+enrich(T,
+ basics=[
+  head("Why people lose consciousness"),
+  para("**Transient loss of consciousness (TLoC)** has three main causes. **Syncope** is a brief drop in blood flow to the brain: most often **vasovagal** (a simple faint triggered by standing, pain, heat or emotion), **orthostatic** (BP falls on standing: drugs, dehydration, autonomic failure) or **cardiac** (an arrhythmia or structural heart problem), which can kill. **Epileptic seizures** come from abnormal electrical activity in the brain. **Psychogenic** attacks (functional/dissociative seizures) are a third, rarer group."),
+  para("The history from the patient **and a witness** usually separates them: what happened **before** (trigger, prodrome), **during** (colour, jerking, tongue biting) and **after** (rapid recovery vs prolonged confusion). Everyone with TLoC needs a **12-lead ECG**, because a cardiac cause can be hidden. **Cardiac red flags**, a **suspected first seizure** and **status epilepticus** each need a different speed of response."),
+  table(["Term", "Meaning"], [
+        ["**Vasovagal syncope**", "Simple faint: trigger, prodrome, quick recovery"],
+        ["**Orthostatic hypotension**", "SBP fall of 20+ or DBP 10+ within 3 minutes of standing"],
+        ["**Status epilepticus**", "Seizure lasting **5 minutes or more**, or repeated without recovery"],
+        ["**Todd's paresis**", "Temporary weakness after a seizure"],
+        ["**Long QT, Brugada, HCM**", "Inherited causes of cardiac syncope/sudden death"],
+        ["**Postictal**", "Confusion and drowsiness after a seizure"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**A faint with jerks is still a faint**: brief myoclonic jerks are common in syncope. Prolonged confusion afterwards suggests a seizure.")],
+ example=[
+  head("The case"),
+  para("Liam, **23**, collapsed **while playing football**, without warning. He was pale, came round within a minute and felt fine. His uncle died suddenly at 35."),
+  flow(("Recognise", "Exertional collapse with no prodrome and family history of sudden death = cardiac red flags"),
+       ("Diagnose", "12-lead ECG (QT, Brugada pattern, pre-excitation, HCM), examine for murmur"),
+       ("Manage", "Specialist cardiovascular assessment within 24 hours; advise not to exercise or drive meanwhile"),
+       ("Safety-net", "999 if further collapse, chest pain or palpitations"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Faint after standing in a hot church, prodrome, normal ECG?", "**Uncomplicated faint**: reassure, no driving restriction"],
+        ["Tongue bitten, 20 minutes of confusion afterwards?", "**Suspected first seizure**: specialist (first seizure clinic) **within 2 weeks**"],
+        ["Seizure at home lasting 6 minutes?", "**Buccal midazolam** (if available) and 999"],
+        ["First unprovoked seizure: driving (Group 1)?", "Stop; inform DVLA; usually **6 months** seizure-free"],
+        ["Dizzy on standing after starting doxazosin?", "**Orthostatic hypotension**: review drugs, lying/standing BP"]], w=[44, 56]),
+  pearl("**ECG for everyone; exertion, no warning or family history = cardiology within 24 hours.**")],
+ summary=[
+  row(card("Recognise", [
+        "Vasovagal: trigger, prodrome, pale, quick recovery",
+        "Seizure: tongue biting (lateral), head turning, prolonged confusion",
+        "Cardiac red flags: **exertional**, no prodrome, **family history of sudden death**, abnormal ECG, heart failure"]),
+       card("Diagnose", [
+        "Witness history (before, during, after)",
+        "**12-lead ECG for everyone**",
+        "Lying and standing BP; glucose",
+        "First seizure: specialist within **2 weeks**"], kind="soft")),
+  row(card("Manage", [
+        "Cardiac red flags → **specialist within 24 h**",
+        "Seizure **5 min+** → buccal midazolam + 999",
+        "Not recovered after first seizure → 999",
+        "Uncomplicated faint → reassure"]),
+       card("Prescribe / driving", [
+        "**Buccal midazolam**, rectal diazepam, IV lorazepam (hospital)",
+        "Check glucose in fitting patients",
+        "First unprovoked seizure: usually **6 months** off driving",
+        "Simple faint: no restriction"], kind="soft")),
+  pearl("**Before, during, after, and always an ECG.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Find the trigger and the recovery time.")

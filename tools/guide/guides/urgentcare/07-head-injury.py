@@ -110,3 +110,53 @@ T = topic("head-injury", "Head injury and concussion", "NG232 referral, CT rules
   "Three child-specific CT criteria", "Discharge advice", "Features of chronic subdural and extradural haematoma", "Grassroots return-to-sport rule"],
  "about 10 minutes. Check for anticoagulants and loss of consciousness in every stem.",
  "NICE NG232 Head injury: assessment and early management (2023); UK Concussion Guidelines for Non-Elite (Grassroots) Sport (2023); NICE CKS Head injury")
+
+enrich(T,
+ basics=[
+  head("What happens in a head injury"),
+  para("Most head injuries are minor. The danger is **bleeding inside the skull**. An **extradural haematoma** (often a temporal skull fracture tearing the middle meningeal artery) classically causes a **lucid interval** then rapid deterioration. A **subdural haematoma** comes from torn bridging veins: **acute** after major trauma, or **chronic** in older people, alcohol users and those on **anticoagulants**, presenting weeks later with confusion, headache or falls. **Concussion** is a brain injury without a bleed: headache, dizziness, poor concentration, which usually settles over days to weeks."),
+  para("NICE NG232 tells the GP **who to send to ED** (for CT): reduced **GCS**, seizures, focal neurology, signs of **skull fracture**, repeated vomiting, amnesia, and anyone on **anticoagulants** or with a bleeding disorder. Children need special care, including **safeguarding** if the story doesn't fit."),
+  table(["Term", "Meaning"], [
+        ["**GCS**", "Glasgow Coma Scale 3–15 (eyes 4, verbal 5, motor 6)"],
+        ["**Basal skull fracture signs**", "Panda eyes, **Battle's sign**, CSF from nose/ears, haemotympanum"],
+        ["**Lucid interval**", "Recovery then deterioration: extradural"],
+        ["**Retrograde amnesia**", "Memory loss for events before the injury"],
+        ["**Concussion**", "Traumatic brain dysfunction without structural injury on imaging"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Anticoagulants change everything**: anyone on warfarin or a DOAC with a head injury goes to ED for CT.")],
+ example=[
+  head("The case"),
+  para("Mr S, **79**, on **apixaban** for AF, tripped and hit his head yesterday. No loss of consciousness, GCS 15, mild headache. His daughter wants to know if he needs to go to hospital."),
+  flow(("Recognise", "Head injury in someone on an anticoagulant"),
+       ("Diagnose", "Needs CT (NG232: within 8 hours of injury if no other indication; sooner if symptoms)"),
+       ("Manage", "Refer to ED now; don't watch and wait at home"),
+       ("Safety-net", "Chronic subdural can present weeks later: confusion, headache, drowsiness, falls"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["GCS 12 at the scene?", "**999**; CT within 1 hour"],
+        ["Teenager concussed in rugby; when back to competitive play?", "Graded return; **no sooner than day 21** (UK grassroots sport concussion guidance)"],
+        ["Clear fluid from nose after head injury?", "**Basal skull fracture**: ED"],
+        ["Two vomits after a fall, otherwise well, adult?", "More than one vomit: **ED for CT**"],
+        ["Infant with a skull fracture and vague history?", "**Safeguarding**: same-day paediatric assessment"]], w=[44, 56]),
+  pearl("**If in doubt, sit them out**; on an anticoagulant, send them in.")],
+ summary=[
+  row(card("Recognise", [
+        "Extradural: lucid interval",
+        "Chronic subdural: older, alcohol, anticoagulant; weeks later",
+        "Basal skull fracture: panda eyes, Battle's, CSF leak",
+        "Concussion: headache, dizziness, poor concentration"]),
+       card("Refer to ED (NG232)", [
+        "GCS **under 15**, focal deficit, seizure",
+        "**More than 1 vomit**; amnesia over 30 min; persistent headache",
+        "Skull fracture signs; high-energy mechanism",
+        "**Anticoagulant** or bleeding disorder; 65+ with LOC/amnesia"], kind="soft")),
+  row(card("Manage", [
+        "GCS under 13 → 999",
+        "Discharge advice with a responsible adult",
+        "Children: safeguarding if story doesn't fit",
+        "Persistent symptoms: review, return-to-work plan"]),
+       card("Concussion", [
+        "Rest 24–48 h, then graded return",
+        "Sport: **no competitive play before day 21**",
+        "Driving: not until recovered",
+        "Recurrent concussion → specialist"], kind="soft")),
+  pearl("**GCS, vomiting, fracture signs, anticoagulants: four doors to CT.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check for anticoagulants first.")

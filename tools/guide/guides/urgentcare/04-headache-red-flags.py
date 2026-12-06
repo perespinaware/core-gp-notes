@@ -100,3 +100,60 @@ T = topic("headache-red-flags", "Headache red flags and neurological emergencies
   "Benzylpenicillin doses", "Features of raised ICP and IIH", "Medication overuse thresholds", "Headache red flags in pregnancy"],
  "about 10 minutes. Find the red flag in the stem before you look at the options.",
  "NICE CG150 Headaches in over 12s: diagnosis and management (2012, updated 2021); NICE NG240 Bacterial meningitis and meningococcal disease (2024); BSR guideline on diagnosis and treatment of giant cell arteritis (2020); NICE CKS Headache – assessment; NICE CKS Giant cell arteritis; UKHSA carbon monoxide guidance")
+
+enrich(T,
+ basics=[
+  head("Telling dangerous headaches from benign ones"),
+  para("Over 95% of headaches are **primary** (migraine, tension-type, cluster) or **medication-overuse**. The GP's job is to spot the few **secondary** headaches caused by something dangerous: **subarachnoid haemorrhage** (a bleed, usually from a ruptured aneurysm), **meningitis**, **giant cell arteritis** (inflamed arteries that can blind), **raised intracranial pressure** (tumour, idiopathic intracranial hypertension, venous sinus thrombosis) and **carbon monoxide** poisoning."),
+  para("You find them through **red flags** in the history: how fast it started (**thunderclap** = maximum intensity within about a minute), associated fever, neck stiffness, rash, new neurology, papilloedema, age over 50 with new headache, and other people in the house affected (CO). Each red flag points to a specific action and **speed**."),
+  table(["Red flag", "Think of"], [
+        ["**Thunderclap** onset", "SAH, reversible vasoconstriction, venous thrombosis"],
+        ["Fever, neck stiffness, photophobia, **rash**", "Meningitis / meningococcal sepsis"],
+        ["**Over 50**, temporal pain, **jaw claudication**, scalp tenderness", "Giant cell arteritis"],
+        ["Worse lying/morning, vomiting, **papilloedema**, new neurology", "Raised ICP: tumour, IIH"],
+        ["Several people/pets at home with headache; better away", "**Carbon monoxide**"],
+        ["Headache in pregnancy/postpartum with high BP", "**Pre-eclampsia**"]], title="Red flags and what they mean", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**SAH**", "Subarachnoid haemorrhage: 'worst headache ever', sudden"],
+        ["**GCA**", "Giant cell arteritis: vasculitis of large arteries; ESR/CRP raised"],
+        ["**IIH**", "Idiopathic intracranial hypertension: young, obese women, papilloedema"],
+        ["**Papilloedema**", "Swollen optic discs from raised intracranial pressure"]], title="Key terms", w=[25, 75], k=0),
+  pearl("**Speed of onset, fever, age over 50 and papilloedema** are the four questions that sort most headache stems.")],
+ example=[
+  head("The case"),
+  para("Mrs E, **72**, has a new **right temporal headache** for 2 weeks, pain when chewing, scalp tenderness and feels tired. No visual symptoms. ESR **68**, CRP 40."),
+  flow(("Recognise", "New headache over 50 with jaw claudication and scalp tenderness = suspected GCA"),
+       ("Diagnose", "ESR/CRP, FBC; urgent specialist (temporal artery ultrasound or biopsy) within days"),
+       ("Manage", "Start prednisolone the same day (don't wait for tests); fast-track GCA pathway"),
+       ("Escalate", "Any visual loss or symptoms = same-day ophthalmology"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Sudden worst-ever headache while lifting, now settling?", "**Same-day emergency** assessment for SAH"],
+        ["Fever, headache and non-blanching rash at home?", "**Benzylpenicillin** IM/IV + 999"],
+        ["Whole family has headaches that improve at work?", "**CO poisoning**: remove from source, 100% oxygen in hospital; boiler checked"],
+        ["Obese 28-year-old woman, headache, papilloedema?", "**IIH**: same-day assessment"],
+        ["Daily headache, taking co-codamol 20 days a month?", "**Medication-overuse headache**: withdraw"]], w=[44, 56]),
+  pearl("**GCA: treat today, test tomorrow.** Thunderclap: same-day. Rash: penicillin.")],
+ summary=[
+  row(card("Recognise", [
+        "**Thunderclap** → SAH",
+        "Fever + neck stiffness + rash → meningitis",
+        "**Over 50** + jaw claudication → GCA",
+        "Papilloedema, morning vomiting → raised ICP",
+        "Household affected → CO"]),
+       card("Diagnose", [
+        "Full neuro exam + **fundoscopy**",
+        "BP (pre-eclampsia), temperature",
+        "ESR/CRP for GCA",
+        "Don't delay referral for tests"], kind="soft")),
+  row(card("Manage", [
+        "Thunderclap → **same-day emergency**",
+        "Suspected meningitis → 999",
+        "GCA without visual symptoms → **pred same day**, urgent specialist",
+        "GCA with visual symptoms → **same-day ophthalmology**"]),
+       card("Prescribe", [
+        "**Benzylpenicillin** IM/IV pre-transfer (meningococcal)",
+        "**Prednisolone** for GCA (dose per local pathway)",
+        "**Oxygen** for CO (hospital)",
+        "Avoid opioids for primary headache"], kind="soft")),
+  pearl("**Sudden, febrile, over 50, papilloedema: four red flags, four actions.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Ask: how fast did it start?")

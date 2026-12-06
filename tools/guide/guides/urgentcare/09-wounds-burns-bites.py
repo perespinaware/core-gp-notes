@@ -104,3 +104,57 @@ T = topic("wounds-burns-bites", "Wounds, burns, bites and tetanus", "Burns refer
   "When bites get prophylactic antibiotics (human, cat, dog)", "Antibiotic choice and duration for bites", "Rabies risk assessment triggers", "The tetanus table"],
  "about 10 minutes. For tetanus, write down the vaccination history and wound type before choosing.",
  "NICE CKS Burns and scalds; NICE NG184 Human and animal bites: antimicrobial prescribing (2020); UKHSA Immunisation against infectious disease (Green Book) chapter 30 Tetanus; UKHSA Guidance on the management of tetanus-prone wounds (2024); UKHSA Rabies post-exposure treatment guidance; British Burn Association first aid guidance")
+
+enrich(T,
+ basics=[
+  head("Wounds, burns and bites: what decides management"),
+  para("Wound care depends on **depth, contamination and structures underneath**. Clean, simple lacerations heal with closure (glue, strips, sutures); deep wounds over **tendons and nerves**, wounds on the face or hands, and those with **foreign bodies** need specialist care. Every wound raises one standard question: **is this person protected against tetanus?**"),
+  para("Burns are classified by **depth** (how many layers of skin are damaged) and **size** (% total body surface area, TBSA, using the **palm with fingers ≈ 1%** or the rule of nines). First aid matters most: **cool running water for 20 minutes** (useful up to 3 hours after the burn). **Bites** carry infection risk from mouth flora: **human and cat bites** are the most likely to become infected, and bites can transmit **blood-borne viruses** and, abroad, **rabies**."),
+  table(["Burn depth", "Appearance", "Pain"], [
+        ["**Superficial (epidermal)**", "Red, no blisters (sunburn)", "Painful"],
+        ["**Superficial partial thickness**", "Pink, **blisters**, blanches", "Very painful"],
+        ["**Deep partial thickness**", "Mottled, sluggish blanching", "Reduced"],
+        ["**Full thickness**", "White/leathery/charred, no blanching", "**Painless**"]], title="Burn depth", w=[34, 40, 26], k=0),
+  table(["Term", "Meaning"], [
+        ["**TBSA**", "Total body surface area burned"],
+        ["**Tetanus-prone wound**", "Puncture, soil/manure contamination, devitalised tissue, delay in treatment"],
+        ["**HTIG**", "Human tetanus immunoglobulin for high-risk wounds in non-immune people"],
+        ["**Circumferential burn**", "Encircles a limb/chest: restricts blood flow/breathing"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Cool, call, cover**: 20 minutes running water, remove jewellery, cling film; never ice.")],
+ example=[
+  head("The case"),
+  para("Mr C, **45**, was **bitten on the hand by a cat** this morning. Puncture wounds over the knuckle. He had a tetanus booster 12 years ago and completed his childhood course."),
+  flow(("Recognise", "Cat bite to the hand: high infection risk; possible joint/tendon involvement"),
+       ("Assess", "Depth, function of tendons, joint penetration; any signs of infection"),
+       ("Manage", "Irrigate, don't close puncture wounds; refer if tendon/joint involvement"),
+       ("Prescribe", "Co-amoxiclav prophylaxis (3 days); tetanus: fully primed, so booster not needed for clean wound; consider immunoglobulin only if high-risk and not immune"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Penicillin allergic?", "**Doxycycline + metronidazole**"],
+        ["Human bite that broke skin and drew blood?", "Antibiotic + assess **hepatitis B, C and HIV** risk"],
+        ["Dog bite abroad in a rabies-endemic country?", "Urgent **rabies** risk assessment (UKHSA) for post-exposure prophylaxis"],
+        ["Scald on a child's hand, blistered, 2% TBSA?", "Refer: **hands** are a special area; consider safeguarding"],
+        ["Bat contact in the UK?", "Rabies risk: any bat contact needs assessment"]], w=[44, 56]),
+  pearl("**Cat and human bites get antibiotics; hands, face, feet, genitals and perineum get burns referral.**")],
+ summary=[
+  row(card("Recognise", [
+        "Burn depth: red / blisters / mottled / white painless",
+        "Size: palm with fingers ≈ **1%**",
+        "Bites: cat and human highest infection risk",
+        "Tetanus-prone: soil, puncture, devitalised tissue"]),
+       card("Refer burns", [
+        "Adults over **3% TBSA**, children over **2%**",
+        "Any **full thickness**; circumferential",
+        "Face, hands, feet, genitals, perineum, major joints",
+        "Chemical, electrical, inhalation; NAI concern"], kind="soft")),
+  row(card("Manage", [
+        "Cool **20 min** running water (up to 3 h)",
+        "Cling film; non-adherent dressing",
+        "Irrigate bites; don't close punctures",
+        "Rabies: UKHSA risk assessment"]),
+       card("Prescribe", [
+        "Bites: **co-amoxiclav** (3 days prophylaxis; 5 days if infected)",
+        "Allergy: **doxycycline + metronidazole**",
+        "Tetanus: booster if not fully primed; **HTIG** for high-risk wounds",
+        "BBV risk: hepatitis B vaccine/HIV PEP"], kind="soft")),
+  pearl("**Cool, cover, refer special areas; antibiotics for cats and humans.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note depth, site and tetanus status.")

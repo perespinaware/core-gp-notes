@@ -75,3 +75,53 @@ T = topic("environmental-emergencies", "Environmental emergencies: heat, cold, d
   "Drowning", "Electrical and lightning injury", "Carbon monoxide", "Chemical and major incidents"],
  "about 7 minutes. Heatstroke and CO are the most examined.",
  "NICE CKS Heat-related illness; UKHSA Heat-Health Alert and Cold-Health Alert guidance; Resuscitation Council UK Special circumstances (hypothermia, drowning, electrocution); UKHSA Carbon monoxide: general information and clinical guidance; UKHSA Initial operational response (Remove, Remove, Remove); NHS England EPRR framework")
+
+enrich(T,
+ basics=[
+  head("How the environment makes people ill"),
+  para("The body keeps its core temperature around **37°C**. In **heat**, it loses heat by sweating and widening skin vessels; older people, infants, people with chronic illness and those on certain drugs (**diuretics, anticholinergics, antipsychotics, lithium**) cope poorly. **Heat exhaustion** (hot, sweaty, tired, normal mental state) can progress to **heatstroke** (over **40°C** with **confusion, seizures or coma**), a medical emergency. In **cold**, **hypothermia** (core under **35°C**) slows the heart and brain; the old and frail can become hypothermic indoors."),
+  para("Other environmental hazards in the curriculum: **drowning** (hypoxic arrest, so rescue breaths first), **electrical injury** (deep tissue damage, arrhythmias), **carbon monoxide** (invisible, odourless gas from faulty boilers: headache in several household members), **diving** illness and **chemical incidents**. Primary care also has a role in seasonal **heat-health and cold-health alerts** and in **major incident** planning."),
+  table(["Term", "Meaning"], [
+        ["**Heat exhaustion**", "Dehydration and salt loss; core under 40, normal mental state"],
+        ["**Heatstroke**", "Core over 40 with **CNS dysfunction**"],
+        ["**Hypothermia**", "Core temperature under 35°C"],
+        ["**Frostbite**", "Freezing of tissue (fingers, toes, ears, nose)"],
+        ["**Cold water shock**", "Gasping and hyperventilation on sudden immersion"],
+        ["**Decompression illness**", "Gas bubbles after diving: joint pain, neurological signs"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Not dead until warm and dead**: hypothermic arrest needs prolonged resuscitation.")],
+ example=[
+  head("The case"),
+  para("Mr G, **84**, on **furosemide** and **quetiapine**, is found by his carer during a heatwave, confused and hot. Temperature **40.6°C**, dry skin, HR 124, BP 96/60."),
+  flow(("Recognise", "Over 40°C with confusion = heatstroke; drugs and age increase risk"),
+       ("Act", "999; start rapid cooling (cool water, fans, ice packs to neck, axillae, groin)"),
+       ("Manage", "Remove from heat, loosen clothing; check glucose; hospital fluids"),
+       ("Prevent", "Heat-health alert plans for at-risk patients; review diuretics/antipsychotics during heatwaves"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Hot, sweaty, tired runner, temperature 38.8, fully alert?", "**Heat exhaustion**: cool, oral fluids, rest"],
+        ["Older woman found on the floor, cold, core 33°C?", "**Hypothermia**: admit; gentle rewarming"],
+        ["Frozen fingers after a climb?", "Rewarm in **warm water (37–39°C)**; don't rub; not if refreezing likely"],
+        ["Electric shock from a domestic socket, well?", "**ECG**; high-voltage or lightning → admit"],
+        ["Pulled from a lake, not breathing?", "**5 rescue breaths** then 30:2"]], w=[44, 56]),
+  pearl("**Confusion separates heatstroke from heat exhaustion.**")],
+ summary=[
+  row(card("Recognise", [
+        "Heat exhaustion: sweaty, tired, alert",
+        "Heatstroke: **over 40°C + CNS dysfunction**",
+        "Hypothermia: **under 35°C**",
+        "CO: household headaches, better away from home"]),
+       card("At risk", [
+        "Old, very young, chronic illness, housebound",
+        "Drugs: **diuretics, anticholinergics, antipsychotics, lithium**",
+        "Outdoor workers, athletes"], kind="soft")),
+  row(card("Manage", [
+        "Heatstroke → **999**, rapid cooling",
+        "Hypothermia → admit; arrest: prolonged CPR",
+        "Drowning → **5 rescue breaths** first",
+        "High-voltage/lightning → admit; ECG"]),
+       card("Other", [
+        "Frostbite: warm water 37–39°C",
+        "Diving: no flying for 24 h; DCI → 999/hyperbaric",
+        "Adder bite: hospital; antivenom if systemic",
+        "Major incident: follow local EPRR plans"], kind="soft")),
+  pearl("**Check temperature, mental state and the drug list.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the temperature and mental state.")

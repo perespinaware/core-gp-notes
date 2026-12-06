@@ -81,3 +81,59 @@ T = topic("resuscitation-anaphylaxis-choking", "Resuscitation, anaphylaxis and c
   "Positioning, fluids, observation", "Tryptase", "Auto-injectors and allergy referral", "Choking algorithm and emergency kit"],
  "about 8 minutes. Learn the four adrenaline doses.",
  "Resuscitation Council UK Guidelines (Adult BLS, Paediatric BLS, Choking); RCUK Emergency treatment of anaphylaxis: guidelines for healthcare providers (2021); NICE CG134 Anaphylaxis (updated 2020); MHRA Adrenaline auto-injectors: updated advice; CQC GP mythbuster on emergency medicines")
+
+enrich(T,
+ basics=[
+  head("The basics of resuscitation"),
+  para("When the heart stops, the brain survives only a few minutes without oxygen. **Survival depends on the chain of survival**: early recognition and **999**, early **CPR** (keeps some blood flowing), early **defibrillation** (AEDs restart a heart in VF/VT) and post-resuscitation care. In adults, arrests are usually **cardiac**, so compressions and the AED come first. In **children** and **drowning**, arrests are usually from **lack of oxygen**, so **5 rescue breaths** come first."),
+  para("**Anaphylaxis** is a severe, life-threatening allergic reaction: sudden **Airway** (swelling, stridor), **Breathing** (wheeze, breathlessness) and/or **Circulation** (low BP, collapse) problems, usually with skin or mucosal changes. The treatment is **IM adrenaline** in the anterolateral thigh, repeated after 5 minutes if needed. Antihistamines and steroids are **not** first-line. **Choking** is managed with back blows and thrusts while the person can't cough effectively."),
+  table(["Term", "Meaning"], [
+        ["**AED**", "Automated external defibrillator: analyses rhythm and shocks"],
+        ["**Shockable rhythm**", "VF or pulseless VT"],
+        ["**4 Hs and 4 Ts**", "Reversible causes of arrest (hypoxia, hypovolaemia, hypo/hyperkalaemia, hypothermia; thrombosis, tension pneumothorax, tamponade, toxins)"],
+        ["**Biphasic reaction**", "Anaphylaxis symptoms returning hours later"],
+        ["**Mast cell tryptase**", "Blood test supporting anaphylaxis (taken in hospital)"],
+        ["**Vasovagal reaction**", "Faint after an injection: pale, slow pulse, no rash or wheeze"]], title="Key terms", w=[28, 72], k=0),
+  table(["Anaphylaxis", "Vasovagal"], [
+        ["Tachycardia, hypotension", "**Bradycardia**, hypotension"],
+        ["Rash, urticaria, swelling", "Pale, clammy, no rash"],
+        ["Wheeze, stridor", "Normal breathing"],
+        ["IM adrenaline", "Lie flat, legs up"]], title="After a vaccine: anaphylaxis or faint?", w=[50, 50], k=0),
+  pearl("**If in doubt, give adrenaline.** IM adrenaline is safe; delay kills.")],
+ example=[
+  head("The case"),
+  para("A **34-year-old** woman becomes wheezy with lip swelling and an urticarial rash **5 minutes after** her first dose of co-amoxiclav in the surgery. BP **80/50**, HR 120."),
+  flow(("Recognise", "Sudden airway/breathing/circulation problem with skin changes after an exposure = anaphylaxis"),
+       ("Act", "Call for help and 999; lie flat (sit up if breathing difficult); IM adrenaline 500 micrograms (1 mg/mL) anterolateral thigh"),
+       ("Repeat", "Repeat after 5 minutes if no improvement; oxygen; IV fluids if available"),
+       ("After", "Observe in hospital (6+ hours if two doses); 2 auto-injectors; specialist allergy referral; record allergy"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Dose for a 7-year-old?", "**300 micrograms** (6–12 years)"],
+        ["Dose for a 4-year-old?", "**150 micrograms** (under 6)"],
+        ["Adult collapses, not breathing normally?", "999, **30:2** CPR at 100–120/min, **AED** as soon as possible"],
+        ["Child in cardiac arrest?", "**5 rescue breaths**, then **15:2**"],
+        ["Choking adult, can't cough?", "**5 back blows**, then **5 abdominal thrusts**; repeat"]], w=[44, 56]),
+  pearl("**Adrenaline 500 / 300 / 150 micrograms IM; repeat at 5 minutes; refer every case to allergy.**")],
+ summary=[
+  row(card("Recognise", [
+        "Arrest: unresponsive, not breathing normally",
+        "Anaphylaxis: sudden **A, B or C** problem ± skin",
+        "Vasovagal: bradycardia, pale, no rash",
+        "Choking: effective vs ineffective cough"]),
+       card("Resuscitate", [
+        "Adult: **30:2**, 100–120/min, 5–6 cm, **AED ASAP**",
+        "Child: **5 rescue breaths**, then **15:2**",
+        "Choking: 5 back blows, 5 abdominal thrusts (**chest thrusts under 1**)",
+        "4 Hs and 4 Ts"], kind="soft")),
+  row(card("Anaphylaxis", [
+        "**IM adrenaline 1 mg/mL**, anterolateral thigh",
+        "Adult/over 12: **500 mcg**; 6–12: **300**; under 6: **150**",
+        "Repeat after **5 min**",
+        "Antihistamine after stabilisation (not first-line)"]),
+       card("After", [
+        "Observe: **6+ h** if 2 doses or previous biphasic",
+        "**2 auto-injectors**, training",
+        "Specialist allergy clinic for all",
+        "Review drugs: ACEi, beta-blockers"], kind="soft")),
+  pearl("**Compress hard, shock early, adrenaline IM.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Learn the doses and ratios.")

@@ -106,3 +106,58 @@ T = topic("sepsis-acutely-unwell", "The acutely unwell adult and sepsis", "High-
   "Benzylpenicillin doses by age", "Who is at higher risk of sepsis", "Three reasons observations can mislead", "What good safety-netting includes"],
  "about 10 minutes. List the abnormal observations in each stem and match them to the criteria.",
  "NICE NG253 Suspected sepsis in people aged 16 or over: recognition, assessment and early management (2024); Royal College of Physicians National Early Warning Score 2 (2017); NICE CKS Sepsis; NICE NG240 Meningitis (bacterial) and meningococcal disease (2024); UK Sepsis Trust")
+
+enrich(T,
+ basics=[
+  head("What sepsis is"),
+  para("**Sepsis** is a **life-threatening organ dysfunction** caused by the body's dysregulated response to infection. It isn't the infection itself, but what the infection does to the circulation and organs: blood pressure falls, tissues get too little oxygen, the kidneys, brain and lungs start to fail. Early on it can look like 'just flu' or a UTI, which is why GPs are trained to **think sepsis** in anyone with an infection who looks unwell or whose observations are abnormal."),
+  para("NICE NG253 (adults 16 and over) moved primary care to a **risk-based** approach: look for **high-risk criteria** (new confusion, very fast breathing or heart rate, low BP, mottled skin, no urine), and in the community use **NEWS2** where you can measure it. One high-risk criterion = **999 and pre-alert**. The GP's job is to **recognise, act fast and hand over clearly**; antibiotics before transfer are only for suspected meningococcal disease or when transfer will take longer than 1 hour."),
+  table(["Term", "Meaning"], [
+        ["**Sepsis**", "Organ dysfunction from the response to infection"],
+        ["**Septic shock**", "Sepsis with persistent hypotension needing vasopressors and raised lactate"],
+        ["**NEWS2**", "National Early Warning Score: RR, SpO₂, BP, HR, consciousness, temperature"],
+        ["**Pre-alert**", "Ambulance tells ED a critically ill patient is coming"],
+        ["**Neutropenic sepsis**", "Fever or sepsis within 6 weeks of chemotherapy: emergency"],
+        ["**Safety-netting**", "Clear advice on what to look for and when to call back"]], title="Key terms", w=[28, 72], k=0),
+  table(["Higher-risk groups", "Why"], [
+        ["Very young, **over 75**, frail", "Atypical presentations, less reserve"],
+        ["**Immunosuppressed**: chemotherapy, steroids, DMARDs, asplenia, diabetes", "Infection progresses quickly; fever may be absent"],
+        ["**Pregnant or recently pregnant** (up to 6 weeks)", "Physiology masks deterioration"],
+        ["Recent **surgery** or invasive procedure; IV drug use; lines/catheters", "Portal of entry"]], title="Who to worry about more", w=[45, 55], k=0),
+  pearl("**Could this be sepsis?** Ask it of every unwell patient with an infection, and check the observations.")],
+ example=[
+  head("The case"),
+  para("Mrs N, **82**, lives alone. Her daughter rings: her mum has been 'off' for a day, more muddled, with burning on passing urine. On a home visit: RR **26**, SpO₂ 94%, HR **118**, BP **88/50**, temp 38.4, new confusion. Skin mottled at the knees."),
+  flow(("Recognise", "Infection plus new confusion, RR 25+, systolic BP 90 or less, mottling = high-risk sepsis"),
+       ("Act", "999 with pre-alert; don't wait for tests; oxygen if SpO₂ low"),
+       ("Antibiotics?", "Only if transfer will take more than 1 hour, or suspected meningococcal disease"),
+       ("Hand over", "Observations, timings, medications (anticoagulants, steroids), allergies, advance care plan"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Same patient but the ambulance is 90 minutes away?", "Give **IV/IM antibiotics** per local protocol before transfer"],
+        ["A child with fever and a non-blanching rash?", "**IM/IV benzylpenicillin** (don't delay transfer); 999"],
+        ["She had chemotherapy 10 days ago and has a temp of 38.2?", "**Neutropenic sepsis**: same-day acute oncology/ED"],
+        ["Moderate-risk only, well-looking, reliable carer?", "Clinical judgement: review within hours; clear safety-netting"],
+        ["She has an advance care plan for comfort only?", "Respect it: treat at home if that's her documented wish"]], w=[44, 56]),
+  pearl("**One high-risk criterion = 999.** Antibiotics before transfer only for meningococcal disease or long transfer.")],
+ summary=[
+  row(card("Recognise", [
+        "Infection + unwell or abnormal obs",
+        "**High risk**: new confusion, RR **25+**, HR **over 130**, SBP **90 or less**, mottled/ashen, no urine 18 h, non-blanching rash",
+        "Higher-risk groups: old, frail, immunosuppressed, pregnant, post-op"]),
+       card("Diagnose", [
+        "Full observations; **NEWS2**",
+        "Capillary glucose; urine output",
+        "Look for the source: chest, urine, skin, abdomen, meninges",
+        "Don't let tests delay transfer"], kind="soft")),
+  row(card("Manage", [
+        "High risk → **999 + pre-alert**",
+        "Moderate risk → urgent clinical review, judgement",
+        "Low risk → safety-net clearly",
+        "Respect advance care plans"]),
+       card("Prescribe / refer", [
+        "Meningococcal: **benzylpenicillin** IM/IV",
+        "Antibiotics if transfer **over 1 hour**",
+        "Neutropenic sepsis: same-day",
+        "Oxygen to target saturations"], kind="soft")),
+  pearl("**Think sepsis, check obs, act on one red flag.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Find the high-risk criterion first.")

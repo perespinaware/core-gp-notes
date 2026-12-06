@@ -109,3 +109,58 @@ T = topic("dvt-limb-ischaemia", "DVT, the swollen leg and acute limb ischaemia",
   "Cellulitis antibiotic and alternatives", "The 6 Ps and the action", "ABPI thresholds", "Claudication management"],
  "about 10 minutes. Score Wells and decide arterial or venous before reading the options.",
  "NICE NG158 Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (2020, updated 2023); NICE CG147 Peripheral arterial disease (2012, updated 2020); NICE NG141 Cellulitis and erysipelas: antimicrobial prescribing (2019); NICE CKS Deep vein thrombosis; NICE CKS Leg ulcer – venous")
+
+enrich(T,
+ basics=[
+  head("The swollen leg and the cold leg"),
+  para("A **deep vein thrombosis (DVT)** is a clot in the deep veins of the leg, usually the calf or thigh. It matters because part of it can break off and travel to the lungs (**pulmonary embolism**). Clots form when blood is **slow** (immobility, long journeys), the vein wall is **damaged** (surgery, trauma) or the blood is **sticky** (cancer, pregnancy, oestrogens, inherited thrombophilia): **Virchow's triad**. A DVT usually causes a **unilateral** swollen, tender leg; **bilateral** swelling is more often heart failure, hypoalbuminaemia or drugs (amlodipine)."),
+  para("**Acute limb ischaemia** is the opposite problem: an **artery** is suddenly blocked (embolus, often from **AF**, or thrombosis on existing peripheral arterial disease). The leg becomes painful, pale, cold and pulseless, and muscle starts dying within **hours**. It is a **vascular emergency**."),
+  table(["DVT (vein)", "Acute limb ischaemia (artery)"], [
+        ["Swollen, warm, tender calf", "**Pale, cold**, painful, pulseless"],
+        ["Develops over days", "Sudden (embolus) or hours (thrombosis)"],
+        ["Wells score → D-dimer / ultrasound", "Clinical: **6 Ps**"],
+        ["Anticoagulate (apixaban/rivaroxaban)", "**999 / emergency vascular referral**"]], title="Vein vs artery", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Wells score**", "Clinical probability of DVT: 2+ = likely"],
+        ["**D-dimer**", "Clot breakdown product: negative helps exclude DVT if Wells unlikely"],
+        ["**Proximal DVT**", "Popliteal vein and above: higher PE risk"],
+        ["**6 Ps**", "Pain, pallor, pulselessness, perishingly cold, paraesthesia, paralysis"],
+        ["**Superficial thrombophlebitis**", "Tender cord in a superficial vein"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Paraesthesia and paralysis = late, limb-threatening ischaemia.**")],
+ example=[
+  head("The case"),
+  para("Mrs L, **52**, has a **swollen, tender right calf** 10 days after a long-haul flight. Calf **4 cm** larger than the left. She takes the **combined pill**. No breathlessness."),
+  flow(("Recognise", "Unilateral calf swelling with risk factors"),
+       ("Diagnose", "Wells score 2 or more (DVT likely): proximal leg vein ultrasound within 4 hours; if not possible, D-dimer and interim anticoagulation"),
+       ("Manage", "If confirmed: apixaban or rivaroxaban; stop the combined pill"),
+       ("Duration", "Provoked DVT: usually 3 months; check for cancer symptoms (history, exam, bloods)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Wells 1 (unlikely)?", "**D-dimer**; if positive, ultrasound within 4 hours"],
+        ["Ultrasound negative but Wells likely and D-dimer positive?", "Repeat scan in **6–8 days**"],
+        ["Breathless and pleuritic chest pain?", "Suspected **PE**: same-day/999"],
+        ["Man with AF, sudden cold white painful leg?", "**Acute limb ischaemia**: 999"],
+        ["Red hot leg, fever, no calf tenderness?", "**Cellulitis**: flucloxacillin"]], w=[44, 56]),
+  pearl("**Wells first, then D-dimer or scan within 4 hours.** Cold, white, pulseless = 999.")],
+ summary=[
+  row(card("Recognise", [
+        "DVT: unilateral swollen tender calf; risk factors",
+        "Ischaemia: **6 Ps**; AF, PAD",
+        "Mimics: cellulitis, ruptured Baker's cyst, HF",
+        "Bilateral swelling rarely DVT"]),
+       card("Diagnose", [
+        "**Wells**: 2+ likely → **ultrasound within 4 h**",
+        "Wells under 2 → **D-dimer**",
+        "Scan not available in 4 h → interim anticoagulation",
+        "Negative scan, likely → repeat 6–8 days"], kind="soft")),
+  row(card("Manage", [
+        "Acute limb ischaemia → **999 / vascular**",
+        "DVT: anticoagulate; provoked usually 3 months",
+        "Unprovoked: history and exam for cancer",
+        "Stop oestrogens"]),
+       card("Prescribe", [
+        "**Apixaban** or **rivaroxaban** first-line",
+        "LMWH in pregnancy/cancer per specialist",
+        "Superficial thrombophlebitis: NSAID; anticoagulate if near SFJ",
+        "Cellulitis: flucloxacillin"], kind="soft")),
+  pearl("**Swollen = vein; white and cold = artery.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide vein or artery first.")

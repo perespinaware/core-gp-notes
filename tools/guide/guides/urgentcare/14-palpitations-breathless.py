@@ -77,3 +77,54 @@ T = topic("acute-palpitations-breathlessness", "Acute palpitations, arrhythmias 
   "Bradycardia causes", "Heart block grades", "Acute heart failure", "Breathlessness triage"],
  "about 8 minutes. Adverse features first, then rhythm.",
  "NICE NG196 Atrial fibrillation (2021); NICE CKS Palpitations; Resuscitation Council UK Adult tachycardia and bradycardia algorithms; NICE CG187 Acute heart failure; NICE NG106 Chronic heart failure (2018); DVLA Assessing fitness to drive (cardiovascular)")
+
+enrich(T,
+ basics=[
+  head("Making sense of palpitations and breathlessness"),
+  para("**Palpitations** are an awareness of the heartbeat. Most are harmless (ectopic beats, sinus tachycardia from anxiety, caffeine, thyroid), but some are dangerous **arrhythmias**. The key distinction is **regular vs irregular** and **fast vs slow**. **SVT** is a fast regular rhythm that starts and stops suddenly. **AF** is irregularly irregular. **Ventricular tachycardia** (broad complexes) can cause sudden death. **Bradycardia** and **heart block** cause dizziness and syncope; many are drug-induced."),
+  para("In any arrhythmia, look for **adverse features**: **shock** (low BP, pale, clammy), **syncope**, **chest pain** (myocardial ischaemia) and **heart failure**. Any adverse feature = **999**. **Acute breathlessness** is triaged in the same way: how sick is the patient (RR, SpO₂, speech, colour), then the likely cause (asthma/COPD, pulmonary oedema, PE, pneumothorax, pneumonia, anaphylaxis, panic)."),
+  table(["Term", "Meaning"], [
+        ["**SVT**", "Supraventricular tachycardia: narrow complex, regular, sudden onset/offset"],
+        ["**AF**", "Atrial fibrillation: irregularly irregular; stroke risk (CHA₂DS₂-VASc)"],
+        ["**Adverse features**", "Shock, syncope, chest pain, heart failure"],
+        ["**Mobitz II / complete heart block**", "Dangerous AV blocks: pacemaker"],
+        ["**WPW**", "Accessory pathway: short PR, delta wave; avoid AV nodal blockers in pre-excited AF"],
+        ["**Modified Valsalva**", "Blow into syringe, then lie flat with legs raised: terminates SVT"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Adverse features turn a GP problem into a 999 call.**")],
+ example=[
+  head("The case"),
+  para("Mrs Y, **68**, has had **palpitations** since yesterday, mild breathlessness, no chest pain. Pulse **irregularly irregular at 128**, BP 132/80, no signs of heart failure. ECG: **AF**."),
+  flow(("Recognise", "New AF, no adverse features, onset about 24 hours"),
+       ("Diagnose", "ECG; bloods: TFT, U&E, FBC; look for triggers (infection, alcohol)"),
+       ("Manage", "Onset under 48 hours and considered for cardioversion → same-day admission; otherwise rate control in primary care"),
+       ("Prescribe", "Rate control: beta-blocker or rate-limiting CCB; anticoagulation by CHA₂DS₂-VASc / bleeding risk"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Rate 170 with BP 80/50 and dizziness?", "**Adverse features**: 999"],
+        ["25-year-old, sudden regular HR 190, stable?", "**SVT**: modified Valsalva; adenosine in hospital"],
+        ["HR 38 on bisoprolol and donepezil, dizzy?", "**Drug-induced bradycardia**: stop/review; ECG for heart block"],
+        ["Breathless at night, crackles, raised JVP?", "**Acute heart failure**: furosemide; admit if severe"],
+        ["Tingling fingers and breathlessness after an argument, SpO₂ 99%?", "Hyperventilation: **diagnosis of exclusion**"]], w=[44, 56]),
+  pearl("**Regular or irregular? Fast or slow? Adverse features?**")],
+ summary=[
+  row(card("Recognise", [
+        "Regular fast sudden: **SVT**",
+        "Irregularly irregular: **AF**",
+        "Syncope, exertion, family history of sudden death: red flag",
+        "Bradycardia: drugs (beta-blockers, digoxin, diltiazem, **donepezil**)"]),
+       card("Diagnose", [
+        "12-lead ECG (during symptoms if possible)",
+        "TFT, U&E, FBC, glucose",
+        "Ambulatory monitoring for intermittent symptoms",
+        "Breathless: RR, SpO₂, peak flow, chest exam"], kind="soft")),
+  row(card("Manage", [
+        "**Adverse features → 999**",
+        "New AF under 48 h for cardioversion → admit",
+        "Mobitz II / CHB → urgent pacemaker (999 if symptomatic)",
+        "VT, HCM, long QT, Brugada → urgent cardiology"]),
+       card("Prescribe", [
+        "SVT: vagal manoeuvres; adenosine (hospital)",
+        "AF: beta-blocker or diltiazem/verapamil; anticoagulate",
+        "Pulmonary oedema: **IV/IM furosemide**",
+        "Avoid AV nodal blockers in pre-excited AF"], kind="soft")),
+  pearl("**Rhythm, rate, adverse features: in that order.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide regular vs irregular first.")
