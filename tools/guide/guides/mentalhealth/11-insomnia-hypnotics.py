@@ -106,3 +106,56 @@ T = topic("insomnia-hypnotics", "Insomnia, hypnotics and benzodiazepines", "CBT-
   "Melatonin licensing (age, dose, duration)", "How to withdraw a benzodiazepine", "OSA red flags and driving advice", "Ferritin threshold in restless legs"],
  "about 10 minutes. Decide short-term or long-term before choosing a treatment.",
  "NICE CKS Insomnia; NICE TA922 Daridorexant for treating long-term insomnia (2023); NICE MTG70 Sleepio (2022); NICE TA77 Zaleplon, zolpidem and zopiclone (2004); NICE CKS Benzodiazepine and Z-drug withdrawal; NICE CKS Restless legs syndrome; BNF; DVLA Assessing fitness to drive")
+
+enrich(T,
+ basics=[
+  head("What insomnia is, and why tablets rarely fix it"),
+  para("**Insomnia** is difficulty getting to sleep, staying asleep or waking early, despite the opportunity to sleep, causing daytime problems. **Short-term** insomnia (under 3 months) usually follows stress, illness or a change in routine. **Long-term** insomnia (3 months or more) is kept going by **conditioned arousal** (the bed becomes linked with wakefulness and worry), irregular routines, napping, caffeine and alcohol. That's why **CBT for insomnia (CBT-I)**, which retrains sleep habits (stimulus control, sleep restriction), is the first-line treatment for long-term insomnia."),
+  para("**Hypnotics** (benzodiazepines, Z-drugs) work quickly but tolerance develops within weeks, they cause **falls, confusion and road accidents** (especially in older people), and **dependence** makes stopping hard. They're for **short-term severe insomnia only (up to 2 weeks, max 4)**. **Daridorexant** (an orexin antagonist) can be used for long-term insomnia when CBT-I has been tried or isn't available (NICE TA922). Look for **underlying causes**: depression, anxiety, pain, sleep apnoea, restless legs, nocturia, drugs (steroids, SSRIs, beta-blockers, stimulants)."),
+  table(["Short-term (under 3 months)", "Long-term (3 months or more)"], [
+        ["Sleep hygiene, address trigger", "**CBT-I** first line"],
+        ["Hypnotic only if severe, for days (max 2–4 weeks)", "Daridorexant if CBT-I tried or unavailable (review at 3 months)"],
+        ["", "Avoid long-term benzodiazepines/Z-drugs"]], title="Two kinds of insomnia", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**CBT-I**", "Cognitive behavioural therapy for insomnia (digital versions e.g. Sleepio available)"],
+        ["**Stimulus control**", "Bed only for sleep; get up if not asleep in about 20 minutes"],
+        ["**Sleep restriction**", "Limiting time in bed to actual sleep time, then increasing"],
+        ["**Z-drugs**", "Zopiclone, zolpidem (benzodiazepine-like)"],
+        ["**Parasomnias**", "Sleepwalking, night terrors, REM behaviour disorder"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Older person + hypnotic = falls and confusion.** Deprescribe gradually.")],
+ example=[
+  head("The case"),
+  para("Mrs H, **74**, has taken **zopiclone 7.5 mg** nightly for 3 years. She had a fall last month. She wants to keep taking it 'because I can't sleep without it'."),
+  flow(("Recognise", "Long-term hypnotic dependence in an older adult with a fall"),
+       ("Diagnose", "Explore sleep pattern, mood, pain, nocturia, sleep apnoea, alcohol; falls risk"),
+       ("Manage", "Shared decision to taper gradually (e.g. reduce by small steps every 2–4 weeks); CBT-I (including digital); sleep hygiene"),
+       ("Prescribe", "Agree a written tapering plan; avoid abrupt stop (rebound insomnia, withdrawal); don't switch to another hypnotic"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["A 30-year-old has 2 weeks of insomnia after bereavement. Approach?", "Sleep hygiene, support; short hypnotic course only if severe (days)"],
+        ["Long-term insomnia, CBT-I tried, still impaired. Drug option?", "**Daridorexant** (review at 3 months)"],
+        ["A child sleepwalks. Advice?", "Reassure, safety measures, regular sleep schedule"],
+        ["Driving on hypnotics?", "Warn about next-day impairment; drug-driving law"],
+        ["Snoring, daytime sleepiness, obesity with 'insomnia'?", "Consider **OSA**: Epworth, sleep referral"]], w=[44, 56]),
+  pearl("**CBT-I for long-term insomnia; hypnotics for days, not years.**")],
+ summary=[
+  row(card("Recognise", [
+        "Short-term (under 3 months) vs long-term (3+ months)",
+        "Causes: depression, anxiety, pain, OSA, RLS, nocturia, drugs, alcohol, caffeine",
+        "Parasomnias: sleepwalking, night terrors",
+        "Older adults: hypnotic-related falls"]),
+       card("Diagnose", [
+        "Sleep diary (2 weeks)",
+        "Screen mood, OSA (Epworth), RLS",
+        "Review drugs and alcohol"], kind="soft")),
+  row(card("Manage", [
+        "Sleep hygiene for all",
+        "**CBT-I** first line for long-term insomnia (digital available)",
+        "Treat underlying cause",
+        "Taper long-term hypnotics gradually with agreement"]),
+       card("Prescribe", [
+        "Hypnotic: severe short-term only, **lowest dose, shortest time (max 2–4 weeks)**",
+        "**Daridorexant** for long-term insomnia after CBT-I",
+        "Avoid in older adults (falls), OSA, alcohol use",
+        "Warn about driving"], kind="soft")),
+  pearl("**Retrain the sleep, don't sedate it.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide short-term or long-term first.")

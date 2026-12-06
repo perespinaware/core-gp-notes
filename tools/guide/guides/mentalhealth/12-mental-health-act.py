@@ -113,3 +113,58 @@ T = topic("mental-health-act", "The Mental Health Act and crisis care", "Section
   "When the MCA applies instead of the MHA", "The 3-month rule and SOAD", "Section 117 and CTOs", "Three changes in the Mental Health Act 2025"],
  "about 10 minutes. Ask: where is the person, is the diagnosis known, and is it a mental or a physical treatment?",
  "Mental Health Act 1983 (amended 2007) and Code of Practice: Mental Health Act 1983 (2015); Mental Health Act 2025 (legislation.gov.uk; commencement phased); Mental Capacity Act 2005 Code of Practice; NICE NG10 Violence and aggression (2015); Royal College of Psychiatrists Mental Health Act 2025 summary (2026)")
+
+enrich(T,
+ basics=[
+  head("Two laws: the Mental Health Act and the Mental Capacity Act"),
+  para("Most people with mental illness are treated **voluntarily**. The **Mental Health Act (MHA) 1983** allows a person with a **mental disorder** to be **detained and treated without consent** when it is necessary for their **health or safety or to protect others**, and treatment can't be given another way. Detention is decided by **professionals together**: usually an **Approved Mental Health Professional (AMHP)** plus **two doctors**, one of them **section 12 approved** (often the second is the patient's GP, who knows them). The **Mental Health Act 2025** (Royal Assent December 2025) is being phased in: it narrows detention criteria to cases of **serious harm**, limits detention of people with learning disability or autism alone, and strengthens patients' rights."),
+  para("The **Mental Capacity Act (MCA) 2005** is different: it applies to **any decision** (physical or mental health, money, care) when a person **lacks capacity** to make it. Capacity is **decision-specific** and **assumed** unless shown otherwise; people can make unwise decisions. If someone lacks capacity, decisions are made in their **best interests**. A key exam point: the MHA treats **mental disorder**, even if the person **has capacity**; the MCA covers people who **lack capacity**."),
+  table(["Mental Health Act", "Mental Capacity Act"], [
+        ["Mental disorder; risk to self/others", "Lack of capacity for a specific decision"],
+        ["Can detain and treat **mental disorder** even with capacity", "Best-interests decisions; least restrictive option"],
+        ["Sections 2, 3, 4, 5(2), 5(4), 135, 136, CTOs", "Two-stage test, four functional abilities, LPA, advance decisions, DoLS/LPS"]], title="Which law applies?", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**AMHP**", "Approved Mental Health Professional: makes the application for detention"],
+        ["**Section 12 doctor**", "Doctor approved as having expertise in mental disorder"],
+        ["**Nearest relative**", "Person with MHA rights (can request assessment, object to section 3)"],
+        ["**CTO**", "Community treatment order: conditions in the community after section 3"],
+        ["**Place of safety**", "Hospital or health-based place where a person can be taken under s135/136 (not police cells for under 18s)"],
+        ["**Tribunal**", "First-tier Tribunal (Mental Health): independent appeal against detention"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Capacity doesn't stop MHA detention**, and the MHA doesn't cover treating **physical** illness (unless caused by the mental disorder): that's the MCA.")],
+ example=[
+  head("The case"),
+  para("Mr Q, **45**, known schizophrenia, stopped his depot 2 months ago. His sister reports he hasn't eaten properly for a week, believes the water is poisoned, and has threatened a neighbour. He refuses to see the crisis team and says nothing is wrong."),
+  flow(("Recognise", "Relapse of psychosis with risk to self (self-neglect) and others (threats), refusing voluntary help"),
+       ("Diagnose", "Assess risk; request an urgent MHA assessment (AMHP + two doctors)"),
+       ("Manage", "Likely section 2 (assessment, up to 28 days) or section 3 (treatment, up to 6 months) if well-known diagnosis; police (s135) if access refused"),
+       ("Afterwards", "Section 117 aftercare entitlement after section 3; possible CTO; relapse plan"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["He has capacity to refuse treatment. Can he be detained?", "Yes, if MHA criteria are met (capacity doesn't prevent detention)"],
+        ["Police find a distressed man on a bridge in a public place. Power?", "**Section 136** (to a place of safety, up to 24 hours)"],
+        ["Access to his flat is refused for the assessment. Power?", "**Section 135(1)** warrant (magistrate)"],
+        ["A voluntary inpatient tries to leave; a doctor is concerned. Holding power?", "**Section 5(2)**: up to 72 hours"],
+        ["A man with dementia lacks capacity to decide about a care home move. Which law?", "**Mental Capacity Act** (best interests; DoLS/LPS)"]], w=[44, 56]),
+  pearl("**Section 2 assesses (28 days); section 3 treats (6 months); 136 public place; 135 private premises; 5(2) doctor's holding power 72 hours.**")],
+ summary=[
+  row(card("Recognise", [
+        "MHA: mental disorder + risk + can't treat voluntarily",
+        "MCA: lacks capacity for a specific decision",
+        "Capacity doesn't prevent MHA detention",
+        "MHA 2025 phased in: 'serious harm' test, LD/autism limits"]),
+       card("Diagnose (sections)", [
+        "**s2**: assessment, up to **28 days** (AMHP + 2 doctors)",
+        "**s3**: treatment, up to **6 months**, renewable; s117 aftercare",
+        "**s4**: emergency, 72 h, one doctor",
+        "**s5(2)** doctor 72 h; **s5(4)** nurse 6 h; **s135** warrant; **s136** police, public place, 24 h"], kind="soft")),
+  row(card("Manage", [
+        "GP: request assessment, provide information, may be second doctor",
+        "Least restrictive option",
+        "Patients' rights: tribunal, IMHA, nearest relative",
+        "CTO after s3 for some"]),
+       card("Related law", [
+        "**MCA**: two-stage test, four abilities, best interests, LPA, advance decisions",
+        "DoLS (LPS when commenced) for deprivation of liberty in care",
+        "Driving: DVLA after serious mental illness",
+        "Confidentiality: disclose if serious risk to others"], kind="soft")),
+  pearl("**MHA treats mental disorder with or without capacity; MCA decides for those without capacity.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Ask: which law, which section, how long?")

@@ -108,3 +108,56 @@ T = topic("bipolar-lithium", "Bipolar disorder and lithium", "Mania, hypomania, 
   "The lithium monitoring timetable and 6-monthly bloods", "Five features of lithium toxicity", "Four drug classes that raise lithium levels", "MHRA valproate rules"],
  "about 10 minutes. Lithium stems usually hide a new drug or dehydration: find it before reading the options.",
  "NICE CG185 Bipolar disorder: assessment and management (2014, updated 2023); NICE CKS Bipolar disorder; BNF lithium carbonate; MHRA Drug Safety Update: valproate (January 2024 and later updates); DVLA Assessing fitness to drive: psychiatric disorders")
+
+enrich(T,
+ basics=[
+  head("What bipolar disorder is"),
+  para("Bipolar disorder causes episodes of **mania or hypomania** and usually episodes of **depression**, with periods of normal mood between. **Mania** lasts at least **7 days** (or needs admission): elevated or irritable mood, **reduced need for sleep**, pressured speech, racing thoughts, grandiosity, reckless spending or sex, and sometimes **psychosis**. **Hypomania** is milder (at least **4 days**) without psychosis or severe impairment. **Bipolar I** includes mania; **bipolar II** has hypomania and depression; **cyclothymia** is years of milder mood swings that don't meet full criteria."),
+  para("Bipolar disorder often presents first as **depression**, so ask about past highs before starting an antidepressant: an antidepressant alone can **trigger mania**. Long-term treatment uses **mood stabilisers**, most often **lithium**, which reduces relapse and suicide but has a **narrow therapeutic range**, so blood levels, kidney and thyroid function are monitored. **Valproate** must not be used in women and girls who could become pregnant unless strict conditions are met (MHRA)."),
+  table(["Mania", "Hypomania", "Bipolar depression"], [
+        ["7+ days or admission; may have psychosis", "4+ days; no psychosis; less impairment", "Like unipolar depression; often more sleep and appetite"],
+        ["Urgent specialist referral", "Routine/urgent referral", "Avoid antidepressant alone; specialist advice"]], title="Episodes", w=[34, 33, 33], k=0),
+  table(["Term", "Meaning"], [
+        ["**Lithium level**", "Taken **12 hours after the last dose**; usual range **0.4–1.0 mmol/L**"],
+        ["**Lithium toxicity**", "Coarse tremor, vomiting, diarrhoea, ataxia, confusion; usually level over 1.5"],
+        ["**Cyclothymia**", "Chronic fluctuating mild highs and lows for 2+ years"],
+        ["**Rapid cycling**", "4+ mood episodes a year"],
+        ["**Pregnancy Prevention Programme**", "Mandatory for valproate in women of childbearing potential (MHRA)"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Before prescribing an antidepressant, ask about past highs**: undiagnosed bipolar disorder can flip into mania.")],
+ example=[
+  head("The case"),
+  para("Mr E, **38**, on **lithium** for bipolar I, has had **diarrhoea and vomiting for 3 days**. He's now **confused**, unsteady, with a **coarse tremor**. He also started **ibuprofen** for back pain last week. His last level was 0.7 mmol/L."),
+  flow(("Recognise", "Coarse tremor, ataxia, confusion, GI upset in a patient on lithium = lithium toxicity (dehydration + NSAID)"),
+       ("Diagnose", "Urgent lithium level, U&E (AKI), ECG"),
+       ("Manage", "Same-day hospital assessment; stop lithium and ibuprofen; fluids"),
+       ("Prevent", "Sick day advice (stop lithium if vomiting/diarrhoea and seek advice), avoid NSAIDs, ACE inhibitors and diuretics without monitoring"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["When is a routine lithium level taken?", "**12 hours after the last dose**"],
+        ["How often once stable?", "Every **3 months** in the first year, then **6-monthly** (3-monthly if risk factors); U&E and TFT every 6 months; calcium, weight"],
+        ["Long-term side effects to watch?", "**Hypothyroidism**, renal impairment, nephrogenic diabetes insipidus, hyperparathyroidism (raised calcium), weight gain"],
+        ["His sister, 28, with bipolar disorder wants valproate. Rule?", "**Not** unless the Pregnancy Prevention Programme conditions are met (MHRA)"],
+        ["A woman has 5 days of no sleep, spending sprees and grandiosity; no psychosis. Diagnosis?", "**Hypomania** (4+ days; mania if 7+ or psychosis/admission)"]], w=[44, 56]),
+  pearl("Lithium questions: **level timing, range, toxicity signs, interacting drugs, thyroid and kidneys.**")],
+ summary=[
+  row(card("Recognise", [
+        "**Mania** 7+ days (or admission), ± psychosis; **hypomania** 4+ days",
+        "Reduced need for sleep, pressured speech, grandiosity, risk-taking",
+        "Bipolar II: hypomania + depression; **cyclothymia**: milder, chronic",
+        "Ask about past highs before antidepressants"]),
+       card("Diagnose / monitor", [
+        "Lithium level **12 h post-dose**, **0.4–1.0 mmol/L**",
+        "Toxicity: coarse tremor, ataxia, confusion, D&V (often over 1.5)",
+        "**U&E and TFT 6-monthly**, calcium, weight",
+        "Levels 3-monthly in year 1, then 6-monthly"], kind="soft")),
+  row(card("Manage", [
+        "Mania → **urgent** specialist; stop antidepressant",
+        "Long term: mood stabiliser, psychoeducation, relapse plan",
+        "Annual physical health check (SMI)",
+        "Driving: inform DVLA after episodes"]),
+       card("Prescribe", [
+        "**Lithium**: avoid NSAIDs, ACE inhibitors/ARBs, thiazides without monitoring; sick day rules",
+        "**Valproate**: PPP for women of childbearing potential (MHRA)",
+        "Antipsychotics for mania (specialist)",
+        "Pregnancy: specialist planning (lithium: cardiac risk, level changes)"], kind="soft")),
+  pearl("**Narrow range, wide consequences: check levels, kidneys, thyroid, and interactions.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Ask about past highs and the drug list first.")

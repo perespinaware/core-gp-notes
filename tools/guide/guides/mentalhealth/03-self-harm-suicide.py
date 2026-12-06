@@ -109,3 +109,57 @@ T = topic("self-harm-suicide", "Self-harm and suicide risk", "Assessment, safety
   "The five parts of a safety plan", "Paracetamol: toxic dose, 4-hour level, staggered overdose", "How to reduce access to means when prescribing", "Follow-up timing after discharge"],
  "about 10 minutes. In each stem, find the method, the timing, the age and what the person intends.",
  "NICE NG225 Self-harm: assessment, management and preventing recurrence (2022); NICE CKS Self-harm; NICE CKS Poisoning or overdose (paracetamol); TOXBASE; GMC Confidentiality (2017); NICE NG53 Transition between inpatient mental health settings and community or care home settings (2016)")
+
+enrich(T,
+ basics=[
+  head("Self-harm and suicide: what the GP needs to know"),
+  para("**Self-harm** is any intentional self-poisoning or self-injury, whatever the motive. It's common, especially in young people, and is the **strongest predictor of suicide**: risk of suicide in the year after self-harm is many times higher than in the general population. Motives vary (relief of unbearable feelings, punishment, communication, or wanting to die), so every episode needs a **compassionate psychosocial assessment**."),
+  para("NICE NG225 (2022) made an important change: ==**risk assessment tools and scales must not be used to predict suicide or decide who gets treatment**==. They are poor at prediction and falsely reassure. Instead, assess **needs and risks** in a conversation: what happened, why, current suicidal thoughts and plans, access to means, protective factors, safeguarding, mental and physical health, and social circumstances. Then make a **safety plan** with the person."),
+  table(["Risk factors for suicide", "Protective factors"], [
+        ["**Previous self-harm** (strongest), male, middle age, recent discharge from psychiatric care", "Children, family responsibilities, pets"],
+        ["Mental illness (depression, psychosis, PD), **alcohol/drug misuse**", "Social support, engagement with services"],
+        ["Chronic pain/illness, unemployment, debt, isolation, bereavement, relationship breakdown", "Religious or cultural beliefs against suicide"],
+        ["**Plans, preparation**, access to means (medicines, firearms), hopelessness", "Hope, future plans, reasons for living"]], title="Factors to explore (not to score)", w=[56, 44], k=0),
+  table(["Term", "Meaning"], [
+        ["**Psychosocial assessment**", "Holistic assessment of needs and risks after self-harm"],
+        ["**Safety plan**", "Written plan: warning signs, coping strategies, people and places that help, professional contacts, making the environment safe"],
+        ["**Means restriction**", "Reducing access to methods (e.g. smaller medicine supplies)"],
+        ["**Staggered overdose**", "Tablets taken over more than 1 hour: always treated as high risk"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Never use a score to decide** who is safe. Talk, explore, plan, follow up.")],
+ example=[
+  head("The case"),
+  para("Ms T, **19**, took **16 paracetamol tablets (500 mg)** 4 hours ago after an argument and now regrets it. She weighs **55 kg**. She has cut her arms before. She lives with her mother."),
+  flow(("Recognise", "Self-poisoning with paracetamol: 8 g in 55 kg is about 145 mg/kg, a significant overdose"),
+       ("Diagnose", "Any paracetamol overdose → ED (timed level at 4 hours or later; treatment decision by the hospital using TOXBASE)"),
+       ("Manage", "Send to ED now; she'll need a psychosocial assessment before discharge; previous self-harm"),
+       ("Follow up", "GP review within 48 hours of discharge; safety plan, limit medicine supplies, involve mother with consent, Talking Therapies/CMHT"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Should a SAD PERSONS score decide whether she's sent in?", "No: NG225 says **don't use risk scales** to decide management"],
+        ["She took the tablets over 3 hours. Why does that matter?", "**Staggered overdose**: levels uninterpretable; usually treated with acetylcysteine regardless"],
+        ["After discharge she's on fluoxetine. Prescribing advice?", "Small quantities; avoid TCAs (toxic); review within a week"],
+        ["Her friend, 15, self-harms. Action?", "**Urgent** CAMHS/ED assessment (all under 18s)"],
+        ["Should she be prescribed drugs specifically to stop self-harm?", "No (NG225)"]], w=[44, 56]),
+  pearl("After self-harm: **physical safety first**, then a **psychosocial assessment**, a **safety plan** and **early follow-up**.")],
+ summary=[
+  row(card("Recognise", [
+        "Self-harm: any intentional self-poisoning/injury",
+        "Strongest suicide predictor = **previous self-harm**",
+        "Explore plans, preparation, means, hopelessness, protective factors",
+        "Staggered overdose = high risk"]),
+       card("Diagnose (assess)", [
+        "Compassionate **psychosocial assessment**",
+        "==**No risk scales/tools**== to predict suicide or decide treatment",
+        "Physical: any overdose → ED (TOXBASE)",
+        "Safeguarding (children, vulnerable adults)"], kind="soft")),
+  row(card("Manage", [
+        "Immediate danger → 999/ED",
+        "High concern → same-day crisis/mental health team",
+        "**Safety plan**, means restriction, involve family (with consent)",
+        "Under 18 → urgent CAMHS/ED"]),
+       card("Prescribe / follow up", [
+        "Small supplies; avoid TCAs",
+        "**No drugs specifically to reduce self-harm**",
+        "GP review soon after discharge",
+        "Crisis numbers: Samaritans 116 123, Shout 85258, NHS 111 option 2"], kind="soft")),
+  pearl("**Talk, don't score; plan, don't just refer.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Physical safety first, then the person.")

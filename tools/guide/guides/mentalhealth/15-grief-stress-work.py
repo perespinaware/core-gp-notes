@@ -76,3 +76,56 @@ T = topic("grief-stress-work-wellbeing", "Grief, adjustment, stress, fitness for
   "Fit note rules", "Older adults", "Veterans and refugees", "Doctors' health"],
  "about 8 minutes. Normal grief needs time and support, not tablets.",
  "NICE CKS Bereavement and grief; WHO ICD-11 prolonged grief disorder and adjustment disorder; NICE NG116 Post-traumatic stress disorder (2018); NICE NG212 Mental wellbeing at work (2022); DWP Getting the most out of the fit note (2022 update); Op COURAGE NHS veterans' mental health service; NHS Practitioner Health")
+
+enrich(T,
+ basics=[
+  head("Normal reactions, and when they become illness"),
+  para("**Grief** and **stress** are normal responses to loss and pressure, and most people recover with time and support. Grief comes in waves: sadness, yearning, guilt, anger, poor sleep, and even brief **hallucinations** of the person who died. It becomes **prolonged grief disorder** when intense longing and preoccupation persist beyond **6 months** (ICD-11) and impair life. Stress becomes an **adjustment disorder** when the reaction is out of proportion and impairs functioning, starting within a month of the stressor."),
+  para("The GP's job is to **normalise** normal reactions (avoiding unnecessary antidepressants and hypnotics), **spot** when they've turned into depression, PTSD or prolonged grief, and use **practical** tools: the **fit note** (any doctor, registered nurse, pharmacist, OT or physiotherapist can issue one), occupational health, workplace adjustments, and specialist services for **veterans (Op COURAGE)**, **refugees**, **carers** and **healthcare workers (NHS Practitioner Health)**."),
+  table(["Normal reaction", "Disorder"], [
+        ["Grief: waves, improves over months", "**Prolonged grief disorder**: over 6 months, impairing"],
+        ["Stress at a difficult time", "**Adjustment disorder** (within 1 month, out of proportion)"],
+        ["Distress after trauma (days–weeks)", "**PTSD** (over 1 month)"]], title="Where the line is", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Fit note**", "Statement of fitness for work: 'not fit' or 'may be fit' with adjustments"],
+        ["**Self-certification**", "First 7 calendar days of sickness"],
+        ["**Burnout**", "Work-related exhaustion, cynicism, reduced efficacy"],
+        ["**Op COURAGE**", "NHS veterans' mental health service"],
+        ["**NHS Practitioner Health**", "Confidential service for doctors and other healthcare staff"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Normal grief needs time and support, not tablets.**")],
+ example=[
+  head("The case"),
+  para("Mrs D, **68**, lost her husband 5 weeks ago. She cries daily, sleeps poorly and sometimes **hears his voice** in the kitchen. She asks for sleeping tablets and 'something for my nerves'. She is eating, has no thoughts of suicide and her daughter visits daily."),
+  flow(("Recognise", "Normal grief at 5 weeks (hearing the deceased's voice is common)"),
+       ("Diagnose", "Screen for depression and suicidal thoughts; ask about support"),
+       ("Manage", "Explain normal grief; signpost Cruse Bereavement Support; practical help; review"),
+       ("Prescribe", "Avoid routine antidepressants or hypnotics for normal grief; review if symptoms persist or deepen"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Eight months later she still can't function and thinks of him constantly. Think?", "**Prolonged grief disorder**: grief-focused therapy"],
+        ["Her son wants a fit note after the funeral. Who can issue?", "Doctors, registered nurses, pharmacists, OTs, physiotherapists (after 7 days of self-certification)"],
+        ["Her nephew, an army veteran, has flashbacks. Service?", "**Op COURAGE**"],
+        ["A junior doctor colleague is struggling. Confidential service?", "**NHS Practitioner Health**"],
+        ["Routine debriefing after a traumatic death?", "Not recommended"]], w=[44, 56]),
+  pearl("**Normalise grief; recognise when it turns into illness; use the fit note well.**")],
+ summary=[
+  row(card("Recognise", [
+        "Normal grief: waves, hallucinations of deceased common",
+        "Prolonged grief: **over 6 months**, impairing",
+        "Adjustment disorder: within 1 month of stressor",
+        "Burnout, work stress"]),
+       card("Diagnose", [
+        "Screen depression, suicide risk, PTSD",
+        "Support network, practical needs",
+        "Special groups: veterans, refugees, carers, clinicians"], kind="soft")),
+  row(card("Manage", [
+        "Support, Cruse; grief-focused therapy for prolonged grief",
+        "**No routine debriefing**",
+        "Fit note: 'may be fit' with phased return/adjustments",
+        "Occupational health, Access to Work"]),
+       card("Prescribe / refer", [
+        "No antidepressants/hypnotics for normal grief",
+        "Treat depression/PTSD if they develop",
+        "**Op COURAGE**, **Practitioner Health**",
+        "Self-cert 7 days; fit note up to 3 months in first 6 months"], kind="soft")),
+  pearl("**Time, support, and a well-written fit note.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide normal reaction or disorder first.")

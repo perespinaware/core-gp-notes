@@ -118,3 +118,61 @@ T = topic("depression", "Depression in adults", "Recognition, severity, stepped 
   "Four organic or look-alike causes to exclude", "Three situations needing same-day psychiatric referral"],
  "about 10 minutes for the ten questions. If a stem gives you a PHQ-9 score, decide less or more severe before reading the options.",
  "NICE NG222 Depression in adults: treatment and management (2022, updated December 2025); NICE CKS Depression; NICE CG91 Depression in adults with a chronic physical health problem; NICE NG134 Depression in children and young people; BNF (citalopram, sertraline); MHRA citalopram QT advice (2011)")
+
+enrich(T,
+ basics=[
+  head("What depression is"),
+  para("Depression is more than sadness. It's a persistent change in mood and functioning for **at least 2 weeks**, with **low mood** and/or **loss of interest or pleasure (anhedonia)**, plus other symptoms: poor sleep (often early waking), changed appetite and weight, fatigue, poor concentration, feelings of worthlessness or guilt, psychomotor slowing or agitation, and thoughts of death or suicide. It's common (about 1 in 6 adults has a common mental health problem at any time), often recurrent, and frequently presents in general practice as **tiredness, pain or poor sleep** rather than low mood."),
+  para("Causes combine **biological** factors (genetics, physical illness, drugs such as steroids, beta-blockers in some, isotretinoin), **psychological** factors (personality, trauma) and **social** factors (debt, loneliness, unemployment, abuse). NICE NG222 grades depression as **less severe** (PHQ-9 **under 16**) or **more severe** (16 or more), and offers a **menu** of treatments matched to severity and preference. For less severe depression, **psychological** treatments come first; antidepressants are not routine first line."),
+  table(["Less severe depression", "More severe depression"], [
+        ["PHQ-9 **under 16**", "PHQ-9 **16 or more**"],
+        ["Guided self-help, group CBT/BA, group exercise, mindfulness, IPT, counselling", "**Combination**: antidepressant **plus** individual CBT; or individual CBT/BA, antidepressant alone, IPT, problem-solving"],
+        ["Antidepressant only if patient prefers (not routine)", "Urgent mental health referral if high suicide risk, psychosis or severe self-neglect"]], title="NG222 at a glance", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Anhedonia**", "Loss of interest or pleasure"],
+        ["**PHQ-9**", "9-item depression questionnaire (0–27)"],
+        ["**Behavioural activation (BA)**", "Therapy that schedules rewarding activities to break the inactivity–low mood cycle"],
+        ["**NHS Talking Therapies**", "Primary care psychological therapy service (formerly IAPT); self-referral"],
+        ["**Psychotic depression**", "Severe depression with delusions/hallucinations (often guilt or poverty themes)"],
+        ["**Dysthymia**", "Persistent low-grade depressive symptoms for 2+ years"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Ask about suicide** in every depressed patient. Asking doesn't increase risk.")],
+ pre={1: [head("How depression presents in an exam stem"),
+          para("A **45-year-old** man attends with **tiredness** and back pain; he wakes at 4 am, has stopped going to football and feels a burden. Or a woman with diabetes has poor control and 'can't be bothered'. Look for **two core symptoms** over **2 weeks**, then for **risk** (suicidal thoughts, plans, psychosis) and **physical causes** (hypothyroidism, anaemia, drugs).")],
+      3: [para("Agree a treatment from the NG222 menu based on **severity, preference and past response**. Review within **2–4 weeks** of starting (within **1 week** if under 25 starting an antidepressant, or if risk is raised). Continue an effective antidepressant for at least **6 months after remission** (longer, often **2 years**, if recurrent episodes). Address social problems (debt advice, work, isolation) and comorbid physical illness.")]},
+ example=[
+  head("The case"),
+  para("Mr A, **42**, has felt low for **2 months** since losing his job: no enjoyment, waking at 4 am, poor appetite, guilt about his family. **PHQ-9 = 18**. He has thought 'everyone would be better off without me' but has **no plans**, no previous attempts, and his children are protective factors. TFT and FBC normal."),
+  flow(("Recognise", "Low mood and anhedonia over 2 weeks with biological symptoms = depression; passive suicidal thoughts without plans"),
+       ("Diagnose", "PHQ-9 18 = more severe; exclude physical causes; full risk assessment; safety plan"),
+       ("Manage", "Offer combined antidepressant (e.g. sertraline) and individual CBT via Talking Therapies; debt and employment advice; crisis numbers"),
+       ("Follow up", "Review in 1–2 weeks (risk); then regularly; continue 6 months after remission"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["If his PHQ-9 were 10 and he wanted no medication?", "Less severe: guided self-help, group CBT/BA, exercise, counselling (patient choice)"],
+        ["He now has a specific plan and has bought tablets. Action?", "**Same-day** crisis/mental health team assessment"],
+        ["After 4 weeks of sertraline, little improvement. Next?", "Check adherence and dose; increase dose or switch; add psychological therapy"],
+        ["He's 22 instead of 42. Review timing?", "Within **1 week** of starting (suicidality risk under 25)"],
+        ["He hears voices telling him he's evil. Think?", "**Psychotic depression**: urgent specialist referral"]], w=[44, 56]),
+  pearl("Depression questions turn on **severity (PHQ-9 16)**, **risk**, and the **right first treatment**.")],
+ summary=[
+  row(card("Recognise", [
+        "**2 weeks+**: low mood and/or anhedonia + biological and cognitive symptoms",
+        "Presents as tiredness, pain, insomnia",
+        "Causes: physical illness, drugs, social stress",
+        "Psychotic features → urgent referral"]),
+       card("Diagnose", [
+        "**PHQ-9**: under 16 less severe; 16+ more severe",
+        "**Risk assessment** every time (ask directly)",
+        "Bloods if indicated: FBC, TFT, U&E, glucose, B12",
+        "Consider bipolar (past highs) before antidepressant"], kind="soft")),
+  row(card("Manage", [
+        "Less severe: guided self-help, group therapy, exercise; antidepressant not routine",
+        "More severe: **antidepressant + individual CBT**",
+        "Talking Therapies self-referral; social support",
+        "Urgent referral: high risk, psychosis, severe self-neglect"]),
+       card("Prescribe / follow up", [
+        "SSRI first (sertraline common)",
+        "Review **2–4 weeks**; **1 week** if under 25 or risk",
+        "Continue **6 months after remission** (2 years if recurrent)",
+        "Stop gradually"], kind="soft")),
+  pearl("**Severity decides the menu; risk decides the urgency.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Score severity and assess risk first.")

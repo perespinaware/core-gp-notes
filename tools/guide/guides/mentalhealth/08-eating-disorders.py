@@ -111,3 +111,57 @@ T = topic("eating-disorders", "Eating disorders", "Anorexia, bulimia, binge eati
   "Why refeeding syndrome happens and which electrolyte falls", "First-line treatment for each disorder, adults and young people", "NICE's rule on BMI and referral", "Why hormones don't fix bone"],
  "about 10 minutes. Look for observations and electrolytes in the stem: they usually decide the answer.",
  "NICE NG69 Eating disorders: recognition and treatment (2017, updated 2020); Royal College of Psychiatrists CR233 Medical emergencies in eating disorders (2022); NICE CKS Eating disorders; NHS England Access and waiting time standard for children and young people with an eating disorder")
+
+enrich(T,
+ basics=[
+  head("What eating disorders are"),
+  para("Eating disorders are serious mental illnesses in which eating, weight and body shape dominate thinking and behaviour. **Anorexia nervosa** involves **restriction** leading to significantly **low weight**, an intense fear of gaining weight and a distorted body image; it has the **highest mortality** of any psychiatric illness, from medical complications and suicide. **Bulimia nervosa** involves **binge eating** followed by **compensatory behaviour** (vomiting, laxatives, excessive exercise, fasting), usually at a normal weight. **Binge eating disorder** involves recurrent binges without compensation, often with weight gain. **ARFID** (avoidant/restrictive food intake disorder) is restriction without body-image concerns."),
+  para("Starvation and purging damage every organ: **bradycardia, hypotension, arrhythmia** (QT prolongation), **hypokalaemia** (vomiting, laxatives), low phosphate and **refeeding syndrome**, osteoporosis, amenorrhoea, hypoglycaemia and growth failure in young people. That's why the GP's role is to **recognise early**, assess **medical risk** using the **MEED** guidance (RCPsych 2022), and **refer** to the community eating disorder service promptly (don't wait for a low BMI)."),
+  table(["Anorexia nervosa", "Bulimia nervosa", "Binge eating disorder"], [
+        ["Low weight, restriction, fear of weight gain", "Binge + purge, normal weight", "Binge, no purge, often overweight"],
+        ["Bradycardia, hypothermia, lanugo, amenorrhoea", "Parotid swelling, dental erosion, **Russell's sign**, hypokalaemia", "Distress, shame, weight-related problems"],
+        ["Family therapy (young people), CBT-ED, MANTRA, SSCM", "Guided self-help/CBT-ED; family therapy in young people", "Guided self-help, group CBT-ED"]], title="Three main disorders", w=[34, 33, 33], k=0),
+  table(["Term", "Meaning"], [
+        ["**MEED**", "Medical emergencies in eating disorders (RCPsych 2022): risk assessment guide"],
+        ["**SCOFF**", "5-question screening tool (Sick, Control, One stone, Fat, Food)"],
+        ["**Russell's sign**", "Calluses on knuckles from inducing vomiting"],
+        ["**Refeeding syndrome**", "Low phosphate, potassium, magnesium when feeding restarts after starvation"],
+        ["**Squat test (SUSS)**", "Sit up–squat–stand test of muscle weakness"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**BMI alone underestimates risk**: assess pulse, BP (lying/standing), temperature, muscle power, bloods and ECG.")],
+ example=[
+  head("The case"),
+  para("Ella, **16**, has lost **9 kg in 4 months**, runs daily and eats very little. Her periods stopped. BMI **15.2**. Pulse **42**, BP 88/55 with postural drop, temperature 35.4°C. She can't rise from squatting without using her hands. Potassium 3.1."),
+  flow(("Recognise", "Restriction, weight loss, amenorrhoea, over-exercise = anorexia nervosa"),
+       ("Diagnose", "MEED high-risk features: HR under 40–50, postural hypotension, hypothermia, muscle weakness, low potassium"),
+       ("Manage", "Same-day paediatric/medical admission for medical stabilisation; urgent eating disorder service referral; safeguarding/capacity considerations"),
+       ("Prescribe / monitor", "ECG, U&E, phosphate, magnesium, glucose; careful refeeding with electrolyte monitoring; avoid QT-prolonging drugs"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["If her observations were normal and BMI 17.5?", "Urgent community eating disorder referral (don't wait for a lower BMI)"],
+        ["Her friend has dental erosion, swollen parotids and knuckle calluses. Think?", "**Bulimia nervosa**: check potassium"],
+        ["Should Ella be prescribed an SSRI for anorexia?", "Not as sole treatment; psychological/family therapy first"],
+        ["She refuses admission. Considerations?", "Capacity (anorexia can impair it), parental responsibility, MHA if necessary"],
+        ["First-line therapy for young people with anorexia?", "**Eating-disorder-focused family therapy (FT-AN)**"]], w=[44, 56]),
+  pearl("Eating disorder questions test **medical risk** (MEED) and **early referral**, not BMI thresholds alone.")],
+ summary=[
+  row(card("Recognise", [
+        "Anorexia: low weight, restriction, fear of weight gain, amenorrhoea",
+        "Bulimia: binge + purge; parotids, dental erosion, Russell's sign",
+        "Binge eating disorder; ARFID",
+        "Screen with **SCOFF**; high-risk groups: young women, athletes, T1DM (insulin omission)"]),
+       card("Diagnose (MEED)", [
+        "Pulse, lying/standing BP, temperature, **SUSS** test",
+        "U&E (K), phosphate, magnesium, glucose, FBC, LFT; **ECG** (QT)",
+        "BMI/weight trend (centiles in children)",
+        "High risk → same-day medical admission"], kind="soft")),
+  row(card("Manage", [
+        "**Refer early** to eating disorder services",
+        "Young people: **family therapy (FT-AN/FT-BN)**",
+        "Adults: CBT-ED, MANTRA, SSCM (anorexia); guided self-help/CBT-ED (bulimia)",
+        "Safeguarding, capacity, MHA if needed"]),
+       card("Prescribe / risks", [
+        "No drug as sole treatment",
+        "Refeeding: thiamine, electrolyte monitoring",
+        "Avoid QT-prolonging drugs; correct potassium",
+        "Bone health; dental care"], kind="soft")),
+  pearl("**Assess the body, not just the BMI; refer early.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check observations before BMI.")

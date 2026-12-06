@@ -111,3 +111,59 @@ T = topic("antidepressants", "Antidepressants: choosing, switching, stopping and
   "When to add a PPI", "Mirtazapine's advantages and its blood warning"],
  "about 10 minutes. Underline the drug, the time since starting or stopping, and any new co-prescription in each stem.",
  "NICE NG222 Depression in adults (2022, updated 2025); NICE CKS Depression (antidepressant choice, switching and stopping); BNF monographs for sertraline, citalopram, fluoxetine, paroxetine, venlafaxine, mirtazapine and amitriptyline; MHRA Drug Safety Update: citalopram and escitalopram QT prolongation (2011)")
+
+enrich(T,
+ basics=[
+  head("How antidepressants work, and what can go wrong"),
+  para("Most antidepressants increase the brain's **serotonin** and/or **noradrenaline** signalling. **SSRIs** (sertraline, citalopram, fluoxetine) block serotonin reuptake; **SNRIs** (venlafaxine, duloxetine) block both; **mirtazapine** blocks presynaptic receptors (sedating, increases appetite); **tricyclics** (amitriptyline) block reuptake but also many other receptors, causing side effects and **danger in overdose**. Effects on mood take **2–4 weeks**, while side effects start immediately, which is why early review and encouragement matter."),
+  para("The safety issues follow from the mechanism: too much serotonin (**serotonin syndrome**, especially with combinations such as tramadol, triptans, St John's wort, MAOIs); **hyponatraemia** (SIADH, older people); **bleeding** (serotonin in platelets: GI bleeding with NSAIDs, anticoagulants); **QT prolongation** (citalopram, escitalopram); **increased agitation and suicidal thoughts** in under 25s early on; and **discontinuation symptoms** if stopped abruptly."),
+  table(["Class", "Examples", "Key feature"], [
+        ["**SSRI**", "Sertraline, citalopram, fluoxetine, escitalopram, paroxetine", "First line; GI upset, sexual dysfunction, hyponatraemia, bleeding"],
+        ["**SNRI**", "Venlafaxine, duloxetine", "Raised BP (venlafaxine); discontinuation symptoms"],
+        ["**NaSSA**", "Mirtazapine", "Sedation, weight gain; fewer sexual side effects"],
+        ["**TCA**", "Amitriptyline, lofepramine", "Anticholinergic, cardiotoxic in overdose (avoid in suicide risk)"],
+        ["**MAOI**", "Phenelzine", "Specialist; tyramine diet; dangerous interactions"]], title="The main classes", w=[16, 40, 44], k=0),
+  table(["Term", "Meaning"], [
+        ["**Serotonin syndrome**", "Agitation, tremor, **clonus**, hyperreflexia, sweating, fever, diarrhoea after serotonergic combinations"],
+        ["**Discontinuation syndrome**", "Dizziness, 'brain zaps', irritability, flu-like symptoms after stopping abruptly (paroxetine, venlafaxine worst)"],
+        ["**Cross-taper**", "Reducing one drug while starting another"],
+        ["**Washout**", "Gap between drugs (essential with MAOIs, fluoxetine's long half-life)"],
+        ["**SIADH**", "Low sodium from excess antidiuretic hormone"]], title="Key terms", w=[30, 70], k=0),
+  pearl("Before adding a drug to an SSRI, ask: **does it add serotonin** (tramadol, triptans, St John's wort, linezolid) **or bleeding risk** (NSAIDs, anticoagulants)?")],
+ example=[
+  head("The case"),
+  para("Mrs C, **79**, started **citalopram 20 mg** 3 weeks ago. She also takes **bendroflumethiazide** and **ibuprofen** for arthritis. She's now confused and unsteady. Sodium **122**."),
+  flow(("Recognise", "Confusion after starting an SSRI in an older woman on a thiazide = SSRI-induced hyponatraemia"),
+       ("Diagnose", "Sodium 122 (moderate–severe): assess severity; check U&E, volume status"),
+       ("Manage", "Stop citalopram; review thiazide; same-day assessment if severe symptoms; recheck sodium"),
+       ("Prescribe", "Later: consider mirtazapine (lower hyponatraemia risk); stop ibuprofen or add PPI (SSRI + NSAID bleeding risk)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Why check sodium early in older people on SSRIs?", "**Hyponatraemia** risk, especially with diuretics"],
+        ["A man on sertraline is given tramadol and develops clonus and fever. Diagnosis?", "**Serotonin syndrome**: stop serotonergic drugs, same-day assessment"],
+        ["A patient stops paroxetine suddenly and has 'electric shocks'. Cause?", "**Discontinuation syndrome**: restart and taper slowly"],
+        ["Maximum citalopram dose over 65?", "**20 mg** (QT prolongation)"],
+        ["Which antidepressant is most dangerous in overdose?", "**TCAs** (e.g. amitriptyline)"]], w=[44, 56]),
+  pearl("Antidepressant questions are usually **safety** questions: sodium, bleeding, QT, serotonin, overdose, stopping.")],
+ summary=[
+  row(card("Recognise (adverse effects)", [
+        "SSRIs: GI, sexual dysfunction, **hyponatraemia**, **bleeding**, agitation early",
+        "**Serotonin syndrome**: clonus, hyperreflexia, fever, sweating, diarrhoea",
+        "**Citalopram/escitalopram**: QT (max citalopram 20 mg over 65)",
+        "TCAs: anticholinergic, **lethal in overdose**"]),
+       card("Diagnose (check)", [
+        "Sodium in older people/diuretics",
+        "Interactions: tramadol, triptans, St John's wort, MAOIs, linezolid",
+        "NSAID/anticoagulant + SSRI → PPI",
+        "Bipolar history before starting"], kind="soft")),
+  row(card("Manage", [
+        "Review at 2–4 weeks; 1 week if under 25/risk",
+        "Not working at adequate dose 4–6 weeks: increase, switch or add therapy",
+        "Continue 6 months after remission",
+        "Stop by **tapering** over weeks (longer for paroxetine/venlafaxine)"]),
+       card("Prescribe", [
+        "SSRI first line; **sertraline** after MI/heart disease",
+        "**Mirtazapine**: sedating, weight gain",
+        "Switching: follow cross-taper/washout guidance (fluoxetine, MAOIs)",
+        "Pregnancy: sertraline commonly used (see Perinatal)"], kind="soft")),
+  pearl("**Serotonin, sodium, bleeding, QT, overdose, stopping** — the six safety checks.")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check the drug list for interactions first.")

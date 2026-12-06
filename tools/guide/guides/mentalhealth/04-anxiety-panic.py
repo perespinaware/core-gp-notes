@@ -109,3 +109,57 @@ T = topic("anxiety-panic", "Generalised anxiety disorder and panic disorder", "G
   "First-line drug for GAD and the second and third options", "When imipramine or clomipramine is used in panic", "Review timing for under-30s on an SSRI", "Where benzodiazepines fit (and don't)"],
  "about 10 minutes. Decide the disorder first, then the step of care, then the drug.",
  "NICE CG113 Generalised anxiety disorder and panic disorder in adults (2011, updated 2019); NICE CG159 Social anxiety disorder (2013); NICE CKS Generalised anxiety disorder; NICE CKS Panic disorder; BNF (sertraline, pregabalin)")
+
+enrich(T,
+ basics=[
+  head("What anxiety disorders are"),
+  para("Anxiety is a normal response to threat: the **fight-or-flight** system raises heart rate, breathing and muscle tension. In an anxiety disorder this response is **excessive, persistent or triggered without real danger**, and it disrupts life. **Generalised anxiety disorder (GAD)** is excessive worry about many everyday things for **6 months or more**, with restlessness, fatigue, poor concentration, irritability, muscle tension and poor sleep. **Panic disorder** is **recurrent unexpected panic attacks** (sudden intense fear peaking within minutes, palpitations, breathlessness, chest pain, tingling, fear of dying) plus worry about further attacks, often leading to avoidance (**agoraphobia**)."),
+  para("**Phobias** are intense fears of specific things or situations (heights, spiders, flying, needles: specific phobia) or of social scrutiny (**social anxiety disorder**). The core treatment principle is the same across anxiety disorders: **avoidance keeps anxiety going**, so therapies (CBT, **graded exposure**) help people face feared situations gradually until the fear response fades (habituation). **Benzodiazepines** are not used long term: they relieve anxiety quickly but cause tolerance, dependence and worsen outcomes."),
+  table(["GAD", "Panic disorder", "Specific / social phobia"], [
+        ["Worry about many things, most days, 6 months+", "Recurrent **unexpected** panic attacks", "Fear of a specific thing or of social situations"],
+        ["**GAD-7**", "Panic diary; exclude physical causes", "Avoidance of the trigger"],
+        ["Step 2: guided self-help, psychoeducation groups; step 3: CBT, applied relaxation, or **sertraline**", "CBT; SSRI if needed; ==no benzodiazepines==", "**Exposure-based CBT** (graded exposure, desensitisation)"]], title="Three common anxiety disorders", w=[34, 33, 33], k=0),
+  table(["Term", "Meaning"], [
+        ["**GAD-7**", "7-item anxiety questionnaire (10+ suggests GAD)"],
+        ["**Agoraphobia**", "Fear of places where escape is hard (crowds, transport), often with panic disorder"],
+        ["**Graded exposure / systematic desensitisation**", "Gradual, repeated facing of fears from least to most feared"],
+        ["**Flooding**", "Prolonged exposure to the most feared situation (less used)"],
+        ["**Applied relaxation**", "Learning to relax muscles quickly in anxious situations"]], title="Key terms", w=[34, 66], k=0),
+  pearl("Exclude **physical mimics**: hyperthyroidism, arrhythmia, hypoglycaemia, phaeochromocytoma, caffeine, alcohol withdrawal, salbutamol.")],
+ example=[
+  head("The case"),
+  para("Ms N, **29**, has had **sudden episodes** of racing heart, breathlessness, tingling hands and fear she's dying, about twice a week for 3 months, often in supermarkets. Between episodes she worries about the next one and now avoids shopping. ECG and TFT normal."),
+  flow(("Recognise", "Recurrent unexpected panic attacks + anticipatory worry + avoidance = panic disorder with agoraphobia"),
+       ("Diagnose", "Exclude physical causes (ECG, TFT, glucose, caffeine/drug history)"),
+       ("Manage", "Psychoeducation; refer/self-refer to Talking Therapies for CBT (including exposure); avoid benzodiazepines"),
+       ("Prescribe", "If needed, an SSRI (start low; may briefly worsen anxiety); review"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She asks for diazepam 'to stop the attacks'. Response?", "Not recommended: dependence, worse long-term outcomes"],
+        ["Her brother worries about everything for a year; GAD-7 15. First drug if needed?", "**Sertraline**"],
+        ["A man is terrified of needles and avoids blood tests. Treatment?", "**Graded exposure** (CBT)"],
+        ["Which drug for GAD is licensed but causes dependence (Controlled Drug)?", "**Pregabalin**: use with caution"],
+        ["Her SSRI makes her jittery in week 1. Advice?", "Common early effect; usually settles; review"]], w=[44, 56]),
+  pearl("**Avoidance maintains anxiety; exposure treats it.** Benzodiazepines only for very short crises.")],
+ summary=[
+  row(card("Recognise", [
+        "**GAD**: excessive worry, 6 months+, somatic symptoms",
+        "**Panic**: sudden peaks within minutes, unexpected, fear of next attack",
+        "Agoraphobia, specific and social phobias",
+        "Physical mimics: thyroid, arrhythmia, hypoglycaemia, caffeine, withdrawal"]),
+       card("Diagnose", [
+        "**GAD-7** (10+ suggests GAD)",
+        "ECG, TFT, glucose as indicated",
+        "Screen for depression, alcohol",
+        "Ask about avoidance and impact"], kind="soft")),
+  row(card("Manage (stepped care)", [
+        "Psychoeducation, active monitoring",
+        "Guided self-help, groups (Talking Therapies)",
+        "**CBT** or applied relaxation; exposure for phobias",
+        "Specialist if complex/high risk"]),
+       card("Prescribe", [
+        "**Sertraline** first-line SSRI",
+        "Then another SSRI/SNRI; **pregabalin** (dependence risk)",
+        "==No long-term benzodiazepines==",
+        "Review 2–4 weeks; 1 week if under 30 (GAD)"], kind="soft")),
+  pearl("**Psychological therapy first; sertraline if a drug is needed; no long-term benzodiazepines.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide the disorder from timing and triggers.")

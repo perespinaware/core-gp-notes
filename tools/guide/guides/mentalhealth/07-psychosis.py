@@ -109,3 +109,56 @@ T = topic("psychosis-schizophrenia", "Psychosis, schizophrenia and antipsychotic
   "Clozapine: three serious adverse effects and the FBC schedule", "Why stopping smoking matters on clozapine"],
  "about 10 minutes. Name the drug in the stem and match the side effect before reading the options.",
  "NICE CG178 Psychosis and schizophrenia in adults: prevention and management (2014); NICE CKS Psychosis and schizophrenia; BNF antipsychotics and clozapine; NHS England Early intervention in psychosis access standard; Lester UK Adaptation: Positive Cardiometabolic Health Resource (2014)")
+
+enrich(T,
+ basics=[
+  head("What psychosis is"),
+  para("**Psychosis** means losing touch with reality. Its core features are **hallucinations** (perceptions without a stimulus, most often **voices**), **delusions** (fixed false beliefs not shared by the person's culture, e.g. being persecuted or controlled) and **thought disorder** (disorganised speech). **Schizophrenia** is a long-term psychotic illness with these **positive symptoms** plus **negative symptoms** (apathy, social withdrawal, flat affect, poverty of speech) and cognitive problems, usually starting in the **late teens to 30s**."),
+  para("Psychosis has many causes: schizophrenia and related disorders, **bipolar mania**, **psychotic depression**, **drugs** (cannabis, especially high-potency; amphetamines, cocaine; **steroids**; levodopa), **delirium**, dementia, epilepsy and brain tumours. A first episode needs **urgent referral to Early Intervention in Psychosis (EIP)** services (aim to start treatment within **2 weeks**). Antipsychotics work mainly by blocking **dopamine** receptors, which explains both their benefits and side effects (parkinsonism, raised prolactin), while newer drugs also cause **metabolic** problems (weight gain, diabetes, lipids)."),
+  table(["Positive symptoms", "Negative symptoms"], [
+        ["Hallucinations, delusions, thought disorder", "Apathy, withdrawal, flat affect, alogia"],
+        ["Respond well to antipsychotics", "Respond poorly; major cause of disability"]], title="Two symptom groups in schizophrenia", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**EIP**", "Early intervention in psychosis service (age 14–65 first episode)"],
+        ["**Extrapyramidal side effects**", "Parkinsonism, acute dystonia, akathisia (restlessness), tardive dyskinesia"],
+        ["**NMS**", "Neuroleptic malignant syndrome: fever, rigidity, confusion, autonomic instability, raised CK: emergency"],
+        ["**Clozapine**", "For treatment-resistant schizophrenia; risk of agranulocytosis (mandatory FBC monitoring), myocarditis, severe constipation"],
+        ["**Depot**", "Long-acting injectable antipsychotic"],
+        ["**SMI register**", "Severe mental illness register: annual physical health checks"]], title="Key terms", w=[30, 70], k=0),
+  pearl("People with severe mental illness die **15–20 years earlier**, mostly from **cardiovascular disease**: physical health checks matter as much as the antipsychotic.")],
+ example=[
+  head("The case"),
+  para("Mr Y, **21**, a university student, has become withdrawn over 3 months, stopped attending lectures, and tells his mother that **neighbours are broadcasting his thoughts** and he **hears voices** commenting on him. He smokes **skunk** daily. No history of mania. Physically well."),
+  flow(("Recognise", "Hallucinations, delusions, functional decline in a young man = first-episode psychosis; cannabis a risk factor"),
+       ("Diagnose", "Exclude organic causes (drugs screen, bloods, consider delirium/neurological signs); assess risk to self and others"),
+       ("Manage", "Urgent referral to EIP (or crisis team if high risk); don't start antipsychotic without specialist input unless urgent"),
+       ("Prescribe / monitor", "Specialist antipsychotic; baseline weight, BP, HbA1c, lipids, prolactin, ECG if indicated; cannabis cessation support; family involvement"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Monitoring after starting an antipsychotic?", "Weight weekly for 6 weeks, at 12 weeks, 1 year then annually; glucose/HbA1c and lipids at 12 weeks and 1 year; BP; prolactin; ECG if risk"],
+        ["He develops fever, rigidity and confusion. Think?", "**NMS**: emergency admission"],
+        ["He's on clozapine and has a sore throat and fever. Action?", "**Urgent FBC** (agranulocytosis)"],
+        ["He stops smoking while on clozapine. Why care?", "Clozapine **levels rise** (smoking induces metabolism): toxicity risk"],
+        ["He's restless and can't sit still after a dose increase. What is it?", "**Akathisia**"]], w=[44, 56]),
+  pearl("First-episode psychosis → **urgent EIP referral**; every patient on antipsychotics → **metabolic monitoring**.")],
+ summary=[
+  row(card("Recognise", [
+        "Hallucinations, delusions, thought disorder; negative symptoms",
+        "Causes: schizophrenia, mania, psychotic depression, **drugs (cannabis, steroids)**, delirium, organic",
+        "Peak onset late teens–30s",
+        "Assess risk to self/others"]),
+       card("Diagnose", [
+        "Exclude organic: bloods, drug screen, neuro exam",
+        "Baseline before antipsychotic: weight, BP, HbA1c, lipids, prolactin, ECG if risk",
+        "Clozapine: FBC monitoring"], kind="soft")),
+  row(card("Manage", [
+        "First episode → **urgent EIP** (treatment within 2 weeks)",
+        "High risk → crisis team; MHA if needed",
+        "CBT for psychosis, family intervention",
+        "**SMI annual physical health check**"]),
+       card("Prescribe", [
+        "Antipsychotics: EPSEs, prolactin, **metabolic** effects, QT",
+        "**NMS**: fever, rigidity → emergency",
+        "**Clozapine**: agranulocytosis, myocarditis, constipation; smoking changes levels",
+        "Support smoking and cannabis cessation"], kind="soft")),
+  pearl("**Treat the psychosis, protect the body.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Exclude organic causes, then refer urgently.")

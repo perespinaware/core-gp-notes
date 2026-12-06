@@ -76,3 +76,55 @@ T = topic("children-young-people-mental-health", "Children and young people's me
   "Fluoxetine rules", "Antidepressants to avoid", "Self-harm referral", "Safety planning and transition"],
  "about 8 minutes. Fluoxetine, specialist, weekly review.",
  "NICE NG134 Depression in children and young people (2019); NICE NG225 Self-harm: assessment, management and preventing recurrence (2022); NICE CKS Depression in children; NICE CG159 Social anxiety disorder; GMC 0–18 years guidance")
+
+enrich(T,
+ basics=[
+  head("Why young people's mental health is different"),
+  para("Half of all lifetime mental illness starts by age **14**, and three-quarters by the mid-20s. Young people's problems often show through **behaviour, school and relationships** rather than words: irritability rather than sadness, school refusal, withdrawal, self-harm, or physical complaints. Their care involves **families and schools**, depends on **consent and confidentiality** rules for under 16s (**Gillick competence**), and is shaped by **safeguarding**: abuse, exploitation and online harms."),
+  para("Treatment leans heavily on **psychological** approaches. Antidepressants are used cautiously: **fluoxetine** is the first-choice antidepressant for under 18s, started by **specialists** with therapy, because SSRIs can increase **suicidal thinking** early in young people. Any **self-harm** in a young person needs **urgent** psychosocial assessment."),
+  table(["Mild depression", "Moderate–severe depression", "Self-harm"], [
+        ["Watchful waiting (2 weeks), then digital/group CBT, guided self-help", "CAMHS: individual CBT, IPT, family therapy", "Urgent CAMHS/ED assessment"],
+        ["No antidepressant", "**Fluoxetine** via specialist, with therapy; weekly review for 4 weeks", "Safety plan, means restriction"]], title="Under 18s at a glance", w=[34, 33, 33], k=0),
+  table(["Term", "Meaning"], [
+        ["**CAMHS**", "Child and adolescent mental health services"],
+        ["**Gillick competence**", "Under-16 with enough understanding to consent to treatment"],
+        ["**HEADSSS**", "Psychosocial interview framework for adolescents"],
+        ["**MHST**", "Mental Health Support Teams in schools"],
+        ["**School refusal**", "Emotionally based school avoidance (anxiety), not truancy"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**See the young person alone** for part of every consultation: that's where the important history comes out.")],
+ example=[
+  head("The case"),
+  para("Amira, **15**, attends with her mother because she's 'moody' and her grades have fallen. Seen alone, she says she has felt low for 2 months, can't enjoy anything, is being bullied online and has started **cutting** her thighs. She asks you not to tell her mother. No suicide plans."),
+  flow(("Recognise", "Low mood and anhedonia for 2 months, bullying, self-harm = depression with self-harm"),
+       ("Diagnose", "HEADSSS; risk assessment (no scales to decide); Gillick competence; safeguarding (online bullying/exploitation?)"),
+       ("Manage", "Urgent CAMHS referral for self-harm; explain confidentiality limits; encourage involving her mother with her agreement; school support"),
+       ("Prescribe", "No antidepressant in primary care; CAMHS may start fluoxetine with therapy if moderate–severe"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Must you tell her mother?", "Share only if needed to prevent serious harm; explain this to her; encourage her consent"],
+        ["Which antidepressant if CAMHS prescribe one?", "**Fluoxetine**; weekly review for 4 weeks"],
+        ["Her 10-year-old brother has stomach aches on school mornings. Think?", "**Anxiety / school refusal**; explore bullying"],
+        ["Which antidepressants are avoided in under 18s?", "Paroxetine, venlafaxine, TCAs"],
+        ["Online sexual messages from an adult? Action?", "**Safeguarding** referral (exploitation)"]], w=[44, 56]),
+  pearl("Young person + self-harm = **urgent** assessment; + antidepressant = **fluoxetine via specialist**.")],
+ summary=[
+  row(card("Recognise", [
+        "Irritability, withdrawal, school decline, self-harm, somatic symptoms",
+        "School refusal = anxiety",
+        "Risk contexts: bullying, online harms, abuse, LGBTQ+ stigma, young carers"]),
+       card("Diagnose", [
+        "See alone; **HEADSSS**",
+        "Ask directly about self-harm and suicide",
+        "**Gillick**; confidentiality unless serious harm",
+        "Safeguarding"], kind="soft")),
+  row(card("Manage", [
+        "Mild depression: **watchful waiting 2 weeks**, then digital/group CBT",
+        "Moderate–severe: CAMHS therapy",
+        "**Self-harm → urgent CAMHS/ED**",
+        "School MHSTs, Kooth, Childline"]),
+       card("Prescribe", [
+        "**Fluoxetine** only, via specialist, with therapy",
+        "**Weekly review for 4 weeks**",
+        "Avoid paroxetine, venlafaxine, TCAs",
+        "No drugs specifically for self-harm"], kind="soft")),
+  pearl("**See alone, ask directly, act urgently on self-harm.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note age, Gillick and self-harm first.")

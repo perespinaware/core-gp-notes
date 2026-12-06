@@ -108,3 +108,57 @@ T = topic("ocd-ptsd", "OCD, body dysmorphic disorder and PTSD", "ERP, SSRIs, tra
   "Which SSRIs are used in OCD and how long to wait", "When EMDR is offered", "Why there is no debriefing and no benzodiazepine", "How perinatal OCD differs from psychosis"],
  "about 10 minutes. Identify the disorder first: the stem's key word is usually 'intrusive', 'defect' or 'flashback'.",
  "NICE CG31 Obsessive-compulsive disorder and body dysmorphic disorder: treatment (2005); NICE NG116 Post-traumatic stress disorder (2018); NICE CKS Obsessive-compulsive disorder; NICE CKS Post-traumatic stress disorder; NICE CG192 Antenatal and postnatal mental health (2014, updated 2020)")
+
+enrich(T,
+ basics=[
+  head("OCD, related conditions and PTSD"),
+  para("**Obsessive–compulsive disorder (OCD)** has two parts. **Obsessions** are unwanted, intrusive thoughts, images or urges that cause anxiety (contamination, harm, doubt, symmetry, taboo thoughts); the person recognises them as their own and usually as excessive. **Compulsions** are repetitive behaviours or mental acts (washing, checking, counting, reassurance-seeking) done to reduce that anxiety. The relief is short-lived, so the cycle strengthens. Related conditions include **body dysmorphic disorder** (preoccupation with a perceived defect in appearance), **trichotillomania** (hair pulling) and **skin picking (excoriation) disorder**."),
+  para("**Post-traumatic stress disorder (PTSD)** follows exposure to a traumatic event (assault, combat, accident, abuse). Symptoms persisting beyond **1 month**: **re-experiencing** (flashbacks, nightmares), **avoidance** of reminders, **hyperarousal** (hypervigilance, startle, poor sleep, irritability) and negative changes in mood and thinking. **Complex PTSD** follows prolonged or repeated trauma (childhood abuse, domestic abuse, torture) with added problems of emotional regulation, self-worth and relationships. **Dissociative disorders**, including dissociative identity disorder, can also follow severe early trauma and need specialist care."),
+  table(["OCD", "PTSD"], [
+        ["Intrusive thoughts + compulsions", "Trauma + flashbacks, avoidance, hyperarousal"],
+        ["**CBT with exposure and response prevention (ERP)**", "**Trauma-focused CBT** or **EMDR**"],
+        ["SSRI (often higher doses) or clomipramine", "Drugs (SSRI/venlafaxine) only if psychological therapy declined or ineffective"],
+        ["Y-BOCS severity scale", "PCL-5 or trauma screening questionnaire"]], title="Treatment follows the mechanism", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**ERP**", "Exposure and response prevention: facing the trigger without doing the compulsion"],
+        ["**EMDR**", "Eye movement desensitisation and reprocessing: trauma therapy using bilateral stimulation"],
+        ["**Body dysmorphic disorder**", "Preoccupation with perceived appearance flaws; high suicide risk; avoid cosmetic procedures"],
+        ["**Trichotillomania / excoriation disorder**", "Repetitive hair pulling / skin picking; habit-reversal therapy"],
+        ["**Psychological debriefing**", "Single-session talking after trauma: ==not recommended== (may harm)"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Reassurance feeds OCD**: repeatedly reassuring a patient acts like a compulsion. ERP breaks the cycle.")],
+ example=[
+  head("The case"),
+  para("Mr W, **34**, spends **3 hours a day** washing his hands and checking the cooker and door locks; he knows it's excessive but feels terrible anxiety if he stops. His work is suffering. He was in a serious car crash 2 years ago and still has **nightmares and flashbacks**, avoids driving and startles easily."),
+  flow(("Recognise", "Obsessions with compulsions causing impairment = OCD; trauma with re-experiencing, avoidance and hyperarousal for over 1 month = PTSD"),
+       ("Diagnose", "Assess severity (Y-BOCS, PCL-5), depression, suicide risk, alcohol use"),
+       ("Manage", "OCD: CBT with ERP; PTSD: trauma-focused CBT or EMDR; refer to Talking Therapies/specialist as severity requires"),
+       ("Prescribe", "SSRI for OCD if moderate–severe or therapy insufficient; for PTSD only if therapy declined or not effective"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["His wife asks if she should keep reassuring him the door is locked. Advice?", "Reassurance maintains OCD; involve her in the ERP plan"],
+        ["A woman requests repeated cosmetic surgery for a 'deformed' nose others can't see. Think?", "**Body dysmorphic disorder**: CBT/SSRI; assess suicide risk; cosmetic surgery rarely helps"],
+        ["After an assault last week, a patient asks for counselling 'to talk it through' once. NICE view?", "**No routine single-session debriefing**; active monitoring; trauma-focused therapy if PTSD develops after a month"],
+        ["A veteran has PTSD. Specific service?", "**Op COURAGE**"],
+        ["SSRI for OCD not working at 12 weeks. Next?", "Optimise dose, add/intensify CBT, consider clomipramine or specialist referral"]], w=[44, 56]),
+  pearl("**OCD → ERP; PTSD → trauma-focused CBT or EMDR.** Drugs come second in PTSD.")],
+ summary=[
+  row(card("Recognise", [
+        "OCD: **obsessions + compulsions**, insight, impairment",
+        "Related: **BDD**, trichotillomania, skin picking",
+        "PTSD: trauma + **re-experiencing, avoidance, hyperarousal** over 1 month",
+        "Complex PTSD after prolonged trauma; dissociative disorders"]),
+       card("Diagnose", [
+        "Y-BOCS (OCD); PCL-5/TSQ (PTSD)",
+        "Screen depression, suicide risk (BDD high), substance use",
+        "Ask about trauma sensitively; safeguarding"], kind="soft")),
+  row(card("Manage", [
+        "OCD: **CBT with ERP** (intensity by severity)",
+        "PTSD: **trauma-focused CBT** or **EMDR**",
+        "**No routine debriefing** after trauma",
+        "Habit reversal for hair pulling/skin picking"]),
+       card("Prescribe / refer", [
+        "OCD: SSRI (higher doses, 12 weeks trial) or clomipramine",
+        "PTSD: SSRI/venlafaxine if therapy declined/ineffective",
+        "Veterans → **Op COURAGE**",
+        "Specialist if severe, BDD with high risk, complex PTSD"], kind="soft")),
+  pearl("**Face the fear without the ritual; process the trauma, don't debrief it.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Separate obsessions from trauma memories.")

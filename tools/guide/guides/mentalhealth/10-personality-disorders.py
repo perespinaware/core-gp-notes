@@ -103,3 +103,54 @@ T = topic("personality-disorders", "Personality disorders", "Borderline and anti
   "NICE's stance on drugs for BPD", "Crisis sedation: drug, duration, reason", "Who benefits from DBT", "Three features of a helpful consulting approach"],
  "about 10 minutes. Look for the time course of mood change and how long the pattern has been present.",
  "NICE CG78 Borderline personality disorder: recognition and management (2009); NICE CG77 Antisocial personality disorder: prevention and management (2009); NICE CKS Personality disorders: borderline and antisocial; NICE NG225 Self-harm (2022)")
+
+enrich(T,
+ basics=[
+  head("What a personality disorder is"),
+  para("Personality is the enduring pattern of how a person thinks, feels and relates to others. A **personality disorder** is diagnosed when these patterns are **inflexible, pervasive and cause significant distress or impairment**, starting in adolescence or early adulthood and persisting. ICD-11 now grades **severity** (mild, moderate, severe) and describes traits; the familiar types remain useful. Many people have experienced **childhood trauma or neglect**, and stigma is a real barrier to care."),
+  table(["Cluster A: odd/eccentric", "Cluster B: dramatic/emotional", "Cluster C: anxious/fearful"], [
+        ["Paranoid, schizoid, schizotypal", "**Borderline (emotionally unstable)**, antisocial, histrionic, **narcissistic**", "Avoidant, dependent, obsessive–compulsive (anankastic)"],
+        ["Suspicion, detachment, odd beliefs", "Unstable emotions and relationships, impulsivity, disregard for others, grandiosity", "Anxiety, need for reassurance, perfectionism"]], title="The clusters", w=[33, 34, 33], k=0),
+  para("**Borderline personality disorder (BPD)** is the one most seen in general practice: intense, rapidly changing emotions, **fear of abandonment**, unstable relationships and self-image, **impulsivity**, **recurrent self-harm**, chronic emptiness and transient stress-related paranoia. **Antisocial PD** involves disregard for others' rights, deceit and aggression (conduct disorder in childhood). **Narcissistic PD** involves grandiosity, need for admiration and lack of empathy."),
+  table(["Term", "Meaning"], [
+        ["**DBT**", "Dialectical behaviour therapy: skills for emotion regulation, distress tolerance; reduces self-harm in BPD"],
+        ["**MBT**", "Mentalisation-based therapy"],
+        ["**Crisis plan**", "Agreed plan for what to do in a crisis, shared with services"],
+        ["**Consistent care**", "Same clinician, clear boundaries, predictable appointments"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**No medicine treats personality disorder itself**: psychological therapy (DBT, MBT) and consistent, boundaried care do.")],
+ example=[
+  head("The case"),
+  para("Ms K, **24**, attends frequently in crisis after arguments with her partner, has cut her arms many times, describes feeling 'empty' and fears being left. Her mood changes within hours. She asks for diazepam and has been prescribed several antidepressants and an antipsychotic by different doctors."),
+  flow(("Recognise", "Emotional instability, fear of abandonment, impulsive self-harm, chronic emptiness = borderline personality disorder traits"),
+       ("Diagnose", "Assess risk at each crisis; screen for depression, PTSD, substance use; avoid labelling hastily; specialist diagnosis"),
+       ("Manage", "Consistent named GP, regular scheduled reviews, crisis plan; refer to community mental health/PD service for DBT/MBT"),
+       ("Prescribe", "Rationalise medicines; avoid polypharmacy and benzodiazepines; small supplies; short-term sedative only in crisis (under 1 week)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Which therapy reduces self-harm in BPD?", "**DBT**"],
+        ["Should an antipsychotic be prescribed for BPD long term?", "No (not for BPD itself); only for comorbid illness"],
+        ["A man with conduct disorder history is repeatedly violent and remorseless. Likely?", "**Antisocial PD**; group CBT-based programmes; risk to others; safeguarding"],
+        ["How to manage frequent crisis attendance?", "Planned regular appointments with one clinician and a shared crisis plan"],
+        ["She takes an overdose. Assessment approach?", "Full psychosocial assessment each time; don't assume 'attention-seeking'"]], w=[44, 56]),
+  pearl("**Consistency, boundaries, a crisis plan and DBT** — not more medicines.")],
+ summary=[
+  row(card("Recognise", [
+        "Enduring, pervasive patterns from adolescence causing impairment",
+        "**BPD**: emotional instability, abandonment fears, self-harm, impulsivity, emptiness",
+        "**Antisocial**: disregard for others, aggression; **narcissistic**: grandiosity, low empathy",
+        "Often trauma history"]),
+       card("Diagnose", [
+        "Specialist diagnosis; ICD-11 severity",
+        "Assess risk at each crisis",
+        "Comorbidity: depression, PTSD, substance use, eating disorders"], kind="soft")),
+  row(card("Manage", [
+        "**Consistent** clinician, scheduled reviews, boundaries",
+        "**Crisis plan** shared with services",
+        "BPD: **DBT**, MBT; antisocial: group CBT programmes",
+        "Safeguarding (children, partners)"]),
+       card("Prescribe", [
+        "**No drugs for PD itself**",
+        "Avoid polypharmacy, benzodiazepines",
+        "Crisis sedation short term only (max 1 week)",
+        "Small supplies when self-harm risk"], kind="soft")),
+  pearl("**Therapy and consistency treat personality disorder; prescriptions don't.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for the pattern over time, not one episode.")

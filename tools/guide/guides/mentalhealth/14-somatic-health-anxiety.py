@@ -76,3 +76,54 @@ T = topic("somatic-symptoms-health-anxiety", "Persistent physical symptoms, heal
   "Health anxiety and CBT", "ME/CFS diagnosis", "ME/CFS: pacing, no GET", "Safeguarding and FII"],
  "about 8 minutes. Ask: is it intentional, and for what gain?",
  "NICE NG206 Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome (2021); NICE NG193 Chronic pain (2021); RCGP/RCPsych guidance on medically unexplained symptoms; RCPCH Perplexing presentations and fabricated or induced illness in children (2021)")
+
+enrich(T,
+ basics=[
+  head("When symptoms are real but tests are normal"),
+  para("Many patients have **real, distressing physical symptoms** (pain, fatigue, dizziness, bowel or chest symptoms) that aren't explained by structural disease. They are **not imagined**: the nervous system's processing of body signals changes (**central sensitisation**), often in the context of stress, past illness or trauma, and attention and worry amplify the symptoms. Repeated tests and referrals can **reinforce** the problem and cause harm. What helps is a **positive explanation**, **continuity** with one clinician, **scheduled** rather than crisis appointments, and treatment of associated anxiety or depression."),
+  para("Separate conditions by **intention**: in **somatic symptom disorder**, **health anxiety**, **functional neurological disorder** and **dissociative disorders**, symptoms are **not consciously produced**. In **factitious disorder** symptoms are **deliberately** produced to occupy the **sick role**; in **malingering**, deliberately for **external gain** (money, avoiding work or prosecution). **ME/CFS** is a distinct long-term condition with **post-exertional symptom exacerbation**, managed with **energy management**, not graded exercise (NICE NG206)."),
+  table(["Not intentional", "Intentional"], [
+        ["Persistent physical symptoms, somatic symptom disorder, health anxiety, FND, dissociation", "**Factitious disorder** (sick role); **malingering** (external gain)"],
+        ["Explanation, continuity, CBT", "Non-confrontational approach; safeguarding (FII in children)"]], title="The key distinction", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Central sensitisation**", "Amplified processing of body signals by the nervous system"],
+        ["**Health anxiety**", "Preoccupation with having a serious illness despite reassurance"],
+        ["**FII**", "Fabricated or induced illness (by a carer, in a child)"],
+        ["**PESE**", "Post-exertional symptom exacerbation (ME/CFS)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Real symptoms, different mechanism**: never say 'there's nothing wrong'.")],
+ example=[
+  head("The case"),
+  para("Mr I, **47**, has attended 14 times this year with chest pain, abdominal pain and headaches. ECG, bloods, endoscopy and CT are normal. He searches symptoms online daily and asks for a brain scan 'to be sure'. His father died suddenly last year."),
+  flow(("Recognise", "Persistent worry about serious illness, reassurance doesn't last, checking and online searching, recent bereavement = health anxiety"),
+       ("Diagnose", "Proportionate tests already done; screen depression/anxiety; explore ICE and the bereavement"),
+       ("Manage", "Positive explanation; one named GP; scheduled regular appointments; limit further tests; CBT via Talking Therapies"),
+       ("Prescribe", "SSRI if comorbid anxiety/depression; avoid benzodiazepines and opioids"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Should you order the brain scan to reassure him?", "Not without clinical indication: repeated tests reinforce health anxiety"],
+        ["A woman with fatigue worse for days after exertion for 4 months. Approach?", "Suspect **ME/CFS**; bloods; energy management; **no graded exercise**"],
+        ["A nurse secretly takes insulin to cause hypos for admission. Diagnosis?", "**Factitious disorder**"],
+        ["A man exaggerates pain for a compensation claim. Term?", "**Malingering**"],
+        ["A child's reported seizures are only ever seen by the mother. Concern?", "**FII**: discuss with safeguarding lead"]], w=[44, 56]),
+  pearl("**Explain, schedule, continue, treat the anxiety** — and check intention before labelling.")],
+ summary=[
+  row(card("Recognise", [
+        "Real symptoms without structural disease; stress, trauma links",
+        "Health anxiety: preoccupation, short-lived reassurance",
+        "Factitious (sick role) vs malingering (gain)",
+        "ME/CFS: fatigue, **PESE**, 3 months+"]),
+       card("Diagnose", [
+        "Proportionate investigation once",
+        "Screen depression/anxiety; ICE",
+        "ME/CFS bloods; suspect at 6 weeks, confirm at 3 months"], kind="soft")),
+  row(card("Manage", [
+        "Positive explanation; **one GP**, scheduled reviews",
+        "CBT (health anxiety); Talking Therapies LTC pathway",
+        "ME/CFS: **energy management, no GET**; specialist service",
+        "FII → safeguarding"]),
+       card("Prescribe", [
+        "SSRI if comorbid anxiety/depression",
+        "Neuropathic agents for some pain syndromes",
+        "Avoid opioids and benzodiazepines",
+        "Avoid repeated referrals/tests"], kind="soft")),
+  pearl("**Validate, explain, continuity — and don't chase normal tests.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Ask whether symptoms are intentional.")

@@ -97,3 +97,56 @@ T = topic("perinatal-mental-health", "Perinatal mental health", "Baby blues, pos
   "The three MBRRACE red flags", "SSRIs: what to choose in breastfeeding and the late-pregnancy risks", "Lithium monitoring in pregnancy", "Why valproate is avoided"],
  "about 10 minutes. Find the day postpartum in every stem: it usually decides the diagnosis.",
  "NICE CG192 Antenatal and postnatal mental health: clinical management and service guidance (2014, updated 2020); NICE CKS Depression: antenatal and postnatal; UKTIS best use of medicines in pregnancy (bumps); MBRRACE-UK Saving Lives, Improving Mothers' Care reports; MHRA valproate Pregnancy Prevention Programme")
+
+enrich(T,
+ basics=[
+  head("Why pregnancy and the first year matter for mental health"),
+  para("Pregnancy and the first postnatal year bring huge hormonal, physical and social change, and mental illness in this period affects **two people**: the mother and the developing baby. About **1 in 5** women have a mental health problem during pregnancy or the first year. **Suicide** is a leading cause of maternal death in the year after birth (MBRRACE-UK). Women with a history of **bipolar disorder** or previous **postpartum psychosis** are at very high risk of a severe episode after birth, so planning **before or early in pregnancy** is vital."),
+  table(["Baby blues", "Postnatal depression", "Postpartum psychosis"], [
+        ["Days **3–10**; tearful, labile, anxious", "Within the first year; persistent low mood, anhedonia, guilt, anxiety about baby", "Usually first **2 weeks**; rapid onset confusion, mania, delusions, hallucinations"],
+        ["Up to **50–80%** of mothers; self-limiting", "About **1 in 10**", "About **1–2 in 1,000**; high risk with bipolar disorder"],
+        ["Reassure, support", "Psychological therapy ± SSRI (sertraline)", "==**Same-day** perinatal/crisis team; mother and baby unit=="]], title="Three conditions, three urgencies", w=[33, 33, 34], k=0),
+  table(["Term", "Meaning"], [
+        ["**Whooley questions**", "Two depression screening questions (low mood, anhedonia) asked at booking and postnatally"],
+        ["**EPDS**", "Edinburgh Postnatal Depression Scale"],
+        ["**Perinatal mental health team**", "Specialist community team for pregnant and postnatal women"],
+        ["**Mother and baby unit (MBU)**", "Psychiatric inpatient unit where mother and baby are admitted together"],
+        ["**UKTIS / bumps**", "UK Teratology Information Service: medicines in pregnancy"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Postpartum psychosis is an emergency**: same-day assessment, not routine referral.")],
+ example=[
+  head("The case"),
+  para("Mrs S, **31**, is **10 days postnatal**. Her partner says she hasn't slept for 3 nights, is talking very fast, believes the baby has been 'swapped', and is confused at times. She had an episode of mania at 24."),
+  flow(("Recognise", "Rapid-onset confusion, mania and delusions in the first 2 weeks after birth, with bipolar history = postpartum psychosis"),
+       ("Diagnose", "Exclude organic causes (infection, sepsis, thyroid, eclampsia) alongside urgent psychiatric assessment"),
+       ("Manage", "Same-day perinatal mental health/crisis team; admission to a mother and baby unit; ensure baby's safety"),
+       ("Plan next time", "Pre-conception planning with perinatal psychiatry; high risk of recurrence"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Day 4: tearful and anxious but coping. Diagnosis?", "**Baby blues**: reassure, support, review if persists over 2 weeks"],
+        ["8 weeks postnatal, low mood, EPDS 16, breastfeeding. Drug if needed?", "**Sertraline** (low milk transfer); plus psychological therapy"],
+        ["A pregnant woman on valproate for bipolar disorder. Action?", "Urgent specialist advice: **valproate contraindicated** in pregnancy (MHRA)"],
+        ["Woman on lithium planning pregnancy. Key points?", "Specialist planning: cardiac risk, level monitoring, postnatal relapse risk"],
+        ["When should depression screening questions be asked?", "At **booking** and **postnatally** (Whooley questions)"]], w=[44, 56]),
+  pearl("Timing tells you the diagnosis: **days 3–10 blues**, **within the year depression**, **first 2 weeks psychosis**.")],
+ summary=[
+  row(card("Recognise", [
+        "Baby blues: days **3–10**, self-limiting",
+        "PND: within 1 year; persistent low mood, anxiety, guilt",
+        "**Postpartum psychosis**: first 2 weeks, mania/confusion/delusions",
+        "High risk: **bipolar**, previous postpartum psychosis, family history"]),
+       card("Diagnose", [
+        "**Whooley** questions ± GAD-2 at booking and postnatal checks",
+        "EPDS, PHQ-9, GAD-7",
+        "Ask about thoughts of harm to self or baby",
+        "Exclude organic causes (thyroid, infection)"], kind="soft")),
+  row(card("Manage", [
+        "Mild–moderate: guided self-help, CBT (fast-track)",
+        "Severe/high risk: perinatal mental health team",
+        "**Psychosis → same day**, MBU",
+        "Pre-conception planning for bipolar/SMI"]),
+       card("Prescribe", [
+        "**Sertraline** often preferred in pregnancy/breastfeeding",
+        "**Valproate**: avoid (PPP); lithium: specialist",
+        "Check UKTIS/BUMPS",
+        "Safeguarding if risk to baby"], kind="soft")),
+  pearl("**Two patients, one plan: plan early, act fast on psychosis.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note how many days postnatal first.")
