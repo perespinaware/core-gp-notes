@@ -85,3 +85,54 @@ T = topic("sudden-visual-loss", "Sudden visual loss", "Retinal detachment, GCA, 
   "Amaurosis fugax as TIA", "Optic neuritis features", "Wet AMD timing", "Essential examination and bloods"],
  "about 8 minutes. Painful or painless? Transient or persistent? Then decide urgency.",
  "NICE CKS Retinal detachment; NICE CKS Giant cell arteritis; British Society for Rheumatology guideline on diagnosis and treatment of giant cell arteritis (2020); NICE CKS Retinal vein occlusion; NICE CKS Optic neuritis; NICE NG128 Stroke and TIA in over 16s (2019, updated); NICE NG82 Age-related macular degeneration (2018)")
+
+enrich(T,
+ basics=[
+  head("Why vision is lost suddenly"),
+  para("Sudden visual loss is an **emergency**. Causes follow the light path: **media** (vitreous haemorrhage in diabetes), **retina** (retinal **detachment**: flashes, floaters, then a **curtain or shadow**; **central retinal artery occlusion**: sudden painless profound loss, a 'stroke of the eye'; **retinal vein occlusion**: blurred vision with haemorrhages, linked to hypertension; **wet AMD**: distortion, central blur), **optic nerve** (**GCA**: over 50, headache, jaw claudication, can blind both eyes; **optic neuritis**: young, painful eye movements, red desaturation, MS) and **brain** (stroke, field loss)."),
+  para("**Amaurosis fugax** (transient monocular loss like a curtain) is a **TIA** of the eye: aspirin and TIA pathway. **GCA** with visual symptoms needs **prednisolone immediately** and same-day assessment. **Flashes and floaters** need assessment **within 24 hours** to exclude a retinal tear; a curtain means detachment, **same day**."),
+  table(["Presentation", "Likely cause", "Speed"], [
+        ["Flashes + floaters ± curtain", "**Retinal tear/detachment**", "**Same day/within 24 h**"],
+        ["Sudden painless profound loss", "**CRAO**", "Emergency (stroke pathway)"],
+        ["Headache, jaw pain, over 50, visual loss", "**GCA**", "**Prednisolone now**, same day"],
+        ["Painful eye movements, red desaturation, young", "**Optic neuritis**", "Urgent ophthalmology"],
+        ["Distortion, central blur, older", "**Wet AMD**", "Seen **within 1 week**"],
+        ["Transient curtain, recovered", "**Amaurosis fugax**", "TIA pathway + aspirin"]], title="Causes and urgency", w=[38, 30, 32], k=0),
+  pearl("**Curtain = detachment; over 50 + headache = steroids now.**")],
+ example=[
+  head("The case"),
+  para("Mr D, **58**, very short-sighted, noticed **flashing lights and a shower of floaters** in his left eye this morning, and now a **dark shadow** coming from the side."),
+  flow(("Recognise", "Flashes, floaters and a shadow = retinal detachment"),
+       ("Diagnose", "Visual acuity, fields; dilated fundoscopy by eye services"),
+       ("Manage", "Same-day ophthalmology (eye casualty)"),
+       ("Advise", "Avoid strenuous activity until seen"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["New floaters only, no shadow?", "Assessment **within 24 hours** (tear)"],
+        ["Sudden painless loss, cherry-red spot?", "**CRAO**: emergency"],
+        ["Distorted straight lines at 76?", "**Wet AMD**: seen within 1 week"],
+        ["Temporal headache and vision blurring at 72?", "**GCA**: start prednisolone immediately; same day"],
+        ["Monocular curtain lasting 5 minutes, fully recovered?", "**Amaurosis fugax**: aspirin 300 mg, TIA clinic within 24 h"]], w=[44, 56]),
+  pearl("**Sudden visual loss is never routine.**")],
+ summary=[
+  row(card("Recognise", [
+        "Detachment: flashes, floaters, curtain",
+        "CRAO: sudden painless profound loss",
+        "GCA: over 50, headache, jaw claudication",
+        "Optic neuritis: young, painful, colour loss"]),
+       card("Diagnose", [
+        "Visual acuity, fields, pupils (RAPD)",
+        "ESR/CRP if GCA",
+        "Fundoscopy (specialist)",
+        "Vascular risk check"], kind="soft")),
+  row(card("Manage", [
+        "Detachment → **same day**",
+        "Floaters → **within 24 h**",
+        "Wet AMD → **within 1 week**",
+        "Amaurosis fugax → TIA pathway"]),
+       card("Prescribe", [
+        "GCA: **prednisolone immediately**",
+        "Amaurosis: **aspirin 300 mg**",
+        "Wet AMD: anti-VEGF (specialist)",
+        "Optic neuritis: steroids (specialist)"], kind="soft")),
+  pearl("**Speed saves sight.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note pain, age and onset.")

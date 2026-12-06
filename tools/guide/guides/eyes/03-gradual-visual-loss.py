@@ -82,3 +82,57 @@ T = topic("cataract-amd-glaucoma", "Cataract, AMD and glaucoma", "Cataract refer
   "Glaucoma referral threshold", "SLT and prostaglandin first line", "Drop side effects", "Post-cataract complications"],
  "about 8 minutes. Decide: gradual or rapid? Central or peripheral?",
  "NICE NG77 Cataracts in adults: management (2017); NICE NG82 Age-related macular degeneration (2018); NICE NG81 Glaucoma: diagnosis and management (2017, updated 2022); NICE CKS Glaucoma – chronic open-angle; NHS sight test eligibility")
+
+enrich(T,
+ basics=[
+  head("Why vision fades with age"),
+  para("Three conditions cause most gradual visual loss in older people. **Cataract** is clouding of the lens: blurred or dim vision, **glare** (night driving), faded colours; treated by surgery when it **affects quality of life**. **Age-related macular degeneration (AMD)** damages the **central retina**: **dry AMD** progresses slowly (no specific treatment; low-vision support, stop smoking), **wet AMD** (new leaky vessels) causes rapid **distortion** and needs anti-VEGF injections within a week. **Glaucoma** is optic nerve damage, usually from raised pressure, causing **peripheral field loss** that is **asymptomatic until late**."),
+  para("**Chronic open-angle glaucoma** is found by **optometrist** testing; risk factors are age, **family history** (first-degree relatives qualify for **free NHS eye tests** from 40), **Black African/Caribbean** heritage, myopia and diabetes. NICE NG81: refer if **IOP 24 mmHg or more**; first-line treatment is now **360° selective laser trabeculoplasty (SLT)**, with **prostaglandin analogue drops** (latanoprost) as alternatives; **beta-blocker drops** (timolol) can cause **bronchospasm** (avoid in asthma) and bradycardia."),
+  table(["Condition", "Symptoms", "Treatment"], [
+        ["**Cataract**", "Blur, glare, faded colours", "Surgery when quality of life affected"],
+        ["**Dry AMD**", "Slow central loss", "Smoking cessation, low-vision aids"],
+        ["**Wet AMD**", "Rapid **distortion**, central blur", "**Anti-VEGF** (urgent, within 1 week)"],
+        ["**Open-angle glaucoma**", "Asymptomatic; peripheral loss late", "**SLT laser**; prostaglandin drops"]], title="Gradual visual loss", w=[22, 38, 40], k=0),
+  table(["Term", "Meaning"], [
+        ["**IOP**", "Intraocular pressure (normal about 10–21 mmHg)"],
+        ["**Ocular hypertension**", "Raised IOP without damage"],
+        ["**Amsler grid**", "Grid test for distortion (AMD)"],
+        ["**Charles Bonnet syndrome**", "Visual hallucinations with sight loss, insight preserved"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**Distortion = wet AMD until proven otherwise: refer within a week.**")],
+ example=[
+  head("The case"),
+  para("Mrs F, **78**, notices **straight lines look wavy** in her right eye over 2 weeks and central reading vision is worse. Known dry AMD. Smoker."),
+  flow(("Recognise", "New distortion on a background of AMD = possible wet AMD"),
+       ("Diagnose", "Amsler grid; visual acuity"),
+       ("Manage", "Urgent referral to macular service (seen within 1 week)"),
+       ("Support", "Stop smoking; low-vision services; sight impairment registration if eligible; driving advice"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Glare driving at night, vision blurred, both eyes?", "**Cataract**: refer if affecting quality of life"],
+        ["Brother has glaucoma; she's 45?", "**Free NHS eye tests** (first-degree relative, 40+)"],
+        ["Optometrist finds IOP 26?", "**Refer** (24 or more)"],
+        ["Timolol drops and new wheeze?", "**Bronchospasm**: stop; alternative"],
+        ["Sees people who aren't there, knows they're not real, has AMD?", "**Charles Bonnet syndrome**: reassure"]], w=[44, 56]),
+  pearl("**Cataract by quality of life; AMD by distortion; glaucoma by screening.**")],
+ summary=[
+  row(card("Recognise", [
+        "Cataract: blur, glare",
+        "AMD: central loss; wet = distortion",
+        "Glaucoma: silent peripheral loss",
+        "Charles Bonnet: hallucinations with insight"]),
+       card("Diagnose", [
+        "Optometrist: IOP, fields, discs",
+        "**IOP 24+ → refer**",
+        "Amsler grid",
+        "Free eye tests: family history 40+, diabetes, 60+"], kind="soft")),
+  row(card("Manage", [
+        "Cataract: surgery by impact",
+        "Wet AMD → **within 1 week**",
+        "Glaucoma: **SLT first line**",
+        "Low vision, registration, driving"]),
+       card("Prescribe", [
+        "**Latanoprost**: lash growth, iris darkening",
+        "**Timolol**: bronchospasm, bradycardia",
+        "Anti-VEGF (specialist)",
+        "Smoking cessation"], kind="soft")),
+  pearl("**Screen, refer, support.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note which part of vision is affected.")

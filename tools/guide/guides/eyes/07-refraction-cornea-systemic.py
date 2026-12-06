@@ -87,3 +87,58 @@ T = topic("refraction-cornea-systemic-eye", "Refractive error, corneal and inher
   "Retinitis pigmentosa", "Hypertensive and diabetic retinopathy grades", "Systemic diseases with eye signs", "CVI, low vision and dual sensory loss"],
  "about 8 minutes. Link each systemic disease to its eye sign.",
  "College of Optometrists Clinical Management Guidelines; NICE CKS Hypertension; NHS Diabetic Eye Screening Programme grading; RCOphth Certificate of Vision Impairment guidance; NICE IPG466 Photochemical corneal collagen cross-linkage for keratoconus; DVLA visual standards")
+
+enrich(T,
+ basics=[
+  head("Focusing problems and the eye in systemic disease"),
+  para("**Refractive errors** happen when light doesn't focus on the retina: **myopia** (short sight: distant blur; eye too long; rising in children with near work and little time outdoors), **hypermetropia** (long sight), **astigmatism** (uneven cornea) and **presbyopia** (the lens stiffens with age, so near vision blurs from about **45**). Glasses or contact lenses correct them; high myopia increases risk of **retinal detachment** and glaucoma. Children's eye tests are free; adults over 60 and some groups qualify for free NHS sight tests."),
+  para("The eye shows **systemic disease**. **Diabetic retinopathy** is screened yearly (or every 2 years if low risk) from age 12; maculopathy or proliferative changes need urgent ophthalmology. **Hypertensive retinopathy** (AV nipping, haemorrhages, exudates, **papilloedema** in malignant hypertension → same day). Other topics: **colour vision deficiency** (X-linked, about 1 in 12 men), **keratoconus** (progressive cone-shaped cornea in young people; **corneal cross-linking** halts progression), **pterygium/pinguecula** (sun exposure), **retinitis pigmentosa** (night blindness, tunnel vision) and **sight impairment registration** (certificate of vision impairment: access to support)."),
+  table(["Condition", "Key point"], [
+        ["**Myopia**", "Distance blur; outdoor time protects children"],
+        ["**Presbyopia**", "Near blur from about **45**: reading glasses"],
+        ["**Keratoconus**", "Young, worsening astigmatism; **cross-linking**"],
+        ["**Diabetic retinopathy**", "Screening from 12; maculopathy/proliferative → urgent"],
+        ["**Hypertensive retinopathy**", "Papilloedema + severe hypertension → **same day**"],
+        ["**Retinitis pigmentosa**", "Night blindness, tunnel vision; inherited"]], title="Conditions", w=[28, 72], k=0),
+  table(["Term", "Meaning"], [
+        ["**CVI**", "Certificate of vision impairment (sight impaired/severely sight impaired)"],
+        ["**Pterygium**", "Fibrovascular growth onto the cornea"],
+        ["**Cotton wool spots**", "Retinal ischaemia (hypertension, diabetes, HIV)"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Papilloedema with very high BP = same-day assessment.**")],
+ example=[
+  head("The case"),
+  para("Mr H, **42**, has **headache and blurred vision**. BP **226/134**. Fundoscopy: **swollen discs**, flame haemorrhages, cotton wool spots."),
+  flow(("Recognise", "Accelerated (malignant) hypertension with papilloedema"),
+       ("Diagnose", "U&E, urine dip, ECG (target organ damage)"),
+       ("Manage", "Same-day specialist assessment (NICE NG136)"),
+       ("Why", "Risk of encephalopathy, stroke, AKI, heart failure"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Young man's glasses keep changing, cornea looks conical?", "**Keratoconus**: refer (cross-linking)"],
+        ["Struggles reading menus at 47?", "**Presbyopia**: optometrist"],
+        ["Diabetic screening shows maculopathy?", "**Urgent ophthalmology**"],
+        ["Night blindness and narrowing fields, family history?", "**Retinitis pigmentosa**: refer; genetics"],
+        ["Can't tell red from green, boy?", "**Colour vision deficiency** (X-linked): career advice"]], w=[44, 56]),
+  pearl("**The eye is a window on BP and diabetes.**")],
+ summary=[
+  row(card("Refraction", [
+        "Myopia, hypermetropia, astigmatism",
+        "Presbyopia from **45**",
+        "High myopia: detachment risk",
+        "Free eye tests: children, 60+, diabetes, glaucoma risk"]),
+       card("Cornea and inherited", [
+        "Keratoconus: **cross-linking**",
+        "Pterygium: sun protection",
+        "RP: night blindness, tunnel vision",
+        "Colour deficiency: **1 in 12 men**"], kind="soft")),
+  row(card("Systemic", [
+        "Diabetic retinopathy screening from **12**",
+        "Maculopathy/proliferative → urgent",
+        "**Papilloedema + severe HTN → same day**",
+        "Cotton wool spots: ischaemia"]),
+       card("Support", [
+        "CVI registration",
+        "Low-vision aids",
+        "Driving standards",
+        "Charles Bonnet awareness"], kind="soft")),
+  pearl("**Correct, screen, register.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

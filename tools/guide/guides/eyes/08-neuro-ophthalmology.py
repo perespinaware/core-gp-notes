@@ -78,3 +78,56 @@ T = topic("neuro-ophthalmology", "Neuro-ophthalmology: pupils, double vision, vi
   "Adie's, RAPD, Argyll Robertson", "Optic neuritis and ischaemic optic neuropathy", "Field defects by lesion", "Charles Bonnet syndrome"],
  "about 8 minutes. The pupil decides how urgent a third nerve palsy is.",
  "Royal College of Ophthalmologists guidance; NICE NG220 Multiple sclerosis in adults (2022); NICE CKS Headache – assessment; DVLA Assessing fitness to drive (visual disorders); RNIB Charles Bonnet syndrome information")
+
+enrich(T,
+ basics=[
+  head("The eye and the brain"),
+  para("Vision depends on the **optic nerves**, the **chiasm** (where nasal fibres cross), the **optic tracts and radiations**, and the **occipital cortex**. The pattern of field loss localises the lesion: **one eye** = eye or optic nerve; **bitemporal hemianopia** = chiasm (pituitary tumour); **homonymous hemianopia** = behind the chiasm (stroke, tumour). Eye movements depend on **cranial nerves III, IV and VI**; palsies cause **double vision**. **Pupils** are controlled by parasympathetic fibres (with III: constriction) and sympathetic fibres (dilation, lid elevation)."),
+  para("Key patterns: a **painful third nerve palsy with a dilated pupil** = posterior communicating artery **aneurysm** until proven otherwise (emergency); a **pupil-sparing** third nerve palsy is usually **microvascular** (diabetes, hypertension). **Sixth nerve palsy** can be a false localising sign of **raised intracranial pressure**. **Horner's syndrome** (mild ptosis, **miosis**, anhidrosis) can indicate **Pancoast tumour** or **carotid dissection**. **RAPD** indicates optic nerve disease (optic neuritis). **Adie's pupil** is a benign, large, slowly reacting pupil in young women."),
+  table(["Sign", "Meaning"], [
+        ["**III palsy + dilated pupil + pain**", "**Aneurysm**: emergency"],
+        ["**III palsy, pupil spared**", "Microvascular: urgent review, vascular risk"],
+        ["**VI palsy**", "Microvascular, raised ICP, MS"],
+        ["**Horner's**", "Pancoast, carotid dissection (painful with neck pain → same day)"],
+        ["**RAPD**", "Optic nerve disease"],
+        ["**Bitemporal hemianopia**", "Chiasm: pituitary"],
+        ["**Homonymous hemianopia**", "Post-chiasmal: stroke (driving!)"],
+        ["**Papilloedema**", "Raised ICP: same day"]], title="Localising signs", w=[34, 66], k=0),
+  pearl("**Ptosis: look at the pupil. Small = Horner's; big = third nerve.**")],
+ example=[
+  head("The case"),
+  para("Mrs R, **49**, has sudden **double vision** and a **severe headache** behind the left eye. Left eye is **down and out**, left lid droops, left pupil **dilated**."),
+  flow(("Recognise", "Painful pupil-involving third nerve palsy"),
+       ("Diagnose", "Clinical; needs urgent CT/CT angiography"),
+       ("Manage", "Emergency (999/ED): possible expanding aneurysm"),
+       ("Contrast", "Pupil-sparing, painless in diabetes → microvascular, urgent but not emergency"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Painful Horner's with neck pain after a whiplash?", "**Carotid dissection**: same day"],
+        ["Horizontal double vision with headache and papilloedema?", "**VI palsy from raised ICP**: same day"],
+        ["Young woman, one large pupil, poor light reaction, absent knee reflexes?", "**Holmes–Adie**: benign"],
+        ["Swinging torch: right pupil dilates when light moves to it?", "**Right RAPD**: optic nerve"],
+        ["Woman with AMD sees vivid people, knows they're not real?", "**Charles Bonnet**"]], w=[44, 56]),
+  pearl("**Pain + dilated pupil + III palsy = emergency.**")],
+ summary=[
+  row(card("Recognise", [
+        "III, IV, VI palsies: diplopia",
+        "Horner's: ptosis, miosis, anhidrosis",
+        "Adie's: big, slow pupil",
+        "Field defects localise the lesion"]),
+       card("Diagnose", [
+        "Pupils, swinging torch (RAPD)",
+        "Eye movements, fields to confrontation",
+        "Fundoscopy (papilloedema)",
+        "Imaging by urgency"], kind="soft")),
+  row(card("Emergencies", [
+        "Painful III with dilated pupil → **999**",
+        "Painful Horner's with neck pain → same day",
+        "Papilloedema → same day",
+        "Sudden diplopia with neuro signs → stroke pathway"]),
+       card("Know", [
+        "Bitemporal → pituitary",
+        "Homonymous → stroke; DVLA",
+        "Optic neuritis → MS link",
+        "Charles Bonnet: insight preserved"], kind="soft")),
+  pearl("**Pupils and fields point to the place.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Check pupils first.")

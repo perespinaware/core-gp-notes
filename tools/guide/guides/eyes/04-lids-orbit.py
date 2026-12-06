@@ -78,3 +78,57 @@ T = topic("eyelids-lacrimal-orbit", "Eyelids, tear ducts, orbit and dry eye", "B
   "Horner's syndrome causes", "Dacryocystitis", "Dry eye and drug causes", "Lid lumps needing referral"],
  "about 8 minutes. Check vision, eye movements and pupils in any swollen-eye question.",
  "NICE CKS Blepharitis; NICE CKS Chalazion; NICE CKS Stye; NICE CKS Dry eye syndrome; NICE CKS Periorbital cellulitis; College of Optometrists Clinical Management Guidelines; Royal College of Ophthalmologists guidance")
+
+enrich(T,
+ basics=[
+  head("Lids, tears and the orbit"),
+  para("The **eyelids** protect the eye and spread tears. Common problems: **blepharitis** (chronic inflamed lid margins: gritty, crusty lids; treat with **lid hygiene** long term), **stye** (painful infected lash follicle), **chalazion** (painless blocked meibomian gland lump), **entropion/ectropion** (lid turning in or out), **ptosis** (drooping lid: age, Horner's, third nerve palsy, myasthenia) and **dry eye** (lubricants). **Tear duct** blockage causes watery eyes; infection of the lacrimal sac is **dacryocystitis** (tender swelling at the inner corner)."),
+  para("The **orbit** behind the septum contains the eye muscles and optic nerve. **Periorbital (preseptal) cellulitis** affects the lid only; **orbital cellulitis** (behind the septum) causes **proptosis, painful or restricted eye movements and reduced vision** and can spread to the brain: **same-day admission**. **Thyroid eye disease** (Graves') causes lid retraction, proptosis, grittiness and double vision; **smoking** worsens it, and any change in vision or colour needs urgent referral."),
+  table(["Periorbital cellulitis", "Orbital cellulitis"], [
+        ["Lid swelling and redness", "Lid swelling + **proptosis**"],
+        ["Eye movements **normal and painless**", "**Painful, restricted** eye movements"],
+        ["Vision normal", "**Reduced vision**, colour desaturation"],
+        ["Oral antibiotics if well (children under 1 → admit)", "**Same-day admission**, IV antibiotics"]], title="Preseptal vs orbital", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Chalazion**", "Painless meibomian cyst"],
+        ["**Hordeolum (stye)**", "Painful lash follicle infection"],
+        ["**Dacryocystitis**", "Lacrimal sac infection"],
+        ["**Lid retraction**", "Thyroid eye disease"]], title="Key terms", w=[26, 74], k=0),
+  pearl("**Painful eye movements or proptosis with lid swelling = orbital cellulitis: admit.**")],
+ example=[
+  head("The case"),
+  para("Ben, **7**, has a **swollen red left upper lid** after a cold, fever 38.2, and it **hurts to move his eye**; the eye looks pushed forward."),
+  flow(("Recognise", "Orbital signs (painful movements, proptosis) after sinusitis = orbital cellulitis"),
+       ("Diagnose", "Visual acuity, colour vision, eye movements, pupils"),
+       ("Manage", "Same-day admission (IV antibiotics, CT if needed)"),
+       ("Why", "Risk of vision loss, cavernous sinus thrombosis, meningitis"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Lid swelling only, normal movements, well child of 6?", "**Preseptal**: oral co-amoxiclav; review"],
+        ["Gritty crusty lids for years?", "**Blepharitis**: daily lid hygiene"],
+        ["Painless lid lump for 2 months?", "**Chalazion**: warm compresses; usually resolves"],
+        ["Graves' with new blurred vision?", "**Urgent ophthalmology** (optic neuropathy)"],
+        ["Ptosis with small pupil?", "**Horner's**: investigate"]], w=[44, 56]),
+  pearl("**Lids are usually benign; the orbit is not.**")],
+ summary=[
+  row(card("Recognise", [
+        "Blepharitis, stye, chalazion, dry eye",
+        "Dacryocystitis: inner canthus swelling",
+        "Orbital cellulitis: proptosis, painful movements, vision",
+        "Thyroid eye: lid retraction, proptosis"]),
+       card("Diagnose", [
+        "Visual acuity, colour, movements, pupils",
+        "Ptosis: check pupil (Horner's vs III)",
+        "TFTs if thyroid eye disease",
+        "Lid lumps: persistent/atypical → refer (BCC)"], kind="soft")),
+  row(card("Manage", [
+        "Orbital signs → **same-day admission**",
+        "Preseptal under 1 year → admit",
+        "Blepharitis: **lid hygiene** long term",
+        "Thyroid eye: stop smoking; refer"]),
+       card("Prescribe", [
+        "Preseptal: **co-amoxiclav**",
+        "Dry eye: lubricants",
+        "Stye: warm compresses",
+        "Thyroid eye: selenium (mild, specialist)"], kind="soft")),
+  pearl("**Check eye movements and vision in every swollen lid.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Check for orbital signs.")

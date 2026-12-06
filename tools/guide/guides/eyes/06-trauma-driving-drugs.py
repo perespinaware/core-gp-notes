@@ -89,3 +89,57 @@ T = topic("eye-injury-driving-drugs", "Eye injuries, papilloedema, driving and d
   "Papilloedema causes", "Pupil abnormalities", "DVLA vision standards", "Ocular drug toxicity and hydroxychloroquine screening"],
  "about 10 minutes. In injury questions, ask: chemical, penetrating, or high-velocity?",
  "NICE CKS Corneal superficial injury; NICE CKS Chemical eye injury; Royal College of Ophthalmologists Hydroxychloroquine and chloroquine retinopathy: recommendations on monitoring (2020); DVLA Assessing fitness to drive: visual disorders; NICE CKS Idiopathic intracranial hypertension; BNF")
+
+enrich(T,
+ basics=[
+  head("Eye injuries, driving and drugs"),
+  para("**Eye injuries** range from a **corneal abrasion** (painful, watering; fluorescein shows the defect; chloramphenicol ointment) and **superficial foreign body** to sight-threatening **penetrating injuries** (high-velocity fragments from **hammering or grinding metal** need X-ray/CT and same-day referral), **hyphaema** (blood in the anterior chamber) and **chemical injuries** (alkali worse than acid): **irrigate immediately for at least 20–30 minutes** before anything else."),
+  para("**Driving**: Group 1 drivers must read a (post-2001) number plate at **20 metres**, have visual acuity of at least **6/12** with both eyes (glasses allowed) and a horizontal field of at least **120°**. Conditions such as glaucoma affecting both eyes, homonymous hemianopia and diplopia need DVLA notification. **Drugs** can damage the eye: **hydroxychloroquine** (retinopathy; **annual screening after 5 years**, earlier with risk factors), **ethambutol** (optic neuropathy, colour vision), **amiodarone** (corneal deposits, optic neuropathy), **steroids** (cataract, glaucoma), anticholinergics (angle closure)."),
+  table(["Injury", "Action"], [
+        ["**Chemical**", "**Irrigate 20–30 min immediately**, then same-day eye casualty"],
+        ["**High-velocity metal fragment**", "Same-day: X-ray/CT for intraocular FB"],
+        ["**Corneal abrasion**", "Chloramphenicol ointment; review; contact lens wearers same day"],
+        ["**Hyphaema**, blunt trauma with reduced vision", "Same-day"],
+        ["**Orbital fracture** (diplopia on upward gaze, numb cheek)", "Same-day maxillofacial/ophthalmology"]], title="Eye injuries", w=[38, 62], k=0),
+  table(["Term", "Meaning"], [
+        ["**Fluorescein**", "Dye showing corneal epithelial defects"],
+        ["**Bull's eye maculopathy**", "Hydroxychloroquine retinopathy"],
+        ["**Group 1 vision standard**", "Number plate 20 m, 6/12, 120° field"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Chemical in the eye: irrigate first, ask questions later.**")],
+ example=[
+  head("The case"),
+  para("Mr K, **40**, was **grinding metal without goggles** and felt something hit his right eye. Mild discomfort, slightly blurred vision. Small corneal mark."),
+  flow(("Recognise", "High-velocity mechanism = possible penetrating intraocular foreign body"),
+       ("Diagnose", "Visual acuity; fluorescein; don't press on the eye"),
+       ("Manage", "Same-day eye casualty (X-ray/CT orbit; no MRI if metal suspected)"),
+       ("Prevent", "Eye protection advice"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Bleach splashed in the eye?", "**Irrigate 20–30 minutes**, then same day"],
+        ["Hydroxychloroquine for 6 years?", "**Annual retinal screening**"],
+        ["Can she drive with 6/18 in both eyes?", "**No**: below 6/12; inform DVLA"],
+        ["New colour vision loss on TB treatment?", "**Ethambutol**: stop/urgent review"],
+        ["Contact lens wearer with abrasion?", "Same-day (risk of keratitis)"]], w=[44, 56]),
+  pearl("**Mechanism matters: metal on metal needs imaging.**")],
+ summary=[
+  row(card("Recognise", [
+        "Abrasion: pain, watering, fluorescein positive",
+        "Penetrating: high-velocity fragment",
+        "Chemical: alkali worst",
+        "Orbital fracture: diplopia, numb cheek"]),
+       card("Act", [
+        "Chemical: **irrigate 20–30 min**",
+        "Metal-on-metal: **same-day imaging**",
+        "Hyphaema, reduced vision: same day",
+        "Abrasion: chloramphenicol, review"], kind="soft")),
+  row(card("Driving (Group 1)", [
+        "Number plate at **20 m**",
+        "Acuity **6/12** (both eyes, glasses OK)",
+        "Field **120°** horizontal",
+        "Notify DVLA: bilateral glaucoma, field loss, diplopia"]),
+       card("Drugs", [
+        "Hydroxychloroquine: **annual screening after 5 years**",
+        "Ethambutol: optic neuropathy",
+        "Amiodarone, steroids (cataract/glaucoma)",
+        "Anticholinergics: angle closure"], kind="soft")),
+  pearl("**Irrigate, image, screen, advise on driving.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note the mechanism of injury.")

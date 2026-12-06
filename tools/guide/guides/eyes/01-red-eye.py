@@ -84,3 +84,54 @@ T = topic("red-eye", "The red eye", "Conjunctivitis, keratitis, uveitis, sclerit
   "Contact lens keratitis", "Neonatal conjunctivitis", "Steroid drop dangers", "Subconjunctival haemorrhage checks"],
  "about 8 minutes. Check vision, pain, photophobia and pupil first.",
  "NICE CKS Red eye; NICE CKS Conjunctivitis – infective; NICE CKS Uveitis; NICE CKS Scleritis and episcleritis; NICE CKS Glaucoma – acute angle-closure; College of Optometrists Clinical Management Guidelines; Royal College of Ophthalmologists guidance")
+
+enrich(T,
+ basics=[
+  head("Sorting the red eye"),
+  para("Most red eyes are **benign**: **conjunctivitis** (infective or allergic: gritty, discharge, vision normal, no pain), **subconjunctival haemorrhage** (painless red patch; check BP and INR if on warfarin) and **episcleritis** (mild sectoral redness, little pain). A few threaten sight: **keratitis** (corneal infection or inflammation, especially in **contact lens wearers**), **anterior uveitis** (iritis), **scleritis** and **acute angle-closure glaucoma**. These share **red flags**: **pain** (not just grittiness), **reduced vision**, **photophobia**, an abnormal **pupil**, or a **contact lens** wearer."),
+  para("**Fluorescein** staining shows corneal abrasions and ulcers (a **dendritic ulcer** = herpes simplex keratitis). **Never start topical steroids in primary care** (they can worsen herpes keratitis). Infective conjunctivitis usually settles in a week without treatment; **chloramphenicol** if needed; **no school exclusion**."),
+  table(["Condition", "Pain", "Vision", "Clue"], [
+        ["**Conjunctivitis**", "Gritty", "Normal", "Discharge, both eyes"],
+        ["**Episcleritis**", "Mild", "Normal", "Sectoral redness"],
+        ["**Scleritis**", "**Severe boring**, wakes at night", "May fall", "Tender globe; RA/vasculitis"],
+        ["**Anterior uveitis**", "Ache, **photophobia**", "Blurred", "Ciliary flush, small irregular pupil; HLA-B27"],
+        ["**Keratitis**", "Pain, FB sensation", "Reduced", "Contact lenses; fluorescein uptake"],
+        ["**Acute angle closure**", "**Severe**, headache, vomiting", "Reduced, haloes", "**Fixed mid-dilated pupil**, hazy cornea, hard eye"]], title="Red eye differential", w=[22, 22, 16, 40], k=0),
+  pearl("**Pain, poor vision, photophobia, abnormal pupil, contact lenses: same-day ophthalmology.**")],
+ example=[
+  head("The case"),
+  para("Mr A, **35**, with **ankylosing spondylitis**, has a **painful red right eye** for 2 days, **photophobia** and blurred vision. Redness around the cornea; pupil small and irregular."),
+  flow(("Recognise", "Painful red eye with photophobia, ciliary flush, small pupil, HLA-B27 disease = anterior uveitis"),
+       ("Diagnose", "Visual acuity, pupil, fluorescein (exclude keratitis)"),
+       ("Manage", "Same-day ophthalmology"),
+       ("Avoid", "No topical steroids started in primary care"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Contact lens wearer with painful red eye?", "**Keratitis**: same day; stop lenses"],
+        ["Severe eye pain, vomiting, haloes, mid-dilated pupil?", "**Acute angle closure**: emergency"],
+        ["Gritty sticky eyes both sides, vision normal?", "**Conjunctivitis**: self-care; chloramphenicol if needed"],
+        ["Sticky eye in a 5-day-old baby?", "**Neonatal conjunctivitis**: same-day (chlamydia/gonorrhoea)"],
+        ["Painless red patch on warfarin?", "**Subconjunctival haemorrhage**: check INR and BP"]], w=[44, 56]),
+  pearl("**Painless and seeing = usually benign. Painful or not seeing = same day.**")],
+ summary=[
+  row(card("Recognise", [
+        "Benign: conjunctivitis, episcleritis, subconjunctival haemorrhage",
+        "Serious: keratitis, uveitis, scleritis, angle closure",
+        "Red flags: pain, vision, photophobia, pupil, lenses",
+        "Neonatal conjunctivitis"]),
+       card("Diagnose", [
+        "Visual acuity always",
+        "Pupil; fluorescein",
+        "Tender globe → scleritis",
+        "Hard eye, mid-dilated pupil → angle closure"], kind="soft")),
+  row(card("Manage", [
+        "Red flags → **same-day ophthalmology**",
+        "Angle closure → **emergency**",
+        "Conjunctivitis: **no school exclusion**",
+        "Contact lenses: stop, same day if painful"]),
+       card("Prescribe", [
+        "**Chloramphenicol** 0.5% drops/1% ointment",
+        "Allergic: antihistamine/mast cell drops",
+        "**Never start topical steroids** in primary care",
+        "Lubricants for dryness"], kind="soft")),
+  pearl("**Check the vision and the pain.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Check vision, pain and pupil first.")

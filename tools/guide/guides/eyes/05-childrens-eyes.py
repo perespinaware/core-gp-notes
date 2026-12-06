@@ -79,3 +79,58 @@ T = topic("childrens-eyes", "Children's eyes", "Red reflex, squint, amblyopia, s
   "Nasolacrimal duct obstruction", "Neonatal conjunctivitis", "Vision screening schedule", "Eye findings in safeguarding"],
  "about 8 minutes. Note the child's age and whether the eye is white or red.",
  "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards; NICE NG12 Suspected cancer: recognition and referral (retinoblastoma); NICE CKS Squint in children; NICE CKS Amblyopia; NICE CKS Conjunctivitis – infective; UK National Screening Committee child vision screening (4–5 years)")
+
+enrich(T,
+ basics=[
+  head("How children's vision develops"),
+  para("Vision develops in the first years of life as the brain learns to use clear images from both eyes. If one eye is blurred or misaligned (**squint**), the brain ignores it and **amblyopia** ('lazy eye') develops, which is only treatable while the visual system is still developing (best before about **7 years**). That's why screening matters: the **red reflex** at the newborn and **6–8 week** checks (absent or white → **congenital cataract** or **retinoblastoma**), and **vision screening at 4–5 years**."),
+  para("**Squint**: an **intermittent squint is normal until about 3 months**; a **constant squint at any age**, or an intermittent one persisting **after 3 months**, needs referral. Treatment of amblyopia: **glasses**, then **patching** or atropine drops in the good eye. **Sticky eyes** in babies are usually a **blocked tear duct** (watery eye, no redness; resolves by 1 year with massage), but **neonatal conjunctivitis** (red, swollen lids in the first month) may be gonococcal or chlamydial: same-day assessment."),
+  table(["Finding", "Action"], [
+        ["**Absent/white red reflex**", "**Urgent ophthalmology** (retinoblastoma within 2 weeks; same day per local pathway)"],
+        ["**Constant squint**, any age", "Refer"],
+        ["**Intermittent squint after 3 months**", "Refer"],
+        ["**Sticky watery eye, white eye**", "Nasolacrimal duct obstruction: massage, clean; refer if persists at 1 year"],
+        ["**Red sticky eye in first month**", "**Same-day**: neonatal conjunctivitis"]], title="Children's eye actions", w=[36, 64], k=0),
+  table(["Term", "Meaning"], [
+        ["**Amblyopia**", "Reduced vision from abnormal visual development"],
+        ["**Strabismus**", "Squint (eye misalignment)"],
+        ["**Leukocoria**", "White pupil reflex"],
+        ["**Pseudosquint**", "Broad nasal bridge mimicking squint; corneal reflections symmetrical"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**White reflex = retinoblastoma until proven otherwise.**")],
+ example=[
+  head("The case"),
+  para("Mia, **14 months**: her parents notice a **white glow** in her left pupil in flash photos. Red reflex absent on the left."),
+  flow(("Recognise", "Leukocoria = retinoblastoma or congenital cataract"),
+       ("Diagnose", "Red reflex test; family history"),
+       ("Manage", "Urgent ophthalmology referral (retinoblastoma pathway)"),
+       ("Why", "Early treatment saves life and sight; genetic counselling (RB1)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Eye turns in occasionally at 6 weeks?", "**Normal** until 3 months; review"],
+        ["Constant inward squint at 2 years?", "**Refer** (amblyopia risk)"],
+        ["Persistent watery sticky eye, white, 4 months old?", "**Blocked tear duct**: massage; refer if persists at 1 year"],
+        ["Red swollen eyes with pus at 5 days old?", "**Same-day** (gonococcal/chlamydial)"],
+        ["Failed vision screen at 4?", "Orthoptist/optometrist: glasses, patching"]], w=[44, 56]),
+  pearl("**Screen early; treat amblyopia while the brain can still learn.**")],
+ summary=[
+  row(card("Recognise", [
+        "Red reflex absent/white",
+        "Squint: constant, or intermittent after 3 months",
+        "Amblyopia: from squint or refractive error",
+        "Sticky eye: duct vs neonatal conjunctivitis"]),
+       card("Screen", [
+        "Red reflex at birth and **6–8 weeks**",
+        "**Vision screening 4–5 years**",
+        "Family history of retinoblastoma/cataract",
+        "Corneal reflections for squint"], kind="soft")),
+  row(card("Manage", [
+        "White reflex → **urgent ophthalmology**",
+        "Squint → refer",
+        "Neonatal conjunctivitis → **same day**",
+        "Duct obstruction: massage; refer at 1 year"]),
+       card("Treat", [
+        "Glasses",
+        "**Patching** or atropine",
+        "Surgery for some squints",
+        "Chloramphenicol for simple conjunctivitis"], kind="soft")),
+  pearl("**Reflex, alignment, screening.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions. Note the child's age.")

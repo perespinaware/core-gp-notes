@@ -7,5 +7,5 @@ GUIDE = {"full_title": "Core ENT for the GP AKT", "cover_title": ("Core ENT", "E
   "subtitle": "Sore throat and tonsils, ear infections and wax, hearing loss and tinnitus, vertigo, nose and sinuses, head and neck cancer and the mouth, and throat, voice, salivary glands, airway and hearing technology",
   "cover_note": "Based on NICE, NICE CKS, SIGN, ENT UK, BSACI, DVLA and BNF guidance · check current sources before clinical use",
   "art": f'<div style="position:absolute;top:348pt;left:54pt">{_art}</div>',
-  "toc_note": "Every topic follows Recognise, Diagnose, Manage, Prescribe / Refer, then ten AKT questions and a readiness guide."}
+  "toc_note": "Every topic opens with The basics (a plain-English explainer and key terms), then Recognise, Diagnose, Manage, Prescribe / Refer, a worked example, a one-page summary, ten AKT questions and a readiness guide."}
 TOPICS = load_topics(__file__)
