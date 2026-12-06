@@ -97,3 +97,60 @@ T = topic("copd-exacerbations", "COPD exacerbations, rescue packs and oxygen in 
   "Prednisolone dose and duration", "Oxygen targets: 88–92% versus 94–98%", "Clarithromycin interactions", "Rehab timing after discharge"],
  "about 10 minutes. Look at sputum, SpO₂ and coping in the stem before choosing.",
  "NICE NG114 Chronic obstructive pulmonary disease (acute exacerbation): antimicrobial prescribing (2018); NICE NG115 COPD in over 16s (2018, updated 2019); BTS guideline for oxygen use in healthcare and emergency settings (2017); NICE CKS COPD; BNF")
+
+enrich(T,
+ basics=[
+  head("What an exacerbation is"),
+  para("A COPD **exacerbation** is a sustained worsening of breathlessness, cough or sputum beyond normal day-to-day variation, usually triggered by a **viral** respiratory infection, sometimes **bacteria**, pollution or cold weather. Airway inflammation flares, more mucus is produced and more air is trapped, so the already damaged lungs struggle further. Each exacerbation speeds up the long-term decline, and severe ones carry a high risk of death in the following year, so **preventing** them (vaccines, inhaler optimisation, rehab, stopping smoking) is as important as treating them."),
+  para("Some people with severe COPD rely on a **raised carbon dioxide** level and a low oxygen level as their drive to breathe. Giving them **too much oxygen** can make them breathe less and push the CO₂ dangerously high (**hypercapnic respiratory failure**: drowsiness, confusion, flapping tremor, bounding pulse). That's why oxygen in COPD is **targeted to 88–92%**, not 94–98%."),
+  table(["Type 1 respiratory failure", "Type 2 respiratory failure"], [
+        ["Low oxygen (PaO₂ under 8 kPa), **normal or low CO₂**", "Low oxygen **and high CO₂** (PaCO₂ over 6 kPa)"],
+        ["Pneumonia, PE, asthma (early), pulmonary oedema", "**COPD**, severe asthma (tiring), obesity hypoventilation, neuromuscular disease, opioids"],
+        ["Oxygen target 94–98%", "==Oxygen target **88–92%**== (Venturi mask); may need NIV in hospital"]], title="Two kinds of respiratory failure", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Exacerbation**", "Acute sustained worsening needing a change in treatment"],
+        ["**Rescue pack**", "Prednisolone ± antibiotic kept at home with a written plan"],
+        ["**Venturi mask**", "Delivers a fixed oxygen percentage (24% or 28%) for patients at risk of CO₂ retention"],
+        ["**NIV**", "Non-invasive ventilation (hospital) for hypercapnic acidosis"],
+        ["**Oxygen alert card**", "Card for patients with previous hypercapnic failure stating their target saturation"],
+        ["**Hospital at home**", "Acute care delivered at home as an alternative to admission"]], title="Key terms", w=[28, 72], k=0),
+  pearl("In COPD, **more oxygen is not always better**: aim for **88–92%** unless blood gases show otherwise.")],
+ pre={2: [para("Assess severity with observations (respiratory rate, heart rate, **SpO₂**, temperature, conscious level) and how the patient is coping. Antibiotics help mainly when the **sputum becomes purulent** and increases; most exacerbations are viral. Always think of **alternative diagnoses**: pneumonia, pneumothorax, PE, heart failure and lung cancer can all present as 'another exacerbation'.")],
+      3: [para("At home, treatment has three parts: **more bronchodilator**, a **short course of prednisolone** if breathlessness interferes with daily activity, and an **antibiotic only if indicated**. After recovery, every exacerbation is a prompt to **review the long-term plan**: technique, adherence, inhaler step-up, rehab, vaccines and smoking.")]},
+ example=[
+  head("The case"),
+  para("Mrs J, **71**, with COPD (FEV1 40%) on LAMA+LABA, has 3 days of increased breathlessness and **green, thicker sputum**. RR 24, HR 98, SpO₂ **89%** on air (usual 91%), temperature 37.6°C, alert, chest wheezy without focal signs. She lives with her husband and is coping. She had hypercapnic failure in hospital last year."),
+  flow(("Recognise", "Increased breathlessness + purulent, increased sputum = COPD exacerbation; no focal signs (pneumonia less likely)"),
+       ("Diagnose", "SpO₂ close to her usual; alert; coping; no LTOT; consider sputum culture if not responding"),
+       ("Manage", "Home treatment with safety-net; increase SABA via spacer; oxygen alert card target 88–92%; review in 48 hours"),
+       ("Prescribe", "Prednisolone 30 mg for 5 days; amoxicillin (or doxycycline/clarithromycin) for 5 days because sputum is purulent"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Next day she's drowsy and confused with a bounding pulse. Think?", "**Hypercapnic respiratory failure**: 999; controlled oxygen 88–92%"],
+        ["The ambulance gives 15 L/min oxygen. Problem?", "Risk of worsening CO₂ retention: should target **88–92%** (Venturi 24–28%)"],
+        ["After discharge from hospital, what referral?", "**Pulmonary rehabilitation within 4 weeks**"],
+        ["She has used her rescue pack 3 times this winter. Action?", "Review maintenance treatment (consider **triple therapy**), technique, adherence"],
+        ["Her sputum culture grows H. influenzae resistant to amoxicillin. Next?", "Switch based on sensitivities (e.g. doxycycline)"]], w=[44, 56]),
+  pearl("An exacerbation question usually asks **home or hospital**, **steroid dose**, **antibiotic or not**, and **oxygen target**.")],
+ summary=[
+  row(card("Recognise", [
+        "More breathlessness, more sputum, **purulent** sputum",
+        "Mostly viral; bacteria: H. influenzae, pneumococcus, Moraxella",
+        "Exclude pneumonia, pneumothorax, PE, heart failure, cancer",
+        "Hypercapnia: drowsy, confused, flap, bounding pulse"]),
+       card("Diagnose (home or hospital)", [
+        "Admit: severe breathlessness, confusion, cyanosis, **SpO₂ under 90%**, worsening oedema, on LTOT, not coping, significant comorbidity",
+        "Home: mild–moderate, coping, good support",
+        "Sputum culture if purulent and not responding or recurrent"], kind="soft")),
+  row(card("Manage", [
+        "Increase SABA (spacer/nebuliser)",
+        "Oxygen target **88–92%** if risk of hypercapnia; alert card",
+        "Rescue pack with written plan",
+        "After recovery: review inhalers, technique, vaccines, smoking",
+        "**Pulmonary rehab within 4 weeks** of discharge"]),
+       card("Prescribe", [
+        "**Prednisolone 30 mg for 5 days**",
+        "Antibiotic if purulent/increased sputum or severe: **amoxicillin**, **doxycycline** or **clarithromycin** for **5 days**",
+        "Use culture results for resistance",
+        "Frequent rescue packs → step up maintenance"], kind="soft")),
+  pearl("**88–92%** in COPD; **94–98%** for almost everyone else.")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide home or hospital first.")

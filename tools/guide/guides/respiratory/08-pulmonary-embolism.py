@@ -106,3 +106,60 @@ T = topic("pulmonary-embolism", "Pulmonary embolism", "Wells, PERC, D-dimer, DOA
   "Treatment duration for provoked and unprovoked PE", "NICE's rule on cancer screening after unprovoked VTE", "First-line anticoagulants and their loading doses", "When to use LMWH or warfarin instead"],
  "about 10 minutes. Score Wells in the margin for every PE stem.",
  "NICE NG158 Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (2020, updated 2023); NICE CKS Pulmonary embolism; BNF apixaban, rivaroxaban, low molecular weight heparins; ESC 2019 acute PE guideline (PESI)")
+
+enrich(T,
+ basics=[
+  head("What a pulmonary embolism is"),
+  para("A **pulmonary embolism (PE)** is a blood clot, usually from a **deep vein in the leg (DVT)**, that breaks off and lodges in the pulmonary arteries. Blood can't reach part of the lung, so less oxygen enters the blood (breathlessness, low saturation), the affected lung tissue becomes inflamed or infarcts (**pleuritic pain, haemoptysis**), and a large clot strains the **right ventricle** (tachycardia, hypotension, collapse). Together DVT and PE are called **venous thromboembolism (VTE)**."),
+  para("Clots form when there is **slow blood flow**, **vessel damage** or **increased clotting** (Virchow's triad): immobility, surgery, long journeys, cancer, pregnancy, oestrogens and inherited thrombophilia. PE is a **can't-miss diagnosis** because untreated it can kill, but it's also over-investigated; NICE NG158 uses the **Wells score** to decide who needs a scan, who needs a **D-dimer**, and when to start **anticoagulation** while waiting."),
+  table(["PE likely (Wells over 4)", "PE unlikely (Wells 4 or less)"], [
+        ["**Immediate CTPA** (or interim anticoagulation if delayed)", "**D-dimer** first"],
+        ["D-dimer not needed (a negative one doesn't reassure)", "Negative D-dimer → PE excluded; positive → CTPA"]], title="Probability decides the test", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Wells score**", "Clinical probability score for PE (two-level: likely over 4, unlikely 4 or less)"],
+        ["**D-dimer**", "Fibrin breakdown product: sensitive but not specific (raised in infection, cancer, pregnancy, older age, after surgery)"],
+        ["**PERC rule**", "8 criteria that rule out PE without testing when clinical suspicion is already low"],
+        ["**CTPA**", "CT pulmonary angiogram: the main diagnostic scan"],
+        ["**V/Q scan**", "Ventilation–perfusion scan: alternative with less breast radiation (pregnancy, contrast allergy, renal impairment)"],
+        ["**Provoked vs unprovoked**", "With a major transient risk factor (surgery, immobility) vs without: decides treatment length"],
+        ["**DOAC**", "Direct oral anticoagulant (apixaban, rivaroxaban, edoxaban, dabigatran)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**D-dimer is a rule-out test**: useful only when PE is unlikely. A positive D-dimer means 'scan', not 'PE'.")],
+ pre={1: [head("How PE presents in an exam stem"),
+          para("A **34-year-old** woman on the combined pill, back from a long-haul flight, has **sudden pleuritic chest pain**, breathlessness and HR 110; or a **70-year-old** after hip replacement collapses with low BP. Pain may be absent; isolated unexplained breathlessness or tachycardia in someone at risk counts too.")],
+      3: [para("Treatment is **anticoagulation** for at least **3 months**: a DOAC (apixaban or rivaroxaban) for most; **LMWH** in pregnancy; adjust for cancer, renal function and interacting drugs. Then decide whether to **stop or continue** based on whether the PE was **provoked** (stop after 3 months usually) or **unprovoked** (consider long-term, weighing bleeding risk). Outpatient treatment is suitable for low-risk patients (e.g. PESI/Hestia criteria) through ambulatory pathways.")]},
+ example=[
+  head("The case"),
+  para("Ms O, **29**, takes the **combined pill**. Two days after a flight from Lagos she has **pleuritic right chest pain** and breathlessness. HR **108**, RR 22, SpO₂ 95%, no leg signs, chest clear. Nothing else explains it."),
+  flow(("Recognise", "Pleuritic pain, breathlessness, tachycardia, oestrogen and long-haul travel = suspected PE"),
+       ("Diagnose", "Wells: alternative less likely 3 + HR over 100 1.5 = 4.5 → PE likely → immediate CTPA (same-day ambulatory pathway); PERC not applicable"),
+       ("Manage", "If CTPA delayed, start interim apixaban or rivaroxaban; stop the combined pill"),
+       ("Prescribe", "Confirmed PE: DOAC for at least 3 months (provoked); contraception without oestrogen (IUD, implant, POP)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["If her Wells score had been 2?", "**D-dimer** within 4 hours; negative excludes PE"],
+        ["She is 12 weeks pregnant instead. Imaging and treatment?", "V/Q or CTPA per local pathway; **LMWH** (DOACs avoided in pregnancy)"],
+        ["A 70-year-old has an unprovoked PE. Treatment length?", "At least 3 months, then **consider long-term** anticoagulation weighing bleeding risk"],
+        ["Her friend, 45, with mild chest pain: all PERC criteria met, low suspicion. Test?", "No further testing for PE"],
+        ["Should she have thrombophilia testing?", "Not routinely; consider if unprovoked and stopping anticoagulation, with specialist advice"]], w=[44, 56]),
+  pearl("Score **Wells** first, then choose **CTPA** or **D-dimer**; anticoagulate while you wait if the test is delayed.")],
+ summary=[
+  row(card("Recognise", [
+        "Pleuritic pain, sudden breathlessness, haemoptysis, tachycardia, low SpO₂; collapse if massive",
+        "Risks: surgery, immobility, travel, cancer, pregnancy/postpartum, oestrogen, previous VTE",
+        "Look for DVT signs"]),
+       card("Diagnose (NG158)", [
+        "**Wells over 4** → immediate **CTPA** (interim DOAC if delayed)",
+        "**Wells 4 or less** → **D-dimer**; positive → CTPA",
+        "**PERC**: all 8 met + low suspicion → no tests",
+        "V/Q in pregnancy, contrast allergy, renal impairment"], kind="soft")),
+  row(card("Manage", [
+        "Anticoagulate **at least 3 months**",
+        "Provoked → usually stop at 3 months; unprovoked → consider long term",
+        "Ambulatory care if low risk",
+        "Stop oestrogen-containing contraception/HRT"]),
+       card("Prescribe", [
+        "**Apixaban or rivaroxaban** first line (no LMWH lead-in)",
+        "**LMWH in pregnancy**",
+        "Check renal function, weight, interactions",
+        "Massive PE (shock) → 999 (thrombolysis)"], kind="soft")),
+  pearl("**Probability first, then the test; anticoagulate while waiting.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Calculate Wells before choosing a test.")

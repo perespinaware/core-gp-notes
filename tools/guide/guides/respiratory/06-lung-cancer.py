@@ -108,3 +108,63 @@ T = topic("lung-cancer-haemoptysis", "Lung cancer, mesothelioma and haemoptysis"
   "Paraneoplastic features by tumour type", "Features of SVC obstruction", "Mesothelioma: exposure, latency, coroner", "Lung cancer screening eligibility"],
  "about 10 minutes. Note age, smoking status and the number of symptoms first.",
  "NICE NG12 Suspected cancer: recognition and referral (2015, updated); NICE NG122 Lung cancer: diagnosis and management (2019, updated 2024); NHS England Lung Cancer Screening Programme; NICE CKS Haemoptysis; Coroners and Justice Act 2009 / Notification of Deaths Regulations 2019")
+
+enrich(T,
+ basics=[
+  head("What lung cancer is and why early diagnosis matters"),
+  para("Lung cancer is the **UK's biggest cancer killer** (around **35,000 deaths a year**) because most people are diagnosed at a **late stage**, when symptoms such as weight loss or breathlessness appear. Cancers found early, by screening or prompt investigation of symptoms, can often be **cured by surgery or radiotherapy**. So the GP's role is to **lower the threshold** for a chest X-ray or referral in people at risk, and to support the national **lung cancer screening programme**."),
+  para("There are two main groups. **Non-small cell lung cancer (NSCLC, about 85%)** includes **adenocarcinoma** (commonest; also in never-smokers; may have targetable mutations such as EGFR), **squamous cell carcinoma** (central, smokers, hypercalcaemia) and large cell. **Small cell lung cancer (about 15%)** is strongly linked to smoking, grows fast, spreads early and causes hormone syndromes (SIADH, ectopic ACTH). **Mesothelioma** is a separate cancer of the pleura, caused by **asbestos**, appearing **20–50 years** after exposure."),
+  table(["Non-small cell", "Small cell"], [
+        ["About 85%; adenocarcinoma, squamous, large cell", "About 15%; almost all smokers"],
+        ["Often operable if early", "Usually spread at diagnosis: chemo-radiotherapy"],
+        ["Squamous: **hypercalcaemia**, cavitation", "**SIADH**, **ectopic ACTH**, **Lambert–Eaton**"],
+        ["Adenocarcinoma: never-smokers, peripheral, **HPOA**", "Rapid growth, central"]], title="Two main types", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Haemoptysis**", "Coughing blood"],
+        ["**Paraneoplastic syndrome**", "Effects of hormones or antibodies made by the cancer, away from the tumour"],
+        ["**Pancoast tumour**", "Apical tumour invading the brachial plexus and sympathetic chain (shoulder pain, Horner's)"],
+        ["**SVCO**", "Superior vena cava obstruction: facial swelling, distended neck veins, breathlessness"],
+        ["**Thrombocytosis**", "Raised platelets: NG12 clue for lung cancer"],
+        ["**Targeted lung health check / lung screening**", "Risk assessment and low-dose CT for ever-smokers aged 55–74"],
+        ["**DS1500 / SR1**", "Form for fast-tracking benefits when life expectancy may be under 12 months"]], title="Key terms", w=[32, 68], k=0),
+  pearl("**A normal chest X-ray doesn't exclude lung cancer.** If symptoms persist, act again.")],
+ pre={1: [head("How lung cancer presents in an exam stem"),
+          para("A **67-year-old** ex-smoker has a cough for 6 weeks, has lost 5 kg and noticed streaks of blood; or a **58-year-old** has a 'chest infection' that hasn't cleared after two antibiotic courses; or a **70-year-old** has **finger clubbing** and raised platelets. Paraneoplastic clues (high calcium, low sodium, Cushingoid features, proximal weakness) point to the cell type.")],
+      2: [para("NG12 sets age **40** as the threshold. **Haemoptysis alone** in someone 40+ means a **direct suspected cancer referral**; other symptoms lead to an **urgent CXR within 2 weeks** (two symptoms, or just one if the person has **ever smoked**). If the CXR suggests cancer, refer on the suspected cancer pathway; if normal but symptoms persist, **repeat or arrange CT** and document the plan.")]},
+ example=[
+  head("The case"),
+  para("Mrs D, **63**, stopped smoking 10 years ago (30 pack-years). She has had a **cough for 5 weeks** and is **more tired**. No haemoptysis. Examination normal. FBC: **platelets 480**. She worked in a shipyard office as a young woman."),
+  flow(("Recognise", "40+, ever smoked, unexplained cough and fatigue, thrombocytosis = possible lung cancer"),
+       ("Diagnose", "NG12: one symptom is enough if ever smoked, so offer an urgent CXR within 2 weeks"),
+       ("Manage", "If CXR suggests cancer → suspected cancer referral; if normal → safety-net, review, repeat CXR or CT if symptoms persist"),
+       ("Support", "Smoking status, screening eligibility (55–74 ever-smokers), holistic support and benefits if diagnosed"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She then coughs up blood. Action?", "**Suspected cancer referral** (40+ with unexplained haemoptysis) without waiting for the CXR"],
+        ["Her CXR shows a pleural effusion and she had asbestos exposure. Think?", "**Mesothelioma** (or lung cancer): suspected cancer referral; possible industrial injuries compensation"],
+        ["Her sodium is 124 with confusion. Likely cell type?", "**Small cell** (SIADH)"],
+        ["Her face and arms swell with distended neck veins. Action?", "**SVCO**: same-day oncology/acute assessment"],
+        ["Is she eligible for lung screening?", "Yes, if **55–74** and ever smoked: invited via GP records"]], w=[44, 56]),
+  pearl("For lung cancer questions: **40+**, **ever smoked?**, **haemoptysis?** — those three facts decide CXR vs direct referral.")],
+ summary=[
+  row(card("Recognise", [
+        "Cough, haemoptysis, breathlessness, chest pain, weight loss, fatigue, recurrent infection",
+        "Clubbing, nodes, **thrombocytosis**, hoarseness, SVCO, Horner's (Pancoast)",
+        "Squamous: **hypercalcaemia**; small cell: **SIADH, ACTH, Lambert–Eaton**",
+        "Asbestos → **mesothelioma** (20–50 years later)"]),
+       card("Diagnose (NG12)", [
+        "**40+ with haemoptysis → suspected cancer referral**",
+        "40+ with **2 symptoms** (or **1 if ever smoked**) → **urgent CXR** within 2 weeks",
+        "CXR suggests cancer → referral",
+        "**Normal CXR doesn't exclude**: repeat/CT if persisting"], kind="soft")),
+  row(card("Manage", [
+        "Lung screening: **55–74, ever smoked** (low-dose CT)",
+        "Smoking cessation at every stage",
+        "Support through MDT; DS1500/SR1 benefits",
+        "Massive haemoptysis → 999"]),
+       card("Refer / emergencies", [
+        "**SVCO**, hypercalcaemia, MSCC, neutropenic sepsis, SIADH → same day",
+        "Symptom control: breathlessness, cough, pain",
+        "Mesothelioma: compensation advice",
+        "Never-smokers can get adenocarcinoma"], kind="soft")),
+  pearl("**Lower the threshold in smokers; never trust one normal X-ray.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check age, smoking and haemoptysis first.")

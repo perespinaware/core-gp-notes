@@ -103,3 +103,61 @@ T = topic("bronchiectasis-cystic-fibrosis", "Bronchiectasis and cystic fibrosis"
   "When long-term macrolides are used", "CF inheritance, carrier frequency and risks", "Newborn screening and the sweat test cut-off", "Why CF patients are kept apart"],
  "about 10 minutes. In CF genetics questions, draw the Punnett square.",
  "BTS Guideline for bronchiectasis in adults (2019); NICE NG117 Bronchiectasis (non-cystic fibrosis), acute exacerbation: antimicrobial prescribing (2018); NICE NG78 Cystic fibrosis: diagnosis and management (2017); NICE technology appraisal guidance on elexacaftor–tezacaftor–ivacaftor (2024); UK NSC newborn bloodspot screening; BNF; MHRA fluoroquinolone safety (2019, 2024)")
+
+enrich(T,
+ basics=[
+  head("What bronchiectasis and cystic fibrosis are"),
+  para("**Bronchiectasis** is **permanent widening** of the airways after their walls have been damaged, usually by a severe infection or by a condition that stops mucus being cleared. The widened airways collect mucus, which becomes infected, which causes more inflammation and more damage: a **vicious cycle**. The result is a **daily productive cough**, frequent chest infections and sometimes haemoptysis. Treatment aims to break the cycle: **clear the mucus** (airway clearance physiotherapy), **treat infections promptly** (longer courses, 14 days) and treat the underlying cause."),
+  para("**Cystic fibrosis (CF)** is an **inherited** (autosomal recessive) condition caused by faulty **CFTR** chloride channels. Secretions in the lungs, pancreas, gut and reproductive tract become thick and sticky: bronchiectasis and recurrent infection, **pancreatic insufficiency** (fatty stools, poor growth), CF-related diabetes and **male infertility**. Most cases are now found by **newborn screening**, and **CFTR modulator** drugs (such as elexacaftor/tezacaftor/ivacaftor) have transformed survival."),
+  table(["Bronchiectasis", "COPD"], [
+        ["Daily **purulent** sputum, often large volumes", "Morning white/grey sputum"],
+        ["Any age; post-infective, CF, PCD, immune deficiency, ABPA, RA, IBD", "Over 35, smoking"],
+        ["**HRCT** diagnoses", "Spirometry diagnoses"],
+        ["**14-day** antibiotics for exacerbations", "5-day antibiotics"]], title="Bronchiectasis vs COPD", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Airway clearance**", "Breathing techniques and devices taught by physiotherapists to clear mucus"],
+        ["**CFTR**", "Cystic fibrosis transmembrane conductance regulator: the faulty chloride channel"],
+        ["**Sweat test**", "Chloride 60 mmol/L or more confirms CF"],
+        ["**Primary ciliary dyskinesia**", "Inherited faulty cilia: bronchiectasis, sinusitis, subfertility, ± dextrocardia (Kartagener's)"],
+        ["**ABPA**", "Allergic bronchopulmonary aspergillosis: allergy to Aspergillus in asthma/CF"],
+        ["**Pseudomonas**", "Organism that colonises damaged airways; eradication attempted when first grown"]], title="Key terms", w=[30, 70], k=0),
+  pearl("A **daily productive cough for years** with frequent 'chest infections' is bronchiectasis until HRCT says otherwise.")],
+ pre={1: [head("How it presents in an exam stem"),
+          para("A **45-year-old** non-smoker who had **whooping cough** as a child has coughed up **a cupful of green sputum daily** for years, with 4 antibiotic courses a year and coarse crackles. A **child** has recurrent chest infections, **fatty stools** and poor weight gain (CF), or a boy has sinusitis, recurrent ear infections and **dextrocardia** (PCD).")],
+      3: [para("Exacerbations of bronchiectasis are treated for **14 days**, guided by **previous sputum cultures**; send a sputum sample **before** starting. Long-term care: airway clearance, vaccines, pulmonary rehab, treat the cause (immunoglobulin replacement, ABPA treatment), and specialist review for frequent exacerbations (long-term macrolide or inhaled antibiotics). CF is managed by **specialist CF centres**; primary care supports, prescribes in shared care and watches for complications (diabetes, liver disease, bone, fertility, mental health).")]},
+ example=[
+  head("The case"),
+  para("Mrs F, **52**, never smoked, had severe pneumonia as a child. She coughs up **large amounts of purulent sputum daily**, has had **4 chest infections this year**, and occasionally coughs up blood streaks. Coarse crackles at both bases. Spirometry shows mild obstruction."),
+  flow(("Recognise", "Daily purulent sputum, frequent infections, post-infective history, coarse crackles = bronchiectasis"),
+       ("Diagnose", "Refer for HRCT; sputum culture including mycobacteria; FBC, immunoglobulins, total IgE and Aspergillus IgE; consider CF/PCD tests if young"),
+       ("Manage", "Airway clearance physiotherapy, vaccines, rehab; self-management plan; specialist review (4 exacerbations a year)"),
+       ("Prescribe", "Exacerbation: send sputum, then 14 days of antibiotic chosen by previous cultures (amoxicillin first if none)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Her sputum grows Pseudomonas for the first time. Action?", "Specialist advice for **eradication** therapy (ciprofloxacin ± inhaled antibiotics)"],
+        ["She coughs up 300 mL of blood. Action?", "**Massive haemoptysis**: 999"],
+        ["A couple are both CF carriers. Chance each child is affected?", "**1 in 4**"],
+        ["Their unaffected child's chance of being a carrier?", "**2 in 3**"],
+        ["A man with CF asks about fertility. Key point?", "Most men with CF are infertile (absent vas deferens) but can father children with **assisted reproduction**"]], w=[44, 56]),
+  pearl("Bronchiectasis exacerbation = **send sputum, then 14 days** of the right antibiotic.")],
+ summary=[
+  row(card("Recognise", [
+        "Bronchiectasis: **daily purulent sputum**, recurrent infections, haemoptysis, coarse crackles",
+        "Causes: post-infective, **CF**, **PCD**, immunodeficiency, **ABPA**, RA, IBD, A1AT",
+        "CF: newborn screen, meconium ileus, failure to thrive, **steatorrhoea**, polyps, male infertility"]),
+       card("Diagnose", [
+        "**HRCT** confirms bronchiectasis",
+        "Sputum (incl. mycobacteria), immunoglobulins, IgE/Aspergillus IgE",
+        "CF: **IRT** on bloodspot, **sweat chloride 60+**, genetics",
+        "Autosomal recessive: carriers **1 in 25**; affected **1 in 4**"], kind="soft")),
+  row(card("Manage", [
+        "**Airway clearance**, vaccines, rehab, self-management",
+        "Specialist if frequent exacerbations (long-term macrolide)",
+        "CF: specialist centre; CFTR modulators",
+        "Massive haemoptysis → 999"]),
+       card("Prescribe", [
+        "Exacerbation: **sputum first**, **14 days** antibiotic guided by cultures",
+        "First Pseudomonas: **eradication** (specialist)",
+        "Carrier testing for relatives",
+        "Watch for CF diabetes, liver, bone, fertility"], kind="soft")),
+  pearl("**Break the vicious cycle: clear mucus, treat infection for 14 days, find the cause.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for daily purulent sputum.")

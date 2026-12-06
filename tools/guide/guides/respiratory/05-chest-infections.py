@@ -46,8 +46,8 @@ T = topic("chest-infections-pneumonia", "Acute cough, chest infections and commu
         "Fever should settle in **1 week**; cough and fatigue may last **4–6 weeks**",
         "Review recovery and consider follow-up CXR at 6 weeks if risk factors"]),
        card("Prevention", [
-        "**Pneumococcal** vaccine (PPV23 at 65; PCV for at-risk groups)",
-        "Annual **influenza** vaccine; **RSV** for 75–79 year olds and pregnant women",
+        "**Pneumococcal** vaccine (**PCV20** at 65 and for at-risk groups since January 2026)",
+        "Annual **influenza** vaccine; **RSV** for everyone 75 and over (and some 65–74 risk groups) and pregnant women",
         "Smoking cessation"], kind="soft"))),
   step(4,
    table(["Antibiotic (adults)", "Use", "Dose / duration"], [
@@ -105,3 +105,60 @@ T = topic("chest-infections-pneumonia", "Acute cough, chest infections and commu
   "Alternatives in penicillin allergy and pregnancy", "Clues for Legionella, Mycoplasma, psittacosis and Staph aureus", "When to repeat a CXR", "Expected recovery after pneumonia"],
  "about 10 minutes. Calculate CRB-65 for any pneumonia stem before reading the options.",
  "NICE NG120 Cough (acute): antimicrobial prescribing (2019); NICE NG138 Pneumonia (community-acquired): antimicrobial prescribing (2019); NICE CG191 Pneumonia in adults (2014, updated 2022); NICE CKS Chest infections – adult; BTS guidelines for CAP in adults (2009, annotated 2015); UKHSA notifiable diseases")
+
+enrich(T,
+ basics=[
+  head("Upper, lower, and when it's pneumonia"),
+  para("A **lower respiratory tract infection (LRTI)** affects the airways below the larynx. Most are **acute bronchitis**: inflammation of the larger airways, almost always **viral**, causing a cough that lasts **up to 3–4 weeks** whether or not antibiotics are given. **Pneumonia** is infection of the **alveoli** (air sacs), which fill with fluid and inflammatory cells (**consolidation**). That causes fever, breathlessness, a raised respiratory rate, **focal chest signs** and often a lower oxygen level, and it can kill, especially older people."),
+  para("The GP's skill is separating the two: most cough needs **no antibiotic** (stewardship), while pneumonia needs prompt **amoxicillin** and a decision about **where** to treat, using **CRB-65** (Confusion, Respiratory rate 30+, low Blood pressure, age 65+). In older people, pneumonia can present only with **confusion or falls**."),
+  table(["Acute bronchitis", "Community-acquired pneumonia"], [
+        ["Cough ± sputum, mild fever, wheeze", "Cough, **fever**, **pleuritic pain**, **breathlessness**"],
+        ["**No focal signs**, normal observations", "**Focal crackles/bronchial breathing/dullness**, raised RR, low SpO₂"],
+        ["Viral; lasts 3–4 weeks", "Usually bacterial (pneumococcus); can be viral"],
+        ["**No antibiotic** for most", "**Amoxicillin 5 days**; CRB-65 for place of care"]], title="The core distinction", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**CRB-65**", "Primary care pneumonia severity score (0–4)"],
+        ["**Consolidation**", "Alveoli filled with fluid/pus: dull to percussion, bronchial breathing, crackles"],
+        ["**Atypical pneumonia**", "Caused by organisms like Mycoplasma, Legionella, Chlamydia: often extrapulmonary clues; don't respond to amoxicillin alone"],
+        ["**Point-of-care CRP**", "Finger-prick test guiding antibiotics in LRTI without pneumonia"],
+        ["**Back-up (delayed) prescription**", "Collect if symptoms worsen or don't improve"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Cough without focal signs in a well patient = no antibiotic.** Explain it lasts **3–4 weeks**.")],
+ pre={1: [head("How chest infections present in an exam stem"),
+          para("Bronchitis stem: a **35-year-old** with a 10-day cough, green sputum, normal observations and a clear chest asks for antibiotics. Pneumonia stem: a **72-year-old** with 3 days of fever, breathlessness, **RR 26**, crackles at the right base, new **confusion**. Atypical stem: a young adult with headache, dry cough and **target lesions** (Mycoplasma), or a hotel guest with **diarrhoea and low sodium** (Legionella).")],
+      3: [para("Antibiotic decisions in LRTI rest on **severity** and **risk**: no antibiotic for most acute bronchitis; immediate antibiotic if systemically very unwell, signs of pneumonia, or high risk of complications (significant comorbidity, frailty, older age with risk factors); a **back-up** prescription in between. Pneumonia: **amoxicillin 5 days** for low severity, extended only if not improving.")]},
+ example=[
+  head("The case"),
+  para("Mr G, **78**, lives alone. For 2 days he's had a cough, fever and right-sided chest pain on breathing in. His daughter says he's **'muddled'** today. RR **32**, BP 118/72, HR 104, SpO₂ 91%, temperature 38.3°C, crackles and bronchial breathing at the right base."),
+  flow(("Recognise", "Fever, pleuritic pain, focal signs, raised RR = community-acquired pneumonia; new confusion"),
+       ("Diagnose", "CRB-65: Confusion 1 + RR 30+ 1 + age 65+ 1 = 3 (BP normal); also SpO₂ under 92% and sepsis features"),
+       ("Manage", "High risk: urgent admission (999 if deteriorating); if delay could be life-threatening, give a first antibiotic dose before transfer"),
+       ("Prescribe", "Hospital: antibiotics by severity; on recovery follow-up and CXR at about 6 weeks (age over 50, smoker risk)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["If he'd been alert with RR 22 and SpO₂ 95%?", "CRB-65 = 1 (age): consider home treatment with **amoxicillin 500 mg TDS for 5 days**, safety-net"],
+        ["His neighbour, 40, has a 2-week cough, clear chest, normal observations. Antibiotic?", "No: explain cough lasts **3–4 weeks**; self-care; safety-net"],
+        ["Point-of-care CRP in a borderline patient is 60. Action?", "Consider a **back-up** antibiotic prescription"],
+        ["A 25-year-old with dry cough, headache and target lesions?", "**Mycoplasma**: macrolide or doxycycline"],
+        ["Six weeks later Mr G still coughs. Why a CXR?", "Check resolution and exclude **underlying lung cancer**"]], w=[44, 56]),
+  pearl("Score **CRB-65** in every pneumonia stem: **0** home, **1–2** consider hospital, **3–4** urgent admission.")],
+ summary=[
+  row(card("Recognise", [
+        "Bronchitis: cough up to **3–4 weeks**, no focal signs, well",
+        "Pneumonia: fever, pleuritic pain, breathlessness, **focal signs**; older people: confusion/falls",
+        "Atypicals: Mycoplasma (young, target lesions), **Legionella** (hotel, low Na, diarrhoea; notifiable), Staph after flu, psittacosis (birds), Q fever (farms)"]),
+       card("Diagnose", [
+        "**CRB-65**: 0 home; 1–2 consider hospital; **3–4 urgent admission**",
+        "Sepsis red flags: RR 25+, HR 130+, SBP 90 or less, new confusion, SpO₂ under 92%",
+        "POC CRP: under 20 none; 20–100 back-up; over 100 antibiotic",
+        "CXR not routine; **repeat at 6 weeks** if persisting or cancer risk"], kind="soft")),
+  row(card("Manage", [
+        "Acute cough, well: **no antibiotic**, self-care, safety-net",
+        "Very unwell/high risk: immediate or back-up antibiotic",
+        "CAP low severity: home with amoxicillin",
+        "Review if not better after 3 days of antibiotic"]),
+       card("Prescribe", [
+        "CAP: **amoxicillin 500 mg TDS 5 days** (allergy: doxycycline or clarithromycin)",
+        "Atypical suspected: add/choose **clarithromycin** or doxycycline",
+        "Life-threatening delay: antibiotic before transfer",
+        "Prevention: flu, **PCV20**, RSV (75+), stop smoking"], kind="soft")),
+  pearl("**Focal signs and CRB-65 decide: antibiotic or not, home or hospital.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Look for focal signs and score CRB-65.")

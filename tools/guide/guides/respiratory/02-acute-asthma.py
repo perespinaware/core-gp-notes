@@ -97,3 +97,58 @@ T = topic("acute-asthma", "Acute asthma attacks in adults and children", "Severi
   "Salbutamol via spacer: dose and repeats", "Prednisolone doses for adults and each child age band", "Oxygen target in asthma", "Risk factors for fatal asthma", "Follow-up timing after an attack"],
  "about 10 minutes. Grade severity from the numbers before reading the options.",
  "BTS/SIGN 158 British guideline on the management of asthma (2019), acute asthma sections; BTS/NICE/SIGN NG245 (2024); NICE CKS Asthma; BNF and BNF for Children; RCP National Review of Asthma Deaths (2014)")
+
+enrich(T,
+ basics=[
+  head("What happens in an asthma attack"),
+  para("In an attack the airways narrow from three things at once: **muscle spasm**, **swelling** of the lining and **mucus plugging**. Air gets trapped, the person breathes faster and harder, and oxygen falls. Early on, fast breathing blows off carbon dioxide so the **CO₂ is low**. As the person **tires**, breathing becomes less effective and the CO₂ rises back to **normal**, then above normal. That's why a **'normal' CO₂ in a severe attack is a danger sign**, and why a **silent chest** (too little air moving to wheeze) is life-threatening."),
+  para("Treatment mirrors the mechanism: **bronchodilators** (salbutamol, ipratropium) relax the muscle within minutes; **oral steroids** reduce the inflammation over hours to days and prevent relapse; **oxygen** corrects low saturation. Most attacks are triggered by **viral infections**, allergens or stopping preventers, so antibiotics are rarely needed."),
+  table(["Moderate", "Acute severe", "Life-threatening"], [
+        ["PEF over 50–75%", "PEF **33–50%**", "PEF **under 33%**"],
+        ["Speaks normally", "**Can't complete sentences**", "Silent chest, exhaustion, confusion"],
+        ["Normal observations", "RR **25+**, HR **110+** (adults)", "SpO₂ **under 92%**, **normal or high CO₂**, cyanosis, hypotension, arrhythmia"]], title="Severity at a glance (adults)", w=[30, 34, 36], k=0),
+  table(["Term", "Meaning"], [
+        ["**PEF % best or predicted**", "Peak flow compared with the patient's best (or predicted for age, sex, height)"],
+        ["**Spacer**", "Chamber attached to an inhaler; as effective as a nebuliser in most attacks"],
+        ["**Silent chest**", "Little or no wheeze because airflow is so poor: life-threatening"],
+        ["**NRAD**", "National Review of Asthma Deaths (2014)"]], title="Key terms", w=[30, 70], k=0),
+  pearl("The two most dangerous words in an asthma stem: **'normal CO₂'** and **'silent chest'**.")],
+ pre={1: [para("Grade severity using **objective measures**, not how calm the patient looks: peak flow as a percentage of best, SpO₂, heart and respiratory rate, and ability to speak. Any single feature from a higher band puts the patient in that band.")],
+      3: [para("Decide **where** (home, admit, 999) as well as **what**. Admission is more likely with **acute severe** features persisting after the first bronchodilator, any **life-threatening** feature, a previous **near-fatal** attack, **pregnancy**, presenting in the **evening**, or **social** concerns such as living alone.")]},
+ example=[
+  head("The case"),
+  para("Mr P, **31**, has asthma and uses salbutamol only (he stopped his preventer). He has been wheezy for 2 days with a cold. Now: PEF **190 L/min** (best 480, so **40%**), RR **28**, HR **116**, SpO₂ **94%**, speaking in short phrases."),
+  flow(("Recognise", "PEF 33–50%, RR 25+, HR 110+, can't finish sentences = acute severe asthma"),
+       ("Diagnose", "No life-threatening features (SpO₂ over 92%, PEF over 33%, alert); check history of ITU admissions, recent steroids"),
+       ("Manage", "Salbutamol via spacer up to 10 puffs, repeat every 10–20 minutes; oxygen if SpO₂ under 94%; reassess; admit if no good response"),
+       ("Prescribe / follow-up", "Prednisolone 40–50 mg for at least 5 days; restart preventer as MART; action plan; review within 2 working days"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["After 10 puffs his PEF is 200 (42%). It's 8 pm and he lives alone. Action?", "**Admit**: persisting acute severe features, evening, alone"],
+        ["In hospital his PaCO₂ is 5.4 kPa. Meaning?", "**Life-threatening**: normal CO₂ = tiring"],
+        ["Should he get antibiotics for the cold?", "No: no evidence of bacterial infection"],
+        ["What long-term change prevents the next attack?", "Stop SABA-only use: **ICS/formoterol MART**, technique check, PAAP"],
+        ["His 4-year-old daughter needs prednisolone in an attack. Dose?", "**20 mg daily for 3 days**"]], w=[44, 56]),
+  pearl("Every acute asthma question is **grade → place → doses → follow-up within 2 working days**.")],
+ summary=[
+  row(card("Recognise", [
+        "Moderate: PEF **50–75%**",
+        "Acute severe: PEF **33–50%**, RR **25+**, HR **110+**, can't finish sentences",
+        "Life-threatening: PEF **under 33%**, SpO₂ **under 92%**, **normal CO₂**, silent chest, exhaustion, confusion, hypotension",
+        "Children over 5: HR **over 125**, RR **over 30**; 2–5: HR **over 140**, RR **over 40**"]),
+       card("Diagnose", [
+        "Measure PEF, SpO₂, HR, RR, speech",
+        "Fatal-asthma risks: previous ITU/ventilation, 3+ medicines, heavy SABA, repeated A&E, psychosocial problems",
+        "Raised CO₂ = near-fatal"], kind="soft")),
+  row(card("Manage", [
+        "Life-threatening → **999**, oxygen, nebulised salbutamol + ipratropium, steroids",
+        "Acute severe not responding → **admit**",
+        "Oxygen target **94–98%**",
+        "Children not responding to **10 puffs** → admit",
+        "Review within **2 working days**"]),
+       card("Prescribe", [
+        "Salbutamol spacer **1 puff every 30–60 s up to 10**; nebuliser 5 mg (2.5 mg under 5)",
+        "Prednisolone adults **40–50 mg at least 5 days**",
+        "Children **3 days**: 10 mg under 2, **20 mg 2–5**, 30–40 mg over 5",
+        "No routine antibiotics; don't stop ICS"], kind="soft")),
+  pearl("**Normal CO₂ in a severe attack means the patient is tiring.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Grade severity from the numbers first.")

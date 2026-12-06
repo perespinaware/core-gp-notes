@@ -115,3 +115,63 @@ T = topic("ild-occupational-lung", "Interstitial, occupational lung disease and 
   "Six exposure–disease pairs", "Features of sarcoidosis and the triad of Löfgren's", "When sarcoidosis needs steroids", "The antifibrotic drugs and who prescribes them"],
  "about 10 minutes. Underline the job, hobby or drug in each stem.",
  "NICE CG163 Idiopathic pulmonary fibrosis in adults: diagnosis and management (2013, updated 2017); NICE TA504 Pirfenidone; NICE TA864 Nintedanib; BOHRF Occupational asthma guideline; NICE CKS Sarcoidosis; BTS Clinical statement on pulmonary sarcoidosis (2020); HSE occupational lung disease guidance")
+
+enrich(T,
+ basics=[
+  head("Airways vs lung tissue: obstructive vs restrictive"),
+  para("Asthma and COPD affect the **airways** (tubes), so air can't get **out** quickly: an **obstructive** pattern (low FEV1/FVC ratio). **Interstitial lung disease (ILD)** affects the **lung tissue itself**: the thin walls between air sacs become inflamed and scarred (**fibrosis**), so the lungs become **stiff and small**. Air can still flow out quickly, but the lungs can't expand fully (a **restrictive** pattern: low FVC with a **normal or high** ratio), and oxygen crosses the thickened walls poorly (reduced **gas transfer, TLCO**), so people desaturate on exertion."),
+  para("Causes include **idiopathic pulmonary fibrosis (IPF)**, **connective tissue diseases** (rheumatoid arthritis, systemic sclerosis), **drugs** (amiodarone, methotrexate, nitrofurantoin), inhaled **organic antigens** (hypersensitivity pneumonitis: farmers, bird keepers), inhaled **mineral dusts** (asbestos, silica, coal) and **sarcoidosis**. The GP's role is to **suspect it** (crackles, clubbing, progressive breathlessness), take a full **occupational and drug history**, and refer early: antifibrotic drugs slow IPF only if started in time."),
+  table(["Obstructive (asthma, COPD)", "Restrictive (ILD, chest wall, obesity, neuromuscular)"], [
+        ["FEV1/FVC **under 0.7**", "FEV1/FVC **normal or high**"],
+        ["FVC normal or mildly reduced", "**FVC reduced**"],
+        ["TLCO normal (asthma) or reduced (emphysema)", "TLCO **reduced** in ILD"],
+        ["Wheeze", "**Fine 'velcro' crackles** (ILD)"]], title="Spirometry patterns", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**ILD**", "Interstitial lung disease: inflammation/scarring of lung tissue"],
+        ["**IPF**", "Idiopathic pulmonary fibrosis: commonest ILD; older ex-smoker men; poor prognosis"],
+        ["**TLCO / DLCO**", "Gas transfer: how well oxygen crosses into blood"],
+        ["**HRCT**", "High-resolution CT: shows the pattern of fibrosis"],
+        ["**Hypersensitivity pneumonitis**", "Immune reaction to inhaled organic antigens (mould, birds)"],
+        ["**Pneumoconiosis**", "Lung disease from mineral dust (asbestos, silica, coal)"],
+        ["**Antifibrotics**", "Pirfenidone, nintedanib: slow decline in IPF (specialist)"],
+        ["**Industrial Injuries Disablement Benefit**", "Compensation for prescribed occupational diseases (asbestosis, mesothelioma, silicosis, occupational asthma)"]], title="Key terms", w=[32, 68], k=0),
+  pearl("**Fine bibasal crackles + clubbing + progressive breathlessness** in an older adult = ILD until proven otherwise: CXR, spirometry and refer.")],
+ pre={1: [head("How ILD presents in an exam stem"),
+          para("A **72-year-old** retired electrician has **18 months of breathlessness** and a **dry cough**; there are **fine end-inspiratory crackles at both bases** and **clubbing**. Or a patient on **amiodarone** or **nitrofurantoin** becomes breathless; or a **farmer** gets fever and breathlessness hours after handling mouldy hay. **Sarcoidosis** is a young adult with **bilateral hilar lymphadenopathy**, erythema nodosum or uveitis.")],
+      3: [para("Management depends on the cause: **remove the exposure** (antigen, dust, culprit drug), refer to an **ILD MDT**, consider **antifibrotics** for IPF, treat connective tissue disease, offer **pulmonary rehab**, **oxygen** if hypoxic, vaccines, and early **advance care planning** in progressive fibrosis. Occupational diseases have **legal** implications: advise about employer reporting (RIDDOR) and **compensation**.")]},
+ example=[
+  head("The case"),
+  para("Mr B, **74**, a retired plumber, has **progressive breathlessness over a year** and a dry cough. He takes **amiodarone** for AF. Examination: **fine bibasal crackles** and **clubbing**. SpO₂ 95% at rest, **88% on walking**. Spirometry: FEV1/FVC **0.85**, FVC **65%** predicted."),
+  flow(("Recognise", "Progressive breathlessness, dry cough, velcro crackles, clubbing, exertional desaturation = interstitial lung disease"),
+       ("Diagnose", "Restrictive spirometry; CXR; refer for HRCT and TLCO; autoimmune screen; occupational (asbestos) and drug (amiodarone) history"),
+       ("Manage", "Urgent ILD referral; discuss amiodarone with cardiology (possible drug-induced fibrosis); vaccines; rehab; oxygen assessment"),
+       ("Support", "Asbestos exposure: plaques, asbestosis or mesothelioma possible; advise about compensation; advance care planning if IPF"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["A dairy farmer gets fever and breathlessness 6 hours after handling hay. Diagnosis?", "**Farmer's lung** (hypersensitivity pneumonitis): avoid exposure"],
+        ["A baker has wheeze that improves on holiday. Next?", "**Occupational asthma**: serial PEF at work and away; refer to a specialist; tell the employer only with consent"],
+        ["A 28-year-old has bilateral hilar lymphadenopathy, erythema nodosum and ankle swelling. Think?", "**Sarcoidosis** (Löfgren's syndrome): often resolves; calcium, ACE level, eye check"],
+        ["Spirometry with FEV1/FVC 0.55. Pattern?", "**Obstructive** (not ILD)"],
+        ["Which antibiotic used long term can cause lung fibrosis?", "**Nitrofurantoin**"]], w=[44, 56]),
+  pearl("Ask every breathless patient: **what did you do for work, what do you breathe at home, and what tablets do you take?**")],
+ summary=[
+  row(card("Recognise", [
+        "**Fine bibasal crackles**, clubbing, dry cough, progressive breathlessness, exertional desaturation",
+        "Causes: IPF, CTD (RA, scleroderma), **drugs** (amiodarone, methotrexate, nitrofurantoin), HP, pneumoconiosis, sarcoid",
+        "Exposure pairs: hay → farmer's lung; birds → bird fancier's; silica → silicosis (TB risk); asbestos → asbestosis/mesothelioma"]),
+       card("Diagnose", [
+        "**Restrictive** spirometry: low FVC, normal/high ratio; low TLCO",
+        "CXR then **HRCT** (UIP pattern in IPF)",
+        "Autoimmune screen; occupational and drug history",
+        "Occupational asthma: **serial PEF** at and away from work"], kind="soft")),
+  row(card("Manage", [
+        "Remove exposure / stop culprit drug",
+        "Refer to **ILD MDT**; antifibrotics for IPF",
+        "Rehab, oxygen, vaccines, advance care planning",
+        "Sarcoid: often self-limiting; check calcium and eyes"]),
+       card("Refer / legal", [
+        "Suspected ILD → respiratory referral",
+        "Occupational disease → specialist, **RIDDOR** (employer), **compensation**",
+        "Mesothelioma → suspected cancer pathway",
+        "Silicosis → screen for TB"], kind="soft")),
+  pearl("**Obstructive = airways; restrictive = stiff lungs. Ask about work, home and drugs.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Match the exposure to the disease.")

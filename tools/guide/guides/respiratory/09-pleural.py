@@ -111,3 +111,62 @@ T = topic("pneumothorax-pleural-effusion", "Pneumothorax and pleural effusion", 
   "Five causes of transudate and five of exudate", "Light's criteria", "What pleural pH under 7.2 means", "What to do with a unilateral effusion in primary care"],
  "about 10 minutes. Decide stable or unstable, and primary or secondary, before reading the options.",
  "BTS Guideline for pleural disease (2023); NICE CKS Pneumothorax; NICE CKS Pleural effusion; BTS Clinical statement on air travel (2022) and UK CAA guidance; NICE NG12 Suspected cancer")
+
+enrich(T,
+ basics=[
+  head("The pleura and what can go wrong"),
+  para("The lungs are wrapped in two thin layers, the **pleura**, with a tiny amount of fluid between them so the lungs glide as you breathe. Two problems affect this space. In a **pneumothorax**, **air** gets in (usually from a burst bleb on the lung surface), so the lung collapses away from the chest wall: sudden pain and breathlessness, **hyper-resonant** percussion. In a **pleural effusion**, **fluid** collects, either because pressure pushes it out of blood vessels (**transudate**: heart failure, low albumin) or because inflammation or cancer makes vessels leaky (**exudate**): **stony dull** percussion."),
+  para("A **tension pneumothorax** is an emergency: air enters with each breath but can't escape, pressure builds, the mediastinum is pushed across, blood can't return to the heart, and the patient becomes hypotensive and hypoxic. It needs **immediate decompression**, not an X-ray."),
+  table(["Pneumothorax", "Pleural effusion"], [
+        ["Air in the pleural space", "Fluid in the pleural space"],
+        ["Sudden onset, pleuritic pain", "Gradual breathlessness (unless infective)"],
+        ["**Hyper-resonant**, reduced breath sounds", "**Stony dull**, reduced breath sounds, reduced vocal resonance"],
+        ["Young tall smokers, or COPD", "Heart failure, cancer, pneumonia, TB"]], title="Air vs fluid", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Primary / secondary pneumothorax**", "Without / with underlying lung disease (or over 50 with smoking history)"],
+        ["**Tension pneumothorax**", "Valve-like air leak causing mediastinal shift and shock"],
+        ["**Transudate / exudate**", "Low-protein fluid from pressure changes / high-protein fluid from inflammation or cancer"],
+        ["**Light's criteria**", "Protein and LDH ratios that classify an exudate"],
+        ["**Empyema**", "Pus in the pleural space (infected effusion)"],
+        ["**Pleural aspiration / chest drain**", "Removing fluid or air with a needle or tube (hospital)"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Hyper-resonant = air; stony dull = fluid.** Tension pneumothorax is treated before the X-ray.")],
+ pre={1: [head("How pleural disease presents in an exam stem"),
+          para("A **22-year-old** tall smoker has **sudden left chest pain** and mild breathlessness after coughing: primary pneumothorax. A **68-year-old** ex-shipyard worker has **6 weeks of breathlessness**, weight loss and a dull right base: malignant effusion or **mesothelioma**. A breathless woman with orthopnoea and **bilateral** dullness: heart failure (transudate).")],
+      3: [para("BTS 2023 encourages **less invasive** management of primary spontaneous pneumothorax: small, minimally symptomatic ones can be **observed** as outpatients; symptomatic ones may be **aspirated** or managed with an ambulatory device. Effusions need a **cause**: a unilateral effusion without obvious heart failure needs **urgent CXR follow-up and referral** (cancer, TB, empyema).")]},
+ example=[
+  head("The case"),
+  para("Mr V, **24**, tall and thin, smokes cannabis. While lifting weights he felt **sudden sharp right chest pain** and mild breathlessness. HR 96, SpO₂ 97%, BP normal, trachea central, **reduced breath sounds and hyper-resonance** on the right."),
+  flow(("Recognise", "Sudden pleuritic pain, young tall smoker, hyper-resonance = primary spontaneous pneumothorax; no tension features"),
+       ("Diagnose", "Same-day CXR (ED/ambulatory): size and confirmation; no underlying lung disease"),
+       ("Manage", "Stable and minimally symptomatic: conservative or aspiration per BTS 2023; safety-net; smoking cessation"),
+       ("Advise", "No flying until resolved on X-ray; avoid diving permanently unless surgical pleurodesis; recurrence risk"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["He becomes hypotensive with tracheal deviation to the left. Action?", "**Tension pneumothorax**: 999, immediate needle decompression"],
+        ["His uncle, 70, with COPD, has the same. Different?", "**Secondary** pneumothorax: higher risk, usually admitted for intervention"],
+        ["A woman has a unilateral effusion and weight loss. Next?", "Urgent CXR/referral; aspiration for cytology, protein, LDH (exudate likely: cancer, TB)"],
+        ["Effusion protein 22 g/L with heart failure. Type?", "**Transudate**"],
+        ["Pneumonia with a new effusion and persistent fever. Think?", "**Empyema**: same-day referral for drainage"]], w=[44, 56]),
+  pearl("Pleural questions: **air or fluid?** then **tension?** then **transudate or exudate?**")],
+ summary=[
+  row(card("Recognise", [
+        "Pneumothorax: sudden pleuritic pain, **hyper-resonant**",
+        "Primary: tall young smokers; secondary: COPD/lung disease, over 50 smokers",
+        "**Tension**: shock, hypoxia, tracheal deviation away → **decompress now**",
+        "Effusion: **stony dull**; bilateral → heart failure; unilateral + weight loss → cancer"]),
+       card("Diagnose", [
+        "CXR (not in tension)",
+        "Transudate: heart failure, cirrhosis, nephrotic, hypothyroid",
+        "Exudate: pneumonia/empyema, cancer, TB, PE, RA, drugs",
+        "**Light's criteria** classify exudate"], kind="soft")),
+  row(card("Manage", [
+        "Small primary, few symptoms: observe; symptomatic: aspiration/ambulatory device",
+        "Secondary: usually admit",
+        "Unilateral effusion: urgent investigation",
+        "Empyema: drainage"]),
+       card("Advise", [
+        "**No flying** until resolved on CXR",
+        "**Diving**: avoid permanently unless surgical pleurodesis",
+        "Stop smoking (recurrence)",
+        "Asbestos → mesothelioma: compensation advice"], kind="soft")),
+  pearl("**Air: hyper-resonant. Fluid: stony dull. Tension: act before the X-ray.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide air or fluid from the percussion note.")

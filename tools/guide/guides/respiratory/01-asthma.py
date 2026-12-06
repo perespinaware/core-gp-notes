@@ -108,3 +108,67 @@ T = topic("asthma", "Asthma: diagnosis and long-term management", "NG245 · FeNO
   "The adult treatment steps from AIR to referral", "The children 5–11 steps", "Under 5s: trial of ICS and review", "Montelukast warning and SABA over-use"],
  "about 10 minutes. Check age first: the treatment pathway is different for 12+, 5–11 and under 5.",
  "BTS/NICE/SIGN NG245 Asthma: diagnosis, monitoring and chronic asthma management (2024); NICE CKS Asthma; BNF; MHRA Drug Safety Update: montelukast neuropsychiatric reactions (April 2024); RCP National Review of Asthma Deaths (2014)")
+
+enrich(T,
+ basics=[
+  head("What asthma is"),
+  para("Asthma is a long-term condition of the airways with three linked features: **inflammation** of the airway lining (usually driven by **eosinophils**, a type of white cell involved in allergy), **hyper-responsiveness** (the airways over-react to triggers such as cold air, viruses, allergens and exercise), and **reversible narrowing** of the airways when the smooth muscle around them tightens. The narrowing causes wheeze, breathlessness, chest tightness and cough, typically **variable** from day to day and worse at night."),
+  para("Two kinds of medicine follow from this. **Relievers** (bronchodilators such as salbutamol and formoterol) relax the airway muscle within minutes but do nothing for the inflammation. **Preventers** (inhaled corticosteroids, **ICS**) calm the inflammation and prevent attacks. Asthma deaths in the UK are strongly linked to **relying on salbutamol alone**, which is why NG245 (2024) says ==every person with asthma should receive an ICS==, and why people aged 12 and over now use an inhaler that combines both: **ICS/formoterol**."),
+  table(["Asthma", "COPD"], [
+        ["Often starts in childhood or young adulthood; atopy", "Over 35; **smoking** (or occupational/biomass exposure)"],
+        ["**Variable** symptoms, night and early-morning", "**Persistent**, progressive breathlessness; daily productive cough"],
+        ["Obstruction **reverses** with bronchodilator/steroid", "Obstruction **persists** (FEV1/FVC under 0.7 after bronchodilator)"],
+        ["FeNO and eosinophils often raised", "FeNO usually normal (unless overlap)"],
+        ["Preventer: ICS (always)", "Bronchodilators first (LAMA/LABA); ICS only for some"]], title="Asthma vs COPD: the distinction behind many questions", w=[50, 50], k=0),
+  para("About **5 million** people in the UK are treated for asthma, and **over 1,000 people a year** die from it in England and Wales; the **National Review of Asthma Deaths (NRAD)** found that two-thirds of deaths were preventable, with over-reliance on SABA, under-use of preventers and lack of action plans."),
+  table(["Term", "Meaning"], [
+        ["**FeNO**", "Fractional exhaled nitric oxide (parts per billion): marker of eosinophilic airway inflammation"],
+        ["**FEV1 / FVC**", "Volume breathed out in 1 second / total volume breathed out; ratio under 0.7 (or below lower limit of normal) = obstruction"],
+        ["**Bronchodilator reversibility (BDR)**", "Rise in FEV1 after salbutamol"],
+        ["**PEF variability**", "Day-to-day swing in peak flow (over 20% suggests asthma)"],
+        ["**SABA / LABA / LAMA**", "Short-acting beta-agonist (salbutamol) / long-acting beta-agonist (formoterol, salmeterol) / long-acting muscarinic antagonist (tiotropium)"],
+        ["**AIR**", "Anti-inflammatory reliever: as-needed low-dose ICS/formoterol"],
+        ["**MART**", "Maintenance and reliever therapy: the same ICS/formoterol inhaler taken regularly **and** as needed"],
+        ["**LTRA**", "Leukotriene receptor antagonist (montelukast)"],
+        ["**PAAP**", "Personalised asthma action plan"]], title="Key terms", w=[30, 70], k=0),
+  pearl("Inflammation needs a **preventer**; narrowing needs a **reliever**. NG245 puts the two into one inhaler for most people aged 12 and over.")],
+ pre={1: [head("How asthma presents in an exam stem"),
+          para("A typical stem: a **26-year-old woman** with eczema and hay fever has a **cough at night**, wheeze when she runs for the bus and in cold air, and has needed salbutamol three times this week. Examination is **normal**. The clues are **variability**, **night symptoms**, **triggers** and **atopy**. Questions then ask which **test** confirms it or which **treatment** to start.")],
+      2: [para("NG245 changed diagnosis: start with tests that show **eosinophilic inflammation** (blood eosinophils, FeNO) because they're quick and available, then show **variable airflow obstruction** (bronchodilator reversibility on spirometry, then peak flow variability). A **normal** test when someone is well doesn't exclude asthma, which is why tests are done in sequence.")],
+      3: [para("Management has two jobs: **control symptoms** and **prevent attacks**. Before stepping up, always check the **four basics**: inhaler **technique**, **adherence**, **triggers** (smoking, allergens, occupation, drugs such as beta-blockers and NSAIDs), and **comorbidities** (rhinitis, reflux, obesity, anxiety). Step down when controlled for at least 3 months.")]},
+ example=[
+  head("The case"),
+  para("Ms R, **24**, has had **wheeze and night cough** for 4 months, worse with cats and cold air. She has eczema. She uses a borrowed **salbutamol** inhaler most days. Examination is normal. Blood **eosinophils 0.6 × 10⁹/L** (raised). She smokes 5 cigarettes a day."),
+  flow(("Recognise", "Variable wheeze, night cough, triggers and atopy = probable asthma"),
+       ("Diagnose", "Raised blood eosinophils confirm asthma (NG245); if not, FeNO, then reversibility, then PEF variability"),
+       ("Manage", "Start as-needed low-dose ICS/formoterol (AIR); stop SABA alone; inhaler technique; action plan; stop smoking support"),
+       ("Prescribe / review", "Budesonide/formoterol 200/6 one puff as needed; review in 4–8 weeks; step to low-dose MART if still uncontrolled"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She now wakes twice a week despite AIR; technique is good. Next?", "**Low-dose MART**"],
+        ["Still uncontrolled on moderate-dose MART; FeNO 60. Next?", "**Refer** to specialist asthma care (raised FeNO)"],
+        ["She's given montelukast later and develops nightmares. Action?", "Stop it (MHRA neuropsychiatric warning)"],
+        ["Her 8-year-old brother is diagnosed with asthma. Start?", "**Twice-daily paediatric low-dose ICS** plus SABA as needed"],
+        ["She has an attack needing prednisolone. Follow-up when?", "Within **2 working days**"]], w=[44, 56]),
+  pearl("Count the inhalers: a patient using **SABA alone**, or **3 or more SABA inhalers a year**, is a red flag for poor control and asthma death.")],
+ summary=[
+  row(card("Recognise", [
+        "Variable wheeze, cough, tightness; **night/early morning**; triggers; atopy",
+        "Uncontrolled: any **oral steroid course**, reliever **3+ days/week**, night waking **1+/week**, **3+ SABA/year**",
+        "Think again: persistent productive cough, haemoptysis, stridor, oedema, work-related"]),
+       card("Diagnose (NG245)", [
+        "Adults: **eosinophils** raised or **FeNO 50+** → asthma",
+        "Then **BDR** (FEV1 up **12% and 200 mL**), then **PEF variability 20%+**, then challenge",
+        "Children 5–16: **FeNO 35+**, then BDR 12%, then PEF",
+        "Under 5: **suspected asthma**, treat and review; test at 5"], kind="soft")),
+  row(card("Manage", [
+        "**No SABA-only treatment**",
+        "12+: **AIR** → **low-dose MART** → **moderate MART** → check FeNO/eos: refer or add LTRA/LAMA",
+        "5–11: **paediatric low-dose ICS** + SABA → MART or LTRA trial → moderate → refer",
+        "Check technique, adherence, triggers first; **PAAP**; review within **2 working days** after attack"]),
+       card("Prescribe / Refer", [
+        "**Budesonide/formoterol** as AIR/MART (formoterol-containing only)",
+        "ICS: thrush, dysphonia (rinse, spacer), growth in children",
+        "**Montelukast**: neuropsychiatric effects (MHRA)",
+        "Refer: uncertain diagnosis, uncontrolled on moderate MART, raised FeNO/eos, occupational"], kind="soft")),
+  pearl("**Every asthmatic needs an inhaled steroid.** Tests in order: inflammation first, then variable obstruction.")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Count the reliever inhalers in the stem.")

@@ -35,7 +35,7 @@ T = topic("copd", "COPD: diagnosis and stable management", "Spirometry, MRC, inh
   step(3,
    row(card("Fundamentals first (every review)", [
         "==Smoking cessation== (the only intervention shown to slow decline, with LTOT): varenicline or NRT plus behavioural support",
-        "**Vaccines**: annual flu, pneumococcal, **RSV** (age 75–79 programme), COVID-19 per programme",
+        "**Vaccines**: annual flu, pneumococcal, **RSV** (75 and over; 65–74 in clinical risk groups from September 2026), COVID-19 per programme",
         "**Pulmonary rehabilitation** if functionally limited (usually **MRC 3 or above**; also after hospital admission for exacerbation)",
         "Treat comorbidities: anxiety, depression, heart failure, osteoporosis",
         "**Self-management plan** and rescue pack where appropriate"]),
@@ -106,3 +106,64 @@ T = topic("copd", "COPD: diagnosis and stable management", "Spirometry, MRC, inh
   "LTOT criteria and the smoking rule", "Who gets pulmonary rehabilitation", "Causes of clubbing that aren't COPD", "Checks before azithromycin prophylaxis"],
  "about 10 minutes. In inhaler questions, look for asthmatic features first.",
  "NICE NG115 COPD in over 16s: diagnosis and management (2018, updated 2019); NICE CKS Chronic obstructive pulmonary disease; GOLD 2026 report; BNF; BTS guideline for home oxygen use in adults (2015)")
+
+enrich(T,
+ basics=[
+  head("What COPD is"),
+  para("Chronic obstructive pulmonary disease is **permanent, progressive airflow obstruction** caused mainly by years of breathing in **tobacco smoke** (also biomass fuel smoke and occupational dusts). Two processes combine: **chronic bronchitis** (inflamed, narrowed small airways that produce excess mucus: the daily productive cough) and **emphysema** (destroyed air sacs, so the lungs lose their elastic recoil, air gets trapped and the chest becomes hyperinflated). Unlike asthma, the narrowing **doesn't fully reverse** with inhalers."),
+  para("**Over 1 million** people in the UK have a COPD diagnosis and many more are undiagnosed; it's a leading cause of emergency admissions, especially in winter. Nothing reverses the damage, but **stopping smoking** slows the decline in lung function, **pulmonary rehabilitation** improves breathlessness and quality of life, **vaccines** prevent infections, **inhalers** relieve symptoms and reduce exacerbations, and **long-term oxygen** prolongs life in people with severe low oxygen levels."),
+  table(["Chronic bronchitis", "Emphysema"], [
+        ["Productive cough on most days for 3 months in 2 consecutive years", "Breathlessness, barrel chest, pursed-lip breathing"],
+        ["Airway inflammation and mucus", "Alveolar destruction, air trapping"],
+        ["Recurrent chest infections", "Weight loss in advanced disease"]], title="Two faces of COPD (most people have both)", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Post-bronchodilator spirometry**", "Spirometry after salbutamol: COPD diagnosed if **FEV1/FVC under 0.7** persists"],
+        ["**MRC dyspnoea scale**", "Grades breathlessness 1–5 (3+ = refer for pulmonary rehab)"],
+        ["**LAMA / LABA / ICS**", "Long-acting muscarinic antagonist (tiotropium) / long-acting beta-agonist / inhaled corticosteroid"],
+        ["**Asthmatic features**", "Features suggesting steroid responsiveness: previous asthma/atopy, raised eosinophils, large FEV1 variation, diurnal PEF variation"],
+        ["**Cor pulmonale**", "Right heart failure caused by chronic lung disease (oedema, raised JVP)"],
+        ["**LTOT**", "Long-term oxygen therapy, at least 15 hours a day"],
+        ["**Alpha-1 antitrypsin deficiency**", "Inherited lack of a protein that protects the lungs: early, basal emphysema ± liver disease"]], title="Key terms", w=[32, 68], k=0),
+  pearl("**Clubbing is not caused by COPD.** In a patient with COPD and clubbing, look for lung cancer, bronchiectasis or fibrosis.")],
+ pre={1: [head("How COPD presents in an exam stem"),
+          para("A **62-year-old** retired builder who has smoked 40 pack-years has **breathlessness walking up hills**, a **morning cough with white sputum** and 'a chest infection every winter'. The stem may add weight loss or haemoptysis (think cancer), or **young age and basal emphysema** (alpha-1 antitrypsin deficiency).")],
+      2: [para("Spirometry must be **post-bronchodilator**: a ratio under 0.7 that stays under 0.7 after salbutamol shows **fixed** obstruction. Then decide whether the patient has **asthmatic features**, because that single judgement decides the first inhaler: **LAMA+LABA** if not, **LABA+ICS** if so. Older people can have a ratio under 0.7 from ageing alone, so symptoms must fit.")],
+      3: [para("Think of COPD care as **fundamentals before inhalers**: smoking cessation, vaccinations, pulmonary rehabilitation, a self-management plan and treatment of comorbidities (anxiety, depression, heart failure, osteoporosis) improve outcomes more than adding a third inhaler. Check **inhaler technique** at every review.")]},
+ example=[
+  head("The case"),
+  para("Mr H, **66**, smokes 20 a day (45 pack-years). He's breathless after **100 metres** on the flat (**MRC 4**), coughs up white sputum every morning and had two courses of prednisolone and antibiotics last winter. Post-bronchodilator **FEV1/FVC 0.55**, FEV1 **48%** predicted. Eosinophils normal; no history of asthma. SpO₂ 93% at rest."),
+  flow(("Recognise", "Smoker over 35, progressive breathlessness, chronic productive cough, winter exacerbations = COPD"),
+       ("Diagnose", "Post-bronchodilator FEV1/FVC 0.55 confirms obstruction; FEV1 48% = severe (stage 3); no asthmatic features; CXR and FBC"),
+       ("Manage", "Smoking cessation (varenicline + support), flu/pneumococcal/RSV/COVID vaccines, pulmonary rehab (MRC 4), self-management plan and rescue pack"),
+       ("Prescribe", "LAMA + LABA (no asthmatic features); if exacerbations continue (2 moderate a year or an admission), consider triple therapy"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["His resting SpO₂ falls to 91% when stable. Next?", "Refer for **oxygen assessment** (SpO₂ 92% or less)"],
+        ["ABG shows PaO₂ 7.0 kPa and he still smokes. LTOT?", "**Not offered while he smokes** (fire risk); keep supporting cessation"],
+        ["He develops clubbing. Think?", "**Lung cancer** (clubbing isn't COPD): urgent CXR"],
+        ["His nephew, 38, never smoked, has basal emphysema. Test?", "**Alpha-1 antitrypsin** level"],
+        ["Does ICS help him now?", "Not first line: no asthmatic features; ICS increases **pneumonia** risk"]], w=[44, 56]),
+  pearl("Most COPD questions turn on one judgement: **asthmatic features or not** (LABA+ICS vs LAMA+LABA).")],
+ summary=[
+  row(card("Recognise", [
+        "Over 35, **smoker**; progressive exertional breathlessness, chronic cough/sputum, winter exacerbations",
+        "**MRC 1–5** (3+: rehab)",
+        "Clubbing, haemoptysis, weight loss → cancer",
+        "Young, little smoking, basal emphysema → **A1AT**"]),
+       card("Diagnose", [
+        "**Post-bronchodilator FEV1/FVC under 0.7**",
+        "Severity by FEV1: 80%+, 50–79%, 30–49%, under 30%",
+        "CXR, FBC, BMI; A1AT if early/non-smoker",
+        "Large reversibility (over 400 mL) → asthma/overlap"], kind="soft")),
+  row(card("Manage", [
+        "**Stop smoking** (slows decline)",
+        "Vaccines: flu, pneumococcal (PCV20), RSV (75+), COVID-19",
+        "**Pulmonary rehab** MRC 3+ and within 4 weeks of discharge",
+        "Self-management plan, rescue pack, comorbidities",
+        "Oxygen assessment if SpO₂ **92% or less**"]),
+       card("Prescribe", [
+        "SABA/SAMA → **LAMA+LABA** (no asthmatic features) or **LABA+ICS** (asthmatic features)",
+        "→ **triple** if exacerbations/symptoms persist",
+        "LTOT: PaO₂ **under 7.3** (or 7.3–8 with complications), **not if smoking**",
+        "ICS: pneumonia risk; check technique every review"], kind="soft")),
+  pearl("**Fundamentals before inhalers; asthmatic features decide the first inhaler.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Decide whether there are asthmatic features first.")

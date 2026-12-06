@@ -75,3 +75,60 @@ T = topic("breathlessness-oxygen-flying", "Breathlessness, home oxygen, pulmonar
   "Pulmonary rehabilitation", "Palliative breathlessness", "Fitness to fly", "Altitude and diving"],
  "about 8 minutes. Numbers to know: 92%, 7.3 and 8 kPa, MRC 3.",
  "NICE NG115 COPD in over 16s (updated 2019); BTS Guideline for home oxygen use in adults (2015); BTS Clinical Statement on air travel (2022); BTS Guideline for pleural disease (2023); NICE CKS Breathlessness; NICE CKS Altitude sickness (via travel guidance); Wilderness Medical Society altitude illness guidance")
+
+enrich(T,
+ basics=[
+  head("Why people become breathless, and what oxygen can and can't do"),
+  para("Breathlessness happens when the brain senses that breathing isn't meeting the body's needs. The cause can be in the **lungs** (asthma, COPD, ILD, PE), the **heart** (heart failure, AF, valve disease), the **blood** (anaemia), **metabolism** (thyroid, acidosis, kidney disease), **muscles and chest wall** (obesity, neuromuscular disease), **deconditioning**, or **anxiety and dysfunctional breathing**. Many older patients have more than one, so a simple set of first tests covers the common causes."),
+  para("**Oxygen** treats **low oxygen levels (hypoxaemia)**, not breathlessness itself. Giving oxygen to a breathless person with normal saturation doesn't help and can harm (fire risk, dependence, CO₂ retention in some). Long-term oxygen (**LTOT**) extends life in COPD with **severe chronic hypoxaemia**; palliative breathlessness is helped more by a **fan**, positioning, breathing techniques and **low-dose morphine**. Flying and altitude lower the oxygen in the air, so people with lung disease may need **in-flight oxygen**."),
+  table(["Cause", "First test"], [
+        ["Heart failure", "**NT-proBNP**, ECG, echo"],
+        ["COPD/asthma", "**Spirometry**, FeNO"],
+        ["Anaemia", "**FBC**"],
+        ["Thyroid/kidney/metabolic", "**TFT, U&E**, glucose"],
+        ["Lung cancer, ILD, effusion", "**CXR**"]], title="A first-line work-up for chronic breathlessness", w=[40, 60], k=0),
+  table(["Term", "Meaning"], [
+        ["**Hypoxaemia**", "Low oxygen in the blood (SpO₂ under 94%, or PaO₂ under 8 kPa)"],
+        ["**LTOT**", "Long-term oxygen therapy, at least 15 hours a day"],
+        ["**Ambulatory oxygen**", "Portable oxygen for use when out and about"],
+        ["**Hypoxic challenge test**", "Breathing 15% oxygen to simulate an aircraft cabin"],
+        ["**HAPE / HACE**", "High-altitude pulmonary / cerebral oedema"],
+        ["**Dysfunctional breathing**", "Abnormal breathing pattern (sighing, upper chest breathing) without lung disease"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Oxygen treats hypoxaemia, not breathlessness.**")],
+ example=[
+  head("The case"),
+  para("Mrs K, **77**, has COPD (FEV1 35%) and is **breathless walking around the house**. Resting SpO₂ **90%** on two stable visits. She stopped smoking 2 years ago. She wants to fly to Spain to see family."),
+  flow(("Recognise", "Severe COPD with persistent SpO₂ 92% or less when stable"),
+       ("Diagnose", "Refer for oxygen assessment (ABG): LTOT if PaO₂ under 7.3 kPa, or 7.3–8 with polycythaemia, oedema or pulmonary hypertension"),
+       ("Manage", "Pulmonary rehab, fan and breathing techniques, vaccines, advance care planning"),
+       ("Travel", "Resting SpO₂ under 92% → in-flight oxygen; arrange with airline; travel insurance"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["ABG shows PaO₂ 7.1 kPa; she doesn't smoke. Offer?", "**LTOT** at least 15 hours/day (fire safety advice; no smoking in the home)"],
+        ["Her husband smokes indoors. Concern?", "**Fire risk**: may prevent oxygen installation; risk assessment"],
+        ["She becomes breathless at rest at the end of life with SpO₂ 95%. Help?", "Fan, positioning, **low-dose oral morphine**; oxygen not indicated"],
+        ["A young man had a pneumothorax that resolved last week on X-ray. Fly?", "About **7 days after radiological resolution** (BTS 2022)"],
+        ["A trekker develops confusion and ataxia at 4,500 m. Action?", "**HACE**: descend immediately, oxygen, dexamethasone"]], w=[44, 56]),
+  pearl("**Test the common causes, give oxygen only for hypoxaemia, and think about travel.**")],
+ summary=[
+  row(card("Recognise", [
+        "Chronic breathlessness: heart, lungs, blood, metabolic, obesity, deconditioning, anxiety",
+        "**MRC** 1–5",
+        "Dysfunctional breathing: diagnosis of exclusion",
+        "Altitude illness above 2,500 m"]),
+       card("Diagnose", [
+        "**FBC, NT-proBNP, U&E, TFT, glucose, CXR, ECG, spirometry**",
+        "Oxygen assessment if SpO₂ **92% or less** stable",
+        "LTOT: PaO₂ **under 7.3** (7.3–8 with complications)",
+        "Fitness to fly: SpO₂ **under 92%** → in-flight oxygen"], kind="soft")),
+  row(card("Manage", [
+        "**Pulmonary rehab** MRC 3+",
+        "**No LTOT if smoking**",
+        "Palliative: fan, positioning, low-dose morphine",
+        "Acute targets: 94–98% (88–92% if CO₂ risk)"]),
+       card("Travel", [
+        "Pneumothorax: fly ~**7 days after resolution**; no diving unless pleurodesis",
+        "Altitude: ascend slowly; **acetazolamide**; HAPE/HACE → **descend**",
+        "Long-haul: mobilise; stockings if risk",
+        "After diving: no flying for 24 h"], kind="soft")),
+  pearl("**Find the cause; oxygen for hypoxaemia; rehab for everyone breathless.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check SpO₂ and smoking status first.")

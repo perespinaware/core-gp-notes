@@ -176,7 +176,19 @@ def load_topics(guide_file):
     d = os.path.splitext(guide_file)[0]
     out = []
     for f in sorted(glob.glob(os.path.join(d, "[0-9][0-9]-*.py"))):
-        ns = {}
+        ns = {"__file__": f}
         exec(compile(open(f).read(), f, "exec"), ns)
         out.append(ns["T"])
     return out
+
+def enrich(T, basics, pre=None, post=None, example=None, summary=None, pace=None):
+    """Upgrade an existing topic to the richer format (FORMAT.md) without retyping its verified steps:
+    basics = blocks for step 0; pre/post = {n: [blocks]} added before/after step n's blocks;
+    example = blocks for step 6; summary = blocks for step 7."""
+    pre, post = pre or {}, post or {}
+    for s in T.steps:
+        s.blocks = tuple(pre.get(s.n, [])) + tuple(s.blocks) + tuple(post.get(s.n, []))
+    T.steps = [step(0, *basics)] + [s for s in T.steps if 1 <= s.n <= 4] + \
+              ([step(6, *example)] if example else []) + ([step(7, *summary)] if summary else [])
+    if pace: T.pace = pace
+    return T

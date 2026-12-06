@@ -19,7 +19,7 @@ T = topic("childrens-respiratory", "Children's respiratory illness: bronchioliti
         ["**Lower threshold**", "Under 3 months (corrected), born under 32 weeks, chronic lung disease, congenital heart disease, neuromuscular disorder, immunodeficiency"],
         ["**In hospital: oxygen**", "Give oxygen if sats persistently **under 90%** (6 weeks and over) or **under 92%** (under 6 weeks or underlying condition)"],
         ["**Home care**", "Small frequent feeds, saline drops, safety-net (worsening breathing, feeding under 50%, no wet nappy 12 hours, pauses in breathing); symptoms peak days 3–5, cough lasts up to 3–4 weeks"],
-        ["**Prevention**", "==**RSV vaccine in pregnancy** (from 28 weeks)== and older adults 75–79+; nirsevimab/palivizumab for high-risk infants"]], w=[26, 74])),
+        ["**Prevention**", "==**RSV vaccine in pregnancy** (from 28 weeks)== and older adults 75 and over; nirsevimab/palivizumab for high-risk infants"]], w=[26, 74])),
   step(3,
    table(["Croup and wheeze", "Management"], [
         ["**Croup (mild–moderate)**", "==**Dexamethasone 0.15 mg/kg orally, single dose**== (prednisolone 1–2 mg/kg if unavailable); safety-net; calm child"],
@@ -77,3 +77,61 @@ T = topic("childrens-respiratory", "Children's respiratory illness: bronchioliti
   "Viral wheeze", "Pertussis", "Epiglottitis and foreign body", "Recurrent infections and smoke"],
  "about 9 minutes. Learn the NG9 red flags.",
  "NICE NG9 Bronchiolitis in children (updated 2021); NICE CKS Croup; NICE NG245 Asthma (2024); UKHSA Guidelines for the public health management of pertussis (2024); UKHSA RSV vaccination programme; NICE NG138 Pneumonia (community-acquired): antimicrobial prescribing")
+
+enrich(T,
+ basics=[
+  head("Why small airways struggle"),
+  para("Babies and young children have **tiny airways**: a little swelling or mucus narrows them dramatically (resistance rises steeply as the radius falls). They also tire quickly and can stop breathing (**apnoea**) when very young. That's why a cold virus that gives an adult a runny nose can make an infant seriously breathless, and why the **younger the child**, the lower the threshold for admission."),
+  para("Each illness affects a different level. **Croup** (parainfluenza) swells the **larynx and trachea** under the vocal cords: barking cough and **stridor** (noisy breathing **in**). **Bronchiolitis** (RSV) inflames the **smallest airways** in babies: crackles, wheeze, poor feeding. **Viral-induced wheeze** narrows small airways in pre-school children with colds. **Pneumonia** affects the alveoli. **Whooping cough** (Bordetella pertussis) causes paroxysms of cough, especially dangerous in young infants."),
+  table(["Stridor (upper airway)", "Wheeze (lower airways)"], [
+        ["Noisy breathing on **inspiration**", "Musical sound on **expiration**"],
+        ["Croup, epiglottitis, foreign body, anaphylaxis, laryngomalacia", "Bronchiolitis, viral wheeze, asthma, foreign body (unilateral)"],
+        ["**Don't examine the throat** if epiglottitis is possible", "Assess work of breathing and SpO₂"]], title="Where the noise comes from", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Recession**", "Indrawing of the chest wall between or below the ribs: increased work of breathing"],
+        ["**Grunting**", "Expiratory noise in infants trying to keep airways open: severe distress"],
+        ["**Apnoea**", "Pause in breathing (over 20 seconds, or shorter with colour change/bradycardia)"],
+        ["**RSV**", "Respiratory syncytial virus: main cause of bronchiolitis"],
+        ["**Nirsevimab**", "Long-acting antibody given to infants to prevent RSV"],
+        ["**Paroxysmal cough / whoop**", "Bursts of coughing followed by an inspiratory whoop (pertussis)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Younger, smaller, sicker sooner**: age under 3 months, prematurity and heart/lung disease lower every threshold.")],
+ pre={1: [head("How it presents in an exam stem"),
+          para("A **4-month-old** has a runny nose for 2 days, then cough, fast breathing, **feeding half her usual amount** and a pause in breathing: bronchiolitis with red flags. An **18-month-old** wakes at night with a **barking cough** and noisy breathing: croup. A **toddler** choked on a peanut and now has **one-sided wheeze**: foreign body.")]},
+ example=[
+  head("The case"),
+  para("Leo, **2**, has had a cold for a day. Tonight he has a **barking cough**, hoarse voice and **inspiratory stridor when upset**, settling when calm. Temperature 38.0°C, HR 130, RR 32, SpO₂ 97%, mild recession, alert and drinking."),
+  flow(("Recognise", "Barking cough + hoarseness + stridor in a toddler after a cold = croup"),
+       ("Diagnose", "Mild–moderate: stridor only when upset, alert, SpO₂ normal; no drooling or toxic look (not epiglottitis)"),
+       ("Manage", "Single dose oral dexamethasone; keep calm; home with safety-net"),
+       ("Prescribe", "Dexamethasone 0.15 mg/kg once (prednisolone 1–2 mg/kg if unavailable); return if stridor at rest, recession, drowsiness or colour change"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["At 3 am he has stridor at rest and is agitated. Action?", "**Severe croup**: 999 (nebulised adrenaline, oxygen in hospital)"],
+        ["His 6-week-old sister has bronchiolitis with SpO₂ 91%. Action?", "Immediate referral (under 92% in primary care; also very young)"],
+        ["Should the sister get salbutamol or antibiotics?", "No (NG9)"],
+        ["Their cousin, 7, has a whooping cough for 2 weeks. Treat?", "Notify; **macrolide** if within 21 days of onset; exclude **2 days** after starting"],
+        ["How could the sister's illness have been prevented?", "**RSV vaccine in pregnancy** (from 28 weeks)"]], w=[44, 56]),
+  pearl("**Stridor**: think croup, then rule out epiglottitis and foreign body. **Infant breathing**: apnoea, sats, feeding.")],
+ summary=[
+  row(card("Recognise", [
+        "**Bronchiolitis**: under 2, coryza then cough, crackles/wheeze, poor feeding, apnoea",
+        "**Croup**: 6 months–3 years, barking cough, hoarseness, stridor",
+        "**Epiglottitis**: toxic, drooling, tripod, soft stridor (don't examine throat)",
+        "**Pertussis**: paroxysms, whoop, post-tussive vomiting",
+        "**Foreign body**: choking then unilateral wheeze"]),
+       card("Diagnose (thresholds)", [
+        "Bronchiolitis 999: **apnoea**, grunting, RR **over 70**, cyanosis, SpO₂ **under 92%**",
+        "Consider referral: RR **over 60**, intake **under 50–75%**, dehydration",
+        "Lower threshold: under 3 months, preterm, heart/lung disease",
+        "Croup severe: stridor at rest, agitation/lethargy, SpO₂ under 92%"], kind="soft")),
+  row(card("Manage", [
+        "Bronchiolitis: supportive; **no salbutamol, steroids, antibiotics**",
+        "Croup: **dexamethasone 0.15 mg/kg** single dose",
+        "Pertussis: **notify**, macrolide within 21 days, exclude 2 days",
+        "Foreign body: same-day bronchoscopy"]),
+       card("Prevent", [
+        "**RSV vaccine in pregnancy** from 28 weeks; nirsevimab for high-risk infants",
+        "**Pertussis vaccine** in pregnancy from 16 weeks",
+        "Smoke-free home and car",
+        "Pneumonia in children: amoxicillin 5 days"], kind="soft")),
+  pearl("**Small airways, low reserve: act on apnoea, low sats and poor feeding.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the child's age and where the noise comes from.")

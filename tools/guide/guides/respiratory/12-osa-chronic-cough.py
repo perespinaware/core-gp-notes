@@ -100,3 +100,62 @@ T = topic("sleep-apnoea-chronic-cough", "Obstructive sleep apnoea and chronic co
   "DVLA rules for OSA", "Definition of chronic cough in adults and children", "Common causes of chronic cough and their treatment trials", "Red flags with cough"],
  "about 10 minutes. For OSA stems, ask about driving before anything else.",
  "NICE NG202 Obstructive sleep apnoea/hypopnoea syndrome and obesity hypoventilation syndrome in over 16s (2021); DVLA Assessing fitness to drive: a guide for medical professionals; ERS guidelines on chronic cough (2020); BTS Clinical statement on chronic cough in adults (2023); NICE CKS Cough; NICE NG12")
+
+enrich(T,
+ basics=[
+  head("Two common problems with many causes"),
+  para("**Obstructive sleep apnoea (OSA)** happens when the throat muscles relax during sleep and the upper airway **collapses**, repeatedly stopping breathing (**apnoeas**) for 10 seconds or more. Oxygen falls, the brain briefly wakes to reopen the airway, and sleep is fragmented, so people **snore**, gasp and feel **sleepy all day**. Over years the repeated drops in oxygen and surges in adrenaline raise the risk of **hypertension, AF, stroke and diabetes**, and sleepiness causes **road accidents**, which is why the **DVLA** must be told about moderate–severe OSA with sleepiness."),
+  para("**Chronic cough** in adults is a cough lasting **over 8 weeks**. Most cases have one or more of a short list of causes: **smoking/COPD**, **ACE inhibitors**, **asthma** (including cough-variant), **upper airway cough syndrome** (postnasal drip from rhinosinusitis) and **reflux**. The task is to exclude **serious causes** first (cancer, TB, ILD, heart failure) with a **chest X-ray** and red-flag questions, then treat the likely cause in turn."),
+  table(["OSA clues", "Chronic cough first checks"], [
+        ["Loud snoring, **witnessed apnoeas**, daytime sleepiness", "**CXR** for all adults with chronic cough"],
+        ["Obesity, large neck, male, alcohol/sedatives", "**Smoking**, **ACE inhibitor**, occupational exposure"],
+        ["Resistant hypertension, AF", "Spirometry ± FeNO (asthma)"],
+        ["Epworth over 10, STOP-Bang", "Rhinitis/postnasal drip, reflux symptoms"]], title="Two quick checklists", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Apnoea / hypopnoea**", "Breathing stops / reduces by at least 30% with desaturation, for 10+ seconds"],
+        ["**AHI**", "Apnoea–hypopnoea index (events per hour): 5–14 mild, 15–30 moderate, over 30 severe"],
+        ["**Epworth Sleepiness Scale**", "Score 0–24 of daytime sleepiness (over 10 = excessive)"],
+        ["**STOP-Bang**", "Screening questionnaire for OSA"],
+        ["**CPAP**", "Continuous positive airway pressure: splints the airway open overnight"],
+        ["**Upper airway cough syndrome**", "Cough from postnasal drip/rhinosinusitis"],
+        ["**Cough hypersensitivity**", "Over-sensitive cough reflex (refractory chronic cough)"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**ACE inhibitor cough** can start weeks or months after starting and takes weeks to settle after stopping; switch to an **ARB**.")],
+ pre={1: [head("How they present in an exam stem"),
+          para("OSA: a **52-year-old** lorry driver, BMI 36, whose wife says he **stops breathing** at night; he falls asleep in meetings and has **resistant hypertension**. Chronic cough: a **58-year-old** on **ramipril** started 4 months ago with a dry tickly cough; or a non-smoker with cough, nasal congestion and throat clearing (postnasal drip).")],
+      3: [para("OSA: lifestyle (**weight loss**, less alcohol, avoid sedatives, sleep position) for all; **CPAP** for moderate–severe OSA or mild OSA with symptoms; mandibular advancement devices for some. Driving: patients must stop driving if **excessively sleepy** and tell the **DVLA** if moderate–severe OSA with sleepiness; they can resume once symptoms are controlled on treatment. Chronic cough: treat the most likely cause, one at a time, with enough trial duration (e.g. **8 weeks** of reflux treatment).")]},
+ example=[
+  head("The case"),
+  para("Mr L, **54**, an HGV driver, BMI **37**, neck 46 cm. His partner reports **loud snoring and pauses in breathing**. He nods off at traffic lights. BP 162/98 despite three drugs, one of which is **ramipril**, started 5 months ago, since when he has a **dry cough**. Epworth **16**."),
+  flow(("Recognise", "Snoring, witnessed apnoeas, sleepiness, obesity, resistant hypertension = probable OSA; dry cough after ACE inhibitor"),
+       ("Diagnose", "Refer to sleep service (home oximetry/polygraphy); CXR for chronic cough; swap ramipril for an ARB"),
+       ("Manage", "Stop driving now (sleepy at the wheel); must inform DVLA (Group 2 driver); weight loss, alcohol advice"),
+       ("Treat", "CPAP if moderate–severe; recheck BP after CPAP; ARB for BP; review cough 4–8 weeks after stopping ramipril"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Can he keep driving his lorry while awaiting the sleep study?", "**No** while excessively sleepy; must tell DVLA; can resume when controlled"],
+        ["His cough persists 3 months after stopping ramipril, CXR normal, non-smoker, nasal drip. Next?", "Treat **upper airway cough syndrome** (intranasal steroid ± antihistamine)"],
+        ["Cough with haemoptysis and weight loss in a 60-year-old smoker?", "NG12: **suspected cancer referral**"],
+        ["A child of 6 snores with witnessed apnoeas and poor concentration?", "Refer to **ENT** (adenotonsillar hypertrophy)"],
+        ["AHI 34. Severity?", "**Severe** OSA"]], w=[44, 56]),
+  pearl("Sleepy drivers: **stop driving now**, tell the **DVLA** if moderate–severe OSA with sleepiness.")],
+ summary=[
+  row(card("Recognise", [
+        "OSA: snoring, **witnessed apnoeas**, daytime sleepiness, obesity, neck over 43 cm, resistant HTN, AF",
+        "Chronic cough: over **8 weeks** (adults); over 4 weeks (children)",
+        "Common causes: smoking/COPD, **ACE inhibitor**, asthma, postnasal drip, reflux"]),
+       card("Diagnose", [
+        "**Epworth** over 10; **STOP-Bang**",
+        "Sleep study: AHI **5–14 mild, 15–30 moderate, over 30 severe**",
+        "Chronic cough: **CXR for all**, spirometry ± FeNO",
+        "Red flags: haemoptysis, weight loss, stridor, persistent hoarseness"], kind="soft")),
+  row(card("Manage", [
+        "OSA: weight loss, alcohol, sedatives; **CPAP** moderate–severe",
+        "**Driving**: stop if sleepy; DVLA if moderate–severe with sleepiness",
+        "Cough: treat likely cause in turn with adequate trials",
+        "Refractory: respiratory referral"]),
+       card("Prescribe", [
+        "ACE inhibitor cough → **ARB**",
+        "Postnasal drip: intranasal steroid ± antihistamine",
+        "Asthma: ICS-containing treatment",
+        "Reflux: lifestyle ± PPI trial 8 weeks"], kind="soft")),
+  pearl("**OSA: sleepy + snoring + apnoeas. Cough: CXR first, then the big five causes.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check the drug list and driving status.")
