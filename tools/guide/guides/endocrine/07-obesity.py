@@ -82,3 +82,54 @@ T = topic("obesity-weight-management", "Overweight and obesity", "BMI and ethnic
   "Semaglutide and tirzepatide criteria and stopping rules", "Contraception and pregnancy advice with GLP-1 medicines", "Bariatric surgery eligibility", "Post-bariatric lifelong care"],
  "about 10 minutes. Check ethnicity and comorbidities before applying BMI thresholds.",
  "NICE NG246 Overweight and obesity management (2025); NICE TA875 Semaglutide for managing overweight and obesity (2023); NICE TA1026 Tirzepatide for managing overweight and obesity (2024); NICE CKS Obesity; MHRA Drug Safety Update: GLP-1 receptor agonists – contraception and pregnancy (2025); British Obesity and Metabolic Surgery Society (BOMSS) guidance")
+
+enrich(T,
+ basics=[
+  head("What obesity is, and why it matters"),
+  para("Obesity is **excess body fat that harms health**. We estimate it with **BMI** (weight in kg ÷ height in m²), but BMI doesn't show where fat sits. **Central (abdominal and liver) fat** drives **insulin resistance**, so **waist-to-height ratio** adds information: keep your waist to **less than half your height**. Some ethnic groups develop type 2 diabetes and CVD at a lower BMI, hence **lower thresholds** (by 2.5)."),
+  para("NICE now treats obesity as a **chronic relapsing condition**. Weight is regulated by appetite hormones; when people diet, hunger rises and metabolism falls, which is why weight regain is common. Care is organised in **tiers**: tier 1 universal advice; **tier 2** behavioural programmes (diet, activity, behaviour change, NHS Digital Weight Management); **tier 3** specialist MDT (medicines such as **semaglutide**); **tier 4** **bariatric surgery**. **GLP-1 receptor agonists** (semaglutide) and the dual GIP/GLP-1 agonist **tirzepatide** reduce appetite and slow gastric emptying, giving **10–20%** weight loss in trials."),
+  table(["Term", "Meaning"], [
+        ["**BMI**", "kg/m²; lower thresholds for some ethnic groups"],
+        ["**Waist-to-height ratio**", "0.5+ increased risk; 0.6+ high risk"],
+        ["**Metabolic syndrome**", "Central obesity + high TG, low HDL, high BP, high glucose (see Lipids topic)"],
+        ["**Tier 2 / tier 3**", "Behavioural programme / specialist MDT service"],
+        ["**Bariatric surgery**", "Sleeve gastrectomy, Roux-en-Y gastric bypass, band"],
+        ["**Dumping syndrome**", "After bypass: sweating, palpitations, diarrhoea after sugary food"]], title="Key terms", w=[30, 70], k=0),
+  pearl("Talk about weight **respectfully**: ask permission, avoid blame, focus on health gains. Even **5–10% weight loss** improves BP, glucose and joint pain.")],
+ example=[
+  head("The case"),
+  para("Ms K, **38**, Black African, BMI **36**, has **hypertension** and **OSA**. She's tried two slimming programmes. She takes the **combined pill** and asks about 'the weight-loss injection'."),
+  flow(("Recognise", "Obesity class 2 (higher risk for her ethnicity) with weight-related comorbidities"),
+       ("Assess", "Waist-to-height ratio, HbA1c, lipids, LFT, TFT if symptoms; drugs; binge eating; readiness"),
+       ("Manage", "Tier 2 programme; refer tier 3 or local tirzepatide pathway if eligible"),
+       ("Prescribe", "If tirzepatide: add barrier contraception 4 weeks after start and each dose rise, or switch to non-oral method; stop if under 5% loss at 6 months"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She has 3% weight loss after 6 months on the highest tolerated dose. Next?", "**Stop** (under 5% response)"],
+        ["She plans pregnancy. GLP-1 advice?", "Stop before trying: semaglutide **2 months**, tirzepatide **1 month**"],
+        ["Severe upper abdominal pain radiating to the back on semaglutide?", "**Pancreatitis**: stop and assess same day"],
+        ["After gastric bypass she wants ibuprofen for back pain?", "**Avoid NSAIDs** (marginal ulcer)"],
+        ["Supplements after bypass?", "Lifelong multivitamin, calcium/vitamin D, iron, **B12 injections**; annual bloods"]], w=[44, 56]),
+  pearl("**Lower BMI thresholds for some ethnic groups; 5% at 6 months or stop; extra contraception with tirzepatide.**")],
+ summary=[
+  row(card("Recognise", [
+        "BMI 25 overweight, 30 obese, 40 class 3 (**minus 2.5** for some ethnic groups)",
+        "Waist-to-height **0.5+**",
+        "Comorbidities: T2DM, HTN, OSA, MASLD, OA, PCOS, depression",
+        "Drug causes: antipsychotics, steroids, insulin, sulfonylureas"]),
+       card("Assess", [
+        "BMI + waist-to-height; BP, HbA1c, lipids, LFT",
+        "Eating disorders, mood, readiness",
+        "Children: BMI centile 91st/98th"], kind="soft")),
+  row(card("Manage", [
+        "Tier 2 behavioural programme for all",
+        "T2DM: low-calorie diet → **remission**",
+        "Bariatric: **BMI 40+**, or 35–39.9 + comorbidity; expedite recent T2DM",
+        "Post-bariatric: lifelong supplements, annual bloods, no NSAIDs"]),
+       card("Prescribe", [
+        "Orlistat: BMI 30 (28 + risk); stop if under 5% at 3 months",
+        "Semaglutide: specialist, max **2 years**",
+        "Tirzepatide: phased primary care; stop if under **5% at 6 months**",
+        "GI effects, pancreatitis, gallstones, dehydration, aspiration",
+        "Contraception and pregnancy rules"], kind="soft")),
+  pearl("**Weight is a chronic condition: tiers, targets, stopping rules.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Check ethnicity before applying a BMI threshold.")

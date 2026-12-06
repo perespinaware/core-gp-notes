@@ -97,3 +97,54 @@ T = topic("sodium-potassium-disorders", "Sodium and potassium disorders", "Hypon
   "Safe correction rate and why", "Hypokalaemia causes and replacement", "Pseudohyperkalaemia causes", "Drug effects on sodium and potassium"],
  "about 10 minutes. Review the drug list in every electrolyte question.",
  "NICE CKS Hyponatraemia; NICE CKS Hyperkalaemia; NICE CKS Hypokalaemia; European Society of Endocrinology Clinical practice guideline on the diagnosis and treatment of hyponatraemia (2014); UK Kidney Association Clinical Practice Guidelines: Treatment of acute hyperkalaemia in adults (2020)")
+
+enrich(T,
+ basics=[
+  head("What sodium and potassium tell you"),
+  para("**Sodium** is mostly a measure of **water balance**, not salt intake. Low sodium usually means **too much water** relative to sodium: the body is holding water because of **ADH** (antidiuretic hormone), which can be released inappropriately (**SIADH**: drugs, lung and brain disease) or appropriately (low circulating volume in vomiting, heart failure, cirrhosis). Sorting causes by the patient's **fluid status** (dry, normal, overloaded) is the classic approach. Sodium that falls **fast** or goes **below 125** can cause brain swelling (confusion, seizures); sodium that is corrected **too fast** can cause **osmotic demyelination**."),
+  para("**Potassium** matters because of the **heart**: both high and low levels cause arrhythmias. Most GP hyperkalaemia is **drug-related** (ACE inhibitors, ARBs, spironolactone, trimethoprim) or **CKD**, and many 'high' results are **pseudohyperkalaemia** from a haemolysed or delayed sample. Low potassium is usually from **diuretics** or GI losses, and won't correct while **magnesium** is low."),
+  table(["Term", "Meaning"], [
+        ["**SIADH**", "Inappropriate ADH: euvolaemic hyponatraemia with concentrated urine"],
+        ["**Osmolality**", "Concentration of particles in serum or urine"],
+        ["**Pseudohyponatraemia**", "Falsely low Na from high glucose, lipids or protein"],
+        ["**Osmotic demyelination**", "Brainstem damage from too-rapid correction of chronic hyponatraemia"],
+        ["**Primary (psychogenic) polydipsia**", "Excess water drinking (often mental illness): dilute urine, low Na"],
+        ["**Pseudohyperkalaemia**", "Falsely high K from haemolysis, delay, high platelets/WCC"]], title="Key terms", w=[32, 68], k=0),
+  pearl("**Hyponatraemia: drugs first.** Thiazides and SSRIs are the AKT favourites.")],
+ example=[
+  head("The case"),
+  para("Mrs F, **79**, started **sertraline** 3 weeks ago and takes **indapamide**. She's had two falls and is a bit muddled. Na **121** (previously 136), K 3.6. Clinically euvolaemic."),
+  flow(("Recognise", "New, symptomatic hyponatraemia under 125 with two culprit drugs"),
+       ("Diagnose", "Serum/urine osmolality, urine Na, TFT, 9 am cortisol, glucose; CXR if smoker"),
+       ("Manage", "Same-day admission (under 125 and confused); stop sertraline and indapamide"),
+       ("Correct", "Slowly: no more than 10 mmol/L in 24 hours (8 if high risk); switch antidepressant later (e.g. mirtazapine)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Na 132, well, on bendroflumethiazide. Action?", "Review the thiazide, recheck; no admission"],
+        ["Smoker, Na 124, weight loss, haemoptysis?", "SIADH from **small cell lung cancer**: urgent CXR/2WW"],
+        ["K 6.4 in a well man, sample took 6 hours to reach the lab?", "Likely **pseudohyperkalaemia**: urgent repeat"],
+        ["K 2.9 not correcting with oral potassium. Check?", "**Magnesium**"],
+        ["Hypertension with K 3.1, not on diuretics?", "**Primary aldosteronism**: aldosterone:renin ratio"]], w=[44, 56]),
+  pearl("**Under 125 or symptoms → admit; correct slowly; check magnesium for stubborn low K.**")],
+ summary=[
+  row(card("Recognise", [
+        "Low Na: nausea, headache → confusion, falls, seizures",
+        "Hypovolaemic: diuretics, GI loss, Addison's",
+        "Euvolaemic: **SIADH**, hypothyroid, cortisol deficiency, polydipsia",
+        "Hypervolaemic: HF, cirrhosis, nephrotic"]),
+       card("Diagnose", [
+        "Repeat; glucose, osmolality (serum + urine), urine Na",
+        "TFT, **9 am cortisol**",
+        "SIADH: low serum osm, urine osm over 100, urine Na over 30",
+        "High K: **repeat** (haemolysis, delay)"], kind="soft")),
+  row(card("Manage", [
+        "Admit: **Na under 125**, symptoms, rapid fall, ?adrenal",
+        "SIADH: **fluid restrict**, treat cause",
+        "Correct **≤10 mmol/L per 24 h**",
+        "K under 2.5 or ECG change → admit; 6.5+ → admit"]),
+       card("Prescribe", [
+        "Low Na: thiazides, SSRIs, carbamazepine, PPIs",
+        "High K: ACEi/ARB, spironolactone, **trimethoprim**",
+        "Low K: diuretics, salbutamol, steroids",
+        "PPIs → low Mg"], kind="soft")),
+  pearl("**Sodium is about water; potassium is about the heart.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Start with fluid status and drug list.")

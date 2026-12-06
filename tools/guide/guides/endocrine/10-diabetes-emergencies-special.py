@@ -74,3 +74,66 @@ T = topic("diabetes-emergencies-special-situations", "Diabetes emergencies and s
   "Euglycaemic DKA", "Steroids, Ramadan, travel, surgery", "End-of-life diabetes", "Driving Group 1 vs 2 and work"],
  "about 10 minutes. Note consciousness, ketones and drugs (SGLT-2, sulfonylurea).",
  "Joint British Diabetes Societies for Inpatient Care guidelines (hypoglycaemia 2023; DKA 2023; HHS 2022; steroids 2021; perioperative 2023); Diabetes UK End of life diabetes care (2021); DVLA Assessing fitness to drive: diabetes mellitus; IDF-DAR Diabetes and Ramadan practical guidelines; NICE NG28 and NG17")
+
+enrich(T,
+ basics=[
+  head("Why diabetes emergencies happen"),
+  para("**Hypoglycaemia** happens when there is more insulin effect than glucose: too much **insulin** or **sulfonylurea**, a missed meal, exercise, alcohol or kidney impairment (drugs accumulate). The brain depends on glucose, so low levels cause first **warning symptoms** (sweating, shaking, hunger) and then **neuroglycopenia** (confusion, odd behaviour, fits). Metformin, SGLT-2 inhibitors, DPP-4 inhibitors and GLP-1 RAs alone rarely cause hypos."),
+  para("**DKA** happens when there is **too little insulin**: the body burns fat, producing ketones and acid (mostly type 1, also SGLT-2 users, in whom glucose may be **near normal**). **HHS** happens in type 2 when there's enough insulin to stop ketones but glucose climbs over days, causing severe **dehydration** and confusion. Many 'special situations' (illness, steroids, Ramadan, travel, surgery, end of life) are about **anticipating** these swings."),
+  table(["", "DKA", "HHS"], [
+        ["Who", "Type 1 (or SGLT-2 users)", "Older type 2"],
+        ["Onset", "Hours to a day", "Days"],
+        ["Ketones", "**3.0+**", "Under 3"],
+        ["Glucose", "Over 11 (may be normal on SGLT-2)", "**30+**"],
+        ["Key danger", "Acidosis, low K with treatment", "Dehydration, VTE, osmolality 320+"]], title="DKA vs HHS", w=[20, 40, 40], k=0),
+  table(["Term", "Meaning"], [
+        ["**Level 1 / 2 / 3 hypo**", "Under 4 / under 3 / needing third-party help"],
+        ["**Impaired awareness**", "No warning symptoms before confusion"],
+        ["**Sick day rules**", "Medication and monitoring plan when unwell"],
+        ["**Euglycaemic DKA**", "DKA with glucose under 11, typically on SGLT-2 inhibitors"],
+        ["**Glucagon**", "IM rescue for severe hypo (works less well with alcohol or starvation)"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Rule of 15:** 15–20 g fast carbohydrate, recheck at 15 minutes.")],
+ pre={4: [table(["Sick day rules (SADMANS)", "Temporarily stop when dehydrated/vomiting"], [
+        ["**S**ulfonylureas", "Hypoglycaemia"],
+        ["**A**CE inhibitors, **A**RBs", "AKI"],
+        ["**D**iuretics", "AKI, dehydration"],
+        ["**M**etformin", "Lactic acidosis"],
+        ["**N**SAIDs", "AKI"],
+        ["**S**GLT-2 inhibitors", "DKA"]], w=[30, 70], note="Restart 24–48 hours after eating and drinking normally. Never stop insulin; check glucose more often.")]},
+ example=[
+  head("The case"),
+  para("Mr O, **72**, type 2 diabetes on **gliclazide** and metformin, eGFR **38**. His wife finds him sweaty and confused at 11 am; capillary glucose **2.1**. He can swallow."),
+  flow(("Recognise", "Level 2 hypoglycaemia from a sulfonylurea in CKD"),
+       ("Treat", "15–20 g fast-acting glucose; recheck at 15 minutes, repeat up to 3 times; then long-acting carbohydrate"),
+       ("Decide", "Sulfonylurea hypo in an older man with CKD: low threshold to admit (recurrence for 24–36 hours)"),
+       ("Prevent", "Reduce/stop gliclazide, review targets, DVLA, glucagon training for family"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Unconscious instead?", "**Glucagon 1 mg IM** or IV glucose; 999"],
+        ["On dapagliflozin, vomiting, glucose 9, ketones 4.2?", "**Euglycaemic DKA**: hospital"],
+        ["Prednisolone 40 mg started; evening glucose 18?", "**Morning gliclazide** or **morning NPH**; monitor pre-evening meal"],
+        ["Planned hernia repair; HbA1c 80?", "Optimise first: aim **69 or less** pre-op"],
+        ["Dying, type 1 diabetes?", "Keep **once-daily basal insulin**; relax targets"]], w=[44, 56]),
+  pearl("**Sulfonylurea hypos recur: think admission.** SGLT-2 + unwell = check ketones even if glucose normal.")],
+ summary=[
+  row(card("Recognise", [
+        "Hypo: under 4; sweating, tremor → confusion, fits",
+        "DKA: ketones **3+**, glucose 11+, pH under 7.3 or bicarb under 15",
+        "**Euglycaemic DKA** on SGLT-2",
+        "HHS: glucose **30+**, osmolality **320+**, no ketosis"]),
+       card("Treat", [
+        "Conscious: **15–20 g**, recheck 15 min, then starch",
+        "Unconscious: **glucagon 1 mg IM**, 999",
+        "Sulfonylurea hypo: often **admit**",
+        "T1 + vomiting or ketones 3+ → hospital"], kind="soft")),
+  row(card("Special situations", [
+        "Steroids: afternoon peak → morning gliclazide/NPH",
+        "Ramadan: risk-assess; adjust SU/insulin; break fast if hypo",
+        "Surgery: HbA1c **69 or less**; omit SGLT-2",
+        "End of life: relax targets; T1 keep basal"]),
+       card("Sick days / driving", [
+        "**SADMANS**; never stop insulin",
+        "Group 1 insulin: notify; **five to drive**",
+        "Group 2: any severe hypo reported; finger-prick",
+        "Impaired awareness: stop driving"], kind="soft")),
+  pearl("**15 g, 15 minutes; never stop basal; SGLT-2 + unwell = ketones.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Identify the drug and the setting first.")

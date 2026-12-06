@@ -71,3 +71,5 @@ allergy e91ea5d2-0d83-4722-8e55-1cd9d05afed5/Allergy-Clinical-Immunology · card
 URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Respiratory (15 topics, 157 pages): + 15 Respiratory tests and inhalers; TB topic now shared with Infection 12
 - [x] Mental Health (17 topics, 171 pages): + 16 Assessment, organic/drug causes, therapies, ECT, driving; + 17 Domestic abuse and safeguarding; phobias, trichotillomania, cyclothymia, narcissistic PD, sleepwalking added
+
+- [x] Round 4 Endocrine: all 11 topics enriched (basics, worked example, summary); thyroid storm/myxoedema coma, sick euthyroid, SADMANS added; new 12 lipids, metabolic syndrome, FH, triglycerides, drug-induced metabolic effects, PKU/MCADD/newborn screening (NG238 verified). 116 pages.

@@ -86,3 +86,55 @@ T = topic("sex-hormones-endocrine-tumours", "Sex hormone disorders, endocrine hy
   "Primary aldosteronism", "Phaeochromocytoma", "MEN1 and MEN2", "Carcinoid syndrome"],
  "about 8 minutes. Separate primary from secondary using LH/FSH.",
  "NICE CKS Male hypogonadism; NICE CKS Gynaecomastia; NICE CKS Hirsutism; Society for Endocrinology testosterone replacement guidance; NICE NG136 Hypertension in adults; NICE NG12 (breast cancer in men); Endocrine Society guidelines on primary aldosteronism (2016) and phaeochromocytoma (2014)")
+
+enrich(T,
+ basics=[
+  head("The hormones behind this topic"),
+  para("The pituitary releases **LH and FSH**, which drive the **testes** (testosterone, sperm) and ovaries. If the **testes fail**, the pituitary shouts louder: **LH/FSH high** (primary hypogonadism). If the **pituitary or hypothalamus** fails (obesity, opioids, prolactinoma), LH/FSH are **low or inappropriately normal** (secondary). Testosterone peaks in the **morning** and drops with illness, so it must be measured **fasting before 11 am** and **repeated**."),
+  para("**Gynaecomastia** is real glandular breast tissue in men from an imbalance of **oestrogen vs androgen**: physiological in puberty and old age, or caused by drugs (spironolactone), liver disease and, rarely, a **testicular tumour**. **Hirsutism** in women means male-pattern hair from androgens; usually PCOS, but **rapid onset with virilisation** suggests an androgen-secreting tumour. Finally, a small group of **endocrine tumours** cause hypertension or flushing: **primary aldosteronism**, **phaeochromocytoma** and **carcinoid**, and the inherited **MEN** syndromes link several of them."),
+  table(["Term", "Meaning"], [
+        ["**Primary vs secondary hypogonadism**", "Testis failure (high LH/FSH) vs pituitary/hypothalamic (low/normal LH/FSH)"],
+        ["**SHBG**", "Sex hormone-binding globulin: affects free testosterone"],
+        ["**Virilisation**", "Deep voice, clitoromegaly, frontal balding, muscle bulk"],
+        ["**Aldosterone:renin ratio**", "Screening test for primary aldosteronism"],
+        ["**Metanephrines**", "Breakdown products of adrenaline: phaeochromocytoma screen"],
+        ["**5-HIAA**", "Serotonin metabolite: carcinoid screen"],
+        ["**MEN**", "Multiple endocrine neoplasia: inherited endocrine tumour syndromes"]], title="Key terms", w=[32, 68], k=0),
+  pearl("**Endocrine hypertension clues:** low potassium (aldosterone), paroxysms (phaeo), young or resistant hypertension.")],
+ example=[
+  head("The case"),
+  para("Mr B, **46**, BMI **38**, type 2 diabetes, takes **codeine** daily for back pain. He reports low libido and erectile dysfunction. A random 4 pm testosterone was **9 nmol/L**."),
+  flow(("Recognise", "Symptoms of hypogonadism with risk factors (obesity, diabetes, opioids)"),
+       ("Diagnose", "Repeat fasting 8–11 am testosterone twice, with LH, FSH, SHBG, prolactin, ferritin, HbA1c"),
+       ("Manage", "Weight loss, reduce opioids, optimise diabetes; refer if persistently low"),
+       ("Prescribe", "Testosterone only if confirmed and symptomatic, not if fertility wanted; monitor haematocrit and PSA"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["On testosterone, haematocrit 0.56. Action?", "**Stop/reduce** (over 0.54)"],
+        ["Low testosterone, high LH/FSH, tall, small testes?", "**Klinefelter**: primary"],
+        ["New unilateral gynaecomastia at 25 on spironolactone? Testes normal.", "Drug: switch to **eplerenone**; examine testes, consider hCG/AFP if any doubt"],
+        ["Episodes of headache, sweating, palpitations with BP 210/120?", "**Phaeochromocytoma**: metanephrines"],
+        ["Flushing, diarrhoea, wheeze with liver lesions?", "**Carcinoid syndrome**: urinary 5-HIAA"]], w=[44, 56]),
+  pearl("**Morning testosterone twice; LH/FSH tell you where the problem is.**")],
+ summary=[
+  row(card("Recognise", [
+        "Hypogonadism: libido, ED, fatigue, low mood",
+        "Gynaecomastia: puberty, drugs, liver, **testicular tumour**",
+        "Hirsutism: PCOS vs **rapid virilisation** (tumour)",
+        "Aldo: HTN + low K; phaeo: paroxysms; carcinoid: flush, diarrhoea, wheeze"]),
+       card("Diagnose", [
+        "Testosterone **fasting 8–11 am, repeat**; LH/FSH, prolactin, SHBG, ferritin",
+        "Gynaecomastia: examine testes; hCG, AFP, LFT, TFT",
+        "**Aldosterone:renin**; **metanephrines**; **5-HIAA**",
+        "Hirsutism: testosterone (over 5 → urgent)"], kind="soft")),
+  row(card("Manage", [
+        "Treat cause: weight, opioids, anabolic steroids",
+        "Pubertal gynaecomastia: reassure",
+        "Firm unilateral breast mass 50+ → **2WW**",
+        "Phaeo: **alpha before beta**"]),
+       card("Prescribe / genetics", [
+        "Testosterone: Hct (stop over 0.54), PSA, lipids",
+        "Spironolactone → eplerenone",
+        "**MEN1**: 3 Ps; **MEN2A**: medullary thyroid, phaeo, parathyroid; **MEN2B**: + marfanoid, neuromas",
+        "Carcinoid: octreotide"], kind="soft")),
+  pearl("**Repeat the morning testosterone; never beta-block a phaeo first.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Decide primary vs secondary from LH/FSH.")

@@ -76,3 +76,54 @@ T = topic("growth-puberty-paediatric-endocrine", "Growth, puberty and paediatric
   "Precocious puberty", "Delayed puberty", "Type 1 diabetes and congenital hypothyroidism", "Turner, Klinefelter, Prader–Willi"],
  "about 8 minutes. Learn the age cut-offs.",
  "RCPCH UK-WHO growth charts and guidance; BSPED guidance on precocious and delayed puberty; NICE NG18 Diabetes (type 1 and type 2) in children and young people (updated 2023); NICE NG246 Overweight and obesity management (2025); NHS Newborn Blood Spot Screening Programme")
+
+enrich(T,
+ basics=[
+  head("How children grow"),
+  para("Children grow fastest in **infancy**, then steadily (about **5–6 cm a year**) through childhood, then have a **pubertal growth spurt**. Growth depends on nutrition, **thyroid hormone**, **growth hormone** and, in puberty, **sex hormones**. A healthy child tracks roughly along their **centile line** on the UK-WHO chart. One measurement says little; **serial measurements** and **height velocity** tell you whether growth is normal. A child who is short but growing steadily along a low centile (with short parents) is usually healthy; a child **falling across centiles** is not."),
+  para("**Puberty** starts when the hypothalamus releases GnRH, switching on LH/FSH. The first sign is **breast budding** in girls and **testicular enlargement** in boys. Puberty that starts **too early** (girls under 8, boys under 9) or **too late** (girls 13, boys 14) needs assessment; early puberty in **boys** is more often due to disease."),
+  table(["Term", "Meaning"], [
+        ["**Centile**", "Position compared with 100 children of the same age and sex"],
+        ["**Height velocity**", "cm per year; best marker of growth health"],
+        ["**Bone age**", "Skeletal maturity on hand X-ray; delayed in constitutional delay"],
+        ["**Mid-parental height**", "Genetic target height"],
+        ["**Thelarche / adrenarche / menarche**", "Breast development / pubic hair and body odour / first period"],
+        ["**Newborn blood spot**", "Heel-prick screen at day 5 for 9 conditions"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Short and steady with short parents = probably normal. Crossing centiles = investigate.**")],
+ example=[
+  head("The case"),
+  para("Amira, **9**, has dropped from the **50th to the 9th** height centile over 2 years. She has occasional loose stools and tiredness. Parents are average height. No pubertal signs."),
+  flow(("Recognise", "Falling across centiles with GI symptoms in a girl"),
+       ("Diagnose", "Coeliac serology, TFT, FBC, ferritin, U&E, karyotype (Turner), bone age"),
+       ("Manage", "Refer paediatrics/endocrinology; treat cause (gluten-free diet if coeliac)"),
+       ("Follow up", "Serial heights on the UK-WHO chart"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Short girl, webbed neck, primary amenorrhoea at 15?", "**Turner** (45,X): karyotype; echo for coarctation"],
+        ["7-year-old boy with pubic hair and enlarging penis?", "Precocious puberty in a boy: **urgent referral** (often pathological)"],
+        ["Girl with breast buds at 18 months, nothing else?", "**Premature thelarche**: benign, monitor"],
+        ["Boy 14, no testicular enlargement, delayed bone age, father a late bloomer?", "**Constitutional delay**; still assess/refer"],
+        ["Baby's heel-prick shows raised TSH?", "**Congenital hypothyroidism**: early levothyroxine"]], w=[44, 56]),
+  pearl("**Short girl → karyotype; early puberty in boys → refer; polyuria in a child → same day.**")],
+ summary=[
+  row(card("Recognise", [
+        "Familial short: short parents, normal velocity",
+        "Constitutional delay: delayed bone age, late bloomer",
+        "Pathological: **crossing centiles**, below 0.4th, dysmorphic",
+        "Turner, coeliac, hypothyroid, GH deficiency, Crohn's"]),
+       card("Diagnose", [
+        "MPH = (M + F) ÷ 2 **±7 cm**",
+        "Precocious: girls **under 8**, boys **under 9**",
+        "Delayed: girls no breasts by **13**, boys no testes by **14**",
+        "Primary amenorrhoea: **15**"], kind="soft")),
+  row(card("Manage", [
+        "Short girl: **karyotype**",
+        "Unexplained poor growth: **coeliac + TFT**",
+        "Suspected T1DM: **same-day** referral",
+        "Ambiguous genitalia: don't assign sex; urgent"]),
+       card("Know", [
+        "Heel prick day 5: congenital hypothyroidism, PKU, CF, sickle cell and more",
+        "CAH: salt-wasting crisis in boys at 1–3 weeks",
+        "Klinefelter: tall, small firm testes",
+        "Childhood obesity: 91st/98th centile"], kind="soft")),
+  pearl("**Plot, compare with parents, watch the velocity.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Learn the age cut-offs.")

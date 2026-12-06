@@ -89,3 +89,57 @@ T = topic("diabetes-care-complications", "Diabetes care processes and complicati
   "Kidney protection in diabetes", "Statin rules for type 1 and type 2", "Eye screening rules", "Autonomic neuropathy features"],
  "about 10 minutes. In foot questions, decide if the problem is 'active' first.",
  "NICE NG28 (updated 2026) and NG17 (updated); NICE NG19 Diabetic foot problems (2015, updated 2019); NICE NG203 Chronic kidney disease (2021); NHS Diabetic Eye Screening Programme; NICE NG238 Cardiovascular disease: risk assessment and lipid modification (2023)")
+
+enrich(T,
+ basics=[
+  head("How diabetes damages the body"),
+  para("Years of high glucose damage blood vessels in two ways. **Microvascular** complications affect small vessels: the **retina** (retinopathy, a leading cause of sight loss in working-age adults), the **kidney** (diabetic kidney disease, shown first by **albumin in the urine**) and **nerves** (peripheral neuropathy: numb feet that don't feel injuries; autonomic neuropathy: postural hypotension, gastroparesis, erectile dysfunction). **Macrovascular** complications are accelerated atherosclerosis: heart attack, stroke and peripheral arterial disease, the commonest cause of death in diabetes."),
+  para("The **diabetic foot** combines these: **neuropathy** (no pain warning), **ischaemia** (poor healing) and **infection**. Many amputations are preventable by annual foot risk checks, footwear, education and **same-day** action for active foot problems. That's why the **annual care processes** exist: each one finds a complication early enough to change its course."),
+  table(["Microvascular", "Macrovascular"], [
+        ["Retinopathy → screening from 12", "Coronary heart disease"],
+        ["Nephropathy → eGFR and **ACR**", "Stroke"],
+        ["Neuropathy → foot checks", "Peripheral arterial disease"],
+        ["Treat: glucose, BP, ACE inhibitor/ARB, SGLT-2", "Treat: statin, BP, smoking, SGLT-2/GLP-1 RA"]], title="Two kinds of complications", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**ACR**", "Urine albumin:creatinine ratio (3+ mg/mmol = raised)"],
+        ["**Charcot foot**", "Neuropathic joint destruction: hot, red, swollen, often painless foot"],
+        ["**Foot protection service**", "Podiatry-led service for moderate/high-risk feet"],
+        ["**Diabetic Eye Screening Programme**", "Digital retinal photography from age 12"],
+        ["**Autonomic neuropathy**", "Postural hypotension, gastroparesis, ED, sweating changes"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**A hot, red, swollen, painless foot in diabetes is Charcot until proven otherwise**: same-day/next-working-day MDT foot team.")],
+ example=[
+  head("The case"),
+  para("Mrs G, **67**, type 2 diabetes for 15 years. Monofilament: **absent sensation** in both feet. A **painless ulcer** under the first metatarsal head for 2 weeks with surrounding redness. Pedal pulses weak. ACR **35**, eGFR 52. Last retinal screen showed **background retinopathy**."),
+  flow(("Recognise", "Neuropathic ulcer with infection and possible ischaemia = active diabetic foot problem; also diabetic kidney disease (raised ACR)"),
+       ("Diagnose", "Foot risk: active problem → MDT foot service within 1 working day; swab after debridement, X-ray if osteomyelitis possible"),
+       ("Manage", "Same/next working day MDT foot referral; offload; antibiotics per NG19 for infection; review glucose, BP, statin"),
+       ("Kidneys", "ACR over 3: ACE inhibitor/ARB (titrate), SGLT-2 inhibitor, BP target, annual monitoring"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Neuropathy, no ulcer, no deformity, palpable pulses. Risk category?", "**Moderate** (neuropathy): foot protection service within 6–8 weeks"],
+        ["Previous ulcer healed. Risk?", "**High**: foot protection service within 2–4 weeks"],
+        ["Painful burning feet at night. Treatment?", "Amitriptyline, duloxetine, gabapentin or pregabalin (NICE neuropathic pain)"],
+        ["Two normal retinal screens in a row. Next interval?", "Can be **every 2 years**"],
+        ["Erectile dysfunction in diabetes. First-line?", "**PDE5 inhibitor** (check nitrates)"]], w=[44, 56]),
+  pearl("Annual care processes **find complications early**; foot problems need the **right speed** of referral.")],
+ summary=[
+  row(card("Recognise", [
+        "Micro: retinopathy, nephropathy (ACR), neuropathy",
+        "Macro: CHD, stroke, PAD",
+        "Foot: neuropathy + ischaemia + infection; **Charcot** = hot painless swollen foot",
+        "Autonomic: postural hypotension, gastroparesis, ED"]),
+       card("Diagnose (annual)", [
+        "HbA1c, BP, lipids, **eGFR + ACR**, foot check, BMI, smoking, retinal screening",
+        "Foot risk: low / **moderate** (6–8 wk) / **high** (2–4 wk) / **active** (1 working day)",
+        "ACR 3+ = kidney disease marker"], kind="soft")),
+  row(card("Manage", [
+        "Active foot problem → **MDT within 1 working day**",
+        "Education, footwear, podiatry",
+        "Retinal screening (2-yearly if 2 normal)",
+        "Mental health: diabetes distress, depression"]),
+       card("Prescribe", [
+        "ACR raised: **ACE inhibitor/ARB** + **SGLT-2**",
+        "Statin; BP control",
+        "Neuropathic pain: amitriptyline, duloxetine, gabapentinoids",
+        "ED: PDE5 inhibitor"], kind="soft")),
+  pearl("**Check the feet, the urine and the eyes every year.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Grade foot risk first.")

@@ -92,3 +92,61 @@ T = topic("type-2-diabetes", "Type 2 diabetes: diagnosis and medicines", "HbA1c 
   "NG28 2026 initial therapy by group", "SGLT-2 inhibitor safety and sick day rules", "Metformin renal thresholds and B12", "Drugs to avoid in heart failure"],
  "about 10 minutes. Look for comorbidities (CVD, HF, CKD, age under 40) before choosing drugs.",
  "NICE NG28 Type 2 diabetes in adults: management (2015, updated February 2026); NICE CKS Diabetes – type 2; NHS Diabetes Prevention Programme; MHRA SGLT-2 inhibitors: DKA (2016, 2020) and Fournier's gangrene (2019); BNF")
+
+enrich(T,
+ basics=[
+  head("What type 2 diabetes is"),
+  para("In type 2 diabetes the body still makes insulin, but the tissues (liver, muscle, fat) respond poorly to it (**insulin resistance**), and over time the pancreas can't keep up (**beta-cell failure**). Blood glucose rises. The strongest drivers are **excess body fat** (especially around the abdomen and liver), inactivity, age, family history and **ethnicity** (South Asian, Black African and African-Caribbean people develop it younger and at lower BMI). It's often silent for years, found on routine bloods, at an NHS Health Check or when complications appear."),
+  para("High glucose damages **small vessels** (eyes, kidneys, nerves) and accelerates **large-vessel** disease (heart attack, stroke, peripheral arterial disease). So care has three parts: **lower glucose** safely, **protect heart and kidneys** (statins, BP control, SGLT-2 inhibitors), and **screen for complications**. Substantial **weight loss** (around 10–15 kg) can put type 2 diabetes into **remission** in some people, which is why weight is central to treatment."),
+  table(["Type 1", "Type 2"], [
+        ["Autoimmune destruction: **no insulin**", "**Insulin resistance** + declining insulin"],
+        ["Usually young, thin, rapid onset, **ketones**", "Usually older, overweight, gradual, often no symptoms"],
+        ["**Insulin from diagnosis**; same-day referral", "Lifestyle + metformin MR + SGLT-2 inhibitor (NG28 2026)"],
+        ["Antibodies, low C-peptide", "HbA1c 48+ (twice if asymptomatic)"]], title="Type 1 vs type 2", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**HbA1c**", "Glycated haemoglobin: average glucose over about 2–3 months (mmol/mol)"],
+        ["**Non-diabetic hyperglycaemia**", "HbA1c 42–47: high risk of diabetes (prediabetes)"],
+        ["**SGLT-2 inhibitor**", "Makes kidneys excrete glucose; protects heart and kidneys"],
+        ["**GLP-1 receptor agonist**", "Injectable (or oral) gut hormone mimic: lowers glucose, appetite and weight; CV benefit"],
+        ["**DPP-4 inhibitor**", "Gliptin: modest glucose lowering, weight neutral"],
+        ["**MODY**", "Maturity-onset diabetes of the young: single-gene, strong family history"],
+        ["**Remission**", "HbA1c under 48 for at least 3 months off glucose-lowering drugs"]], title="Key terms", w=[30, 70], k=0),
+  pearl("Type 2 diabetes care = **glucose + heart + kidneys + feet + eyes + weight**. Glucose is only one-sixth of the job.")],
+ pre={1: [head("How type 2 diabetes presents in an exam stem"),
+          para("A **52-year-old** South Asian man has an HbA1c of **55** at an NHS Health Check; or a woman with recurrent **thrush**, tiredness and thirst; or a man with an **ulcer on his foot** he hadn't noticed. Watch for features that point **away** from type 2: weight loss with ketones (type 1), age over 60 with weight loss and new diabetes (pancreatic cancer), strong multi-generation family history in a slim young person (MODY).")],
+      3: [para("NG28 (2026) starts most adults on **metformin MR plus an SGLT-2 inhibitor**, then tailors by comorbidity: heart failure, atherosclerotic CVD (add a GLP-1 RA with proven benefit), CKD, early onset, obesity, frailty. **Intensify** when HbA1c reaches **58**, and **relax** targets in frailty or limited life expectancy. Always offer **structured education** and weight management, and treat **cardiovascular risk** (statin, BP).")]},
+ example=[
+  head("The case"),
+  para("Mr P, **54**, South Asian, BMI **31**, has an HbA1c of **62** and **58** on two occasions. He had an **MI** 2 years ago. eGFR **68**, ACR 4. BP 138/84. He takes atorvastatin 80 mg."),
+  flow(("Recognise", "Two HbA1c results 48 or more = type 2 diabetes; established atherosclerotic CVD"),
+       ("Diagnose", "Exclude type 1 features (no ketones/weight loss); baseline eGFR, ACR, lipids, retinal screening referral, foot check"),
+       ("Manage", "Structured education, weight management (remission possible), smoking/alcohol, BP and lipids optimised"),
+       ("Prescribe", "Metformin MR + SGLT-2 inhibitor, plus a GLP-1 RA with proven CV benefit (ASCVD); sick day rules"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["He becomes unwell with vomiting. SGLT-2 advice?", "**Stop** temporarily (sick day rules): risk of **euglycaemic DKA**"],
+        ["His eGFR falls to 28. Metformin?", "**Stop** (under 30); continue an SGLT-2 licensed for CKD"],
+        ["He develops neuropathy and macrocytosis. Check?", "**B12** (metformin)"],
+        ["HbA1c target if on gliclazide?", "**53**"],
+        ["His brother's HbA1c is 45. Advice?", "Non-diabetic hyperglycaemia: **NHS Diabetes Prevention Programme**, annual HbA1c"]], w=[44, 56]),
+  pearl("**HbA1c 48 diagnoses; 58 intensifies; SGLT-2 protects heart and kidneys; sick day rules prevent DKA.**")],
+ summary=[
+  row(card("Recognise", [
+        "Often asymptomatic; thirst, polyuria, thrush, fatigue",
+        "Risk: obesity, ethnicity, family history, age, PCOS, gestational diabetes",
+        "Not type 2: ketones/weight loss (T1), new diabetes 60+ with weight loss (pancreas), MODY"]),
+       card("Diagnose", [
+        "**HbA1c 48+** (repeat if asymptomatic); fasting **7.0+**; random **11.1+** with symptoms",
+        "**42–47** non-diabetic hyperglycaemia",
+        "Don't use HbA1c: children, T1 suspected, pregnancy, symptoms under 2 months, haemoglobinopathy"], kind="soft")),
+  row(card("Manage", [
+        "Targets: **48** (no hypo drugs), **53** (hypo drugs); intensify at **58**; relax if frail",
+        "Education, weight loss (remission), activity",
+        "Statin (QRISK3 10%+), BP, annual care processes"]),
+       card("Prescribe (NG28 2026)", [
+        "**Metformin MR + SGLT-2** for most",
+        "ASCVD: add **GLP-1 RA** with CV benefit; HF/CKD: SGLT-2",
+        "Metformin: review eGFR under 45, **stop under 30**; B12",
+        "SGLT-2: **euglycaemic DKA**, sick day rules, thrush, Fournier's",
+        "Sulfonylureas: hypos, DVLA"], kind="soft")),
+  pearl("**Treat glucose, protect heart and kidneys, chase remission.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Note comorbidities before choosing drugs.")

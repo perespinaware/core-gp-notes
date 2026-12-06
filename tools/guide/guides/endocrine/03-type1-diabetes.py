@@ -91,3 +91,56 @@ T = topic("type-1-diabetes", "Type 1 diabetes, insulin and driving", "Same-day r
   "Sick day rules for type 1", "Causes of recurrent hypos", "DVLA rules for insulin users", "Insulin prescribing safety"],
  "about 10 minutes. In driving questions, look for the glucose value and number of severe hypos.",
  "NICE NG17 Type 1 diabetes in adults: diagnosis and management (2015, updated 2022); NICE TA943 Hybrid closed loop systems (2023); DVLA Assessing fitness to drive: diabetes mellitus; NICE CKS Diabetes – type 1; NPSA/NHS Improvement insulin safety")
+
+enrich(T,
+ basics=[
+  head("What type 1 diabetes is"),
+  para("Type 1 diabetes is an **autoimmune** disease: the immune system destroys the insulin-producing **beta cells** in the pancreas. Without insulin, glucose can't enter cells, so the body breaks down fat for fuel, producing **ketones**; blood glucose and ketones rise, and within days the person can develop **diabetic ketoacidosis (DKA)**, a life-threatening emergency. That's why suspected type 1 diabetes needs **same-day** referral, not a routine fasting test."),
+  para("Treatment is **lifelong insulin**, aiming to mimic the body: a steady **basal** insulin (long-acting) plus **bolus** doses with meals (rapid-acting) adjusted to carbohydrate eaten and activity. Technology has transformed care: **continuous glucose monitoring (CGM)** for all adults, and **hybrid closed loop** systems (pump + sensor + algorithm) for many. The main risks of treatment are **hypoglycaemia** and, if insulin is missed, **DKA**."),
+  table(["Basal insulin", "Bolus insulin"], [
+        ["Long-acting: detemir, glargine, degludec", "Rapid-acting: aspart, lispro, glulisine"],
+        ["Covers background needs day and night", "Covers meals and corrects highs"],
+        ["**Never stop** (even if not eating)", "Adjusted to carbohydrate counting (DAFNE)"]], title="Basal–bolus insulin", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**C-peptide**", "Released with endogenous insulin: low in type 1"],
+        ["**Autoantibodies**", "GAD, IA-2, ZnT8: confirm autoimmune diabetes"],
+        ["**LADA**", "Latent autoimmune diabetes of adults: slow-onset type 1 in adults"],
+        ["**CGM (rtCGM, isCGM)**", "Continuous glucose monitoring: real-time or intermittently scanned"],
+        ["**Hybrid closed loop**", "Pump adjusting insulin automatically from CGM readings"],
+        ["**Hypo awareness**", "Ability to feel early warning symptoms; lost in long-standing diabetes"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Suspected type 1 = same-day referral.** A random glucose and ketones are enough; don't wait for fasting bloods.")],
+ example=[
+  head("The case"),
+  para("Ben, **19**, has lost **6 kg** in a month, is thirsty and passing urine at night. Capillary glucose **22**, blood ketones **2.1**. He's alert, drinking, not vomiting."),
+  flow(("Recognise", "Young, weight loss, osmotic symptoms, ketones = new type 1 diabetes"),
+       ("Diagnose", "Clinical diagnosis; antibodies and C-peptide only if atypical"),
+       ("Manage", "Same-day referral to the diabetes team (ketones raised: risk of DKA; vomiting or ketones 3+ = hospital)"),
+       ("Long term", "Basal–bolus insulin, CGM, structured education (DAFNE), DVLA rules, sick day rules, screen thyroid and coeliac"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["He wants to drive. Glucose before driving?", "**Over 5** ('five to drive'); check within 2 hours before and every 2 hours"],
+        ["He has a hypo while driving. Action?", "Stop safely, keys out, passenger seat, treat, **wait 45 minutes** after recovery"],
+        ["He's unwell with flu and not eating. Insulin?", "**Don't stop basal**; check glucose and ketones every 2–4 hours; extra correction doses"],
+        ["Recurrent hypos and lumpy injection sites. Cause?", "**Lipohypertrophy**: rotate sites"],
+        ["Two severe hypos (needing help) while awake in a year. Driving?", "Must notify DVLA; licence revoked"]], w=[44, 56]),
+  pearl("Type 1 questions: **same-day referral**, **never stop basal insulin**, **five to drive**.")],
+ summary=[
+  row(card("Recognise", [
+        "Weight loss, polyuria, polydipsia, **ketones**, young/thin, autoimmune history",
+        "LADA in adults; MODY if strong family history",
+        "Associated: thyroid, coeliac, Addison's, pernicious anaemia"]),
+       card("Diagnose", [
+        "**Same-day referral** if suspected",
+        "Antibodies + C-peptide if atypical",
+        "Targets: HbA1c **48 or lower**; waking 5–7, pre-meal 4–7"], kind="soft")),
+  row(card("Manage", [
+        "Basal–bolus MDI; carbohydrate counting (DAFNE)",
+        "**CGM for all adults**; hybrid closed loop if HbA1c 58+ or disabling hypos",
+        "Sick days: **never stop basal**, ketones every 2–4 h",
+        "Pre-conception: HbA1c under 48, folic acid 5 mg"]),
+       card("Prescribe / driving", [
+        "Write **'units'** in full; check device/strength",
+        "DVLA: notify (insulin); **over 5 to drive**; hypo → wait 45 min",
+        "More than 1 severe hypo/12 months (awake) → notify, licence revoked",
+        "Impaired awareness: don't drive"], kind="soft")),
+  pearl("**Insulin forever, basal never stops, five to drive.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Look for ketones and weight loss.")

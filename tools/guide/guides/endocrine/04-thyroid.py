@@ -89,3 +89,59 @@ T = topic("thyroid-disease", "Thyroid disease", "Levothyroxine, subclinical dise
   "Carbimazole agranulocytosis advice", "Radioiodine restrictions", "Thyroid eye disease red flags", "Thyroid lump referral"],
  "about 10 minutes. Write down TSH and T4 direction before reading the options.",
  "NICE NG145 Thyroid disease: assessment and management (2019); NICE CKS Hypothyroidism; NICE CKS Hyperthyroidism; NICE NG230 Thyroid cancer (2022); NICE NG12; British Thyroid Association guidance; BNF")
+
+enrich(T,
+ basics=[
+  head("How the thyroid works"),
+  para("The **pituitary** releases **TSH**, which tells the thyroid to make **T4** (mostly) and **T3** (the active hormone). Thyroid hormone sets the body's **metabolic rate**: too little slows everything (tired, cold, constipated, weight gain, slow pulse); too much speeds everything up (weight loss, heat intolerance, tremor, palpitations, AF). TSH works on **negative feedback**: when T4 is low, TSH rises; when T4 is high, TSH falls. That's why **TSH is the best single screening test** for primary thyroid disease, and why a **low T4 with a low or normal TSH** points to a **pituitary** problem."),
+  para("Most hypothyroidism in the UK is **autoimmune** (Hashimoto's, anti-TPO antibodies). Most hyperthyroidism is **Graves' disease** (TSH receptor-stimulating antibodies), then toxic nodules and thyroiditis. GPs diagnose and monitor hypothyroidism; **hyperthyroidism is referred** to endocrinology, with propranolol for symptoms meanwhile."),
+  table(["Term", "Meaning"], [
+        ["**Subclinical** hypo/hyperthyroidism", "Abnormal TSH but **normal free T4**"],
+        ["**Anti-TPO antibodies**", "Mark autoimmune thyroid disease; predict progression to hypothyroidism"],
+        ["**TRAbs**", "TSH receptor antibodies: Graves' disease"],
+        ["**Thyroiditis**", "Inflamed thyroid leaks hormone (thyrotoxic) then may go hypothyroid; self-limiting"],
+        ["**Sick euthyroid** (non-thyroidal illness)", "Abnormal TFTs during acute illness with a normal thyroid: **repeat after recovery**"],
+        ["**Thyroid storm**", "Life-threatening decompensated thyrotoxicosis"],
+        ["**Myxoedema coma**", "Severe hypothyroidism: hypothermia, confusion, bradycardia; emergency"]], title="Key terms", w=[32, 68], k=0),
+  pearl("**TSH moves opposite to T4.** Both low = think pituitary (or acute illness).")],
+ post={3: [table(["Thyroid emergency", "Recognise", "Action"], [
+        ["**Thyroid storm**", "Known or unknown hyperthyroidism + **fever**, marked **tachycardia/AF**, agitation, **delirium**, vomiting, diarrhoea, heart failure; triggered by **infection**, surgery, radioiodine, childbirth or **stopping antithyroid drugs**", "**999 / emergency admission**; hospital: beta-blocker, antithyroid drug (PTU or carbimazole), iodine, steroids, cooling"],
+        ["**Myxoedema coma**", "Older person, untreated or poorly adherent hypothyroidism: **hypothermia**, drowsiness, bradycardia, hypoventilation, hyponatraemia; triggered by cold, infection, sedatives", "**Emergency admission**: IV thyroid hormone + hydrocortisone"]], title="Emergencies", w=[20, 50, 30])]},
+ example=[
+  head("The case"),
+  para("Mrs H, **34**, has had palpitations, weight loss and heat intolerance for 2 months. Pulse **112** regular. Fine tremor, diffuse goitre, **gritty, protruding eyes**. TSH **under 0.01**, free T4 **42**. She smokes. She's planning a pregnancy next year."),
+  flow(("Recognise", "Thyrotoxicosis with diffuse goitre and eye disease = Graves' disease"),
+       ("Diagnose", "Low TSH, high T4; TRAbs confirm Graves'; check eyes for red flags"),
+       ("Manage", "Refer endocrinology; propranolol for symptoms; stop smoking; urgent eye referral if vision or colour change"),
+       ("Prescribe", "Carbimazole (specialist), sore throat advice; PTU if pregnant in first trimester; radioiodine contraindicated in pregnancy"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She has asthma. Symptom control?", "Avoid propranolol; consider a rate-limiting **calcium channel blocker** (diltiazem/verapamil) with specialist advice"],
+        ["Two weeks into carbimazole she has a sore throat. Action?", "**Urgent FBC**; stop if neutropenic"],
+        ["She now has fever 39.5, HR 150, confusion after a chest infection. Diagnosis?", "**Thyroid storm**: 999"],
+        ["Her TFTs were abnormal during pneumonia last year and normal since. Why?", "**Sick euthyroid** (non-thyroidal illness)"],
+        ["After radioiodine, how long before pregnancy?", "**6 months**"]], w=[44, 56]),
+  pearl("**Hyperthyroidism → refer; hypothyroidism → GP treats; storm and myxoedema coma → 999.**")],
+ summary=[
+  row(card("Recognise", [
+        "Hypo: tired, cold, weight gain, constipation, menorrhagia, bradycardia",
+        "Hyper: weight loss, heat, tremor, **AF**, anxiety, diarrhoea",
+        "Graves': eye disease, pretibial myxoedema, diffuse goitre",
+        "Painful thyroid + high ESR: **de Quervain's**"]),
+       card("Diagnose", [
+        "TSH first; T4 if abnormal; **both low → pituitary/sick euthyroid**",
+        "Anti-TPO (hypo); **TRAbs** (Graves')",
+        "Subclinical hypo: **TSH over 10 twice, 3 months apart** → treat",
+        "Don't test in acute illness"], kind="soft")),
+  row(card("Manage", [
+        "Hypo: levothyroxine 1.6 mcg/kg (25–50 if old/CVD); TSH **6–8 weeks**",
+        "Pregnancy: **increase by 25–50 mcg** at once",
+        "Hyper: refer; propranolol; eye red flags → urgent",
+        "**Thyroid storm / myxoedema coma → 999**"]),
+       card("Prescribe", [
+        "Carbimazole: **sore throat → FBC**",
+        "PTU: first trimester; liver",
+        "Radioiodine: no pregnancy **6 months** (men 4)",
+        "Amiodarone, lithium: TFTs 6-monthly",
+        "Levothyroxine: 4 hours from iron/calcium"], kind="soft")),
+  pearl("**TSH 6–8 weeks; sore throat = FBC; pregnancy = more levothyroxine.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Write down TSH and T4 direction before reading the options.")

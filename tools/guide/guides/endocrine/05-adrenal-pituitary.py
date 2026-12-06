@@ -86,3 +86,59 @@ T = topic("adrenal-pituitary", "Adrenal and pituitary disorders", "Addison's, st
   "Cushing's features and tests", "Prolactinoma features, causes of raised prolactin, treatment", "Acromegaly features and test", "Diabetes insipidus causes"],
  "about 10 minutes. Check for steroid use in every adrenal question.",
  "Society for Endocrinology: Adrenal insufficiency and Emergency Steroid Card guidance (2020, updated); NHS England National Patient Safety Alert: Steroid Emergency Card (2020); NICE CKS Addison's disease; NICE CKS Cushing's syndrome; NICE CKS Hyperprolactinaemia; BNF")
+
+enrich(T,
+ basics=[
+  head("How the adrenal and pituitary glands fit together"),
+  para("The **pituitary** is the master gland at the base of the brain. It sends hormones that control other glands: **ACTH** (adrenals), **TSH** (thyroid), **LH/FSH** (gonads), **GH** (growth) and **prolactin** (milk). It sits just under the **optic chiasm**, so a large pituitary tumour presses on the crossing nerve fibres and causes a **bitemporal hemianopia**."),
+  para("The **adrenal glands** make **cortisol** (stress hormone: keeps blood pressure and glucose up during illness) and **aldosterone** (keeps sodium in and potassium out). In **Addison's disease** the adrenals are destroyed (usually autoimmune), so both are lost: low sodium, high potassium, low BP, and high ACTH which darkens the skin (**pigmentation**). People on long-term **steroid tablets** switch off their own adrenals; if steroids stop suddenly or the person gets ill without extra cover, they can have an **adrenal crisis**. Too much cortisol (usually from prescribed steroids) gives **Cushing's syndrome**."),
+  table(["Hormone excess", "Hormone deficiency"], [
+        ["Prolactin: galactorrhoea, amenorrhoea", "Cortisol: Addison's / adrenal crisis"],
+        ["GH: **acromegaly**", "ADH: cranial **diabetes insipidus**"],
+        ["Cortisol: **Cushing's**", "Several pituitary hormones: **hypopituitarism** (e.g. Sheehan's after postpartum haemorrhage)"],
+        ["Aldosterone: **primary aldosteronism** (hypertension, low K)", "Aldosterone: Addison's (high K)"]], title="Too much or too little", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Short Synacthen test**", "Synthetic ACTH given; cortisol should rise. Failure = adrenal insufficiency"],
+        ["**Dexamethasone suppression test**", "Steroid should switch cortisol off; failure to suppress = Cushing's"],
+        ["**Adrenal crisis**", "Shock, vomiting, confusion, hypoglycaemia in adrenal insufficiency: **IM hydrocortisone 100 mg**"],
+        ["**Emergency Steroid Card**", "NHS card flagging steroid dependence"],
+        ["**IGF-1**", "Made in response to GH: screening test for acromegaly"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Suspected adrenal crisis: give hydrocortisone first, test later.**")],
+ example=[
+  head("The case"),
+  para("Mr D, **58**, has taken **prednisolone 15 mg** daily for polymyalgia for 5 months. He now has **vomiting and diarrhoea** for a day, feels faint on standing and is confused. BP **84/50**. Capillary glucose **3.4**."),
+  flow(("Recognise", "Steroid-dependent man with gastroenteritis, hypotension, hypoglycaemia = adrenal crisis"),
+       ("Diagnose", "Clinical; don't wait for cortisol"),
+       ("Manage", "Hydrocortisone 100 mg IM/IV now; 999; IV fluids in hospital"),
+       ("Prevent", "Emergency Steroid Card, sick day rules (double dose when febrile), IM kit if high risk, taper when stopping"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Does he qualify for an Emergency Steroid Card?", "Yes: **5 mg or more for 4 weeks or more**"],
+        ["He gets a chest infection but can take tablets. Advice?", "**Double** the steroid dose until recovered"],
+        ["Can he stop prednisolone suddenly when PMR settles?", "No: **taper** (adrenal suppression)"],
+        ["A woman on risperidone has galactorrhoea. First step?", "Check prolactin, TSH and pregnancy; review the **antipsychotic**"],
+        ["Headache and visual field loss in someone with a pituitary adenoma. Diagnosis?", "**Pituitary apoplexy**: emergency"]], w=[44, 56]),
+  pearl("**Steroid-dependent + unwell = double the dose; vomiting = IM hydrocortisone and 999.**")],
+ summary=[
+  row(card("Recognise", [
+        "Addison's: pigmentation, postural BP drop, **low Na, high K**, hypoglycaemia",
+        "Cushing's: striae, proximal myopathy, moon face; **exogenous steroids** commonest",
+        "Prolactinoma: galactorrhoea, amenorrhoea, **bitemporal hemianopia**",
+        "Acromegaly: rings, shoes, carpal tunnel, sweating"]),
+       card("Diagnose", [
+        "Addison's: **9 am cortisol → Synacthen**",
+        "Cushing's: **overnight dexamethasone suppression**, urinary free cortisol",
+        "Prolactin (drugs, TSH, pregnancy) + MRI",
+        "Acromegaly: **IGF-1**; DI: water deprivation"], kind="soft")),
+  row(card("Manage", [
+        "Unwell Addison's/crisis: **admit, hydrocortisone first**",
+        "Sick day rules: **double**; vomiting → **IM 100 mg + 999**",
+        "Card: prednisolone **5 mg+ for 4+ weeks**",
+        "Prolactinoma: **cabergoline**; visual field loss → urgent"]),
+       card("Prescribe", [
+        "Hydrocortisone + fludrocortisone (Addison's)",
+        "Never stop long-term steroids abruptly",
+        "Cabergoline: valve fibrosis, impulse control",
+        "Desmopressin: **hyponatraemia**",
+        "Lithium → nephrogenic DI"], kind="soft")),
+  pearl("**Steroids in, steroids up when ill, steroids never stopped suddenly.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Check for steroid use in every adrenal question.")

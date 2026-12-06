@@ -83,3 +83,59 @@ T = topic("calcium-parathyroid-vitamin-d", "Calcium, parathyroid and vitamin D",
   "Vitamin D thresholds and loading regimen", "Why to check calcium after loading", "Hypocalcaemia signs and causes", "Paget's features"],
  "about 10 minutes. Look at the PTH first in every high-calcium stem.",
  "NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019); NICE CKS Hypercalcaemia; NICE CKS Hypocalcaemia; NICE CKS Vitamin D deficiency in adults; National Osteoporosis Society vitamin D guideline (2018); NICE CKS Paget's disease of bone")
+
+enrich(T,
+ basics=[
+  head("How calcium is controlled"),
+  para("Blood calcium is held in a narrow range by **parathyroid hormone (PTH)** and **vitamin D**. When calcium falls, the four **parathyroid glands** release PTH, which pulls calcium from **bone**, keeps it in the **kidney** and activates vitamin D to absorb more from the **gut**. When calcium is high, PTH should switch **off**. So the key question in hypercalcaemia is: **is PTH appropriately suppressed?** If PTH is high or 'normal' despite high calcium, a parathyroid gland is overactive (**primary hyperparathyroidism**). If PTH is suppressed, calcium is coming from somewhere else, most worryingly **cancer** (bone metastases, myeloma, PTH-related peptide)."),
+  para("**Vitamin D** comes mainly from **sunlight** on skin (little in UK winters) and some from diet. Deficiency causes **osteomalacia** in adults (soft bones: aches, proximal weakness, raised ALP) and **rickets** in children (bowed legs). Always measure calcium as **corrected (adjusted) calcium**, which accounts for albumin."),
+  table(["Pattern", "Calcium", "PTH", "Think"], [
+        ["Primary hyperparathyroidism", "High", "**High or normal**", "Commonest outpatient cause"],
+        ["Malignancy", "High", "**Low**", "Myeloma, metastases, PTHrP"],
+        ["Vitamin D deficiency", "Low/normal", "**High** (secondary)", "Osteomalacia"],
+        ["CKD", "Low", "High (secondary)", "Tertiary if autonomous later"],
+        ["Hypoparathyroidism", "**Low**", "**Low**", "After thyroid surgery"]], title="Calcium and PTH patterns", w=[30, 18, 22, 30], k=0),
+  table(["Term", "Meaning"], [
+        ["**Corrected calcium**", "Total calcium adjusted for albumin"],
+        ["**PTHrP**", "PTH-related peptide made by some cancers (e.g. squamous lung)"],
+        ["**FHH**", "Familial hypocalciuric hypercalcaemia: benign, low urine calcium, don't operate"],
+        ["**Osteomalacia**", "Poorly mineralised adult bone from vitamin D deficiency"],
+        ["**Secondary hyperparathyroidism**", "PTH appropriately high because calcium/vitamin D is low"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**High calcium: look at the PTH.** High PTH = parathyroid; low PTH = look for cancer.")],
+ example=[
+  head("The case"),
+  para("Mrs A, **66**, has tiredness, constipation and thirst. Corrected calcium **2.92**, PTH **8.5** (upper normal), phosphate low, eGFR 70, vitamin D 40. DEXA last year: **osteoporosis**. She takes bendroflumethiazide."),
+  flow(("Recognise", "Mild symptomatic hypercalcaemia with high PTH = primary hyperparathyroidism"),
+       ("Diagnose", "Repeat calcium, check vitamin D; urine calcium to exclude FHH; renal stones, DEXA"),
+       ("Manage", "Calcium under 3.0 and well: no admission; refer endocrine surgery (osteoporosis = end-organ disease)"),
+       ("Prescribe", "Consider stopping the thiazide; hydrate; replace vitamin D cautiously"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Calcium 3.1, confused and vomiting. Action?", "**Same-day admission** (over 3.0 with symptoms)"],
+        ["Calcium 2.9, PTH suppressed, back pain, anaemia. Next?", "**Myeloma screen** (serum electrophoresis, free light chains)"],
+        ["Tingling lips after thyroidectomy. Cause?", "**Hypoparathyroidism** → hypocalcaemia"],
+        ["Vitamin D 18 with bone pain. Regimen?", "Loading **~300,000 IU** over 6–7 weeks, then maintenance; calcium at 1 month"],
+        ["Older man, isolated raised ALP, bowed tibia, deafness?", "**Paget's disease**"]], w=[44, 56]),
+  pearl("**PTH decides the cause; 3.0 with symptoms or 3.5 decides admission.**")],
+ summary=[
+  row(card("Recognise", [
+        "High Ca: stones, bones, groans, moans; thirst, polyuria",
+        "Low Ca: tingling, **tetany**, Chvostek, Trousseau, long QT",
+        "Osteomalacia: aches, proximal myopathy, raised ALP",
+        "Paget's: isolated raised ALP, bowing, deafness"]),
+       card("Diagnose", [
+        "Corrected Ca, **PTH**, vitamin D, U&E, phosphate, ALP",
+        "PTH high/normal → **primary HPT** (exclude FHH)",
+        "PTH low → **malignancy**, myeloma, vitamin D excess, sarcoid",
+        "Vitamin D: **under 25 deficient**, 25–50 insufficient"], kind="soft")),
+  row(card("Manage", [
+        "Admit: **over 3.5**, or **over 3.0 with symptoms**",
+        "Primary HPT: refer; surgery if symptoms, stones, osteoporosis, Ca 2.85+",
+        "Correct vitamin D **before** bisphosphonate/denosumab",
+        "Everyone: **10 micrograms** vitamin D in autumn/winter"]),
+       card("Prescribe", [
+        "Loading **~300,000 IU** then 800–2,000 IU daily",
+        "**Recheck Ca 1 month** after loading",
+        "Thiazides and lithium raise calcium",
+        "PPIs → low Mg → low Ca"], kind="soft")),
+  pearl("**PTH first; correct vitamin D before antiresorptives.**")],
+ pace="about 15 minutes to read; 10 minutes for the questions. Look at the PTH first in every high-calcium stem.")
