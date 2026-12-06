@@ -90,3 +90,57 @@ T = topic("bells-palsy-neuropathy", "Bell's palsy, peripheral neuropathy and ner
   "Peripheral neuropathy causes and screen", "Neuropathy red flags", "Common mononeuropathies", "Bell's palsy referral criteria"],
  "about 10 minutes. Check the forehead in every facial weakness stem.",
  "NICE CKS Bell's palsy; NICE CKS Neuropathy – peripheral (including drug-induced); NICE CKS Ramsay Hunt syndrome; NICE NG173 Neuropathic pain (2013, updated 2020); NICE NG19 Diabetic foot problems (2015, updated 2019)")
+
+enrich(T,
+ basics=[
+  head("Facial weakness and peripheral nerves"),
+  para("The **facial nerve** (VII) moves the muscles of facial expression. In **Bell's palsy** (an idiopathic LMN facial nerve palsy, probably viral), the **whole of one side** of the face is weak **including the forehead**. In a **stroke** (UMN lesion), the **forehead is spared** because each side of the forehead receives input from both hemispheres. Bell's palsy develops over hours to 3 days, may come with ear pain, altered taste and noise sensitivity, and most recover within months. **Ramsay Hunt syndrome** (herpes zoster of the facial nerve) adds **vesicles** in the ear or mouth and needs an **antiviral**."),
+  para("**Peripheral neuropathy** is damage to the peripheral nerves, usually length-dependent: **numbness and tingling in a 'glove and stocking'** distribution, starting in the feet. The commonest causes are **diabetes** and **alcohol**; others include **B12 deficiency**, hypothyroidism, CKD, drugs (chemotherapy, isoniazid, nitrofurantoin, metronidazole), myeloma and inherited neuropathies. **Mononeuropathies** are single nerve entrapments: **carpal tunnel** (median), **ulnar** at the elbow, **common peroneal** at the fibular head (**foot drop**), meralgia paraesthetica (lateral thigh)."),
+  table(["Bell's palsy (LMN)", "Stroke (UMN)"], [
+        ["**Forehead involved**", "**Forehead spared**"],
+        ["Can't close eye; drooping mouth", "Mouth droop; may have arm/leg weakness, speech change"],
+        ["Ear pain, taste change, hyperacusis", "Sudden, other neuro deficits"],
+        ["**Prednisolone within 72 h**", "**999**"]], title="The forehead rule", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Ramsay Hunt syndrome**", "Facial palsy + vesicles (VZV): steroid + antiviral"],
+        ["**Glove and stocking**", "Distal symmetric sensory loss"],
+        ["**Foot drop**", "Weak ankle dorsiflexion: common peroneal palsy or L5 root"],
+        ["**Mononeuritis multiplex**", "Several separate nerves affected: vasculitis, diabetes"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Forehead moves = think stroke.** Forehead weak = Bell's (or another LMN cause).")],
+ example=[
+  head("The case"),
+  para("Mr L, **45**, woke with the **right side of his face drooping**. He can't close his right eye or wrinkle his right forehead. Some ear ache yesterday. No vesicles, no limb weakness, speech normal."),
+  flow(("Recognise", "Whole-side facial weakness including forehead = LMN; Bell's palsy"),
+       ("Diagnose", "Check ear and mouth for vesicles; exclude other neuro signs, parotid mass, otitis"),
+       ("Manage", "Eye protection: lubricating drops by day, ointment and tape at night; urgent eye referral if pain or redness"),
+       ("Prescribe", "Prednisolone 50 mg daily for 10 days (or 60 mg 5 days then taper) if within 72 hours; review; refer if no improvement at 3 weeks"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Vesicles in the ear canal?", "**Ramsay Hunt**: add **aciclovir/valaciclovir**; ENT"],
+        ["Forehead moves normally, arm weak?", "**Stroke**: 999"],
+        ["Foot drop after sitting cross-legged?", "**Common peroneal palsy**: usually recovers; refer if persistent"],
+        ["Tingling feet, macrocytosis, on metformin?", "**B12 deficiency**"],
+        ["Neuropathy screen bloods?", "HbA1c, B12, folate, TFT, U&E, LFT, FBC, myeloma screen; alcohol and drug history"]], w=[44, 56]),
+  pearl("**Steroids in 72 hours; protect the eye.**")],
+ summary=[
+  row(card("Recognise", [
+        "Bell's: **forehead involved**, over hours–3 days",
+        "Stroke: forehead spared",
+        "Ramsay Hunt: **vesicles**",
+        "Neuropathy: glove and stocking; foot drop"]),
+       card("Diagnose", [
+        "Examine ear, mouth, parotid, full neuro",
+        "Neuropathy: **HbA1c, B12, TFT, U&E, LFT**, myeloma screen",
+        "Drugs, alcohol",
+        "NCS for entrapments before surgery"], kind="soft")),
+  row(card("Manage", [
+        "**Eye protection** (drops, ointment, tape)",
+        "Refer if no improvement at 3 weeks or atypical",
+        "Neuropathy: foot care, treat cause",
+        "Entrapment: splints, avoid pressure"]),
+       card("Prescribe", [
+        "Bell's: **prednisolone 50 mg x 10 days** within 72 h",
+        "Ramsay Hunt: + **antiviral**",
+        "Neuropathic pain: amitriptyline, duloxetine, gabapentinoids",
+        "B12 replacement if deficient"], kind="soft")),
+  pearl("**Forehead decides; eye protection matters.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check the forehead first.")

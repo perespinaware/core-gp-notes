@@ -86,3 +86,58 @@ T = topic("migraine-primary-headache", "Migraine, tension-type and cluster heada
   "Prophylaxis options and the topiramate PPP", "Migraine with aura and contraception", "Cluster acute and preventive treatment", "Triptan contraindications"],
  "about 10 minutes. Identify the headache type before choosing a drug.",
  "NICE CG150 Headaches in over 12s: diagnosis and management (2012, updated 2021); NICE TA919 Rimegepant for treating migraine (2023); NICE TA973 Atogepant (2024); NICE TAs for erenumab, fremanezumab, galcanezumab; MHRA Drug Safety Update: topiramate pregnancy prevention programme (2024); FSRH UKMEC (2016, amended 2019); NICE CKS Migraine; NICE CKS Cluster headache")
+
+enrich(T,
+ basics=[
+  head("What primary headaches are"),
+  para("**Primary headaches** are conditions in their own right, not caused by another disease. **Tension-type headache** is the most common: a bilateral, pressing, 'tight band' headache without nausea, usually mild. **Migraine** is a recurrent, often **one-sided, throbbing** headache lasting **4–72 hours**, with **nausea**, sensitivity to **light and sound**, and worse with movement; about a third have an **aura** (visual zigzags, spreading tingling, lasting 5–60 minutes) before the headache. **Cluster headache** is rarer, mostly in men: excruciating pain around **one eye** lasting 15–180 minutes, with a red watery eye and runny nostril on that side, often at the same time each day, in clusters lasting weeks."),
+  para("A common trap is **medication-overuse headache**: taking simple analgesics on **15 or more days a month** or triptans/opioids on **10 or more days a month** for 3 months turns episodic headache into daily headache. Management depends on the type: migraine acute treatment (triptan + NSAID/paracetamol), prophylaxis if frequent, and special care with **contraception** (combined hormonal contraception is **UKMEC 4** in migraine with aura) and **pregnancy** (topiramate is teratogenic)."),
+  table(["", "Tension-type", "Migraine", "Cluster"], [
+        ["Site", "Bilateral", "Often unilateral", "**Around one eye**"],
+        ["Character", "Pressing, tight", "**Throbbing**", "Excruciating, boring"],
+        ["Duration", "30 min–7 days", "**4–72 hours**", "**15–180 minutes**"],
+        ["Features", "None or mild light/sound sensitivity", "**Nausea, photophobia, phonophobia**, aura", "**Red watery eye, runny nose**, restless"],
+        ["Acute", "Paracetamol/NSAID", "**Triptan + NSAID/paracetamol**", "**100% oxygen**, SC/nasal triptan"]], title="Comparing primary headaches", w=[16, 24, 30, 30], k=0),
+  table(["Term", "Meaning"], [
+        ["**Aura**", "Reversible neurological symptoms before/with migraine"],
+        ["**MOH**", "Medication-overuse headache"],
+        ["**Prophylaxis**", "Daily preventive drug for frequent migraine"],
+        ["**Menstrual migraine**", "Attacks around periods; frovatriptan/zolmitriptan or NSAID mini-prophylaxis"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**A headache diary** sorts type, triggers, frequency and medication overuse in one go.")],
+ example=[
+  head("The case"),
+  para("Ms G, **29**, has **throbbing left-sided headaches** with nausea and photophobia, preceded by **zigzag lights** for 20 minutes, about **6 times a month**. She takes the **combined pill** and paracetamol most days. She plans a pregnancy within a year."),
+  flow(("Recognise", "Migraine with aura; frequent attacks; possible medication overuse"),
+       ("Diagnose", "Clinical; headache diary; normal neuro exam and fundi; no imaging"),
+       ("Manage", "Stop the combined pill (UKMEC 4 with aura); offer progestogen-only or non-hormonal contraception; address analgesic overuse"),
+       ("Prescribe", "Acute: triptan + NSAID or paracetamol; prophylaxis: propranolol or amitriptyline (avoid topiramate given pregnancy plans)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Paracetamol on 18 days a month for 4 months?", "**MOH**: stop abruptly (simple analgesics); warn of worsening first"],
+        ["Man with nightly stabbing eye pain, red eye, tearing?", "**Cluster**: 100% oxygen + SC/nasal sumatriptan; verapamil prevention (specialist)"],
+        ["Propranolol contraindicated (asthma)?", "**Amitriptyline** (or topiramate if contraception secure)"],
+        ["Pregnant with migraine?", "**Paracetamol**; triptans may be considered; avoid NSAIDs in third trimester"],
+        ["Does she need a brain scan?", "No: normal exam, typical history"]], w=[44, 56]),
+  pearl("**Aura + combined pill = stop. Daily painkillers = medication overuse.**")],
+ summary=[
+  row(card("Recognise", [
+        "Tension: bilateral, pressing, mild",
+        "Migraine: unilateral, throbbing, nausea, photophobia, **4–72 h**",
+        "Cluster: eye, **15–180 min**, autonomic features",
+        "MOH: analgesics 15+ days or triptans 10+ days a month"]),
+       card("Diagnose", [
+        "Clinical; **headache diary**",
+        "Neuro exam and **fundoscopy**",
+        "**No imaging** for typical primary headache",
+        "Red flags → urgent care pathway"], kind="soft")),
+  row(card("Manage", [
+        "Migraine with aura: **no combined hormonal contraception** (UKMEC 4)",
+        "MOH: stop overused drug",
+        "Lifestyle: sleep, meals, hydration, triggers",
+        "Cluster: refer neurology"]),
+       card("Prescribe", [
+        "Migraine: **triptan + NSAID/paracetamol**; antiemetic",
+        "**No opioids**",
+        "Prophylaxis: **propranolol**, **amitriptyline**, topiramate (**teratogenic**)",
+        "Cluster: **100% oxygen**, SC/nasal triptan"], kind="soft")),
+  pearl("**Diary, type, treat, and watch the pill and the painkillers.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide the headache type first.")

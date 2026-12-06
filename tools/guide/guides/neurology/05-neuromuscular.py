@@ -87,3 +87,58 @@ T = topic("mnd-myasthenia-gbs", "Motor neurone disease, myasthenia gravis and Gu
   "Drugs that worsen myasthenia", "MND management including riluzole and NIV", "Pyridostigmine effects", "Respiratory warning signs"],
  "about 10 minutes. Check sensation, reflexes and fatigability in every weakness stem.",
  "NICE NG42 Motor neurone disease: assessment and management (2016, updated 2019); ABN Myasthenia gravis guidelines (2015); NICE CKS Guillain–Barré syndrome; NICE CKS Myasthenia gravis; BNF")
+
+enrich(T,
+ basics=[
+  head("Where the weakness comes from"),
+  para("Weakness can arise anywhere from the brain to the muscle. **Upper motor neurone (UMN)** lesions (brain, spinal cord) cause **spasticity, brisk reflexes and upgoing plantars**. **Lower motor neurone (LMN)** lesions (anterior horn cell, nerve root, peripheral nerve) cause **wasting, fasciculations, floppiness and reduced reflexes**. The **neuromuscular junction** (myasthenia) causes **fatigable** weakness with normal reflexes. **Muscle** disease causes proximal weakness."),
+  para("Three conditions are AKT favourites. **Motor neurone disease (MND)** destroys motor neurones: a **mix of UMN and LMN signs**, fasciculations, **no sensory loss**, often bulbar symptoms (dysarthria, dysphagia); it's progressive and fatal, with MDT care and **riluzole**. **Myasthenia gravis** is autoimmune blocking of acetylcholine receptors: weakness that **worsens with use** (ptosis and diplopia by evening), sometimes bulbar or respiratory crisis. **Guillain–Barré syndrome** is post-infective (often Campylobacter) nerve inflammation: **ascending weakness, areflexia**, risk of respiratory failure: **emergency admission**."),
+  table(["", "MND", "Myasthenia", "Guillain–Barré"], [
+        ["Signs", "**UMN + LMN**, fasciculations", "**Fatigable** weakness, ptosis, diplopia", "**Ascending** weakness, **areflexia**"],
+        ["Sensation", "**Normal**", "Normal", "Mild tingling"],
+        ["Time course", "Months, progressive", "Fluctuating", "Days–weeks after infection"],
+        ["Test", "EMG (specialist)", "AChR antibodies, CT thymus", "Nerve conduction, LP (hospital)"],
+        ["Danger", "Respiratory failure, dysphagia", "**Myasthenic crisis**", "**Respiratory failure**, autonomic"]], title="Telling them apart", w=[14, 28, 30, 28], k=0),
+  table(["Term", "Meaning"], [
+        ["**Fasciculation**", "Visible twitching of muscle fibres (LMN)"],
+        ["**Bulbar palsy**", "Weakness of speech/swallowing muscles"],
+        ["**FVC**", "Forced vital capacity: monitors respiratory muscle strength"],
+        ["**Pyridostigmine**", "Symptomatic treatment for myasthenia"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Some drugs worsen myasthenia**: aminoglycosides, macrolides, quinolones, beta-blockers, magnesium.")],
+ example=[
+  head("The case"),
+  para("Mr Y, **34**, had **diarrhoea** 2 weeks ago. Over 3 days he's developed **tingling in his feet** and **weakness climbing stairs**, now affecting his hands. Knee and ankle reflexes are **absent**. He feels breathless lying flat."),
+  flow(("Recognise", "Post-infective ascending weakness with areflexia = Guillain–Barré syndrome"),
+       ("Diagnose", "Clinical; hospital nerve conduction and lumbar puncture"),
+       ("Manage", "Emergency admission (respiratory monitoring: FVC)"),
+       ("Treat", "IV immunoglobulin or plasma exchange (hospital); rehabilitation"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Drooping eyelids and double vision worse in the evening?", "**Myasthenia**: AChR antibodies; urgent neurology"],
+        ["Myasthenia with breathlessness or swallowing difficulty?", "**Myasthenic crisis**: emergency"],
+        ["Wasting and fasciculations in the hands, brisk knee reflexes, no sensory loss?", "**MND**: urgent neurology"],
+        ["MND drug?", "**Riluzole** (specialist)"],
+        ["Myasthenia patient prescribed clarithromycin?", "Avoid if possible (can worsen myasthenia)"]], w=[44, 56]),
+  pearl("**Ascending + areflexia = admit. Fatigable = myasthenia. UMN + LMN, no sensory loss = MND.**")],
+ summary=[
+  row(card("Recognise", [
+        "UMN: spastic, brisk, upgoing plantars",
+        "LMN: wasting, fasciculations, reduced reflexes",
+        "Myasthenia: **fatigable**, ptosis, diplopia",
+        "GBS: **ascending**, areflexia, post-infection"]),
+       card("Diagnose", [
+        "MND: clinical + EMG",
+        "Myasthenia: **AChR antibodies**, CT thymus",
+        "GBS: hospital NCS, LP",
+        "Respiratory: FVC"], kind="soft")),
+  row(card("Manage", [
+        "GBS → **emergency admission**",
+        "Myasthenic crisis → emergency",
+        "MND, myasthenia → **urgent neurology**",
+        "MND: MDT, nutrition (gastrostomy), NIV, advance care planning"]),
+       card("Prescribe", [
+        "MND: **riluzole**",
+        "Myasthenia: **pyridostigmine**, steroids, immunosuppression",
+        "Avoid aminoglycosides, macrolides, quinolones, beta-blockers in MG",
+        "GBS: IVIg/plasma exchange (hospital)"], kind="soft")),
+  pearl("**Localise the weakness; watch the breathing.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note reflexes, fatigue and sensation.")

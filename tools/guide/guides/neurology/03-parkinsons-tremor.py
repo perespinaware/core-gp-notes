@@ -97,3 +97,59 @@ T = topic("parkinsons-tremor", "Parkinson's disease and tremor", "Refer untreate
   "NG71 first-line choices", "Drugs to avoid in Parkinson's", "Dopamine agonist warnings", "Why medicines are time-critical"],
  "about 10 minutes. Ask: rest or action tremor, and which drugs?",
  "NICE NG71 Parkinson's disease in adults (2017); NICE CKS Parkinson's disease; NICE CKS Tremor – essential; Parkinson's UK 'Get it on time' campaign; BNF; DVLA Assessing fitness to drive")
+
+enrich(T,
+ basics=[
+  head("What Parkinson's disease is"),
+  para("**Parkinson's disease** is a progressive condition in which **dopamine-producing neurons** in the substantia nigra are lost. Low dopamine in the basal ganglia causes the classic triad: **bradykinesia** (slowness, reduced amplitude, essential for diagnosis), **rest tremor** (pill-rolling, often one-sided at onset, improves with movement) and **rigidity** (cogwheel). Non-motor symptoms often come first: loss of smell, constipation, **REM sleep behaviour disorder** (acting out dreams), low mood, anxiety. Later: falls, swallowing problems, hallucinations and dementia."),
+  para("**Parkinsonism** (the same motor picture) can also be caused by **drugs** (antipsychotics, metoclopramide, prochlorperazine), vascular disease, Lewy body dementia, or atypical syndromes (PSP, MSA). The most common tremor seen in primary care is **essential tremor**: bilateral, **action/postural** tremor of hands (and head, voice), often familial, improves with **alcohol**. NICE says **refer suspected Parkinson's quickly and untreated** to a specialist."),
+  table(["Parkinson's tremor", "Essential tremor"], [
+        ["**At rest**; improves with movement", "**With action/posture** (holding a cup)"],
+        ["Usually **asymmetric**", "Usually **symmetric**"],
+        ["With bradykinesia, rigidity", "No bradykinesia"],
+        ["Worse with stress", "Family history; **better with alcohol**"],
+        ["Levodopa etc. (specialist)", "**Propranolol**, primidone"]], title="Which tremor?", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**Bradykinesia**", "Slowness with progressive reduction in amplitude (finger taps)"],
+        ["**Levodopa**", "Dopamine precursor (with carbidopa/benserazide): most effective"],
+        ["**Dopamine agonist**", "Ropinirole, pramipexole, rotigotine: impulse control risk"],
+        ["**On–off / wearing off**", "Motor fluctuations with longer disease"],
+        ["**Parkinsonism-hyperpyrexia syndrome**", "Dangerous reaction to abrupt drug withdrawal"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Never stop Parkinson's drugs abruptly** (including when nil by mouth: use a patch or alternative).")],
+ example=[
+  head("The case"),
+  para("Mr N, **68**, has a **right-hand tremor at rest** for 6 months, his writing has become **smaller**, and his wife says he **shouts in his sleep**. Finger taps slow and decreasing on the right. No antipsychotic use."),
+  flow(("Recognise", "Asymmetric rest tremor, bradykinesia, micrographia, REM sleep behaviour disorder = Parkinson's disease"),
+       ("Diagnose", "Clinical; refer to a Parkinson's specialist untreated (within 6 weeks; 2 weeks if later disease)"),
+       ("Manage", "MDT: specialist nurse, physio, OT, SLT; DVLA notification; mood and sleep"),
+       ("Prescribe", "Specialist: levodopa first-line if motor symptoms affect quality of life"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["On ropinirole, new gambling and spending?", "**Impulse control disorder**: review dopamine agonist"],
+        ["Nausea in Parkinson's: antiemetic?", "**Domperidone**; avoid metoclopramide and prochlorperazine"],
+        ["Hallucinations and agitation?", "Review drugs; avoid haloperidol; **quetiapine/clozapine** (specialist)"],
+        ["Admitted nil by mouth?", "**Don't stop**: rotigotine patch or NG levodopa (specialist advice)"],
+        ["Bilateral hand tremor holding a cup, better after wine?", "**Essential tremor**: propranolol"]], w=[44, 56]),
+  pearl("**Refer untreated; never stop abruptly; no dopamine blockers.**")],
+ summary=[
+  row(card("Recognise", [
+        "**Bradykinesia** + rest tremor and/or rigidity",
+        "Asymmetric onset; micrographia; shuffling gait",
+        "Non-motor: smell, constipation, **RBD**, mood",
+        "Drug-induced parkinsonism: antipsychotics, metoclopramide"]),
+       card("Diagnose", [
+        "Clinical; **refer untreated**",
+        "Essential tremor: action, symmetric, alcohol helps",
+        "DaTscan only if uncertain (specialist)",
+        "Lewy body: early dementia, hallucinations"], kind="soft")),
+  row(card("Manage", [
+        "MDT: PD nurse, physio, OT, SLT",
+        "Falls, swallowing, constipation, mood",
+        "DVLA notification",
+        "Advance care planning"]),
+       card("Prescribe", [
+        "**Levodopa** first-line (specialist)",
+        "Dopamine agonists: **impulse control**, sudden sleep",
+        "Antiemetic: **domperidone**",
+        "Never stop abruptly; avoid haloperidol"], kind="soft")),
+  pearl("**Slow, shaky, stiff: refer untreated.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Decide rest vs action tremor first.")

@@ -97,3 +97,59 @@ T = topic("epilepsy", "Epilepsy in adults", "Drug choice, valproate rules, pregn
   "Lamotrigine and the combined pill", "Brand categories", "Key adverse effects of each AED", "DVLA rules"],
  "about 10 minutes. Note sex, childbearing potential and other drugs in every epilepsy stem.",
  "NICE NG217 Epilepsies in children, young people and adults (2022); MHRA Drug Safety Updates: valproate (2023–2024), topiramate (2024), antiepileptic drugs switching (2017); FSRH Drug interactions with hormonal contraception (2022); DVLA Assessing fitness to drive")
+
+enrich(T,
+ basics=[
+  head("What epilepsy is"),
+  para("A **seizure** is a burst of abnormal electrical activity in the brain. **Epilepsy** is a tendency to **recurrent unprovoked seizures** (usually diagnosed after 2 unprovoked seizures, or 1 with a high recurrence risk). Seizures are **focal** (start in one area: odd sensations, déjà vu, lip-smacking, jerking of one limb; awareness may be retained or impaired) or **generalised** (both hemispheres from the start: tonic-clonic, absences, myoclonic jerks). Diagnosis is made by a **specialist** (first seizure clinic) from the history, with EEG and MRI support."),
+  para("GPs share long-term care: **adherence and side effects**, **interactions** (enzyme inducers such as carbamazepine and phenytoin reduce contraceptive effectiveness; the combined pill lowers **lamotrigine** levels), **pregnancy** (valproate and topiramate are **teratogenic**; folic acid 5 mg), **driving**, safety advice (bathing, heights, swimming), mood, and **SUDEP** risk. Don't stop antiepileptics abruptly, and keep people on the **same brand** where advised (category 1 drugs: carbamazepine, phenytoin, phenobarbital, primidone)."),
+  table(["Term", "Meaning"], [
+        ["**Focal seizure**", "Starts in one hemisphere; aware or impaired awareness"],
+        ["**Generalised seizure**", "Tonic-clonic, absence, myoclonic, atonic"],
+        ["**Status epilepticus**", "Seizure 5+ minutes or repeated without recovery"],
+        ["**SUDEP**", "Sudden unexpected death in epilepsy"],
+        ["**Valproate PPP**", "Pregnancy prevention programme (MHRA)"],
+        ["**Provoked seizure**", "Due to an acute cause (alcohol withdrawal, hypoglycaemia, hyponatraemia)"]], title="Key terms", w=[28, 72], k=0),
+  table(["Drug", "Main points"], [
+        ["**Lamotrigine**", "First-line focal and many generalised; **rash** (SJS); levels fall with combined pill"],
+        ["**Levetiracetam**", "First-line; mood change, irritability"],
+        ["**Sodium valproate**", "Effective generalised; **teratogenic**: not started in under-55s unless 2 specialists agree (MHRA 2024)"],
+        ["**Carbamazepine**", "Enzyme inducer; hyponatraemia; HLA-B*1502 (Han Chinese, Thai) SJS risk"]], title="Common antiseizure medicines", w=[24, 76], k=0),
+  pearl("**Every woman of childbearing potential on an antiseizure drug needs a contraception and pregnancy plan.**")],
+ example=[
+  head("The case"),
+  para("Ms S, **24**, has generalised epilepsy controlled on **lamotrigine**. She wants to start the **combined pill**, and asks about pregnancy and driving."),
+  flow(("Recognise", "Woman of childbearing age with epilepsy on lamotrigine"),
+       ("Contraception", "Combined pill lowers lamotrigine levels (seizure risk); lamotrigine doesn't reduce pill efficacy; IUD/IUS or implant often preferred; involve specialist if combined pill chosen"),
+       ("Pregnancy", "Plan ahead: folic acid 5 mg pre-conception and first trimester; specialist review; don't stop drugs suddenly"),
+       ("Driving", "Group 1: can drive if 12 months seizure-free (or asleep-only pattern rules)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["She's on carbamazepine instead?", "**Enzyme inducer**: avoid combined pill/POP/implant; use **IUD, IUS** or depot"],
+        ["Valproate in a 30-year-old woman?", "Must be on the **PPP** (annual risk acknowledgement, highly effective contraception)"],
+        ["Seizure while asleep only for years?", "DVLA has specific **asleep seizure** rules"],
+        ["Wants to stop medication after 3 years seizure-free?", "Specialist-led **gradual** withdrawal; no driving during and for 6 months after"],
+        ["Pharmacist switches carbamazepine brand?", "Keep **same brand** (category 1)"]], w=[44, 56]),
+  pearl("**Enzyme inducers and contraception; valproate and pregnancy; 12 months for driving.**")],
+ summary=[
+  row(card("Recognise", [
+        "Focal vs generalised seizures",
+        "Provoked causes: alcohol, glucose, Na, drugs, sleep deprivation",
+        "Status: **5+ minutes**",
+        "Mood disorders, SUDEP risk"]),
+       card("Diagnose", [
+        "First seizure → specialist **within 2 weeks**",
+        "Witness history; ECG",
+        "EEG, MRI (specialist)",
+        "Don't diagnose on one EEG"], kind="soft")),
+  row(card("Manage", [
+        "Safety: bathing (showers), heights, swimming",
+        "DVLA Group 1: **12 months** seizure-free",
+        "Pregnancy planning: **folic acid 5 mg**",
+        "Annual review; mood; SUDEP discussion"]),
+       card("Prescribe", [
+        "**Lamotrigine** or **levetiracetam** first-line",
+        "**Valproate: not in under-55s** unless two specialists agree; PPP",
+        "Enzyme inducers → **IUD/IUS/depot**",
+        "Never stop abruptly; category 1: same brand"], kind="soft")),
+  pearl("**Specialist diagnoses; GP keeps people safe on treatment.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check sex, age and the drug.")

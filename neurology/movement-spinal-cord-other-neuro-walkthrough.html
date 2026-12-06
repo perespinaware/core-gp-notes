@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movement disorders, spinal cord problems and other neurological conditions · Neurology · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Neurology</a></nav>
+<h1>Movement disorders, spinal cord problems and other neurological conditions</h1>
+<p class="sub">Topic 11 of Core Neurology for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Movement disorders, spinal cord problems and other neurological conditions data ---------- */
+const QS=[["A 19-year-old develops neck twisting and upward eye deviation after metoclopramide. Treatment?", ["Haloperidol", "Procyclidine", "Diazepam only", "Metoclopramide increase", "Levodopa"], 1, "Procyclidine. Acute dystonia."], ["A man on long-term haloperidol has lip-smacking and tongue movements. Which drug would worsen this?", ["Clozapine", "Procyclidine", "Tetrabenazine", "None", "Propranolol"], 1, "Procyclidine. Anticholinergics worsen tardive dyskinesia."], ["A man with a T4 spinal injury has sudden severe headache, flushing and BP 220/120. First action?", ["Lie him flat", "Sit him upright and check his bladder/catheter", "Give paracetamol and observe", "Start amlodipine", "Wait for ambulance without intervening"], 1, "Sit him upright and check his bladder/catheter. Autonomic dysreflexia."], ["Leg pain on walking relieved by sitting or bending forward, normal pulses. Likely?", ["Peripheral arterial disease", "Lumbar spinal stenosis", "DVT", "Hip OA", "Peripheral neuropathy"], 1, "Lumbar spinal stenosis. Neurogenic claudication."], ["A child has 7 café-au-lait macules and axillary freckling. Diagnosis?", ["Tuberous sclerosis", "Neurofibromatosis type 1", "McCune–Albright", "Normal variant", "NF2"], 1, "Neurofibromatosis type 1. Autosomal dominant."], ["Huntington's disease is inherited how?", ["Autosomal recessive", "Autosomal dominant", "X-linked recessive", "Mitochondrial", "Not inherited"], 1, "Autosomal dominant. CAG repeat expansion."], ["Fever, confusion, odd behaviour and a seizure in a previously well adult. Most likely?", ["Migraine", "Encephalitis", "Tension headache", "Bell's palsy", "Anxiety"], 1, "Encephalitis. Emergency admission."], ["A postpartum woman has a worsening headache and a seizure. Which diagnosis must be considered?", ["Tension headache", "Cerebral venous sinus thrombosis", "Bell's palsy", "Cluster headache", "Sinusitis"], 1, "Cerebral venous sinus thrombosis. Same-day emergency."], ["Weeks after a wrist fracture, a woman has burning pain, swelling, colour change and sweating of the hand. Management?", ["Immobilise for 6 weeks", "Early physiotherapy/OT and pain clinic referral", "Strong opioids long term", "Reassure only", "Antibiotics"], 1, "Early physiotherapy/OT and pain clinic referral. CRPS."], ["A child has brief eye-blinking and throat-clearing he can briefly suppress, with an urge beforehand. Likely?", ["Epilepsy", "Tic disorder", "Chorea", "Dystonia", "Myoclonus"], 1, "Tic disorder. Tics are suppressible."]];
+const SRT15=[["Treating tardive dyskinesia with procyclidine", "Trap", "An exam trap"], ["Procyclidine: Acute dystonia.", "Correct", ""], ["Missing autonomic dysreflexia in a tetraplegic patient with headache", "Trap", "An exam trap"], ["Procyclidine: Anticholinergics worsen tardive dyskinesia.", "Correct", ""], ["Confusing neurogenic and vascular claudication", "Trap", "An exam trap"], ["Sit him upright and check his bladder/catheter: Autonomic dysreflexia.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 11",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">11<\/div><div><b style=\"font-size:20px\">Movement disorders, spinal cord problems and other neurological conditions<\/b><p>Tics and Tourette's, dystonia, chorea and Huntington's disease, tardive dyskinesia, drug-induced movement disorders, neurofibromatosis, spinal stenosis, syringomyelia, transverse myelitis, spinal cord injury and autonomic dysreflexia, cerebral palsy, CRPS, encephalitis, venous sinus thrombosis<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>movement disorders<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>tics: suppressible, urge, childhood<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>acute dystonia after metoclopramide or antipsychotics → procyclidine<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>tardive dyskinesia after long-term antipsychotics<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>Huntington's: autosomal dominant chorea, psychiatric change, genetic counselling<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 11: Movement disorders, spinal cord problems and other neurological conditions."], [1, "movement disorders."], [2, "tics: suppressible, urge, childhood."], [3, "acute dystonia after metoclopramide or antipsychotics → procyclidine."], [4, "tardive dyskinesia after long-term antipsychotics."], [5, "Huntington's: autosomal dominant chorea, psychiatric change, genetic counselling."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Movements, cords and the rarer conditions<\/h3><ul class=\"b\"><li>Movement disorders are abnormal involuntary movements, usually from the basal ganglia. Tics are brief, repetitive movements or sounds preceded by an urge and briefly suppressible (Tourette's when motor and vocal tics last over a year). Dystonia is sustained…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Movements, cords and the rarer conditions<\/h3><ul class=\"b\"><li>The spinal cord can be affected by compression (disc, tumour, abscess, degenerative myelopathy), inflammation (transverse myelitis, MS), a fluid cavity (syringomyelia) or injury. Spinal cord injury has lifelong consequences that GPs help manage: bladder and…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Tic<\/h3><ul class=\"b\"><li>Brief, repetitive, suppressible, urge before<\/li><li>Tourette's, transient childhood tics<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Dystonia<\/h3><ul class=\"b\"><li>Sustained twisting posture<\/li><li>Torticollis, writer's cramp, <b>acute drug reaction<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Movements, cords and the rarer conditions. Movement disorders are abnormal involuntary movements, usually from the basal ganglia. Tics are brief, repetitive movements or sounds preceded by an urge and briefly suppressible (Tourette's when motor and vocal tics last over a year). Dystonia is sustained…."], [2, "Movements, cords and the rarer conditions. The spinal cord can be affected by compression (disc, tumour, abscess, degenerative myelopathy), inflammation (transverse myelitis, MS), a fluid cavity (syringomyelia) or injury. Spinal cord injury has lifelong consequences that GPs help manage: bladder and…."], [3, "Tic. Brief, repetitive, suppressible, urge before. Tourette's, transient childhood tics."], [4, "Dystonia. Sustained twisting posture. Torticollis, writer's cramp, &lt;b&gt;acute drug reaction&lt;/b&gt;."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Chorea<\/h3><ul class=\"b\"><li>Irregular, flowing, dance-like<\/li><li><b>Huntington's<\/b>, Sydenham's, levodopa, pregnancy, hyperthyroidism<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Tardive dyskinesia<\/h3><ul class=\"b\"><li>Lip-smacking, tongue movements, grimacing<\/li><li><b>Long-term antipsychotics<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Akathisia<\/h3><ul class=\"b\"><li>Inner restlessness, can't sit still<\/li><li>Antipsychotics, SSRIs<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Myoclonus<\/h3><ul class=\"b\"><li>Sudden brief jerks<\/li><li>Normal (sleep), epilepsy, metabolic, CJD<\/li><\/ul><\/div><\/div>",b:[[1, "Chorea. Irregular, flowing, dance-like. &lt;b&gt;Huntington's&lt;/b&gt;, Sydenham's, levodopa, pregnancy, hyperthyroidism."], [2, "Tardive dyskinesia. Lip-smacking, tongue movements, grimacing. &lt;b&gt;Long-term antipsychotics&lt;/b&gt;."], [3, "Akathisia. Inner restlessness, can't sit still. Antipsychotics, SSRIs."], [4, "Myoclonus. Sudden brief jerks. Normal (sleep), epilepsy, metabolic, CJD."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Autonomic dysreflexia<\/h3><ul class=\"b\"><li>Massive sympathetic response below a high spinal injury<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Neurogenic claudication<\/h3><ul class=\"b\"><li>Leg pain on walking from spinal stenosis<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Syringomyelia<\/h3><ul class=\"b\"><li>Fluid cavity in the cord: 'cape-like' loss of pain and temperature<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>CRPS<\/h3><ul class=\"b\"><li>Complex regional pain syndrome: disproportionate pain with autonomic changes<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Acute dystonia after metoclopramide in a young woman<\/b>: frightening but treatable (procyclidine).<\/div>",b:[[1, "Autonomic dysreflexia. Massive sympathetic response below a high spinal injury."], [2, "Neurogenic claudication. Leg pain on walking from spinal stenosis."], [3, "Syringomyelia. Fluid cavity in the cord: 'cape-like' loss of pain and temperature."], [4, "CRPS. Complex regional pain syndrome: disproportionate pain with autonomic changes."], [5, "Acute dystonia after metoclopramide in a young woman: frightening but treatable (procyclidine)."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Huntington's disease<\/h3><ul class=\"b\"><li><b>Autosomal dominant<\/b> (CAG repeat; anticipation)<\/li><li>Onset typically 30–50: <b>chorea<\/b>, clumsiness<\/li><li><b>Psychiatric/behavioural change<\/b>, depression, suicide risk<\/li><li>Cognitive decline (dementia)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Neurofibromatosis<\/h3><ul class=\"b\"><li>NF1: 6+ café-au-lait macules, axillary/inguinal freckling, neurofibromas, Lisch nodules, optic glioma; learning difficulties; hypertension (phaeo, renal artery…<\/li><li><b>NF2<\/b>: <b>bilateral vestibular schwannomas<\/b> (hearing loss, tinnitus), meningiomas<\/li><li>Refer to genetics/specialist; annual BP and review<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Lumbar spinal stenosis<\/h3><ul class=\"b\"><li>Older; <b>buttock/leg pain on walking or standing<\/b>, relieved by <b>sitting or bending forward<\/b> (shopping trolley sign); pulses normal<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Vascular claudication (compare)<\/h3><ul class=\"b\"><li>Calf pain on walking, relieved by standing still; <b>weak pulses<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Huntington's disease. &lt;b&gt;Autosomal dominant&lt;/b&gt; (CAG repeat; anticipation). Onset typically 30–50: &lt;b&gt;chorea&lt;/b&gt;, clumsiness. &lt;b&gt;Psychiatric/behavioural change&lt;/b&gt;, depression, suicide risk. Cognitive decline (dementia)."], [2, "Neurofibromatosis. NF1: 6+ café-au-lait macules, axillary/inguinal freckling, neurofibromas, Lisch nodules, optic glioma; learning difficulties; hypertension (phaeo, renal artery…. &lt;b&gt;NF2&lt;/b&gt;: &lt;b&gt;bilateral vestibular schwannomas&lt;/b&gt; (hearing loss, tinnitus), meningiomas. Refer to genetics/specialist; annual BP and review."], [3, "Lumbar spinal stenosis. Older; &lt;b&gt;buttock/leg pain on walking or standing&lt;/b&gt;, relieved by &lt;b&gt;sitting or bending forward&lt;/b&gt; (shopping trolley sign); pulses normal."], [4, "Vascular claudication (compare). Calf pain on walking, relieved by standing still; &lt;b&gt;weak pulses&lt;/b&gt;."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Cervical myelopathy<\/h3><ul class=\"b\"><li>Clumsy hands, gait, UMN signs<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Syringomyelia<\/h3><ul class=\"b\"><li>Cape-like loss of pain/temperature, hand wasting, painless burns<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Transverse myelitis<\/h3><ul class=\"b\"><li>Over days: bilateral weakness, sensory level, bladder dysfunction (post-infection, MS)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Cord compression (MSCC)<\/h3><ul class=\"b\"><li>Back pain + weakness + sensory level + sphincter change: same day<\/li><\/ul><\/div><\/div>",b:[[1, "Cervical myelopathy. Clumsy hands, gait, UMN signs."], [2, "Syringomyelia. Cape-like loss of pain/temperature, hand wasting, painless burns."], [3, "Transverse myelitis. Over days: bilateral weakness, sensory level, bladder dysfunction (post-infection, MS)."], [4, "Cord compression (MSCC). Back pain + weakness + sensory level + sphincter change: same day."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Encephalitis<\/h3><ul class=\"b\"><li>Fever, headache, <b>confusion, behaviour change, seizures<\/b>; HSV commonest<\/li><li><b>Emergency admission<\/b> (IV aciclovir in hospital)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Cerebral venous sinus thrombosis<\/h3><ul class=\"b\"><li>Headache (often progressive), seizures, focal signs, papilloedema; pregnancy/postpartum, oestrogens, dehydration, thrombophilia; rare post-adenoviral-vector vaccine…<\/li><li><b>Same-day<\/b> emergency<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>CRPS<\/h3><ul class=\"b\"><li>After injury/surgery: <b>pain out of proportion<\/b>, swelling, <b>colour and temperature change<\/b>, sweating, stiffness, hair/nail change (Budapest criteria)<\/li><li><b>Early physio/OT<\/b>, keep moving, neuropathic analgesia; <b>refer pain clinic<\/b> early<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Cerebral palsy<\/h3><ul class=\"b\"><li>Non-progressive brain injury before/around birth: spasticity, motor delay; may have epilepsy, learning disability, swallowing problems<\/li><li>MDT; spasticity, pain, nutrition, transition to adult services<\/li><\/ul><\/div><\/div>",b:[[1, "Encephalitis. Fever, headache, &lt;b&gt;confusion, behaviour change, seizures&lt;/b&gt;; HSV commonest. &lt;b&gt;Emergency admission&lt;/b&gt; (IV aciclovir in hospital)."], [2, "Cerebral venous sinus thrombosis. Headache (often progressive), seizures, focal signs, papilloedema; pregnancy/postpartum, oestrogens, dehydration, thrombophilia; rare post-adenoviral-vector vaccine…. &lt;b&gt;Same-day&lt;/b&gt; emergency."], [3, "CRPS. After injury/surgery: &lt;b&gt;pain out of proportion&lt;/b&gt;, swelling, &lt;b&gt;colour and temperature change&lt;/b&gt;, sweating, stiffness, hair/nail change (Budapest criteria). &lt;b&gt;Early physio/OT&lt;/b&gt;, keep moving, neuropathic analgesia; &lt;b&gt;refer pain clinic&lt;/b&gt; early."], [4, "Cerebral palsy. Non-progressive brain injury before/around birth: spasticity, motor delay; may have epilepsy, learning disability, swallowing problems. MDT; spasticity, pain, nutrition, transition to adult services."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Tourette's / tics<\/h3><ul class=\"b\"><li>Motor + vocal tics over 1 year; ADHD, OCD comorbidity<\/li><li>Explanation; behavioural therapy (CBIT/habit reversal); refer if severe<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\"><b>Fever + confusion or behaviour change + seizures = encephalitis until proven otherwise.<\/b><\/div>",b:[[1, "Tourette's / tics. Motor + vocal tics over 1 year; ADHD, OCD comorbidity. Explanation; behavioural therapy (CBIT/habit reversal); refer if severe."], [2, "Fever + confusion or behaviour change + seizures = encephalitis until proven otherwise."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Acute dystonia (oculogyric crisis, torticollis) after…<\/h3><ul class=\"b\"><li>Stop the drug; <b>procyclidine<\/b> (IM/IV or oral); urgent assessment if airway affected<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Tardive dyskinesia<\/h3><ul class=\"b\"><li>Review/reduce antipsychotic (specialist); avoid anticholinergics (worsen it); consider switching (e.g. clozapine)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Huntington's suspected<\/h3><ul class=\"b\"><li>Neurology; genetics; psychiatric support; capacity and advance planning<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Spinal stenosis<\/h3><ul class=\"b\"><li>Analgesia, physio, activity; refer if severe or neurological deficit (decompression)<\/li><\/ul><\/div><\/div>",b:[[1, "Acute dystonia (oculogyric crisis, torticollis) after…. Stop the drug; &lt;b&gt;procyclidine&lt;/b&gt; (IM/IV or oral); urgent assessment if airway affected."], [2, "Tardive dyskinesia. Review/reduce antipsychotic (specialist); avoid anticholinergics (worsen it); consider switching (e.g. clozapine)."], [3, "Huntington's suspected. Neurology; genetics; psychiatric support; capacity and advance planning."], [4, "Spinal stenosis. Analgesia, physio, activity; refer if severe or neurological deficit (decompression)."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Autonomic dysreflexia (injury at T6 or above): sudden severe…<\/h3><ul class=\"b\"><li>Sit upright, loosen clothing, find and remove the trigger: check catheter/bladder (blocked catheter), then bowel (constipation), skin (pressure sore, ingrown toenail);…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Spinal cord injury: long-term<\/h3><ul class=\"b\"><li>Bladder (catheter, UTIs, stones), bowel programme, <b>pressure areas<\/b>, spasticity, pain, mood, sexual health, DVT risk early, osteoporosis<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\"><b>Autonomic dysreflexia: sit them up and check the bladder first.<\/b><\/div>",b:[[1, "Autonomic dysreflexia (injury at T6 or above): sudden severe…. Sit upright, loosen clothing, find and remove the trigger: check catheter/bladder (blocked catheter), then bowel (constipation), skin (pressure sore, ingrown toenail);…."], [2, "Spinal cord injury: long-term. Bladder (catheter, UTIs, stones), bowel programme, &lt;b&gt;pressure areas&lt;/b&gt;, spasticity, pain, mood, sexual health, DVT risk early, osteoporosis."], [3, "Autonomic dysreflexia: sit them up and check the bladder first."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Metoclopramide, prochlorperazine<\/h3><ul class=\"b\"><li><b>Acute dystonia<\/b> (young women), parkinsonism; avoid in Parkinson's<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Antipsychotics<\/h3><ul class=\"b\"><li>Dystonia, parkinsonism, <b>akathisia<\/b>, <b>tardive dyskinesia<\/b>, NMS<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Levodopa<\/h3><ul class=\"b\"><li>Dyskinesia (chorea) at peak dose<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Lithium, valproate, salbutamol<\/h3><ul class=\"b\"><li>Tremor<\/li><\/ul><\/div><\/div>",b:[[1, "Metoclopramide, prochlorperazine. &lt;b&gt;Acute dystonia&lt;/b&gt; (young women), parkinsonism; avoid in Parkinson's."], [2, "Antipsychotics. Dystonia, parkinsonism, &lt;b&gt;akathisia&lt;/b&gt;, &lt;b&gt;tardive dyskinesia&lt;/b&gt;, NMS."], [3, "Levodopa. Dyskinesia (chorea) at peak dose."], [4, "Lithium, valproate, salbutamol. Tremor."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>SSRIs<\/h3><ul class=\"b\"><li>Akathisia, serotonin syndrome (clonus)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Procyclidine<\/h3><ul class=\"b\"><li>Treats acute dystonia; worsens tardive dyskinesia<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Oestrogens<\/h3><ul class=\"b\"><li>CVST risk<\/li><\/ul><\/div><\/div>",b:[[1, "SSRIs. Akathisia, serotonin syndrome (clonus)."], [2, "Procyclidine. Treats acute dystonia; worsens tardive dyskinesia."], [3, "Oestrogens. CVST risk."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Mr Q, <b>34<\/b>, has a <b>C6 spinal cord injury<\/b>. His carer calls: he has a <b>pounding headache<\/b>, is <b>flushed and sweaty above the injury<\/b>, and his BP is <b>210/110<\/b> (usual 100/60). His catheter bag has been empty for 3 hours.<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: High spinal injury + sudden severe hypertension + headache = autonomic dysreflexia<\/li><li><b>Act<\/b>: Sit him upright, legs down; loosen clothing<\/li><li><b>Find the trigger<\/b>: Blocked catheter likely: check tubing, change catheter; then check bowel, skin<\/li><li><b>Escalate<\/b>: If BP stays high: fast-acting antihypertensive per plan; 999 (risk of stroke, seizures)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Young woman with neck twisting and eyes rolling up after…<\/h3><ul class=\"b\"><li><b>Acute dystonia<\/b>: procyclidine<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Lip-smacking after years on haloperidol?<\/h3><ul class=\"b\"><li><b>Tardive dyskinesia<\/b>: specialist review; not anticholinergics<\/li><\/ul><\/div><\/div>",b:[[1, "The case. Mr Q, &lt;b&gt;34&lt;/b&gt;, has a &lt;b&gt;C6 spinal cord injury&lt;/b&gt;. His carer calls: he has a &lt;b&gt;pounding headache&lt;/b&gt;, is &lt;b&gt;flushed and sweaty above the injury&lt;/b&gt;, and his BP is &lt;b&gt;210/110&lt;/b&gt; (usual 100/60). His catheter bag has been empty for 3 hours."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: High spinal injury + sudden severe hypertension + headache = autonomic dysreflexia. &lt;b&gt;Act&lt;/b&gt;: Sit him upright, legs down; loosen clothing. &lt;b&gt;Find the trigger&lt;/b&gt;: Blocked catheter likely: check tubing, change catheter; then check bowel, skin. &lt;b&gt;Escalate&lt;/b&gt;: If BP stays high: fast-acting antihypertensive per plan; 999 (risk of stroke, seizures)."], [3, "Young woman with neck twisting and eyes rolling up after…. &lt;b&gt;Acute dystonia&lt;/b&gt;: procyclidine."], [4, "Lip-smacking after years on haloperidol?. &lt;b&gt;Tardive dyskinesia&lt;/b&gt;: specialist review; not anticholinergics."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>72-year-old with leg pain on walking, better leaning on a trolley,…<\/h3><ul class=\"b\"><li><b>Spinal stenosis<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Fever, confusion and a seizure?<\/h3><ul class=\"b\"><li><b>Encephalitis<\/b>: emergency admission<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Severe burning pain, swelling and colour change weeks after a wrist…<\/h3><ul class=\"b\"><li><b>CRPS<\/b>: early physio, refer pain<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\"><b>Drug history explains most new movement disorders.<\/b><\/div>",b:[[1, "72-year-old with leg pain on walking, better leaning on a trolley,…. &lt;b&gt;Spinal stenosis&lt;/b&gt;."], [2, "Fever, confusion and a seizure?. &lt;b&gt;Encephalitis&lt;/b&gt;: emergency admission."], [3, "Severe burning pain, swelling and colour change weeks after a wrist…. &lt;b&gt;CRPS&lt;/b&gt;: early physio, refer pain."], [4, "Drug history explains most new movement disorders."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Treating tardive dyskinesia with procyclidine<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Procyclidine: Acute dystonia.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Missing autonomic dysreflexia in a tetraplegic patient with headache<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Procyclidine: Anticholinergics worsen tardive dyskinesia.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Confusing neurogenic and vascular claudication<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Sit him upright and check his bladder/catheter: Autonomic dysreflexia.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT15)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Movement disorders<\/b>Dystonia, TD, Huntington's, tics<\/div><div class=\"num r\" data-i=\"2\"><b>Spinal<\/b>Dysreflexia, stenosis<\/div><div class=\"num r\" data-i=\"3\"><b>Other<\/b>NF1, encephalitis, CVST, CRPS<\/div><div class=\"num r\" data-i=\"4\"><b>Pearl<\/b>Drug history explains most new movement disorders.<\/div><\/div>",b:[[1, "Movement disorders: Dystonia, TD, Huntington's, tics."], [2, "Spinal: Dysreflexia, stenosis."], [3, "Other: NF1, encephalitis, CVST, CRPS."], [4, "Drug history explains most new movement disorders."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

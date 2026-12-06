@@ -93,3 +93,53 @@ T = topic("multiple-sclerosis", "Multiple sclerosis", "Presentations, referral, 
   "Spasticity first-line drugs", "Bladder and fatigue management", "Baclofen withdrawal risk", "Annual review contents"],
  "about 10 minutes. In relapse questions, check for infection first.",
  "NICE NG220 Multiple sclerosis in adults: management (2022); NICE CKS Multiple sclerosis; ABN guidance on the use of disease-modifying therapies (2015, updated); DVLA Assessing fitness to drive")
+
+enrich(T,
+ basics=[
+  head("What multiple sclerosis is"),
+  para("**Multiple sclerosis (MS)** is an immune-mediated disease in which the **myelin** coating of nerves in the **brain, optic nerves and spinal cord** is damaged, slowing or blocking nerve signals. Lesions occur in **different places at different times** ('dissemination in space and time'). It usually starts in **young adults (20–40)**, more often in **women**. Most people start with **relapsing–remitting** MS (attacks then recovery); some later develop progressive disability."),
+  para("Typical first presentations: **optic neuritis** (painful eye movements, blurred central vision, reduced colour vision over days), **sensory symptoms** (numbness, tingling, a band-like feeling), **weakness**, **double vision**, **Lhermitte's sign** (electric shock down the spine on bending the neck), bladder symptoms or **ataxia**. Symptoms of a relapse last **over 24 hours** and develop over days. Heat and infection can temporarily worsen symptoms (**pseudo-relapse**), so always check **urine and temperature** first."),
+  table(["Term", "Meaning"], [
+        ["**Demyelination**", "Loss of myelin sheath"],
+        ["**Optic neuritis**", "Inflamed optic nerve: painful vision loss, red desaturation"],
+        ["**Relapse**", "New/worse symptoms over 24 h, without infection or fever"],
+        ["**Pseudo-relapse**", "Worsening due to infection, heat or stress"],
+        ["**DMT**", "Disease-modifying therapy (specialist)"],
+        ["**Uhthoff's phenomenon**", "Symptoms worse with heat (hot bath, exercise)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Check the urine and temperature before calling it a relapse.**")],
+ example=[
+  head("The case"),
+  para("Ms A, **31**, has had **pain on moving her right eye** and **blurred vision** for 3 days; colours look washed out. Two years ago she had tingling in both legs for a month that resolved."),
+  flow(("Recognise", "Optic neuritis in a young woman with a previous neurological episode = possible MS"),
+       ("Diagnose", "Same-day/urgent ophthalmology; then neurology referral; MRI (specialist)"),
+       ("Manage", "Explain uncertainty sensitively; DVLA if relevant; support"),
+       ("Treat", "Relapses: oral methylprednisolone 500 mg daily for 5 days (specialist advice) if disabling; DMTs via neurology"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["MS patient worse with fever and dysuria?", "**Pseudo-relapse**: treat the UTI"],
+        ["Spasticity?", "**Baclofen** or **gabapentin**; physio"],
+        ["Urinary urgency, residual over 100 mL?", "Intermittent self-catheterisation (specialist)"],
+        ["Fatigue?", "Exclude anaemia/thyroid/depression; energy management, exercise"],
+        ["Facial pain in MS?", "**Trigeminal neuralgia**: carbamazepine"]], w=[44, 56]),
+  pearl("**Young adult + neuro symptoms separated in time and place = think MS.**")],
+ summary=[
+  row(card("Recognise", [
+        "20–40, women more",
+        "Optic neuritis, sensory symptoms, weakness, diplopia",
+        "**Lhermitte's**; Uhthoff's",
+        "Relapse: **over 24 h**, no infection"]),
+       card("Diagnose", [
+        "Refer neurology (MRI, McDonald criteria)",
+        "Optic neuritis → **same-day/urgent ophthalmology**",
+        "Exclude B12 deficiency, infection"], kind="soft")),
+  row(card("Manage", [
+        "**Urine and temperature first** in a 'relapse'",
+        "MDT; MS nurse",
+        "Bladder, fatigue, mood, sexual function",
+        "DVLA; vaccination before DMTs"]),
+       card("Prescribe", [
+        "Relapse: **methylprednisolone 500 mg daily, 5 days**",
+        "Spasticity: **baclofen**, **gabapentin**; don't stop abruptly",
+        "Neuropathic pain: amitriptyline, gabapentinoids",
+        "DMTs: specialist; infection risk"], kind="soft")),
+  pearl("**Rule out infection, then treat the relapse.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Check age, time course and infection.")

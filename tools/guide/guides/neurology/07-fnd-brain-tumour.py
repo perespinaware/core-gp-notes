@@ -91,3 +91,54 @@ T = topic("functional-disorders-brain-tumours", "Functional neurological disorde
   "FND management", "NG12 brain tumour rules for adults and children", "Features of raised ICP", "Dexamethasone adverse effects"],
  "about 10 minutes. Look for positive signs (FND) or progression (tumour).",
  "NICE CKS Functional neurological disorder (2023); FND guidance (neurosymptoms.org; ABN/RCPsych); NICE NG12 Suspected cancer: recognition and referral; NICE NG99 Brain tumours (primary) and brain metastases in over 16s (2018); DVLA Assessing fitness to drive")
+
+enrich(T,
+ basics=[
+  head("Two diagnoses GPs worry about getting wrong"),
+  para("**Functional neurological disorder (FND)** is a common, genuine condition in which the nervous system **functions abnormally** without structural damage: limb weakness, tremor, gait disturbance, sensory loss, dissociative (non-epileptic) seizures, speech problems. It's diagnosed on **positive clinical signs** (e.g. **Hoover's sign**: hip extension weakness that returns to normal when the other hip flexes; distractible tremor), **not by exclusion** and not as malingering. Patients need a **clear, non-blaming explanation**, physiotherapy and psychological therapy."),
+  para("**Brain tumours** are uncommon in primary care, and headache alone is rarely the presentation. More typical are **progressive** neurological deficits (weakness, speech, vision), **new-onset seizures**, **personality or cognitive change**, and features of **raised intracranial pressure** (headache worse lying or on waking, vomiting, papilloedema). NICE NG12 offers **direct-access MRI** (within 2 weeks) for adults with **progressive, subacute loss of central neurological function**; children with suspected tumours need **very urgent referral (within 48 hours)**."),
+  table(["Term", "Meaning"], [
+        ["**FND**", "Functional neurological disorder"],
+        ["**Hoover's sign**", "Positive sign of functional leg weakness"],
+        ["**Dissociative seizures**", "Non-epileptic attacks (previously 'pseudoseizures')"],
+        ["**Raised ICP**", "Morning headache, vomiting, papilloedema, drowsiness"],
+        ["**Meningioma / glioma**", "Common benign / malignant primary brain tumours"],
+        ["**Metastases**", "Most common brain tumours in adults (lung, breast, melanoma)"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**FND is a positive diagnosis.** 'Your tests are normal' isn't an explanation; 'your nervous system isn't working properly, and it can improve' is.")],
+ example=[
+  head("The case"),
+  para("Mrs B, **58**, has had **increasing clumsiness of her left hand** and **word-finding difficulty** over 6 weeks. Her husband says she's 'not herself'. Mild morning headaches. Left pronator drift."),
+  flow(("Recognise", "Progressive subacute central neurological deficit + personality change = possible brain tumour"),
+       ("Diagnose", "Direct-access MRI brain within 2 weeks (CT if MRI contraindicated), or suspected cancer pathway referral"),
+       ("Manage", "Safety-net: seizure, vomiting, drowsiness → same day; DVLA advice"),
+       ("Support", "Explain sensitively; involve family"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Papilloedema with vomiting and drowsiness?", "**Same-day** emergency (raised ICP)"],
+        ["Child with persistent morning headache and vomiting, ataxia?", "**Very urgent referral (48 h)**"],
+        ["Leg weakness with positive Hoover's sign, normal reflexes?", "**FND**: explain, physio, psychological therapy"],
+        ["Attacks with eyes closed, pelvic thrusting, long duration?", "Suggests **dissociative seizures**: specialist diagnosis (video EEG)"],
+        ["Isolated tension-type headache for years, normal exam?", "No imaging needed"]], w=[44, 56]),
+  pearl("**Progressive deficit = MRI; positive signs = FND.**")],
+ summary=[
+  row(card("Recognise", [
+        "Tumour: **progressive** deficit, new seizures, personality change, raised ICP",
+        "Headache alone rarely a tumour",
+        "FND: weakness, tremor, gait, dissociative seizures",
+        "FND positive signs: **Hoover's**, distractibility"]),
+       card("Diagnose", [
+        "Adults: **direct-access MRI within 2 weeks** (NG12)",
+        "Children: **very urgent referral (48 h)**",
+        "Papilloedema → same day",
+        "FND: specialist confirmation, positive signs"], kind="soft")),
+  row(card("Manage", [
+        "Safety-net: seizure, vomiting, drowsiness",
+        "DVLA rules for tumours/seizures",
+        "FND: explanation, **physio**, **psychological therapy**",
+        "Avoid repeated unnecessary tests"]),
+       card("Know", [
+        "Most brain tumours in adults are **metastases**",
+        "Dexamethasone for oedema (specialist)",
+        "FND is common, real and treatable",
+        "Not malingering"], kind="soft")),
+  pearl("**Progression points to structure; positive signs point to function.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Ask: is it progressive?")

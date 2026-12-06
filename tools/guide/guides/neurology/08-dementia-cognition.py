@@ -81,3 +81,59 @@ T = topic("dementia-cognitive-impairment", "Dementia, mild cognitive impairment 
   "AChE inhibitors and memantine", "BPSD and antipsychotic cautions", "Delirium", "Driving, capacity, LPA"],
  "about 10 minutes. Exclude reversible causes, then refer.",
  "NICE NG97 Dementia: assessment, management and support (2018); NICE TA217 Donepezil, galantamine, rivastigmine and memantine for Alzheimer's disease; NICE CG103 Delirium (updated 2023); NICE CKS Dementia; DVLA Assessing fitness to drive; NICE final draft guidance on lecanemab and donanemab (2025) and appeal decisions (2026)")
+
+enrich(T,
+ basics=[
+  head("What dementia is"),
+  para("**Dementia** is a progressive decline in **memory and other thinking skills** (language, attention, planning, perception) severe enough to affect **daily life**. It's a syndrome with many causes: **Alzheimer's disease** (most common; gradual memory loss first), **vascular dementia** (stepwise decline, vascular risk factors), **Lewy body dementia** (fluctuating cognition, **visual hallucinations**, parkinsonism, REM sleep behaviour disorder, severe antipsychotic sensitivity), **frontotemporal dementia** (younger, **personality and behaviour change** or language problems first) and mixed types. **Mild cognitive impairment (MCI)** is decline beyond normal ageing without loss of independence."),
+  para("The GP's role: take a history from the person and an informant, do a **cognitive test** (6CIT, GPCOG, Mini-Cog), check **bloods for reversible causes**, review **anticholinergic** and sedative drugs, screen for **depression** and **delirium**, then refer to a **memory assessment service**. After diagnosis: support, **advance care planning** and **LPA** while capacity allows, driving, carers' needs, and careful prescribing (AChEIs, memantine; avoid antipsychotics unless severe distress or risk)."),
+  table(["Type", "Clues"], [
+        ["**Alzheimer's**", "Gradual, short-term memory first, then language, orientation"],
+        ["**Vascular**", "Stepwise, vascular risk, focal signs, slowed thinking"],
+        ["**Lewy body**", "Fluctuations, **visual hallucinations**, parkinsonism, falls, RBD"],
+        ["**Frontotemporal**", "Under 65, **disinhibition**, apathy, language loss; memory early preserved"],
+        ["**Normal pressure hydrocephalus**", "**Gait** disturbance, urinary incontinence, cognitive decline"]], title="Dementia subtypes", w=[28, 72], k=0),
+  table(["Term", "Meaning"], [
+        ["**MCI**", "Mild cognitive impairment: independent but measurable decline"],
+        ["**AChEI**", "Acetylcholinesterase inhibitor: donepezil, rivastigmine, galantamine"],
+        ["**Memantine**", "NMDA antagonist: moderate–severe Alzheimer's"],
+        ["**BPSD**", "Behavioural and psychological symptoms of dementia"],
+        ["**Anticholinergic burden**", "Cumulative effect of drugs worsening cognition"]], title="Key terms", w=[28, 72], k=0),
+  pearl("**Normal pressure hydrocephalus = 'wet, wobbly, wacky'**: a potentially treatable cause.")],
+ example=[
+  head("The case"),
+  para("Mrs O, **79**, has been **repeating questions** and **missing appointments** for a year, according to her daughter. She got lost driving to a familiar shop. 6CIT score **14**. She takes **oxybutynin** for bladder symptoms."),
+  flow(("Recognise", "Gradual memory decline affecting function = possible dementia (Alzheimer's)"),
+       ("Diagnose", "Bloods: FBC, U&E, calcium, glucose/HbA1c, LFT, TFT, B12, folate; screen for depression; stop oxybutynin (anticholinergic)"),
+       ("Manage", "Refer to the memory assessment service; driving: advise to stop/inform DVLA; LPA and advance care planning; carer support"),
+       ("Prescribe", "Specialist diagnosis then AChEI for mild–moderate Alzheimer's (GP can continue)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Visual hallucinations, fluctuating alertness, shuffling gait?", "**Lewy body**: avoid antipsychotics"],
+        ["Pulse 46 on donepezil?", "**Bradycardia** (AChEI): review"],
+        ["Severe agitation and risk to others?", "Non-drug first; antipsychotic only if **severe distress/risk**, lowest dose, review at 6 weeks"],
+        ["Sudden worsening over 2 days?", "**Delirium**: look for infection, drugs, retention"],
+        ["Lecanemab or donanemab?", "**Not recommended by NICE** for NHS use"]], w=[44, 56]),
+  pearl("**Bloods, drug review, cognitive test, then memory service.**")],
+ summary=[
+  row(card("Recognise", [
+        "Progressive cognitive decline affecting daily life",
+        "Alzheimer's, vascular, **Lewy body**, frontotemporal",
+        "NPH: gait, incontinence, cognition",
+        "Delirium: acute and fluctuating"]),
+       card("Diagnose", [
+        "Cognitive test: **6CIT/GPCOG/Mini-Cog**",
+        "Bloods: **FBC, U&E, Ca, glucose, LFT, TFT, B12, folate**",
+        "Depression screen; **4AT** if delirium suspected",
+        "Refer **memory assessment service**"], kind="soft")),
+  row(card("Manage", [
+        "LPA, advance care planning while capacity allows",
+        "Driving: DVLA",
+        "Carer support; safety; social care",
+        "Reduce **anticholinergic burden**"]),
+       card("Prescribe", [
+        "**AChEI** for mild–moderate Alzheimer's (and Lewy body)",
+        "Memantine: moderate–severe or AChEI not tolerated",
+        "AChEIs: **bradycardia**, GI effects",
+        "Antipsychotics only for severe distress/risk"], kind="soft")),
+  pearl("**Exclude the reversible, refer, plan ahead.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Note the time course and subtype clues.")

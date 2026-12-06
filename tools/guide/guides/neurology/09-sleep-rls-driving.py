@@ -79,3 +79,59 @@ T = topic("sleep-rls-neuro-driving", "Sleep disorders, restless legs, dizziness 
   "IIH", "Dizziness types", "DVLA neurological rules", "Neurorehabilitation"],
  "about 8 minutes. Learn the DVLA table.",
  "NICE CKS Restless legs syndrome; NICE CKS Idiopathic intracranial hypertension; DVLA Assessing fitness to drive: a guide for medical professionals (neurological disorders); NICE NG236 Stroke rehabilitation in adults (2023); GMC Confidentiality: patients' fitness to drive")
+
+enrich(T,
+ basics=[
+  head("Sleep, restless legs and driving"),
+  para("Several neurological sleep conditions come up in the AKT. **Narcolepsy** causes **excessive daytime sleepiness** with sudden sleep attacks and **cataplexy** (sudden loss of muscle tone triggered by laughter or emotion), plus sleep paralysis and vivid hallucinations at sleep onset. **REM sleep behaviour disorder** (acting out dreams, shouting, kicking) is important because it can precede **Parkinson's** or **Lewy body dementia** by years. **Restless legs syndrome** is an urge to move the legs, worse in the evening and at rest, relieved by movement; it's linked to **iron deficiency**, pregnancy, CKD and some drugs (antidepressants, antihistamines)."),
+  para("Many neurological conditions affect **driving**. The licence holder must tell the **DVLA**; the doctor's role is to advise, document, and in rare cases where someone continues to drive unsafely, inform the DVLA (GMC guidance). Key Group 1 rules: **first unprovoked seizure 6 months**, **epilepsy 12 months** seizure-free, **TIA or stroke 1 month** (notify if residual deficit after 1 month), and conditions like narcolepsy, Parkinson's, MS and dementia need notification."),
+  table(["Condition (Group 1)", "Rule"], [
+        ["**First unprovoked seizure**", "**6 months** off (if no further risk factors)"],
+        ["**Epilepsy**", "**12 months** seizure-free"],
+        ["**TIA / stroke**", "**1 month** off; notify if deficit persists after 1 month"],
+        ["**Simple faint**", "No restriction"],
+        ["**Narcolepsy, Parkinson's, MS, dementia**", "Notify DVLA; licence depends on assessment"],
+        ["**Excessive sleepiness (OSA)**", "Don't drive until controlled; notify if moderate/severe OSA with sleepiness"]], title="Neuro driving rules", w=[36, 64], k=0),
+  table(["Term", "Meaning"], [
+        ["**Cataplexy**", "Emotion-triggered loss of tone (narcolepsy)"],
+        ["**RBD**", "REM sleep behaviour disorder"],
+        ["**Augmentation**", "Worsening RLS from dopamine agonist treatment"],
+        ["**IIH**", "Idiopathic intracranial hypertension: young, obese women; headache, papilloedema"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Restless legs: check ferritin and treat if under 75.**")],
+ example=[
+  head("The case"),
+  para("Mrs T, **52**, has an **irresistible urge to move her legs** in the evenings with creepy sensations, relieved by walking. Sleep is poor. She takes **sertraline** and **cetirizine**. Ferritin **28**."),
+  flow(("Recognise", "Evening urge to move legs relieved by movement = restless legs syndrome"),
+       ("Diagnose", "Clinical; ferritin, FBC, U&E, HbA1c; review drugs (SSRIs, antihistamines)"),
+       ("Manage", "Sleep hygiene, reduce caffeine/alcohol, stretching; review cetirizine and sertraline"),
+       ("Prescribe", "Iron replacement (ferritin under 75); if persistent: dopamine agonist or gabapentinoid (watch augmentation)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Symptoms worse and earlier on pramipexole?", "**Augmentation**: review, specialist advice"],
+        ["Daytime sleep attacks and collapse when laughing?", "**Narcolepsy with cataplexy**: sleep clinic; DVLA"],
+        ["Husband punches and shouts in his sleep?", "**RBD**: sleep clinic; watch for Parkinson's"],
+        ["Young obese woman, headache, papilloedema?", "**IIH**: same-day assessment; weight loss"],
+        ["Epileptic patient still driving after a seizure 2 months ago?", "Advise stop and inform DVLA; if refuses, GMC allows informing DVLA"]], w=[44, 56]),
+  pearl("**Ferritin for restless legs; 6, 12 and 1 month for driving.**")],
+ summary=[
+  row(card("Recognise", [
+        "RLS: evening urge, relieved by movement",
+        "Narcolepsy: daytime sleep attacks + **cataplexy**",
+        "RBD: dream enactment (Parkinson's/Lewy body risk)",
+        "IIH: young obese woman, papilloedema"]),
+       card("Diagnose", [
+        "RLS: **ferritin**, FBC, U&E, HbA1c",
+        "Narcolepsy/RBD: sleep clinic",
+        "Drug review: SSRIs, antihistamines, antipsychotics",
+        "IIH: same-day assessment"], kind="soft")),
+  row(card("Manage", [
+        "Sleep hygiene; reduce caffeine, alcohol",
+        "IIH: **weight loss**; specialist",
+        "Driving: patient informs DVLA",
+        "GMC: inform DVLA if patient continues unsafely"]),
+       card("Rules and drugs", [
+        "First seizure **6 m**; epilepsy **12 m**; TIA/stroke **1 m**",
+        "RLS: **iron if ferritin under 75**",
+        "Dopamine agonists: augmentation",
+        "Gabapentinoids: alternative"], kind="soft")),
+  pearl("**Check ferritin, check the drugs, check the driving.**")],
+ pace="about 12 minutes to read; 10 minutes for the questions. Learn the driving numbers.")
