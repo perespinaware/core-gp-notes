@@ -78,3 +78,56 @@ T = topic("diabetes-ltc", "Diabetes and non-diabetic hyperglycaemia as long-term
   "Individualised targets and frailty", "QOF statin indicators", "Escalation triggers", "Remission coding"],
  "about 8 minutes. Then revise drug detail in the Metabolic and Endocrine guide.",
  "NHS England QOF guidance 2026/27 and Annex B changes; NICE NG28 Type 2 diabetes in adults (updated 2026); NICE NG17 Type 1 diabetes in adults; NHS Diabetes Prevention Programme; NHS Type 2 Diabetes Path to Remission Programme; see Core Metabolic and Endocrine for the GP AKT")
+
+enrich(T,
+ basics=[
+  head("Diabetes care as a programme"),
+  para("Diabetes care in general practice runs as a **programme**: an accurate **register** (correct **coding of type**: type 1, type 2, MODY, LADA, pancreatic), **annual review** of the **8 care processes** (HbA1c, BP, cholesterol, creatinine/eGFR, **urine ACR**, foot check, BMI, smoking; plus retinal screening), **individualised targets**, education, and **escalation** when targets aren't met. People with **non-diabetic hyperglycaemia (NDH)** (HbA1c 42–47) and women with **previous gestational diabetes** need annual HbA1c and lifestyle support (NHS Diabetes Prevention Programme)."),
+  para("Targets should be **relaxed** in frailty, limited life expectancy or high hypoglycaemia risk, using **personalised care adjustments**. Cardiovascular protection matters as much as glucose: **statins**, BP control, SGLT-2 inhibitors and GLP-1 RAs where indicated (see Endocrine guide)."),
+  table(["8 care processes", ""], [
+        ["**HbA1c**", "**BP**"],
+        ["**Cholesterol**", "**Creatinine/eGFR**"],
+        ["**Urine ACR**", "**Foot check**"],
+        ["**BMI**", "**Smoking**"]], title="Annual care processes (+ retinal screening)", w=[50, 50], k=0),
+  table(["Term", "Meaning"], [
+        ["**NDH**", "Non-diabetic hyperglycaemia (HbA1c 42–47)"],
+        ["**NDPP**", "NHS Diabetes Prevention Programme"],
+        ["**Miscoding**", "Wrong type recorded: wrong treatment (e.g. T1 coded as T2)"]], title="Key terms", w=[24, 76], k=0),
+  pearl("**Right code, eight processes, individual targets.**")],
+ example=[
+  head("The case"),
+  para("Mr S, **33**, BMI 22, 'type 2 diabetes' diagnosed 2 years ago, on three oral agents, HbA1c rising to **78**, weight falling."),
+  flow(("Recognise", "Possible miscoding: slim, young, rapid failure of orals = type 1/LADA"),
+       ("Diagnose", "Antibodies (GAD), C-peptide; ketones"),
+       ("Manage", "Diabetes specialist; likely insulin; correct the code"),
+       ("Programme", "Structured education; annual care processes"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Previous GDM, HbA1c normal now?", "**Annual HbA1c** (QOF NDH register)"],
+        ["HbA1c 44?", "**NDH**: NDPP referral, annual HbA1c"],
+        ["Frail 88-year-old, HbA1c 65?", "**Relax target**; avoid hypos"],
+        ["Which care process detects kidney damage early?", "**Urine ACR**"],
+        ["Statin for type 2 with QRISK3 12%?", "**Atorvastatin 20 mg**"]], w=[44, 56]),
+  pearl("**Coding errors cause treatment errors.**")],
+ summary=[
+  row(card("Register", [
+        "Correct **type** coding",
+        "NDH register (42–47)",
+        "Previous GDM",
+        "Recall systems"]),
+       card("Annual review", [
+        "**8 care processes**",
+        "Retinal screening",
+        "Foot risk",
+        "Mood, education"], kind="soft")),
+  row(card("Targets", [
+        "Individualised HbA1c",
+        "**Relax** in frailty/hypo risk",
+        "BP, lipids",
+        "Personalised care adjustments"]),
+       card("Escalate", [
+        "Treatment intensification",
+        "Specialist if atypical/rapid failure",
+        "Statin, SGLT-2/GLP-1 RA",
+        "NDPP for NDH"], kind="soft")),
+  pearl("**A system, not a single test.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

@@ -78,3 +78,54 @@ T = topic("frailty-falls", "Frailty and falls", "eFI and Clinical Frailty Scale,
   "Anticoagulated head injury", "CGA content", "Strength and balance programmes", "Drugs that cause falls"],
  "about 8 minutes. Ask: frail? anticoagulated? syncope? medicines?",
  "NICE NG249 Falls: assessment and prevention in older people and in people 50 and over at higher risk (2025); British Geriatrics Society Fit for Frailty; NHS England electronic Frailty Index; NICE NG232 Head injury: assessment and early management (2023); NICE NG56 Multimorbidity (2016)")
+
+enrich(T,
+ basics=[
+  head("Frailty and falls"),
+  para("**Frailty** is a state of reduced reserve: a minor stressor (infection, new drug, a move) causes a disproportionate decline. It presents as **falls, immobility, delirium, incontinence** and fluctuating disability. Practices identify it with the **electronic Frailty Index (eFI)**, confirmed clinically with the **Clinical Frailty Scale** (1 very fit to 9 terminally ill). Moderate–severe frailty benefits from **comprehensive geriatric assessment (CGA)**: medical, functional, psychological, social and environmental review leading to a plan."),
+  para("**Falls** are common and harmful. NICE NG249 recommends asking about falls, a **multifactorial assessment** for those at risk (gait and balance, **lying and standing BP**, medicines, vision, continence, cognition, home hazards, footwear, bone health), **strength and balance training**, home hazard modification, medication review and **fracture prevention**. A head injury on **anticoagulants** needs **CT (within 8 hours)**."),
+  table(["Falls assessment item", "Why"], [
+        ["**Lying and standing BP**", "Postural hypotension"],
+        ["**Medication review**", "Sedatives, antihypertensives, anticholinergics"],
+        ["**Gait and balance**", "Strength and balance programme"],
+        ["**Vision, feet, continence, cognition**", "Modifiable causes"],
+        ["**Home hazards**", "OT assessment"],
+        ["**Bone health**", "Fracture risk and treatment"]], title="Multifactorial assessment", w=[34, 66], k=0),
+  pearl("**Every fall deserves a cause.**")],
+ example=[
+  head("The case"),
+  para("Mrs F, **86**, has fallen **three times** this year. She takes **doxazosin, amlodipine, zopiclone** and furosemide. Lying BP 142/78, standing **112/64** after 3 minutes, dizzy."),
+  flow(("Recognise", "Recurrent falls with postural hypotension and culprit drugs"),
+       ("Assess", "Multifactorial falls assessment; Clinical Frailty Scale; bone health"),
+       ("Manage", "Stop doxazosin, taper zopiclone, review diuretic; strength and balance programme; OT home visit"),
+       ("Prevent", "Fracture risk assessment and treatment; vitamin D"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Fall with head injury on apixaban?", "**CT within 8 hours**"],
+        ["How to identify frailty in the population?", "**eFI**, then clinical confirmation (CFS)"],
+        ["Most effective falls intervention?", "**Strength and balance training**"],
+        ["Can't get up after a fall, lay for hours?", "Check CK (rhabdomyolysis), pressure areas, cause"],
+        ["Moderate frailty, multiple problems?", "**CGA**"]], w=[44, 56]),
+  pearl("**Find frailty, assess falls, reduce drugs, build strength.**")],
+ summary=[
+  row(card("Recognise", [
+        "Frailty syndromes: falls, immobility, delirium, incontinence",
+        "**eFI** then **Clinical Frailty Scale**",
+        "Postural hypotension",
+        "Fear of falling"]),
+       card("Assess", [
+        "**CGA**",
+        "**Lying and standing BP**",
+        "Medicines, vision, feet, cognition",
+        "Home hazards, bone health"], kind="soft")),
+  row(card("Manage", [
+        "**Strength and balance training**",
+        "Deprescribing",
+        "OT home assessment",
+        "Fracture prevention"]),
+       card("Emergencies", [
+        "Anticoagulated head injury → **CT 8 h**",
+        "Long lie: rhabdomyolysis, pressure sores",
+        "Delirium after fall",
+        "Hip fracture"], kind="soft")),
+  pearl("**Strength, safety, fewer drugs.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

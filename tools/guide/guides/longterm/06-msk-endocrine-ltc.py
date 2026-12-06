@@ -73,3 +73,52 @@ T = topic("msk-endocrine-ltc", "Thyroid, osteoporosis, gout and inflammatory art
   "Denosumab stopping risk", "Gout urate targets", "RA annual review", "PMR steroid tapering and GCA warning signs"],
  "about 8 minutes. Then revise clinical detail in Endocrine and MSK guides.",
  "NICE NG145 Thyroid disease (2019); NOGG Clinical guideline for the prevention and treatment of osteoporosis (2022); MHRA denosumab stopping guidance; NICE NG219 Gout (2022); NICE NG100 Rheumatoid arthritis in adults (2018, updated 2020); BSR PMR and GCA guidelines; see Core Metabolic and Endocrine and Core MSK for the GP AKT")
+
+enrich(T,
+ basics=[
+  head("Thyroid, bones, gout and arthritis as long-term conditions"),
+  para("Several common conditions need simple, regular checks. **Hypothyroidism**: **annual TFT** once stable on levothyroxine. **Osteoporosis**: adherence and side effects; **bisphosphonate treatment review** after **5 years (oral)** or **3 years (zoledronate)** to consider a drug holiday; **never stop denosumab without a plan** (rebound fractures). **Gout**: urate-lowering therapy titrated to **urate under 360 µmol/L** (under 300 with tophi/frequent flares). **Inflammatory arthritis (RA)**: annual review of disease activity, CV risk, bone health, mood and function; DMARD shared care monitoring. **PMR**: slow steroid tapering with bone protection."),
+  table(["Condition", "Annual / key check"], [
+        ["**Hypothyroidism**", "**Annual TFT**"],
+        ["**Osteoporosis**", "Review at **5 years** (oral) / **3 years** (IV); denosumab plan"],
+        ["**Gout**", "Urate **under 360**"],
+        ["**RA**", "Activity, CV risk, bone, mood; DMARD bloods"],
+        ["**PMR**", "Steroid taper, bone protection, GCA symptoms"]], title="Checks", w=[24, 76], k=0),
+  pearl("**Denosumab must never just stop.**")],
+ example=[
+  head("The case"),
+  para("Mrs D, **74**, has taken **alendronic acid for 5 years**, no fractures, T-score now -2.0. Also on levothyroxine and allopurinol."),
+  flow(("Recognise", "Bisphosphonate treatment review due"),
+       ("Assess", "Fracture risk (FRAX), new fractures, steroid use"),
+       ("Manage", "Consider a **drug holiday** if risk now lower; reassess in 2 years"),
+       ("Other checks", "Annual TFT; urate on allopurinol"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["On denosumab, wants to stop?", "Needs **follow-on** bisphosphonate (specialist plan)"],
+        ["Urate 420 on allopurinol 200 mg?", "**Increase** dose (target under 360)"],
+        ["RA annual review includes?", "CV risk, bone, mood, function, DMARD monitoring"],
+        ["Levothyroxine stable: TFT how often?", "**Annually**"],
+        ["Zoledronate review?", "After **3 years**"]], w=[44, 56]),
+  pearl("**Simple checks prevent harm.**")],
+ summary=[
+  row(card("Thyroid", [
+        "Annual TFT",
+        "Dose changes: recheck 6–8 weeks",
+        "Pregnancy: increase dose",
+        "Interactions (iron, calcium)"]),
+       card("Bone", [
+        "Treatment review **5 y oral / 3 y IV**",
+        "**Denosumab: no sudden stop**",
+        "Vitamin D, calcium",
+        "Falls"], kind="soft")),
+  row(card("Gout", [
+        "Urate **under 360** (300)",
+        "Titrate ULT",
+        "Lifestyle",
+        "Review diuretics"]),
+       card("Arthritis", [
+        "RA annual review",
+        "DMARD shared care",
+        "PMR taper",
+        "CV risk"], kind="soft")),
+  pearl("**Annual checks, clear targets.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

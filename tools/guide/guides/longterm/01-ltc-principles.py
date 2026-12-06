@@ -74,3 +74,54 @@ T = topic("ltc-principles", "Principles of long-term condition care", "Registers
   "Core annual review content", "NG56 multimorbidity triggers", "Tailored multimorbidity approach", "Where to find condition detail (specialty guides)"],
  "about 8 minutes. Think register, review, targets, escalation.",
  "NHS England Changes to the GP Contract in 2026/27 (Annex B: QOF changes); NHS England Quality and Outcomes Framework guidance for 2026/27; NICE NG56 Multimorbidity: clinical assessment and management (2016); NICE NG197 Shared decision making (2021); NHS England Personalised care and support planning")
+
+enrich(T,
+ basics=[
+  head("Why long-term condition care is different"),
+  para("A **long-term condition (LTC)** can't currently be cured but can be controlled: diabetes, hypertension, asthma, COPD, CKD, heart failure, arthritis, depression and many more. Most people over 65 have **two or more** (**multimorbidity**), and many take several medicines. Care organised disease by disease leads to many appointments, conflicting advice and **treatment burden**. Good LTC care is **proactive** (registers, recall, structured reviews), **person-centred** (what matters to the person) and **coordinated** (one plan where possible)."),
+  para("Practices keep **disease registers** and are rewarded through the **Quality and Outcomes Framework (QOF)** for achieving indicators (e.g. BP and HbA1c targets). **Personalised care adjustments** allow exceptions when an indicator isn't appropriate (e.g. informed dissent, frailty, unsuitable). NICE **NG56** recommends a **tailored approach** for people with multimorbidity who have difficulty with treatment burden, multiple services, frailty, or 15+ regular medicines, using **shared decision-making** and **care and support planning**."),
+  table(["Term", "Meaning"], [
+        ["**Multimorbidity**", "Two or more long-term conditions"],
+        ["**Treatment burden**", "Workload of appointments, medicines, monitoring"],
+        ["**QOF**", "Quality and Outcomes Framework (practice incentives)"],
+        ["**Personalised care adjustment**", "Recorded reason an indicator doesn't apply"],
+        ["**Care and support planning**", "Conversation-based plan around the person's goals"],
+        ["**Shared decision-making**", "Choosing together using benefits, harms and preferences"]], title="Key terms", w=[30, 70], k=0),
+  pearl("**Ask what matters to the person before what's the matter with them.**")],
+ example=[
+  head("The case"),
+  para("Mrs M, **79**, has diabetes, CKD 3b, heart failure, OA and depression. She takes **14 medicines**, attends 6 different clinics and says she's 'worn out by it all'."),
+  flow(("Recognise", "Multimorbidity with high treatment burden (NG56 triggers)"),
+       ("Assess", "Frailty, goals, medicines (structured medication review), mood, carer support"),
+       ("Manage", "Tailored care plan: prioritise, deprescribe, combine reviews, relax targets appropriately"),
+       ("Coordinate", "Named clinician; share plan with services; personalised care adjustments documented"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Her HbA1c is 62; should she intensify?", "Probably not: **relax targets** in frailty"],
+        ["Can she be excepted from a QOF indicator?", "Yes, with a documented **personalised care adjustment**"],
+        ["Who benefits from NG56 approach?", "Treatment burden, frailty, 15+ medicines, multiple services"],
+        ["How to involve her in decisions?", "**Shared decision-making** with decision aids"],
+        ["She declines a statin after discussion?", "Respect **informed dissent**; record"]], w=[44, 56]),
+  pearl("**One person, one plan.**")],
+ summary=[
+  row(card("Recognise", [
+        "Multimorbidity, treatment burden",
+        "Polypharmacy",
+        "Frailty",
+        "Mental health with physical LTCs"]),
+       card("Organise", [
+        "Registers and recall",
+        "QOF indicators",
+        "Personalised care adjustments",
+        "Combined reviews"], kind="soft")),
+  row(card("Approach (NG56)", [
+        "Tailored, person-centred",
+        "Goals and priorities",
+        "Deprescribing",
+        "Coordinated care"]),
+       card("Tools", [
+        "Shared decision-making",
+        "Care and support planning",
+        "Social prescribing",
+        "Self-management support"], kind="soft")),
+  pearl("**Proactive, personal, coordinated.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

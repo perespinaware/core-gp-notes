@@ -79,3 +79,53 @@ T = topic("neuro-mental-ltc", "Neurological and mental health conditions as long
   "Epilepsy review and valproate rules", "Parkinson's review points", "MS review points", "Escalation triggers"],
  "about 8 minutes. Then revise clinical detail in Neurology and Mental Health guides.",
  "NHS England QOF guidance 2026/27; NICE NG217 Epilepsies in children, young people and adults (2022); NICE NG71 Parkinson's disease (2017); NICE NG220 Multiple sclerosis (2022); NICE NG97 Dementia (2018); NICE NG222 Depression in adults (2022); MHRA valproate Drug Safety Updates (2023, 2024); see Core Neurology and Core Mental Health for the GP AKT")
+
+enrich(T,
+ basics=[
+  head("Neurological and mental health conditions over time"),
+  para("**Epilepsy** reviews cover seizure control, side effects, **contraception and pregnancy** (valproate **Pregnancy Prevention Programme**: annual **Risk Acknowledgement Form** with a specialist), driving, safety and mood. **Parkinson's and MS** need coordinated MDT care, medication timing, falls, swallowing, bladder, mood and advance care planning. **Dementia** registers need a **face-to-face care plan review** (support, carers, safety, medicines, advance care planning)."),
+  para("People with **severe mental illness (SMI)** (schizophrenia, bipolar disorder, other psychoses) die 15–20 years earlier, mostly from physical illness, so they're offered an **annual physical health check**: **BMI, BP, lipids, glucose/HbA1c, alcohol, smoking** (plus medicines review and cancer screening uptake). **Depression** reviews check response (usually 2–4 weeks after starting, then regularly), side effects and suicide risk."),
+  table(["Condition", "Review must include"], [
+        ["**Epilepsy**", "Seizures, side effects, contraception/pregnancy, driving"],
+        ["**Valproate (any patient)**", "PPP; annual specialist risk acknowledgement (women)"],
+        ["**Dementia**", "**Face-to-face care plan review**"],
+        ["**SMI**", "**BMI, BP, lipids, HbA1c, alcohol, smoking**"],
+        ["**Depression**", "Response, side effects, suicide risk"]], title="Reviews", w=[28, 72], k=0),
+  pearl("**SMI = physical health check every year.**")],
+ example=[
+  head("The case"),
+  para("Mr P, **45**, with **schizophrenia** on **olanzapine**, smokes 30 a day, BMI 34. He hasn't had bloods for 2 years."),
+  flow(("Recognise", "SMI with high cardiometabolic risk"),
+       ("Review", "Annual physical health check: BMI, BP, lipids, HbA1c, alcohol, smoking"),
+       ("Manage", "Smoking cessation (note olanzapine levels rise on stopping), weight support, QRISK3 (higher in SMI), statin if indicated"),
+       ("Coordinate", "Liaise with mental health team; reasonable adjustments to engage"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Woman of childbearing age on valproate?", "PPP; annual **Risk Acknowledgement Form**"],
+        ["Dementia register review?", "**Face-to-face care plan review**"],
+        ["Parkinson's admitted: key advice?", "Medication **on time**; don't stop"],
+        ["Depression review after starting sertraline?", "Within **2 weeks** (1 week if under 25 or risk)"],
+        ["SMI and cancer screening?", "Encourage uptake; reasonable adjustments"]], w=[44, 56]),
+  pearl("**Mind and body together.**")],
+ summary=[
+  row(card("Neuro", [
+        "Epilepsy: control, contraception, driving",
+        "Valproate PPP",
+        "Parkinson's: timing, falls",
+        "MS: relapses, bladder, mood"]),
+       card("Dementia", [
+        "Face-to-face care plan review",
+        "Carers",
+        "Safety, driving",
+        "Advance care planning"], kind="soft")),
+  row(card("SMI", [
+        "**BMI, BP, lipids, HbA1c**",
+        "**Alcohol, smoking**",
+        "Antipsychotic side effects",
+        "Cancer screening"]),
+       card("Depression", [
+        "Early review after starting",
+        "Suicide risk",
+        "Continue 6 months after remission",
+        "Psychological therapy"], kind="soft")),
+  pearl("**Physical health is mental health care.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

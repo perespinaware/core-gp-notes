@@ -74,3 +74,52 @@ T = topic("cancer-ltc", "Cancer in primary care: suspicion, safety-netting and s
   "Safety-netting", "Cancer care review", "Late effects by treatment", "Immunotherapy toxicity"],
  "about 8 minutes. Site-specific referral criteria are in each specialty guide.",
  "NICE NG12 Suspected cancer: recognition and referral (2015, updated); NHS England Faster Diagnosis Standard; NICE DG56 Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care (2023); NHS England non-specific symptoms pathways; Macmillan cancer care review guidance; NHS England QOF guidance 2026/27")
+
+enrich(T,
+ basics=[
+  head("Cancer as a long-term condition"),
+  para("In primary care, cancer has three phases: **suspicion** (recognising symptoms, using direct-access tests and suspected cancer pathways, safety-netting), **during treatment** (managing side effects, acute oncology contact) and **after** (survivorship, recurrence, late effects, palliative transition). Systems support each: **FIT** triage for lower GI symptoms (**10 µg Hb/g or more → pathway**), **non-specific symptoms pathways**, the **28-day Faster Diagnosis Standard**, and the **cancer care review within 12 months of diagnosis**."),
+  para("Practices maintain a **cancer register**, follow up patients who don't attend referrals (**safety-netting systems**), and review **late effects** of treatment (cardiac after anthracyclines/radiotherapy, bone loss after hormone therapy, lymphoedema, fertility, second cancers). Detailed recognition is in the Oncology guide."),
+  table(["Phase", "GP role"], [
+        ["**Suspicion**", "NG12, FIT, direct access tests, NSS pathway, safety-netting"],
+        ["**Treatment**", "Side effects, acute oncology helpline, vaccines"],
+        ["**Survivorship**", "**Cancer care review within 12 months**, late effects, recurrence"],
+        ["**Palliative**", "Advance care planning, palliative register"]], title="Phases", w=[24, 76], k=0),
+  pearl("**A referral isn't the end of the GP's job: track it.**")],
+ example=[
+  head("The case"),
+  para("Mr C, **68**, was referred on the colorectal pathway 6 weeks ago but **never attended**. FIT was 45."),
+  flow(("Recognise", "Missed suspected cancer referral"),
+       ("Act", "Safety-netting system flags; contact the patient"),
+       ("Manage", "Explore reasons (fear, transport, understanding); re-refer; document"),
+       ("Support", "Explain why it matters; involve family if he wishes"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["FIT threshold for referral?", "**10 µg Hb/g or more**"],
+        ["Faster Diagnosis Standard?", "Diagnosis/exclusion within **28 days**"],
+        ["Cancer care review timing?", "Within **12 months** of diagnosis"],
+        ["Breathless years after chest radiotherapy and anthracycline?", "Consider **cardiac late effects**"],
+        ["Vague symptoms, normal tests?", "**NSS pathway**"]], w=[44, 56]),
+  pearl("**Safety-net the system, not just the patient.**")],
+ summary=[
+  row(card("Suspicion", [
+        "NG12 triggers",
+        "**FIT 10+**",
+        "NSS pathways",
+        "Safety-netting systems"]),
+       card("Treatment", [
+        "Acute oncology helpline",
+        "Side effects",
+        "Inactivated vaccines",
+        "Neutropenic sepsis awareness"], kind="soft")),
+  row(card("After", [
+        "**Cancer care review ≤12 months**",
+        "Late effects",
+        "Recurrence vigilance",
+        "Work and finances"]),
+       card("Systems", [
+        "Cancer register",
+        "Track referrals",
+        "**28-day FDS**",
+        "Palliative register"], kind="soft")),
+  pearl("**Suspect, support, survive.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

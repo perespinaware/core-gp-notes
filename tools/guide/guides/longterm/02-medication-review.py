@@ -76,3 +76,57 @@ T = topic("polypharmacy-medication-review", "Polypharmacy, medication review and
   "STOPP/START", "Sick day rules", "Shared care responsibilities", "Red flags during monitoring"],
  "about 8 minutes. Write the monitoring schedule for each high-risk drug.",
  "NICE NG5 Medicines optimisation (2015); NHS England Network Contract DES structured medication reviews; STOPP/START criteria version 3 (2023); NICE CKS DMARDs; NICE CKS Lithium; BNF; Specialist Pharmacy Service shared care guidance")
+
+enrich(T,
+ basics=[
+  head("Polypharmacy and medication review"),
+  para("**Polypharmacy** (often defined as 5+ or 10+ medicines) isn't always wrong, but it increases **adverse effects, interactions, falls, admissions** and non-adherence. **Problematic polypharmacy** is when medicines no longer help or cause harm. A **structured medication review (SMR)** is a shared conversation reviewing each medicine: is it still needed, working, safe, and wanted? Tools: **STOPP/START** criteria (potentially inappropriate medicines and omissions in older people), **anticholinergic burden** scores, and **sick day rules**."),
+  para("**Deprescribing** is planned reduction or stopping of medicines, with monitoring. **High-risk drugs** need regular blood monitoring (often under **shared care**): methotrexate, azathioprine, lithium, amiodarone, DOACs, warfarin, antiepileptics, ACEi/diuretics. Shared care agreements define who prescribes and monitors."),
+  table(["Tool / concept", "Use"], [
+        ["**STOPP/START**", "Inappropriate drugs and missing beneficial drugs (older people)"],
+        ["**Anticholinergic burden**", "Cumulative cognitive/falls risk (oxybutynin, TCAs, antihistamines)"],
+        ["**Sick day rules**", "Pause ACEi/ARB, diuretics, metformin, SGLT-2, NSAIDs when dehydrated"],
+        ["**Shared care**", "Specialist starts, GP continues with agreed monitoring"]], title="Key tools", w=[28, 72], k=0),
+  table(["High-risk drug", "Monitoring"], [
+        ["**Methotrexate**", "FBC, LFT, U&E (frequent then 3-monthly)"],
+        ["**Lithium**", "Levels 3-monthly; U&E, TFT, Ca 6-monthly"],
+        ["**Amiodarone**", "TFT, LFT 6-monthly; CXR baseline"],
+        ["**DOACs**", "U&E/CrCl, weight at least annually"]], title="Monitoring", w=[24, 76], k=0),
+  pearl("**Every medicine should have a reason, a review date and a stop plan.**")],
+ example=[
+  head("The case"),
+  para("Mr O, **84**, takes **amitriptyline**, **oxybutynin**, chlorphenamine, zopiclone, omeprazole (8 years), aspirin (no CVD) and 6 others. He's had falls and memory complaints."),
+  flow(("Recognise", "High anticholinergic burden, sedatives, possibly unnecessary aspirin and long-term PPI"),
+       ("Assess", "SMR with STOPP/START; goals; cognition; falls"),
+       ("Manage", "Deprescribe stepwise: stop chlorphenamine, review oxybutynin/amitriptyline, taper zopiclone, stop primary-prevention aspirin, step down PPI"),
+       ("Monitor", "Review effects; document; inform carers"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["Aspirin for primary prevention at 84?", "Generally **stop** (bleeding risk)"],
+        ["Lithium monitoring?", "Levels **3-monthly** (stable); U&E, TFT, Ca 6-monthly"],
+        ["Vomiting on metformin and ramipril?", "**Sick day rules**"],
+        ["Who monitors shared-care methotrexate?", "Per **shared care agreement** (usually GP once stable)"],
+        ["Missing medicine in osteoporosis after fracture?", "START: bone protection"]], w=[44, 56]),
+  pearl("**Review, reduce, recheck.**")],
+ summary=[
+  row(card("Recognise", [
+        "Polypharmacy harms: falls, confusion, admissions",
+        "Anticholinergic burden",
+        "Cascades (drug treating side effect of drug)",
+        "Non-adherence"]),
+       card("Review", [
+        "**SMR**",
+        "**STOPP/START**",
+        "Goals and preferences",
+        "Renal function"], kind="soft")),
+  row(card("Manage", [
+        "Deprescribe stepwise",
+        "Sick day rules",
+        "Shared care monitoring",
+        "Communicate changes"]),
+       card("Monitor", [
+        "Methotrexate, azathioprine: FBC/LFT",
+        "Lithium: levels, U&E, TFT",
+        "Amiodarone: TFT, LFT",
+        "DOACs: CrCl annually"], kind="soft")),
+  pearl("**Fewer, safer, wanted medicines.**")],
+ pace="about 10 minutes to read; 10 minutes for the questions.")

@@ -78,3 +78,53 @@ T = topic("cardiorenal-ltc", "Cardiovascular and kidney conditions as long-term 
   "AF anticoagulation threshold", "HFrEF four pillars", "CKD review content", "Escalation triggers"],
  "about 8 minutes. Then revise clinical detail in Cardiology and Renal guides.",
  "NHS England QOF guidance 2026/27 and Annex B changes; NICE NG136 Hypertension in adults; NICE NG238 Cardiovascular disease: risk assessment and lipid modification (2023); NICE NG196 Atrial fibrillation (2021); NICE NG106 Chronic heart failure (2018); NICE NG203 Chronic kidney disease (2021); see Core Cardiology and Core Renal and Urology for the GP AKT")
+
+enrich(T,
+ basics=[
+  head("Cardiovascular and kidney registers"),
+  para("**Hypertension, coronary heart disease, stroke/TIA, atrial fibrillation, heart failure and CKD** are linked by shared risk factors and treatments, so their reviews overlap: BP, lipids, smoking, kidney function, antithrombotic therapy and medicines. Each register needs a **confirmed diagnosis** (e.g. ABPM/HBPM for hypertension, ECG for AF, echocardiogram for heart failure, two eGFR/ACR results 3 months apart for CKD)."),
+  para("Key targets and treatments: BP **under 140/90 at 79 or younger, under 150/90 at 80+** (clinic, QOF 2026/27); secondary prevention lipids **LDL 2.0 or less / non-HDL 2.6 or less**; **AF anticoagulation** using CHA₂DS₂-VASc; **HFrEF 'four pillars'** (ACEi/ARB/ARNI, **beta-blocker**, **MRA**, **SGLT-2 inhibitor**); CKD with ACEi/ARB, SGLT-2 and statin. Escalate when targets aren't met or the condition progresses."),
+  table(["Register", "Confirm with", "Key treatment"], [
+        ["**Hypertension**", "ABPM/HBPM", "BP target by age"],
+        ["**CHD/stroke**", "Clinical/hospital diagnosis", "Antiplatelet, statin (LDL ≤2.0)"],
+        ["**AF**", "**12-lead ECG**", "Anticoagulation (CHA₂DS₂-VASc), rate control"],
+        ["**Heart failure**", "**NT-proBNP + echo**", "**Four pillars** (HFrEF)"],
+        ["**CKD**", "eGFR/ACR twice, 3 months apart", "ACEi/ARB, SGLT-2, statin"]], title="Registers", w=[22, 34, 44], k=0),
+  pearl("**Confirm the diagnosis before coding; treat to individual targets.**")],
+ example=[
+  head("The case"),
+  para("Mr H, **72**, has **HFrEF** (EF 30%) on ramipril and bisoprolol. Breathless on moderate exertion. K⁺ 4.6, eGFR 55."),
+  flow(("Recognise", "HFrEF not on all four pillars"),
+       ("Assess", "Symptoms (NYHA), BP, U&E, fluid status"),
+       ("Manage", "Add MRA (spironolactone) and SGLT-2 inhibitor (dapagliflozin/empagliflozin), with U&E monitoring; specialist may switch to sacubitril/valsartan"),
+       ("Review", "Cardiac rehab, vaccines, self-management"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["BP target at 82?", "**Under 150/90**"],
+        ["LDL target after MI?", "**2.0 or less** (non-HDL 2.6)"],
+        ["AF, CHA₂DS₂-VASc 3, not anticoagulated?", "Offer **DOAC**"],
+        ["K⁺ 5.8 on spironolactone?", "Reduce/stop; recheck"],
+        ["Confirming hypertension?", "**ABPM/HBPM**"]], w=[44, 56]),
+  pearl("**Four pillars for HFrEF; targets by age for BP.**")],
+ summary=[
+  row(card("Confirm", [
+        "HTN: ABPM/HBPM",
+        "AF: ECG",
+        "HF: NT-proBNP + echo",
+        "CKD: two results 3 months apart"]),
+       card("Targets", [
+        "BP **140/90** (≤79), **150/90** (80+)",
+        "LDL **≤2.0**, non-HDL **≤2.6**",
+        "AF: anticoagulate by score",
+        "CKD: ACR-guided BP"], kind="soft")),
+  row(card("Treat", [
+        "HFrEF: **ACEi/ARB/ARNI + BB + MRA + SGLT-2**",
+        "Statins; antiplatelets",
+        "SGLT-2 in CKD",
+        "Lifestyle, rehab"]),
+       card("Escalate", [
+        "Uncontrolled BP on 4 drugs",
+        "Worsening HF",
+        "CKD progression (KFRE 5%+)",
+        "Bleeding on anticoagulants"], kind="soft")),
+  pearl("**One heart–kidney plan.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")

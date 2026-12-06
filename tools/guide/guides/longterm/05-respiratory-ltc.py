@@ -74,3 +74,53 @@ T = topic("respiratory-ltc", "Asthma and COPD as long-term conditions", "Objecti
   "SABA overuse", "Post-attack review timing", "Rehab and oxygen triggers", "When to refer"],
  "about 8 minutes. Then revise treatment steps in the Respiratory guide.",
  "NICE NG245 Asthma: diagnosis, monitoring and chronic asthma management (BTS/NICE/SIGN, 2024); NICE NG115 Chronic obstructive pulmonary disease in over 16s (2018, updated 2019); NHS England QOF guidance 2026/27; National Review of Asthma Deaths (2014); see Core Respiratory for the GP AKT")
+
+enrich(T,
+ basics=[
+  head("Asthma and COPD as long-term conditions"),
+  para("Both conditions need an **objective diagnosis** before coding: for asthma, tests such as **FeNO**, blood eosinophils, spirometry with bronchodilator reversibility or peak flow variability (NICE/BTS/SIGN NG245); for COPD, **post-bronchodilator spirometry** with **FEV₁/FVC under 0.7**. The **asthma register** starts from **age 5** (QOF 2026/27). Annual reviews cover symptoms (control questionnaires), **inhaler technique**, adherence, **SABA use** (high use = poor control and risk), exacerbations, personalised **action plans**, smoking, vaccines, and comorbidities."),
+  para("After an **asthma attack** or ED visit, review **within 2 working days** (or 48 hours). For COPD, offer **pulmonary rehabilitation**, vaccines (flu, pneumococcal, COVID, RSV where eligible), rescue packs where appropriate, and smoking cessation, the single most effective intervention."),
+  table(["Review item", "Why"], [
+        ["**Inhaler technique**", "Poor technique = poor control"],
+        ["**SABA use**", "3+ a week or high prescriptions = uncontrolled"],
+        ["**Action plan**", "Reduces admissions"],
+        ["**Exacerbations**", "Steroid courses, admissions"],
+        ["**Smoking, vaccines**", "Prevention"]], title="Annual review", w=[26, 74], k=0),
+  pearl("**Diagnose objectively, check technique, follow up attacks fast.**")],
+ example=[
+  head("The case"),
+  para("Ms R, **26**, coded 'asthma' as a child, uses salbutamol most days, no preventer. She was in ED last night with wheeze."),
+  flow(("Recognise", "Uncontrolled asthma; recent attack"),
+       ("Review", "Within 2 working days: technique, triggers, adherence"),
+       ("Manage", "Start/step up ICS-containing treatment (e.g. MART per guideline); action plan"),
+       ("Confirm", "Objective tests if diagnosis never confirmed (when well)"), title="How the four steps fit together"),
+  table(["Follow-up question", "Answer and reasoning"], [
+        ["From what age is the asthma register?", "**5** (QOF 2026/27)"],
+        ["COPD confirmation?", "Post-bronchodilator **FEV₁/FVC under 0.7**"],
+        ["Most effective COPD intervention?", "**Stopping smoking**"],
+        ["12 salbutamol inhalers a year?", "**Poor control**: review urgently"],
+        ["COPD with MRC 3 breathlessness?", "**Pulmonary rehabilitation**"]], w=[44, 56]),
+  pearl("**Excess SABA is a warning sign.**")],
+ summary=[
+  row(card("Diagnose", [
+        "Asthma: FeNO, eosinophils, spirometry, PEF",
+        "COPD: **FEV₁/FVC under 0.7** post-BD",
+        "Register asthma from **5**",
+        "Code only when confirmed"]),
+       card("Review", [
+        "Technique, adherence",
+        "**SABA use**",
+        "Action plan",
+        "Smoking, vaccines"], kind="soft")),
+  row(card("After attacks", [
+        "Review within **2 working days**",
+        "Step up treatment",
+        "Check triggers",
+        "Steroid courses count"]),
+       card("COPD", [
+        "Pulmonary rehab",
+        "Rescue packs (selected)",
+        "Vaccines",
+        "Smoking cessation"], kind="soft")),
+  pearl("**Prove it, review it, prevent attacks.**")],
+ pace="about 8 minutes to read; 10 minutes for the questions.")
