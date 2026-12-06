@@ -60,3 +60,8 @@ SCCG URLs: https://www.rcgp.org.uk/mrcgp-exams/gp-curriculum/super-condensed-gui
 - [x] ENT +2 (children's ENT, dental/facial pain) = 9; Eyes +1 (neuro-ophthalmology) = 8
 - [x] Haematology +1 (pregnancy/children) = 9; Substances +2 (gambling NG248, club drugs) = 7; Oncology +1 (cancers at a glance) = 9
 - [ ] Next: deepen Long-Term Conditions; sexual health/genomics/neurodev/LD extras; older-format guides (cardiology, dermatology, children, older adults, end of life, allergy) into the new pipeline with PDFs
+
+## Round 4: richer format rollout (approved 6 Dec 2026; spec in tools/guide/FORMAT.md)
+Process per guide: audit against the RCGP SCCG/topic guide → add missing topics → rewrite every topic to FORMAT.md → build, publish, smoke test, commit.
+- [x] Infectious Diseases (15 topics, 172 pages): audit done (added 15 Investigating infection; leishmaniasis, mpox, diphtheria context covered)
+- [ ] Next order: Respiratory, Mental Health, Endocrine, Urgent Care, Gastro, MSK, Neurology, Renal, Gynae, Maternity, Haematology, ENT, Eyes, Sexual Health, Substances, Oncology, Long-Term Conditions, Neurodevelopmental, Learning Disability, Genomics; then convert older guides (Cardiology, Dermatology, Children, Older Adults, End of Life, Allergy) keeping their hand-made walkthroughs

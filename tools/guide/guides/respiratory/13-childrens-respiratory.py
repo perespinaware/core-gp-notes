@@ -25,7 +25,7 @@ T = topic("childrens-respiratory", "Children's respiratory illness: bronchioliti
         ["**Croup (mild–moderate)**", "==**Dexamethasone 0.15 mg/kg orally, single dose**== (prednisolone 1–2 mg/kg if unavailable); safety-net; calm child"],
         ["**Croup (severe)**", "Stridor at rest, agitation/lethargy, recession, **cyanosis**, sats under 92% → **999**; nebulised adrenaline and oxygen in hospital"],
         ["**Viral-induced wheeze**", "SABA via spacer + mask during episodes; oral steroids only if severe/admitted; ==avoid labelling asthma under 5 without objective tests== (NG245: treat on clinical grounds, review at 5)"],
-        ["**Pertussis**", "==**Notify on suspicion**==; ==**clarithromycin** (under 1 month) or **azithromycin/clarithromycin** (others) **if onset within 21 days**==; exclude from school/nursery for **48 hours** after starting antibiotics (or 21 days from onset untreated); prophylaxis for vulnerable contacts; **admit infants under 6 months** if unwell"],
+        ["**Pertussis**", "==**Notify on suspicion**==; ==**clarithromycin** (under 1 month) or **azithromycin/clarithromycin** (others) **if onset within 21 days**==; exclude from school/nursery for **48 hours** after starting antibiotics (or 14 days from symptom onset if no antibiotics, UKHSA exclusion table 2026); prophylaxis for vulnerable contacts; **admit infants under 6 months** if unwell"],
         ["**Pertussis vaccine**", "6-in-1 at 8, 12, 16 weeks; ==**pregnant women from 16 weeks** (ideally 20–32 weeks)=="],
         ["**Foreign body**", "Choking algorithm if obstructing; same-day referral for bronchoscopy if suspected (CXR may be normal)"]], w=[24, 76])),
   step(4,
