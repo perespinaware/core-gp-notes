@@ -1,0 +1,14 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- heart -->
+ <path d="M120 70 C120 40 80 30 64 56 C48 82 70 116 120 156 C170 116 192 82 176 56 C160 30 120 40 120 70 Z" stroke="#ff6b7d" stroke-width="5"/>
+ <path d="M120 70 L120 100" stroke="#ff6b7d" stroke-width="3"/>
+ <!-- ECG trace -->
+ <path d="M220 110 L270 110 L282 96 L292 110 L304 110 L314 50 L326 160 L338 110 L360 110 L372 92 L388 110 L440 110" stroke="#f6e05e" stroke-width="4"/>
+ <!-- stethoscope -->
+ <path d="M478 40 L478 90 C478 118 514 118 514 90 L514 40" stroke="#90cdf4" stroke-width="4"/>
+ <path d="M496 112 L496 150 C496 176 540 176 540 150 L540 136" stroke="#90cdf4" stroke-width="4"/>
+ <circle cx="540" cy="126" r="11" stroke="#90cdf4" stroke-width="4"/>
+ <!-- BP cuff gauge -->
+ <circle cx="560" cy="60" r="18" stroke="#9ae6b4" stroke-width="3"/>
+ <path d="M560 60 L570 50" stroke="#9ae6b4" stroke-width="3"/>
+</svg>

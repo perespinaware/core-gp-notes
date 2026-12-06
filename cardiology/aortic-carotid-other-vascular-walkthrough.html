@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aortic dissection, carotid disease and other vascular problems · Cardiology · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Cardiology</a></nav>
+<h1>Aortic dissection, carotid disease and other vascular problems</h1>
+<p class="sub">Topic 26 of Core Cardiology for the GP AKT, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Aortic dissection, carotid disease and other vascular problems data ---------- */
+const QS=[["Sudden tearing chest pain radiating to the back with a 30 mmHg arm BP difference?", ["MI", "Aortic dissection", "Pericarditis", "PE", "Oesophageal spasm"], 1, "Aortic dissection. 999."], ["Symptomatic carotid stenosis of 70% after TIA. Management?", ["Aspirin only", "Endarterectomy within 2 weeks", "Repeat scan in a year", "Warfarin", "Angioplasty routinely"], 1, "Endarterectomy within 2 weeks. NICE NG128."], ["Which feature suggests secondary Raynaud's?", ["Onset at 16", "Symmetrical attacks", "Digital ulcers", "Family history of Raynaud's", "No other symptoms"], 2, "Digital ulcers. Also onset over 30."], ["Drug to avoid in Raynaud's phenomenon?", ["Nifedipine", "Propranolol", "Paracetamol", "Amlodipine", "Sertraline"], 1, "Propranolol. Beta-blockers worsen vasospasm."], ["Drug treatment for severe primary Raynaud's?", ["Bisoprolol", "MR nifedipine", "Furosemide", "Aspirin", "Prednisolone"], 1, "MR nifedipine. Off-label."], ["Lymphoedema management does NOT include:", ["Compression garments", "Skin care", "Diuretics", "Exercise", "Cellulitis prophylaxis if recurrent"], 2, "Diuretics. Diuretics ineffective."], ["Postural hypotension definition?", ["Fall of 10 systolic", "Fall of 20 systolic or 10 diastolic within 3 minutes of standing", "Standing BP under 100", "Fall of 40 systolic", "Rise in pulse of 30"], 1, "Fall of 20 systolic or 10 diastolic within 3 minutes of standing. Measure at 1 and 3 minutes."], ["Commonest reversible cause of postural hypotension in older people?", ["Addison's", "Medications", "Diabetes", "Parkinson's", "B12 deficiency"], 1, "Medications. Review the list."], ["New unilateral leg lymphoedema in a 60-year-old. Consider:", ["Primary lymphoedema", "Pelvic malignancy", "Normal ageing", "Heart failure only", "Cellulitis only"], 1, "Pelvic malignancy. Secondary obstruction."], ["A carotid bruit in an asymptomatic patient:", ["Urgent endarterectomy", "Routine screening programme", "Best medical therapy; no routine screening", "Warfarin", "Ignore cardiovascular risk"], 2, "Best medical therapy; no routine screening. Bruits are unreliable."]];
+const SRT13=[["Treating tearing back pain as MSK", "Trap", "An exam trap"], ["Aortic dissection: 999.", "Correct", ""], ["Screening for carotid bruits in asymptomatic people", "Trap", "An exam trap"], ["Endarterectomy within 2 weeks: NICE NG128.", "Correct", ""], ["Referring for carotid surgery routinely (it's within 2 weeks)", "Trap", "An exam trap"], ["Digital ulcers: Also onset over 30.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 26",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">26<\/div><div><b style=\"font-size:20px\">Aortic dissection, carotid disease and other vascular problems<\/b><p>Aortic dissection, carotid artery stenosis after TIA, Raynaud's phenomenon (primary vs secondary), lymphoedema, postural hypotension and other circulation problems seen in general practice<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>aortic dissection (sudden tearing chest or back pain, BP difference over 20 mmHg between arms, pulse deficit, Marfan, hypertension → 999)<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>carotid endarterectomy for symptomatic 50–99% stenosis (NASCET) within 2 weeks<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Raynaud's red flags for secondary disease (onset over 30, asymmetrical, digital ulcers, systemic features → ANA, refer) and MR nifedipine<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>lymphoedema (compression, skin care, cellulitis prophylaxis; diuretics don't help)<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>postural hypotension (fall of 20 systolic or 10 diastolic within 3 minutes of standing; review drugs first)<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 26: Aortic dissection, carotid disease and other vascular problems."], [1, "aortic dissection (sudden tearing chest or back pain, BP difference over 20 mmHg between arms, pulse deficit, Marfan, hypertension → 999)."], [2, "carotid endarterectomy for symptomatic 50–99% stenosis (NASCET) within 2 weeks."], [3, "Raynaud's red flags for secondary disease (onset over 30, asymmetrical, digital ulcers, systemic features → ANA, refer) and MR nifedipine."], [4, "lymphoedema (compression, skin care, cellulitis prophylaxis; diuretics don't help)."], [5, "postural hypotension (fall of 20 systolic or 10 diastolic within 3 minutes of standing; review drugs first)."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Why these conditions matter<\/h3><ul class=\"b\"><li>This topic gathers the vascular conditions that sit around the main cardiology topics. Aortic dissection is rare (about 3–4 per 100,000 a year) but rapidly fatal and often misdiagnosed as MI or musculoskeletal pain. Carotid stenosis causes a fifth of…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Aortic dissection<\/h3><ul class=\"b\"><li>Tear in the aortic intima; blood tracks in the wall. Type A (ascending: surgery); type B (descending: often medical)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>NASCET<\/h3><ul class=\"b\"><li>Method of measuring carotid stenosis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Raynaud's phenomenon<\/h3><ul class=\"b\"><li>Episodic digital ischaemia: white → blue → red<\/li><\/ul><\/div><\/div>",b:[[1, "Why these conditions matter. This topic gathers the vascular conditions that sit around the main cardiology topics. Aortic dissection is rare (about 3–4 per 100,000 a year) but rapidly fatal and often misdiagnosed as MI or musculoskeletal pain. Carotid stenosis causes a fifth of…."], [2, "Aortic dissection. Tear in the aortic intima; blood tracks in the wall. Type A (ascending: surgery); type B (descending: often medical)."], [3, "NASCET. Method of measuring carotid stenosis."], [4, "Raynaud's phenomenon. Episodic digital ischaemia: white → blue → red."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Lymphoedema<\/h3><ul class=\"b\"><li>Chronic swelling from lymphatic failure: primary or secondary<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Postural hypotension<\/h3><ul class=\"b\"><li>Fall of <b>20 mmHg systolic<\/b> or <b>10 mmHg diastolic<\/b> within 3 min of standing<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\"><b>Tearing pain to the back: think dissection before MI.<\/b><\/div>",b:[[1, "Lymphoedema. Chronic swelling from lymphatic failure: primary or secondary."], [2, "Postural hypotension. Fall of &lt;b&gt;20 mmHg systolic&lt;/b&gt; or &lt;b&gt;10 mmHg diastolic&lt;/b&gt; within 3 min of standing."], [3, "Tearing pain to the back: think dissection before MI."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Aortic dissection<\/h3><ul class=\"b\"><li>Sudden, severe, tearing/ripping chest pain radiating to the back; BP difference over 20 mmHg between arms, pulse deficit, new aortic regurgitation, neurological deficit,…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Carotid stenosis<\/h3><ul class=\"b\"><li>Found after <b>TIA/minor stroke<\/b> in the carotid territory (amaurosis fugax, hemiparesis, dysphasia); bruits are unreliable<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Raynaud's<\/h3><ul class=\"b\"><li>Cold- or stress-triggered colour change of fingers (white, blue, red), numbness, pain<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Lymphoedema<\/h3><ul class=\"b\"><li><b>Non-pitting<\/b> (late) swelling, thickened skin, <b>Stemmer's sign<\/b> (can't pinch skin at base of 2nd toe); recurrent cellulitis<\/li><\/ul><\/div><\/div>",b:[[1, "Aortic dissection. Sudden, severe, tearing/ripping chest pain radiating to the back; BP difference over 20 mmHg between arms, pulse deficit, new aortic regurgitation, neurological deficit,…."], [2, "Carotid stenosis. Found after &lt;b&gt;TIA/minor stroke&lt;/b&gt; in the carotid territory (amaurosis fugax, hemiparesis, dysphasia); bruits are unreliable."], [3, "Raynaud's. Cold- or stress-triggered colour change of fingers (white, blue, red), numbness, pain."], [4, "Lymphoedema. &lt;b&gt;Non-pitting&lt;/b&gt; (late) swelling, thickened skin, &lt;b&gt;Stemmer's sign&lt;/b&gt; (can't pinch skin at base of 2nd toe); recurrent cellulitis."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Postural hypotension<\/h3><ul class=\"b\"><li>Dizziness on standing, falls, syncope; worse after meals, heat, morning<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Raynaud's: features of secondary disease<\/h3><ul class=\"b\"><li>Onset <b>over 30 years<\/b><\/li><li><b>Asymmetrical<\/b>, severe, painful; <b>digital ulcers<\/b>, pitting scars, gangrene<\/li><li><b>Systemic symptoms<\/b>: rash, joint pain, dry eyes/mouth, dysphagia, skin tightening (<b>systemic sclerosis<\/b>, SLE, Sjögren's)<\/li><li><b>Abnormal nailfold capillaries<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Postural hypotension. Dizziness on standing, falls, syncope; worse after meals, heat, morning."], [2, "Raynaud's: features of secondary disease. Onset &lt;b&gt;over 30 years&lt;/b&gt;. &lt;b&gt;Asymmetrical&lt;/b&gt;, severe, painful; &lt;b&gt;digital ulcers&lt;/b&gt;, pitting scars, gangrene. &lt;b&gt;Systemic symptoms&lt;/b&gt;: rash, joint pain, dry eyes/mouth, dysphagia, skin tightening (&lt;b&gt;systemic sclerosis&lt;/b&gt;, SLE, Sjögren's). &lt;b&gt;Abnormal nailfold capillaries&lt;/b&gt;."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Dissection<\/h3><ul class=\"b\"><li>Don't delay for tests: 999; CT angiography in hospital; ECG may be normal or show ischaemia<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Carotid stenosis<\/h3><ul class=\"b\"><li><b>Carotid imaging (duplex)<\/b> for people with TIA/stroke who could have surgery<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Raynaud's<\/h3><ul class=\"b\"><li>If secondary suspected: <b>FBC, ESR/CRP, ANA<\/b>, (anti-centromere, Scl-70), TFT, U&amp;E, urinalysis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Lymphoedema<\/h3><ul class=\"b\"><li>Clinical; exclude heart failure, DVT, hypoalbuminaemia, venous disease, <b>pelvic malignancy<\/b> (new unilateral leg swelling)<\/li><\/ul><\/div><\/div>",b:[[1, "Dissection. Don't delay for tests: 999; CT angiography in hospital; ECG may be normal or show ischaemia."], [2, "Carotid stenosis. &lt;b&gt;Carotid imaging (duplex)&lt;/b&gt; for people with TIA/stroke who could have surgery."], [3, "Raynaud's. If secondary suspected: &lt;b&gt;FBC, ESR/CRP, ANA&lt;/b&gt;, (anti-centromere, Scl-70), TFT, U&amp;E, urinalysis."], [4, "Lymphoedema. Clinical; exclude heart failure, DVT, hypoalbuminaemia, venous disease, &lt;b&gt;pelvic malignancy&lt;/b&gt; (new unilateral leg swelling)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Postural BP<\/h3><ul class=\"b\"><li>Lie 5 min, stand, measure at <b>1 and 3 minutes<\/b>; ECG; glucose, U&amp;E, FBC, B12, cortisol if suspected<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\"><b>New unilateral lymphoedema in an adult: exclude malignancy.<\/b><\/div>",b:[[1, "Postural BP. Lie 5 min, stand, measure at &lt;b&gt;1 and 3 minutes&lt;/b&gt;; ECG; glucose, U&amp;E, FBC, B12, cortisol if suspected."], [2, "New unilateral lymphoedema in an adult: exclude malignancy."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Dissection<\/h3><ul class=\"b\"><li><b>999<\/b>; pain relief; control BP in hospital; type A → emergency surgery<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Symptomatic carotid stenosis 50–99%<\/h3><ul class=\"b\"><li><b>Carotid endarterectomy<\/b> within <b>2 weeks<\/b> of symptoms (assess within 1 week); best medical therapy (antiplatelet, statin, BP)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Asymptomatic stenosis / bruit<\/h3><ul class=\"b\"><li>No routine screening; best medical therapy<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Primary Raynaud's<\/h3><ul class=\"b\"><li>Keep <b>whole body warm<\/b>, gloves, <b>stop smoking<\/b>, avoid triggers and <b>beta-blockers<\/b>; <b>MR nifedipine<\/b> (off-label) if severe<\/li><\/ul><\/div><\/div>",b:[[1, "Dissection. &lt;b&gt;999&lt;/b&gt;; pain relief; control BP in hospital; type A → emergency surgery."], [2, "Symptomatic carotid stenosis 50–99%. &lt;b&gt;Carotid endarterectomy&lt;/b&gt; within &lt;b&gt;2 weeks&lt;/b&gt; of symptoms (assess within 1 week); best medical therapy (antiplatelet, statin, BP)."], [3, "Asymptomatic stenosis / bruit. No routine screening; best medical therapy."], [4, "Primary Raynaud's. Keep &lt;b&gt;whole body warm&lt;/b&gt;, gloves, &lt;b&gt;stop smoking&lt;/b&gt;, avoid triggers and &lt;b&gt;beta-blockers&lt;/b&gt;; &lt;b&gt;MR nifedipine&lt;/b&gt; (off-label) if severe."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Secondary Raynaud's<\/h3><ul class=\"b\"><li><b>Rheumatology<\/b>; <b>digital ulcers or critical ischaemia<\/b> → urgent/same-day<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Lymphoedema<\/h3><ul class=\"b\"><li>Lymphoedema service: compression garments, skin care, exercise, manual lymphatic drainage, weight; diuretics don't help; treat cellulitis promptly; prophylactic…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Postural hypotension<\/h3><ul class=\"b\"><li>Review drugs (antihypertensives, diuretics, alpha-blockers, nitrates, antidepressants, antipsychotics, Parkinson's drugs), fluids, rise slowly, compression stockings,…<\/li><\/ul><\/div><\/div>",b:[[1, "Secondary Raynaud's. &lt;b&gt;Rheumatology&lt;/b&gt;; &lt;b&gt;digital ulcers or critical ischaemia&lt;/b&gt; → urgent/same-day."], [2, "Lymphoedema. Lymphoedema service: compression garments, skin care, exercise, manual lymphatic drainage, weight; diuretics don't help; treat cellulitis promptly; prophylactic…."], [3, "Postural hypotension. Review drugs (antihypertensives, diuretics, alpha-blockers, nitrates, antidepressants, antipsychotics, Parkinson's drugs), fluids, rise slowly, compression stockings,…."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Prescribing<\/h3><ul class=\"b\"><li>Raynaud's: <b>nifedipine<\/b> (flushing, headache, ankle oedema); avoid <b>beta-blockers<\/b>; stop combined pill if worsening<\/li><li>Lymphoedema cellulitis: <b>flucloxacillin<\/b>/as NICE NG141; recurrent: <b>penicillin V<\/b> prophylaxis<\/li><li>Postural hypotension: <b>alpha-blockers (doxazosin, tamsulosin)<\/b>, <b>nitrates<\/b>, <b>diuretics<\/b>, <b>TCAs<\/b>, <b>levodopa<\/b> common culprits<\/li><li>Midodrine: supine hypertension (avoid lying flat)<\/li><\/ul><\/div><\/div>",b:[[1, "Prescribing. Raynaud's: &lt;b&gt;nifedipine&lt;/b&gt; (flushing, headache, ankle oedema); avoid &lt;b&gt;beta-blockers&lt;/b&gt;; stop combined pill if worsening. Lymphoedema cellulitis: &lt;b&gt;flucloxacillin&lt;/b&gt;/as NICE NG141; recurrent: &lt;b&gt;penicillin V&lt;/b&gt; prophylaxis. Postural hypotension: &lt;b&gt;alpha-blockers (doxazosin, tamsulosin)&lt;/b&gt;, &lt;b&gt;nitrates&lt;/b&gt;, &lt;b&gt;diuretics&lt;/b&gt;, &lt;b&gt;TCAs&lt;/b&gt;, &lt;b&gt;levodopa&lt;/b&gt; common culprits. Midodrine: supine hypertension (avoid lying flat)."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Mrs N, <b>42<\/b>, has <b>white then blue fingers<\/b> in the cold for 6 months. She also reports <b>difficulty swallowing<\/b>, <b>tight skin on her fingers<\/b> and a <b>painful fingertip ulcer<\/b>. She takes propranolol for migraine.<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Raynaud's with red flags: late onset, ulcer, systemic features<\/li><li><b>Diagnose<\/b>: Probable secondary Raynaud's (systemic sclerosis): ANA, ESR, FBC<\/li><li><b>Manage<\/b>: Urgent rheumatology (digital ulcer); keep warm; stop smoking<\/li><li><b>Prescribe<\/b>: Stop propranolol (alternative migraine prophylaxis); MR nifedipine<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Sudden tearing back pain, arm BP 170/90 vs 130/80?<\/h3><ul class=\"b\"><li><b>Aortic dissection<\/b>: 999<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>TIA last week, 70% carotid stenosis?<\/h3><ul class=\"b\"><li><b>Endarterectomy within 2 weeks<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "The case. Mrs N, &lt;b&gt;42&lt;/b&gt;, has &lt;b&gt;white then blue fingers&lt;/b&gt; in the cold for 6 months. She also reports &lt;b&gt;difficulty swallowing&lt;/b&gt;, &lt;b&gt;tight skin on her fingers&lt;/b&gt; and a &lt;b&gt;painful fingertip ulcer&lt;/b&gt;. She takes propranolol for migraine."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Raynaud's with red flags: late onset, ulcer, systemic features. &lt;b&gt;Diagnose&lt;/b&gt;: Probable secondary Raynaud's (systemic sclerosis): ANA, ESR, FBC. &lt;b&gt;Manage&lt;/b&gt;: Urgent rheumatology (digital ulcer); keep warm; stop smoking. &lt;b&gt;Prescribe&lt;/b&gt;: Stop propranolol (alternative migraine prophylaxis); MR nifedipine."], [3, "Sudden tearing back pain, arm BP 170/90 vs 130/80?. &lt;b&gt;Aortic dissection&lt;/b&gt;: 999."], [4, "TIA last week, 70% carotid stenosis?. &lt;b&gt;Endarterectomy within 2 weeks&lt;/b&gt;."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Swollen arm after breast cancer surgery?<\/h3><ul class=\"b\"><li>Lymphoedema service; skin care; cellulitis advice<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Dizzy on standing after starting doxazosin?<\/h3><ul class=\"b\"><li><b>Postural hypotension<\/b>: review drug<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Teenager, symmetrical, no other symptoms?<\/h3><ul class=\"b\"><li>Primary Raynaud's: reassure, keep warm<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\"><b>Raynaud's red flags point to connective tissue disease.<\/b><\/div>",b:[[1, "Swollen arm after breast cancer surgery?. Lymphoedema service; skin care; cellulitis advice."], [2, "Dizzy on standing after starting doxazosin?. &lt;b&gt;Postural hypotension&lt;/b&gt;: review drug."], [3, "Teenager, symmetrical, no other symptoms?. Primary Raynaud's: reassure, keep warm."], [4, "Raynaud's red flags point to connective tissue disease."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Treating tearing back pain as MSK<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Aortic dissection: 999.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Screening for carotid bruits in asymptomatic people<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Endarterectomy within 2 weeks: NICE NG128.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Referring for carotid surgery routinely (it&#x27;s within 2 weeks)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Digital ulcers: Also onset over 30.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT13)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Emergencies and carotid<\/b>Dissection, endarterectomy<\/div><div class=\"num r\" data-i=\"2\"><b>Raynaud's<\/b>Secondary, drugs<\/div><div class=\"num r\" data-i=\"3\"><b>Lymphoedema<\/b>Compression, malignancy<\/div><div class=\"num r\" data-i=\"4\"><b>Postural hypotension<\/b>Definition, drugs<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Raynaud's red flags point to connective tissue disease.<\/div><\/div>",b:[[1, "Emergencies and carotid: Dissection, endarterectomy."], [2, "Raynaud's: Secondary, drugs."], [3, "Lymphoedema: Compression, malignancy."], [4, "Postural hypotension: Definition, drugs."], [5, "Raynaud's red flags point to connective tissue disease."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

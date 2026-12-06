@@ -89,3 +89,4 @@ URL pattern: https://www.rcgp.org.uk/getmedia/<id>-SCCG-2025.pdf
 - [x] Round 4 Oncology: all 9 topics enriched. 86 pages.
 - [x] Round 4 LTC: all 9 topics enriched (deepened). 83 pages.
 - [x] Round 4 Neurodev (48p), Learning disability (48p), Genomics (57p): all topics enriched. All new-format guides now complete. Next: convert old-format guides (Cardiology, Dermatology, Children, Older Adults, End of Life, Allergy) keeping hand-made walkthroughs.
+- [x] Cardiology converted to new pipeline: 24 topics rewritten (5 reuse other guides' content), hand-made walkthroughs kept (KEEP_WALK). SCCG gaps filled with 2 new topics: congenital heart disease/children's murmurs/Kawasaki; aortic dissection, carotid stenosis, Raynaud's, lymphoedema, postural hypotension. HF updated to NICE NG106 2025 (four drugs together). 244 pages.

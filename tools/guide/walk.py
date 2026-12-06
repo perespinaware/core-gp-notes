@@ -87,6 +87,9 @@ def spec_for(T, num, g):
                 num=num, title=plain(T.title), sources=T.meta, qs=qs, scenes=scenes), stitles
 
 def build_walk(g, T, num):
+    keep = os.path.join(ROOT, g.ID, T.slug + "-walkthrough.html")
+    if getattr(g, "KEEP_WALK", False) and os.path.exists(keep):
+        return os.path.relpath(keep, ROOT)  # hand-made walkthrough: leave untouched
     cwd = os.getcwd(); os.chdir(ROOT)
     try:
         import make_lesson
