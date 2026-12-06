@@ -1,0 +1,22 @@
+<svg viewBox="0 0 600 210" width="487pt" height="150pt" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- auto-injector pen -->
+ <rect x="40" y="88" width="170" height="34" rx="12" stroke="#f78fb3" stroke-width="4"/>
+ <rect x="210" y="96" width="26" height="18" rx="4" stroke="#f6e05e" stroke-width="4"/>
+ <path d="M70 88 L70 122 M100 105 L160 105" stroke="#f78fb3" stroke-width="3"/>
+ <!-- bee -->
+ <ellipse cx="320" cy="110" rx="34" ry="24" stroke="#f6e05e" stroke-width="4"/>
+ <path d="M308 88 L308 132 M328 87 L328 133" stroke="#f6e05e" stroke-width="3"/>
+ <path d="M354 110 L370 110" stroke="#f6e05e" stroke-width="3"/>
+ <path d="M300 88 C286 60 312 56 316 84 M326 86 C330 58 356 62 342 90" stroke="#90cdf4" stroke-width="3"/>
+ <!-- pollen flower -->
+ <circle cx="470" cy="90" r="12" stroke="#f6ad55" stroke-width="4"/>
+ <circle cx="470" cy="62" r="14" stroke="#68d391" stroke-width="3"/>
+ <circle cx="496" cy="82" r="14" stroke="#68d391" stroke-width="3"/>
+ <circle cx="488" cy="112" r="14" stroke="#68d391" stroke-width="3"/>
+ <circle cx="452" cy="112" r="14" stroke="#68d391" stroke-width="3"/>
+ <circle cx="444" cy="82" r="14" stroke="#68d391" stroke-width="3"/>
+ <path d="M470 126 L470 180" stroke="#68d391" stroke-width="4"/>
+ <circle cx="520" cy="150" r="3" stroke="#f6ad55" stroke-width="3"/>
+ <circle cx="536" cy="132" r="3" stroke="#f6ad55" stroke-width="3"/>
+ <circle cx="548" cy="160" r="3" stroke="#f6ad55" stroke-width="3"/>
+</svg>
