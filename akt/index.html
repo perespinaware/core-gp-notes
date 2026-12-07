@@ -125,6 +125,7 @@ kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bot
 <script src="calc.js"></script>
 <script src="/studied.js"></script>
 <script src="/review.js"></script>
+<script src="/readiness.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -437,7 +438,7 @@ function reviewEnd(){document.onkeydown=null;const R=RVS?RVS.res:[],ok=R.filter(
  <div class="row">${T.left&&!topic?`<button class="btn" id="more">Keep going (${T.left})</button>`:""}<a class="btn ghost" href="../mistakes/">Mistakes tracker</a><button class="btn ghost" id="hm">Back to AKT practice</button></div></div>`;
  if($("more"))$("more").onclick=()=>startReview();$("hm").onclick=home}
 
-function home(){stopTimers();document.onkeydown=null;const d=load(),ts=topicStats(d),now=Date.now();
+function home(){stopTimers();document.onkeydown=null;if(window.RTG_READY&&RTG_READY.refresh)RTG_READY.refresh();const d=load(),ts=topicStats(d),now=Date.now();
  const due=BANK.filter(q=>inSrc(q)&&d.q[q.id]&&d.q[q.id].due<=now).length,today=d.log.filter(x=>!x.rv&&!x.g&&new Date(x.t).toDateString()===new Date().toDateString()).length;
  const last=d.log.filter(x=>!x.rv&&!x.g).slice(-100),acc=last.length?Math.round(last.filter(x=>x.ok).length/last.length*100):null,RT=reviewToday(),mis=RT.waiting+RT.done;
  const real_n=BANK.filter(q=>!q.gen&&inSrc(q)).length,nStud=TOPICS.filter(t=>!t.gen&&t.cat!=="mybank"&&STU.is(t.name)).length;
