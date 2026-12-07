@@ -439,8 +439,8 @@ function home(){stopTimers();document.onkeydown=null;if(window.RTG_READY&&RTG_RE
   return `<details class="card" style="margin-top:14px"><summary style="cursor:pointer"><b>Not studied yet (${un.length})</b> <span class="note">Your reading list. Their questions and cases unlock once studied.</span></summary>
   <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">${un.map(t=>`<div class="row" style="justify-content:space-between;margin:0;padding:6px 0;border-bottom:1px solid var(--line)"><span><span class="dot" style="background:${COLORS[t.cat]||"#888"}"></span>${esc(t.name)}</span><span class="row" style="margin:0">${t.link?`<a class="note" href="${esc(t.link)}">Open lesson</a>`:""}<button class="go" data-mark="${esc(t.name)}">Mark studied</button></span></div>`).join("")}</div></details>`})()}
  <p class="note">Progress is saved in this browser. Your lesson quizzes count towards it too. <a href="#" id="reset">Reset progress</a></p>`;
- /* readiness graph on its own card, under the stat tiles */
- {const kp=$("app").querySelector(".kpis");if(kp&&window.RTG_READY&&RTG_READY.graphInto){const sl=document.createElement("div");kp.after(sl);RTG_READY.graphInto(sl)}}
+ /* readiness graph at the top of the page, under the title */
+ {const h=$("app").querySelector("h1"),lead=h&&h.nextElementSibling&&h.nextElementSibling.tagName==="P"?h.nextElementSibling:h;if(lead&&window.RTG_READY&&RTG_READY.graphInto){const sl=document.createElement("div");sl.style.marginTop="14px";lead.after(sl);RTG_READY.graphInto(sl)}}
  $("m-daily").onclick=()=>{const k=dailyNext();k===null?start("Daily Practice · bonus",pickDaily(10,true),{kind:"practice"}):startDaily(k)};$("m-rev").onclick=()=>startReview();
  $("m-quick").onclick=()=>{const qs=(selTopics.size?[...selTopics].flatMap(i=>TOPICS[i].qs):BANK.filter(q=>!q.gen)).filter(inSrc);start("Quick-fire",pickQuick(qs,20))};
  $("m-mock").onclick=mockSetup;if($("m-calc"))$("m-calc").onclick=()=>startDrill();

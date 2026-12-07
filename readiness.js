@@ -110,8 +110,13 @@ const CSS=`
 .rr-dl{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rr-grid)}
 .rr-more{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--rr-track);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer}.rr-more:hover{border-color:var(--rr-line)}
 .rr-gcard .rr-ax{font-size:13px}
-.rr-chip.on-band{right:116px}.rr-chip.on-wrap{top:0;right:max(0px,calc(124px - (100vw - 1040px) / 2))}
-@media (max-width:760px){.rr-chip,.rr-chip.on-band,.rr-chip.on-wrap{position:relative;top:auto;right:auto;margin:0 0 14px;width:calc(100% - 104px);box-sizing:border-box}.rr-sp{display:none}.rr-hd .rr-rg{width:92px;height:92px}.rr-hd .rr-rg b{font-size:28px}.rr-kp{grid-template-columns:1fr 1fr}}
+.rr-chip.on-band{right:116px}
+.band>.in.rr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,46%);grid-template-rows:auto 1fr;column-gap:28px;align-items:start}
+.band>.in.rr-grid>*{grid-column:1}.band>.in.rr-grid>.rr-top{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:34px}
+.band>.in.rr-grid>#train{grid-column:1/-1}
+.rr-chip.on-top{position:relative;top:auto;right:auto;align-self:flex-end}.rr-top .rr-gcard{margin:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media (max-width:1000px){.band>.in.rr-grid{display:block}.band>.in.rr-grid>.rr-top{margin:18px 0}.rr-chip.on-top{align-self:stretch}}.rr-chip.on-wrap{top:0;right:max(0px,calc(124px - (100vw - 1040px) / 2))}
+@media (max-width:760px){.rr-chip,.rr-chip.on-band,.rr-chip.on-wrap{position:relative;top:auto;right:auto;margin:0 0 14px;width:calc(100% - 104px);box-sizing:border-box}.rr-chip.on-top{width:100%;margin:0}.rr-sp{display:none}.rr-hd .rr-rg{width:92px;height:92px}.rr-hd .rr-rg b{font-size:28px}.rr-kp{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.rr-pan{animation:none}.rr-chip{transition:none}}`;
 function chipHTML(R){const s=R.cur.score,st=status(s),d=R.delta;
  return `<span class="rr-rg">${ring(76,s,st.c,8)}<b>${Math.round(s)}</b></span><span class="rr-tx"><small>AKT readiness</small>
@@ -157,13 +162,15 @@ let chipEl=null;
 function css(){if(!document.getElementById("rr-css")){const st=document.createElement("style");st.id="rr-css";st.textContent=CSS;document.head.appendChild(st)}}
 function mount(host){css();
  if(!host)return;if(getComputedStyle(host).position==="static")host.style.position="relative";
- chipEl=document.createElement("button");chipEl.type="button";chipEl.className="rr rr-chip "+(host.matches("header.band")?"on-band":"on-wrap");chipEl.setAttribute("aria-haspopup","dialog");
+ chipEl=document.createElement("button");chipEl.type="button";chipEl.className="rr rr-chip "+(host.matches(".rr-top")?"on-top":host.matches("header.band")?"on-band":"on-wrap");chipEl.setAttribute("aria-haspopup","dialog");
  const draw=()=>{try{const R=compute();cards.forEach(c=>drawCard(c,R));chipEl.innerHTML=chipHTML(R);chipEl.setAttribute("aria-label",`AKT readiness ${Math.round(R.cur.score)} out of 100, ${status(R.cur.score).t}. Open details`);chipEl.onclick=()=>open(compute())}catch(e){chipEl.remove()}};
  host.insertBefore(chipEl,host.firstChild);draw();
  window.addEventListener("storage",e=>{if(e.key==="cgn-v1")draw()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});window.RTG_READY.refresh=draw}
 window.RTG_READY={compute,mount,graphInto,PASS};
 /* Home: badge top right of the header, graph card at the top of the page, before Today. AKT practice: the page puts the graph in its home view */
-const auto=()=>{mount(document.querySelector("header.band")||document.querySelector("body>.wrap"));
- const td=document.getElementById("today");if(td&&td.parentNode){const slot=document.createElement("div");td.parentNode.insertBefore(slot,td);graphInto(slot)}};
+/* Home: score and graph together at the top of the site, in the header beside your photo and title (stacked under it on narrow screens). */
+const auto=()=>{const inn=document.querySelector("header.band>.in"),hero=inn&&inn.querySelector(".hero");
+ if(hero){css();inn.classList.add("rr-grid");const top=document.createElement("div");top.className="rr-top";hero.after(top);mount(top);graphInto(top)}
+ else mount(document.querySelector("header.band")||document.querySelector("body>.wrap"))};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",auto):auto();
 })();
