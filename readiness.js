@@ -57,7 +57,7 @@ function spark(days,w,h){if(days.length<2)return `<svg width="${w}" height="${h}
  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="0" x2="${w}" y1="${Y(PASS)}" y2="${Y(PASS)}" stroke="var(--rr-mut)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
  <polyline points="${pts}" fill="none" stroke="var(--rr-line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(days.length-1)}" cy="${Y(e.s)}" r="3.5" fill="var(--rr-line)" stroke="var(--rr-card)" stroke-width="2"/></svg>`}
 const fmtD=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-function chart(days){const w=560,h=220,L=36,R=44,T=14,Bm=26,pw=w-L-R,ph=h-T-Bm;
+function chart(days,w=560,h=220,gid="p"){const L=36,R=44,T=14,Bm=26,pw=w-L-R,ph=h-T-Bm;
  const lo=Math.max(0,Math.floor((Math.min(PASS-15,...days.map(d=>d.s))-3)/10)*10),hi=Math.min(100,Math.ceil((Math.max(PASS+10,...days.map(d=>d.s))+3)/10)*10);
  const X=i=>L+(days.length<2?pw:i*pw/(days.length-1)),Y=s=>T+ph-(s-lo)/(hi-lo)*ph;let g="";
  for(let v=lo;v<=hi;v+=10)g+=`<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rr-grid)" stroke-width="1"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" class="rr-ax">${v}</text>`;
@@ -65,11 +65,11 @@ function chart(days){const w=560,h=220,L=36,R=44,T=14,Bm=26,pw=w-L-R,ph=h-T-Bm;
  const xl=[0,Math.floor((days.length-1)/2),days.length-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>`<text x="${X(i)}" y="${h-6}" text-anchor="${i===0?"start":i===days.length-1?"end":"middle"}" class="rr-ax">${days.length<2?"Today":i===days.length-1?"Today":fmtD(days[i].t)}</text>`).join("");
  const e=days[days.length-1];
  return `<svg viewBox="0 0 ${w} ${h}" class="rr-chart" role="img" aria-label="Readiness over the last ${days.length} days, now ${e.s}%">
- <defs><linearGradient id="rrg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--rr-line)" stop-opacity=".22"/><stop offset="1" stop-color="var(--rr-line)" stop-opacity="0"/></linearGradient></defs>
+ <defs><linearGradient id="rrg-${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--rr-line)" stop-opacity=".22"/><stop offset="1" stop-color="var(--rr-line)" stop-opacity="0"/></linearGradient></defs>
  ${g}<rect x="${L}" y="${T}" width="${pw}" height="${Math.max(0,Y(PASS)-T)}" fill="var(--rr-good)" opacity=".06"/>
  <line x1="${L}" x2="${L+pw}" y1="${Y(PASS)}" y2="${Y(PASS)}" stroke="var(--rr-ink)" stroke-width="1.5" stroke-dasharray="5 4" opacity=".75"/>
  <text x="${L+pw+6}" y="${Y(PASS)+4}" class="rr-ax" style="font-weight:700;fill:var(--rr-ink)">Pass</text>
- ${days.length>1?`<polygon points="${area}" fill="url(#rrg)"/><polyline points="${line}" fill="none" stroke="var(--rr-line)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`:""}
+ ${days.length>1?`<polygon points="${area}" fill="url(#rrg-${gid})"/><polyline points="${line}" fill="none" stroke="var(--rr-line)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`:""}
  <circle cx="${X(days.length-1)}" cy="${Y(e.s)}" r="5" fill="var(--rr-line)" stroke="var(--rr-card)" stroke-width="2"/>
  <text x="${X(days.length-1)+8}" y="${Y(e.s)-8}" class="rr-ax" style="font-weight:800;fill:var(--rr-ink);font-size:13px">${e.s.toFixed(0)}%</text>
  ${xl}<g class="rr-hv" style="display:none"><line y1="${T}" y2="${T+ph}" stroke="var(--rr-mut)" stroke-width="1"/><circle r="5" fill="var(--rr-line)" stroke="var(--rr-card)" stroke-width="2"/></g>
@@ -103,13 +103,29 @@ const CSS=`
 .rr-gn a:hover{border-color:var(--rr-line)}.rr-gn i{width:10px;height:10px;border-radius:50%}.rr-gn em{font-style:normal;font-size:12.5px;color:var(--rr-mut)}.rr-gn b{font-size:14px}
 .rr-ft{font-size:12.5px;color:var(--rr-mut);margin-top:14px;line-height:1.45}
 .rr-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.rr-tbl td,.rr-tbl th{padding:3px 6px;border-bottom:1px solid var(--rr-track);text-align:left}
+.rr-chip{padding:8px 18px 8px 8px;gap:14px}.rr-chip .rr-rg{width:76px;height:76px}.rr-chip .rr-rg b{font-size:26px}.rr-chip .rr-tx small{font-size:11.5px}.rr-chip .rr-tx strong{font-size:15.5px;margin:2px 0}.rr-chip .rr-tx em{font-size:13px}.rr-chip .rr-ic{width:18px;height:18px;font-size:11px}
+.rr-gcard{background:var(--rr-card);color:var(--rr-ink);border:1px solid color-mix(in srgb,var(--rr-mut) 22%,transparent);border-radius:18px;padding:16px 18px 10px;margin:0 0 18px;box-shadow:0 1px 3px rgba(10,30,45,.06)}
+.rr-gh{display:flex;justify-content:space-between;gap:10px 16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}.rr-gh h2{font:800 20px "Bricolage Grotesque",system-ui,sans-serif;margin:0}.rr-gh p{margin:3px 0 0;font-size:13.5px;color:var(--rr-mut)}
+.rr-gv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rr-gv b{font:800 30px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.rr-dl{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rr-grid)}
+.rr-more{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--rr-track);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer}.rr-more:hover{border-color:var(--rr-line)}
+.rr-gcard .rr-ax{font-size:13px}
 .rr-chip.on-band{right:116px}.rr-chip.on-wrap{top:0;right:max(0px,calc(124px - (100vw - 1040px) / 2))}
 @media (max-width:760px){.rr-chip,.rr-chip.on-band,.rr-chip.on-wrap{position:relative;top:auto;right:auto;margin:0 0 14px;width:calc(100% - 104px);box-sizing:border-box}.rr-sp{display:none}.rr-hd .rr-rg{width:92px;height:92px}.rr-hd .rr-rg b{font-size:28px}.rr-kp{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.rr-pan{animation:none}.rr-chip{transition:none}}`;
 function chipHTML(R){const s=R.cur.score,st=status(s),d=R.delta;
- return `<span class="rr-rg">${ring(54,s,st.c,6)}<b>${Math.round(s)}</b></span><span class="rr-tx"><small>AKT readiness</small>
- <strong><span class="rr-ic" style="background:${st.c}">${st.i}</span>${st.t}</strong><em>${d>0?`▲ ${d.toFixed(1)}`:d<0?`▼ ${Math.abs(d).toFixed(1)}`:"No change"} this week · pass ${PASS}</em></span>
- <span class="rr-sp">${spark(R.days.slice(-30),86,34)}</span>`}
+ return `<span class="rr-rg">${ring(76,s,st.c,8)}<b>${Math.round(s)}</b></span><span class="rr-tx"><small>AKT readiness</small>
+ <strong><span class="rr-ic" style="background:${st.c}">${st.i}</span>${st.t}</strong><em>${d>0?`▲ ${d.toFixed(1)}`:d<0?`▼ ${Math.abs(d).toFixed(1)}`:"No change"} this week · pass ${PASS}</em></span>`}
+/* ---- the readiness graph on its own card (agreed 7 Dec 2026): big enough to read, sized to its box ---- */
+function graphHTML(R,w){const d=R.delta,e=R.days[R.days.length-1],h=Math.round(Math.max(210,Math.min(270,w*.3)));
+ return `<div class="rr-gh"><div><h2>Your AKT readiness over time</h2><p>Projected AKT mark, day by day, over the last ${R.days.length} day${R.days.length===1?"":"s"}. Dashed line: the pass mark (${PASS}%).</p></div>
+ <div class="rr-gv"><b>${e.s.toFixed(1)}%</b><span class="rr-dl ${d>0?"up":d<0?"dn":""}">${d>0?`▲ ${d.toFixed(1)}`:d<0?`▼ ${Math.abs(d).toFixed(1)}`:"No change"} this week</span><button type="button" class="rr-more">Details</button></div></div>
+ <div class="rr-cw">${chart(R.days,w,h,"g")}<div class="rr-tip"></div></div>`}
+const cards=new Set();
+function graphInto(host){if(!host)return;css();const card=document.createElement("section");card.className="rr rr-gcard";card.setAttribute("aria-label","AKT readiness graph");host.appendChild(card);cards.add(card);drawCard(card);return card}
+function drawCard(card,R){if(!card.isConnected){cards.delete(card);return}try{R=R||compute();const w=Math.max(320,Math.min(1100,Math.round(card.clientWidth-36)));
+ card.innerHTML=graphHTML(R,w);bindChart(card,R.days);card.querySelector(".rr-more").onclick=()=>open(compute())}catch(e){card.remove()}}
+let rt=null;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>cards.forEach(c=>drawCard(c)),150)})
 function panel(R){const s=R.cur.score,st=status(s),T=R.T.length,early=R.cur.seen<T*.25;
  const doms=Object.keys(W).map(k=>`<div class="rr-bar"><span>${DN[k]} <i>· ${W[k]*100}% of the exam</i></span><b>${Math.round(R.cur.D[k]*100)}%</b><div class="rr-trk"><i style="width:${Math.min(100,R.cur.D[k]*100)}%"></i><s style="left:${PASS}%" title="Pass line"></s></div></div>`).join("");
  return `<div class="rr-pan" role="dialog" aria-modal="true" aria-labelledby="rr-h">
@@ -128,7 +144,9 @@ function panel(R){const s=R.cur.score,st=status(s),T=R.T.length,early=R.cur.seen
 function open(R){const bk=document.createElement("div");bk.className="rr rr-back";bk.innerHTML=panel(R);document.body.appendChild(bk);
  const close=()=>{bk.remove();document.removeEventListener("keydown",kd);chipEl&&chipEl.focus()},kd=e=>{if(e.key==="Escape")close()};
  bk.addEventListener("click",e=>{if(e.target===bk)close()});bk.querySelector(".rr-x").onclick=close;document.addEventListener("keydown",kd);bk.querySelector(".rr-x").focus();
- const hit=bk.querySelector(".rr-hit"),svg=bk.querySelector(".rr-chart"),hv=bk.querySelector(".rr-hv"),tip=bk.querySelector(".rr-tip"),D=R.days;
+ bindChart(bk,R.days)}
+/* hover crosshair and tooltip on a drawn chart */
+function bindChart(root,D){const hit=root.querySelector(".rr-hit"),svg=root.querySelector(".rr-chart"),hv=root.querySelector(".rr-hv"),tip=root.querySelector(".rr-tip");
  if(hit&&D.length>1){const L=+hit.dataset.l,pw=+hit.dataset.pw,T=+hit.dataset.t,ph=+hit.dataset.ph,lo=+hit.dataset.lo,hi=+hit.dataset.hi;
   const mv=e=>{const r=svg.getBoundingClientRect(),sx=r.width/svg.viewBox.baseVal.width,x=(e.clientX-r.left)/sx,i=Math.max(0,Math.min(D.length-1,Math.round((x-L)/pw*(D.length-1)))),
    X=L+i*pw/(D.length-1),Y=T+ph-(D[i].s-lo)/(hi-lo)*ph;hv.style.display="";hv.querySelector("line").setAttribute("x1",X);hv.querySelector("line").setAttribute("x2",X);
@@ -136,13 +154,16 @@ function open(R){const bk=document.createElement("div");bk.className="rr rr-back
    tip.innerHTML=`<b>${D[i].s.toFixed(1)}%</b> · ${i===D.length-1?"today":fmtD(D[i].t)}`};
   hit.addEventListener("pointermove",mv);hit.addEventListener("pointerleave",()=>{hv.style.display="none";tip.style.display="none"})}}
 let chipEl=null;
-function mount(host){if(!document.getElementById("rr-css")){const st=document.createElement("style");st.id="rr-css";st.textContent=CSS;document.head.appendChild(st)}
+function css(){if(!document.getElementById("rr-css")){const st=document.createElement("style");st.id="rr-css";st.textContent=CSS;document.head.appendChild(st)}}
+function mount(host){css();
  if(!host)return;if(getComputedStyle(host).position==="static")host.style.position="relative";
  chipEl=document.createElement("button");chipEl.type="button";chipEl.className="rr rr-chip "+(host.matches("header.band")?"on-band":"on-wrap");chipEl.setAttribute("aria-haspopup","dialog");
- const draw=()=>{try{const R=compute();chipEl.innerHTML=chipHTML(R);chipEl.setAttribute("aria-label",`AKT readiness ${Math.round(R.cur.score)} out of 100, ${status(R.cur.score).t}. Open details`);chipEl.onclick=()=>open(compute())}catch(e){chipEl.remove()}};
+ const draw=()=>{try{const R=compute();cards.forEach(c=>drawCard(c,R));chipEl.innerHTML=chipHTML(R);chipEl.setAttribute("aria-label",`AKT readiness ${Math.round(R.cur.score)} out of 100, ${status(R.cur.score).t}. Open details`);chipEl.onclick=()=>open(compute())}catch(e){chipEl.remove()}};
  host.insertBefore(chipEl,host.firstChild);draw();
  window.addEventListener("storage",e=>{if(e.key==="cgn-v1")draw()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});window.RTG_READY.refresh=draw}
-window.RTG_READY={compute,mount,PASS};
-const auto=()=>mount(document.querySelector("header.band")||document.querySelector("body>.wrap"));
+window.RTG_READY={compute,mount,graphInto,PASS};
+/* Home: badge top right of the header, graph card at the top of the page, before Today. AKT practice: the page puts the graph in its home view */
+const auto=()=>{mount(document.querySelector("header.band")||document.querySelector("body>.wrap"));
+ const td=document.getElementById("today");if(td&&td.parentNode){const slot=document.createElement("div");td.parentNode.insertBefore(slot,td);graphInto(slot)}};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",auto):auto();
 })();
