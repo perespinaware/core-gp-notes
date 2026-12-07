@@ -112,25 +112,40 @@ const CSS=`
 .rr-gcard .rr-ax{font-size:13px}
 .rr-chip.on-band{right:116px}
 .band>.in.rr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,46%);grid-template-rows:auto 1fr;column-gap:28px;align-items:start}
-.band>.in.rr-grid>*{grid-column:1}.band>.in.rr-grid>.rr-top{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:34px}
+.band>.in.rr-grid>*{grid-column:1}.band>.in.rr-grid>.rr-top{grid-column:2;grid-row:1/span 2;align-self:start}
 .band>.in.rr-grid>#train{grid-column:1/-1}
-.rr-chip.on-top{position:relative;top:auto;right:auto;align-self:flex-end}.rr-top .rr-gcard{margin:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-@media (max-width:1000px){.band>.in.rr-grid{display:block}.band>.in.rr-grid>.rr-top{margin:18px 0}.rr-chip.on-top{align-self:stretch}}.rr-chip.on-wrap{top:0;right:max(0px,calc(124px - (100vw - 1040px) / 2))}
+.rr-top .rr-gcard{margin:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.rr-gh{align-items:center;flex-wrap:nowrap;margin-bottom:4px}.rr-gh h2{font-size:18px;margin-right:auto}
+.rr-ov{position:absolute;left:44px;top:6px;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:16px;border:1px solid color-mix(in srgb,var(--rr-mut) 25%,transparent);
+ background:color-mix(in srgb,var(--rr-card) 88%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 6px 20px rgba(10,30,45,.14);color:var(--rr-ink);font:inherit;text-align:left;cursor:pointer;z-index:2}
+.rr-ov:hover{border-color:var(--rr-line)}.rr-ov:focus-visible{outline:3px solid var(--rr-line);outline-offset:2px}
+.rr-ov .rr-rg{width:66px;height:66px}.rr-ov .rr-rg svg{width:100%;height:100%}.rr-ov .rr-rg b{font-size:23px}.rr-ov .rr-tx strong{font-size:15px;margin:1px 0}.rr-ov .rr-tx small{font-size:11px}.rr-ov .rr-tx em{font-size:12px}.rr-ov .rr-ic{width:17px;height:17px;font-size:10.5px}
+@media (min-width:1001px) and (max-width:1320px){.band>.in.rr-grid>.rr-top{margin-top:14px}}
+.rr-gh h2,.rr-dl{white-space:nowrap}
+@media (max-width:1000px){.band>.in.rr-grid{display:block}.band>.in.rr-grid>.rr-top{margin:18px 0}}
+@media (max-width:520px){.rr-ov{left:8px;top:2px;padding:4px 10px 4px 4px}.rr-ov .rr-rg{width:52px;height:52px}.rr-ov .rr-rg b{font-size:18px}.rr-ov .rr-tx em{display:none}.rr-gh h2{font-size:16px}}.rr-chip.on-wrap{top:0;right:max(0px,calc(124px - (100vw - 1040px) / 2))}
 @media (max-width:760px){.rr-chip,.rr-chip.on-band,.rr-chip.on-wrap{position:relative;top:auto;right:auto;margin:0 0 14px;width:calc(100% - 104px);box-sizing:border-box}.rr-chip.on-top{width:100%;margin:0}.rr-sp{display:none}.rr-hd .rr-rg{width:92px;height:92px}.rr-hd .rr-rg b{font-size:28px}.rr-kp{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.rr-pan{animation:none}.rr-chip{transition:none}}`;
 function chipHTML(R){const s=R.cur.score,st=status(s),d=R.delta;
  return `<span class="rr-rg">${ring(76,s,st.c,8)}<b>${Math.round(s)}</b></span><span class="rr-tx"><small>AKT readiness</small>
  <strong><span class="rr-ic" style="background:${st.c}">${st.i}</span>${st.t}</strong><em>${d>0?`▲ ${d.toFixed(1)}`:d<0?`▼ ${Math.abs(d).toFixed(1)}`:"No change"} this week · pass ${PASS}</em></span>`}
 /* ---- the readiness graph on its own card (agreed 7 Dec 2026): big enough to read, sized to its box ---- */
-function graphHTML(R,w){const d=R.delta,e=R.days[R.days.length-1],h=Math.round(Math.max(210,Math.min(270,w*.3)));
- return `<div class="rr-gh"><div><h2>Your AKT readiness over time</h2><p>Projected AKT mark, day by day, over the last ${R.days.length} day${R.days.length===1?"":"s"}. Dashed line: the pass mark (${PASS}%).</p></div>
- <div class="rr-gv"><b>${e.s.toFixed(1)}%</b><span class="rr-dl ${d>0?"up":d<0?"dn":""}">${d>0?`▲ ${d.toFixed(1)}`:d<0?`▼ ${Math.abs(d).toFixed(1)}`:"No change"} this week</span><button type="button" class="rr-more">Details</button></div></div>
- <div class="rr-cw">${chart(R.days,w,h,"g")}<div class="rr-tip"></div></div>`}
+function graphHTML(R,w,h){const d=R.delta,sc=R.cur.score,st=status(sc);
+ return `<div class="rr-gh"><h2>AKT readiness</h2><span class="rr-dl">${d>0?`▲ ${d.toFixed(1)}`:d<0?`▼ ${Math.abs(d).toFixed(1)}`:"No change"} this week</span><button type="button" class="rr-more">Details</button></div>
+ <div class="rr-cw">${chart(R.days,w,h,"g")}
+  <button type="button" class="rr-ov" aria-label="AKT readiness ${Math.round(sc)} out of 100, ${st.t}. Open details"><span class="rr-rg">${ring(66,sc,st.c,7)}<b>${Math.round(sc)}</b></span>
+  <span class="rr-tx"><small>Projected mark</small><strong><span class="rr-ic" style="background:${st.c}">${st.i}</span>${st.t}</strong><em>Pass ${PASS} · ${R.cur.seen} of ${R.T.length} topics tested</em></span></button>
+  <div class="rr-tip"></div></div>`}
 const cards=new Set();
 function graphInto(host){if(!host)return;css();const card=document.createElement("section");card.className="rr rr-gcard";card.setAttribute("aria-label","AKT readiness graph");host.appendChild(card);cards.add(card);drawCard(card);return card}
-function drawCard(card,R){if(!card.isConnected){cards.delete(card);return}try{R=R||compute();const w=Math.max(320,Math.min(1100,Math.round(card.clientWidth-36)));
- card.innerHTML=graphHTML(R,w);bindChart(card,R.days);card.querySelector(".rr-more").onclick=()=>open(compute())}catch(e){card.remove()}}
-let rt=null;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>cards.forEach(c=>drawCard(c)),150)})
+/* In the Home header the card is exactly as tall as your title and search bar beside it, so nothing below gets pushed down */
+function target(card){const top=card.closest(".rr-top");if(!top||innerWidth<=1000)return 0;const inn=top.parentElement,a=inn.querySelector(".hero"),b=inn.querySelector(".sbar")||a;
+ return a?Math.round(b.getBoundingClientRect().bottom-card.getBoundingClientRect().top):0}
+function drawCard(card,R){if(!card.isConnected){cards.delete(card);return}try{R=R||compute();const w=Math.max(300,Math.min(1100,Math.round(card.clientWidth-36)));
+ const paint=h=>{card.innerHTML=graphHTML(R,w,h);bindChart(card,R.days);const o=()=>open(compute());card.querySelector(".rr-more").onclick=o;card.querySelector(".rr-ov").onclick=o};
+ let h=Math.round(Math.max(210,Math.min(270,w*.3)));paint(h);
+ const T=target(card);if(T){const svg=card.querySelector(".rr-chart"),extra=card.offsetHeight-svg.getBoundingClientRect().height,want=Math.max(150,Math.round((T-extra)*w/svg.getBoundingClientRect().width));if(Math.abs(want-h)>3)paint(want)}}catch(e){card.remove()}}
+let rt=null;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>cards.forEach(c=>drawCard(c)),150)});
 function panel(R){const s=R.cur.score,st=status(s),T=R.T.length,early=R.cur.seen<T*.25;
  const doms=Object.keys(W).map(k=>`<div class="rr-bar"><span>${DN[k]} <i>· ${W[k]*100}% of the exam</i></span><b>${Math.round(R.cur.D[k]*100)}%</b><div class="rr-trk"><i style="width:${Math.min(100,R.cur.D[k]*100)}%"></i><s style="left:${PASS}%" title="Pass line"></s></div></div>`).join("");
  return `<div class="rr-pan" role="dialog" aria-modal="true" aria-labelledby="rr-h">
@@ -147,7 +162,7 @@ function panel(R){const s=R.cur.score,st=status(s),T=R.T.length,early=R.cur.seen
   <table class="rr-tbl"><thead><tr><th>Date</th><th>Readiness</th></tr></thead><tbody>${R.days.slice(-14).reverse().map(d=>`<tr><td>${fmtD(d.t)}</td><td>${d.s.toFixed(1)}%</td></tr>`).join("")}</tbody></table>
   <p class="rr-ft">Each topic gets a mark from your last ${WIN} answers on it, pulled towards a starting value: 40% if you've never answered it, 50% if you've studied it. "I guessed" answers count against you, and topics you haven't answered for 3 weeks slowly drift back (you forget). Topics are averaged within each part of the exam, then weighted 80/10/10 like the real AKT. A mock exam in the last 3 weeks counts for a quarter. Daily Review retries don't count. Recent pass marks have been 67.5–70%.</p></details></div>`}
 function open(R){const bk=document.createElement("div");bk.className="rr rr-back";bk.innerHTML=panel(R);document.body.appendChild(bk);
- const close=()=>{bk.remove();document.removeEventListener("keydown",kd);chipEl&&chipEl.focus()},kd=e=>{if(e.key==="Escape")close()};
+ const close=()=>{bk.remove();document.removeEventListener("keydown",kd);},kd=e=>{if(e.key==="Escape")close()};
  bk.addEventListener("click",e=>{if(e.target===bk)close()});bk.querySelector(".rr-x").onclick=close;document.addEventListener("keydown",kd);bk.querySelector(".rr-x").focus();
  bindChart(bk,R.days)}
 /* hover crosshair and tooltip on a drawn chart */
@@ -158,19 +173,14 @@ function bindChart(root,D){const hit=root.querySelector(".rr-hit"),svg=root.quer
    hv.querySelector("circle").setAttribute("cx",X);hv.querySelector("circle").setAttribute("cy",Y);tip.style.display="block";tip.style.left=X*sx+"px";tip.style.top=Y*sx+"px";
    tip.innerHTML=`<b>${D[i].s.toFixed(1)}%</b> · ${i===D.length-1?"today":fmtD(D[i].t)}`};
   hit.addEventListener("pointermove",mv);hit.addEventListener("pointerleave",()=>{hv.style.display="none";tip.style.display="none"})}}
-let chipEl=null;
 function css(){if(!document.getElementById("rr-css")){const st=document.createElement("style");st.id="rr-css";st.textContent=CSS;document.head.appendChild(st)}}
-function mount(host){css();
- if(!host)return;if(getComputedStyle(host).position==="static")host.style.position="relative";
- chipEl=document.createElement("button");chipEl.type="button";chipEl.className="rr rr-chip "+(host.matches(".rr-top")?"on-top":host.matches("header.band")?"on-band":"on-wrap");chipEl.setAttribute("aria-haspopup","dialog");
- const draw=()=>{try{const R=compute();cards.forEach(c=>drawCard(c,R));chipEl.innerHTML=chipHTML(R);chipEl.setAttribute("aria-label",`AKT readiness ${Math.round(R.cur.score)} out of 100, ${status(R.cur.score).t}. Open details`);chipEl.onclick=()=>open(compute())}catch(e){chipEl.remove()}};
- host.insertBefore(chipEl,host.firstChild);draw();
- window.addEventListener("storage",e=>{if(e.key==="cgn-v1")draw()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});window.RTG_READY.refresh=draw}
-window.RTG_READY={compute,mount,graphInto,PASS};
-/* Home: badge top right of the header, graph card at the top of the page, before Today. AKT practice: the page puts the graph in its home view */
-/* Home: score and graph together at the top of the site, in the header beside your photo and title (stacked under it on narrow screens). */
+const redraw=()=>{let R=null;try{R=compute()}catch(e){}cards.forEach(c=>drawCard(c,R||undefined))};
+window.addEventListener("storage",e=>{if(e.key==="cgn-v1")redraw()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)redraw()});
+window.RTG_READY={compute,graphInto,refresh:redraw,PASS};
+/* Home: the graph, with your score on it, at the top of the site in the header beside your photo and title (under them on narrow screens).
+   AKT practice: the page puts the same card under its title. (7 Dec 2026: score moved onto the graph; the separate badge is gone.) */
 const auto=()=>{const inn=document.querySelector("header.band>.in"),hero=inn&&inn.querySelector(".hero");
- if(hero){css();inn.classList.add("rr-grid");const top=document.createElement("div");top.className="rr-top";hero.after(top);mount(top);graphInto(top)}
- else mount(document.querySelector("header.band")||document.querySelector("body>.wrap"))};
+ if(hero){css();inn.classList.add("rr-grid");const top=document.createElement("div");top.className="rr-top";hero.after(top);graphInto(top);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>redraw())}};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",auto):auto();
 })();
