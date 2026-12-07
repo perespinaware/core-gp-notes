@@ -1,5 +1,5 @@
 /* Road to GP · the daily routine: the same six items every day, in this order.
-   1 Study room · 2 Programme of the week (clinical area + the week's statistics and admin lessons, from streams.js) · 3 Daily Practice (60 questions) · 3a Daily Review (up to 15) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT cases (2, from the week's programme) · 6 SCA (two clinic weeks, then a live week).
+   1 Study room · 2 Programme of the week (clinical area + the week's statistics and admin lessons, from streams.js) · 3 Daily Practice (60 questions) · 3a Daily Review (up to 15) · 3b Learning points (10) · 4 NICE in 5 Steps · 5 AKT cases (2, from the week's programme) · 5a Reading from my cases (up to 3, once cases are logged) · 6 SCA (two clinic weeks, then a live week).
    A minimum day (one tap, per date, saved in cgn-v1.dayMode so it syncs) keeps only items 2, 3 (first session) and 5; the rest show as optional.
    Nothing carries over: every day starts fresh. The 3-hour study target is shown separately, as time engaged on the site and the study timer.
    Ticks are worked out from progress the site already saves. */
@@ -50,6 +50,11 @@ function all(){const now=new Date(),k=dk(),v=get("cgn-v1")||{},m=mode(k),out=[];
  /* 5. AKT cases: 2 a day from this week's programme (picked on akt/case.html#today, saved as cgn-v1.caseDay). Minimum day: 1 */
  const cdy=v.caseDay&&v.caseDay.date===k?v.caseDay:null,cneed=m==="min"?1:2,cdone=cdy?cdy.ids.filter(x=>(v.cases||{})[x]&&dk((v.cases||{})[x].date)===k).length:0;
  out.push({id:"case",label:m==="min"?"AKT case: 1":"AKT cases: 2",detail:cdone>=cneed?"Today's cases done":cdone?`${cdone} of ${cneed} done`:"Two cases from this week's programme",href:"/akt/case.html#today",done:cdone>=cneed,prog:[Math.min(cdone,cneed),cneed]});
+ /* 5a. Reading from my cases (cases/index.html): up to 3 logged cases a day, due the day after logging, then 3, 7, 21, 60 days after each read. Shown once a case is logged */
+ {const cs=(get("cgn-cases")||{}).c||{},rd=(get("cgn-reading")||{}).c||{},L=Object.values(cs).filter(c=>c&&c.id&&c.d);
+  if(L.length){const GAP=[1,3,7,21,60],dn=s=>Math.round(new Date(s+"T00:00:00").getTime()/DAY),td=dn(k);
+   const done=L.filter(c=>rd[c.id]&&rd[c.id].last===k).length,due=L.filter(c=>{const r=rd[c.id]||{r:0};return r.r<GAP.length&&!(r.last===k)&&dn(r.last||c.d)+GAP[r.r]<=td}).length,cap=Math.min(3,done+due);
+   out.push({id:"creading",label:`Reading from my cases${cap?": "+cap:""}`,detail:!cap?"Nothing due today":done>=cap?`${done} case${done===1?"":"s"} read today`:`${done?done+" of "+cap+" read · ":""}About ${(cap-done)*4} minutes`,href:"/cases/",done:done>=cap,prog:cap?[Math.min(done,cap),cap]:undefined})}}
  /* 6. SCA: 3-week blocks. Clinic weeks = one taught case a day; live week = 3 live cases (one a day until done) */
  const s0=new Date(SCA.start+"T00:00:00"),i=Math.floor((now-s0)/7/DAY);
  if(i>=0){const pos=i%3,bb=Math.floor(i/3)%(SCA.order.length/2),ci=2*bb+Math.min(pos,1),g=SCA.order[ci],ws=s0.getTime()+i*7*DAY,sp=get("sca-progress")||{};
