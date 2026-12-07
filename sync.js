@@ -2,7 +2,7 @@
    saved on api.pinaware.com behind the SCA passcode. Nothing is stored in the public site. */
 (function(){
 "use strict";
-const KEYS=["cgn-v1","cgn-programme","cgn-time","cgn-wpba","cgn-steps","cgn-mybank","cgn-points","sca-progress","cgn-calendar","cgn-cases","rtg-phrasebank"];
+const KEYS=["cgn-v1","cgn-programme","cgn-time","cgn-wpba","cgn-steps","cgn-mybank","cgn-points","sca-progress","cgn-calendar","cgn-cases","rtg-phrasebank","cgn-reading"];
 const EP_DEFAULT="https://api.pinaware.com/rtg-sync.php",META="rtg-sync-meta",STAT="rtg-sync-status",REV="rtg-sync-rev";
 const LS=window.localStorage,origSet=Storage.prototype.setItem,origRemove=Storage.prototype.removeItem;
 let internal=false,dirty=false,timer=null,lastPush=0,busy=false;
@@ -40,6 +40,7 @@ function moveIds(){try{const raw=LS.getItem("cgn-v1");if(raw&&MOVED_EOL.test(raw
 moveIds();
 (function(){try{const raw=LS.getItem("cgn-v1");if(!raw)return;const d=JSON.parse(raw),m=migrateV1(d);if(m!==d){internal=true;origSet.call(LS,"cgn-v1",JSON.stringify(m));internal=false;touch("cgn-v1")}}catch(e){}})();
 const MERGE={
+ "cgn-reading":(a,b)=>{const c={...(a.c||{})};for(const k in (b.c||{})){const x=c[k],y=b.c[k];c[k]=!x?y:(y.r||0)>(x.r||0)||((y.r||0)===(x.r||0)&&(y.m||0)>(x.m||0))?y:x}return {c}},
  "cgn-v1":(a,b)=>{a=migrateV1(a);b=migrateV1(b);const q={...(a.q||{})};for(const k in (b.q||{}))q[k]=pickN(q[k],b.q[k]);
   const cases={...(a.cases||{})};for(const k in (b.cases||{}))cases[k]=!cases[k]?b.cases[k]:((b.cases[k].date||b.cases[k].t||0)>(cases[k].date||cases[k].t||0)?b.cases[k]:cases[k]);
   const studied={...(a.studied||{})};for(const k in (b.studied||{}))studied[k]=!studied[k]||(b.studied[k].m||0)>(studied[k].m||0)?b.studied[k]:studied[k];

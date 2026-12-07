@@ -114,6 +114,12 @@ textarea.sugg,input.sugg{border-color:color-mix(in srgb,var(--c) 55%,var(--line)
 .note{margin-top:8px}
 .view h3{font:800 24px "Bricolage Grotesque",sans-serif;margin:0}
 .view{padding:18px 20px;display:grid;gap:10px}
+.rcard{border-top:4px solid var(--c)}
+.rlist .rd{cursor:default}.rd details{margin:6px 0 0}.rd summary{cursor:pointer;font-weight:700;font-size:14.5px}.rd ul,.rd ol{margin:4px 0 0;padding-left:20px}
+.rd-lp{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--c) 9%,transparent)}
+.rd-dx{border-left:4px solid var(--k);padding:4px 0 4px 10px;margin:6px 0;font-size:14px}.rd-dx i{font-style:normal;font-weight:700}
+.rd-ls{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rd-ls a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit;font-size:14px}.rd-ls a:hover{border-color:var(--c)}.rd-ls a i{width:8px;height:8px;border-radius:50%}
+.rd-f{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 </style>
 </head>
 <body>
@@ -125,6 +131,11 @@ textarea.sugg,input.sugg{border-color:color-mix(in srgb,var(--c) 55%,var(--line)
 <main><div class="in">
 <div class="tabs" role="group" aria-label="View"><button data-t="cases" aria-pressed="true">Cases</button><button data-t="lib" aria-pressed="false">Symptom library</button></div>
 <section id="v-cases">
+ <div class="card rcard">
+  <div class="top"><h2>Today's reading from your cases</h2><span class="note" id="rsum" style="margin:0"></span></div>
+  <ul class="list rlist" id="rlist"></ul>
+  <p class="note">Each case comes back to read the day after you log it, then after 3, 7, 21 and 60 days. Up to 3 a day.</p>
+ </div>
  <div class="card">
   <div class="top"><h2>Clinical experience groups</h2><button class="btn" id="add">+ Log a case</button></div>
   <div class="stats" id="stats"></div>
@@ -248,6 +259,7 @@ textarea.sugg,input.sugg{border-color:color-mix(in srgb,var(--c) 55%,var(--line)
 <script src="/sync.js"></script>
 <script src="/lessons.js"></script>
 <script src="symptoms.js"></script>
+<script src="/steps/data.js"></script>
 <script src="sca-guide.js"></script>
 <script>
 {
@@ -442,6 +454,44 @@ if(location.hash==="#new")setTimeout(()=>open(null),50);
 addEventListener("storage",e=>{if(e.key===K){fillList();draw();drawLib()}});addEventListener("rtg-sync",()=>{fillList();draw();drawLib()});
 {const sl=()=>{const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();$("syncline").textContent=!on?"Sync is off: cases are only in this browser.":st&&st.ok?"Cases synced privately.":st&&st.ok===false?"Sync problem: "+st.msg+".":"Syncing…"};sl();addEventListener("rtg-sync",sl)}
 fillList();draw();drawLib();
+
+/* ---------- today's reading from your cases (agreed 7 Dec 2026) ----------
+   Up to 3 of your cases a day, about 4 minutes each. A case is due the day after you log it, then again after 3, 7, 21 and 60 days
+   (each time you tick it read), so what you saw in surgery comes back while it still matters. Oldest due first; new cases before old.
+   For each case: your learning point, the symptom's red flags and the questions that rule its differentials in or out,
+   NICE in 5 Steps for the diagnosis (when there is one), and the lesson to read. Read marks are kept in cgn-reading (synced). */
+const RK="cgn-reading",RGAP=[1,3,7,21,60],RMAX=3;
+const rget=()=>{try{const d=JSON.parse(localStorage.getItem(RK));return d&&d.c?d:{c:{}}}catch(e){return {c:{}}}};
+const rput=d=>{try{localStorage.setItem(RK,JSON.stringify(d))}catch(e){}};
+const dayN=s=>Math.round(new Date(s+"T00:00:00").getTime()/DAY);
+function rDue(c,R){const r=R.c[c.id]||{r:0},base=r.last||c.d;if(r.r>=RGAP.length)return null;return dayN(base)+RGAP[r.r]}
+const RSTOP=new Set("with and the for from into that this over under after before about other than left right acute chronic disease syndrome including review patient patients".split(" "));
+const rWords=s=>new Set(norm(s).split(" ").filter(w=>w.length>3&&!RSTOP.has(w)));
+function rScore(W,text){const T=norm(text).split(" ");let s=0;W.forEach(w=>{const st=w.slice(0,Math.max(5,w.length-1));if(T.some(t=>t.startsWith(st)||(t.length>=5&&w.startsWith(t))))s++});return s}
+function rLessons(c){const W=rWords([c.dg,c.dg,(c.dx||[]).join(" "),c.p].join(" ")),R=[];if(!W.size||typeof CATS==="undefined")return R;
+ CATS.forEach(cat=>cat.lessons.forEach(l=>{if(!l[2]||/^https?:/.test(l[2]))return;const s=rScore(W,l[0])*2+rScore(rWords(c.dg),l[0]+" "+(l[1]||""));if(s>=2)R.push({s,name:l[0],href:`../${cat.id}/${l[2]}`,col:cat.c})}));
+ const seen=new Set();R.sort((a,b)=>b.s-a.s);return R.filter(x=>x.s>=R[0].s*.7&&!seen.has(x.href)&&seen.add(x.href)).slice(0,2)}
+function rSteps(c){if(typeof STEPS==="undefined"||!c.dg)return null;const W=rWords(c.dg);if(!W.size)return null;let best=null,bs=0;
+ STEPS.forEach(s=>{const v=rScore(W,s.topic)*2+rScore(W,s.kw||"");if(v>bs){bs=v;best=s}});return bs>=2?best:null}
+function rPack(c){const s=lib()[symOf(c)]||null,st=rSteps(c),ls=rLessons(c);
+ const dxL=(c.dx||[]).filter(Boolean),sdx=s&&s.dx?s.dx:[];
+ return `<li class="rd" data-id="${c.id}"><div class="h"><b>${esc(c.p)}</b>${c.dg?`<span>→ ${esc(c.dg)}</span>`:""}<span class="meta">${esc(who(c))} · ${fmt(c.d)}</span></div>
+ ${c.lp?`<p class="rd-lp"><b>Your learning:</b> ${esc(c.lp)}</p>`:""}
+ ${s&&s.red&&s.red.length?`<details><summary>Red flags for ${esc(s.name.toLowerCase())}</summary><ul>${s.red.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></details>`:""}
+ ${sdx.length?`<details><summary>Differentials: ${sdx.map((d,i)=>esc(dxL[i]||d[0])).join(" · ")}</summary>${sdx.map((d,i)=>`<div class="rd-dx" style="--k:${ROLE_COL[i]}"><b>${SYM_ROLES[i]}: ${esc(dxL[i]||d[0])}</b>${(c.dn||[])[i]?`<div class="note" style="margin:2px 0 0">You noted: ${esc(c.dn[i])}</div>`:""}${d[1].length?`<div><i>Rule in:</i> ${d[1].map(esc).join(" ")}</div>`:""}${d[2].length?`<div><i>Rule out:</i> ${d[2].map(esc).join(" ")}</div>`:""}</div>`).join("")}</details>`:""}
+ ${st?`<details${c.lp?"":" open"}><summary>NICE in 5 Steps: ${esc(st.topic)}</summary><ol>${st.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="note" style="margin:4px 0 0">${esc(st.src||"")}${st.url?` · <a href="${esc(st.url)}" target="_blank" rel="noopener">guidance</a>`:""}</p></details>`:""}
+ ${ls.length?`<p class="rd-ls"><b>Read:</b> ${ls.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"><i style="background:${l.col}"></i>${esc(l.name)}</a>`).join("")}</p>`:!st?`<p class="note">No lesson matched “${esc(c.dg||c.p)}”. Add a diagnosis to the case to get reading.</p>`:""}
+ <div class="rd-f"><span class="note">${(rget().c[c.id]||{r:0}).r?`Read ${(rget().c[c.id]).r}× before`:"First read"}</span><button class="btn" data-read="${c.id}">Done ✓</button></div></li>`}
+function drawReading(){const R=rget(),today=dayN(iso(Date.now())),L=all();
+ const due=L.map(c=>({c,due:rDue(c,R)})).filter(x=>x.due!==null&&x.due<=today).sort((a,b)=>a.due-b.due||(b.c.d).localeCompare(a.c.d));
+ const done=Object.entries(R.c).filter(([,v])=>v.last===iso(Date.now())).length,left=Math.max(0,RMAX-done),pick=due.slice(0,left);
+ const week=L.filter(c=>{const d=rDue(c,R);return d!==null&&d>today&&d<=today+7}).length;
+ $("rlist").innerHTML=!L.length?`<li class="note" style="cursor:default">Log your cases and they'll come back here to read: the day after, then 3, 7, 21 and 60 days later.</li>`:
+  pick.length?pick.map(x=>rPack(x.c)).join(""):`<li class="note" style="cursor:default">${done?`Done for today: ${done} case${done===1?"":"s"} read ✓`:"Nothing due today."}${due.length>pick.length?` ${due.length-pick.length} more due, they'll come tomorrow.`:""}${week?` ${week} due in the next 7 days.`:""}</li>`;
+ $("rsum").textContent=L.length?(pick.length?`${pick.length} case${pick.length===1?"":"s"} · about ${pick.length*4} minutes${done?` · ${done} done`:""}`:""):"";
+ $("rlist").querySelectorAll("[data-read]").forEach(b=>b.onclick=()=>{const d=rget(),id=b.dataset.read,r=d.c[id]||{r:0};d.c[id]={r:r.r+1,last:iso(Date.now()),m:Date.now()};rput(d);drawReading()})}
+addEventListener("storage",e=>{if(e.key===RK||e.key===K)drawReading()});addEventListener("rtg-sync",drawReading);
+drawReading();
 }
 </script>
 <script src="/time.js" defer></script>
