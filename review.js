@@ -41,5 +41,32 @@ function queue(ok,log){const S=states(log),U=unsurePoints(),m={};
  for(const id in S)if(S[id].st==="active"&&(!ok||ok(id)))m[id]={id,t:S[id].t,why:S[id].g&&!S[id].w?"guess":S[id].k?"relapse":"wrong",s:S[id]};
  for(const id in U)if(!m[id]&&(!ok||ok(id))&&!(S[id]&&S[id].st==="reviewed"&&S[id].rt>U[id].t))m[id]={id,t:U[id].t,why:"point",s:S[id]||null};
  return Object.values(m).sort((a,b)=>a.t-b.t)}
-window.RTG_REVIEW={RV0,CAP,states,queue,unsurePoints,markSure,pointText,doneToday,dk};
+/* ---- personal notes (agreed 7 Dec 2026): your own note on a question, saved in cgn-v1.rules[id] = {txt, t, why} (synced, newest wins),
+   shown under the explanation wherever the question comes up, clearly marked as yours. An emptied note is kept as {txt:""} so the deletion syncs. ---- */
+const escH=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function note(id){const v=get("cgn-v1"),r=v&&v.rules&&v.rules[id];return r&&r.txt&&r.txt.trim()?r:null}
+function setNote(id,txt,why){try{const v=get("cgn-v1")||{q:{},log:[],cases:{}};v.rules=v.rules||{};const old=v.rules[id]||{},t=String(txt||"").trim();
+ v.rules[id]={txt:t,t:Date.now(),why:why||old.why||""};localStorage.setItem("cgn-v1",JSON.stringify(v))}catch(e){}}
+const NCSS=`.pnote{margin-top:10px;border:1px solid color-mix(in srgb,#b8860b 45%,transparent);border-left:5px solid #c79100;background:color-mix(in srgb,#f2c14e 14%,var(--card,#fff));border-radius:10px;padding:9px 12px;color:inherit;text-align:left}
+.pnote .pn-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,#8a6100 80%,currentColor)}
+.pnote .pn-t{white-space:pre-wrap;margin-top:4px;font-size:15px;line-height:1.5}
+.pnote button{font:inherit;font-size:13px;font-weight:700;border:1px solid color-mix(in srgb,#b8860b 45%,transparent);background:transparent;color:inherit;border-radius:999px;padding:3px 11px;cursor:pointer;text-transform:none;letter-spacing:0}
+.pnote textarea{width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid color-mix(in srgb,#b8860b 45%,transparent);background:var(--card,#fff);color:inherit;min-height:90px}
+.pnote .pn-r{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.pn-add{margin-top:10px;font:inherit;font-size:14px;font-weight:700;border:1px dashed color-mix(in srgb,#b8860b 60%,transparent);background:transparent;color:inherit;border-radius:10px;padding:6px 12px;cursor:pointer}`;
+function ncss(){if(document.getElementById("pn-css"))return;const st=document.createElement("style");st.id="pn-css";st.textContent=NCSS;document.head.appendChild(st)}
+/* the note box (or an "add" button) for one question */
+function noteHTML(id,opts){ncss();const r=note(id),ro=opts&&opts.readOnly;
+ if(!r)return ro?"":`<div data-pn="${escH(id)}"><button type="button" class="pn-add" data-pn-edit>+ Add personal note</button></div>`;
+ return `<div data-pn="${escH(id)}"><div class="pnote"><div class="pn-h"><span>Personal note</span>${ro?"":`<button type="button" data-pn-edit>Edit</button>`}</div><div class="pn-t">${escH(r.txt)}</div></div></div>`}
+/* make every note box in root editable; onSave(id,txt) runs after a save */
+function bindNotes(root,onSave){if(!root)return;root.querySelectorAll("[data-pn]").forEach(box=>{const id=box.dataset.pn;
+ box.onclick=e=>{if(!e.target.closest("[data-pn-edit]"))return;e.preventDefault();const r=note(id);
+  box.innerHTML=`<div class="pnote"><div class="pn-h"><span>Personal note</span></div><textarea placeholder="What you looked up or worked out about this question, in your own words">${escH(r?r.txt:"")}</textarea><div class="pn-r">${r?`<button type="button" data-pn-del>Delete</button>`:""}<button type="button" data-pn-cancel>Cancel</button><button type="button" data-pn-save style="background:#c79100;color:#fff;border-color:#c79100">Save</button></div></div>`;
+  const ta=box.querySelector("textarea");ta.focus();ta.addEventListener("keydown",ev=>ev.stopPropagation());
+  const redraw=()=>{box.outerHTML=noteHTML(id);bindNotes(root,onSave)};
+  box.querySelector("[data-pn-cancel]").onclick=redraw;
+  box.querySelector("[data-pn-save]").onclick=()=>{setNote(id,ta.value);onSave&&onSave(id,ta.value);redraw()};
+  const del=box.querySelector("[data-pn-del]");if(del)del.onclick=()=>{if(confirm("Delete this personal note?")){setNote(id,"");onSave&&onSave(id,"");redraw()}}}})}
+window.RTG_REVIEW={RV0,CAP,states,queue,unsurePoints,markSure,pointText,doneToday,dk,note,setNote,noteHTML,bindNotes};
 })();

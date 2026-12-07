@@ -78,12 +78,15 @@ stage.querySelectorAll(".chk").forEach(c=>{const a=+c.dataset.a,q=c.querySelecto
 let qi=0,qa=[];
 function quiz(){const box=$("qz");if(!box||!L.qs)return;const q=L.qs[qi],done=qa[qi]!==undefined,A="ABCDE";
  box.innerHTML=`<div class="qwrap"><div class="stem">Q${qi+1}. ${q[0]}</div><div class="opts">${q[1].map((o,k)=>`<button type="button" class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${A[k]}</i><span>${o}</span></button>`).join("")}</div>
- ${done?`<div class="fbk${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+A[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ ${done?`<div class="fbk${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+A[q[2]]+"."}</b> ${q[3]}${window.RTG_REVIEW?RTG_REVIEW.noteHTML(qid(qi)):""}</div>`:""}
  <div class="qnav"><div class="qdots">${L.qs.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===L.qs[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap">${qi>0?`<button class="btn g" id="qprev">Back</button>`:""}${qi<L.qs.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore" ${qa.filter(x=>x!==undefined).length<L.qs.length?"disabled title='Answer every question first'":""}>See my score</button>`}</div></div></div>`;
  box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;const ok=qa[qi]===q[2];log(qi,ok);quiz()});
- if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
-function log(i,ok){try{const K="cgn-v1",D=get(K,null)||{q:{},log:[],cases:{}},ID=PATH.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+i,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];
+ if(window.RTG_REVIEW)RTG_REVIEW.bindNotes(box);if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+/* the question id used by AKT practice, Daily Review and personal notes (review.js, loaded on demand) */
+function qid(i){return PATH.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+i}
+if(!window.RTG_REVIEW){const sc=document.createElement("script");sc.src="/review.js";sc.onload=()=>{try{if($("qz")&&$("qz").querySelector(".fbk"))quiz()}catch(e){}};document.head.appendChild(sc)}
+function log(i,ok){try{const K="cgn-v1",D=get(K,null)||{q:{},log:[],cases:{}},ID=qid(i),C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];
  C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log=D.log||[];D.log.push({t:Date.now(),theme:L.name||document.querySelector("h1").textContent,ok,id:ID,a:qa[i],src:"lesson"});put(K,D)}catch(e){}}
 function score(){const n=qa.filter((a,k)=>a===L.qs[k][2]).length,box=$("qz"),b=(L.bands||[]).find(x=>n>=x[0])||[0,"","",""],miss=L.qs.map((q,k)=>qa[k]!==q[2]?k+1:0).filter(Boolean);
  box.innerHTML=`<div class="card" style="border-top:6px solid ${b[3]};padding:14px 0"><div class="score" style="color:${b[3]}">${n} / ${L.qs.length}</div><h3 style="color:${b[3]};margin-top:4px">${b[1]}</h3><p>${b[2]}</p><p class="small">Scored ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})}${b[4]?` · re-test by <b>${new Date(Date.now()+b[4]*864e5).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</b>`:""}</p>${miss.length?`<p class="small">Missed: ${miss.map(x=>"Q"+x).join(", ")}</p>`:""}<button class="btn" id="qagain">Try again</button></div>`;

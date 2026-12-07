@@ -309,14 +309,15 @@ function startDaily(k){const p=dailyPlan(),s=p.sessions[k];let qs=s.ids.map(byId
  start(`Daily Practice · session ${k+1} of ${p.done.length}`,qs,{daily:k,kind:"practice"})}
 function markDaily(k){const d=load();if(d.daily&&d.daily.date===todayKey()){d.daily.done[k]=true;save(d)}}
 
-/* ---- Daily Review: how each mistake is reviewed (agreed 6 Dec 2026). Five screens, and it can't be skipped through:
+/* ---- Daily Review: how each mistake is reviewed (agreed 6 Dec 2026, changed 7 Dec 2026). Four screens:
    1 the question with its options and your old answer: tap why you think you got it wrong.
-   2 study: the answer, why your choice was wrong, the explanation, your learning point, and the passages from the lesson step
-     that teaches it (open in lesson jumps to that step and highlights them). The next button waits a few seconds.
-   3 write the rule in your own words (saved, and shown next time and in the Mistakes tracker).
-   4 test the idea, not the same question: another question from the same lesson step, or a gap to fill in.
-   5 you decide: "I understand this now" moves it to Reviewed, back in Daily Practice after 2 days.
+   2 study: the answer, why your choice was wrong, the explanation, your learning point, your personal note, and the passages from the
+     lesson step that teaches it (open in lesson jumps to that step and highlights them). The next button waits a few seconds.
+   3 personal note: what you looked up or worked out. Required the first time (6+ words, not copied); if the question already has
+     a note you read it and can change it. Saved in cgn-v1.rules (review.js) and shown under the explanation wherever the question comes up.
+   4 you decide: "I understand this now" moves it to Reviewed, back in Daily Practice after 2 days.
      "Still not sure" keeps it in Daily Review and brings it back in 2 days.
+   (The "test me" step was removed at your request on 7 Dec 2026.)
    Stopgap until the guide-by-guide work: study cards per question and an exact passage tag for each question are still to come. ---- */
 const LESSON_HTML={};
 const STOP=new Set("about above after again against also among and another any are because been before being below between both but can cannot could does doing down during each either else even every first from further have having here into its itself just least less more most much must need neither never next not now off once only other ought over own same should since some such than that the their them then there these they this those though through thus too under until upon very was were what when where whether which while who whom whose why will with within without would your you yours patient patients".split(" "));
@@ -348,16 +349,14 @@ function reviewToday(){const d=load(),done=RV?RV.doneToday(d.log):new Set(),q=re
  return {done:done.size,left:Math.min(left,q.length),items:q.slice(0,left),waiting:q.length}}
 const WHY={wrong:"You got this wrong",relapse:"Wrong again after you'd reviewed it",guess:"You guessed this one",point:"A learning point you're not sure about"};
 const SRCN={practice:"Daily Practice",quick:"Quick-fire",mock:"a mock exam",drill:"a drill",lesson:"a lesson quiz",case:"a case",room:"the Study room",review:"Daily Review"};
-const close=(a,b)=>{a=norm(a).replace(/\s/g,"");b=norm(b).replace(/\s/g,"");if(a===b)return true;if(b.length<6)return false;
- const m=a.length,n=b.length;if(Math.abs(m-n)>2)return false;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]<=(n>=10?2:1)};
 let RVS=null;
 function startReview(topic){stopTimers();const T=reviewToday();let items=T.items;
  if(topic){const q=reviewQueue(topic),done=RV.doneToday(load().log);items=q.filter(x=>!done.has(x.id)).slice(0,RV.CAP)}
  if(!items.length){$("app").innerHTML=`<div class="card"><h2>${T.done&&!topic?"Daily Review done ✓":"Nothing to review"}</h2><p style="margin-top:0">${T.done&&!topic?`You've reviewed ${T.done} today, the daily limit is ${RV.CAP}.${T.waiting?` ${T.waiting} more wait for tomorrow, oldest first.`:""}`:"No active mistakes, guesses or Not sure learning points in your studied topics."}</p><button class="btn" id="bk">Back</button></div>`;$("bk").onclick=home;return}
  RVS={items,i:0,res:[],topic};reviewStep(1)}
 async function reviewStep(stage){const it=RVS.items[RVS.i];if(!it){return reviewEnd()}const q=byIdQ(it.id);if(!q){RVS.i++;return reviewStep(1)}
- const s=it.s||{},prev=s.a,ptxt=RV.pointText(q.id),d0=load(),oldRule=(d0.rules||{})[q.id],C=RVS.cur||(RVS.cur={why:it.why==="guess"?"guess":null});
- const head=`<div class="qbar"><span><b>Daily Review${RVS.topic?": "+esc(RVS.topic):""}</b> · ${RVS.i+1} of ${RVS.items.length}</span><span>${["","See it","Study","Your rule","Test","Decide"][stage]} · step ${stage} of 5 · <a href="#" id="quit">Stop</a></span></div><div class="prog"><div style="width:${(RVS.i+(stage-1)/5)/RVS.items.length*100}%"></div></div>`;
+ const s=it.s||{},prev=s.a,ptxt=RV.pointText(q.id),C=RVS.cur||(RVS.cur={why:it.why==="guess"?"guess":null});
+ const head=`<div class="qbar"><span><b>Daily Review${RVS.topic?": "+esc(RVS.topic):""}</b> · ${RVS.i+1} of ${RVS.items.length}</span><span>${["","See it","Study","Personal note","Decide"][stage]} · step ${stage} of 4 · <a href="#" id="quit">Stop</a></span></div><div class="prog"><div style="width:${(RVS.i+(stage-1)/4)/RVS.items.length*100}%"></div></div>`;
  const tag=`<span class="tag" style="border-color:${COLORS[q.cat]||"var(--line)"}">${esc(q.topic)}</span>`;
  const mine=prev!==undefined&&it.why!=="guess"&&it.why!=="point";
  document.onkeydown=null;
@@ -375,10 +374,10 @@ async function reviewStep(stage){const it=RVS.items[RVS.i];if(!it){return review
    ${mine&&prev!==q.a?`<div class="fb no" style="margin-top:8px"><b>You picked ${L[prev]}: ${esc(q.o[prev])}.</b> Look below for what separates it from ${esc(q.o[q.a])}.</div>`:""}
    <h3 style="margin:14px 0 6px">Why</h3><p style="margin:0">${esc(q.e)}</p>
    ${ptxt?`<h3 style="margin:14px 0 6px">Your learning point</h3><p style="margin:0">${esc(ptxt)}</p>`:""}
-   ${oldRule?`<h3 style="margin:14px 0 6px">Your rule last time</h3><p style="margin:0;font-style:italic">${esc(oldRule.txt)}</p>`:""}
+   ${RV.noteHTML(q.id,{readOnly:true})}
    <h3 style="margin:14px 0 6px" id="lh">From the lesson</h3><div id="lines" class="note">Finding the part of the lesson that teaches this…</div>
    <p class="note" style="margin-top:12px">${REASON_TIP[C.why]||""}</p>
-   <div class="row" style="justify-content:space-between;margin-top:12px"><span class="note" id="cd"></span><button class="btn" id="go" disabled>Write my rule →</button></div></div>`;
+   <div class="row" style="justify-content:space-between;margin-top:12px"><span class="note" id="cd"></span><button class="btn" id="go" disabled>${RV.note(q.id)?"My personal note →":"Write my personal note →"}</button></div></div>`;
   $("quit").onclick=e=>{e.preventDefault();reviewEnd()};
   studyLines(q).then(r=>{C.study=r;const el=$("lines");if(!el)return;
    el.className="";el.innerHTML=(r.lines.length?`<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">${r.lines.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p class="note" style="margin:0">${r.step?`No single line matched: read “${esc(r.step)}” in the lesson.`:"No matching passage found: open the lesson."}</p>`)+
@@ -386,45 +385,20 @@ async function reviewStep(stage){const it=RVS.items[RVS.i];if(!it){return review
    const a=$("olink");if(a)a.onclick=()=>{try{const u=new URL(r.link,location.href);localStorage.setItem("rtg-hit",JSON.stringify({p:u.pathname,ts:[...words(q.o[q.a])].slice(0,3),mark:r.lines,t:Date.now()}))}catch(e){}}});
   let n=10;const tick=()=>{const b=$("go"),c=$("cd");if(!b)return;if(n<=0){b.disabled=false;c.textContent="";return}c.textContent=`Read it through first… ${n}`;n--;setTimeout(tick,1000)};tick();
   $("go").onclick=()=>reviewStep(3);return}
- else if(stage===3){
+ else if(stage===3){const had=RV.note(q.id);
   $("app").innerHTML=`${head}<div class="card">${tag}<div class="note" style="margin-bottom:8px">${esc(q.s.replace(/<[^>]+>/g,""))}</div>
-   <h3 style="margin:6px 0">Write the rule in your own words</h3><p class="note" style="margin-top:0">One or two sentences you'd want to remember in the exam. ${C.why==="mix"?"Say what tells the two apart.":C.why==="read"?"Include the word in the question that decides it.":""}</p>
-   <textarea id="rule" rows="4" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line)" placeholder="e.g. Cushing's syndrome is usually from steroid medicines; Cushing's disease is the pituitary type.">${esc(C.rule||"")}</textarea>
+   <h3 style="margin:6px 0">Your personal note</h3><p class="note" style="margin-top:0">What you looked up or worked out about this question, in your own words. It's saved and shows under the explanation, marked <b>Personal note</b>, every time this question comes up. ${had?"You already have a note: read it, and change it if you've learnt more.":C.why==="mix"?"Say what tells the two apart.":C.why==="read"?"Include the word in the question that decides it.":""}</p>
+   <textarea id="rule" rows="6" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid #c79100;border-left:5px solid #c79100" placeholder="e.g. Cushing's syndrome is usually from steroid medicines; Cushing's disease is the pituitary type. CKS: ask about inhaled and topical steroids too.">${esc(C.rule!==undefined?C.rule:had?had.txt:"")}</textarea>
    <div class="note" id="rw"></div>
-   <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn ghost" id="back">← Study again</button><button class="btn" id="go" disabled>Test me →</button></div></div>`;
-  const chk=()=>{const v=$("rule").value.trim(),nw=v.split(/\s+/).filter(Boolean).length,copy=v.length>20&&norm(q.e).includes(norm(v));C.rule=v;
-   $("go").disabled=nw<6||copy;$("rw").textContent=copy?"That's copied from the explanation: put it in your own words.":nw<6?`At least 6 words (${nw} so far).`:""};
+   <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn ghost" id="back">← Study again</button><button class="btn" id="go" disabled>Save and continue →</button></div></div>`;
+  const chk=()=>{const v=$("rule").value.trim(),nw=v.split(/\s+/).filter(Boolean).length,copy=v.length>20&&norm(q.e).includes(norm(v));C.rule=$("rule").value;
+   const ok=had?nw>0&&!copy:nw>=6&&!copy;$("go").disabled=!ok;$("rw").textContent=copy?"That's copied from the explanation: put it in your own words.":!had&&nw<6?`At least 6 words (${nw} so far).`:had&&!nw?"Your note is empty: write something, or keep the old note.":""};
   $("rule").oninput=chk;chk();$("rule").focus();$("back").onclick=()=>reviewStep(2);
-  $("go").onclick=()=>{const d=load();d.rules=d.rules||{};d.rules[q.id]={txt:C.rule,t:Date.now(),why:C.why};save(d);reviewStep(4)}}
- else if(stage===4){
-  /* another question from the same lesson step, not one waiting in review; otherwise fill the gap */
-  if(C.test===undefined){const sl=C.study||await studyLines(q);C.study=sl;const R=RV.states(load().log);let sib=null;
-   if(sl.qn&&sl.qn.length){const base=q.id.split("#")[0],pool=shuffle(sl.qn.map(k=>BANK.find(x=>x.id===base+"#"+k)).filter(x=>x&&!(R[x.id]&&R[x.id].st==="active")));sib=pool[0]||null}
-   if(sib)C.test={kind:"q",q:sib,order:shuffle(sib.o.map((_,k)=>k))};
-   else{const ans=[...words(q.o[q.a])].sort((a,b)=>b.length-a.length),srcs=[C.rule,...sl.lines,q.e];let txt="",term="";
-    for(const src of srcs){const W=String(src||"");const hit=ans.find(w=>new RegExp("\\b"+w+"\\b","i").test(W));if(hit){txt=W;term=hit;break}}
-    if(!term){term=ans[0]||norm(q.o[q.a]).split(" ").sort((a,b)=>b.length-a.length)[0];txt=q.o[q.a]}
-    const rx=new RegExp("\\b"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i"),orig=(txt.match(rx)||[term])[0];
-    C.test={kind:"gap",txt:esc(txt).replace(rx,"<b style=\"letter-spacing:2px\">______</b>"),term:orig}}}
-  const T=C.test;
-  if(T.kind==="q"){const s2=T.q;
-   $("app").innerHTML=`${head}<div class="card"><div class="note" style="margin-bottom:6px">A different question on the same part of the lesson.</div><span class="tag">${esc(s2.topic)}</span><div class="stem">${s2.s}</div>
-    <div class="opts">${T.order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${L[j]}</span><span>${esc(s2.o[k])}</span></button>`).join("")}</div><div id="rf"></div></div>`;
-   const pickT=k=>{if(T.done)return;T.done=1;T.ok=k===s2.a;document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v===s2.a)b.classList.add("right");else if(v===k)b.classList.add("wrong")});
-    record(s2,T.ok,0,{a:k,src:"review"});
-    $("rf").innerHTML=`<div class="fb ${T.ok?"ok":"no"}"><b>${T.ok?"Right.":"Not this time: "+esc(s2.o[s2.a])+"."}</b> ${esc(s2.e)}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="go">Next →</button></div>`;$("go").onclick=()=>reviewStep(5)};
-   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickT(+b.dataset.k));
-   document.onkeydown=e=>{let j="ABCDE".indexOf(e.key.toUpperCase());if(j<0&&/^[1-5]$/.test(e.key))j=+e.key-1;if(j>=0&&j<T.order.length)pickT(T.order[j])}}
-  else{$("app").innerHTML=`${head}<div class="card"><h3 style="margin:0 0 8px">Fill the gap</h3><p style="font-size:17px;line-height:1.6">${T.txt}</p>
-    <input id="gap" autocomplete="off" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line)" placeholder="Type the missing word"><div id="rf"></div>
-    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="chk">Check</button></div></div>`;
-   const go=()=>{if(T.done){reviewStep(5);return}T.done=1;T.ok=close($("gap").value,T.term);$("gap").disabled=true;
-    $("rf").innerHTML=`<div class="fb ${T.ok?"ok":"no"}" style="margin-top:10px"><b>${T.ok?"Right":"The word is"}: ${esc(T.term)}</b></div>`;$("chk").textContent="Next →"};
-   $("chk").onclick=go;$("gap").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}};$("gap").focus()}}
- else{const T=C.test||{};
+  $("go").onclick=()=>{const v=$("rule").value.trim();if(!had||had.txt!==v)RV.setNote(q.id,v,C.why);reviewStep(4)}}
+ else{const nt=RV.note(q.id);
   $("app").innerHTML=`${head}<div class="card">${tag}<h3 style="margin:8px 0">Do you understand it now?</h3>
-   <p style="margin:0 0 6px"><b>Your rule:</b> <i>${esc(C.rule||"")}</i></p><p class="note" style="margin-top:0">Test: ${T.ok?"right ✓":"wrong ✗"}${T.ok?"":". Being honest here is what makes the review work."}</p>
-   <div class="opts"><button class="opt" id="yes" style="padding:12px 14px"><span><b>I understand this now</b><br><span class="note">It moves to Reviewed and comes back in Daily Practice in 2 days, as a real test.</span></span></button>
+   ${nt?RV.noteHTML(q.id,{readOnly:true}):""}
+   <div class="opts" style="margin-top:12px"><button class="opt" id="yes" style="padding:12px 14px"><span><b>I understand this now</b><br><span class="note">It moves to Reviewed and comes back in Daily Practice in 2 days, as a real test.</span></span></button>
    <button class="opt" id="no" style="padding:12px 14px"><span><b>Still not sure</b><br><span class="note">It stays in Daily Review and comes back in 2 days.</span></span></button></div></div>`;
   const fin=yes=>{const d=load();d.log.push(Object.assign({t:Date.now(),id:q.id,rv:1,why:C.why,tp:q.topic},yes?{ok:true}:{ok:true,hold:1}));
    if(yes){const c=d.q[q.id]||{box:0,due:0,n:0,ok:0};c.box=Math.max(c.box,1);c.due=Date.now()+2*DAY;d.q[q.id]=c}save(d);
@@ -438,6 +412,8 @@ function reviewEnd(){document.onkeydown=null;const R=RVS?RVS.res:[],ok=R.filter(
  <div class="row">${T.left&&!topic?`<button class="btn" id="more">Keep going (${T.left})</button>`:""}<a class="btn ghost" href="../mistakes/">Mistakes tracker</a><button class="btn ghost" id="hm">Back to AKT practice</button></div></div>`;
  if($("more"))$("more").onclick=()=>startReview();$("hm").onclick=home}
 
+/* the readiness badge shows only on the AKT practice home view, not over a session's question bar */
+new MutationObserver(()=>{const c=document.querySelector(".rr-chip");if(c)c.style.display=$("app").querySelector(".qbar")?"none":""}).observe($("app"),{childList:true});
 function home(){stopTimers();document.onkeydown=null;if(window.RTG_READY&&RTG_READY.refresh)RTG_READY.refresh();const d=load(),ts=topicStats(d),now=Date.now();
  const due=BANK.filter(q=>inSrc(q)&&d.q[q.id]&&d.q[q.id].due<=now).length,today=d.log.filter(x=>!x.rv&&!x.g&&new Date(x.t).toDateString()===new Date().toDateString()).length;
  const last=d.log.filter(x=>!x.rv&&!x.g).slice(-100),acc=last.length?Math.round(last.filter(x=>x.ok).length/last.length*100):null,RT=reviewToday(),mis=RT.waiting+RT.done;
@@ -495,13 +471,13 @@ function show(){stopTimers();if(S.mock)mockT=setInterval(mockTick,1000);const q=
  <div class="card"><span class="tag" style="border-color:${COLORS[q.cat]||"var(--line)"}">${esc(q.topic)}</span><div class="stem">${q.s}</div>
  ${hidden?`<div class="recall" id="recall"><b>What's your answer?</b> Think it through first.<input id="rin" placeholder="Optional: jot your answer here" aria-label="Your answer"><button class="btn" id="reveal">Show options</button><div class="keys">or press <kbd>Space</kbd></div></div>`:
  `<div class="opts">${q.o.map((o,k)=>`<button class="opt${S.mock&&ans===k?" pick":""}${done?(k===q.a?" right":k===ans?" wrong":""):""}" data-k="${k}" ${done?"disabled":""}><span class="k">${L[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>`}
- ${done?`<div class="fb ${ans===q.a?"ok":"no"}"><b>${ans===q.a?"Correct.":"Not quite: the answer is "+L[q.a]+"."}</b>${esc(q.e)}${q.link?` <a href="${esc(q.link)}">Open the lesson</a>`:""}<div class="note" style="margin-top:6px">${S.nextNote||""}</div>${ans===q.a&&!q.gen&&!S.endless?`<div style="margin-top:8px">${S.guessed?`<span class="note"><b>Sent to Daily Review.</b> You'll read why it's right and try it again.</span>`:`<button class="btn ghost" id="guess" style="min-height:36px;padding:6px 12px;font-size:14px">I guessed</button>`}</div>`:""}</div>`:""}
+ ${done?`<div class="fb ${ans===q.a?"ok":"no"}"><b>${ans===q.a?"Correct.":"Not quite: the answer is "+L[q.a]+"."}</b>${esc(q.e)}${q.link?` <a href="${esc(q.link)}">Open the lesson</a>`:""}${q.gen?"":RV.noteHTML(q.id)}<div class="note" style="margin-top:6px">${S.nextNote||""}</div>${ans===q.a&&!q.gen&&!S.endless?`<div style="margin-top:8px">${S.guessed?`<span class="note"><b>Sent to Daily Review.</b> You'll read why it's right and try it again.</span>`:`<button class="btn ghost" id="guess" style="min-height:36px;padding:6px 12px;font-size:14px">I guessed</button>`}</div>`:""}</div>`:""}
  ${S.mock?`<div class="row" style="margin-top:12px;justify-content:space-between"><span class="row"><button class="btn ghost" id="prev" ${S.i?"":"disabled"}>← Previous</button><button class="btn ghost" id="flag">${S.flags.has(S.i)?"Unflag":"Flag"}</button></span><button class="btn" id="nx">${S.i<S.qs.length-1?"Next →":"Finish mock"}</button></div><div class="grid-nav">${S.qs.map((x,i)=>`<button data-j="${i}" class="${S.ans[i]!==undefined?"a":""} ${i===S.i?"cur":""} ${S.flags.has(i)?"f":""}">${i+1}</button>`).join("")}</div>`:
  done?`<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="nx">${!S.endless&&S.i===S.qs.length-1?"See results":"Next question →"}</button></div>`:""}
  <div class="keys">Keys: <kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to answer${S.mock?"":", <kbd>Enter</kbd> for next"}</div></div>`;
  $("quit").onclick=e=>{e.preventDefault();S.mock?finishMock():results()};
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
- if($("reveal"))$("reveal").onclick=reveal;if($("guess"))$("guess").onclick=()=>{guessed(q);S.guessed=true;show()};if($("nx"))$("nx").onclick=next;if($("prev"))$("prev").onclick=()=>{S.i--;show()};
+ RV.bindNotes($("app"));if($("reveal"))$("reveal").onclick=reveal;if($("guess"))$("guess").onclick=()=>{guessed(q);S.guessed=true;show()};if($("nx"))$("nx").onclick=next;if($("prev"))$("prev").onclick=()=>{S.i--;show()};
  if($("flag"))$("flag").onclick=()=>{S.flags.has(S.i)?S.flags.delete(S.i):S.flags.add(S.i);show()};
  document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;show()});
  document.onkeydown=e=>{if(e.target.tagName==="INPUT"){if(e.key==="Enter")reveal();return}const k=e.key.toUpperCase();
@@ -529,9 +505,9 @@ function results(){stopTimers();document.onkeydown=null;const n=S.ans.filter(a=>
  <h2 style="margin-top:14px">By topic</h2>${Object.entries(byT).map(([t,[a,b]])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(t)}</span><b style="color:${a/b>=.7?"var(--teal)":a/b>=.5?"var(--amber)":"var(--red)"}">${a}/${b}</b></div>`).join("")}
  <div class="row" style="margin-top:14px">${nk===undefined?(S.wasMock?"":`<button class="btn" id="again">Another 20</button>`):nk===null?`<span class="note" style="font-size:15px">✓ All daily sessions done today.</span>`:`<button class="btn" id="again">Start session ${nk+1} of ${dailyPlan().done.length} now</button><span class="note">or come back later: your place is saved.</span>`}${(()=>{const T=reviewToday();return T.left&&S.ans.some((x,i)=>x!==S.qs[i].a)?`<button class="btn ghost" id="torev">Daily Review (${T.left})</button>`:""})()}<button class="btn ghost" id="hm">Back to AKT practice</button></div></div>
  ${reviewList()}`;
- if($("again"))$("again").onclick=()=>nk!==undefined&&nk!==null?startDaily(nk):start("Practice mix",pickDaily(20,true));$("hm").onclick=home;if($("torev"))$("torev").onclick=()=>startReview()}
+ if($("again"))$("again").onclick=()=>nk!==undefined&&nk!==null?startDaily(nk):start("Practice mix",pickDaily(20,true));$("hm").onclick=home;if($("torev"))$("torev").onclick=()=>startReview();RV.bindNotes($("app"))}
 function reviewList(){const wrong=S.qs.map((q,i)=>[q,i]).filter(([q,i])=>S.ans[i]!==undefined&&S.ans[i]!==q.a);if(!wrong.length)return"";
- return `<div class="card"><h2>Your wrong answers</h2><p class="note" style="margin-top:0">They're in Daily Review now, where you read why and try them again.</p><div class="rev">${wrong.map(([q,i])=>`<details><summary>${esc(q.topic)}: <span class="w">${S.ans[i]<0?"not answered":"you chose "+L[S.ans[i]]}</span>, <span class="c">answer ${L[q.a]}</span></summary><div class="stem" style="font-size:16px">${q.s}</div><p><b>${L[q.a]}. ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p></details>`).join("")}</div></div>`}
+ return `<div class="card"><h2>Your wrong answers</h2><p class="note" style="margin-top:0">They're in Daily Review now, where you read why and try them again.</p><div class="rev">${wrong.map(([q,i])=>`<details><summary>${esc(q.topic)}: <span class="w">${S.ans[i]<0?"not answered":"you chose "+L[S.ans[i]]}</span>, <span class="c">answer ${L[q.a]}</span></summary><div class="stem" style="font-size:16px">${q.s}</div><p><b>${L[q.a]}. ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p>${RV.noteHTML(q.id)}</details>`).join("")}</div></div>`}
 /* mock */
 function mockSetup(){ALLSCOPE=!!SET.mockAll;const pool=BANK.filter(q=>!q.gen&&inSrc(q));ALLSCOPE=false;
  const sizes=[20,40,80,160].filter(n=>n<=pool.length),pick=n=>mockPick(n,pool),ex=pick(Math.min(40,pool.length)||0);
