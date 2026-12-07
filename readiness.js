@@ -57,10 +57,11 @@ function spark(days,w,h){if(days.length<2)return `<svg width="${w}" height="${h}
  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="0" x2="${w}" y1="${Y(PASS)}" y2="${Y(PASS)}" stroke="var(--rr-mut)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
  <polyline points="${pts}" fill="none" stroke="var(--rr-line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(days.length-1)}" cy="${Y(e.s)}" r="3.5" fill="var(--rr-line)" stroke="var(--rr-card)" stroke-width="2"/></svg>`}
 const fmtD=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-function chart(days,w=560,h=220,gid="p"){const L=36,R=44,T=14,Bm=26,pw=w-L-R,ph=h-T-Bm;
- const lo=Math.max(0,Math.floor((Math.min(PASS-15,...days.map(d=>d.s))-3)/10)*10),hi=Math.min(100,Math.ceil((Math.max(PASS+10,...days.map(d=>d.s))+3)/10)*10);
+function chart(days,w=560,h=220,gid="p",room=0){const L=36,R=44,T=14,Bm=26,pw=w-L-R,ph=h-T-Bm;
+ /* room: leave empty space under the line (in % points) so the score in the bottom left never sits on it */
+ const lo=Math.max(0,Math.floor((Math.min(PASS-15,...days.map(d=>d.s))-3-room)/10)*10),hi=Math.min(100,Math.ceil((Math.max(PASS+10,...days.map(d=>d.s))+3)/10)*10);
  const X=i=>L+(days.length<2?pw:i*pw/(days.length-1)),Y=s=>T+ph-(s-lo)/(hi-lo)*ph;let g="";
- for(let v=lo;v<=hi;v+=10)g+=`<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rr-grid)" stroke-width="1"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" class="rr-ax">${v}</text>`;
+ const step=ph<160?20:10;for(let v=lo;v<=hi;v+=step)g+=`<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rr-grid)" stroke-width="1"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" class="rr-ax">${v}</text>`;
  const pts=days.map((d,i)=>[X(i),Y(d.s)]),line=pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" "),area=`${L},${T+ph} ${line} ${X(days.length-1)},${T+ph}`;
  const xl=[0,Math.floor((days.length-1)/2),days.length-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>`<text x="${X(i)}" y="${h-6}" text-anchor="${i===0?"start":i===days.length-1?"end":"middle"}" class="rr-ax">${days.length<2?"Today":i===days.length-1?"Today":fmtD(days[i].t)}</text>`).join("");
  const e=days[days.length-1];
@@ -116,14 +117,13 @@ const CSS=`
 .band>.in.rr-grid>#train{grid-column:1/-1}
 .rr-top .rr-gcard{margin:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .rr-gh{align-items:center;flex-wrap:nowrap;margin-bottom:4px}.rr-gh h2{font-size:18px;margin-right:auto}
-.rr-ov{position:absolute;left:44px;top:6px;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:16px;border:1px solid color-mix(in srgb,var(--rr-mut) 25%,transparent);
- background:color-mix(in srgb,var(--rr-card) 88%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 6px 20px rgba(10,30,45,.14);color:var(--rr-ink);font:inherit;text-align:left;cursor:pointer;z-index:2}
-.rr-ov:hover{border-color:var(--rr-line)}.rr-ov:focus-visible{outline:3px solid var(--rr-line);outline-offset:2px}
-.rr-ov .rr-rg{width:66px;height:66px}.rr-ov .rr-rg svg{width:100%;height:100%}.rr-ov .rr-rg b{font-size:23px}.rr-ov .rr-tx strong{font-size:15px;margin:1px 0}.rr-ov .rr-tx small{font-size:11px}.rr-ov .rr-tx em{font-size:12px}.rr-ov .rr-ic{width:17px;height:17px;font-size:10.5px}
+.rr-ov{position:absolute;left:42px;bottom:28px;display:block;padding:0;border:0;border-radius:50%;background:transparent;color:var(--rr-ink);font:inherit;cursor:pointer;z-index:2}
+.rr-ov:hover{transform:scale(1.04)}.rr-ov:focus-visible{outline:3px solid var(--rr-line);outline-offset:2px}
+.rr-ov .rr-rg{display:block;width:66px;height:66px}.rr-ov .rr-rg svg{width:100%;height:100%}.rr-ov.sm .rr-rg{width:52px;height:52px}.rr-ov.sm .rr-rg b{font-size:18px}.rr-ov.sm{bottom:27px}.rr-ov .rr-rg b{font-size:23px}.rr-ov .rr-tx strong{font-size:15px;margin:1px 0}.rr-ov .rr-tx small{font-size:11px}.rr-ov .rr-tx em{font-size:12px}.rr-ov .rr-ic{width:17px;height:17px;font-size:10.5px}
 @media (min-width:1001px) and (max-width:1320px){.band>.in.rr-grid>.rr-top{margin-top:14px}}
 .rr-gh h2,.rr-dl{white-space:nowrap}
 @media (max-width:1000px){.band>.in.rr-grid{display:block}.band>.in.rr-grid>.rr-top{margin:18px 0}}
-@media (max-width:520px){.rr-ov{left:8px;top:2px;padding:4px 10px 4px 4px}.rr-ov .rr-rg{width:52px;height:52px}.rr-ov .rr-rg b{font-size:18px}.rr-ov .rr-tx em{display:none}.rr-gh h2{font-size:16px}}.rr-chip.on-wrap{top:0;right:max(0px,calc(124px - (100vw - 1040px) / 2))}
+@media (max-width:520px){.rr-ov{left:38px;bottom:26px}.rr-ov .rr-rg{width:52px;height:52px}.rr-ov .rr-rg b{font-size:18px}.rr-ov .rr-tx em{display:none}.rr-gh h2{font-size:16px}}.rr-chip.on-wrap{top:0;right:max(0px,calc(124px - (100vw - 1040px) / 2))}
 @media (max-width:760px){.rr-chip,.rr-chip.on-band,.rr-chip.on-wrap{position:relative;top:auto;right:auto;margin:0 0 14px;width:calc(100% - 104px);box-sizing:border-box}.rr-chip.on-top{width:100%;margin:0}.rr-sp{display:none}.rr-hd .rr-rg{width:92px;height:92px}.rr-hd .rr-rg b{font-size:28px}.rr-kp{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.rr-pan{animation:none}.rr-chip{transition:none}}`;
 function chipHTML(R){const s=R.cur.score,st=status(s),d=R.delta;
@@ -132,9 +132,8 @@ function chipHTML(R){const s=R.cur.score,st=status(s),d=R.delta;
 /* ---- the readiness graph on its own card (agreed 7 Dec 2026): big enough to read, sized to its box ---- */
 function graphHTML(R,w,h){const d=R.delta,sc=R.cur.score,st=status(sc);
  return `<div class="rr-gh"><h2>AKT readiness</h2><span class="rr-dl">${d>0?`▲ ${d.toFixed(1)}`:d<0?`▼ ${Math.abs(d).toFixed(1)}`:"No change"} this week</span><button type="button" class="rr-more">Details</button></div>
- <div class="rr-cw">${chart(R.days,w,h,"g")}
-  <button type="button" class="rr-ov" aria-label="AKT readiness ${Math.round(sc)} out of 100, ${st.t}. Open details"><span class="rr-rg">${ring(66,sc,st.c,7)}<b>${Math.round(sc)}</b></span>
-  <span class="rr-tx"><small>Projected mark</small><strong><span class="rr-ic" style="background:${st.c}">${st.i}</span>${st.t}</strong><em>Pass ${PASS} · ${R.cur.seen} of ${R.T.length} topics tested</em></span></button>
+ <div class="rr-cw">${chart(R.days,w,h,"g",Math.round(Math.min(45,Math.max(22,90*58/Math.max(120,h-40)))))}
+  <button type="button" class="rr-ov${h<230?" sm":""}" aria-label="AKT readiness ${Math.round(sc)} out of 100, ${st.t}. Open details" title="${st.t} · pass ${PASS}"><span class="rr-rg">${ring(66,sc,st.c,7)}<b>${Math.round(sc)}</b></span></button>
   <div class="rr-tip"></div></div>`}
 const cards=new Set();
 function graphInto(host){if(!host)return;css();const card=document.createElement("section");card.className="rr rr-gcard";card.setAttribute("aria-label","AKT readiness graph");host.appendChild(card);cards.add(card);drawCard(card);return card}
