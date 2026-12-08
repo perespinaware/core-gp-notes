@@ -2,7 +2,7 @@
    saved on api.pinaware.com behind the SCA passcode. Nothing is stored in the public site. */
 (function(){
 "use strict";
-const KEYS=["cgn-v1","cgn-programme","cgn-time","cgn-wpba","cgn-steps","cgn-mybank","cgn-points","sca-progress","cgn-calendar","cgn-cases","rtg-phrasebank","cgn-reading"];
+const KEYS=["cgn-v1","cgn-programme","cgn-time","cgn-wpba","cgn-steps","cgn-mybank","cgn-points","sca-progress","cgn-calendar","cgn-cases","rtg-phrasebank","cgn-reading","cgn-abx"];
 const EP_DEFAULT="https://api.pinaware.com/rtg-sync.php",META="rtg-sync-meta",STAT="rtg-sync-status",REV="rtg-sync-rev";
 const LS=window.localStorage,origSet=Storage.prototype.setItem,origRemove=Storage.prototype.removeItem;
 let internal=false,dirty=false,timer=null,lastPush=0,busy=false;

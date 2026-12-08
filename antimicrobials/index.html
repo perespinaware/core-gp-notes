@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antimicrobial library · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--c:#8a3b12;--ok:#0b8577;--warn:#b86e00}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 104px 10px 0;margin-bottom:6px}
+.it{scroll-margin-top:190px}
+.sbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:50px}
+.sbox input{flex:1;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);min-height:48px;outline:none}
+.sbox:focus-within{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip:focus-visible,.it summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:4px 0 12px}
+.grp{font:800 19px "Bricolage Grotesque",sans-serif;margin:22px 0 8px;display:flex;align-items:center;gap:10px}
+.grp span{font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--mut)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.it summary{list-style:none;cursor:pointer;padding:13px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.it summary::-webkit-details-marker{display:none}
+.it summary b{font-size:16.5px}.it summary small{grid-column:1;color:var(--mut);font-size:14px;line-height:1.4}
+.it summary .tg{grid-row:1;grid-column:2;display:flex;gap:6px}
+.it[open] summary{border-bottom:1px solid var(--line)}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.d{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn)}
+.tag.o{background:color-mix(in srgb,#b3263a 12%,var(--card));color:#b3263a}
+.rows{padding:6px 16px 14px}
+.rw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.rw:first-child{border-top:0}.rw>span{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c);padding-top:2px}
+.rw>div{line-height:1.5}
+.rw.f>div{font-size:16.5px}
+.rw.k{background:color-mix(in srgb,var(--c) 6%,var(--card));margin:6px -16px 0;padding:10px 16px;border-top:0}
+.rw.k.d{background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.src{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mut);padding-top:10px}
+.src a{color:var(--c);font-weight:700}
+mark{background:color-mix(in srgb,#f2c14e 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.note{color:var(--mut);font-size:14px}
+.notice{border-left:5px solid #b3263a}
+.imp{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
+.imp .btn{display:inline-block;background:var(--c);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:16px 0 4px;line-height:1.55}
+@media (max-width:640px){.tools{position:static;padding-right:0}.it{scroll-margin-top:12px}.rw{grid-template-columns:1fr}.it summary{grid-template-columns:1fr}.it summary .tg{grid-row:auto;grid-column:1}}
+</style>
+</head>
+<body>
+<header class="band cat" style="--c:#8a3b12"><div class="in">
+<a class="back" href="../">← Home</a>
+<h1>Antimicrobial library</h1>
+<p class="lead">My personal educational summary of the local primary care antimicrobial guidelines, for learning and AKT revision.</p>
+</div></header>
+<main><div class="in">
+<div class="intro notice" role="note"><b>For personal education only. Not for clinical use.</b><br>
+I'm a GP trainee in Nottingham. These are my own summaries of the local primary care antimicrobial guidelines I use every day, written for my personal education and AKT revision. They are not official guidance, are not endorsed by anyone, may be incomplete or out of date, and must not be used to make prescribing or treatment decisions. For patient care, always use the current source document (linked from each entry), the BNF and NICE.<br>
+<span class="note"><b>Exam rule:</b> the AKT marks the national answer (NICE, CKS, UKHSA, BNF). Where the local guidance differs, the entry is tagged <span class="tag d">Local differs</span> and the NICE answer is given.</span></div>
+<div class="tools">
+ <label class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+ <input id="q" type="search" placeholder="Search an infection or drug: cellulitis, pregnancy UTI, doxycycline…" aria-label="Search the antimicrobial library" autocomplete="off"></label>
+ <div class="chips" id="chips" role="group" aria-label="Filter by area"></div>
+</div>
+<div class="meta"><span id="count"></span><span><a href="#" id="openall">Open all</a> · <a href="https://www.nottsapc.nhs.uk/guidelinesformularies/antimicrobial-guidelines/" target="_blank" rel="noopener">Source guidelines ↗</a></span></div>
+<div id="list"></div>
+<div id="imp"></div>
+<p class="note" style="margin-top:22px">Personal educational notes, not for clinical use. Kept privately on my own devices (this browser and my private sync), not published on this website. Summaries written 7 December 2026; "review overdue" means the source document was past its own review date then.</p>
+</div></main>
+<script>
+/* The library's content is private: it is not part of this website. It lives in this browser (localStorage "cgn-abx")
+   and in private sync, imported once from the antimicrobial-library.json file. */
+let ABX=[],ABX_GROUPS=[],ABX_BASE="";
+try{const d=JSON.parse(localStorage.getItem("cgn-abx")||"null");if(d&&Array.isArray(d.items)){ABX=d.items;ABX_GROUPS=d.groups||[];ABX_BASE=d.base||""}}catch(e){}
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const overdue=v=>{const m=/^(\w{3}) (\d{4})/.exec(v||"");if(!m||MON[m[1]]===undefined)return false;return new Date(+m[2],MON[m[1]]+1,1)<=new Date()};
+const ROWS=[["w","When to treat"],["f","First line"],["a","Alternatives"],["c","Children"],["r","Refer / red flags"],["x","Also know"]];
+let G="all",Q="",ONLYD=false;
+ABX.forEach(e=>e.id=slug(e.n));
+function chips(){$("chips").innerHTML=[["all","All"],...ABX_GROUPS,["dif","Local differs from NICE"]].map(([k,t])=>`<button class="chip${(k==="dif"?ONLYD:G===k)?" on":""}" data-k="${k}" aria-pressed="${k==="dif"?ONLYD:G===k}">${t}</button>`).join("");
+ $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==="dif")ONLYD=!ONLYD;else G=k;chips();draw()})}
+const hl=(html,terms)=>{if(!terms.length)return html;return html.replace(/>([^<]+)</g,(m,t)=>">"+terms.reduce((s,w)=>s.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>"),t)+"<")};
+function card(e,terms,open){const ov=overdue(e.v);
+ const first=(e.f||e.x||"").replace(/\*\*/g,"");
+ const body=ROWS.filter(([k])=>e[k]).map(([k,t])=>`<div class="rw ${k}"><span>${t}</span><div>${md(e[k])}</div></div>`).join("")+
+  (e.k?`<div class="rw k${e.d?" d":""}"><span>AKT angle</span><div>${e.d?"<b>Local differs.</b> ":""}${md(e.k)}</div></div>`:"")+
+  (e.s?`<p class="note" style="margin:8px 0 0">Not summarised from the local document: general guidance only. Open the source for local detail.</p>`:"")+`<div class="src"><span>${e.v?`Local review date: ${esc(e.v)}${ov?" · <b style=\"color:#b3263a\">review overdue</b>":""}`:""}</span>${e.u?`<a href="${/^https?:/.test(e.u)?esc(e.u):ABX_BASE+esc(e.u)}" target="_blank" rel="noopener">Source document ↗</a>`:`<a href="https://cks.nice.org.uk/topics/head-lice/" target="_blank" rel="noopener">NICE CKS ↗</a>`}</div>`;
+ return `<details class="it" id="${e.id}"${open?" open":""}><summary><b>${hl(esc(e.n),terms)}</b><span class="tg">${e.d?`<span class="tag d">Local differs</span>`:""}${ov?`<span class="tag o">Review overdue</span>`:""}</span><small>${hl(esc(first.length>150?first.slice(0,147)+"…":first),terms)}</small></summary><div class="rows">${hl(body,terms)}</div></details>`}
+function draw(){const terms=Q.toLowerCase().split(/\s+/).filter(w=>w.length>1);
+ const hit=e=>(G==="all"||e.g===G)&&(!ONLYD||e.d)&&terms.every(w=>(e.n+" "+ROWS.map(([k])=>e[k]||"").join(" ")+" "+(e.k||"")).toLowerCase().includes(w));
+ const L=ABX.filter(hit);let h="";
+ ABX_GROUPS.forEach(([k,t])=>{const s=L.filter(e=>e.g===k);if(!s.length)return;h+=`<h2 class="grp">${t} <span>${s.length}</span></h2>`+s.map(e=>card(e,terms,terms.length>0&&L.length<=4)).join("")});
+ $("list").innerHTML=h||`<p class="note">Nothing matches “${esc(Q)}”. Try a drug or condition name.</p>`;
+ $("count").textContent=`${L.length} of ${ABX.length} entries`+(terms.length?` matching “${Q}”`:"");
+ $("list").querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)history.replaceState(null,"","#"+d.id)}))}
+$("q").addEventListener("input",e=>{Q=e.target.value.trim();draw()});
+$("openall").onclick=e=>{e.preventDefault();const ds=[...$("list").querySelectorAll("details")],all=ds.every(d=>d.open);ds.forEach(d=>d.open=!all);e.target.textContent=all?"Open all":"Close all"};
+function importUI(){const has=ABX.length>0;
+ $("imp").innerHTML=`<div class="imp">${has?`<b>${ABX.length} entries on this device.</b> <span class="note">Replace them with a newer file, or remove them from this device.</span>`:`<b>Your library isn't on this device yet.</b><p class="note" style="margin:6px 0 10px">Import your <b>antimicrobial-library.json</b> file once; private sync then copies it to your other devices.</p>`}
+  <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><label class="btn">${has?"Replace from file":"Import my library file"}<input type="file" id="abxf" accept=".json,application/json" hidden></label>${has?`<button class="chip" id="abxdel">Remove from this device</button>`:""}</div><p class="note" id="abxmsg"></p></div>`;
+ $("abxf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.kind!=="rtg-antimicrobial-library"||!Array.isArray(d.items))throw new Error("not a library file");
+   d.m=Date.now();localStorage.setItem("cgn-abx",JSON.stringify(d));location.reload()}catch(err){$("abxmsg").textContent="That file couldn't be read: "+err.message}};
+ if($("abxdel"))$("abxdel").onclick=()=>{if(confirm("Remove the library from this device? (It stays in your file and private sync.)")){localStorage.removeItem("cgn-abx");location.reload()}}}
+if(ABX.length){$("q").closest(".tools").hidden=false}else{$("q").closest(".tools").hidden=true;$("count").textContent=""}
+importUI();
+if(ABX.length){chips();draw()}
+/* a link to #entry (from site search) opens it */
+const openHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h||!ABX.length)return;let d=document.getElementById(h);
+ if(!d){G="all";ONLYD=false;Q="";$("q").value="";chips();draw();d=document.getElementById(h)}if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:"start"}),60)}};
+openHash();addEventListener("hashchange",openHash);
+}
+</script>
+<script src="/sync.js"></script>
+<script src="/time.js" defer></script>
+</body>
+</html>
