@@ -61,7 +61,7 @@ T = topic("fever-under-5", "Fever in under-5s: the traffic light system", "Measu
         ["**Fever for 5 days or more** plus red eyes, red cracked lips or strawberry tongue, swollen red hands or feet, rash, neck node", "==**Kawasaki disease**==", "Untreated, it damages the coronary arteries; babies may have fewer features (incomplete Kawasaki)"],
         ["**Recent travel** to a malaria area", "**Malaria**", "Same-day blood films"]], title="Specific causes to look for in every feverish child", w=[40, 22, 38]),
    table(["Look-alike or confounder", "How to handle it"], [
-        ["**Fever after vaccination**", "Common within 48 hours (especially after **MenB** at 8 and 16 weeks); still assess the child; a baby under 3 months who is unwell is not 'just the vaccine'"],
+        ["**Fever after vaccination**", "Common within 48 hours (especially after **MenB** at 8 and 12 weeks); still assess the child; a baby under 3 months who is unwell is not 'just the vaccine'"],
         ["**Febrile seizure**", "Usually 6 months–5 years, brief, generalised, child recovers fully; look for the **cause of the fever** and exclude meningitis (see topic 59)"],
         ["**Teething**", "Doesn't cause a fever of 38°C or more: look for another cause"],
         ["**Over-wrapping**", "A baby wrapped in many layers can feel hot; re-measure after unwrapping, but don't dismiss a measured fever"],
@@ -151,7 +151,7 @@ T = topic("fever-under-5", "Fever in under-5s: the traffic light system", "Measu
    table(["Drug", "How it works", "Dose by age (BNFC, by mouth)", "Key cautions"], [
         ["**Paracetamol**", "Acts centrally on the temperature centre; weak pain relief", "**1–2 months**: 30–60 mg every 8 hours as required (max 60 mg/kg a day) · **3–5 months**: 60 mg · **6–23 months**: 120 mg · **2–3 years**: 180 mg · **4–5 years**: 240 mg, every 4–6 hours, ==**max 4 doses in 24 hours**==", "Liver damage in overdose; check other products the parent gives (many cold remedies contain paracetamol)"],
         ["**Ibuprofen**", "NSAID: blocks prostaglandin production", "**3–5 months** (5 kg or more): 50 mg up to 3 times a day · **6–11 months**: 50 mg 3–4 times a day · **1–3 years**: 100 mg · **4–6 years**: 150 mg, 3 times a day", "==Not under 3 months or under 5 kg==; avoid if **dehydrated** (kidney injury risk), in **chickenpox** (severe skin infection risk) and with caution in asthma"]], title="Doses: check the current BNFC before prescribing", w=[13, 20, 42, 25]),
-   para("**Paracetamol after the MenB vaccine** is a separate, specific rule: babies having **MenB at 8 and 16 weeks** are given **three doses of paracetamol 60 mg (2.5 mL of 120 mg/5 mL)**: one at the time of the vaccine and two more at 4–6 hour intervals, to reduce the high rate of post-vaccine fever. This is the one situation where paracetamol is given to **prevent** fever."),
+   para("**Paracetamol after the MenB vaccine** is a separate, specific rule: babies having **MenB at 8 and 12 weeks** (the infant doses since July 2025) are given **three doses of paracetamol 60 mg (2.5 mL of 120 mg/5 mL)**: one at the time of the vaccine and two more at 4–6 hour intervals, to reduce the high rate of post-vaccine fever. This is the one situation where paracetamol is given to **prevent** fever."),
    head("Antibiotics"),
    table(["Situation", "Antibiotic rule"], [
         ["**Fever without an apparent source** in primary care", "==**Don't prescribe oral antibiotics**==: they mask meningitis and other serious infection and delay the diagnosis"],

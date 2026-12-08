@@ -154,11 +154,11 @@ class Q:
     lp = the learning point (the one thing to remember, plain English), why = why the answer is right,
     wrong = {letter: why that option is wrong} for all four wrong options, trap = what makes people pick wrong,
     go = the step number (0-4) where the point is taught."""
-    def __init__(self, stem, opts, ans, why, lead=None, lp=None, wrong=None, trap=None, go=None):
+    def __init__(self, stem, opts, ans, why, lead=None, lp=None, wrong=None, trap=None, go=None, fixed=False):
         assert len(opts) == 5, stem
         self.stem, self.opts, self.ans, self.why = stem, opts, "ABCDE".index(ans), why
         self.lead = lead  # bold lead of the explanation (defaults to the correct option)
-        self.lp, self.trap, self.go = lp, trap, go
+        self.lp, self.trap, self.go, self.fixed = lp, trap, go, fixed
         self.wrong = ["" if k == self.ans else (wrong or {}).get("ABCDE"[k], "") for k in range(5)]
         if lp: assert all(self.wrong[k] for k in range(5) if k != self.ans), ("every wrong option needs a reason", stem)
 
@@ -174,6 +174,16 @@ class topic:
         self.steps, self.qs, self.themes, self.ticks, self.pace, self.srcnote = steps, qs, themes, ticks, pace, srcnote
         self.bands = bands or [(a, b, c, d.format(focus=focus), e) for a, b, c, d, e in DEFAULT_BANDS]
         assert len(qs) == 10, (slug, len(qs))
+        # spread the answer letters (agreed 8 Dec 2026): new-format questions have their answer moved to a balanced,
+        # repeatable position by swapping two options; questions whose options are in a meaningful order are marked fixed
+        import random
+        targets = [0, 1, 2, 3, 4] * 2; random.Random(slug).shuffle(targets)
+        for q, t in zip(qs, targets):
+            if not q.lp or q.fixed or q.ans == t: continue
+            a = q.ans
+            q.opts = list(q.opts); q.opts[a], q.opts[t] = q.opts[t], q.opts[a]
+            q.wrong[a], q.wrong[t] = q.wrong[t], q.wrong[a]
+            q.ans = t
         for t in themes:
             for q in t[1]: assert 1 <= q <= 10
 
