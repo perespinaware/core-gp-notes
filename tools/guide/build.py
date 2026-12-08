@@ -32,7 +32,14 @@ def topic_html(no, T):
                  + "".join(f'<div><i>{"ABCDE"[j]}</i>{ink(o)}</div>' for j, o in enumerate(q.opts)) + "</div></div>" for i, q in enumerate(T.qs))
     out.append(f'<div class="k5 qpage"><div class="sh"><span class="bd">STEP 5</span><h2>AKT Questions</h2><span class="rt">Choose the single best answer</span></div>'
                f'<p class="qhint">Allow about one minute per question. Answers and explanations are on the next page.</p>{qs}</div>')
-    an = "".join(f'<div class="an"><div class="l">{"ABCDE"[q.ans]}<small>Q{i+1}</small></div><p><b>{ink(q.lead or q.opts[q.ans])}.</b> {ink(q.why)}</p></div>' for i, q in enumerate(T.qs))
+    def ans_html(i, q):
+        if not q.lp:
+            return f'<div class="an"><div class="l">{"ABCDE"[q.ans]}<small>Q{i+1}</small></div><p><b>{ink(q.lead or q.opts[q.ans])}.</b> {ink(q.why)}</p></div>'
+        wr = "".join(f'<li><i>{"ABCDE"[k]}</i>{ink(t)}</li>' for k, t in enumerate(q.wrong) if t)
+        return (f'<div class="an x"><div class="l">{"ABCDE"[q.ans]}<small>Q{i+1}</small></div><div class="ab"><div class="lp"><b>Learning point</b>{ink(q.lp)}</div>'
+                f'<p><b>{ink(q.lead or q.opts[q.ans])}.</b> {ink(q.why)}</p><div class="wh">Why the others are wrong</div><ul class="wr">{wr}</ul>'
+                + (f'<p class="tr"><b>The trap:</b> {ink(q.trap)}</p>' if q.trap else "") + '</div></div>')
+    an = "".join(ans_html(i, q) for i, q in enumerate(T.qs))
     out.append(f'<div class="k5 qpage"><div class="ph"><span class="bd">ANSWERS</span><h2>Answers and explanations</h2><span class="rt">Read every one, including those you got right</span></div>{an}'
                f'<p class="srcs"><b>Sources:</b> {ink(T.srcnote)}</p></div>')
     bc = ["#2f855a", "#2f66d0", "#b86e00", "#b3263a"]
@@ -72,7 +79,11 @@ def build_pdfs(g, out):
 def lesson_info(no, T):
     steps = [{"n": s.n, "badge": s.badge, "t": s.t, "sub": s.sub, "html": [b.les(s.n) for b in s.blocks]} for s in T.steps]
     themes = [{"t": plain(t), "d": plain(gap), "q": list(q), "go": plain(go)} for t, q, go, gap in T.themes]
-    qs = [[plain(q.stem), [plain(o) for o in q.opts], q.ans, plain((q.lead or q.opts[q.ans]) + ". " + q.why)] for q in T.qs]
+    def qrow(q):
+        r = [plain(q.stem), [plain(o) for o in q.opts], q.ans, plain((q.lead or q.opts[q.ans]) + ". " + q.why)]
+        if q.lp: r.append({"lp": plain(q.lp), "w": [plain(t) for t in q.wrong], "t": plain(q.trap or ""), "g": q.go})
+        return r
+    qs = [qrow(q) for q in T.qs]
     return {"steps": steps, "themes": themes, "qs": qs, "bands": [[a, b, l, plain(t), d] for a, b, l, t, d in T.bands],
             "ticks": [plain(x) for x in T.ticks], "pace": plain(T.pace), "angle": "<p>" + kit.lk(T.angle) + "</p>",
             "stars": T.stars, "number": f"{no:02d}", "sources": plain(T.sources), "srcnote": "Sources: " + plain(T.srcnote) + ". Check current guidance before clinical use."}

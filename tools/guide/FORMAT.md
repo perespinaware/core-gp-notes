@@ -25,3 +25,24 @@ Order of sections (kit `step(n, ...)`):
 - 10 single-best-answer questions, themes (go-back labels may mention "The basics"), ticks, pace, sources.
 
 Target length: about 12–15 PDF pages per topic.
+
+## Additions agreed with Peres, 8 December 2026 (apply to every guide as it is reviewed)
+
+**Section logic (clinical topics).** Each section answers one question; a fact lives in the first section where a GP needs it and is not repeated.
+- Basics: "What is this, and why does it matter?" Definition, what goes wrong, who gets it (age peaks), why it matters, the core-distinction table, key terms. In children: how it differs from the adult version. No treatment, no numbers to memorise.
+- Recognise: "Would I spot it, and what else could it be?" Risk factors with reasons, the classic exam stem, how parents describe it, presentation by age band, normal variant vs disease, look-alikes, red flags, safeguarding flags. No tests, no actions.
+- Diagnose: "How do I confirm it, and what does each result mean?" Criteria, scores explained part by part, each test (when, what it shows, how to read it, GP or hospital), age-specific normal values, when NOT to test, clinical diagnosis stated plainly.
+- Manage: "What do I do, in which situation, and why?" Situation | What to do | Why table (severity, setting, special groups), non-drug care, advice for parents, exclusion, follow-up, specific safety-netting. Every decision point gives the threshold and the reason.
+- Prescribe / Refer: drugs (first line, alternatives, one-line mechanism, BNFC dose by age/weight where examinable, formulation, side effects, interactions, monitoring, unlicensed use), referral table (trigger, to whom, urgency), notifiable diseases, safeguarding referral, traps box.
+
+**Non-clinical topics** (programmes, law, safeguarding, processes): Basics · The rules (law, guidance, schedule or algorithm; who can do what) · Spot it (when it applies, warning signs, exam clues) · Act (Situation | What to do | Why) · Involve and record (who, how fast, information sharing, documentation, traps); then worked case, summary, 10 questions.
+
+**Length.** Content decides length. Every topic gets the full format; stars set revision priority and question weighting, never cuts. Five-star topics run about 12–15 pages.
+
+**Questions.** Every question carries, in plain English (short sentences, every term explained, numbers with units):
+`Q(stem, opts, ans, why, lp=..., wrong={letter: reason for all four wrong options}, trap=..., go=step)`.
+lp is the learning point (the one thing to remember). The PDF answer page shows the learning point box, why the answer is right, why each other option is wrong and the trap. The site shows the same wherever the explanation appears (lesson quiz, Daily Practice, Daily Review, Mistakes, Study room) via RTG_REVIEW.explainHTML. Old questions keep their short explanation until their guide is reviewed.
+
+**Personal notes** (site only, not in PDFs): always-open box under every explanation, saves itself a second after typing stops and on leaving the box, stays editable, Delete asks first, synced privately (cgn-v1.rules).
+
+**Review order.** Every guide is reviewed in turn, starting with Children and Young People (plan: children-plan.md).

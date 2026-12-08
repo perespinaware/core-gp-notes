@@ -150,10 +150,17 @@ class step:
         self.badge = badge or BADGE.get(n) or f"STEP {n}"
 
 class Q:
-    def __init__(self, stem, opts, ans, why, lead=None):
+    """A single-best-answer question. New format (agreed 8 Dec 2026): every question carries
+    lp = the learning point (the one thing to remember, plain English), why = why the answer is right,
+    wrong = {letter: why that option is wrong} for all four wrong options, trap = what makes people pick wrong,
+    go = the step number (0-4) where the point is taught."""
+    def __init__(self, stem, opts, ans, why, lead=None, lp=None, wrong=None, trap=None, go=None):
         assert len(opts) == 5, stem
         self.stem, self.opts, self.ans, self.why = stem, opts, "ABCDE".index(ans), why
         self.lead = lead  # bold lead of the explanation (defaults to the correct option)
+        self.lp, self.trap, self.go = lp, trap, go
+        self.wrong = ["" if k == self.ans else (wrong or {}).get("ABCDE"[k], "") for k in range(5)]
+        if lp: assert all(self.wrong[k] for k in range(5) if k != self.ans), ("every wrong option needs a reason", stem)
 
 DEFAULT_BANDS = [
     (9, 10, "Exam-ready", "You can apply this topic under exam conditions. Move on, and re-test once in 2 weeks to lock it in.", 14),
@@ -175,7 +182,7 @@ def load_topics(guide_file):
     import glob, os
     d = os.path.splitext(guide_file)[0]
     out = []
-    for f in sorted(glob.glob(os.path.join(d, "[0-9][0-9]-*.py"))):
+    for f in sorted(glob.glob(os.path.join(d, "[0-9]*-*.py")), key=lambda p: int(os.path.basename(p).split("-")[0])):
         ns = {"__file__": f}
         exec(compile(open(f).read(), f, "exec"), ns)
         out.append(ns["T"])

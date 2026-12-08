@@ -51,22 +51,45 @@ const NCSS=`.pnote{margin-top:10px;border:1px solid color-mix(in srgb,#b8860b 45
 .pnote .pn-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,#8a6100 80%,currentColor)}
 .pnote .pn-t{white-space:pre-wrap;margin-top:4px;font-size:15px;line-height:1.5}
 .pnote button{font:inherit;font-size:13px;font-weight:700;border:1px solid color-mix(in srgb,#b8860b 45%,transparent);background:transparent;color:inherit;border-radius:999px;padding:3px 11px;cursor:pointer;text-transform:none;letter-spacing:0}
-.pnote textarea{width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid color-mix(in srgb,#b8860b 45%,transparent);background:var(--card,#fff);color:inherit;min-height:90px}
+.pnote textarea{width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid color-mix(in srgb,#b8860b 45%,transparent);background:var(--card,#fff);color:inherit;min-height:54px;resize:vertical}
 .pnote .pn-r{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.pnote .pn-s{font-weight:700;letter-spacing:0;text-transform:none;opacity:.8}
+.pnote.empty{border-style:dashed}.pnote.empty textarea{min-height:0}
 .pn-add{margin-top:10px;font:inherit;font-size:14px;font-weight:700;border:1px dashed color-mix(in srgb,#b8860b 60%,transparent);background:transparent;color:inherit;border-radius:10px;padding:6px 12px;cursor:pointer}`;
 function ncss(){if(document.getElementById("pn-css"))return;const st=document.createElement("style");st.id="pn-css";st.textContent=NCSS;document.head.appendChild(st)}
-/* the note box (or an "add" button) for one question */
+/* the note box for one question (agreed 8 Dec 2026): always open, saves itself a second after you stop typing and when you
+   leave the box, stays editable; Delete asks first. Works on any page that shows noteHTML, through the listeners below. */
+const tfmt=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
 function noteHTML(id,opts){ncss();const r=note(id),ro=opts&&opts.readOnly;
- if(!r)return ro?"":`<div data-pn="${escH(id)}"><button type="button" class="pn-add" data-pn-edit>+ Add personal note</button></div>`;
- return `<div data-pn="${escH(id)}"><div class="pnote"><div class="pn-h"><span>Personal note</span>${ro?"":`<button type="button" data-pn-edit>Edit</button>`}</div><div class="pn-t">${escH(r.txt)}</div></div></div>`}
-/* make every note box in root editable; onSave(id,txt) runs after a save */
-function bindNotes(root,onSave){if(!root)return;root.querySelectorAll("[data-pn]").forEach(box=>{const id=box.dataset.pn;
- box.onclick=e=>{if(!e.target.closest("[data-pn-edit]"))return;e.preventDefault();const r=note(id);
-  box.innerHTML=`<div class="pnote"><div class="pn-h"><span>Personal note</span></div><textarea placeholder="What you looked up or worked out about this question, in your own words">${escH(r?r.txt:"")}</textarea><div class="pn-r">${r?`<button type="button" data-pn-del>Delete</button>`:""}<button type="button" data-pn-cancel>Cancel</button><button type="button" data-pn-save style="background:#c79100;color:#fff;border-color:#c79100">Save</button></div></div>`;
-  const ta=box.querySelector("textarea");ta.focus();ta.addEventListener("keydown",ev=>ev.stopPropagation());
-  const redraw=()=>{box.outerHTML=noteHTML(id);bindNotes(root,onSave)};
-  box.querySelector("[data-pn-cancel]").onclick=redraw;
-  box.querySelector("[data-pn-save]").onclick=()=>{setNote(id,ta.value);onSave&&onSave(id,ta.value);redraw()};
-  const del=box.querySelector("[data-pn-del]");if(del)del.onclick=()=>{if(confirm("Delete this personal note?")){setNote(id,"");onSave&&onSave(id,"");redraw()}}}})}
-window.RTG_REVIEW={RV0,CAP,states,queue,unsurePoints,markSure,pointText,doneToday,dk,note,setNote,noteHTML,bindNotes};
+ if(ro)return r?`<div class="pnote"><div class="pn-h"><span>Personal note</span></div><div class="pn-t">${escH(r.txt)}</div></div>`:"";
+ return `<div data-pn="${escH(id)}"><div class="pnote${r?"":" empty"}"><div class="pn-h"><span>Personal note</span><span class="pn-s">${r?"Saved "+tfmt(r.t):"Saves automatically"}</span></div><textarea rows="${r?Math.min(12,Math.max(2,r.txt.split("\n").length+1)):2}" placeholder="Add your own note: what you looked up or worked out about this question" aria-label="Personal note">${escH(r?r.txt:"")}</textarea><div class="pn-r"${r?"":" hidden"}><button type="button" data-pn-del>Delete note</button></div></div></div>`}
+/* kept for callers that want to know when a note changes: onSave(id,txt) */
+function bindNotes(root,onSave){if(!root)return;root.querySelectorAll("[data-pn]").forEach(box=>{box.__pn=onSave})}
+const pnTimers={};
+function pnSave(box){const id=box.dataset.pn,ta=box.querySelector("textarea");if(!ta)return;clearTimeout(pnTimers[id]);
+ const r=note(id),v=ta.value.trim();if((r?r.txt:"")===v)return;setNote(id,v);const s=box.querySelector(".pn-s");if(s)s.textContent=v?"Saved ✓ "+tfmt(Date.now()):"Saves automatically";
+ box.querySelector(".pnote").classList.toggle("empty",!v);const rr=box.querySelector(".pn-r");if(rr)rr.hidden=!v;box.__pn&&box.__pn(id,v)}
+if(typeof document!=="undefined"&&!window.__pnWired){window.__pnWired=1;
+ const grow=ta=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+2,360)+"px"};
+ document.addEventListener("input",e=>{const box=e.target.closest&&e.target.closest("[data-pn]");if(!box||e.target.tagName!=="TEXTAREA")return;grow(e.target);
+  const s=box.querySelector(".pn-s");if(s)s.textContent="Saving…";clearTimeout(pnTimers[box.dataset.pn]);pnTimers[box.dataset.pn]=setTimeout(()=>pnSave(box),1000)});
+ document.addEventListener("focusout",e=>{const box=e.target.closest&&e.target.closest("[data-pn]");if(box&&e.target.tagName==="TEXTAREA")pnSave(box)});
+ document.addEventListener("click",e=>{const d=e.target.closest&&e.target.closest("[data-pn-del]");if(!d)return;e.preventDefault();e.stopPropagation();const box=d.closest("[data-pn]");
+  if(!confirm("Delete this personal note?"))return;box.querySelector("textarea").value="";pnSave(box)},true);
+ ["keydown","keyup","keypress"].forEach(ev=>window.addEventListener(ev,e=>{if(e.target&&e.target.closest&&e.target.closest("[data-pn]"))e.stopPropagation()},true));
+ window.addEventListener("pagehide",()=>document.querySelectorAll("[data-pn]").forEach(pnSave))}
+/* the full explanation of a question (agreed 8 Dec 2026). q = {o, a, e, x}; x (new-format questions) = {lp: learning point,
+   w: [why each option is wrong, "" for the answer], t: the trap, g: step number in the lesson}. Old questions show e only. */
+const XCSS=`.lpbox{margin:8px 0 10px;border:1px solid color-mix(in srgb,#0b8577 40%,transparent);border-left:5px solid #0b8577;background:color-mix(in srgb,#0b8577 9%,var(--card,#fff));border-radius:10px;padding:9px 12px;text-align:left}
+.lpbox b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0b7065;margin-bottom:3px}
+.xwhy{margin:6px 0;text-align:left}.xwr{margin:6px 0 0;padding-left:0;list-style:none;text-align:left}.xwr li{margin:4px 0;line-height:1.45}.xwr i{font-style:normal;font-weight:800;display:inline-block;min-width:22px}
+.xtrap{margin-top:8px;border-left:4px solid #b86e00;padding:4px 10px;background:color-mix(in srgb,#b86e00 8%,transparent);border-radius:0 8px 8px 0;text-align:left}
+.xh{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-top:10px}`;
+function explainHTML(q,opts){if(typeof document!=="undefined"&&!document.getElementById("x-css")){const st=document.createElement("style");st.id="x-css";st.textContent=XCSS;document.head.appendChild(st)}
+ const x=q.x,L="ABCDE",raw=opts&&opts.raw,E=t=>raw?String(t||""):escH(t);
+ if(!x||!x.lp)return `<span class="xwhy">${E(q.e)}</span>`;
+ const w=(x.w||[]).map((t,k)=>t&&k!==q.a?`<li><i>${L[k]}</i>${escH(t)}</li>`:"").join("");
+ return `<div class="lpbox"><b>Learning point</b>${escH(x.lp)}</div><div class="xh">Why ${L[q.a]} is right</div><div class="xwhy">${E(q.e)}</div>`+
+  (w?`<div class="xh">Why the others are wrong</div><ul class="xwr">${w}</ul>`:"")+(x.t?`<div class="xtrap"><b>The trap:</b> ${escH(x.t)}</div>`:"")}
+window.RTG_REVIEW={RV0,CAP,states,queue,unsurePoints,markSure,pointText,doneToday,dk,note,setNote,noteHTML,bindNotes,explainHTML};
 })();

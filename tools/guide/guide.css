@@ -147,3 +147,11 @@ table.t tr{page-break-inside:avoid}
 .sh,.tt,h3{break-after:avoid;page-break-after:avoid}
 
 .k7{break-before:page;page-break-before:always}
+
+/* new-format answers (8 Dec 2026): learning point, why each wrong option is wrong, trap */
+.an.x .ab{flex:1;min-width:0}
+.an.x .lp{border-left:4pt solid #0b8577;background:rgba(11,133,119,.09);border-radius:0 6pt 6pt 0;padding:5pt 8pt;margin:0 0 5pt}
+.an.x .lp b{display:block;font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase;color:#0b8577}
+.an.x .wr{margin:3pt 0 0;padding:0;list-style:none}.an.x .wr li{margin:2pt 0}.an.x .wr i{font-style:normal;font-weight:700;display:inline-block;width:12pt}
+.an.x .tr{margin:4pt 0 0;color:#9a5c00}
+.an.x .wh{font-size:7.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:5pt}

@@ -78,7 +78,7 @@ stage.querySelectorAll(".chk").forEach(c=>{const a=+c.dataset.a,q=c.querySelecto
 let qi=0,qa=[];
 function quiz(){const box=$("qz");if(!box||!L.qs)return;const q=L.qs[qi],done=qa[qi]!==undefined,A="ABCDE";
  box.innerHTML=`<div class="qwrap"><div class="stem">Q${qi+1}. ${q[0]}</div><div class="opts">${q[1].map((o,k)=>`<button type="button" class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${A[k]}</i><span>${o}</span></button>`).join("")}</div>
- ${done?`<div class="fbk${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+A[q[2]]+"."}</b> ${q[3]}${window.RTG_REVIEW?RTG_REVIEW.noteHTML(qid(qi)):""}</div>`:""}
+ ${done?`<div class="fbk${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+A[q[2]]+"."}</b> ${window.RTG_REVIEW?RTG_REVIEW.explainHTML({o:q[1],a:q[2],e:q[3],x:q[4]},{raw:1}):q[3]}${window.RTG_REVIEW?RTG_REVIEW.noteHTML(qid(qi)):""}</div>`:""}
  <div class="qnav"><div class="qdots">${L.qs.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===L.qs[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap">${qi>0?`<button class="btn g" id="qprev">Back</button>`:""}${qi<L.qs.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore" ${qa.filter(x=>x!==undefined).length<L.qs.length?"disabled title='Answer every question first'":""}>See my score</button>`}</div></div></div>`;
  box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;const ok=qa[qi]===q[2];log(qi,ok);quiz()});

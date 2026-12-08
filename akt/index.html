@@ -176,7 +176,7 @@ function r(n){return Math.floor(Math.random()*n)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 async function buildBank(){const live=[];(typeof CATS!=="undefined"?CATS:[]).forEach(c=>{if(c.id==="sca")return;c.lessons.forEach(l=>{if(l[2]&&!/^https?:/.test(l[2]))live.push({cat:c.id,name:l[0],file:l[2]})})});
  const got=await Promise.all(live.map(async t=>{try{const h=await (await fetch(`../${t.cat}/${t.file}`)).text();const m=h.match(/const QS=(\[[\s\S]*?\]);\s*\n/),ml=m?null:h.match(/window\.LESSON=(\{[\s\S]*?\});\s*\n/);if(!m&&!ml)return null;const QS=m?JSON.parse(m[1]):(JSON.parse(ml[1]).qs||[]);const h1=(h.match(/<h1>([^<]+)<\/h1>/)||[])[1];
-  return {key:`${t.cat}/${t.file}`,name:h1?h1.replace(/&amp;/g,"&"):t.name,cat:t.cat,link:`../${t.cat}/${t.file}`,qs:QS.map((q,i)=>({id:`/${t.cat}/${t.file}#${i}`,s:q[0],o:q[1],a:q[2],e:q[3]}))}}catch(e){return null}}));
+  return {key:`${t.cat}/${t.file}`,name:h1?h1.replace(/&amp;/g,"&"):t.name,cat:t.cat,link:`../${t.cat}/${t.file}`,qs:QS.map((q,i)=>({id:`/${t.cat}/${t.file}#${i}`,s:q[0],o:q[1],a:q[2],e:q[3],x:q[4]}))}}catch(e){return null}}));
  TOPICS=got.filter(Boolean);
  const st={};const liveNames=new Set(TOPICS.map(t=>t.name));[...(typeof STATIC_BANK!=="undefined"?STATIC_BANK:[]),...(typeof DERM_BANK!=="undefined"?DERM_BANK:[])].filter(q=>!liveNames.has(q.topic)).forEach(q=>{(st[q.topic]=st[q.topic]||{key:"static/"+q.topic,name:q.topic,cat:q.cat,link:null,qs:[]}).qs.push({id:q.id,s:q.s,o:q.o,a:q.a,e:q.e})});
  TOPICS.push(...Object.values(st));
@@ -372,7 +372,7 @@ async function reviewStep(stage){const it=RVS.items[RVS.i];if(!it){return review
   $("app").innerHTML=`${head}<div class="card">${tag}<div class="stem" style="font-size:15px">${q.s}</div>
    <div class="fb ok" style="margin-top:10px"><b>Answer ${L[q.a]}: ${esc(q.o[q.a])}</b></div>
    ${mine&&prev!==q.a?`<div class="fb no" style="margin-top:8px"><b>You picked ${L[prev]}: ${esc(q.o[prev])}.</b> Look below for what separates it from ${esc(q.o[q.a])}.</div>`:""}
-   <h3 style="margin:14px 0 6px">Why</h3><p style="margin:0">${esc(q.e)}</p>
+   <h3 style="margin:14px 0 6px">Why</h3><div style="margin:0">${RV.explainHTML(q)}</div>
    ${ptxt?`<h3 style="margin:14px 0 6px">Your learning point</h3><p style="margin:0">${esc(ptxt)}</p>`:""}
    ${RV.noteHTML(q.id,{readOnly:true})}
    <h3 style="margin:14px 0 6px" id="lh">From the lesson</h3><div id="lines" class="note">Finding the part of the lesson that teaches this…</div>
@@ -473,7 +473,7 @@ function show(){stopTimers();if(S.mock)mockT=setInterval(mockTick,1000);const q=
  <div class="card"><span class="tag" style="border-color:${COLORS[q.cat]||"var(--line)"}">${esc(q.topic)}</span><div class="stem">${q.s}</div>
  ${hidden?`<div class="recall" id="recall"><b>What's your answer?</b> Think it through first.<input id="rin" placeholder="Optional: jot your answer here" aria-label="Your answer"><button class="btn" id="reveal">Show options</button><div class="keys">or press <kbd>Space</kbd></div></div>`:
  `<div class="opts">${q.o.map((o,k)=>`<button class="opt${S.mock&&ans===k?" pick":""}${done?(k===q.a?" right":k===ans?" wrong":""):""}" data-k="${k}" ${done?"disabled":""}><span class="k">${L[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>`}
- ${done?`<div class="fb ${ans===q.a?"ok":"no"}"><b>${ans===q.a?"Correct.":"Not quite: the answer is "+L[q.a]+"."}</b>${esc(q.e)}${q.link?` <a href="${esc(q.link)}">Open the lesson</a>`:""}${q.gen?"":RV.noteHTML(q.id)}<div class="note" style="margin-top:6px">${S.nextNote||""}</div>${ans===q.a&&!q.gen&&!S.endless?`<div style="margin-top:8px">${S.guessed?`<span class="note"><b>Sent to Daily Review.</b> You'll read why it's right and try it again.</span>`:`<button class="btn ghost" id="guess" style="min-height:36px;padding:6px 12px;font-size:14px">I guessed</button>`}</div>`:""}</div>`:""}
+ ${done?`<div class="fb ${ans===q.a?"ok":"no"}"><b>${ans===q.a?"Correct.":"Not quite: the answer is "+L[q.a]+"."}</b>${RV.explainHTML(q)}${q.link?` <a href="${esc(q.link)}">Open the lesson</a>`:""}${q.gen?"":RV.noteHTML(q.id)}<div class="note" style="margin-top:6px">${S.nextNote||""}</div>${ans===q.a&&!q.gen&&!S.endless?`<div style="margin-top:8px">${S.guessed?`<span class="note"><b>Sent to Daily Review.</b> You'll read why it's right and try it again.</span>`:`<button class="btn ghost" id="guess" style="min-height:36px;padding:6px 12px;font-size:14px">I guessed</button>`}</div>`:""}</div>`:""}
  ${S.mock?`<div class="row" style="margin-top:12px;justify-content:space-between"><span class="row"><button class="btn ghost" id="prev" ${S.i?"":"disabled"}>← Previous</button><button class="btn ghost" id="flag">${S.flags.has(S.i)?"Unflag":"Flag"}</button></span><button class="btn" id="nx">${S.i<S.qs.length-1?"Next →":"Finish mock"}</button></div><div class="grid-nav">${S.qs.map((x,i)=>`<button data-j="${i}" class="${S.ans[i]!==undefined?"a":""} ${i===S.i?"cur":""} ${S.flags.has(i)?"f":""}">${i+1}</button>`).join("")}</div>`:
  done?`<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="nx">${!S.endless&&S.i===S.qs.length-1?"See results":"Next question →"}</button></div>`:""}
  <div class="keys">Keys: <kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to answer${S.mock?"":", <kbd>Enter</kbd> for next"}</div></div>`;
@@ -509,7 +509,7 @@ function results(){stopTimers();document.onkeydown=null;const n=S.ans.filter(a=>
  ${reviewList()}`;
  if($("again"))$("again").onclick=()=>nk!==undefined&&nk!==null?startDaily(nk):start("Practice mix",pickDaily(20,true));$("hm").onclick=home;if($("torev"))$("torev").onclick=()=>startReview();RV.bindNotes($("app"))}
 function reviewList(){const wrong=S.qs.map((q,i)=>[q,i]).filter(([q,i])=>S.ans[i]!==undefined&&S.ans[i]!==q.a);if(!wrong.length)return"";
- return `<div class="card"><h2>Your wrong answers</h2><p class="note" style="margin-top:0">They're in Daily Review now, where you read why and try them again.</p><div class="rev">${wrong.map(([q,i])=>`<details><summary>${esc(q.topic)}: <span class="w">${S.ans[i]<0?"not answered":"you chose "+L[S.ans[i]]}</span>, <span class="c">answer ${L[q.a]}</span></summary><div class="stem" style="font-size:16px">${q.s}</div><p><b>${L[q.a]}. ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p>${RV.noteHTML(q.id)}</details>`).join("")}</div></div>`}
+ return `<div class="card"><h2>Your wrong answers</h2><p class="note" style="margin-top:0">They're in Daily Review now, where you read why and try them again.</p><div class="rev">${wrong.map(([q,i])=>`<details><summary>${esc(q.topic)}: <span class="w">${S.ans[i]<0?"not answered":"you chose "+L[S.ans[i]]}</span>, <span class="c">answer ${L[q.a]}</span></summary><div class="stem" style="font-size:16px">${q.s}</div><p><b>${L[q.a]}. ${esc(q.o[q.a])}</b></p>${RV.explainHTML(q)}${RV.noteHTML(q.id)}</details>`).join("")}</div></div>`}
 /* mock */
 function mockSetup(){ALLSCOPE=!!SET.mockAll;const pool=BANK.filter(q=>!q.gen&&inSrc(q));ALLSCOPE=false;
  const sizes=[20,40,80,160].filter(n=>n<=pool.length),pick=n=>mockPick(n,pool),ex=pick(Math.min(40,pool.length)||0);
