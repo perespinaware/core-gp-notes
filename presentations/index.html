@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation library · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--c:#1f5f8b;--mnm:#b3263a;--com:#0b8577}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 104px 10px 0;margin-bottom:6px}
+.it{scroll-margin-top:220px}
+.sbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:50px}
+.sbox input{flex:1;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);min-height:48px;outline:none}
+.sbox:focus-within{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{font:inherit;font-size:14px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 15px;cursor:pointer;min-height:38px}
+.seg button.on{background:var(--c);color:#fff}
+.tm{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+.tm[aria-pressed="true"]{background:#6b3fa0;border-color:#6b3fa0;color:#fff}
+.sel{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:38px;max-width:100%}
+button:focus-visible,.it summary:focus-visible,.sel:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:4px 0 12px}
+.meta a{color:var(--c);font-weight:700}
+.grp{font:800 19px "Bricolage Grotesque",sans-serif;margin:22px 0 8px;display:flex;align-items:center;gap:10px}
+.grp span{font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--mut)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.it summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.it summary::-webkit-details-marker{display:none}
+.it summary b{font-size:16.5px}
+.it summary small{color:var(--mut);font-size:13.5px;white-space:nowrap}
+.it[open] summary{border-bottom:1px solid var(--line)}
+.body{padding:12px 16px 16px}
+.rf{border-left:4px solid var(--mnm);background:color-mix(in srgb,var(--mnm) 7%,var(--card));border-radius:0 10px 10px 0;padding:9px 13px;margin-bottom:12px}
+.rf b{color:var(--mnm);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.rf ul{margin:5px 0 0;padding-left:20px;line-height:1.5}
+.dx{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.dx>.h{display:flex;align-items:center;gap:10px;padding:10px 13px;font-weight:700;font-size:16px}
+.dx.m{border-color:color-mix(in srgb,var(--mnm) 45%,var(--line))}
+.dx.m>.h{background:color-mix(in srgb,var(--mnm) 7%,var(--card))}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.tag.m{background:var(--mnm);color:#fff}
+.tag.c{background:color-mix(in srgb,var(--com) 15%,var(--card));color:var(--com)}
+.dx .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.dx .g>div{padding:9px 12px;border-left:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.dx .g>div:first-child{border-left:0}
+.dx .g span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:3px}
+.dx .g .nil{color:var(--mut)}
+.hide .dx .h .nm,.hide .dx .g{filter:blur(6px);user-select:none}
+.hide .dx{cursor:pointer}
+.hide .dx.shown .h .nm,.hide .dx.shown .g{filter:none;user-select:auto}
+.hint{color:var(--mut);font-size:14px;margin:0 0 10px}
+mark{background:color-mix(in srgb,#f2c14e 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.note{color:var(--mut);font-size:14px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:16px 0 4px;line-height:1.55;border-left:5px solid var(--c)}
+@media (max-width:900px){.dx .g{grid-template-columns:1fr 1fr}.dx .g>div{border-left:0;border-top:1px solid var(--line)}.dx .g>div:nth-child(-n+2){border-top:0}.dx .g>div:nth-child(2n){border-left:1px solid var(--line)}}
+@media (max-width:640px){.tools{position:static;padding-right:0}.it{scroll-margin-top:12px}.dx .g{grid-template-columns:1fr}.dx .g>div:nth-child(2n){border-left:0}.dx .g>div:nth-child(2){border-top:1px solid var(--line)}.it summary small{display:none}}
+</style>
+</head>
+<body>
+<header class="band cat" style="--c:#1f5f8b"><div class="in">
+<a class="back" href="../">← Home</a>
+<h1>Presentation library</h1>
+<p class="lead">What patients bring to the GP, and how to think it through: red flags, then five hypotheses for each problem, with the history that rules each in or out, the exam, the tests and what to do.</p>
+</div></header>
+<main><div class="in">
+<div class="intro" role="note"><b>How to use it.</b> Each presentation has up to three <span class="tag m">Must not miss</span> diagnoses and the <span class="tag c">Common</span> ones. Ask the history that separates them, examine for the findings that matter, then test and act. Turn on <b>Test myself</b> to hide the answers and work out your differentials first.<br>
+<span class="note">Personal educational notes for GP training and AKT/SCA revision, built from NICE, CKS, NG12 (April 2026 update), SIGN and BNF. Not for clinical use: always check current guidance.</span></div>
+<div class="tools">
+ <label class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+ <input id="q" type="search" placeholder="Search a symptom or diagnosis: chest pain, haematuria, torsion…" aria-label="Search presentations" autocomplete="off"></label>
+ <div class="row">
+  <div class="seg" role="group" aria-label="Adults or children"><button type="button" data-w="a" class="on">Adults</button><button type="button" data-w="c">Children</button></div>
+  <select class="sel" id="area" aria-label="Area"></select>
+  <button type="button" class="tm" id="tm" aria-pressed="false">Test myself</button>
+ </div>
+</div>
+<div class="meta"><span id="count"></span><span><a href="#" id="openall">Open all</a> · <a href="#" id="rand">Random case</a></span></div>
+<div id="list"></div>
+<p class="note" style="margin-top:22px">Written December 2026. Thresholds (for example PSA, CA125, weight loss, FIT) follow NG12 as updated April 2026. Personal educational resource, not clinical guidance.</p>
+</div></main>
+<script src="core.js"></script>
+<script src="a1.js"></script>
+<script src="a2.js"></script>
+<script src="a3.js"></script>
+<script src="a4.js"></script>
+<script src="a5.js"></script>
+<script src="c1.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AN=Object.fromEntries(PL_AREAS),isC=a=>a.startsWith("c-");
+let W="a",A="all",Q="",HIDE=false;
+try{const s=JSON.parse(localStorage.getItem("cgn-pl")||"{}");if(s.hide)HIDE=true}catch(e){}
+const save=()=>{try{localStorage.setItem("cgn-pl",JSON.stringify({hide:HIDE}))}catch(e){}};
+const txt=p=>(p[1]+" "+AN[p[2]]+" "+p[3].join(" ")+" "+p[4].map(d=>d.filter(x=>typeof x==="string").join(" ")).join(" ")).toLowerCase();
+const IDX=PL.map(p=>[p,txt(p)]);
+function hl(s,ts){if(!ts.length)return s;const re=new RegExp("("+ts.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");return s.replace(/>([^<]+)</g,(m,t)=>">"+t.replace(re,"<mark>$1</mark>")+"<")}
+function areas(){const L=PL_AREAS.filter(([id])=>W==="c"?isC(id):!isC(id));
+ $("area").innerHTML=`<option value="all">All ${W==="c"?"children's":"adult"} areas</option>`+L.map(([id,n])=>`<option value="${id}"${A===id?" selected":""}>${esc(n)} (${PL.filter(p=>p[2]===id).length})</option>`).join("")}
+const cell=(l,v)=>`<div><span>${l}</span>${v?esc(v):'<i class="nil">—</i>'}</div>`;
+function card(p,open){
+ const dx=p[4].slice().sort((a,b)=>b[1]-a[1]);
+ return `<details class="it" id="${p[0]}"${open?" open":""}><summary><b>${esc(p[1])}</b><small>${esc(AN[p[2]])}</small></summary><div class="body">`+
+ (p[3].length?`<div class="rf"><b>Red flags</b><ul>${p[3].map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`:"")+
+ (HIDE?`<p class="hint">Name your five differentials and the question that separates them, then tap each one to check.</p>`:"")+
+ dx.map(d=>`<div class="dx${d[1]?" m":""}"><div class="h">${d[1]?'<span class="tag m">Must not miss</span>':'<span class="tag c">Common</span>'}<span class="nm">${esc(d[0])}</span></div><div class="g">${cell("History: rules in",d[2])}${cell("Points away",d[3])}${cell("Exam",d[4])}${cell("Tests",d[5])}${cell("Action / referral",d[6])}</div></div>`).join("")+
+ `</div></details>`}
+function draw(){
+ const ts=Q.toLowerCase().split(/\s+/).filter(w=>w.length>1);
+ const L=IDX.filter(([p,t])=>(ts.length?true:(W==="c"?isC(p[2]):!isC(p[2])))&&(A==="all"||p[2]===A)&&ts.every(w=>t.includes(w))).map(x=>x[0]);
+ $("count").textContent=L.length+" presentation"+(L.length===1?"":"s")+(ts.length?" (adults and children)":"");
+ let h="",last="";
+ for(const p of L){if(p[2]!==last){last=p[2];h+=`<div class="grp">${esc(AN[p[2]])}<span>${L.filter(x=>x[2]===p[2]).length}</span></div>`}h+=card(p,ts.length>0&&L.length<=3)}
+ $("list").className=HIDE?"hide":"";
+ $("list").innerHTML=h?hl(h,ts):`<p class="note">Nothing found. Try fewer or different words.</p>`;
+ $("tm").setAttribute("aria-pressed",HIDE)}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{W=b.dataset.w;A="all";document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));areas();draw()});
+$("area").onchange=e=>{A=e.target.value;draw()};
+let tmr;$("q").oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{Q=e.target.value.trim();draw()},120)};
+$("tm").onclick=()=>{HIDE=!HIDE;save();draw()};
+$("list").addEventListener("click",e=>{const d=e.target.closest(".dx");if(d&&HIDE)d.classList.toggle("shown")});
+$("openall").onclick=e=>{e.preventDefault();const ds=[...document.querySelectorAll(".it")],o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o)};
+$("rand").onclick=e=>{e.preventDefault();const pool=PL.filter(p=>W==="c"?isC(p[2]):!isC(p[2])),p=pool[Math.floor(Math.random()*pool.length)];location.hash=p[0]};
+const openHash=()=>{const h=decodeURIComponent(location.hash.slice(1));const p=PL.find(x=>x[0]===h);if(!p)return;
+ W=isC(p[2])?"c":"a";A="all";Q="";$("q").value="";document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x.dataset.w===W));areas();draw();
+ const d=document.getElementById(h);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:"start"}),60)}};
+areas();draw();openHash();addEventListener("hashchange",openHash);
+}
+</script>
+<script src="/sync.js"></script>
+<script src="/time.js" defer></script>
+</body>
+</html>

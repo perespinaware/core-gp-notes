@@ -5,8 +5,8 @@
 (function(){
 "use strict";
 if(window.RTG_SEARCH)return;window.RTG_SEARCH=1;
-const D=document,KINDS={lesson:"Lesson",walk:"Walkthrough",pdf:"PDF guide",sca:"SCA case",case:"AKT case",symptom:"Symptom",abx:"Antibiotics",page:"Page",mine:"Yours"};
-const FILTERS=[["all","All"],["lesson","Lessons"],["pdf","PDF guides"],["sca","SCA"],["case","AKT cases"],["mine","Yours"],["page","Other"]];
+const D=document,KINDS={lesson:"Lesson",walk:"Walkthrough",pdf:"PDF guide",sca:"SCA case",case:"AKT case",symptom:"Symptom",pres:"Presentation",abx:"Antibiotics",page:"Page",mine:"Yours"};
+const FILTERS=[["all","All"],["lesson","Lessons"],["pdf","PDF guides"],["sca","SCA"],["case","AKT cases"],["pres","Presentations"],["mine","Yours"],["page","Other"]];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>String(s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-8320)).toLowerCase().replace(/[^a-z0-9%.+]+/g," ").replace(/(^|\s)[.+]+|[.+]+(\s|$)/g," ").trim();
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
@@ -42,7 +42,7 @@ const css=D.createElement("style");css.textContent=`
 #rtg-s .ft{padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
 @media (max-width:600px){#rtg-s{padding:0}#rtg-s .p{max-height:100vh;height:100vh;border-radius:0}#rtg-s .ft{display:none}}`;
 D.head.appendChild(css);
-const KC={lesson:"#1b7a8c",walk:"#5b6873",pdf:"#6d28d9",sca:"#7a4bc2",case:"#b86e00",symptom:"#2e7d4f",abx:"#8a3b12",page:"#1f3a5f",mine:"#b3263a"};
+const KC={lesson:"#1b7a8c",walk:"#5b6873",pdf:"#6d28d9",sca:"#7a4bc2",case:"#b86e00",symptom:"#2e7d4f",pres:"#1f5f8b",abx:"#8a3b12",page:"#1f3a5f",mine:"#b3263a"};
 const ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
 /* ---------- UI ---------- */
@@ -85,7 +85,7 @@ function terms(q){return norm(q).split(" ").filter(Boolean)}
 function has(hay,t){if(t.length<=3){const i=hay.indexOf(t);if(i<0)return false;return new RegExp("(^|\\s)"+t.replace(/[.+%]/g,"\\$&")+"(\\s|$)").test(hay)||new RegExp("(^|\\s)"+t.replace(/[.+%]/g,"\\$&")).test(hay)}return hay.includes(t)}
 function score(e,ts,phrase){let s=0;for(const t of ts){const inT=e.n.includes(t),inX=has(e.nx,t);if(!inT&&!inX)return -1;if(inT)s+=30+(e.n.startsWith(t)?15:0);if(inX){let c=0,i=-1;while(c<8&&(i=e.nx.indexOf(t,i+1))>=0)c++;s+=c}}
  if(ts.length>1){if(e.n.includes(phrase))s+=40;else if(e.nx.includes(phrase))s+=15}
- s+={lesson:8,sca:5,case:3,symptom:3,abx:6,mine:10,page:2,pdf:0,walk:-6}[e.k]||0;return s}
+ s+={lesson:8,sca:5,case:3,symptom:3,pres:6,abx:6,mine:10,page:2,pdf:0,walk:-6}[e.k]||0;return s}
 function run(){const q=$("rtg-sq").value,ts=terms(q),box=$("rtg-sr");
  if(!IDX)return;
  if(!ts.length){const rec=get("rtg-search-recent")||[];
@@ -102,7 +102,7 @@ function run(){const q=$("rtg-sq").value,ts=terms(q),box=$("rtg-sr");
  if(!shown.length){box.innerHTML=`<div class="msg">Nothing found for “${esc(q)}”${filt!=="all"?" in this filter":""}. Try fewer or different words, or a drug or condition name.</div>`;return}
  sel=0;box.innerHTML=shown.map((e,i)=>`<a class="it${i===0?" on":""}" href="${esc(link(e,ts))}" data-i="${i}" role="option"><div class="h"><span class="k" style="--kc:${KC[e.k]||"#5b6873"}">${KINDS[e.k]||"Page"}</span><b>${hl(e.t,ts)}</b>${e.s?`<span class="c">› ${esc(e.s)}</span>`:""}</div><div class="c">${esc(e.c||"")}</div><div class="sn">${snip(e.x,ts)}</div></a>`).join("");
  box.querySelectorAll("a.it").forEach(a=>a.addEventListener("click",ev=>{if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();go(a)}))}
-function link(e,ts){if(e.k==="pdf"||e.k==="sca"||e.k==="case"||e.k==="mine"||e.k==="symptom"||e.u.includes("#"))return e.u;
+function link(e,ts){if(e.k==="pdf"||e.k==="sca"||e.k==="case"||e.k==="mine"||e.k==="symptom"||e.k==="pres"||e.u.includes("#"))return e.u;
  const w=firstWords(e.x,ts);return w?e.u+"#:~:text="+encodeURIComponent(w):e.u}
 function firstWords(x,ts){const lx=x.toLowerCase();for(const t of ts){const i=lx.indexOf(t);if(i>=0){const m=x.slice(i).match(/^[^\s.,;:·()]+(?:\s+[^\s.,;:·()]+){0,3}/);return m?m[0]:null}}return null}
 function go(a){const q=$("rtg-sq").value.trim();if(q){const r=(get("rtg-search-recent")||[]).filter(x=>x.toLowerCase()!==q.toLowerCase());r.unshift(q);try{localStorage.setItem("rtg-search-recent",JSON.stringify(r.slice(0,8)))}catch(e){}}

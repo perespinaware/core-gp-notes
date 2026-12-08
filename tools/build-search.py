@@ -116,6 +116,13 @@ try:
         add("/cases/#library", "Symptom: " + str(s["name"]), "Symptom library", clean(re.sub(r'[\[\]{}"]|\\n|\b[a-z]{1,6}:', " ", s["txt"])), "symptom")
 except Exception as e: print("symptoms skipped:", e, file=sys.stderr)
 
+# presentation library
+try:
+    pl = node(r"""global.window={};const fs=require('fs');let s=['core','a1','a2','a3','a4','a5','c1'].map(f=>fs.readFileSync('presentations/'+f+'.js','utf8')).join('\n');eval(s+';global.P=PL;global.A=Object.fromEntries(PL_AREAS)');console.log(JSON.stringify(P.map(p=>({id:p[0],n:p[1],a:A[p[2]],x:p[3].join('. ')+'. '+p[4].map(d=>[d[0],d[2],d[3],d[4],d[5],d[6]].join('. ')).join(' · ')}))))""")
+    for p in pl:
+        add("/presentations/#" + p["id"], p["n"], "Presentation library · " + p["a"], p["x"], "pres")
+except Exception as e: print("presentations skipped:", e, file=sys.stderr)
+
 # PDF guides, page by page
 try:
     import pymupdf
