@@ -155,3 +155,13 @@ table.t tr{page-break-inside:avoid}
 .an.x .wr{margin:3pt 0 0;padding:0;list-style:none}.an.x .wr li{margin:2pt 0}.an.x .wr i{font-style:normal;font-weight:700;display:inline-block;width:12pt}
 .an.x .tr{margin:4pt 0 0;color:#9a5c00}
 .an.x .wh{font-size:7.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:5pt}
+
+/* whole-guide catalogue page (multi-volume guides) */
+.cat .cs{font:700 7.4pt "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:7pt 0 2pt}
+.cat .ce{display:flex;gap:5pt;font-size:8pt !important;line-height:1.3;margin:0 0 2.2pt;color:var(--mut);text-decoration:none;font-weight:400}
+.cat .ce *{font-size:8pt !important}
+.cat .ce.here{color:var(--ink);font-weight:600}
+.cat .ce .no{font-family:"IBM Plex Mono";width:16pt;flex:0 0 16pt}
+.cat .ce .tt{flex:1}.cat .ce .st{font-family:"DejaVu Sans";font-size:6.5pt !important;color:var(--gold)}
+.cat .ce .pg,.cat .ce .vo{font-family:"IBM Plex Mono";flex:0 0 26pt;text-align:right}
+.cat h2{margin-bottom:6pt}

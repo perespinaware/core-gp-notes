@@ -195,7 +195,7 @@ def load_topics(guide_file):
     for f in sorted(glob.glob(os.path.join(d, "[0-9]*-*.py")), key=lambda p: int(os.path.basename(p).split("-")[0])):
         ns = {"__file__": f}
         exec(compile(open(f).read(), f, "exec"), ns)
-        out.append(ns["T"])
+        ns["T"].no = int(os.path.basename(f).split("-")[0]); out.append(ns["T"])
     return out
 
 def enrich(T, basics, pre=None, post=None, example=None, summary=None, pace=None):

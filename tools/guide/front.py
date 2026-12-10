@@ -25,7 +25,7 @@ def front_html(g, theme, toc_pages):
     stars = lambda n: "★" * n + "☆" * (5 - n)
     half = (len(g["topics"]) + 1) // 2
     def entry(i, t):
-        return (f'<a class="te" href="https://toc/p{toc_pages[i]}"><span class="no">{i+1:02d}</span><span class="tt">{E(t["title"])}'
+        return (f'<a class="te" href="https://toc/p{toc_pages[i]}"><span class="no">{t.get("no", i+1):02d}</span><span class="tt">{E(t["title"])}'
                 f'<span class="m">{E(t["meta"])} <span class="st">{stars(t["stars"])}</span></span></span><span class="pg">{toc_pages[i]}</span></a>')
     t1, t2, t3 = g["cover_title"]
     cover = f'''<section class="page cover" style="--acc:{g["accent"]};--subtop:{g.get("subtop","280pt")}"><div class="lbl">MRCGP · AKT and SCA</div>
@@ -38,9 +38,29 @@ def front_html(g, theme, toc_pages):
 <div class="how"><h3>Suggested way to work through a topic</h3><ol><li>Read Steps 1–4 once, actively: cover the right-hand columns and test yourself.</li>
 <li>Attempt the ten questions under time pressure, about one minute each.</li><li>Mark them, read every explanation (including the ones you got right), and record your score.</li>
 <li>Use the readiness guide to decide whether to move on or revisit, and re-test in one to two weeks.</li></ol></div></section>'''
-    toc = f'''<section class="page toc"><div class="lbl">Contents</div><h2>Topics</h2><div class="cols"><div class="col">{"".join(entry(i, t) for i, t in enumerate(g["topics"][:half]))}</div>
-<div class="col">{"".join(entry(i + half, t) for i, t in enumerate(g["topics"][half:]))}</div></div>{f'<p class="tocnote">{E(g["toc_note"])}</p>' if g.get("toc_note") else ""}</section>'''
-    return f'<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{HERE}/guide.css"></head><body class="{theme}">{cover}{fmt}{toc}</body></html>'
+    def pages(items, per_col, head, note=""):
+        """split contents entries over as many pages as needed (two columns each), so nothing is clipped"""
+        out, per = [], per_col * 2
+        for p0 in range(0, len(items), per):
+            chunk = items[p0:p0 + per]; h = (len(chunk) + 1) // 2 if len(chunk) <= per_col else per_col
+            out.append(f'<section class="page toc{" cat" if per_col > 12 else ""}"><div class="lbl">Contents{" (continued)" if p0 else ""}</div><h2>{head}</h2>'
+                       + (note if not p0 else "") + f'<div class="cols"><div class="col">{"".join(chunk[:h])}</div><div class="col">{"".join(chunk[h:])}</div></div></section>')
+        return "".join(out)
+    tnote = f'<p class="tocnote" style="margin:-10pt 0 14pt">{E(g["toc_note"])}</p>' if g.get("toc_note") else ""
+    toc = pages([entry(i, t) for i, t in enumerate(g["topics"])], 6, "Topics", tnote)
+    cat = ""
+    if g.get("catalogue"):
+        # every topic of the whole guide, across volumes (agreed 8 Dec 2026): topics in this volume link to their page
+        here = {t.get("no"): toc_pages[i] for i, t in enumerate(g["topics"])}
+        rows, sec = [], None
+        for no, title, st, vol, secname in g["catalogue"]:
+            if secname != sec:
+                sec = secname; rows.append(f'<div class="cs">{E(secname)}</div>')
+            tail = (f'<span class="pg">{here[no]}</span>' if no in here else f'<span class="vo">Vol {vol}</span>')
+            inner = f'<span class="no">{no:02d}</span><span class="tt">{E(title)} <span class="st">{"★" * st}</span></span>{tail}'
+            rows.append(f'<a class="ce here" href="https://toc/p{here[no]}">{inner}</a>' if no in here else f'<div class="ce">{inner}</div>')
+        cat = pages(rows, 26, f'All {len(g["catalogue"])} topics', '<p class="tocnote" style="margin:-12pt 0 10pt">Topics in this volume link to their page; the others show which volume holds them. Stars show AKT relevance.</p>')
+    return f'<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{HERE}/guide.css"></head><body class="{theme}">{cover}{fmt}{toc}{cat}</body></html>'
 
 def render_front(g, theme, toc_pages):
     return pymupdf.open("pdf", HTML(string=front_html(g, theme, toc_pages), base_url=HERE).write_pdf())
@@ -62,19 +82,23 @@ def embedded_font(doc, name_part):
 def assemble(g, src_pdf, theme, out):
     src = pymupdf.open(src_pdf)
     big = embedded_font(src, "ExtraBold-ExtraBold") or embedded_font(src, "ExtraBold")
-    # page numbers: cover 1, format 2, contents 3, then topics in order
-    starts, n = [], 4
-    for t in g["topics"]:
-        starts.append(n); n += t["pages"][1] - t["pages"][0] + 1
-    total = n - 1
+    # page numbers: cover, format, contents (one or more pages), then topics in order
+    def page_starts(first):
+        st, n = [], first
+        for t in g["topics"]:
+            st.append(n); n += t["pages"][1] - t["pages"][0] + 1
+        return st, n - 1
+    F = render_front(g, theme, page_starts(4)[0]).page_count
+    starts, total = page_starts(F + 1)
     doc = render_front(g, theme, starts)
+    assert doc.page_count == F
     for t in g["topics"]:
         doc.insert_pdf(src, from_page=t["pages"][0] - 1, to_page=t["pages"][1] - 1)
     footcol = (0.56, 0.56, 0.56) if theme == "dark" else (0.45, 0.45, 0.45)
     for i, p in enumerate(doc):
         if i == 0: continue
         H = p.rect.height
-        if i >= 3:
+        if i >= F:
             # remove the old footer text, keep the page graphics
             p.add_redact_annot(pymupdf.Rect(30, H - 36, p.rect.width - 30, H - 16))
             # renumber the topic title card
@@ -104,15 +128,16 @@ def assemble(g, src_pdf, theme, out):
         lab = f"{i + 1} / {total}"; w = pymupdf.get_text_length(lab, fontname="helv", fontsize=7.5)
         p.insert_text((p.rect.width - 42 - w, H - 24.5), lab, fontsize=7.5, fontname="helv", color=footcol)
     # clickable contents
-    toc = doc[2]
-    for a in [l for l in toc.get_links() if l.get("uri", "").startswith("https://toc/p")]:
-        toc.delete_link(a)
-        pg = int(a["uri"].rsplit("p", 1)[1]) - 1
-        toc.insert_link({"kind": pymupdf.LINK_GOTO, "from": a["from"], "page": pg, "to": pymupdf.Point(0, 0)})
+    for k in range(2, F):
+        toc = doc[k]
+        for a in [l for l in toc.get_links() if l.get("uri", "").startswith("https://toc/p")]:
+            toc.delete_link(a)
+            pg = int(a["uri"].rsplit("p", 1)[1]) - 1
+            toc.insert_link({"kind": pymupdf.LINK_GOTO, "from": a["from"], "page": pg, "to": pymupdf.Point(0, 0)})
     # cover icons copied from the source guide's cover (vector)
     for (clip, at) in g.get("icons", []):
         doc[0].show_pdf_page(pymupdf.Rect(at), src, 0, clip=pymupdf.Rect(clip))
     doc.set_metadata({"title": g["full_title"], "author": "Pereotukebina Tarebi"})
-    doc.set_toc([[1, f"{i+1:02d} {t['title']}", s] for i, (t, s) in enumerate(zip(g["topics"], starts))])
+    doc.set_toc([[1, f"{t.get('no', i+1):02d} {t['title']}", s] for i, (t, s) in enumerate(zip(g["topics"], starts))])
     doc.save(out, garbage=3, deflate=True)
     return total

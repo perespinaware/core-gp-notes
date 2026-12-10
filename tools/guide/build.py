@@ -54,7 +54,7 @@ def topic_html(no, T):
 
 def topics_pdf(g, theme):
     bg = "#12191f" if theme == "dark" else "#ffffff"
-    body = "".join(topic_html(i + 1, T) for i, T in enumerate(g.TOPICS))
+    body = "".join(topic_html(getattr(T, "no", i + 1), T) for i, T in enumerate(g.TOPICS))
     doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{HERE}/guide.css"><style>@page topic{{background:{bg}}}</style></head><body class="{theme}">{body}</body></html>'
     return pymupdf.open("pdf", HTML(string=doc, base_url=HERE).write_pdf())
 
@@ -63,12 +63,12 @@ def build_pdfs(g, out):
     res = {}
     for theme, suf in (("light", ""), ("dark", "_Dark")):
         tp = topics_pdf(g, theme)
-        starts = [next(i for i in range(tp.page_count) if f"TOPIC-{k+1:02d}-START" in tp[i].get_text()) for k in range(len(g.TOPICS))]
+        starts = [next(i for i in range(tp.page_count) if f"TOPIC-{getattr(T, 'no', k + 1):02d}-START" in tp[i].get_text()) for k, T in enumerate(g.TOPICS)]
         ends = starts[1:] + [tp.page_count]
         tmp = f"/tmp/_topics_{g.ID}_{theme}.pdf"; tp.save(tmp)
         spec = dict(g.GUIDE)
         spec["renumber"] = False
-        spec["topics"] = [{"title": T.title, "meta": T.meta, "stars": T.stars, "pages": (s + 1, e)} for T, s, e in zip(g.TOPICS, starts, ends)]
+        spec["topics"] = [{"no": getattr(T, "no", k + 1), "title": T.title, "meta": T.meta, "stars": T.stars, "pages": (s + 1, e)} for k, (T, s, e) in enumerate(zip(g.TOPICS, starts, ends))]
         if theme == "dark": spec["art"] = spec.get("art_dark", spec.get("art", ""))
         path = os.path.join(out, g.FILE + suf + ".pdf")
         n = front.assemble(spec, tmp, theme, path)

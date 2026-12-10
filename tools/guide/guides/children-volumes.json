@@ -1,0 +1,195 @@
+{
+ "superseded": [
+  "childhood-immunisation.html",
+  "feverish-child.html",
+  "growth-puberty.html",
+  "meningitis-encephalitis.html",
+  "newborn-check.html"
+ ],
+ "lessons": {
+  "milestones.html": [
+   1,
+   1,
+   "Developmental milestones, delay and regression",
+   "The four developmental domains, median and limit ages, corrected age, primitive reflexes, global vs specific delay, regression, who to refer and how fast",
+   "milestones.html",
+   5
+  ],
+  "growth-charts.html": [
+   2,
+   1,
+   "Growth, growth charts, short and tall stature",
+   "Plotting on UK-WHO charts, centiles, correcting for prematurity, mid-parental height, growth velocity, short and tall stature, head circumference, BMI centiles",
+   "growth-charts.html",
+   5
+  ],
+  "faltering-growth.html": [
+   3,
+   1,
+   "Faltering growth",
+   "Weight loss after birth, the NICE thresholds for faltering growth, how often to weigh, feeding assessment, when to test urine and coeliac serology, causes, neglect, dietetic and paediatric referral",
+   "faltering-growth.html",
+   4
+  ],
+  "puberty.html": [
+   4,
+   1,
+   "Puberty: normal, early and delayed",
+   "The normal sequence in girls and boys, Tanner staging, precocious puberty (central vs peripheral), benign variants, delayed puberty, primary amenorrhoea, pubertal gynaecomastia, when to refer",
+   "puberty.html",
+   3
+  ],
+  "newborn-checks.html": [
+   5,
+   1,
+   "Newborn and 6–8 week checks (NIPE)",
+   "The four NIPE screens (eyes, heart, hips, testes) with referral timescales, the rest of the examination, red reflex, murmurs, hip risk factors, undescended testes, sacral dimples, what the GP adds at 6–8 weeks",
+   "newborn-checks.html",
+   5
+  ],
+  "blood-spot-screening.html": [
+   6,
+   1,
+   "Newborn blood spot screening",
+   "The heel prick on day 5, the 9 conditions screened, what each result means, repeat samples, babies who move in or miss screening, declining, and what the GP does with a positive result",
+   "blood-spot-screening.html",
+   3
+  ],
+  "hearing-screening.html": [
+   7,
+   1,
+   "Hearing screening and hearing loss in children",
+   "The newborn hearing screen (OAE and ABR), risk factors, conductive vs sensorineural loss, congenital CMV, glue ear, signs at each age, hearing tests by age, hearing aids and cochlear implants",
+   "hearing-screening.html",
+   3
+  ],
+  "vision-amblyopia.html": [
+   8,
+   1,
+   "Vision screening and amblyopia",
+   "How children's vision is checked (red reflex, 6–8 week check, 4–5 year orthoptist screen), amblyopia and its causes, treatment with glasses, patching and atropine, the treatment window, red flags",
+   "vision-amblyopia.html",
+   3
+  ],
+  "infant-feeding.html": [
+   9,
+   1,
+   "Infant feeding, weaning and vitamins",
+   "Breastfeeding and its few contraindications, common breastfeeding problems, formula preparation, starting solids at around 6 months, introducing allergens, foods to avoid, cow's milk and other drinks, vitamin D and Healthy Start vitamins",
+   "infant-feeding.html",
+   4
+  ],
+  "vitamin-d-rickets.html": [
+   10,
+   1,
+   "Vitamin D deficiency and rickets",
+   "Who is at risk, how deficiency presents (from bone pain to hypocalcaemic seizures), rickets signs, interpreting vitamin D, calcium, phosphate and ALP, treatment and maintenance doses, prevention",
+   "vitamin-d-rickets.html",
+   3
+  ],
+  "immunisation-schedule.html": [
+   11,
+   1,
+   "The childhood immunisation schedule: contraindications and catch-up",
+   "The UK schedule from January 2026 (MMRV, the 18-month visit), selective vaccines, live vaccines, true and false contraindications, side effects, catch-up, consent and recording",
+   "immunisation-schedule.html",
+   5
+  ],
+  "fever-under-5.html": [
+   12,
+   1,
+   "Fever in under-5s: the traffic light system",
+   "Measuring temperature, the NICE traffic light, finding the source, remote and face-to-face decisions, antipyretics, safety-netting",
+   "fever-under-5.html",
+   5
+  ],
+  "sepsis-children.html": [
+   13,
+   1,
+   "Sepsis in children",
+   "Thinking 'could this be sepsis?', NICE high and moderate-to-high risk criteria by age, what to do outside hospital, antibiotics when transfer is delayed, safety-netting, who is at higher risk",
+   "sepsis-children.html",
+   4
+  ],
+  "meningitis-meningococcal.html": [
+   14,
+   1,
+   "Meningitis and meningococcal disease",
+   "Bacterial and viral meningitis, meningococcal septicaemia, early signs, the glass test, benzylpenicillin before transfer, hospital care, contacts and chemoprophylaxis, notification, after-effects",
+   "meningitis-meningococcal.html",
+   5
+  ],
+  "encephalitis.html": [
+   15,
+   1,
+   "Encephalitis",
+   "Infection or inflammation of the brain tissue, how it differs from meningitis, herpes simplex encephalitis, autoimmune (anti-NMDA receptor) encephalitis in teenagers, emergency referral and aciclovir",
+   "encephalitis.html",
+   2
+  ],
+  "anaphylaxis-children.html": [
+   16,
+   1,
+   "Anaphylaxis in children",
+   "Recognising anaphylaxis (ABC problems with skin changes), IM adrenaline by age, position, what not to give first, mast cell tryptase, admission, adrenaline auto-injectors, allergy referral and school plans",
+   "anaphylaxis-children.html",
+   4
+  ],
+  "paediatric-bls.html": [
+   17,
+   1,
+   "Paediatric basic life support and choking",
+   "Why children arrest differently, the paediatric BLS sequence (5 rescue breaths, 15:2), compression technique and depth for infants and children, calling for help, AEDs, choking, recovery position",
+   "paediatric-bls.html",
+   3
+  ],
+  "head-injury-children.html": [
+   18,
+   1,
+   "Head injury in children",
+   "Who to send to the emergency department, the NICE CT rules for children, signs of skull fracture and raised pressure, non-accidental injury, concussion and return to school and sport, discharge advice",
+   "head-injury-children.html",
+   3
+  ],
+  "poisoning-ingestion.html": [
+   19,
+   1,
+   "Accidental poisoning and ingestion",
+   "What toddlers swallow, the dangerous ones (button batteries, magnets, iron, paracetamol, tricyclics, laundry capsules), TOXBASE and the National Poisons Information Service, what not to do, carbon monoxide, safeguarding and prevention",
+   "poisoning-ingestion.html",
+   2
+  ],
+  "neonatal-jaundice.html": [
+   55,
+   1,
+   "Neonatal jaundice, prolonged jaundice and biliary atresia",
+   "Physiological vs pathological jaundice, jaundice in the first 24 hours, measuring bilirubin, treatment thresholds, phototherapy, prolonged jaundice screen, pale stools and biliary atresia, breast milk jaundice",
+   "neonatal-jaundice.html",
+   5
+  ],
+  "neonatal-sepsis-herpes.html": [
+   56,
+   1,
+   "Neonatal sepsis and neonatal herpes",
+   "Early-onset and late-onset infection, Group B streptococcus, risk factors and red flags, subtle signs in newborns, why any fever under 3 months goes to hospital, neonatal herpes and cold sores, antibiotics and aciclovir",
+   "neonatal-sepsis-herpes.html",
+   3
+  ],
+  "birthmarks.html": [
+   57,
+   1,
+   "Birthmarks, including haemangiomas needing referral",
+   "Infantile haemangiomas and their natural history, which ones need urgent referral, propranolol, port-wine stains and Sturge–Weber, stork marks, Mongolian blue spots and safeguarding, congenital moles, café-au-lait spots",
+   "birthmarks.html",
+   3
+  ],
+  "newborn-problems.html": [
+   58,
+   1,
+   "Common newborn problems, including low blood sugar",
+   "Sticky eyes and blocked tear ducts, ophthalmia neonatorum, tongue-tie, cradle cap, nappy rash and thrush, umbilical problems, newborn skin, flat head, breast swelling and vaginal bleeding, neonatal hypoglycaemia",
+   "newborn-problems.html",
+   2
+  ]
+ }
+}
