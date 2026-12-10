@@ -11,25 +11,25 @@ Volumes: 1 Normal child, screening, acutely unwell, newborn · 2 Infections and 
 
 | No | Topic | Stars | Vol | Format | Status |
 |---|---|---|---|---|---|
-| 1 | Developmental milestones and delay (including regression) | ★★★★★ | 1 | C | to do |
-| 2 | Growth and growth charts | ★★★★★ | 1 | C | to do |
-| 3 | Faltering growth | ★★★★ | 1 | C | to do |
-| 4 | Puberty: normal, early and delayed | ★★★ | 1 | C | to do |
-| 5 | Newborn and 6–8 week checks (NIPE) | ★★★★★ | 1 | C | to do |
-| 6 | Newborn blood spot screening | ★★★ | 1 | N | to do |
-| 7 | Hearing screening and hearing loss | ★★★ | 1 | C | to do |
-| 8 | Vision screening and amblyopia | ★★★ | 1 | C | to do |
-| 9 | Infant feeding, weaning and vitamins | ★★★★ | 1 | C | to do |
-| 10 | Vitamin D deficiency and rickets | ★★★ | 1 | C | to do |
-| 11 | Immunisation schedule (including contraindications and catch-up) | ★★★★★ | 1 | N | to do |
-| 12 | Fever in under-5s | ★★★★★ | 1 | C | to do |
-| 13 | Sepsis in children | ★★★★ | 1 | C | to do |
-| 14 | Meningitis and meningococcal disease | ★★★★★ | 1 | C | to do |
-| 15 | Encephalitis | ★★ | 1 | C | to do |
-| 16 | Anaphylaxis | ★★★★ | 1 | C | to do |
-| 17 | Paediatric basic life support | ★★★ | 1 | N | to do |
-| 18 | Head injury | ★★★ | 1 | C | to do |
-| 19 | Accidental poisoning and ingestion | ★★ | 1 | C | to do |
+| 1 | Developmental milestones and delay (including regression) | ★★★★★ | 1 | C | published 10 Dec 2026 |
+| 2 | Growth and growth charts | ★★★★★ | 1 | C | published 10 Dec 2026 |
+| 3 | Faltering growth | ★★★★ | 1 | C | published 10 Dec 2026 |
+| 4 | Puberty: normal, early and delayed | ★★★ | 1 | C | published 10 Dec 2026 |
+| 5 | Newborn and 6–8 week checks (NIPE) | ★★★★★ | 1 | C | published 10 Dec 2026 |
+| 6 | Newborn blood spot screening | ★★★ | 1 | N | published 10 Dec 2026 |
+| 7 | Hearing screening and hearing loss | ★★★ | 1 | C | published 10 Dec 2026 |
+| 8 | Vision screening and amblyopia | ★★★ | 1 | C | published 10 Dec 2026 |
+| 9 | Infant feeding, weaning and vitamins | ★★★★ | 1 | C | published 10 Dec 2026 |
+| 10 | Vitamin D deficiency and rickets | ★★★ | 1 | C | published 10 Dec 2026 |
+| 11 | Immunisation schedule (including contraindications and catch-up) | ★★★★★ | 1 | N | published 10 Dec 2026 |
+| 12 | Fever in under-5s | ★★★★★ | 1 | C | published 10 Dec 2026 |
+| 13 | Sepsis in children | ★★★★ | 1 | C | published 10 Dec 2026 |
+| 14 | Meningitis and meningococcal disease | ★★★★★ | 1 | C | published 10 Dec 2026 |
+| 15 | Encephalitis | ★★ | 1 | C | published 10 Dec 2026 |
+| 16 | Anaphylaxis | ★★★★ | 1 | C | published 10 Dec 2026 |
+| 17 | Paediatric basic life support | ★★★ | 1 | N | published 10 Dec 2026 |
+| 18 | Head injury | ★★★ | 1 | C | published 10 Dec 2026 |
+| 19 | Accidental poisoning and ingestion | ★★ | 1 | C | published 10 Dec 2026 |
 | 20 | Viral rashes and school exclusion | ★★★★★ | 2 | C | to do |
 | 21 | Scarlet fever and invasive group A strep | ★★★★★ | 2 | C | to do |
 | 22 | Kawasaki disease | ★★★ | 2 | C | to do |
@@ -65,10 +65,10 @@ Volumes: 1 Normal child, screening, acutely unwell, newborn · 2 Infections and 
 | 52 | Hirschsprung disease | ★★ | 3 | C | to do |
 | 53 | Rectal bleeding: fissure, Meckel's diverticulum and polyps | ★★★ | 3 | C | to do |
 | 54 | Inguinal and umbilical hernias (including obstructed hernias) | ★★ | 3 | C | to do |
-| 55 | Neonatal jaundice (including prolonged jaundice and biliary atresia) | ★★★★★ | 1 | C | to do |
-| 56 | Neonatal sepsis and neonatal herpes | ★★★ | 1 | C | to do |
-| 57 | Birthmarks (including haemangiomas needing referral) | ★★★ | 1 | C | to do |
-| 58 | Common newborn problems (including low blood sugar) | ★★ | 1 | C | to do |
+| 55 | Neonatal jaundice (including prolonged jaundice and biliary atresia) | ★★★★★ | 1 | C | published 10 Dec 2026 |
+| 56 | Neonatal sepsis and neonatal herpes | ★★★ | 1 | C | published 10 Dec 2026 |
+| 57 | Birthmarks (including haemangiomas needing referral) | ★★★ | 1 | C | published 10 Dec 2026 |
+| 58 | Common newborn problems (including low blood sugar) | ★★ | 1 | C | published 10 Dec 2026 |
 | 59 | Febrile seizures | ★★★★ | 4 | C | to do |
 | 60 | Epilepsy | ★★★ | 4 | C | to do |
 | 61 | Headache and migraine | ★★★ | 4 | C | to do |
