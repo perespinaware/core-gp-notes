@@ -997,31 +997,31 @@ const STEPS=[
   "Find the fever source; assess first seizures",
   "Prolonged seizure: buccal midazolam at 5 minutes",
   "Refer possible epilepsy; recognise mimics"]},
- {id:"cbronch",kw:"bronchiolitis RSV infant NG9 oxygen saturation 92 apnoea feeding nasal suction no salbutamol",cat:"children",topic:"Bronchiolitis",src:"NICE NG9",url:"https://www.nice.org.uk/guidance/ng9",lesson:"../children/",steps:[
+ {id:"cbronch",kw:"bronchiolitis RSV infant NG9 oxygen saturation 92 apnoea feeding nasal suction no salbutamol",cat:"children",topic:"Bronchiolitis",src:"NICE NG9",url:"https://www.nice.org.uk/guidance/ng9",lesson:"../children/bronchiolitis.html",steps:[
   "Recognise: coryza then cough, crackles or wheeze, under 2",
   "Check sats, RR, feeding and apnoea",
   "Admit if sats under 92%, apnoea, severe distress, poor feeding",
   "Supportive care only",
   "Safety-net; RSV vaccine in pregnancy"]},
- {id:"ccroup",kw:"croup stridor barking cough dexamethasone 0.15 mg/kg epiglottitis foreign body tracheitis",cat:"children",topic:"Croup, stridor and the noisy-breathing child",src:"NICE CKS Croup",url:"https://cks.nice.org.uk/topics/croup/",lesson:"../children/",steps:[
+ {id:"ccroup",kw:"croup stridor barking cough dexamethasone 0.15 mg/kg epiglottitis foreign body tracheitis",cat:"children",topic:"Croup, stridor and the noisy-breathing child",src:"NICE CKS Croup",url:"https://cks.nice.org.uk/topics/croup/",lesson:"../children/croup.html",steps:[
   "Recognise croup: barking cough, coryza, 6 months–3 years",
   "Exclude epiglottitis, foreign body, tracheitis",
   "Grade severity",
   "Dexamethasone 0.15 mg/kg for all",
   "Admit moderate–severe; safety-net"]},
- {id:"casthma",kw:"asthma wheeze children NG245 FeNO 35 low-dose ICS MART viral wheeze prednisolone acute asthma",cat:"children",topic:"Asthma and wheeze in children",src:"BTS/NICE/SIGN NG245",url:"https://www.nice.org.uk/guidance/ng245",lesson:"../children/",steps:[
+ {id:"casthma",kw:"asthma wheeze children NG245 FeNO 35 low-dose ICS MART viral wheeze prednisolone acute asthma",cat:"children",topic:"Asthma and wheeze in children",src:"BTS/NICE/SIGN NG245",url:"https://www.nice.org.uk/guidance/ng245",lesson:"../children/asthma-children.html",steps:[
   "Viral wheeze or asthma?",
   "Under 5: clinical diagnosis; 5–16: FeNO then reversibility",
   "Under 5: 8–12 week low-dose ICS trial",
   "5–11: low-dose ICS, then MART; 12+: AIR",
   "Grade attacks; prednisolone; review within 2 days"]},
- {id:"cent",kw:"otitis media glue ear tonsillitis FeverPAIN sinusitis quinsy mastoiditis tonsillectomy children antibiotics",cat:"children",topic:"Ear, nose and throat infections in children",src:"NICE NG91 · NG84",url:"https://www.nice.org.uk/guidance/ng91",lesson:"../children/",steps:[
+ {id:"cent",kw:"otitis media glue ear tonsillitis FeverPAIN sinusitis quinsy mastoiditis tonsillectomy children antibiotics",cat:"children",topic:"Ear, nose and throat infections in children",src:"NICE NG91 · NG84",url:"https://www.nice.org.uk/guidance/ng91",lesson:"../children/acute-otitis-media.html",steps:[
   "Recognise AOM, OME, tonsillitis, sinusitis",
   "Spot complications: mastoiditis, quinsy",
   "AOM: no or delayed antibiotic for most",
   "Sore throat: FeverPAIN guides antibiotics",
   "Refer glue ear and recurrent tonsillitis by criteria"]},
- {id:"cuti",kw:"urinary tract infection child NG224 under 3 months dipstick culture imaging ultrasound DMSA",cat:"children",topic:"Urinary tract infection in children",src:"NICE NG224",url:"https://www.nice.org.uk/guidance/ng224",lesson:"../children/",steps:[
+ {id:"cuti",kw:"urinary tract infection child NG224 under 3 months dipstick culture imaging ultrasound DMSA",cat:"children",topic:"Urinary tract infection in children",src:"NICE NG224",url:"https://www.nice.org.uk/guidance/ng224",lesson:"../children/uti-children.html",steps:[
   "Suspect UTI in fever without a source",
   "Collect clean urine",
   "Under 3 months: refer",
@@ -1081,7 +1081,7 @@ const STEPS=[
   "Check urine, glucose and testes",
   "Coeliac serology on gluten if recurrent pain",
   "Functional pain: explain, keep at school"]},
- {id:"crashes",kw:"rashes exanthems measles chickenpox scarlet fever roseola slapped cheek Kawasaki HSP ITP exclusion notifiable",cat:"children",topic:"Rashes and exanthems, Kawasaki, HSP and ITP",src:"UKHSA exclusion guidance",url:"https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities",lesson:"../children/",steps:[
+ {id:"crashes",kw:"rashes exanthems measles chickenpox scarlet fever roseola slapped cheek Kawasaki HSP ITP exclusion notifiable",cat:"children",topic:"Rashes and exanthems, Kawasaki, HSP and ITP",src:"UKHSA exclusion guidance",url:"https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities",lesson:"../children/viral-rashes-exclusion.html",steps:[
   "Recognise the exanthem",
   "Non-blanching rash: unwell or well?",
   "Fever 5 days: think Kawasaki",

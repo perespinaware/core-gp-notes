@@ -214,6 +214,166 @@
    "Sticky eyes and blocked tear ducts, ophthalmia neonatorum, tongue-tie, cradle cap, nappy rash and thrush, umbilical problems, newborn skin, flat head, breast swelling and vaginal bleeding, neonatal hypoglycaemia",
    "newborn-problems.html",
    2
+  ],
+  "viral-rashes-exclusion.html": [
+   20,
+   2,
+   "Viral rashes and school exclusion",
+   "Chickenpox, measles, rubella, parvovirus (slapped cheek), roseola, hand, foot and mouth, molluscum; telling rashes apart; who is at risk; pregnant and immunocompromised contacts; UKHSA exclusion periods; notification",
+   "viral-rashes-exclusion.html",
+   5
+  ],
+  "scarlet-fever-igas.html": [
+   21,
+   2,
+   "Scarlet fever and invasive group A strep",
+   "Group A strep and the illnesses it causes, recognising scarlet fever, invasive disease red flags (including after chickenpox), phenoxymethylpenicillin for 10 days, exclusion, notification, contacts, late complications",
+   "scarlet-fever-igas.html",
+   5
+  ],
+  "kawasaki-disease.html": [
+   22,
+   2,
+   "Kawasaki disease",
+   "A vasculitis of young children: 5 days of fever plus the clinical criteria, incomplete Kawasaki in babies, why coronary aneurysms matter, same-day referral, IVIG and aspirin, PIMS-TS, follow-up",
+   "kawasaki-disease.html",
+   3
+  ],
+  "whooping-cough.html": [
+   23,
+   2,
+   "Whooping cough (pertussis)",
+   "The three stages, why babies are at risk (apnoea, not whoop), testing by time since cough began, macrolides within the 21-day window, exclusion, notification, protecting babies with vaccination in pregnancy, contacts",
+   "whooping-cough.html",
+   4
+  ],
+  "tb-bcg.html": [
+   24,
+   2,
+   "TB and BCG in children",
+   "How TB differs in children, latent and active TB, who gets the neonatal BCG and when (after the SCID result), contraindications, BCG reactions, child contacts of TB, treatment and notification",
+   "tb-bcg.html",
+   2
+  ],
+  "uti-children.html": [
+   25,
+   2,
+   "Urinary tract infection in children",
+   "Recognising UTI by age, collecting urine, when to dipstick and when to culture, upper versus lower UTI, antibiotics and durations, atypical and recurrent UTI, imaging rules by age, prophylaxis, follow-up",
+   "uti-children.html",
+   5
+  ],
+  "acute-otitis-media.html": [
+   26,
+   2,
+   "Acute otitis media (including mastoiditis)",
+   "Recognising AOM, natural history, who needs antibiotics now, back-up prescriptions, amoxicillin 5–7 days, anaesthetic ear drops, perforation, recurrent AOM, mastoiditis and other complications",
+   "acute-otitis-media.html",
+   4
+  ],
+  "glue-ear.html": [
+   27,
+   2,
+   "Glue ear (otitis media with effusion)",
+   "What glue ear is, how it shows itself (hearing, speech, behaviour), otoscopy and tympanometry, 3 months of active observation, what doesn't work, grommets and hearing aids, Down syndrome and cleft palate",
+   "glue-ear.html",
+   3
+  ],
+  "sore-throat-tonsillitis.html": [
+   28,
+   2,
+   "Sore throat and tonsillitis",
+   "Viral and bacterial sore throat, FeverPAIN and Centor, who needs antibiotics, phenoxymethylpenicillin 5–10 days, glandular fever (amoxicillin rash, spleen), quinsy and airway red flags, tonsillectomy criteria",
+   "sore-throat-tonsillitis.html",
+   4
+  ],
+  "conjunctivitis-orbital-cellulitis.html": [
+   29,
+   2,
+   "Conjunctivitis and periorbital/orbital cellulitis",
+   "Infective and allergic conjunctivitis, when drops help, no school exclusion, red eye red flags; preseptal (periorbital) versus orbital cellulitis and why the difference is an emergency",
+   "conjunctivitis-orbital-cellulitis.html",
+   3
+  ],
+  "lymph-nodes-children.html": [
+   30,
+   2,
+   "Swollen lymph nodes in children",
+   "Reactive nodes, acute lymphadenitis and abscess, atypical mycobacteria, cat scratch, EBV, Kawasaki, TB; red flags for lymphoma and leukaemia; NICE NG12 referral rules; what to do and when",
+   "lymph-nodes-children.html",
+   3
+  ],
+  "bronchiolitis.html": [
+   31,
+   2,
+   "Bronchiolitis",
+   "RSV and other viruses in babies, the typical course (worst on days 3–5), risk factors for severe illness, NICE referral thresholds (999 vs consider admission), what doesn't work, hospital oxygen and feeding, prevention with the maternal RSV vaccine and nirsevimab",
+   "bronchiolitis.html",
+   5
+  ],
+  "croup.html": [
+   32,
+   2,
+   "Croup",
+   "Viral laryngotracheobronchitis: barking cough and stridor, grading severity, single-dose dexamethasone for every child, when to admit, what not to do, look-alikes (epiglottitis, foreign body, bacterial tracheitis), recurrent croup",
+   "croup.html",
+   4
+  ],
+  "asthma-children.html": [
+   33,
+   2,
+   "Asthma in children",
+   "Diagnosis by age (FeNO, bronchodilator reversibility, peak flow variability; clinical judgement under 5), the 2024 BTS/NICE/SIGN treatment pathways (ICS from the start, MART, AIR from 12), control and SABA over-use, acute asthma severity and treatment, follow-up, action plans and inhaler technique",
+   "asthma-children.html",
+   5
+  ],
+  "viral-induced-wheeze.html": [
+   34,
+   2,
+   "Viral-induced wheeze",
+   "Preschool wheeze with colds, episodic versus multiple-trigger wheeze, assessing an attack, salbutamol via spacer, when steroids and preventers help, smoke exposure, what happens as children grow",
+   "viral-induced-wheeze.html",
+   3
+  ],
+  "pneumonia-children.html": [
+   35,
+   2,
+   "Pneumonia in children",
+   "Community-acquired pneumonia in children: recognising it, assessing severity, when to admit, amoxicillin for 5 days, alternatives, atypical pneumonia, complications (empyema), follow-up and recurrent pneumonia",
+   "pneumonia-children.html",
+   3
+  ],
+  "persistent-cough-pbb.html": [
+   36,
+   2,
+   "Persistent cough and protracted bacterial bronchitis",
+   "Acute, prolonged and chronic cough in children, wet versus dry, red flags, protracted bacterial bronchitis and its antibiotic course, other causes (post-viral, asthma, pertussis, foreign body, habit cough, CF, TB), when to X-ray and refer",
+   "persistent-cough-pbb.html",
+   2
+  ],
+  "stridor-foreign-bodies.html": [
+   37,
+   2,
+   "Stridor: epiglottitis and foreign bodies (including nose and ear)",
+   "Causes of stridor by age and speed of onset, epiglottitis, bacterial tracheitis, laryngomalacia, inhaled foreign bodies, foreign bodies in the nose and ear, button batteries and magnets",
+   "stridor-foreign-bodies.html",
+   3
+  ],
+  "sleep-apnoea-children.html": [
+   38,
+   2,
+   "Obstructive sleep apnoea in children",
+   "Snoring versus sleep apnoea, large tonsils and adenoids, daytime effects (behaviour, attention, growth), high-risk groups (Down syndrome, obesity, craniofacial, neuromuscular), oximetry and sleep studies, adenotonsillectomy, when to refer urgently",
+   "sleep-apnoea-children.html",
+   2
+  ],
+  "cystic-fibrosis.html": [
+   39,
+   2,
+   "Cystic fibrosis",
+   "Genetics and carriers, newborn screening and the sweat test, how CF affects lungs, gut, pancreas, liver and fertility, presentations that screening can miss, the specialist team, CFTR modulators, the GP's role (prescribing, infection control, vaccines, red flags)",
+   "cystic-fibrosis.html",
+   2
   ]
  }
 }

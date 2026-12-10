@@ -30,26 +30,26 @@ Volumes: 1 Normal child, screening, acutely unwell, newborn · 2 Infections and 
 | 17 | Paediatric basic life support | ★★★ | 1 | N | published 10 Dec 2026 |
 | 18 | Head injury | ★★★ | 1 | C | published 10 Dec 2026 |
 | 19 | Accidental poisoning and ingestion | ★★ | 1 | C | published 10 Dec 2026 |
-| 20 | Viral rashes and school exclusion | ★★★★★ | 2 | C | to do |
-| 21 | Scarlet fever and invasive group A strep | ★★★★★ | 2 | C | to do |
-| 22 | Kawasaki disease | ★★★ | 2 | C | to do |
-| 23 | Whooping cough | ★★★★ | 2 | C | to do |
-| 24 | TB and BCG | ★★ | 2 | C | to do |
-| 25 | UTI in children | ★★★★★ | 2 | C | to do |
-| 26 | Acute otitis media (including mastoiditis) | ★★★★ | 2 | C | to do |
-| 27 | Glue ear | ★★★ | 2 | C | to do |
-| 28 | Sore throat and tonsillitis | ★★★★ | 2 | C | to do |
-| 29 | Conjunctivitis and periorbital/orbital cellulitis | ★★★ | 2 | C | to do |
-| 30 | Swollen lymph nodes | ★★★ | 2 | C | to do |
-| 31 | Bronchiolitis | ★★★★★ | 2 | C | to do |
-| 32 | Croup | ★★★★ | 2 | C | to do |
-| 33 | Asthma in children | ★★★★★ | 2 | C | to do |
-| 34 | Viral-induced wheeze | ★★★ | 2 | C | to do |
-| 35 | Pneumonia | ★★★ | 2 | C | to do |
-| 36 | Persistent cough and protracted bacterial bronchitis | ★★ | 2 | C | to do |
-| 37 | Stridor: epiglottitis and foreign bodies (including nose and ear) | ★★★ | 2 | C | to do |
-| 38 | Sleep apnoea | ★★ | 2 | C | to do |
-| 39 | Cystic fibrosis | ★★ | 2 | C | to do |
+| 20 | Viral rashes and school exclusion | ★★★★★ | 2 | C | published 10 Dec 2026 |
+| 21 | Scarlet fever and invasive group A strep | ★★★★★ | 2 | C | published 10 Dec 2026 |
+| 22 | Kawasaki disease | ★★★ | 2 | C | published 10 Dec 2026 |
+| 23 | Whooping cough | ★★★★ | 2 | C | published 10 Dec 2026 |
+| 24 | TB and BCG | ★★ | 2 | C | published 10 Dec 2026 |
+| 25 | UTI in children | ★★★★★ | 2 | C | published 10 Dec 2026 |
+| 26 | Acute otitis media (including mastoiditis) | ★★★★ | 2 | C | published 10 Dec 2026 |
+| 27 | Glue ear | ★★★ | 2 | C | published 10 Dec 2026 |
+| 28 | Sore throat and tonsillitis | ★★★★ | 2 | C | published 10 Dec 2026 |
+| 29 | Conjunctivitis and periorbital/orbital cellulitis | ★★★ | 2 | C | published 10 Dec 2026 |
+| 30 | Swollen lymph nodes | ★★★ | 2 | C | published 10 Dec 2026 |
+| 31 | Bronchiolitis | ★★★★★ | 2 | C | published 10 Dec 2026 |
+| 32 | Croup | ★★★★ | 2 | C | published 10 Dec 2026 |
+| 33 | Asthma in children | ★★★★★ | 2 | C | published 10 Dec 2026 |
+| 34 | Viral-induced wheeze | ★★★ | 2 | C | published 10 Dec 2026 |
+| 35 | Pneumonia | ★★★ | 2 | C | published 10 Dec 2026 |
+| 36 | Persistent cough and protracted bacterial bronchitis | ★★ | 2 | C | published 10 Dec 2026 |
+| 37 | Stridor: epiglottitis and foreign bodies (including nose and ear) | ★★★ | 2 | C | published 10 Dec 2026 |
+| 38 | Sleep apnoea | ★★ | 2 | C | published 10 Dec 2026 |
+| 39 | Cystic fibrosis | ★★ | 2 | C | published 10 Dec 2026 |
 | 40 | Gastroenteritis and dehydration | ★★★★★ | 3 | C | to do |
 | 41 | Constipation (including soiling) | ★★★★★ | 3 | C | to do |
 | 42 | Reflux in infants (including Sandifer syndrome) | ★★★ | 3 | C | to do |
