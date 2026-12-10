@@ -46,3 +46,16 @@ lp is the learning point (the one thing to remember). The PDF answer page shows 
 **Personal notes** (site only, not in PDFs): always-open box under every explanation, saves itself a second after typing stops and on leaving the box, stays editable, Delete asks first, synced privately (cgn-v1.rules).
 
 **Review order.** Every guide is reviewed in turn, starting with Children and Young People (plan: children-plan.md).
+
+## Applied AKT question standard (agreed with Peres, 10 December 2026)
+
+Peres found the first Volume 1 questions were direct recall and could give a false sense of good performance. Every new question now meets this standard; the build fails a stem with no patient or practice situation (kit.py APPLIED lint).
+
+- **A real case vignette**: age, setting (surgery, home visit, phone call, ward), history and examination or results. Recall is tested only inside a case.
+- **Don't give the diagnosis away** in the stem where the task is diagnosis or next step.
+- **At least two reasoning steps** (for example: recognise the pattern, then apply the threshold or rule).
+- **Every distractor is correct in a nearby scenario** (another age band, another risk level, another setting), and the `wrong` explanation says so.
+- **Task mix per topic** (about): 40% next step / management, 20% diagnosis, 15% investigation or interpretation, 15% prescribing (dose, drug, safety advice), 10% referral, law or ethics.
+- **Data interpretation** where the topic allows: observations against age bands, blood results, CSF, growth charts, schedules.
+- **High yield**: target the rules, thresholds and traps the AKT repeats (current UK guidance: NICE, Green Book, BNFC, RCUK).
+- Use `fixed=True` only when the option order carries meaning (ordered numbers, schedules).

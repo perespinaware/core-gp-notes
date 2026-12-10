@@ -149,6 +149,8 @@ class step:
         self.t = t or DSTEP[n][0]; self.sub = sub or DSTEP[n][1]
         self.badge = badge or BADGE.get(n) or f"STEP {n}"
 
+APPLIED = re.compile(r"\b(\d+[- ](year|month|week|day)s?[- ]old|aged \d|\d+ (years|months|weeks|days) old|newborn|baby|boy|girl|man|woman|mother|father|parent|teenager|toddler|student|nurse|practice|surgery|GP|registrar|health visitor|midwife|clinic|patient)\b", re.I)
+
 class Q:
     """A single-best-answer question. New format (agreed 8 Dec 2026): every question carries
     lp = the learning point (the one thing to remember, plain English), why = why the answer is right,
@@ -161,6 +163,8 @@ class Q:
         self.lp, self.trap, self.go, self.fixed = lp, trap, go, fixed
         self.wrong = ["" if k == self.ans else (wrong or {}).get("ABCDE"[k], "") for k in range(5)]
         if lp: assert all(self.wrong[k] for k in range(5) if k != self.ans), ("every wrong option needs a reason", stem)
+        # applied-question check (agreed 10 Dec 2026): new-format questions must be built on a patient or a real practice situation
+        if lp: assert APPLIED.search(stem), ("recall question: the stem needs a patient or practice situation", stem[:80])
 
 DEFAULT_BANDS = [
     (9, 10, "Exam-ready", "You can apply this topic under exam conditions. Move on, and re-test once in 2 weeks to lock it in.", 14),
