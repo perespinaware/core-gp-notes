@@ -1,15 +1,34 @@
 {
  "superseded": [
+  "abdominal-pain-vomiting.html",
+  "asthma-wheeze.html",
+  "bronchiolitis.html",
+  "cancer-headache.html",
+  "child-safeguarding-abuse.html",
   "childhood-immunisation",
   "childhood-immunisation.html",
+  "constipation.html",
+  "croup-stridor.html",
+  "development-autism-adhd.html",
+  "ent-infections.html",
+  "febrile-seizures-epilepsy.html",
   "feverish-child",
   "feverish-child.html",
+  "food-allergy-anaphylaxis.html",
+  "gastroenteritis.html",
+  "genital-enuresis.html",
   "growth-puberty",
   "growth-puberty.html",
+  "limping-child.html",
   "meningitis-encephalitis",
   "meningitis-encephalitis.html",
+  "mental-health.html",
   "newborn-check",
-  "newborn-check.html"
+  "newborn-check.html",
+  "rashes-kawasaki.html",
+  "type1-diabetes.html",
+  "uti-children.html",
+  "young-people.html"
  ],
  "lessons": {
   "milestones.html": [

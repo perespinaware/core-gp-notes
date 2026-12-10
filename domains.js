@@ -12,7 +12,7 @@ const OVR={
  "population/public-health-prevention.html":"ebp","population/climate-planetary-health.html":"org",
  "consulting/communicating-risk.html":"ebp","consulting/third-parties-interpreters.html":"org","consulting/professional-dilemmas.html":"org",
  "prescribing/safe-prescribing-controlled-drugs.html":"org",
- "cardiology/fitness-to-drive.html":"org","children/young-people.html":"org",
+ "cardiology/fitness-to-drive.html":"org",
  "older/capacity-lpa-dols.html":"org","endoflife/end-of-life-ethics.html":"org","endoflife/death-certification.html":"org","older/adult-safeguarding.html":"org"};
 const NAME={clin:"Clinical",ebp:"Stats",org:"Admin"},LONG={clin:"Clinical knowledge (80%)",ebp:"Statistics and evidence (10%)",org:"Admin and management (10%)"};
 function dom(cat,file){file=String(file||"").split("/").pop().split("#")[0];return OVR[cat+"/"+file]||DEF[cat]||"clin"}

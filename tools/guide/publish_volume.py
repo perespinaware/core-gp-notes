@@ -34,7 +34,7 @@ volfiles = set(vols["lessons"])
 new_list = [v[2:] for v in sorted(vols["lessons"].values(), key=lambda v: v[0])]
 keep_old = [l for l in old if l[2] not in volfiles and l[2] not in vols["superseded"]]
 entries = new_list + keep_old
-head = re.sub(r'src:"[^"]*"', 'src:"Core Children and Young People for the GP AKT (rebuilt in volumes; older topics from the previous guide until their volume is published)"', head)
+head = re.sub(r'src:"[^"]*"', 'src:"Core Children and Young People for the GP AKT (rebuilt in volumes)"', head)
 block = f' {{id:"{cat}",{head}lessons:[\n  ' + ",".join(json.dumps(l, ensure_ascii=False) for l in entries) + "]},\n"
 js = js[:m.start()] + block + js[m.end():]
 

@@ -979,49 +979,49 @@ const STEPS=[
   "Review heat-sensitive medicines",
   "Advise on air quality, damp and mould",
   "Promote co-benefits"]},
- {id:"cfever",kw:"fever child under 5 traffic light NG143 red amber green sepsis antipyretic safety net",cat:"children",topic:"Fever in under 5s and sepsis",src:"NICE NG143",url:"https://www.nice.org.uk/guidance/ng143",lesson:"../children/feverish-child.html",steps:[
+ {id:"cfever",kw:"fever child under 5 traffic light NG143 red amber green sepsis antipyretic safety net",cat:"children",topic:"Fever in under 5s and sepsis",src:"NICE NG143",url:"https://www.nice.org.uk/guidance/ng143",lesson:"../children/fever-under-5.html",steps:[
   "Measure temperature, HR, RR, CRT and sats",
   "Apply the traffic lights and age thresholds",
   "Look for a source; test urine if none",
   "Red features or sepsis: same-day; amber: safety-net or review",
   "Antipyretics for distress only; clear safety-net"]},
- {id:"cmening",kw:"meningitis meningococcal septicaemia encephalitis benzylpenicillin non-blanching rash prophylaxis ciprofloxacin notifiable NG240",cat:"children",topic:"Meningitis, meningococcal disease and encephalitis",src:"NICE NG240",url:"https://www.nice.org.uk/guidance/ng240",lesson:"../children/meningitis-encephalitis.html",steps:[
+ {id:"cmening",kw:"meningitis meningococcal septicaemia encephalitis benzylpenicillin non-blanching rash prophylaxis ciprofloxacin notifiable NG240",cat:"children",topic:"Meningitis, meningococcal disease and encephalitis",src:"NICE NG240",url:"https://www.nice.org.uk/guidance/ng240",lesson:"../children/meningitis-meningococcal.html",steps:[
   "Recognise early signs (leg pain, cold peripheries)",
   "Look for non-blanching rash, neck stiffness, bulging fontanelle",
   "Give benzylpenicillin and call 999",
   "Think encephalitis with fever and confusion or seizures",
   "Notify; UKHSA arranges contact prophylaxis"]},
- {id:"cseiz",kw:"febrile seizure simple complex epilepsy absence reflex anoxic breath-holding buccal midazolam funny turns children",cat:"children",topic:"Febrile seizures, epilepsy and funny turns in children",src:"NICE NG217",url:"https://www.nice.org.uk/guidance/ng217",lesson:"../children/febrile-seizures-epilepsy.html",steps:[
+ {id:"cseiz",kw:"febrile seizure simple complex epilepsy absence reflex anoxic breath-holding buccal midazolam funny turns children",cat:"children",topic:"Febrile seizures, epilepsy and funny turns in children",src:"NICE NG217",url:"https://www.nice.org.uk/guidance/ng217",lesson:"../children/",steps:[
   "Get a clear description (video helps)",
   "Simple or complex febrile seizure?",
   "Find the fever source; assess first seizures",
   "Prolonged seizure: buccal midazolam at 5 minutes",
   "Refer possible epilepsy; recognise mimics"]},
- {id:"cbronch",kw:"bronchiolitis RSV infant NG9 oxygen saturation 92 apnoea feeding nasal suction no salbutamol",cat:"children",topic:"Bronchiolitis",src:"NICE NG9",url:"https://www.nice.org.uk/guidance/ng9",lesson:"../children/bronchiolitis.html",steps:[
+ {id:"cbronch",kw:"bronchiolitis RSV infant NG9 oxygen saturation 92 apnoea feeding nasal suction no salbutamol",cat:"children",topic:"Bronchiolitis",src:"NICE NG9",url:"https://www.nice.org.uk/guidance/ng9",lesson:"../children/",steps:[
   "Recognise: coryza then cough, crackles or wheeze, under 2",
   "Check sats, RR, feeding and apnoea",
   "Admit if sats under 92%, apnoea, severe distress, poor feeding",
   "Supportive care only",
   "Safety-net; RSV vaccine in pregnancy"]},
- {id:"ccroup",kw:"croup stridor barking cough dexamethasone 0.15 mg/kg epiglottitis foreign body tracheitis",cat:"children",topic:"Croup, stridor and the noisy-breathing child",src:"NICE CKS Croup",url:"https://cks.nice.org.uk/topics/croup/",lesson:"../children/croup-stridor.html",steps:[
+ {id:"ccroup",kw:"croup stridor barking cough dexamethasone 0.15 mg/kg epiglottitis foreign body tracheitis",cat:"children",topic:"Croup, stridor and the noisy-breathing child",src:"NICE CKS Croup",url:"https://cks.nice.org.uk/topics/croup/",lesson:"../children/",steps:[
   "Recognise croup: barking cough, coryza, 6 months–3 years",
   "Exclude epiglottitis, foreign body, tracheitis",
   "Grade severity",
   "Dexamethasone 0.15 mg/kg for all",
   "Admit moderate–severe; safety-net"]},
- {id:"casthma",kw:"asthma wheeze children NG245 FeNO 35 low-dose ICS MART viral wheeze prednisolone acute asthma",cat:"children",topic:"Asthma and wheeze in children",src:"BTS/NICE/SIGN NG245",url:"https://www.nice.org.uk/guidance/ng245",lesson:"../children/asthma-wheeze.html",steps:[
+ {id:"casthma",kw:"asthma wheeze children NG245 FeNO 35 low-dose ICS MART viral wheeze prednisolone acute asthma",cat:"children",topic:"Asthma and wheeze in children",src:"BTS/NICE/SIGN NG245",url:"https://www.nice.org.uk/guidance/ng245",lesson:"../children/",steps:[
   "Viral wheeze or asthma?",
   "Under 5: clinical diagnosis; 5–16: FeNO then reversibility",
   "Under 5: 8–12 week low-dose ICS trial",
   "5–11: low-dose ICS, then MART; 12+: AIR",
   "Grade attacks; prednisolone; review within 2 days"]},
- {id:"cent",kw:"otitis media glue ear tonsillitis FeverPAIN sinusitis quinsy mastoiditis tonsillectomy children antibiotics",cat:"children",topic:"Ear, nose and throat infections in children",src:"NICE NG91 · NG84",url:"https://www.nice.org.uk/guidance/ng91",lesson:"../children/ent-infections.html",steps:[
+ {id:"cent",kw:"otitis media glue ear tonsillitis FeverPAIN sinusitis quinsy mastoiditis tonsillectomy children antibiotics",cat:"children",topic:"Ear, nose and throat infections in children",src:"NICE NG91 · NG84",url:"https://www.nice.org.uk/guidance/ng91",lesson:"../children/",steps:[
   "Recognise AOM, OME, tonsillitis, sinusitis",
   "Spot complications: mastoiditis, quinsy",
   "AOM: no or delayed antibiotic for most",
   "Sore throat: FeverPAIN guides antibiotics",
   "Refer glue ear and recurrent tonsillitis by criteria"]},
- {id:"cuti",kw:"urinary tract infection child NG224 under 3 months dipstick culture imaging ultrasound DMSA",cat:"children",topic:"Urinary tract infection in children",src:"NICE NG224",url:"https://www.nice.org.uk/guidance/ng224",lesson:"../children/uti-children.html",steps:[
+ {id:"cuti",kw:"urinary tract infection child NG224 under 3 months dipstick culture imaging ultrasound DMSA",cat:"children",topic:"Urinary tract infection in children",src:"NICE NG224",url:"https://www.nice.org.uk/guidance/ng224",lesson:"../children/",steps:[
   "Suspect UTI in fever without a source",
   "Collect clean urine",
   "Under 3 months: refer",
@@ -1033,7 +1033,7 @@ const STEPS=[
   "Measure bilirubin in all jaundiced babies",
   "Prolonged (14 days term): screen",
   "Pale stools: urgent liver referral"]},
- {id:"cnewborn",kw:"newborn examination 6-8 week check NIPE red reflex DDH hips Barlow Ortolani heart murmur femoral pulses undescended testes",cat:"children",topic:"The newborn and the 6–8 week check",src:"NHS NIPE",url:"https://www.gov.uk/government/publications/newborn-and-infant-physical-examination-programme-standards",lesson:"../children/newborn-check.html",steps:[
+ {id:"cnewborn",kw:"newborn examination 6-8 week check NIPE red reflex DDH hips Barlow Ortolani heart murmur femoral pulses undescended testes",cat:"children",topic:"The newborn and the 6–8 week check",src:"NHS NIPE",url:"https://www.gov.uk/government/publications/newborn-and-infant-physical-examination-programme-standards",lesson:"../children/newborn-checks.html",steps:[
   "Screen eyes, heart, hips, testes",
   "Absent red reflex: urgent ophthalmology",
   "Weak femorals or cyanosis: same day",
@@ -1045,79 +1045,79 @@ const STEPS=[
   "Reflux: feed review, then thickener or alginate",
   "PPI only for GORD with distress or faltering growth",
   "Suspect CMPA: eHF trial, then reintroduce"]},
- {id:"cgrowth",kw:"growth faltering growth centiles short stature mid-parental height obesity puberty precocious delayed",cat:"children",topic:"Growth: faltering growth, short stature, obesity and puberty",src:"NICE NG75",url:"https://www.nice.org.uk/guidance/ng75",lesson:"../children/growth-puberty.html",steps:[
+ {id:"cgrowth",kw:"growth faltering growth centiles short stature mid-parental height obesity puberty precocious delayed",cat:"children",topic:"Growth: faltering growth, short stature, obesity and puberty",src:"NICE NG75",url:"https://www.nice.org.uk/guidance/ng75",lesson:"../children/growth-charts.html",steps:[
   "Plot weight and height accurately",
   "Faltering: fall across centile spaces",
   "Short stature: velocity and mid-parental height",
   "Obesity: family-based lifestyle support",
   "Early or late puberty: refer"]},
- {id:"cdev",kw:"development milestones delay regression autism ADHD hearing cerebral palsy Duchenne methylphenidate NG87",cat:"children",topic:"Development, autism and ADHD",src:"NICE NG87 · CG128",url:"https://www.nice.org.uk/guidance/ng87",lesson:"../children/development-autism-adhd.html",steps:[
+ {id:"cdev",kw:"development milestones delay regression autism ADHD hearing cerebral palsy Duchenne methylphenidate NG87",cat:"children",topic:"Development, autism and ADHD",src:"NICE NG87 · CG128",url:"https://www.nice.org.uk/guidance/ng87",lesson:"../children/",steps:[
   "Know milestones and red-flag ages",
   "Regression: urgent paediatrics",
   "Speech delay: hearing test first",
   "Refer autism and ADHD; support now",
   "ADHD drugs: specialist starts; GP monitors"]},
- {id:"climp",kw:"limping child septic arthritis transient synovitis Perthes SUFE Kocher JIA uveitis non-accidental injury",cat:"children",topic:"The limping child",src:"NICE CKS Acute childhood limp",url:"https://cks.nice.org.uk/topics/acute-childhood-limp/",lesson:"../children/limping-child.html",steps:[
+ {id:"climp",kw:"limping child septic arthritis transient synovitis Perthes SUFE Kocher JIA uveitis non-accidental injury",cat:"children",topic:"The limping child",src:"NICE CKS Acute childhood limp",url:"https://cks.nice.org.uk/topics/acute-childhood-limp/",lesson:"../children/",steps:[
   "Ask age, fever, trauma, night pain",
   "Examine all joints, hip and spine",
   "Same day: under 3, fever, 9+ with painful hip, NAI",
   "Transient synovitis: ibuprofen, review in 48 h",
   "Refer Perthes, JIA (with eye screening)"]},
- {id:"cgastro",kw:"gastroenteritis dehydration shock oral rehydration 50 ml/kg CG84 HUS STEC stool sample exclusion 48 hours",cat:"children",topic:"Gastroenteritis and dehydration",src:"NICE CG84",url:"https://www.nice.org.uk/guidance/cg84",lesson:"../children/gastroenteritis.html",steps:[
+ {id:"cgastro",kw:"gastroenteritis dehydration shock oral rehydration 50 ml/kg CG84 HUS STEC stool sample exclusion 48 hours",cat:"children",topic:"Gastroenteritis and dehydration",src:"NICE CG84",url:"https://www.nice.org.uk/guidance/cg84",lesson:"../children/",steps:[
   "Assess dehydration vs shock",
   "Look for red flags of another diagnosis",
   "Continue feeds; ORS 50 ml/kg over 4 h if dehydrated",
   "Shock or failure: IV fluids in hospital",
   "No antidiarrhoeals; exclusion 48 h"]},
- {id:"cconst",kw:"constipation children CG99 macrogol disimpaction maintenance Hirschsprung soiling red flags",cat:"children",topic:"Constipation and soiling",src:"NICE CG99",url:"https://www.nice.org.uk/guidance/cg99",lesson:"../children/constipation.html",steps:[
+ {id:"cconst",kw:"constipation children CG99 macrogol disimpaction maintenance Hirschsprung soiling red flags",cat:"children",topic:"Constipation and soiling",src:"NICE CG99",url:"https://www.nice.org.uk/guidance/cg99",lesson:"../children/",steps:[
   "History and examination; look for red flags",
   "Assess for impaction",
   "Disimpact with escalating macrogol",
   "Maintain for months, then wean slowly",
   "Behaviour support; refer if not better in 3 months"]},
- {id:"cabdo",kw:"abdominal pain vomiting intussusception pyloric stenosis volvulus bilious appendicitis coeliac torsion DKA functional",cat:"children",topic:"Abdominal pain and vomiting",src:"NICE CKS · NG20",url:"https://www.nice.org.uk/guidance/ng20",lesson:"../children/abdominal-pain-vomiting.html",steps:[
+ {id:"cabdo",kw:"abdominal pain vomiting intussusception pyloric stenosis volvulus bilious appendicitis coeliac torsion DKA functional",cat:"children",topic:"Abdominal pain and vomiting",src:"NICE CKS · NG20",url:"https://www.nice.org.uk/guidance/ng20",lesson:"../children/",steps:[
   "Think surgical causes by age",
   "Bilious vomit: same-day surgery",
   "Check urine, glucose and testes",
   "Coeliac serology on gluten if recurrent pain",
   "Functional pain: explain, keep at school"]},
- {id:"crashes",kw:"rashes exanthems measles chickenpox scarlet fever roseola slapped cheek Kawasaki HSP ITP exclusion notifiable",cat:"children",topic:"Rashes and exanthems, Kawasaki, HSP and ITP",src:"UKHSA exclusion guidance",url:"https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities",lesson:"../children/rashes-kawasaki.html",steps:[
+ {id:"crashes",kw:"rashes exanthems measles chickenpox scarlet fever roseola slapped cheek Kawasaki HSP ITP exclusion notifiable",cat:"children",topic:"Rashes and exanthems, Kawasaki, HSP and ITP",src:"UKHSA exclusion guidance",url:"https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities",lesson:"../children/",steps:[
   "Recognise the exanthem",
   "Non-blanching rash: unwell or well?",
   "Fever 5 days: think Kawasaki",
   "Treat and notify",
   "Advise exclusion and contacts"]},
- {id:"callergy",kw:"food allergy anaphylaxis adrenaline auto-injector 150 300 500 IgE non-IgE cow milk CG116 peanut",cat:"children",topic:"Food allergy and anaphylaxis in children",src:"NICE CG116 · CG134",url:"https://www.nice.org.uk/guidance/cg116",lesson:"../children/food-allergy-anaphylaxis.html",steps:[
+ {id:"callergy",kw:"food allergy anaphylaxis adrenaline auto-injector 150 300 500 IgE non-IgE cow milk CG116 peanut",cat:"children",topic:"Food allergy and anaphylaxis in children",src:"NICE CG116 · CG134",url:"https://www.nice.org.uk/guidance/cg116",lesson:"../children/anaphylaxis-children.html",steps:[
   "Take an allergy-focused history",
   "IgE or non-IgE?",
   "Anaphylaxis: IM adrenaline, 999",
   "Two auto-injectors and an action plan",
   "Refer after anaphylaxis or if complex"]},
- {id:"ct1dm",kw:"type 1 diabetes children DKA 4 Ts same day referral NG18 HbA1c 48 CGM hybrid closed loop glucagon sick day",cat:"children",topic:"Type 1 diabetes and DKA in children",src:"NICE NG18",url:"https://www.nice.org.uk/guidance/ng18",lesson:"../children/type1-diabetes.html",steps:[
+ {id:"ct1dm",kw:"type 1 diabetes children DKA 4 Ts same day referral NG18 HbA1c 48 CGM hybrid closed loop glucagon sick day",cat:"children",topic:"Type 1 diabetes and DKA in children",src:"NICE NG18",url:"https://www.nice.org.uk/guidance/ng18",lesson:"../children/",steps:[
   "Think of the 4 Ts",
   "Capillary glucose (and ketones) in surgery",
   "Same-day referral; DKA signs: emergency",
   "Targets and technology (HbA1c 48, CGM, HCL)",
   "Hypos, sick days, annual checks"]},
- {id:"cflags",kw:"childhood cancer leukaemia brain tumour HeadSmart retinoblastoma neuroblastoma Wilms NG12 headache migraine",cat:"children",topic:"Childhood cancer red flags and headache",src:"NICE NG12",url:"https://www.nice.org.uk/guidance/ng12",lesson:"../children/cancer-headache.html",steps:[
+ {id:"cflags",kw:"childhood cancer leukaemia brain tumour HeadSmart retinoblastoma neuroblastoma Wilms NG12 headache migraine",cat:"children",topic:"Childhood cancer red flags and headache",src:"NICE NG12",url:"https://www.nice.org.uk/guidance/ng12",lesson:"../children/",steps:[
   "Listen to parental concern and repeat visits",
   "Petechiae or hepatosplenomegaly: immediate",
   "Pallor, bruising, bone pain: very urgent FBC",
   "Headache: examine fundi, BP, neurology",
   "Migraine: ibuprofen; nasal triptan 12+"]},
- {id:"cgenital",kw:"undescended testes torsion hypospadias phimosis hydrocele hernia FGM mandatory reporting enuresis alarm desmopressin",cat:"children",topic:"Genital and urological problems, and enuresis",src:"NICE CG111 · FGM Act",url:"https://www.nice.org.uk/guidance/cg111",lesson:"../children/genital-enuresis.html",steps:[
+ {id:"cgenital",kw:"undescended testes torsion hypospadias phimosis hydrocele hernia FGM mandatory reporting enuresis alarm desmopressin",cat:"children",topic:"Genital and urological problems, and enuresis",src:"NICE CG111 · FGM Act",url:"https://www.nice.org.uk/guidance/cg111",lesson:"../children/",steps:[
   "Check testes at newborn and 6–8 weeks",
   "Torsion: immediate surgery",
   "Refer hypospadias (no circumcision)",
   "FGM under 18: report to police",
   "Bedwetting: alarm first; desmopressin short term"]},
- {id:"cteen",kw:"young people Gillick Fraser confidentiality under 13 HEEADSSS emergency contraception ulipristal levonorgestrel chlamydia HPV",cat:"children",topic:"Young people: consent, confidentiality and sexual health",src:"GMC 0–18 years · FSRH",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/0-18-years",lesson:"../children/young-people.html",steps:[
+ {id:"cteen",kw:"young people Gillick Fraser confidentiality under 13 HEEADSSS emergency contraception ulipristal levonorgestrel chlamydia HPV",cat:"children",topic:"Young people: consent, confidentiality and sexual health",src:"GMC 0–18 years · FSRH",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/0-18-years",lesson:"../children/",steps:[
   "Explain confidentiality and its limits",
   "Assess Gillick and Fraser",
   "Under 13 or exploitation: safeguard",
   "Emergency contraception: copper IUD best",
   "Test and treat STIs; vaccinate"]},
- {id:"cypmh",kw:"mental health children young people depression NG134 fluoxetine self-harm NG225 eating disorder MEED anorexia psychosis CAMHS",cat:"children",topic:"Mental health in children and young people",src:"NICE NG134 · NG225",url:"https://www.nice.org.uk/guidance/ng134",lesson:"../children/mental-health.html",steps:[
+ {id:"cypmh",kw:"mental health children young people depression NG134 fluoxetine self-harm NG225 eating disorder MEED anorexia psychosis CAMHS",cat:"children",topic:"Mental health in children and young people",src:"NICE NG134 · NG225",url:"https://www.nice.org.uk/guidance/ng134",lesson:"../children/",steps:[
   "Ask directly about mood and self-harm",
   "Mild: watchful waiting 2 weeks, digital or group therapy",
   "Moderate–severe: CAMHS",
