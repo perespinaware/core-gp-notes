@@ -926,6 +926,102 @@
    "Measuring BP correctly (cuff size, centiles by age, sex and height), who should have BP checked, defining hypertension (95th centile on 3 occasions), why secondary causes are common (kidney disease, coarctation, endocrine, drugs), obesity-related hypertension in teenagers, hypertensive emergencies, and when to refer",
    "hypertension-children.html",
    1
+  ],
+  "child-abuse-neglect-fii.html": [
+   110,
+   6,
+   "Child abuse, neglect and fabricated or induced illness (including information sharing)",
+   "The four categories of abuse, when to suspect and when to consider maltreatment (NICE CG89), sentinel injuries, neglect, fabricated or induced illness (perplexing presentations), the GP's response (listen, record, discuss, refer), sharing information without consent, and what happens after referral",
+   "child-abuse-neglect-fii.html",
+   5
+  ],
+  "was-not-brought.html": [
+   111,
+   6,
+   "Children not brought to appointments",
+   "Why 'was not brought' replaces 'did not attend', who is at higher risk, the practice process for missed appointments (review, contact, health visitor, safeguarding lead), missed immunisations and hospital appointments, and when a pattern of not being brought is neglect",
+   "was-not-brought.html",
+   3
+  ],
+  "cse-fgm.html": [
+   112,
+   6,
+   "Child sexual exploitation, criminal exploitation and FGM",
+   "Recognising child sexual and criminal exploitation (including county lines and online grooming), why apparent consent doesn't protect a child, trafficking and the National Referral Mechanism, female genital mutilation types and complications, the mandatory reporting duty for under 18s, risk assessment of girls at risk, and FGM recording",
+   "cse-fgm.html",
+   4
+  ],
+  "parental-responsibility.html": [
+   113,
+   6,
+   "Parental responsibility and consent disputes",
+   "Who has parental responsibility (mothers, fathers, second female parents, step-parents, special guardians, local authorities), who doesn't (most grandparents and foster carers), consent from one parent, decisions that need both parents or the court, disputes between parents and with clinicians, emergencies, refusal of treatment, and access to records",
+   "parental-responsibility.html",
+   4
+  ],
+  "gillick-fraser.html": [
+   114,
+   6,
+   "Consent and confidentiality: Gillick and Fraser",
+   "Gillick competence for under-16s, the five Fraser criteria for contraception and sexual health advice, presumed capacity at 16–17 (Family Law Reform Act and Mental Capacity Act), confidentiality for young people and when it can be broken, sexual activity at different ages, assessing exploitation risk, and seeing young people alone",
+   "gillick-fraser.html",
+   5
+  ],
+  "teen-sexual-health.html": [
+   115,
+   6,
+   "Contraception, pregnancy and STIs in teenagers",
+   "Contraceptive choice for young people (LARC, UKMEC age categories, quick starting), emergency contraception (copper IUD, ulipristal, levonorgestrel and the double dose), teenage pregnancy and options, chlamydia and gonorrhoea testing and treatment, retesting and partner notification, and the HPV vaccine",
+   "teen-sexual-health.html",
+   4
+  ],
+  "teen-period-problems.html": [
+   116,
+   6,
+   "Period problems in teenagers",
+   "What's normal after menarche, heavy periods (and when to test for von Willebrand disease), primary and secondary dysmenorrhoea including endometriosis, primary and secondary amenorrhoea (with the 13 and 15 rules), irregular periods and PCOS in adolescents, and acute pelvic pain",
+   "teen-period-problems.html",
+   2
+  ],
+  "gender-identity-cyp.html": [
+   117,
+   6,
+   "Gender identity in children and young people",
+   "Gender incongruence and dysphoria, the Cass Review (2024) and the new NHS children and young people's gender services, the restriction on puberty blockers outside the PATHWAYS trial, cross-sex hormones, the GP's role (holistic assessment, mental health, neurodiversity, safeguarding, referral), records and names, and what GPs shouldn't prescribe",
+   "gender-identity-cyp.html",
+   1
+  ],
+  "safe-sleep-sids.html": [
+   118,
+   6,
+   "Safe sleep and preventing SIDS",
+   "Sudden infant death syndrome and SUDI, the key safe sleep messages (back to sleep, feet to foot, clear flat separate surface, room-sharing, no smoking), when bed-sharing is most dangerous, sofas and armchairs, overheating, dummies, slings and car seats, flat head prevention, and what happens after an unexpected infant death (Joint Agency Response, CONI)",
+   "safe-sleep-sids.html",
+   3
+  ],
+  "prescribing-children.html": [
+   119,
+   6,
+   "Prescribing in children (including pain)",
+   "Using the BNFC, dosing by weight or age (and the adult maximum), off-label prescribing, formulations and measuring liquids, drugs to avoid in children (codeine, aspirin, tetracyclines, domperidone, OTC cough medicines), managing pain with the WHO two-step approach and pain scales, fever medicines, and safe communication with families",
+   "prescribing-children.html",
+   4
+  ],
+  "refugee-migrant-children.html": [
+   120,
+   6,
+   "Refugee and migrant children",
+   "Registering with a GP without ID or proof of address, unaccompanied asylum-seeking children as looked-after children, the initial health assessment, catch-up immunisations for uncertain status, screening for TB, hepatitis B, HIV and parasites, nutrition and growth, mental health and trauma, safeguarding (trafficking, FGM, exploitation), charging rules, and working with interpreters",
+   "refugee-migrant-children.html",
+   1
+  ],
+  "palliative-transition.html": [
+   121,
+   6,
+   "Palliative care and transition to adult services",
+   "Life-limiting conditions in children (the four Together for Short Lives categories), advance care planning, symptom control and anticipatory medicines, children's hospices, care around an expected death and the child death review, supporting siblings and parents, and planning transition to adult services (NICE NG43), including the GP's role, learning disability health checks and capacity at 16",
+   "palliative-transition.html",
+   1
   ]
  }
 }

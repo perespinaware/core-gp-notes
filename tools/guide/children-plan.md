@@ -120,18 +120,18 @@ Volumes: 1 Normal child, screening, acutely unwell, newborn · 2 Infections and 
 | 107 | Heart murmurs and congenital heart disease | ★★★ | 5 | C | published 11 Dec 2026 |
 | 108 | Fainting and cardiac red flags | ★★★ | 5 | C | published 11 Dec 2026 |
 | 109 | Squint | ★★★ | 5 | C | published 11 Dec 2026 |
-| 110 | Child abuse, neglect and fabricated illness (including information sharing) | ★★★★★ | 6 | N | to do |
-| 111 | Children not brought to appointments | ★★★ | 6 | N | to do |
-| 112 | Child sexual exploitation and FGM | ★★★★ | 6 | N | to do |
-| 113 | Parental responsibility and consent disputes | ★★★★ | 6 | N | to do |
-| 114 | Consent and confidentiality: Gillick competence and Fraser guidelines | ★★★★★ | 6 | N | to do |
-| 115 | Contraception, pregnancy and STIs in teenagers | ★★★★ | 6 | C | to do |
-| 116 | Period problems in teenagers | ★★ | 6 | C | to do |
-| 117 | Gender identity | ★ | 6 | C | to do |
-| 118 | Safe sleep and preventing sudden infant death | ★★★ | 6 | N | to do |
-| 119 | Prescribing in children (including pain management) | ★★★★ | 6 | N | to do |
-| 120 | Refugee and migrant children | ★ | 6 | N | to do |
-| 121 | Palliative care and transition to adult services | ★ | 6 | N | to do |
+| 110 | Child abuse, neglect and fabricated illness (including information sharing) | ★★★★★ | 6 | N | published 11 Dec 2026 |
+| 111 | Children not brought to appointments | ★★★ | 6 | N | published 11 Dec 2026 |
+| 112 | Child sexual exploitation and FGM | ★★★★ | 6 | N | published 11 Dec 2026 |
+| 113 | Parental responsibility and consent disputes | ★★★★ | 6 | N | published 11 Dec 2026 |
+| 114 | Consent and confidentiality: Gillick competence and Fraser guidelines | ★★★★★ | 6 | N | published 11 Dec 2026 |
+| 115 | Contraception, pregnancy and STIs in teenagers | ★★★★ | 6 | C | published 11 Dec 2026 |
+| 116 | Period problems in teenagers | ★★ | 6 | C | published 11 Dec 2026 |
+| 117 | Gender identity | ★ | 6 | C | published 11 Dec 2026 |
+| 118 | Safe sleep and preventing sudden infant death | ★★★ | 6 | N | published 11 Dec 2026 |
+| 119 | Prescribing in children (including pain management) | ★★★★ | 6 | N | published 11 Dec 2026 |
+| 120 | Refugee and migrant children | ★ | 6 | N | published 11 Dec 2026 |
+| 121 | Palliative care and transition to adult services | ★ | 6 | N | published 11 Dec 2026 |
 | 122 | Nosebleeds in children | ★ | 5 | C | published 11 Dec 2026 |
 | 123 | Dental caries and oral health | ★ | 5 | C | published 11 Dec 2026 |
 | 124 | High blood pressure in children | ★ | 5 | C | published 11 Dec 2026 |

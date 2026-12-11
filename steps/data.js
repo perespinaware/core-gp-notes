@@ -1111,7 +1111,7 @@ const STEPS=[
   "Refer hypospadias (no circumcision)",
   "FGM under 18: report to police",
   "Bedwetting: alarm first; desmopressin short term"]},
- {id:"cteen",kw:"young people Gillick Fraser confidentiality under 13 HEEADSSS emergency contraception ulipristal levonorgestrel chlamydia HPV",cat:"children",topic:"Young people: consent, confidentiality and sexual health",src:"GMC 0–18 years · FSRH",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/0-18-years",lesson:"../children/",steps:[
+ {id:"cteen",kw:"young people Gillick Fraser confidentiality under 13 HEEADSSS emergency contraception ulipristal levonorgestrel chlamydia HPV",cat:"children",topic:"Young people: consent, confidentiality and sexual health",src:"GMC 0–18 years · FSRH",url:"https://www.gmc-uk.org/professional-standards/the-professional-standards/0-18-years",lesson:"../children/gillick-fraser.html",steps:[
   "Explain confidentiality and its limits",
   "Assess Gillick and Fraser",
   "Under 13 or exploitation: safeguard",
