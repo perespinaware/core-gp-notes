@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyloric stenosis · Children and Young People · Volume 3 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 3</a></nav>
+<h1>Pyloric stenosis</h1>
+<p class="sub">Topic 7 of Core Children and Young People for the GP AKT · Volume 3, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Pyloric stenosis data ---------- */
+const QS=[["A 4-week-old first-born boy has vomited forcefully after every feed for 4 days; today it shot across the room. The vomit is milky, not green, and he cries to be fed again straight afterwards. He's lost weight. What is the most likely diagnosis?", ["Gastro-oesophageal reflux", "Cows' milk protein allergy", "Malrotation with volvulus", "Pyloric stenosis", "Gastroenteritis"], 3, "Pyloric stenosis. Projectile non-bilious vomiting in a hungry 2–8-week-old boy with weight loss is pyloric stenosis."], ["A 5-week-old boy with suspected pyloric stenosis has blood tests. Which result is most typical?", ["Low chloride, low potassium, metabolic alkalosis", "Low sodium, high potassium, metabolic acidosis", "High chloride, normal potassium, metabolic acidosis", "Normal electrolytes, respiratory alkalosis", "High sodium, high chloride, metabolic acidosis"], 0, "Low chloride, low potassium, metabolic alkalosis. Vomiting stomach acid causes hypochloraemic, hypokalaemic metabolic alkalosis."], ["A 6-week-old boy is confirmed to have pyloric stenosis on ultrasound. His bicarbonate is raised and chloride low, and he's moderately dehydrated. His parents ask if he'll have the operation immediately. What is the correct answer?", ["First stop feeds and correct dehydration and electrolytes with IV fluids, then pyloromyotomy", "Yes, emergency surgery tonight", "Medical treatment with atropine only", "Wait 2 weeks to see if it resolves", "Antiemetics then surgery"], 0, "First stop feeds and correct dehydration and electrolytes with IV fluids, then pyloromyotomy. Fluids and electrolytes are corrected before surgery."], ["A 3-week-old baby girl has been vomiting for 2 days. The vomit is dark green. She's irritable with a mildly distended abdomen. What is the most appropriate action?", ["Ultrasound for pyloric stenosis next week", "Thickened feeds", "Emergency surgical referral for possible malrotation with volvulus", "Reassure: reflux", "Oral rehydration and review"], 2, "Emergency surgical referral for possible malrotation with volvulus. Bilious vomiting suggests obstruction below the duodenum, such as malrotation with volvulus."], ["A 5-week-old boy is suspected of having pyloric stenosis. Which investigation confirms the diagnosis?", ["Abdominal X-ray", "Barium enema", "Abdominal ultrasound", "Upper GI endoscopy", "CT abdomen"], 2, "Abdominal ultrasound. Ultrasound shows the thickened, elongated pylorus."], ["A 6-week-old boy's mother asks why the doctor is giving him a feed during the examination. Which sign is the doctor looking for?", ["Hepatomegaly", "A firm olive-shaped mass in the right upper abdomen and visible peristalsis", "An umbilical hernia", "A sausage-shaped mass in the right lower abdomen", "A palpable bladder"], 1, "A firm olive-shaped mass in the right upper abdomen and visible peristalsis. A test feed relaxes the baby so the pyloric 'olive' can be felt."], ["A 2-week-old baby is diagnosed with pertussis and needs antibiotics. His parents ask about side effects. Which risk should they be told about?", ["Hearing loss", "Kidney stones", "Tooth discolouration", "Increased risk of pyloric stenosis with macrolides in early infancy (azithromycin preferred under 1 month)", "Liver failure"], 3, "Increased risk of pyloric stenosis with macrolides in early infancy (azithromycin preferred under 1 month). Macrolides in the first weeks of life increase pyloric stenosis risk."], ["A 7-week-old baby girl has projectile vomiting. A colleague says girls 'don't get pyloric stenosis'. Which statement is accurate?", ["Girls never get it", "It only affects breastfed babies", "It only affects twins", "It only affects preterm babies", "It's about 4 times commoner in boys, but girls can get it"], 4, "It's about 4 times commoner in boys, but girls can get it. Pyloric stenosis is commoner in boys but does occur in girls."], ["A 4-week-old boy has vomited for 3 days. He's very lethargic with a sunken fontanelle, cold mottled peripheries and capillary refill of 4 seconds. What is the most appropriate action?", ["Same-day outpatient ultrasound", "Antiemetic", "Oral rehydration solution", "Test feed and review", "Call 999: he's shocked"], 4, "Call 999: he's shocked. Signs of shock need emergency resuscitation."], ["A 10-day-old girl has vomiting and poor feeding. Bloods show sodium 124 mmol/L and potassium 6.9 mmol/L. She has an enlarged clitoris. What is the most likely diagnosis?", ["Pyloric stenosis", "Salt-losing congenital adrenal hyperplasia", "Gastroenteritis", "Reflux", "Malrotation"], 1, "Salt-losing congenital adrenal hyperplasia. Vomiting with low sodium, high potassium and virilised genitalia suggests salt-losing CAH."]];
+const SRT15=[["Calling projectile vomiting reflux", "Trap", "An exam trap"], ["Pyloric stenosis: Projectile non-bilious vomiting in a hungry 2–8-week-old boy with weight loss is pyloric stenosis.", "Correct", ""], ["Expecting green vomit (it's non-bilious)", "Trap", "An exam trap"], ["Low chloride, low potassium, metabolic alkalosis: Vomiting stomach acid causes hypochloraemic, hypokalaemic metabolic…", "Correct", ""], ["Getting the blood picture wrong (alkalosis, low chloride, low potassium)", "Trap", "An exam trap"], ["First stop feeds and correct dehydration and electrolytes with IV fluids, then pyloromyotomy: Fluids and electrolytes…", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 07",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">7<\/div><div><b style=\"font-size:20px\">Pyloric stenosis<\/b><p>Hypertrophic pyloric stenosis: who gets it, projectile non-bilious vomiting at 2–8 weeks, the hungry baby, the olive and the test feed, the metabolic picture, ultrasound, fluid correction before pyloromyotomy<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>recognition<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>hungry straight after vomiting<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>examination<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>bloods<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>hypochloraemic, hypokalaemic metabolic alkalosis<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 7: Pyloric stenosis."], [1, "recognition."], [2, "hungry straight after vomiting."], [3, "examination."], [4, "bloods."], [5, "hypochloraemic, hypokalaemic metabolic alkalosis."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What pyloric stenosis is<\/h3><ul class=\"b\"><li>The pylorus is the muscular outlet of the stomach. In infantile hypertrophic pyloric stenosis, the pyloric muscle thickens progressively in the first weeks of life, narrowing the outlet so milk can't leave the stomach. The stomach contracts hard to push milk…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What pyloric stenosis is<\/h3><ul class=\"b\"><li>It affects about 2 in 1,000 babies, typically presenting at 2–8 weeks (peak 3–6 weeks). It's about 4 times commoner in boys, especially first-borns, and runs in families. Erythromycin (and azithromycin) given in the first 2 weeks of life increases the risk.…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Effortless regurgitation<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Forceful, projectile<\/b><\/b> vomiting<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Baby thriving<\/h3><ul class=\"b\"><li><b>Weight loss<\/b>, dehydration<\/li><\/ul><\/div><\/div>",b:[[1, "What pyloric stenosis is. The pylorus is the muscular outlet of the stomach. In infantile hypertrophic pyloric stenosis, the pyloric muscle thickens progressively in the first weeks of life, narrowing the outlet so milk can't leave the stomach. The stomach contracts hard to push milk…."], [2, "What pyloric stenosis is. It affects about 2 in 1,000 babies, typically presenting at 2–8 weeks (peak 3–6 weeks). It's about 4 times commoner in boys, especially first-borns, and runs in families. Erythromycin (and azithromycin) given in the first 2 weeks of life increases the risk.…."], [3, "Effortless regurgitation. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Forceful, projectile&lt;/b&gt;&lt;/b&gt; vomiting."], [4, "Baby thriving. &lt;b&gt;Weight loss&lt;/b&gt;, dehydration."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Starts before 8 weeks, settles<\/h3><ul class=\"b\"><li>Starts at <b>2–8 weeks<\/b> and gets <b>worse<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Content after feeds<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Hungry<\/b> straight after vomiting<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>Vomiting babies are common, and most have reflux. Pyloric stenosis is the commonest surgical cause of vomiting in early infancy. Delay leads to dehydration, electrolyte disturbance and weight loss. The key is to recognise projectile vomiting in a hungry baby…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Hypertrophic pyloric stenosis<\/h3><ul class=\"b\"><li>Thickened pyloric muscle obstructing the stomach outlet<\/li><\/ul><\/div><\/div>",b:[[1, "Starts before 8 weeks, settles. Starts at &lt;b&gt;2–8 weeks&lt;/b&gt; and gets &lt;b&gt;worse&lt;/b&gt;."], [2, "Content after feeds. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Hungry&lt;/b&gt; straight after vomiting&lt;/b&gt;."], [3, "Why it matters in UK general practice. Vomiting babies are common, and most have reflux. Pyloric stenosis is the commonest surgical cause of vomiting in early infancy. Delay leads to dehydration, electrolyte disturbance and weight loss. The key is to recognise projectile vomiting in a hungry baby…."], [4, "Hypertrophic pyloric stenosis. Thickened pyloric muscle obstructing the stomach outlet."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Projectile vomiting<\/h3><ul class=\"b\"><li>Forceful vomiting that shoots out, sometimes across the room<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Olive<\/h3><ul class=\"b\"><li>The thickened pylorus felt as a small firm mass<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Test feed<\/h3><ul class=\"b\"><li>Feeding the baby while palpating the abdomen to feel the olive<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Hypochloraemic hypokalaemic metabolic alkalosis<\/h3><ul class=\"b\"><li>Low chloride, low potassium, high pH and bicarbonate<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Projectile<\/b>, <b>non-green<\/b> vomiting in a <b>hungry<\/b> baby aged <b>2–8 weeks<\/b> is pyloric stenosis until proven otherwise.<\/div>",b:[[1, "Projectile vomiting. Forceful vomiting that shoots out, sometimes across the room."], [2, "Olive. The thickened pylorus felt as a small firm mass."], [3, "Test feed. Feeding the baby while palpating the abdomen to feel the olive."], [4, "Hypochloraemic hypokalaemic metabolic alkalosis. Low chloride, low potassium, high pH and bicarbonate."], [5, "Projectile, non-green vomiting in a hungry baby aged 2–8 weeks is pyloric stenosis until proven otherwise."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Age<\/h3><ul class=\"b\"><li><b>2–8 weeks<\/b> (can be up to about 12 weeks)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Vomiting<\/h3><ul class=\"b\"><li><b>Projectile<\/b>, after feeds, <b>progressively worse<\/b>; <b>non-bilious<\/b> (milk, sometimes coffee-ground streaks from gastritis)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Hunger<\/h3><ul class=\"b\"><li>Baby is <b>hungry<\/b> and wants to feed <b>immediately after<\/b> vomiting<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Weight and hydration<\/h3><ul class=\"b\"><li><b>Weight loss<\/b> or poor gain, <b>dehydration<\/b> (fewer wet nappies, sunken fontanelle, lethargy late)<\/li><\/ul><\/div><\/div>",b:[[1, "Age. &lt;b&gt;2–8 weeks&lt;/b&gt; (can be up to about 12 weeks)."], [2, "Vomiting. &lt;b&gt;Projectile&lt;/b&gt;, after feeds, &lt;b&gt;progressively worse&lt;/b&gt;; &lt;b&gt;non-bilious&lt;/b&gt; (milk, sometimes coffee-ground streaks from gastritis)."], [3, "Hunger. Baby is &lt;b&gt;hungry&lt;/b&gt; and wants to feed &lt;b&gt;immediately after&lt;/b&gt; vomiting."], [4, "Weight and hydration. &lt;b&gt;Weight loss&lt;/b&gt; or poor gain, &lt;b&gt;dehydration&lt;/b&gt; (fewer wet nappies, sunken fontanelle, lethargy late)."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Stools<\/h3><ul class=\"b\"><li><b>Fewer, smaller<\/b> stools (constipation)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Jaundice<\/h3><ul class=\"b\"><li>Sometimes (unconjugated)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Risk factors<\/h3><ul class=\"b\"><li><b>Male<\/b>, <b>first-born<\/b>, <b>family history<\/b>, <b>erythromycin or azithromycin<\/b> in the first 2 weeks, preterm<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Examination<\/h3><ul class=\"b\"><li>Visible gastric peristalsis (waves moving from left to right across the upper abdomen) during or after a feed. A firm, mobile olive-shaped mass in the right upper quadrant or epigastrium, best felt during a test feed when the baby is relaxed. Assess hydration…<\/li><\/ul><\/div><\/div>",b:[[1, "Stools. &lt;b&gt;Fewer, smaller&lt;/b&gt; stools (constipation)."], [2, "Jaundice. Sometimes (unconjugated)."], [3, "Risk factors. &lt;b&gt;Male&lt;/b&gt;, &lt;b&gt;first-born&lt;/b&gt;, &lt;b&gt;family history&lt;/b&gt;, &lt;b&gt;erythromycin or azithromycin&lt;/b&gt; in the first 2 weeks, preterm."], [4, "Examination. Visible gastric peristalsis (waves moving from left to right across the upper abdomen) during or after a feed. A firm, mobile olive-shaped mass in the right upper quadrant or epigastrium, best felt during a test feed when the baby is relaxed. Assess hydration…."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Reflux<\/h3><ul class=\"b\"><li>Effortless, thriving, not progressive (topic 42)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Malrotation with volvulus<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Green (bilious)<\/b> vomiting<\/b>: surgical emergency (topic 47)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Overfeeding<\/h3><ul class=\"b\"><li>Thriving, large volumes<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Gastroenteritis<\/h3><ul class=\"b\"><li>Diarrhoea, fever, contacts<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">Pyloric stenosis vomit is <b>never green<\/b>: bile-stained vomiting means obstruction <b>below<\/b> the duodenum (malrotation).<\/div>",b:[[1, "Reflux. Effortless, thriving, not progressive (topic 42)."], [2, "Malrotation with volvulus. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Green (bilious)&lt;/b&gt; vomiting&lt;/b&gt;: surgical emergency (topic 47)."], [3, "Overfeeding. Thriving, large volumes."], [4, "Gastroenteritis. Diarrhoea, fever, contacts."], [5, "Pyloric stenosis vomit is never green: bile-stained vomiting means obstruction below the duodenum (malrotation)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Blood gas and electrolytes<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Hypochloraemic, hypokalaemic metabolic alkalosis<\/b><\/b> (low Cl⁻, low K⁺, raised pH and bicarbonate); sodium may be low or normal<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Abdominal ultrasound<\/h3><ul class=\"b\"><li><b>Thickened, elongated pylorus<\/b> (muscle thickness over about 3 mm, length over about 15 mm): <b>diagnostic<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>U&E, glucose<\/h3><ul class=\"b\"><li>Dehydration, hypoglycaemia<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Bilirubin<\/h3><ul class=\"b\"><li>Unconjugated jaundice in some<\/li><\/ul><\/div><\/div>",b:[[1, "Blood gas and electrolytes. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Hypochloraemic, hypokalaemic metabolic alkalosis&lt;/b&gt;&lt;/b&gt; (low Cl⁻, low K⁺, raised pH and bicarbonate); sodium may be low or normal."], [2, "Abdominal ultrasound. &lt;b&gt;Thickened, elongated pylorus&lt;/b&gt; (muscle thickness over about 3 mm, length over about 15 mm): &lt;b&gt;diagnostic&lt;/b&gt;."], [3, "U&E, glucose. Dehydration, hypoglycaemia."], [4, "Bilirubin. Unconjugated jaundice in some."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Upper GI contrast<\/h3><ul class=\"b\"><li>Only if ultrasound unavailable or uncertain ('string sign')<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Investigations (hospital)<\/h3><ul class=\"b\"><li><b>Why the alkalosis?<\/b> Vomiting stomach contents loses <b>acid (H⁺)<\/b> and <b>chloride<\/b>. The kidneys try to save sodium and water by swapping it for <b>potassium<\/b> and <b>hydrogen<\/b>, so <b>potassium falls<\/b> and urine becomes paradoxically <b>acidic<\/b> in severe cases.<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">The classic blood result is <b>hypochloraemic, hypokalaemic metabolic alkalosis<\/b>. <b>Ultrasound<\/b> confirms the diagnosis.<\/div>",b:[[1, "Upper GI contrast. Only if ultrasound unavailable or uncertain ('string sign')."], [2, "Investigations (hospital). &lt;b&gt;Why the alkalosis?&lt;/b&gt; Vomiting stomach contents loses &lt;b&gt;acid (H⁺)&lt;/b&gt; and &lt;b&gt;chloride&lt;/b&gt;. The kidneys try to save sodium and water by swapping it for &lt;b&gt;potassium&lt;/b&gt; and &lt;b&gt;hydrogen&lt;/b&gt;, so &lt;b&gt;potassium falls&lt;/b&gt; and urine becomes paradoxically &lt;b&gt;acidic&lt;/b&gt; in severe cases."], [3, "The classic blood result is hypochloraemic, hypokalaemic metabolic alkalosis. Ultrasound confirms the diagnosis."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Suspected pyloric stenosis<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Same-day<\/b> referral to paediatrics / paediatric surgery<\/b><\/li><li> Dehydration and electrolyte disturbance worsen<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Shocked or very dehydrated<\/h3><ul class=\"b\"><li><b>999<\/b><\/li><li>Resuscitation needed<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>In hospital<\/h3><ul class=\"b\"><li><b>Stop feeds<\/b>, <b>nasogastric tube<\/b>, <b style=\"color:var(--red)\"><b>IV fluids to correct dehydration and electrolytes (especially chloride and potassium) first<\/b><\/b><\/li><li>Surgery is <b>not an emergency<\/b>; anaesthesia with <b>alkalosis<\/b> risks apnoea<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Then<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Pyloromyotomy<\/b><\/b> (open or laparoscopic)<\/li><li>Curative<\/li><\/ul><\/div><\/div>",b:[[1, "Suspected pyloric stenosis. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same-day&lt;/b&gt; referral to paediatrics / paediatric surgery&lt;/b&gt;. Dehydration and electrolyte disturbance worsen."], [2, "Shocked or very dehydrated. &lt;b&gt;999&lt;/b&gt;. Resuscitation needed."], [3, "In hospital. &lt;b&gt;Stop feeds&lt;/b&gt;, &lt;b&gt;nasogastric tube&lt;/b&gt;, &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;IV fluids to correct dehydration and electrolytes (especially chloride and potassium) first&lt;/b&gt;&lt;/b&gt;. Surgery is &lt;b&gt;not an emergency&lt;/b&gt;; anaesthesia with &lt;b&gt;alkalosis&lt;/b&gt; risks apnoea."], [4, "Then. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Pyloromyotomy&lt;/b&gt;&lt;/b&gt; (open or laparoscopic). Curative."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>After surgery<\/h3><ul class=\"b\"><li>Feeds restart within hours; some vomiting in the first days is common; excellent prognosis<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Uncertain, mild vomiting, baby thriving<\/h3><ul class=\"b\"><li>Close review; <b>weigh<\/b>; low threshold for ultrasound<\/li><li>Early cases can be subtle<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">Pyloric stenosis is a <b>medical emergency<\/b> (fluids and electrolytes) <b>before<\/b> it's a surgical one: <b>correct the alkalosis<\/b>, <b>then operate<\/b>.<\/div>",b:[[1, "After surgery. Feeds restart within hours; some vomiting in the first days is common; excellent prognosis."], [2, "Uncertain, mild vomiting, baby thriving. Close review; &lt;b&gt;weigh&lt;/b&gt;; low threshold for ultrasound. Early cases can be subtle."], [3, "Pyloric stenosis is a medical emergency (fluids and electrolytes) before it's a surgical one: correct the alkalosis, then operate."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Prescribing and prevention<\/h3><ul class=\"b\"><li>No medicines treat pyloric stenosis. Be aware that erythromycin and azithromycin in the first 2 weeks of life increase the risk (but may still be needed, for example for pertussis, where azithromycin is preferred under 1 month; warn parents). Don't give…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Projectile vomiting at 2–8 weeks, hungry baby, weight loss<\/h3><ul class=\"b\"><li>Paediatrics / paediatric surgery<\/li><li><b style=\"color:var(--red)\"><b>Same day<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Shock, lethargy, severe dehydration<\/h3><ul class=\"b\"><li>Emergency<\/li><li><b style=\"color:var(--red)\"><b>999<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Green vomit<\/h3><ul class=\"b\"><li>Paediatric surgery (malrotation)<\/li><li><b style=\"color:var(--red)\"><b>Immediately<\/b><\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Prescribing and prevention. No medicines treat pyloric stenosis. Be aware that erythromycin and azithromycin in the first 2 weeks of life increase the risk (but may still be needed, for example for pertussis, where azithromycin is preferred under 1 month; warn parents). Don't give…."], [2, "Projectile vomiting at 2–8 weeks, hungry baby, weight loss. Paediatrics / paediatric surgery. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day&lt;/b&gt;&lt;/b&gt;."], [3, "Shock, lethargy, severe dehydration. Emergency. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;999&lt;/b&gt;&lt;/b&gt;."], [4, "Green vomit. Paediatric surgery (malrotation). &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Immediately&lt;/b&gt;&lt;/b&gt;."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Oliver, 5 weeks old, a first-born boy, has had vomiting after feeds for 5 days, becoming forceful today: his mother says it 'shot across the room'. The vomit is milky, not green. He's desperate to feed again afterwards. He's lost 150 g in a week and has had…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Projectile, non-bilious vomiting at 5 weeks, hungry after, weight loss, first-born boy, family history, olive: pyloric stenosis<\/li><li><b>Diagnose<\/b>: Hospital: blood gas and electrolytes (hypochloraemic hypokalaemic metabolic alkalosis), ultrasound (thickened pylorus)<\/li><li><b>Manage<\/b>: Same-day referral; stop feeds, NG tube, IV fluids to correct dehydration and electrolytes<\/li><li><b>Prescribe<\/b>: No antiemetic; pyloromyotomy once electrolytes are normal<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Which blood result do you expect?<\/h3><ul class=\"b\"><li><b>Low chloride<\/b>, <b>low potassium<\/b>, <b>metabolic alkalosis<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Why not operate straight away?<\/h3><ul class=\"b\"><li>Correct <b>dehydration<\/b> and <b>alkalosis<\/b> first (anaesthetic risk)<\/li><\/ul><\/div><\/div>",b:[[1, "The case. Oliver, 5 weeks old, a first-born boy, has had vomiting after feeds for 5 days, becoming forceful today: his mother says it 'shot across the room'. The vomit is milky, not green. He's desperate to feed again afterwards. He's lost 150 g in a week and has had…."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Projectile, non-bilious vomiting at 5 weeks, hungry after, weight loss, first-born boy, family history, olive: pyloric stenosis. &lt;b&gt;Diagnose&lt;/b&gt;: Hospital: blood gas and electrolytes (hypochloraemic hypokalaemic metabolic alkalosis), ultrasound (thickened pylorus). &lt;b&gt;Manage&lt;/b&gt;: Same-day referral; stop feeds, NG tube, IV fluids to correct dehydration and electrolytes. &lt;b&gt;Prescribe&lt;/b&gt;: No antiemetic; pyloromyotomy once electrolytes are normal."], [3, "Which blood result do you expect?. &lt;b&gt;Low chloride&lt;/b&gt;, &lt;b&gt;low potassium&lt;/b&gt;, &lt;b&gt;metabolic alkalosis&lt;/b&gt;."], [4, "Why not operate straight away?. Correct &lt;b&gt;dehydration&lt;/b&gt; and &lt;b&gt;alkalosis&lt;/b&gt; first (anaesthetic risk)."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>If his vomit were green?<\/h3><ul class=\"b\"><li><b>Malrotation<\/b> until proven otherwise: <b>emergency<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>If a baby girl had vomiting, dehydration, low sodium, high potassium…<\/h3><ul class=\"b\"><li><b>Salt-losing CAH<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>He had erythromycin for 7 days at 1 week old. Relevance?<\/h3><ul class=\"b\"><li><b>Early macrolides<\/b> increase the risk<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Pyloric stenosis questions give <b>age, vomit type and hunger<\/b>, then test the <b>blood gas<\/b>, the <b>imaging<\/b> and the <b>order of treatment<\/b>.<\/div>",b:[[1, "If his vomit were green?. &lt;b&gt;Malrotation&lt;/b&gt; until proven otherwise: &lt;b&gt;emergency&lt;/b&gt;."], [2, "If a baby girl had vomiting, dehydration, low sodium, high potassium…. &lt;b&gt;Salt-losing CAH&lt;/b&gt;."], [3, "He had erythromycin for 7 days at 1 week old. Relevance?. &lt;b&gt;Early macrolides&lt;/b&gt; increase the risk."], [4, "Pyloric stenosis questions give age, vomit type and hunger, then test the blood gas, the imaging and the order of treatment."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Calling projectile vomiting reflux<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Pyloric stenosis: Projectile non-bilious vomiting in a hungry 2–8-week-old boy with weight loss is pyloric stenosis.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Expecting green vomit (it&#x27;s non-bilious)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Low chloride, low potassium, metabolic alkalosis: Vomiting stomach acid causes hypochloraemic, hypokalaemic metabolic…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Getting the blood picture wrong (alkalosis, low chloride, low potassium)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>First stop feeds and correct dehydration and electrolytes with IV fluids, then pyloromyotomy: Fluids and electrolytes…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT15)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Classic, green vomit, girls, CAH<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>Alkalosis, ultrasound, test feed<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Fluids first, shock<\/div><div class=\"num r\" data-i=\"4\"><b>Prevention<\/b>Macrolides<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Pyloric stenosis questions give age, vomit type and hunger, then test the blood gas, the imaging and the order of treatment.<\/div><\/div>",b:[[1, "Recognise: Classic, green vomit, girls, CAH."], [2, "Diagnose: Alkalosis, ultrasound, test feed."], [3, "Decisions: Fluids first, shock."], [4, "Prevention: Macrolides."], [5, "Pyloric stenosis questions give age, vomit type and hunger, then test the blood gas, the imaging and the order of treatment."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

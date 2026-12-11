@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intussusception and malrotation · Children and Young People · Volume 3 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 3</a></nav>
+<h1>Intussusception and malrotation</h1>
+<p class="sub">Topic 8 of Core Children and Young People for the GP AKT · Volume 3, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Intussusception and malrotation data ---------- */
+const QS=[["An 8-month-old girl has had episodes of inconsolable screaming every 20 minutes since this morning, drawing up her legs and going pale. Between episodes she's quiet and floppy. She has vomited twice. There's no blood in her nappy yet. What is the most appropriate action?", ["Reassure: colic", "Wait for redcurrant jelly stool to confirm", "Oral rehydration and review tomorrow", "Urgent same-day referral for suspected intussusception", "Infant paracetamol and simeticone"], 3, "Urgent same-day referral for suspected intussusception. Episodic screaming with pallor, lethargy and vomiting at this age suggests intussusception; blood in the stool is a late sign."], ["A 10-day-old boy has been vomiting green fluid for 6 hours. His abdomen is soft and not distended and he seems fairly well. What is the most appropriate action?", ["Review in 24 hours", "Thickened feeds", "Ultrasound for pyloric stenosis", "Emergency surgical referral for possible malrotation with volvulus", "Oral rehydration solution"], 3, "Emergency surgical referral for possible malrotation with volvulus. Bilious vomiting in a newborn is a surgical emergency, even with a normal abdomen."], ["A 9-month-old boy with suspected intussusception is in hospital. Which investigation is most appropriate to confirm the diagnosis?", ["Abdominal ultrasound", "Upper GI contrast study", "CT abdomen", "Barium swallow", "Colonoscopy"], 0, "Abdominal ultrasound. Ultrasound is the investigation of choice (target sign)."], ["A 10-month-old girl has confirmed ileocolic intussusception on ultrasound. She's stable with no signs of peritonitis. What is the usual first-line treatment?", ["Laparotomy", "Laxatives", "Antibiotics alone", "Watch and wait", "Air (pneumatic) enema reduction under imaging"], 4, "Air (pneumatic) enema reduction under imaging. Most stable intussusceptions are reduced with an air enema."], ["A baby is due her first rotavirus vaccine but has been unwell and is now 16 weeks old. What is the correct advice?", ["Give it now", "Don't give the first dose: it shouldn't be started after 15 weeks because of intussusception risk; continue other vaccines", "Give a half dose", "Give it at 1 year", "Give two doses a week apart"], 1, "Don't give the first dose: it shouldn't be started after 15 weeks because of intussusception risk; continue other vaccines. The rotavirus vaccine isn't started after 15 weeks."], ["A 9-week-old baby had his first rotavirus vaccine 5 days ago. His mother phones: he's had episodes of screaming with pallor and has vomited. What is the most appropriate advice?", ["Reassure: normal vaccine reaction", "Give oral rehydration", "Give paracetamol and wait 48 hours", "Stop the next vaccine only", "Bring him to be seen urgently (same day): possible intussusception"], 4, "Bring him to be seen urgently (same day): possible intussusception. Symptoms of intussusception in the week after rotavirus vaccine need urgent assessment."], ["A 6-year-old boy has colicky abdominal pain, vomiting and a palpable mass. He has a purpuric rash on his legs and buttocks and swollen ankles. Ultrasound shows an ileo-ileal intussusception. What is the most likely underlying cause?", ["Viral lymphoid hyperplasia", "Henoch–Schönlein purpura (IgA vasculitis)", "Meckel's diverticulum", "Cystic fibrosis", "Constipation"], 1, "Henoch–Schönlein purpura (IgA vasculitis). HSP causes bowel wall oedema and haemorrhage that can lead to (often ileo-ileal) intussusception."], ["An 18-month-old girl had an intussusception reduced by air enema yesterday and is going home. What is the most important advice for the parents?", ["It can recur (about 1 in 10), often within days; return urgently if the same symptoms return", "It can't happen again", "Avoid all solid food for a week", "She needs a laxative daily", "She should have another rotavirus vaccine"], 0, "It can recur (about 1 in 10), often within days; return urgently if the same symptoms return. Recurrence occurs in about 10%."], ["A 7-month-old boy has been lethargic and pale for 6 hours with two vomits. His parents say he hasn't cried much. On examination he's floppy, with a vague mass in the right upper abdomen. Which diagnosis must be considered?", ["Sepsis only", "Teething", "Intussusception presenting with lethargy", "Viral illness", "Constipation"], 2, "Intussusception presenting with lethargy. Some infants with intussusception present mainly with lethargy and pallor rather than crying."], ["A 3-week-old girl with bilious vomiting is referred. Her parents ask what test will be done. Which investigation is most appropriate for suspected malrotation?", ["Abdominal ultrasound only", "Barium enema", "Upper GI contrast study", "Stool culture", "Sweat test"], 2, "Upper GI contrast study. An upper GI contrast study shows the abnormal position of the duodenojejunal flexure."]];
+const SRT16=[["Waiting for redcurrant jelly stool (late) before referring", "Trap", "An exam trap"], ["Urgent same-day referral for suspected intussusception: Episodic screaming with pallor, lethargy and vomiting at this…", "Correct", ""], ["Calling episodic screaming with pallor colic or gastroenteritis", "Trap", "An exam trap"], ["Emergency surgical referral for possible malrotation with volvulus: Bilious vomiting in a newborn is a surgical…", "Correct", ""], ["Being reassured because the baby is well between episodes", "Trap", "An exam trap"], ["Abdominal ultrasound: Ultrasound is the investigation of choice (target sign).", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 08",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">8<\/div><div><b style=\"font-size:20px\">Intussusception and malrotation<\/b><p>Two surgical emergencies of infancy: telescoping bowel (colicky pain, pallor, drawing up legs, vomiting, redcurrant jelly stool, sausage mass) and malrotation with volvulus (bilious vomiting); ultrasound, air enema, rotavirus vaccine link<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>intussusception<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>redcurrant jelly stool<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>sausage-shaped mass<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>malrotation with volvulus<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>bilious (green) vomiting<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 8: Intussusception and malrotation."], [1, "intussusception."], [2, "redcurrant jelly stool."], [3, "sausage-shaped mass."], [4, "malrotation with volvulus."], [5, "bilious (green) vomiting."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Two emergencies that look like 'just vomiting'<\/h3><ul class=\"b\"><li>Intussusception is when one part of the bowel telescopes into the next, usually the end of the small bowel (ileum) into the large bowel (caecum): ileocolic. The inner segment drags its blood vessels with it, so the bowel swells, becomes obstructed, and if not…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Two emergencies that look like 'just vomiting'<\/h3><ul class=\"b\"><li>Malrotation is a problem from fetal life: the gut doesn't rotate and fix in the normal position, leaving it on a narrow stalk of blood vessels. The gut can twist around this stalk (volvulus), cutting off the blood supply to most of the small bowel. This can…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>3 months–2 years (peak 6–9 months)<\/h3><ul class=\"b\"><li><b>Newborns<\/b> (most in the first month), but any age<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Episodic screaming, pallor, drawing up legs<\/h3><ul class=\"b\"><li><b>Bilious (green) vomiting<\/b>, often sudden<\/li><\/ul><\/div><\/div>",b:[[1, "Two emergencies that look like 'just vomiting'. Intussusception is when one part of the bowel telescopes into the next, usually the end of the small bowel (ileum) into the large bowel (caecum): ileocolic. The inner segment drags its blood vessels with it, so the bowel swells, becomes obstructed, and if not…."], [2, "Two emergencies that look like 'just vomiting'. Malrotation is a problem from fetal life: the gut doesn't rotate and fix in the normal position, leaving it on a narrow stalk of blood vessels. The gut can twist around this stalk (volvulus), cutting off the blood supply to most of the small bowel. This can…."], [3, "3 months–2 years (peak 6–9 months). &lt;b&gt;Newborns&lt;/b&gt; (most in the first month), but any age."], [4, "Episodic screaming, pallor, drawing up legs. &lt;b&gt;Bilious (green) vomiting&lt;/b&gt;, often sudden."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Redcurrant jelly stool (late), sausage mass<\/h3><ul class=\"b\"><li>Distension, tenderness, blood in stool, shock (late)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Ultrasound (target sign); air enema treats most<\/h3><ul class=\"b\"><li><b>Upper GI contrast<\/b>; <b>emergency surgery<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>Both conditions are rare but time-critical, and both start with features GPs see every day: crying and vomiting. Recognising the pattern (episodic screaming and pallor; or green vomit) and referring immediately saves bowel and lives. The rotavirus vaccine has…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Intussusception<\/h3><ul class=\"b\"><li>Telescoping of one bowel segment into another<\/li><\/ul><\/div><\/div>",b:[[1, "Redcurrant jelly stool (late), sausage mass. Distension, tenderness, blood in stool, shock (late)."], [2, "Ultrasound (target sign); air enema treats most. &lt;b&gt;Upper GI contrast&lt;/b&gt;; &lt;b&gt;emergency surgery&lt;/b&gt;."], [3, "Why it matters in UK general practice. Both conditions are rare but time-critical, and both start with features GPs see every day: crying and vomiting. Recognising the pattern (episodic screaming and pallor; or green vomit) and referring immediately saves bowel and lives. The rotavirus vaccine has…."], [4, "Intussusception. Telescoping of one bowel segment into another."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Lead point<\/h3><ul class=\"b\"><li>A lesion that starts the intussusception (polyp, Meckel's, lymphoma, HSP)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Redcurrant jelly stool<\/h3><ul class=\"b\"><li>Dark red stool of blood and mucus: a <b>late<\/b> sign<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Target sign<\/h3><ul class=\"b\"><li>Ultrasound appearance of intussusception<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Air enema (pneumatic reduction)<\/h3><ul class=\"b\"><li>Air pushed into the rectum under X-ray to push the bowel back<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Green vomit<\/b> in a baby is a <b>surgical emergency<\/b>. <b>Episodic screaming with pallor<\/b> in a 6–9-month-old is <b>intussusception<\/b> until proven otherwise.<\/div>",b:[[1, "Lead point. A lesion that starts the intussusception (polyp, Meckel's, lymphoma, HSP)."], [2, "Redcurrant jelly stool. Dark red stool of blood and mucus: a &lt;b&gt;late&lt;/b&gt; sign."], [3, "Target sign. Ultrasound appearance of intussusception."], [4, "Air enema (pneumatic reduction). Air pushed into the rectum under X-ray to push the bowel back."], [5, "Green vomit in a baby is a surgical emergency. Episodic screaming with pallor in a 6–9-month-old is intussusception until proven otherwise."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Age<\/h3><ul class=\"b\"><li><b>3 months to 2 years<\/b>, peak <b>6–9 months<\/b>; often after a <b>viral illness<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Pain<\/h3><ul class=\"b\"><li><b>Episodes<\/b> of sudden, <b>inconsolable crying<\/b> every 15–20 minutes, <b>drawing up the legs<\/b>, going <b>pale<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Between episodes<\/h3><ul class=\"b\"><li>May seem <b>well<\/b>, or increasingly <b>lethargic<\/b> and floppy (sometimes the main sign)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Vomiting<\/h3><ul class=\"b\"><li>Common; becomes <b>bilious<\/b> as obstruction develops<\/li><\/ul><\/div><\/div>",b:[[1, "Age. &lt;b&gt;3 months to 2 years&lt;/b&gt;, peak &lt;b&gt;6–9 months&lt;/b&gt;; often after a &lt;b&gt;viral illness&lt;/b&gt;."], [2, "Pain. &lt;b&gt;Episodes&lt;/b&gt; of sudden, &lt;b&gt;inconsolable crying&lt;/b&gt; every 15–20 minutes, &lt;b&gt;drawing up the legs&lt;/b&gt;, going &lt;b&gt;pale&lt;/b&gt;."], [3, "Between episodes. May seem &lt;b&gt;well&lt;/b&gt;, or increasingly &lt;b&gt;lethargic&lt;/b&gt; and floppy (sometimes the main sign)."], [4, "Vomiting. Common; becomes &lt;b&gt;bilious&lt;/b&gt; as obstruction develops."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Stool<\/h3><ul class=\"b\"><li><b>Redcurrant jelly<\/b> (blood and mucus): <b>late<\/b> sign, present in fewer than half<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Examination<\/h3><ul class=\"b\"><li><b>Sausage-shaped mass<\/b> (often right upper quadrant), empty right lower quadrant; distension; <b>shock<\/b> if late<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Older children<\/h3><ul class=\"b\"><li>Look for a <b>lead point<\/b>: <b>HSP<\/b>, Meckel's, polyp, <b>lymphoma<\/b>, cystic fibrosis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Bilious vomiting<\/h3><ul class=\"b\"><li><b>Green<\/b> vomit (the cardinal sign), often sudden<\/li><\/ul><\/div><\/div>",b:[[1, "Stool. &lt;b&gt;Redcurrant jelly&lt;/b&gt; (blood and mucus): &lt;b&gt;late&lt;/b&gt; sign, present in fewer than half."], [2, "Examination. &lt;b&gt;Sausage-shaped mass&lt;/b&gt; (often right upper quadrant), empty right lower quadrant; distension; &lt;b&gt;shock&lt;/b&gt; if late."], [3, "Older children. Look for a &lt;b&gt;lead point&lt;/b&gt;: &lt;b&gt;HSP&lt;/b&gt;, Meckel's, polyp, &lt;b&gt;lymphoma&lt;/b&gt;, cystic fibrosis."], [4, "Bilious vomiting. &lt;b&gt;Green&lt;/b&gt; vomit (the cardinal sign), often sudden."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Abdomen<\/h3><ul class=\"b\"><li>May be <b>normal early<\/b>; later <b>distension<\/b>, tenderness<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Stool<\/h3><ul class=\"b\"><li><b>Blood<\/b> per rectum (bowel ischaemia)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Systemic<\/h3><ul class=\"b\"><li><b>Shock<\/b>, lethargy, peritonitis (late)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Older children<\/h3><ul class=\"b\"><li>Intermittent abdominal pain and vomiting, faltering growth (chronic volvulus or bands)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">Don't wait for <b>redcurrant jelly stool<\/b>: it's <b>late<\/b>. Episodic pain with <b>pallor<\/b> and <b>lethargy<\/b> is enough to refer.<\/div>",b:[[1, "Abdomen. May be &lt;b&gt;normal early&lt;/b&gt;; later &lt;b&gt;distension&lt;/b&gt;, tenderness."], [2, "Stool. &lt;b&gt;Blood&lt;/b&gt; per rectum (bowel ischaemia)."], [3, "Systemic. &lt;b&gt;Shock&lt;/b&gt;, lethargy, peritonitis (late)."], [4, "Older children. Intermittent abdominal pain and vomiting, faltering growth (chronic volvulus or bands)."], [5, "Don't wait for redcurrant jelly stool: it's late. Episodic pain with pallor and lethargy is enough to refer."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Abdominal ultrasound<\/h3><ul class=\"b\"><li><b>Intussusception<\/b>: <b>target (doughnut) sign<\/b>; very sensitive<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Upper GI contrast study<\/h3><ul class=\"b\"><li><b>Malrotation<\/b>: abnormal position of the duodenojejunal flexure; '<b>corkscrew<\/b>' in volvulus<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Abdominal X-ray<\/h3><ul class=\"b\"><li>Obstruction, perforation (free air); may be normal early<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Blood gas, FBC, U&E, lactate<\/h3><ul class=\"b\"><li>Dehydration, ischaemia<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Intussusception: ultrasound. Malrotation: upper GI contrast.<\/b> Neither should delay <b>emergency referral<\/b>.<\/div>",b:[[1, "Abdominal ultrasound. &lt;b&gt;Intussusception&lt;/b&gt;: &lt;b&gt;target (doughnut) sign&lt;/b&gt;; very sensitive."], [2, "Upper GI contrast study. &lt;b&gt;Malrotation&lt;/b&gt;: abnormal position of the duodenojejunal flexure; '&lt;b&gt;corkscrew&lt;/b&gt;' in volvulus."], [3, "Abdominal X-ray. Obstruction, perforation (free air); may be normal early."], [4, "Blood gas, FBC, U&E, lactate. Dehydration, ischaemia."], [5, "Intussusception: ultrasound. Malrotation: upper GI contrast. Neither should delay emergency referral."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Suspected intussusception<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Same-day<\/b> (urgent) referral to paediatric surgery / emergency department<\/b><\/li><li> Bowel ischaemia within hours<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Bilious vomiting in a baby<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Emergency<\/b> referral (999 if unwell)<\/b><\/li><li> Volvulus can kill the bowel within hours<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Shock, peritonism<\/h3><ul class=\"b\"><li><b>999<\/b>; resuscitate<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Intussusception, stable<\/h3><ul class=\"b\"><li><b>Air (or contrast) enema reduction<\/b> under imaging (works in about 80–90%)<\/li><li>Avoids surgery<\/li><\/ul><\/div><\/div>",b:[[1, "Suspected intussusception. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same-day&lt;/b&gt; (urgent) referral to paediatric surgery / emergency department&lt;/b&gt;. Bowel ischaemia within hours."], [2, "Bilious vomiting in a baby. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Emergency&lt;/b&gt; referral (999 if unwell)&lt;/b&gt;. Volvulus can kill the bowel within hours."], [3, "Shock, peritonism. &lt;b&gt;999&lt;/b&gt;; resuscitate."], [4, "Intussusception, stable. &lt;b&gt;Air (or contrast) enema reduction&lt;/b&gt; under imaging (works in about 80–90%). Avoids surgery."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Intussusception, perforation, peritonitis, failed enema<\/h3><ul class=\"b\"><li><b>Surgery<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Malrotation with volvulus<\/h3><ul class=\"b\"><li><b>Emergency laparotomy<\/b> (Ladd's procedure)<\/li><li>Save the bowel<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>After reduction of intussusception<\/h3><ul class=\"b\"><li>Recurrence in about <b>10%<\/b>, often within days: warn parents<\/li><li>Return if symptoms recur<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>After the rotavirus vaccine<\/h3><ul class=\"b\"><li>Tell parents to seek help urgently for <b>crying with pallor, drawing up legs, vomiting, blood in nappy<\/b>, especially in the <b>week after the first dose<\/b><\/li><li>Small vaccine-related risk<\/li><\/ul><\/div><\/div>",b:[[1, "Intussusception, perforation, peritonitis, failed enema. &lt;b&gt;Surgery&lt;/b&gt;."], [2, "Malrotation with volvulus. &lt;b&gt;Emergency laparotomy&lt;/b&gt; (Ladd's procedure). Save the bowel."], [3, "After reduction of intussusception. Recurrence in about &lt;b&gt;10%&lt;/b&gt;, often within days: warn parents. Return if symptoms recur."], [4, "After the rotavirus vaccine. Tell parents to seek help urgently for &lt;b&gt;crying with pallor, drawing up legs, vomiting, blood in nappy&lt;/b&gt;, especially in the &lt;b&gt;week after the first dose&lt;/b&gt;. Small vaccine-related risk."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Rotavirus vaccine and intussusception<\/h3><ul class=\"b\"><li>The oral rotavirus vaccine (8 and 12 weeks) carries a small increased risk of intussusception (about 2 extra cases per 100,000 vaccinated babies), mainly in the 7 days after the first dose. Because the background risk of intussusception rises with age, the…<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\">Rotavirus vaccine: first dose by <b>15 weeks<\/b>, second by <b>24 weeks<\/b>; <b>no vaccine<\/b> after a previous <b>intussusception<\/b>.<\/div>",b:[[1, "Rotavirus vaccine and intussusception. The oral rotavirus vaccine (8 and 12 weeks) carries a small increased risk of intussusception (about 2 extra cases per 100,000 vaccinated babies), mainly in the 7 days after the first dose. Because the background risk of intussusception rises with age, the…."], [2, "Rotavirus vaccine: first dose by 15 weeks, second by 24 weeks; no vaccine after a previous intussusception."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Prescribing<\/h3><ul class=\"b\"><li>No medicines treat these conditions in primary care. Don't give antiemetics or laxatives to a baby with suspected obstruction; don't delay referral to give analgesia (pain relief can be given in hospital). In hospital: IV fluids, nasogastric decompression,…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Bilious vomiting in any baby<\/h3><ul class=\"b\"><li>Paediatric surgery / emergency<\/li><li><b style=\"color:var(--red)\"><b>Immediately<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Episodic screaming with pallor, vomiting, lethargy, redcurrant jelly…<\/h3><ul class=\"b\"><li>Paediatric surgery / emergency<\/li><li><b style=\"color:var(--red)\"><b>Same day, urgently<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Shock<\/h3><ul class=\"b\"><li>999<\/li><li><b style=\"color:var(--red)\"><b>Immediately<\/b><\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Prescribing. No medicines treat these conditions in primary care. Don't give antiemetics or laxatives to a baby with suspected obstruction; don't delay referral to give analgesia (pain relief can be given in hospital). In hospital: IV fluids, nasogastric decompression,…."], [2, "Bilious vomiting in any baby. Paediatric surgery / emergency. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Immediately&lt;/b&gt;&lt;/b&gt;."], [3, "Episodic screaming with pallor, vomiting, lethargy, redcurrant jelly…. Paediatric surgery / emergency. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day, urgently&lt;/b&gt;&lt;/b&gt;."], [4, "Shock. 999. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Immediately&lt;/b&gt;&lt;/b&gt;."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Recurrent intermittent pain and bilious vomiting in an older child<\/h3><ul class=\"b\"><li>Paediatric surgery<\/li><li><b>Urgent<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Recurrent intermittent pain and bilious vomiting in an older child. Paediatric surgery. &lt;b&gt;Urgent&lt;/b&gt;."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Amelia, 8 months old, had a cold last week. Since this morning she has had episodes of screaming, every 20 minutes, drawing up her legs and going pale; in between she's quiet and floppy. She has vomited three times. Her last nappy had dark red, jelly-like…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Episodic screaming with pallor, lethargy, vomiting, redcurrant jelly stool and sausage mass at 8 months: intussusception<\/li><li><b>Diagnose<\/b>: Hospital: ultrasound (target sign)<\/li><li><b>Manage<\/b>: Emergency referral (999 given tachycardia and slow capillary refill); IV fluids; air enema reduction if stable; surgery if perforated or fails<\/li><li><b>Prescribe<\/b>: No antiemetics; IV fluids in hospital<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>If she had no blood in her stool but the same episodes and pallor?<\/h3><ul class=\"b\"><li><b>Still refer urgently<\/b>: redcurrant jelly is late<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Her 2-week-old cousin is vomiting green fluid. Action?<\/h3><ul class=\"b\"><li><b>Malrotation<\/b> until proven otherwise: emergency<\/li><\/ul><\/div><\/div>",b:[[1, "The case. Amelia, 8 months old, had a cold last week. Since this morning she has had episodes of screaming, every 20 minutes, drawing up her legs and going pale; in between she's quiet and floppy. She has vomited three times. Her last nappy had dark red, jelly-like…."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Episodic screaming with pallor, lethargy, vomiting, redcurrant jelly stool and sausage mass at 8 months: intussusception. &lt;b&gt;Diagnose&lt;/b&gt;: Hospital: ultrasound (target sign). &lt;b&gt;Manage&lt;/b&gt;: Emergency referral (999 given tachycardia and slow capillary refill); IV fluids; air enema reduction if stable; surgery if perforated or fails. &lt;b&gt;Prescribe&lt;/b&gt;: No antiemetics; IV fluids in hospital."], [3, "If she had no blood in her stool but the same episodes and pallor?. &lt;b&gt;Still refer urgently&lt;/b&gt;: redcurrant jelly is late."], [4, "Her 2-week-old cousin is vomiting green fluid. Action?. &lt;b&gt;Malrotation&lt;/b&gt; until proven otherwise: emergency."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>After air enema reduction, what should parents watch for?<\/h3><ul class=\"b\"><li><b>Recurrence<\/b> (about 10%), often within days<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Her baby brother is due his first rotavirus vaccine at 16 weeks. Can…<\/h3><ul class=\"b\"><li><b>No<\/b>: first dose not after <b>15 weeks<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>If she were 6 years old?<\/h3><ul class=\"b\"><li>Look for a <b>lead point<\/b>: HSP, lymphoma, Meckel's<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Abdominal emergencies in babies are built on <b>age<\/b>, <b>colour of the vomit<\/b>, and <b>pain with pallor<\/b>.<\/div>",b:[[1, "After air enema reduction, what should parents watch for?. &lt;b&gt;Recurrence&lt;/b&gt; (about 10%), often within days."], [2, "Her baby brother is due his first rotavirus vaccine at 16 weeks. Can…. &lt;b&gt;No&lt;/b&gt;: first dose not after &lt;b&gt;15 weeks&lt;/b&gt;."], [3, "If she were 6 years old?. Look for a &lt;b&gt;lead point&lt;/b&gt;: HSP, lymphoma, Meckel's."], [4, "Abdominal emergencies in babies are built on age, colour of the vomit, and pain with pallor."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Waiting for redcurrant jelly stool (late) before referring<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Urgent same-day referral for suspected intussusception: Episodic screaming with pallor, lethargy and vomiting at this…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Calling episodic screaming with pallor colic or gastroenteritis<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Emergency surgical referral for possible malrotation with volvulus: Bilious vomiting in a newborn is a surgical…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Being reassured because the baby is well between episodes<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Abdominal ultrasound: Ultrasound is the investigation of choice (target sign).<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT16)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Classic, green vomit, lead point, lethargy<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>Ultrasound, contrast study<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>After vaccine, recurrence<\/div><div class=\"num r\" data-i=\"4\"><b>Treatment and vaccine<\/b>Air enema, age limits<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Abdominal emergencies in babies are built on age, colour of the vomit, and pain with pallor.<\/div><\/div>",b:[[1, "Recognise: Classic, green vomit, lead point, lethargy."], [2, "Diagnose: Ultrasound, contrast study."], [3, "Decisions: After vaccine, recurrence."], [4, "Treatment and vaccine: Air enema, age limits."], [5, "Abdominal emergencies in babies are built on age, colour of the vomit, and pain with pallor."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

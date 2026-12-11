@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glomerulonephritis and haematuria in children · Children and Young People · Volume 3 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 3</a></nav>
+<h1>Glomerulonephritis and haematuria in children</h1>
+<p class="sub">Topic 24 of Core Children and Young People for the GP AKT · Volume 3, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Glomerulonephritis and haematuria in children data ---------- */
+const QS=[["An 8-year-old girl has dark brown urine and a puffy face. She had tonsillitis 2 weeks ago. BP is 135/90 (above the 99th centile) and she's passed little urine today. Dipstick shows blood 3+ and protein 2+. What is the most appropriate action?", ["Treat as a UTI with trimethoprim", "Routine nephrology referral", "Repeat dipstick in 2 weeks", "Same-day paediatric referral for suspected post-streptococcal glomerulonephritis", "Start an ACE inhibitor in primary care"], 3, "Same-day paediatric referral for suspected post-streptococcal glomerulonephritis. Nephritic syndrome after a strep throat suggests PSGN with hypertension and oliguria."], ["A 14-year-old boy has had visible red urine on three occasions, each starting a day or two after a cold. Between episodes he's well with normal BP. What is the most likely diagnosis?", ["Post-streptococcal glomerulonephritis", "IgA nephropathy", "Nephrotic syndrome", "UTI", "Kidney stones"], 1, "IgA nephropathy. Visible haematuria 1–2 days after URTIs suggests IgA nephropathy."], ["A 9-year-old with suspected post-streptococcal glomerulonephritis has blood tests. Which result most supports this diagnosis?", ["Raised C3", "Positive ANCA", "Low platelets", "Raised IgE", "Low C3 with raised anti-streptococcal antibodies (ASO or anti-DNase B)"], 4, "Low C3 with raised anti-streptococcal antibodies (ASO or anti-DNase B). PSGN consumes complement, lowering C3."], ["A 7-year-old's mother is alarmed by red urine this morning. The child is well with normal BP. Urine dipstick is negative for blood. He had beetroot salad last night. What is the most appropriate response?", ["Same-day referral", "Reassure: red urine with a dipstick negative for blood is due to pigment (such as beetroot)", "Urine culture and antibiotics", "Renal ultrasound", "Check C3"], 1, "Reassure: red urine with a dipstick negative for blood is due to pigment (such as beetroot). Red urine without blood on dipstick is from pigments."], ["A 10-year-old boy has non-visible haematuria found on a dipstick done for abdominal pain. Repeat dipsticks over 4 weeks are persistently positive for blood. BP is normal, there's no proteinuria and creatinine is normal. There's no family history of kidney disease. What is the most appropriate management?", ["Same-day referral", "Cystoscopy", "No further action ever", "Start an ACE inhibitor", "Routine referral to paediatrics or paediatric nephrology"], 4, "Routine referral to paediatrics or paediatric nephrology. Isolated persistent non-visible haematuria needs routine specialist assessment."], ["An 8-year-old with post-streptococcal glomerulonephritis is admitted with hypertension. She develops a severe headache, vomiting and a seizure. What is the most likely cause?", ["Hypertensive encephalopathy", "Meningitis", "Febrile convulsion", "Migraine", "Hypoglycaemia"], 0, "Hypertensive encephalopathy. Severe hypertension in nephritis can cause encephalopathy."], ["The parents of a 9-year-old with post-streptococcal glomerulonephritis ask whether the penicillin she's been prescribed will cure her kidneys. What is the most accurate answer?", ["Yes: it treats the kidney inflammation", "Yes: if taken for 6 months", "No: it clears any remaining streptococcus; the kidney inflammation is an immune reaction that usually settles over weeks", "No: antibiotics are harmful", "It prevents relapse"], 2, "No: it clears any remaining streptococcus; the kidney inflammation is an immune reaction that usually settles over weeks. Antibiotics eradicate strep but don't alter the nephritis."], ["A 12-year-old boy has persistent non-visible haematuria. His maternal uncle needed dialysis in his twenties and was deaf. What diagnosis should be considered?", ["IgA nephropathy", "PSGN", "Alport syndrome", "Nephrotic syndrome", "Wilms tumour"], 2, "Alport syndrome. Haematuria with a family history of kidney failure and deafness suggests Alport syndrome."], ["An 8-year-old with post-streptococcal glomerulonephritis had a low C3 at presentation. At 12 weeks, her C3 is still low and she still has proteinuria. What is the most appropriate interpretation?", ["Typical recovery", "Start penicillin prophylaxis", "Repeat in a year", "Not typical of PSGN: refer to nephrology to look for another glomerulonephritis", "Reassure"], 3, "Not typical of PSGN: refer to nephrology to look for another glomerulonephritis. C3 should normalise by 8 weeks in PSGN."], ["A 6-year-old has visible haematuria, dysuria and frequency. Dipstick shows blood, nitrites and leucocytes. BP is normal. What is the most appropriate management?", ["Send urine for culture, treat as a UTI, and repeat the dipstick after treatment to ensure haematuria has cleared", "Same-day nephrology referral", "Check C3", "Renal biopsy", "No treatment"], 0, "Send urine for culture, treat as a UTI, and repeat the dipstick after treatment to ensure haematuria has cleared. Haematuria with UTI features should be treated as a UTI first."]];
+const SRT19=[["Confusing PSGN timing (1–3 weeks) with IgA (1–2 days)", "Trap", "An exam trap"], ["Same-day paediatric referral for suspected post-streptococcal glomerulonephritis: Nephritic syndrome after a strep…", "Correct", ""], ["Forgetting low C3 in PSGN (normal in IgA)", "Trap", "An exam trap"], ["IgA nephropathy: Visible haematuria 1–2 days after URTIs suggests IgA nephropathy.", "Correct", ""], ["Not checking BP in a child with haematuria", "Trap", "An exam trap"], ["Low C3 with raised anti-streptococcal antibodies (ASO or anti-DNase B): PSGN consumes complement, lowering C3.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 24",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">24<\/div><div><b style=\"font-size:20px\">Glomerulonephritis and haematuria in children<\/b><p>Nephritic syndrome, post-streptococcal glomerulonephritis (1–3 weeks after infection, low C3), IgA nephropathy (1–2 days after infection), assessing visible and non-visible haematuria, blood pressure and urine checks, and when to refer<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>nephritic syndrome<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>post-streptococcal GN<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>IgA nephropathy<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>haematuria assessment<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>referral<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 24: Glomerulonephritis and haematuria in children."], [1, "nephritic syndrome."], [2, "post-streptococcal GN."], [3, "IgA nephropathy."], [4, "haematuria assessment."], [5, "referral."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What glomerulonephritis is<\/h3><ul class=\"b\"><li>Glomerulonephritis is inflammation of the glomeruli, the kidney's filters. When inflamed they let through red blood cells (haematuria, often turning the urine cola- or tea-coloured) and some protein, and they filter less, so the child retains salt and water:…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What glomerulonephritis is<\/h3><ul class=\"b\"><li>In children the commonest cause is post-streptococcal glomerulonephritis (PSGN), an immune reaction 1–3 weeks after a strep throat (or 2–6 weeks after impetigo). It usually recovers fully. IgA nephropathy causes visible haematuria within 1–2 days of a cold…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>1–3 weeks after strep throat (2–6 after impetigo)<\/h3><ul class=\"b\"><li><b>1–2 days<\/b> after URTI (synpharyngitic)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Nephritic: oedema, hypertension, oliguria<\/h3><ul class=\"b\"><li>Often <b>visible haematuria<\/b> alone<\/li><\/ul><\/div><\/div>",b:[[1, "What glomerulonephritis is. Glomerulonephritis is inflammation of the glomeruli, the kidney's filters. When inflamed they let through red blood cells (haematuria, often turning the urine cola- or tea-coloured) and some protein, and they filter less, so the child retains salt and water:…."], [2, "What glomerulonephritis is. In children the commonest cause is post-streptococcal glomerulonephritis (PSGN), an immune reaction 1–3 weeks after a strep throat (or 2–6 weeks after impetigo). It usually recovers fully. IgA nephropathy causes visible haematuria within 1–2 days of a cold…."], [3, "1–3 weeks after strep throat (2–6 after impetigo). &lt;b&gt;1–2 days&lt;/b&gt; after URTI (synpharyngitic)."], [4, "Nephritic: oedema, hypertension, oliguria. Often &lt;b&gt;visible haematuria&lt;/b&gt; alone."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Low C3 (recovers by 8 weeks)<\/h3><ul class=\"b\"><li><b>Normal<\/b> complement<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Raised ASO / anti-DNase B<\/h3><ul class=\"b\"><li>Recurrent episodes<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Usually full recovery<\/h3><ul class=\"b\"><li>Variable; some progress<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>GPs see children with <b>dark urine<\/b>, <b>puffy faces<\/b>, or <b>blood on a dipstick<\/b> done for another reason. The skills are <b>recognising nephritis<\/b>, checking <b>BP and urine<\/b>, recognising <b>who needs same-day referral<\/b>, and assessing <b>haematuria<\/b> sensibly.<\/li><\/ul><\/div><\/div>",b:[[1, "Low C3 (recovers by 8 weeks). &lt;b&gt;Normal&lt;/b&gt; complement."], [2, "Raised ASO / anti-DNase B. Recurrent episodes."], [3, "Usually full recovery. Variable; some progress."], [4, "Why it matters in UK general practice. GPs see children with &lt;b&gt;dark urine&lt;/b&gt;, &lt;b&gt;puffy faces&lt;/b&gt;, or &lt;b&gt;blood on a dipstick&lt;/b&gt; done for another reason. The skills are &lt;b&gt;recognising nephritis&lt;/b&gt;, checking &lt;b&gt;BP and urine&lt;/b&gt;, recognising &lt;b&gt;who needs same-day referral&lt;/b&gt;, and assessing &lt;b&gt;haematuria&lt;/b&gt; sensibly."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Nephritic syndrome<\/h3><ul class=\"b\"><li>Haematuria, hypertension, oedema, oliguria, renal impairment<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Visible (macroscopic) haematuria<\/h3><ul class=\"b\"><li>Blood seen in the urine (red, brown, cola)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Non-visible haematuria<\/h3><ul class=\"b\"><li>Blood on dipstick or microscopy only<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>C3<\/h3><ul class=\"b\"><li>Complement protein: consumed (low) in PSGN<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Timing<\/b> tells them apart: <b>weeks<\/b> after strep = PSGN; <b>days<\/b> after a cold = IgA.<\/div>",b:[[1, "Nephritic syndrome. Haematuria, hypertension, oedema, oliguria, renal impairment."], [2, "Visible (macroscopic) haematuria. Blood seen in the urine (red, brown, cola)."], [3, "Non-visible haematuria. Blood on dipstick or microscopy only."], [4, "C3. Complement protein: consumed (low) in PSGN."], [5, "Timing tells them apart: weeks after strep = PSGN; days after a cold = IgA."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Urine<\/h3><ul class=\"b\"><li><b>Cola- or tea-coloured<\/b> (visible haematuria); <b>reduced volume<\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Oedema<\/h3><ul class=\"b\"><li><b>Periorbital<\/b>, mild generalised<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Hypertension<\/h3><ul class=\"b\"><li>Headache; in severe cases <b>encephalopathy<\/b> (seizures, confusion)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>History<\/h3><ul class=\"b\"><li><b>Sore throat 1–3 weeks<\/b> ago or <b>impetigo 2–6 weeks<\/b> ago (PSGN); cold <b>1–2 days<\/b> ago (IgA)<\/li><\/ul><\/div><\/div>",b:[[1, "Urine. &lt;b&gt;Cola- or tea-coloured&lt;/b&gt; (visible haematuria); &lt;b&gt;reduced volume&lt;/b&gt;."], [2, "Oedema. &lt;b&gt;Periorbital&lt;/b&gt;, mild generalised."], [3, "Hypertension. Headache; in severe cases &lt;b&gt;encephalopathy&lt;/b&gt; (seizures, confusion)."], [4, "History. &lt;b&gt;Sore throat 1–3 weeks&lt;/b&gt; ago or &lt;b&gt;impetigo 2–6 weeks&lt;/b&gt; ago (PSGN); cold &lt;b&gt;1–2 days&lt;/b&gt; ago (IgA)."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Other<\/h3><ul class=\"b\"><li>Lethargy, loin pain, breathlessness (fluid overload)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>UTI<\/h3><ul class=\"b\"><li>Dysuria, frequency, fever; nitrites/leucocytes<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Trauma<\/h3><ul class=\"b\"><li>History of injury<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Stones<\/h3><ul class=\"b\"><li>Colicky loin pain<\/li><\/ul><\/div><\/div>",b:[[1, "Other. Lethargy, loin pain, breathlessness (fluid overload)."], [2, "UTI. Dysuria, frequency, fever; nitrites/leucocytes."], [3, "Trauma. History of injury."], [4, "Stones. Colicky loin pain."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>HSP<\/h3><ul class=\"b\"><li>Rash, joints, abdominal pain (topic 82)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>HUS<\/h3><ul class=\"b\"><li>Bloody diarrhoea, pallor, oliguria (topic 85)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Menstruation, vigorous exercise<\/h3><ul class=\"b\"><li>Context; repeat dipstick<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Beetroot, food dyes, rifampicin<\/h3><ul class=\"b\"><li><b>Dipstick negative<\/b> for blood<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">Red urine with a <b>negative dipstick<\/b> = pigment (beetroot, drugs), not blood.<\/div>",b:[[1, "HSP. Rash, joints, abdominal pain (topic 82)."], [2, "HUS. Bloody diarrhoea, pallor, oliguria (topic 85)."], [3, "Menstruation, vigorous exercise. Context; repeat dipstick."], [4, "Beetroot, food dyes, rifampicin. &lt;b&gt;Dipstick negative&lt;/b&gt; for blood."], [5, "Red urine with a negative dipstick = pigment (beetroot, drugs), not blood."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Blood pressure (child-size cuff)<\/h3><ul class=\"b\"><li>Hypertension = nephritis<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Urine dipstick: blood, protein, nitrites, leucocytes<\/h3><ul class=\"b\"><li>Nephritis vs UTI<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Urine MC&S<\/h3><ul class=\"b\"><li>UTI<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Urine PCR/ACR<\/h3><ul class=\"b\"><li>Quantify protein<\/li><\/ul><\/div><\/div>",b:[[1, "Blood pressure (child-size cuff). Hypertension = nephritis."], [2, "Urine dipstick: blood, protein, nitrites, leucocytes. Nephritis vs UTI."], [3, "Urine MC&S. UTI."], [4, "Urine PCR/ACR. Quantify protein."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>U&E, creatinine<\/h3><ul class=\"b\"><li>Renal function<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>FBC, C3/C4, ASO / anti-DNase B, throat swab<\/h3><ul class=\"b\"><li>PSGN (low C3)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Weight, fluid balance, oedema<\/h3><ul class=\"b\"><li>Fluid overload<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Family history: kidney disease, deafness<\/h3><ul class=\"b\"><li>Alport syndrome<\/li><\/ul><\/div><\/div>",b:[[1, "U&E, creatinine. Renal function."], [2, "FBC, C3/C4, ASO / anti-DNase B, throat swab. PSGN (low C3)."], [3, "Weight, fluid balance, oedema. Fluid overload."], [4, "Family history: kidney disease, deafness. Alport syndrome."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Hearing, eyes (if family history)<\/h3><ul class=\"b\"><li>Alport<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Non-visible haematuria found incidentally<\/h3><ul class=\"b\"><li>Repeat the dipstick (not during menstruation, exercise or infection). If persistent (2 out of 3 dipsticks over weeks) check BP, protein and creatinine. Isolated persistent non-visible haematuria with normal BP, no protein and normal function → routine…<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">Haematuria + <b>hypertension<\/b> or <b>proteinuria<\/b> = <b>urgent<\/b> nephrology/paediatrics.<\/div>",b:[[1, "Hearing, eyes (if family history). Alport."], [2, "Non-visible haematuria found incidentally. Repeat the dipstick (not during menstruation, exercise or infection). If persistent (2 out of 3 dipsticks over weeks) check BP, protein and creatinine. Isolated persistent non-visible haematuria with normal BP, no protein and normal function → routine…."], [3, "Haematuria + hypertension or proteinuria = urgent nephrology/paediatrics."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Nephritic syndrome (haematuria with hypertension, oedema, oliguria or…<\/h3><ul class=\"b\"><li><b>Same-day paediatric referral<\/b><\/li><li>Fluid overload, hypertensive emergency, AKI<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Visible haematuria in a child (no UTI)<\/h3><ul class=\"b\"><li><b>Refer<\/b> to paediatrics (urgency per BP, protein, creatinine)<\/li><li>Glomerular or structural cause<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Visible haematuria with UTI<\/h3><ul class=\"b\"><li>Treat UTI; <b>repeat dipstick<\/b> after treatment<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>PSGN (hospital)<\/h3><ul class=\"b\"><li><b>Fluid and salt restriction<\/b>, <b>diuretics<\/b> and antihypertensives, <b>antibiotics<\/b> (penicillin) to clear strep; monitor<\/li><li>Usually resolves over weeks<\/li><\/ul><\/div><\/div>",b:[[1, "Nephritic syndrome (haematuria with hypertension, oedema, oliguria or…. &lt;b&gt;Same-day paediatric referral&lt;/b&gt;. Fluid overload, hypertensive emergency, AKI."], [2, "Visible haematuria in a child (no UTI). &lt;b&gt;Refer&lt;/b&gt; to paediatrics (urgency per BP, protein, creatinine). Glomerular or structural cause."], [3, "Visible haematuria with UTI. Treat UTI; &lt;b&gt;repeat dipstick&lt;/b&gt; after treatment."], [4, "PSGN (hospital). &lt;b&gt;Fluid and salt restriction&lt;/b&gt;, &lt;b&gt;diuretics&lt;/b&gt; and antihypertensives, &lt;b&gt;antibiotics&lt;/b&gt; (penicillin) to clear strep; monitor. Usually resolves over weeks."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>PSGN follow-up<\/h3><ul class=\"b\"><li><b>C3 normal by 8 weeks<\/b>; haematuria can persist for months; BP and urine follow-up<\/li><li>Persistently low C3 → other GN<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>IgA nephropathy<\/h3><ul class=\"b\"><li>Paediatric nephrology follow-up (BP, protein); ACE inhibitor if proteinuria<\/li><li>Some progress<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Persistent non-visible haematuria, normal BP and protein<\/h3><ul class=\"b\"><li><b>Routine<\/b> referral<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Family history of kidney disease or deafness<\/h3><ul class=\"b\"><li>Refer (Alport syndrome)<\/li><\/ul><\/div><\/div>",b:[[1, "PSGN follow-up. &lt;b&gt;C3 normal by 8 weeks&lt;/b&gt;; haematuria can persist for months; BP and urine follow-up. Persistently low C3 → other GN."], [2, "IgA nephropathy. Paediatric nephrology follow-up (BP, protein); ACE inhibitor if proteinuria. Some progress."], [3, "Persistent non-visible haematuria, normal BP and protein. &lt;b&gt;Routine&lt;/b&gt; referral."], [4, "Family history of kidney disease or deafness. Refer (Alport syndrome)."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Contacts with strep throat<\/h3><ul class=\"b\"><li>Treat per normal guidance; no routine screening<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\"><b>Nephritic<\/b> child = <b>same-day<\/b> referral.<\/div>",b:[[1, "Contacts with strep throat. Treat per normal guidance; no routine screening."], [2, "Nephritic child = same-day referral."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Phenoxymethylpenicillin<\/h3><ul class=\"b\"><li>Eradicate streptococcus in PSGN (doesn't change the nephritis course)<\/li><li>Hospital/GP<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Furosemide<\/h3><ul class=\"b\"><li>Fluid overload, hypertension<\/li><li>Hospital<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Antihypertensives (amlodipine, etc.)<\/h3><ul class=\"b\"><li>Hypertension<\/li><li>Hospital<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>ACE inhibitor<\/h3><ul class=\"b\"><li>Persistent proteinuria (IgA, chronic GN)<\/li><li>Nephrology<\/li><\/ul><\/div><\/div>",b:[[1, "Phenoxymethylpenicillin. Eradicate streptococcus in PSGN (doesn't change the nephritis course). Hospital/GP."], [2, "Furosemide. Fluid overload, hypertension. Hospital."], [3, "Antihypertensives (amlodipine, etc.). Hypertension. Hospital."], [4, "ACE inhibitor. Persistent proteinuria (IgA, chronic GN). Nephrology."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Avoid NSAIDs<\/h3><ul class=\"b\"><li>Renal impairment<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Nephritic syndrome: hypertension, oliguria, oedema, raised creatinine<\/h3><ul class=\"b\"><li>Paediatrics<\/li><li><b style=\"color:var(--red)\"><b>Same day<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Hypertensive encephalopathy (headache, seizures, confusion)<\/h3><ul class=\"b\"><li>Emergency<\/li><li><b style=\"color:var(--red)\"><b>999<\/b><\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Visible haematuria without UTI<\/h3><ul class=\"b\"><li>Paediatrics<\/li><li>Urgent<\/li><\/ul><\/div><\/div>",b:[[1, "Avoid NSAIDs. Renal impairment."], [2, "Nephritic syndrome: hypertension, oliguria, oedema, raised creatinine. Paediatrics. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day&lt;/b&gt;&lt;/b&gt;."], [3, "Hypertensive encephalopathy (headache, seizures, confusion). Emergency. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;999&lt;/b&gt;&lt;/b&gt;."], [4, "Visible haematuria without UTI. Paediatrics. Urgent."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Haematuria + proteinuria<\/h3><ul class=\"b\"><li>Paediatric nephrology<\/li><li>Urgent<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Isolated persistent non-visible haematuria<\/h3><ul class=\"b\"><li>Paediatrics / nephrology<\/li><li>Routine<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Family history of kidney failure or deafness<\/h3><ul class=\"b\"><li>Paediatric nephrology<\/li><li>Routine<\/li><\/ul><\/div><\/div>",b:[[1, "Haematuria + proteinuria. Paediatric nephrology. Urgent."], [2, "Isolated persistent non-visible haematuria. Paediatrics / nephrology. Routine."], [3, "Family history of kidney failure or deafness. Paediatric nephrology. Routine."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li><b>Maya, 8 years old<\/b>, has <b>dark brown urine<\/b> and a <b>puffy face<\/b> for 2 days. She had <b>tonsillitis 2 weeks ago<\/b>. She has a mild headache; <b>BP is 135/90<\/b> (above the 99th centile for her). She's passed little urine today. <b>Dipstick: blood 3+, protein 2+<\/b>, nitrites negative.<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Cola urine, oedema, hypertension, oliguria 2 weeks after tonsillitis: post-streptococcal glomerulonephritis<\/li><li><b>Diagnose<\/b>: Hospital: raised creatinine, low C3, raised ASO/anti-DNase B<\/li><li><b>Manage<\/b>: Same-day paediatric referral; fluid and salt restriction; antihypertensives and diuretics<\/li><li><b>Prescribe<\/b>: Penicillin to clear strep; furosemide and antihypertensives in hospital; follow C3 to normal by 8 weeks<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>What's the prognosis?<\/h3><ul class=\"b\"><li>Usually <b>full recovery<\/b>; microscopic haematuria may persist for months<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Her C3 is still low at 12 weeks.<\/h3><ul class=\"b\"><li>Not typical PSGN: <b>nephrology<\/b> (other GN)<\/li><\/ul><\/div><\/div>",b:[[1, "The case. &lt;b&gt;Maya, 8 years old&lt;/b&gt;, has &lt;b&gt;dark brown urine&lt;/b&gt; and a &lt;b&gt;puffy face&lt;/b&gt; for 2 days. She had &lt;b&gt;tonsillitis 2 weeks ago&lt;/b&gt;. She has a mild headache; &lt;b&gt;BP is 135/90&lt;/b&gt; (above the 99th centile for her). She's passed little urine today. &lt;b&gt;Dipstick: blood 3+, protein 2+&lt;/b&gt;, nitrites negative."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Cola urine, oedema, hypertension, oliguria 2 weeks after tonsillitis: post-streptococcal glomerulonephritis. &lt;b&gt;Diagnose&lt;/b&gt;: Hospital: raised creatinine, low C3, raised ASO/anti-DNase B. &lt;b&gt;Manage&lt;/b&gt;: Same-day paediatric referral; fluid and salt restriction; antihypertensives and diuretics. &lt;b&gt;Prescribe&lt;/b&gt;: Penicillin to clear strep; furosemide and antihypertensives in hospital; follow C3 to normal by 8 weeks."], [3, "What's the prognosis?. Usually &lt;b&gt;full recovery&lt;/b&gt;; microscopic haematuria may persist for months."], [4, "Her C3 is still low at 12 weeks.. Not typical PSGN: &lt;b&gt;nephrology&lt;/b&gt; (other GN)."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Her cousin, 14, has visible haematuria a day after each cold.<\/h3><ul class=\"b\"><li><b>IgA nephropathy<\/b>: refer<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>She develops a severe headache and a seizure.<\/h3><ul class=\"b\"><li><b>Hypertensive encephalopathy<\/b>: 999<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Will the antibiotics cure the kidney inflammation?<\/h3><ul class=\"b\"><li><b>No<\/b>: they clear strep; the nephritis is immune-mediated<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Nephritis questions test <b>timing after infection<\/b>, <b>C3<\/b>, <b>BP<\/b>, and <b>who needs same-day referral<\/b>.<\/div>",b:[[1, "Her cousin, 14, has visible haematuria a day after each cold.. &lt;b&gt;IgA nephropathy&lt;/b&gt;: refer."], [2, "She develops a severe headache and a seizure.. &lt;b&gt;Hypertensive encephalopathy&lt;/b&gt;: 999."], [3, "Will the antibiotics cure the kidney inflammation?. &lt;b&gt;No&lt;/b&gt;: they clear strep; the nephritis is immune-mediated."], [4, "Nephritis questions test timing after infection, C3, BP, and who needs same-day referral."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Confusing PSGN timing (1–3 weeks) with IgA (1–2 days)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Same-day paediatric referral for suspected post-streptococcal glomerulonephritis: Nephritic syndrome after a strep…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Forgetting low C3 in PSGN (normal in IgA)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>IgA nephropathy: Visible haematuria 1–2 days after URTIs suggests IgA nephropathy.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Not checking BP in a child with haematuria<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Low C3 with raised anti-streptococcal antibodies (ASO or anti-DNase B): PSGN consumes complement, lowering C3.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT19)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>IgA, pigment, encephalopathy, Alport<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>C3<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Same day, routine, UTI<\/div><div class=\"num r\" data-i=\"4\"><b>Prescribe<\/b>Antibiotics in PSGN<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Nephritis questions test timing after infection, C3, BP, and who needs same-day referral.<\/div><\/div>",b:[[1, "Recognise: IgA, pigment, encephalopathy, Alport."], [2, "Diagnose: C3."], [3, "Decisions: Same day, routine, UTI."], [4, "Prescribe: Antibiotics in PSGN."], [5, "Nephritis questions test timing after infection, C3, BP, and who needs same-day referral."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

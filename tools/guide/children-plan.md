@@ -50,21 +50,21 @@ Volumes: 1 Normal child, screening, acutely unwell, newborn · 2 Infections and 
 | 37 | Stridor: epiglottitis and foreign bodies (including nose and ear) | ★★★ | 2 | C | published 10 Dec 2026 |
 | 38 | Sleep apnoea | ★★ | 2 | C | published 10 Dec 2026 |
 | 39 | Cystic fibrosis | ★★ | 2 | C | published 10 Dec 2026 |
-| 40 | Gastroenteritis and dehydration | ★★★★★ | 3 | C | to do |
-| 41 | Constipation (including soiling) | ★★★★★ | 3 | C | to do |
-| 42 | Reflux in infants (including Sandifer syndrome) | ★★★ | 3 | C | to do |
-| 43 | Cow's milk protein allergy | ★★★★ | 3 | C | to do |
-| 44 | Food allergy and allergy testing | ★★★ | 3 | C | to do |
-| 45 | Infantile colic | ★★ | 3 | C | to do |
-| 46 | Pyloric stenosis | ★★★★ | 3 | C | to do |
-| 47 | Intussusception and malrotation | ★★★★ | 3 | C | to do |
-| 48 | Appendicitis | ★★ | 3 | C | to do |
-| 49 | Functional abdominal pain (including abdominal migraine) | ★★★ | 3 | C | to do |
-| 50 | Coeliac disease | ★★★ | 3 | C | to do |
-| 51 | Inflammatory bowel disease | ★★ | 3 | C | to do |
-| 52 | Hirschsprung disease | ★★ | 3 | C | to do |
-| 53 | Rectal bleeding: fissure, Meckel's diverticulum and polyps | ★★★ | 3 | C | to do |
-| 54 | Inguinal and umbilical hernias (including obstructed hernias) | ★★ | 3 | C | to do |
+| 40 | Gastroenteritis and dehydration | ★★★★★ | 3 | C | published 11 Dec 2026 |
+| 41 | Constipation (including soiling) | ★★★★★ | 3 | C | published 11 Dec 2026 |
+| 42 | Reflux in infants (including Sandifer syndrome) | ★★★ | 3 | C | published 11 Dec 2026 |
+| 43 | Cow's milk protein allergy | ★★★★ | 3 | C | published 11 Dec 2026 |
+| 44 | Food allergy and allergy testing | ★★★ | 3 | C | published 11 Dec 2026 |
+| 45 | Infantile colic | ★★ | 3 | C | published 11 Dec 2026 |
+| 46 | Pyloric stenosis | ★★★★ | 3 | C | published 11 Dec 2026 |
+| 47 | Intussusception and malrotation | ★★★★ | 3 | C | published 11 Dec 2026 |
+| 48 | Appendicitis | ★★ | 3 | C | published 11 Dec 2026 |
+| 49 | Functional abdominal pain (including abdominal migraine) | ★★★ | 3 | C | published 11 Dec 2026 |
+| 50 | Coeliac disease | ★★★ | 3 | C | published 11 Dec 2026 |
+| 51 | Inflammatory bowel disease | ★★ | 3 | C | published 11 Dec 2026 |
+| 52 | Hirschsprung disease | ★★ | 3 | C | published 11 Dec 2026 |
+| 53 | Rectal bleeding: fissure, Meckel's diverticulum and polyps | ★★★ | 3 | C | published 11 Dec 2026 |
+| 54 | Inguinal and umbilical hernias (including obstructed hernias) | ★★ | 3 | C | published 11 Dec 2026 |
 | 55 | Neonatal jaundice (including prolonged jaundice and biliary atresia) | ★★★★★ | 1 | C | published 10 Dec 2026 |
 | 56 | Neonatal sepsis and neonatal herpes | ★★★ | 1 | C | published 10 Dec 2026 |
 | 57 | Birthmarks (including haemangiomas needing referral) | ★★★ | 1 | C | published 10 Dec 2026 |
@@ -86,16 +86,16 @@ Volumes: 1 Normal child, screening, acutely unwell, newborn · 2 Infections and 
 | 73 | Eating disorders | ★★★ | 4 | C | to do |
 | 74 | Bullying and cyberbullying | ★ | 4 | C | to do |
 | 75 | Substance misuse and vaping | ★★ | 4 | C | to do |
-| 76 | Bedwetting | ★★★★ | 3 | C | to do |
-| 77 | Daytime wetting | ★★ | 3 | C | to do |
-| 78 | Undescended testis | ★★★★ | 3 | C | to do |
-| 79 | Acute scrotum and testicular torsion | ★★★★ | 3 | C | to do |
-| 80 | Phimosis, balanitis and hydrocele | ★★ | 3 | C | to do |
-| 81 | Hypospadias and labial adhesions | ★★ | 3 | C | to do |
-| 82 | Henoch–Schönlein purpura (IgA vasculitis) | ★★★★ | 3 | C | to do |
-| 83 | Nephrotic syndrome | ★★ | 3 | C | to do |
-| 84 | Glomerulonephritis | ★★ | 3 | C | to do |
-| 85 | Haemolytic uraemic syndrome (HUS) | ★★ | 3 | C | to do |
+| 76 | Bedwetting | ★★★★ | 3 | C | published 11 Dec 2026 |
+| 77 | Daytime wetting | ★★ | 3 | C | published 11 Dec 2026 |
+| 78 | Undescended testis | ★★★★ | 3 | C | published 11 Dec 2026 |
+| 79 | Acute scrotum and testicular torsion | ★★★★ | 3 | C | published 11 Dec 2026 |
+| 80 | Phimosis, balanitis and hydrocele | ★★ | 3 | C | published 11 Dec 2026 |
+| 81 | Hypospadias and labial adhesions | ★★ | 3 | C | published 11 Dec 2026 |
+| 82 | Henoch–Schönlein purpura (IgA vasculitis) | ★★★★ | 3 | C | published 11 Dec 2026 |
+| 83 | Nephrotic syndrome | ★★ | 3 | C | published 11 Dec 2026 |
+| 84 | Glomerulonephritis | ★★ | 3 | C | published 11 Dec 2026 |
+| 85 | Haemolytic uraemic syndrome (HUS) | ★★ | 3 | C | published 11 Dec 2026 |
 | 86 | Limping child | ★★★★★ | 5 | C | to do |
 | 87 | Developmental dysplasia of the hip (DDH) | ★★★★ | 5 | C | to do |
 | 88 | Osteomyelitis | ★★★ | 5 | C | to do |

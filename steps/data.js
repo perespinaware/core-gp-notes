@@ -1063,19 +1063,19 @@ const STEPS=[
   "Same day: under 3, fever, 9+ with painful hip, NAI",
   "Transient synovitis: ibuprofen, review in 48 h",
   "Refer Perthes, JIA (with eye screening)"]},
- {id:"cgastro",kw:"gastroenteritis dehydration shock oral rehydration 50 ml/kg CG84 HUS STEC stool sample exclusion 48 hours",cat:"children",topic:"Gastroenteritis and dehydration",src:"NICE CG84",url:"https://www.nice.org.uk/guidance/cg84",lesson:"../children/",steps:[
+ {id:"cgastro",kw:"gastroenteritis dehydration shock oral rehydration 50 ml/kg CG84 HUS STEC stool sample exclusion 48 hours",cat:"children",topic:"Gastroenteritis and dehydration",src:"NICE CG84",url:"https://www.nice.org.uk/guidance/cg84",lesson:"../children/gastroenteritis-dehydration.html",steps:[
   "Assess dehydration vs shock",
   "Look for red flags of another diagnosis",
   "Continue feeds; ORS 50 ml/kg over 4 h if dehydrated",
   "Shock or failure: IV fluids in hospital",
   "No antidiarrhoeals; exclusion 48 h"]},
- {id:"cconst",kw:"constipation children CG99 macrogol disimpaction maintenance Hirschsprung soiling red flags",cat:"children",topic:"Constipation and soiling",src:"NICE CG99",url:"https://www.nice.org.uk/guidance/cg99",lesson:"../children/",steps:[
+ {id:"cconst",kw:"constipation children CG99 macrogol disimpaction maintenance Hirschsprung soiling red flags",cat:"children",topic:"Constipation and soiling",src:"NICE CG99",url:"https://www.nice.org.uk/guidance/cg99",lesson:"../children/constipation-children.html",steps:[
   "History and examination; look for red flags",
   "Assess for impaction",
   "Disimpact with escalating macrogol",
   "Maintain for months, then wean slowly",
   "Behaviour support; refer if not better in 3 months"]},
- {id:"cabdo",kw:"abdominal pain vomiting intussusception pyloric stenosis volvulus bilious appendicitis coeliac torsion DKA functional",cat:"children",topic:"Abdominal pain and vomiting",src:"NICE CKS · NG20",url:"https://www.nice.org.uk/guidance/ng20",lesson:"../children/",steps:[
+ {id:"cabdo",kw:"abdominal pain vomiting intussusception pyloric stenosis volvulus bilious appendicitis coeliac torsion DKA functional",cat:"children",topic:"Abdominal pain and vomiting",src:"NICE CKS · NG20",url:"https://www.nice.org.uk/guidance/ng20",lesson:"../children/intussusception-malrotation.html",steps:[
   "Think surgical causes by age",
   "Bilious vomit: same-day surgery",
   "Check urine, glucose and testes",
@@ -1105,7 +1105,7 @@ const STEPS=[
   "Pallor, bruising, bone pain: very urgent FBC",
   "Headache: examine fundi, BP, neurology",
   "Migraine: ibuprofen; nasal triptan 12+"]},
- {id:"cgenital",kw:"undescended testes torsion hypospadias phimosis hydrocele hernia FGM mandatory reporting enuresis alarm desmopressin",cat:"children",topic:"Genital and urological problems, and enuresis",src:"NICE CG111 · FGM Act",url:"https://www.nice.org.uk/guidance/cg111",lesson:"../children/",steps:[
+ {id:"cgenital",kw:"undescended testes torsion hypospadias phimosis hydrocele hernia FGM mandatory reporting enuresis alarm desmopressin",cat:"children",topic:"Genital and urological problems, and enuresis",src:"NICE CG111 · FGM Act",url:"https://www.nice.org.uk/guidance/cg111",lesson:"../children/acute-scrotum-torsion.html",steps:[
   "Check testes at newborn and 6–8 weeks",
   "Torsion: immediate surgery",
   "Refer hypospadias (no circumcision)",

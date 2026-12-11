@@ -374,6 +374,206 @@
    "Genetics and carriers, newborn screening and the sweat test, how CF affects lungs, gut, pancreas, liver and fertility, presentations that screening can miss, the specialist team, CFTR modulators, the GP's role (prescribing, infection control, vaccines, red flags)",
    "cystic-fibrosis.html",
    2
+  ],
+  "gastroenteritis-dehydration.html": [
+   40,
+   3,
+   "Gastroenteritis and dehydration",
+   "Typical course, red flags for something else, assessing dehydration and shock (NICE traffic light), oral rehydration (50 mL/kg over 4 hours), when to send stool samples, when antibiotics help, exclusion for 48 hours, safety-netting",
+   "gastroenteritis-dehydration.html",
+   5
+  ],
+  "constipation-children.html": [
+   41,
+   3,
+   "Constipation (including soiling)",
+   "Idiopathic constipation, red flags for organic causes, faecal impaction and overflow soiling, disimpaction with macrogol in escalating doses, maintenance for months, diet, toileting and behaviour, when to refer",
+   "constipation-children.html",
+   5
+  ],
+  "reflux-infants.html": [
+   42,
+   3,
+   "Reflux in infants (including Sandifer syndrome)",
+   "Normal reflux vs reflux disease, the NICE stepped approach for breastfed and formula-fed babies, when (not) to use alginates and acid suppression, red flags for other causes, Sandifer syndrome, reflux in older children",
+   "reflux-infants.html",
+   3
+  ],
+  "cows-milk-allergy.html": [
+   43,
+   3,
+   "Cows' milk protein allergy",
+   "IgE vs non-IgE allergy, recognising each, the iMAP approach, maternal dairy exclusion in breastfeeding, extensively hydrolysed and amino acid formulas, home reintroduction to confirm, the milk ladder, prognosis, lactose intolerance",
+   "cows-milk-allergy.html",
+   4
+  ],
+  "food-allergy-testing.html": [
+   44,
+   3,
+   "Food allergy and allergy testing",
+   "IgE and non-IgE food allergy, taking an allergy history, when skin prick tests and specific IgE help (and when they mislead), tests not to use, early introduction of allergens, peanut and egg allergy, pollen food syndrome, FPIES, action plans and referral",
+   "food-allergy-testing.html",
+   3
+  ],
+  "infantile-colic.html": [
+   45,
+   3,
+   "Infantile colic",
+   "Defining colic, the normal crying curve, ruling out other causes, red flags, supporting exhausted parents, coping with crying and preventing shaking, what helps and what doesn't",
+   "infantile-colic.html",
+   2
+  ],
+  "pyloric-stenosis.html": [
+   46,
+   3,
+   "Pyloric stenosis",
+   "Hypertrophic pyloric stenosis: who gets it, projectile non-bilious vomiting at 2–8 weeks, the hungry baby, the olive and the test feed, the metabolic picture, ultrasound, fluid correction before pyloromyotomy",
+   "pyloric-stenosis.html",
+   4
+  ],
+  "intussusception-malrotation.html": [
+   47,
+   3,
+   "Intussusception and malrotation",
+   "Two surgical emergencies of infancy: telescoping bowel (colicky pain, pallor, drawing up legs, vomiting, redcurrant jelly stool, sausage mass) and malrotation with volvulus (bilious vomiting); ultrasound, air enema, rotavirus vaccine link",
+   "intussusception-malrotation.html",
+   4
+  ],
+  "appendicitis-children.html": [
+   48,
+   3,
+   "Appendicitis",
+   "The commonest childhood surgical emergency: the classic story, why young children perforate, peritonism signs, look-alikes (mesenteric adenitis, constipation, UTI, pneumonia, torsion, DKA), same-day referral, analgesia",
+   "appendicitis-children.html",
+   2
+  ],
+  "functional-abdominal-pain.html": [
+   49,
+   3,
+   "Functional abdominal pain (including abdominal migraine)",
+   "Recurrent abdominal pain without disease: Rome IV types (functional abdominal pain, IBS, functional dyspepsia, abdominal migraine), red flags, a few targeted tests, explaining the gut–brain link, school, psychological support, abdominal migraine treatment",
+   "functional-abdominal-pain.html",
+   3
+  ],
+  "coeliac-disease.html": [
+   50,
+   3,
+   "Coeliac disease",
+   "An autoimmune reaction to gluten: who to test (symptoms and at-risk groups), testing while eating gluten (tTG IgA plus total IgA), IgA deficiency, referral and the no-biopsy route, lifelong gluten-free diet, follow-up and complications",
+   "coeliac-disease.html",
+   3
+  ],
+  "ibd-children.html": [
+   51,
+   3,
+   "Inflammatory bowel disease",
+   "Crohn's disease and ulcerative colitis in children: how they present (growth and puberty matter), faecal calprotectin and red flags, urgent referral, exclusive enteral nutrition, steroids, 5-ASA, immunomodulators and biologics, vaccines and the GP's role",
+   "ibd-children.html",
+   2
+  ],
+  "hirschsprung-disease.html": [
+   52,
+   3,
+   "Hirschsprung disease",
+   "Missing nerve cells in the bowel: delayed meconium, distension and bilious vomiting in newborns, chronic constipation from birth, Down syndrome link, enterocolitis (an emergency), rectal biopsy, pull-through surgery and long-term follow-up",
+   "hirschsprung-disease.html",
+   2
+  ],
+  "rectal-bleeding-children.html": [
+   53,
+   3,
+   "Rectal bleeding: fissure, Meckel's diverticulum and polyps",
+   "Causes by age, anal fissure (the commonest), cows' milk allergy and swallowed maternal blood in babies, juvenile polyps, Meckel's diverticulum, IBD, infection, intussusception, HUS, red flags and safeguarding",
+   "rectal-bleeding-children.html",
+   3
+  ],
+  "hernias-children.html": [
+   54,
+   3,
+   "Inguinal and umbilical hernias (including obstructed hernias)",
+   "Inguinal hernias (preterm boys, urgent repair because of incarceration risk), irreducible hernia as an emergency, hydrocele vs hernia, umbilical hernias (usually close by 3–5 years), epigastric hernias, what to tell parents",
+   "hernias-children.html",
+   2
+  ],
+  "bedwetting.html": [
+   76,
+   3,
+   "Bedwetting (nocturnal enuresis)",
+   "When bedwetting is normal, primary vs secondary, assessing for daytime symptoms, constipation, UTI, diabetes and emotional causes, advice on fluids and toileting, reward systems, the enuresis alarm and desmopressin (with its fluid rules)",
+   "bedwetting.html",
+   4
+  ],
+  "daytime-wetting.html": [
+   77,
+   3,
+   "Daytime wetting and bladder dysfunction",
+   "When daytime wetting is abnormal, overactive bladder, voiding postponement, dysfunctional voiding, the link with constipation and UTI, red flags (continuous dribbling, weak stream, neurology), first-line bladder advice and when to refer",
+   "daytime-wetting.html",
+   3
+  ],
+  "undescended-testis.html": [
+   78,
+   3,
+   "Undescended testes",
+   "Examining the newborn and 6–8 week check, unilateral vs bilateral, retractile testes, timings for re-examination and referral, orchidopexy by 12–18 months, risks of infertility and cancer, and when to think of a disorder of sex development",
+   "undescended-testis.html",
+   4
+  ],
+  "acute-scrotum-torsion.html": [
+   79,
+   3,
+   "The acute scrotum: testicular torsion and its look-alikes",
+   "Testicular torsion as a surgical emergency (6-hour window), recognising it, why ultrasound must not delay surgery, torsion of the hydatid of Morgagni (blue dot sign), epididymo-orchitis, idiopathic scrotal oedema, trauma, and the hernia and HSP look-alikes",
+   "acute-scrotum-torsion.html",
+   5
+  ],
+  "foreskin-hydrocele.html": [
+   80,
+   3,
+   "Foreskin problems, balanitis and hydrocele",
+   "Physiological phimosis (normal), ballooning, why not to retract, pathological phimosis and balanitis xerotica obliterans (lichen sclerosus), balanitis, paraphimosis as an emergency, circumcision indications, and hydroceles in infants and older boys",
+   "foreskin-hydrocele.html",
+   3
+  ],
+  "hypospadias-labial-adhesions.html": [
+   81,
+   3,
+   "Hypospadias, other penile conditions and labial adhesions",
+   "Recognising hypospadias at the newborn check, no circumcision, when to think of a disorder of sex development, timing of repair, buried penis and micropenis, and labial adhesions in girls (reassure; topical oestrogen only if symptomatic; don't separate forcibly)",
+   "hypospadias-labial-adhesions.html",
+   2
+  ],
+  "hsp-iga-vasculitis.html": [
+   82,
+   3,
+   "Henoch-Schönlein purpura (IgA vasculitis)",
+   "Recognising the palpable purpuric rash on legs and buttocks with normal platelets, the joint, abdominal and renal features, intussusception and orchitis, excluding meningococcal disease and leukaemia, analgesia, and the 6-month monitoring of blood pressure and urine",
+   "hsp-iga-vasculitis.html",
+   4
+  ],
+  "nephrotic-syndrome-children.html": [
+   83,
+   3,
+   "Nephrotic syndrome in children",
+   "Recognising periorbital and generalised oedema with frothy urine, the diagnostic triad, minimal change disease, same-day referral, steroid treatment and relapses, and the complications of infection, thrombosis and hypovolaemia, with vaccination and steroid advice",
+   "nephrotic-syndrome-children.html",
+   3
+  ],
+  "glomerulonephritis-haematuria.html": [
+   84,
+   3,
+   "Glomerulonephritis and haematuria in children",
+   "Nephritic syndrome, post-streptococcal glomerulonephritis (1–3 weeks after infection, low C3), IgA nephropathy (1–2 days after infection), assessing visible and non-visible haematuria, blood pressure and urine checks, and when to refer",
+   "glomerulonephritis-haematuria.html",
+   3
+  ],
+  "haemolytic-uraemic-syndrome.html": [
+   85,
+   3,
+   "Haemolytic uraemic syndrome (HUS)",
+   "Shiga toxin-producing E. coli (STEC, including O157), bloody diarrhoea in young children, the triad of haemolytic anaemia, low platelets and acute kidney injury, avoiding antibiotics and antimotility drugs, urgent bloods and stool tests, notification, and exclusion rules",
+   "haemolytic-uraemic-syndrome.html",
+   3
   ]
  }
 }
