@@ -1,4 +1,4 @@
-"""Shared helpers for clinical-format lesson generators (pd_lessons.py, lc_lessons.py)."""
+"""Shared helpers for clinical-format lesson generators (lc_lessons.py and others)."""
 import sys, re, importlib, json
 sys.path.insert(0, "tools"); sys.path.insert(0, "/home/claude/af")
 from make_lesson import build

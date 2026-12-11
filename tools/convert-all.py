@@ -14,7 +14,6 @@ ONLY = set(sys.argv[2:])
 GUIDES = {
  "cardiology": ("Core_Cardiology_for_the_GP_AKT.pdf", "Core Cardiology"),
  "dermatology": ("Core_Dermatology_for_the_GP_AKT.pdf", "Core Dermatology"),
- "children": ("Core_Children_and_Young_People_for_the_GP_AKT.pdf", "Core Children and Young People"),
  "longterm": ("Core_Long_Term_Conditions_and_Cancer_for_the_GP_AKT.pdf", "Core Long-Term Conditions and Cancer"),
  "older": ("Core_Older_Adults_for_the_GP_AKT.pdf", "Core Older Adults"),
  "endoflife": ("Core_People_at_the_End_of_Life_for_the_GP_AKT.pdf", "Core People at the End of Life"),
