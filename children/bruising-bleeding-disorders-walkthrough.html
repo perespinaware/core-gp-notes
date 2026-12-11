@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruising and bleeding disorders in children · Children and Young People · Volume 5 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 5</a></nav>
+<h1>Bruising and bleeding disorders in children</h1>
+<p class="sub">Topic 18 of Core Children and Young People for the GP AKT · Volume 5, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Bruising and bleeding disorders in children data ---------- */
+const QS=[["At her 8-week immunisations, a baby who can't roll has a bruise on her cheek and another on her ear. Her father says she knocked herself on the cot. What is the most appropriate action?", ["Follow safeguarding procedures: discuss with the safeguarding lead, refer to children's social care and arrange a same-day paediatric child protection medical", "Arrange a clotting screen and review in a week", "Reassure: babies bruise easily", "Give vitamin K", "Document and review at the next immunisations"], 0, "Follow safeguarding procedures: discuss with the safeguarding lead, refer to children's social care and arrange a same-day paediatric child protection medical. Bruising in a non-mobile infant is a red flag for abuse."], ["A 2-year-old has several bruises on his shins and one on his forehead. He's walking and running, and his mother says he's always falling. He's well with no other findings. What is the most likely explanation?", ["Non-accidental injury", "ITP", "Haemophilia", "Leukaemia", "Normal accidental bruising in a mobile toddler"], 4, "Normal accidental bruising in a mobile toddler. Bruises on bony prominences at the front are typical of accidental injury in mobile children."], ["A 4-year-old boy has had a swollen, painful knee after a minor fall, and prolonged bleeding after a tooth extraction. His maternal uncle had a bleeding problem. Which clotting abnormality is most likely?", ["Prolonged PT only", "Prolonged APTT (haemophilia)", "Low fibrinogen", "Low platelets", "Normal clotting"], 1, "Prolonged APTT (haemophilia). Haemophilia A/B prolongs the APTT."], ["A 14-year-old girl has heavy periods since menarche, frequent nosebleeds and easy bruising. Her mother has similar problems. What is the most likely diagnosis?", ["Haemophilia A", "Leukaemia", "ITP", "Von Willebrand disease", "Normal periods"], 3, "Von Willebrand disease. Mucosal bleeding and menorrhagia with family history suggest VWD."], ["A 3-year-old has a fever of 39.4°C, is lethargic and has a spreading purpuric rash on his legs and trunk. What is the most appropriate action?", ["Check FBC and clotting tomorrow", "Antihistamine", "Safeguarding referral only", "Oral antibiotics", "Treat as meningococcal sepsis: parenteral benzylpenicillin if there's delay and 999 transfer"], 4, "Treat as meningococcal sepsis: parenteral benzylpenicillin if there's delay and 999 transfer. Fever with a spreading non-blanching rash is meningococcal sepsis until proven otherwise."], ["A 7-month-old of Asian heritage has a blue-grey flat patch over the lower back and buttocks. It hasn't changed since birth and is non-tender. What is the most likely explanation?", ["Congenital dermal melanocytosis (Mongolian blue spot)", "Bruising from abuse", "Haemangioma", "Port-wine stain", "Leukaemia"], 0, "Congenital dermal melanocytosis (Mongolian blue spot). Blue-grey patches present from birth in the sacral area are Mongolian blue spots."], ["A 10-month-old has bruising to the buttocks and a slap-shaped mark on the cheek. Clotting tests later show mild von Willebrand disease. What does this mean for the safeguarding concern?", ["The bleeding disorder fully explains the bruising and closes the concern", "Stop safeguarding", "A bleeding disorder doesn't exclude abuse; the pattern (buttocks, hand-shaped mark) still needs safeguarding assessment", "Repeat clotting tests only", "Treat with desmopressin and discharge"], 2, "A bleeding disorder doesn't exclude abuse; the pattern (buttocks, hand-shaped mark) still needs safeguarding assessment. Bleeding disorders can coexist with abuse."], ["A 6-year-old has unexplained bruises, pallor, tiredness and a palpable liver and spleen. What is the most appropriate action?", ["Safeguarding referral only", "Iron supplements", "Same-day paediatric referral for suspected leukaemia", "Clotting screen next week", "Reassure"], 2, "Same-day paediatric referral for suspected leukaemia. Bruising with pallor and hepatosplenomegaly suggests leukaemia."], ["A 9-month-old boy with severe haemophilia A is due his routine immunisations. What is the most appropriate approach?", ["Skip vaccines", "Give vaccines, using the subcutaneous route where possible (or IM with a fine needle and firm pressure per haemophilia centre advice)", "Give only oral vaccines", "Give IM with no precautions", "Delay until 5 years"], 1, "Give vaccines, using the subcutaneous route where possible (or IM with a fine needle and firm pressure per haemophilia centre advice). Children with bleeding disorders should be vaccinated with precautions."], ["A 3-year-old has a bruise behind the ear and on the neck. The mother says he fell off the sofa onto the carpet. What is the most appropriate interpretation?", ["Typical accidental injury", "ITP", "Mongolian spots", "Bruises on the ear and neck in an under-4 are concerning (TEN-4) and don't fit a fall onto carpet: follow safeguarding procedures", "Normal"], 3, "Bruises on the ear and neck in an under-4 are concerning (TEN-4) and don't fit a fall onto carpet: follow safeguarding procedures. Ear and neck bruising in under 4s are high-risk sites."]];
+const SRT18=[["Accepting a bruise in a non-mobile baby as accidental", "Trap", "An exam trap"], ["Follow safeguarding procedures: discuss with the safeguarding lead, refer to children's social care and arrange a…", "Correct", ""], ["Arranging clotting tests instead of safeguarding referral", "Trap", "An exam trap"], ["Normal accidental bruising in a mobile toddler: Bruises on bony prominences at the front are typical of accidental…", "Correct", ""], ["Assuming a bleeding disorder excludes abuse", "Trap", "An exam trap"], ["Prolonged APTT (haemophilia): Haemophilia A/B prolongs the APTT.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 18",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">18<\/div><div><b style=\"font-size:20px\">Bruising and bleeding disorders in children<\/b><p>Telling normal bruising from concerning bruising (non-mobile babies, TEN-4-FACESp, patterns), when bruising means safeguarding, bleeding disorders (haemophilia, von Willebrand disease), leukaemia, ITP and meningococcal disease, what tests to do, and Mongolian blue spots<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>normal bruising<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>concerning bruising<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>bleeding disorders<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>other causes<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>tests<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 18: Bruising and bleeding disorders in children."], [1, "normal bruising."], [2, "concerning bruising."], [3, "bleeding disorders."], [4, "other causes."], [5, "tests."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Bruising in children<\/h3><ul class=\"b\"><li>Most bruises in children are accidental. Once children are mobile (cruising and walking), they bruise often, usually over bony areas at the front of the body: shins, knees, elbows, forehead. Babies who can't move independently rarely bruise, so any bruise in…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Bruising in children<\/h3><ul class=\"b\"><li>Bruising also points to medical causes: bleeding disorders (haemophilia, von Willebrand disease), low platelets (ITP, leukaemia), infection (meningococcal sepsis), vasculitis (HSP) and connective tissue disorders. GPs must keep both in mind: a bleeding…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Mobile child<\/h3><ul class=\"b\"><li><b>Non-mobile<\/b> infant<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Bony prominences at the front<\/h3><ul class=\"b\"><li><b>Soft or protected<\/b> areas: ears, neck, cheeks, torso, buttocks, genitals, inner arms<\/li><\/ul><\/div><\/div>",b:[[1, "Bruising in children. Most bruises in children are accidental. Once children are mobile (cruising and walking), they bruise often, usually over bony areas at the front of the body: shins, knees, elbows, forehead. Babies who can't move independently rarely bruise, so any bruise in…."], [2, "Bruising in children. Bruising also points to medical causes: bleeding disorders (haemophilia, von Willebrand disease), low platelets (ITP, leukaemia), infection (meningococcal sepsis), vasculitis (HSP) and connective tissue disorders. GPs must keep both in mind: a bleeding…."], [3, "Mobile child. &lt;b&gt;Non-mobile&lt;/b&gt; infant."], [4, "Bony prominences at the front. &lt;b&gt;Soft or protected&lt;/b&gt; areas: ears, neck, cheeks, torso, buttocks, genitals, inner arms."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Few, scattered<\/h3><ul class=\"b\"><li><b>Multiple<\/b>, <b>clusters<\/b>, different ages<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Plausible history<\/h3><ul class=\"b\"><li><b>Patterned<\/b> (hand, belt, ligature, bite); <b>inconsistent<\/b> history; delay<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>GPs see bruised children frequently, at baby checks, immunisations and illnesses. Recognising <b>concerning bruising<\/b> and acting under <b>safeguarding<\/b> procedures can save a child's life: bruising in infants is often a <b>sentinel injury<\/b> before more serious abuse.<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Sentinel injury<\/h3><ul class=\"b\"><li>Minor injury (often bruise) that precedes serious abuse<\/li><\/ul><\/div><\/div>",b:[[1, "Few, scattered. &lt;b&gt;Multiple&lt;/b&gt;, &lt;b&gt;clusters&lt;/b&gt;, different ages."], [2, "Plausible history. &lt;b&gt;Patterned&lt;/b&gt; (hand, belt, ligature, bite); &lt;b&gt;inconsistent&lt;/b&gt; history; delay."], [3, "Why it matters in UK general practice. GPs see bruised children frequently, at baby checks, immunisations and illnesses. Recognising &lt;b&gt;concerning bruising&lt;/b&gt; and acting under &lt;b&gt;safeguarding&lt;/b&gt; procedures can save a child's life: bruising in infants is often a &lt;b&gt;sentinel injury&lt;/b&gt; before more serious abuse."], [4, "Sentinel injury. Minor injury (often bruise) that precedes serious abuse."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>TEN-4-FACESp<\/h3><ul class=\"b\"><li>Bruising clinical decision rule for under 4s<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Petechiae<\/h3><ul class=\"b\"><li>Pinpoint non-blanching spots<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Haemarthrosis<\/h3><ul class=\"b\"><li>Bleeding into a joint<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>APTT / PT<\/h3><ul class=\"b\"><li>Clotting tests (intrinsic / extrinsic pathways)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Those who don't cruise rarely bruise<\/b>: any bruise in a <b>non-mobile<\/b> baby → <b>safeguarding<\/b>.<\/div>",b:[[1, "TEN-4-FACESp. Bruising clinical decision rule for under 4s."], [2, "Petechiae. Pinpoint non-blanching spots."], [3, "Haemarthrosis. Bleeding into a joint."], [4, "APTT / PT. Clotting tests (intrinsic / extrinsic pathways)."], [5, "Those who don't cruise rarely bruise: any bruise in a non-mobile baby → safeguarding."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Torso, Ears, Neck<\/h3><ul class=\"b\"><li>Bruises in children <b>under 4<\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>4<\/h3><ul class=\"b\"><li><b>Any<\/b> bruise in an infant <b>under 4 months<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Frenulum<\/h3><ul class=\"b\"><li>Torn frenulum (forced feeding, blow)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Angle of jaw<\/h3><ul class=\"b\"><li><b>A<\/b>ngle of jaw<\/li><\/ul><\/div><\/div>",b:[[1, "Torso, Ears, Neck. Bruises in children &lt;b&gt;under 4&lt;/b&gt;."], [2, "4. &lt;b&gt;Any&lt;/b&gt; bruise in an infant &lt;b&gt;under 4 months&lt;/b&gt;."], [3, "Frenulum. Torn frenulum (forced feeding, blow)."], [4, "Angle of jaw. &lt;b&gt;A&lt;/b&gt;ngle of jaw."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Cheeks<\/h3><ul class=\"b\"><li>Fleshy part<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Eyelids<\/h3><ul class=\"b\"><li><b>E<\/b>yelids<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Subconjunctival haemorrhage<\/h3><ul class=\"b\"><li>(beyond newborn period)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>patterned<\/h3><ul class=\"b\"><li>Hand, slap marks, belt/loop, bite, ligature<\/li><\/ul><\/div><\/div>",b:[[1, "Cheeks. Fleshy part."], [2, "Eyelids. &lt;b&gt;E&lt;/b&gt;yelids."], [3, "Subconjunctival haemorrhage. (beyond newborn period)."], [4, "patterned. Hand, slap marks, belt/loop, bite, ligature."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Haemophilia A or B<\/h3><ul class=\"b\"><li><b>Boys<\/b> (X-linked), <b>haemarthroses<\/b>, muscle bleeds, bleeding after circumcision/teeth, family history; <b>prolonged APTT<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Von Willebrand disease<\/h3><ul class=\"b\"><li><b>Commonest<\/b> inherited bleeding disorder; <b>nosebleeds<\/b>, gum bleeding, <b>heavy periods<\/b>, easy bruising; family history<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>ITP<\/h3><ul class=\"b\"><li><b>Petechiae<\/b>, bruising in a <b>well<\/b> child after viral illness; isolated low platelets (topic 104)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Leukaemia<\/h3><ul class=\"b\"><li><b>Pallor<\/b>, fatigue, <b>hepatosplenomegaly<\/b>, lymph nodes, bone pain<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Fever + non-blanching rash<\/b> = <b>meningococcal<\/b> until proven otherwise (999).<\/div>",b:[[1, "Haemophilia A or B. &lt;b&gt;Boys&lt;/b&gt; (X-linked), &lt;b&gt;haemarthroses&lt;/b&gt;, muscle bleeds, bleeding after circumcision/teeth, family history; &lt;b&gt;prolonged APTT&lt;/b&gt;."], [2, "Von Willebrand disease. &lt;b&gt;Commonest&lt;/b&gt; inherited bleeding disorder; &lt;b&gt;nosebleeds&lt;/b&gt;, gum bleeding, &lt;b&gt;heavy periods&lt;/b&gt;, easy bruising; family history."], [3, "ITP. &lt;b&gt;Petechiae&lt;/b&gt;, bruising in a &lt;b&gt;well&lt;/b&gt; child after viral illness; isolated low platelets (topic 104)."], [4, "Leukaemia. &lt;b&gt;Pallor&lt;/b&gt;, fatigue, &lt;b&gt;hepatosplenomegaly&lt;/b&gt;, lymph nodes, bone pain."], [5, "Fever + non-blanching rash = meningococcal until proven otherwise (999)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>History: how, when, who was there; developmental stage; consistency<\/h3><ul class=\"b\"><li>Plausibility<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Full examination (undressed), including ears, mouth (frenulum),…<\/h3><ul class=\"b\"><li>Other injuries<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Document carefully (site, size, colour, pattern; body maps)<\/h3><ul class=\"b\"><li>Child protection<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Look for: pallor, petechiae, HSM, lymph nodes, joints, fever<\/h3><ul class=\"b\"><li>Medical causes<\/li><\/ul><\/div><\/div>",b:[[1, "History: how, when, who was there; developmental stage; consistency. Plausibility."], [2, "Full examination (undressed), including ears, mouth (frenulum),…. Other injuries."], [3, "Document carefully (site, size, colour, pattern; body maps). Child protection."], [4, "Look for: pallor, petechiae, HSM, lymph nodes, joints, fever. Medical causes."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Family history of bleeding<\/h3><ul class=\"b\"><li>Bleeding disorders<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>FBC, blood film<\/h3><ul class=\"b\"><li>Platelets, leukaemia<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>PT, APTT, fibrinogen<\/h3><ul class=\"b\"><li>Coagulation<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Von Willebrand screen, factor VIII/IX<\/h3><ul class=\"b\"><li>Specialist/haematology<\/li><\/ul><\/div><\/div>",b:[[1, "Family history of bleeding. Bleeding disorders."], [2, "FBC, blood film. Platelets, leukaemia."], [3, "PT, APTT, fibrinogen. Coagulation."], [4, "Von Willebrand screen, factor VIII/IX. Specialist/haematology."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Note<\/h3><ul class=\"b\"><li>Tests are usually done <b>as part of the child protection medical<\/b>; <b>don't delay safeguarding<\/b> to arrange them<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\">A <b>bleeding disorder doesn't exclude abuse<\/b>, and <b>normal tests don't prove it<\/b>.<\/div>",b:[[1, "Note. Tests are usually done &lt;b&gt;as part of the child protection medical&lt;/b&gt;; &lt;b&gt;don't delay safeguarding&lt;/b&gt; to arrange them."], [2, "A bleeding disorder doesn't exclude abuse, and normal tests don't prove it."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Bruise in a non-mobile infant (or TEN-4-FACESp, patterned,…<\/h3><ul class=\"b\"><li><b>Follow safeguarding procedures<\/b>: discuss with the <b>safeguarding lead<\/b>, <b>refer to children's social care<\/b>, arrange <b>same-day child protection medical<\/b> (paediatrics)<\/li><li>Sentinel injuries<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Explain to parents<\/h3><ul class=\"b\"><li>Be <b>open<\/b> about concerns and next steps (unless this puts the child at risk)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Don't<\/h3><ul class=\"b\"><li>Investigate alone or delay to arrange clotting tests<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Fever + non-blanching rash<\/h3><ul class=\"b\"><li><b>999<\/b>; parenteral <b>benzylpenicillin<\/b> if delay<\/li><li>Meningococcal<\/li><\/ul><\/div><\/div>",b:[[1, "Bruise in a non-mobile infant (or TEN-4-FACESp, patterned,…. &lt;b&gt;Follow safeguarding procedures&lt;/b&gt;: discuss with the &lt;b&gt;safeguarding lead&lt;/b&gt;, &lt;b&gt;refer to children's social care&lt;/b&gt;, arrange &lt;b&gt;same-day child protection medical&lt;/b&gt; (paediatrics). Sentinel injuries."], [2, "Explain to parents. Be &lt;b&gt;open&lt;/b&gt; about concerns and next steps (unless this puts the child at risk)."], [3, "Don't. Investigate alone or delay to arrange clotting tests."], [4, "Fever + non-blanching rash. &lt;b&gt;999&lt;/b&gt;; parenteral &lt;b&gt;benzylpenicillin&lt;/b&gt; if delay. Meningococcal."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Petechiae/HSM/pallor<\/h3><ul class=\"b\"><li><b>Same-day<\/b> paediatric referral (leukaemia, ITP)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Suspected haemophilia / VWD<\/h3><ul class=\"b\"><li>Refer to <b>haemophilia centre<\/b> / paediatric haematology<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Haemarthrosis in known haemophilia<\/h3><ul class=\"b\"><li><b>Urgent<\/b> factor replacement (per plan)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Mongolian blue spots<\/h3><ul class=\"b\"><li><b>Document at birth/baby checks<\/b> in the red book to avoid later confusion<\/li><\/ul><\/div><\/div>",b:[[1, "Petechiae/HSM/pallor. &lt;b&gt;Same-day&lt;/b&gt; paediatric referral (leukaemia, ITP)."], [2, "Suspected haemophilia / VWD. Refer to &lt;b&gt;haemophilia centre&lt;/b&gt; / paediatric haematology."], [3, "Haemarthrosis in known haemophilia. &lt;b&gt;Urgent&lt;/b&gt; factor replacement (per plan)."], [4, "Mongolian blue spots. &lt;b&gt;Document at birth/baby checks&lt;/b&gt; in the red book to avoid later confusion."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Avoid in bleeding disorders<\/h3><ul class=\"b\"><li><b>NSAIDs<\/b>, aspirin, <b>IM injections<\/b> (use subcutaneous route for vaccines in severe haemophilia)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\"><b>Document Mongolian blue spots<\/b> early so they aren't mistaken for bruises later.<\/div>",b:[[1, "Avoid in bleeding disorders. &lt;b&gt;NSAIDs&lt;/b&gt;, aspirin, &lt;b&gt;IM injections&lt;/b&gt; (use subcutaneous route for vaccines in severe haemophilia)."], [2, "Document Mongolian blue spots early so they aren't mistaken for bruises later."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Concerning bruising (non-mobile, TEN-4-FACESp, patterned)<\/h3><ul class=\"b\"><li>Children's social care + paediatric child protection medical<\/li><li><b style=\"color:var(--red)\"><b>Same day<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Fever + non-blanching rash<\/h3><ul class=\"b\"><li>999<\/li><li><b style=\"color:var(--red)\"><b>Emergency<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Petechiae, HSM, pallor<\/h3><ul class=\"b\"><li>Paediatrics<\/li><li><b style=\"color:var(--red)\"><b>Same day<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Suspected bleeding disorder (no safeguarding concern)<\/h3><ul class=\"b\"><li>Paediatric haematology<\/li><li>Urgent<\/li><\/ul><\/div><\/div>",b:[[1, "Concerning bruising (non-mobile, TEN-4-FACESp, patterned). Children's social care + paediatric child protection medical. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day&lt;/b&gt;&lt;/b&gt;."], [2, "Fever + non-blanching rash. 999. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Emergency&lt;/b&gt;&lt;/b&gt;."], [3, "Petechiae, HSM, pallor. Paediatrics. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day&lt;/b&gt;&lt;/b&gt;."], [4, "Suspected bleeding disorder (no safeguarding concern). Paediatric haematology. Urgent."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Heavy periods with bleeding history in a teenager<\/h3><ul class=\"b\"><li>Haematology/gynaecology (VWD)<\/li><li>Soon<\/li><\/ul><\/div><\/div>",b:[[1, "Heavy periods with bleeding history in a teenager. Haematology/gynaecology (VWD). Soon."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>At her 8-week immunisations, baby Amelia has a 1 cm bruise on her cheek and another on her ear. Her father says she 'must have knocked herself on the cot'. She can't roll yet. She's otherwise well, with no rash or fever. There's a blue-grey patch over her…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Bruising on cheek and ear in a non-mobile 8-week-old: concerning (TEN-4-FACESp, under 4 months)<\/li><li><b>Diagnose<\/b>: Safeguarding concern; clotting and FBC as part of child protection medical<\/li><li><b>Manage<\/b>: Discuss with safeguarding lead; refer to children's social care; same-day child protection medical; explain openly to parents<\/li><li><b>Prescribe<\/b>: None<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Should you first arrange a clotting screen and see her next week?<\/h3><ul class=\"b\"><li><b>No<\/b>: same-day safeguarding referral<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>What about the sacral patch?<\/h3><ul class=\"b\"><li><b>Mongolian blue spot<\/b>, present from birth: document<\/li><\/ul><\/div><\/div>",b:[[1, "The case. At her 8-week immunisations, baby Amelia has a 1 cm bruise on her cheek and another on her ear. Her father says she 'must have knocked herself on the cot'. She can't roll yet. She's otherwise well, with no rash or fever. There's a blue-grey patch over her…."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Bruising on cheek and ear in a non-mobile 8-week-old: concerning (TEN-4-FACESp, under 4 months). &lt;b&gt;Diagnose&lt;/b&gt;: Safeguarding concern; clotting and FBC as part of child protection medical. &lt;b&gt;Manage&lt;/b&gt;: Discuss with safeguarding lead; refer to children's social care; same-day child protection medical; explain openly to parents. &lt;b&gt;Prescribe&lt;/b&gt;: None."], [3, "Should you first arrange a clotting screen and see her next week?. &lt;b&gt;No&lt;/b&gt;: same-day safeguarding referral."], [4, "What about the sacral patch?. &lt;b&gt;Mongolian blue spot&lt;/b&gt;, present from birth: document."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>If tests show a bleeding disorder?<\/h3><ul class=\"b\"><li>Doesn't <b>exclude<\/b> abuse<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>A 2-year-old with shin bruises from playing?<\/h3><ul class=\"b\"><li><b>Normal<\/b> pattern<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>A 6-year-old boy with a swollen knee after minor fall and family…<\/h3><ul class=\"b\"><li><b>Haemophilia<\/b>: haematology<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Bruising questions test <b>non-mobile infant = safeguarding<\/b>, <b>TEN-4-FACESp<\/b>, <b>bleeding disorders<\/b> and <b>don't delay referral for tests<\/b>.<\/div>",b:[[1, "If tests show a bleeding disorder?. Doesn't &lt;b&gt;exclude&lt;/b&gt; abuse."], [2, "A 2-year-old with shin bruises from playing?. &lt;b&gt;Normal&lt;/b&gt; pattern."], [3, "A 6-year-old boy with a swollen knee after minor fall and family…. &lt;b&gt;Haemophilia&lt;/b&gt;: haematology."], [4, "Bruising questions test non-mobile infant = safeguarding, TEN-4-FACESp, bleeding disorders and don't delay referral for tests."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Accepting a bruise in a non-mobile baby as accidental<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Follow safeguarding procedures: discuss with the safeguarding lead, refer to children&#x27;s social care and arrange a…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Arranging clotting tests instead of safeguarding referral<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Normal accidental bruising in a mobile toddler: Bruises on bony prominences at the front are typical of accidental…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Assuming a bleeding disorder excludes abuse<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Prolonged APTT (haemophilia): Haemophilia A/B prolongs the APTT.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT18)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Accidental, VWD, blue spots, TEN-4<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>APTT, coexistence<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Safeguarding, meningococcal, leukaemia<\/div><div class=\"num r\" data-i=\"4\"><b>Prescribing<\/b>Vaccines in haemophilia<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Bruising questions test non-mobile infant = safeguarding, TEN-4-FACESp, bleeding disorders and don't delay referral for tests.<\/div><\/div>",b:[[1, "Recognise: Accidental, VWD, blue spots, TEN-4."], [2, "Diagnose: APTT, coexistence."], [3, "Decisions: Safeguarding, meningococcal, leukaemia."], [4, "Prescribing: Vaccines in haemophilia."], [5, "Bruising questions test non-mobile infant = safeguarding, TEN-4-FACESp, bleeding disorders and don't delay referral for tests."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

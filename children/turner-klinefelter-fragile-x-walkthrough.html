@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turner syndrome, Klinefelter syndrome and fragile X syndrome · Children and Young People · Volume 5 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 5</a></nav>
+<h1>Turner syndrome, Klinefelter syndrome and fragile X syndrome</h1>
+<p class="sub">Topic 21 of Core Children and Young People for the GP AKT · Volume 5, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Turner syndrome, Klinefelter syndrome and fragile X syndrome data ---------- */
+const QS=[["A 13-year-old girl is on the 0.4th centile for height despite average-height parents, has no breast development, and has a low posterior hairline and wide-spaced nipples. What is the most appropriate investigation?", ["Growth hormone stimulation test", "Karyotype (suspected Turner syndrome), with referral to paediatric endocrinology", "Bone age only", "Coeliac serology only", "Reassure: late developer"], 1, "Karyotype (suspected Turner syndrome), with referral to paediatric endocrinology. Short stature and delayed puberty in a girl suggest Turner syndrome."], ["A girl with Turner syndrome has high blood pressure in her arms and weak, delayed femoral pulses. Which cardiac abnormality is most likely?", ["Mitral stenosis", "Tetralogy of Fallot", "Coarctation of the aorta", "Patent ductus arteriosus", "Aortic regurgitation only"], 2, "Coarctation of the aorta. Coarctation is associated with Turner syndrome."], ["A 16-year-old boy is tall, with gynaecomastia, sparse body hair and small, firm testes. He struggled with speech and learning at school. What is the most likely diagnosis?", ["Klinefelter syndrome (47,XXY)", "Marfan syndrome", "Normal puberty", "Fragile X syndrome", "Kallmann syndrome"], 0, "Klinefelter syndrome (47,XXY). Tall stature, small firm testes and gynaecomastia suggest Klinefelter syndrome."], ["A 6-year-old boy has learning disability, autistic features, hand-flapping, a long face and large prominent ears. His maternal uncle has learning disability. What is the most appropriate genetic test?", ["Standard karyotype only", "HLA typing", "Sweat test", "FMR1 DNA test for fragile X syndrome", "Thyroid function"], 3, "FMR1 DNA test for fragile X syndrome. Fragile X needs a specific DNA test."], ["A mother whose son has fragile X syndrome asks about implications for herself. She's 34 and her periods have become irregular. What is most relevant?", ["No implications", "She needs a karyotype only", "She'll develop Turner syndrome", "She'll develop learning disability", "She may be a premutation carrier, which is linked to premature ovarian insufficiency; offer genetic counselling and testing"], 4, "She may be a premutation carrier, which is linked to premature ovarian insufficiency; offer genetic counselling and testing. Fragile X premutation carriers can have premature ovarian insufficiency."], ["A newborn girl has puffy hands and feet and loose skin at the back of the neck. What diagnosis should be considered?", ["Turner syndrome", "Down syndrome only", "Klinefelter syndrome", "Fragile X", "Normal newborn"], 0, "Turner syndrome. Neonatal lymphoedema suggests Turner syndrome."], ["A girl with Turner syndrome asks whether she'll have learning difficulties. What is the most accurate answer?", ["She'll have severe learning disability", "She'll have autism", "She can't go to mainstream school", "Learning is always unaffected", "Most girls with Turner syndrome have normal intelligence, though some have specific difficulties (for example maths, spatial skills)"], 4, "Most girls with Turner syndrome have normal intelligence, though some have specific difficulties (for example maths, spatial skills). Intelligence is usually normal in Turner syndrome."], ["A 15-year-old with Turner syndrome has had no breast development. What treatment will be offered to induce puberty?", ["Testosterone", "Oestrogen replacement, gradually increased, with progesterone added later", "Growth hormone only", "No treatment", "Clomiphene"], 1, "Oestrogen replacement, gradually increased, with progesterone added later. Ovarian failure in Turner syndrome needs oestrogen replacement."], ["A 17-year-old with Klinefelter syndrome asks about having children in the future. What is the most accurate information?", ["Fertility is normal", "Testosterone improves fertility", "There's no possibility", "Most men with Klinefelter are infertile, but some can father children through sperm retrieval and assisted conception: refer for fertility counselling", "Adoption is the only option"], 3, "Most men with Klinefelter are infertile, but some can father children through sperm retrieval and assisted conception: refer for fertility counselling. Fertility options exist for some men with Klinefelter."], ["A 25-year-old woman with Turner syndrome is planning pregnancy via egg donation. What is the most important health risk to assess?", ["Diabetes only", "Asthma", "Aortic dilatation and dissection risk: cardiology assessment (cardiac MRI) before pregnancy", "Migraine", "Varicose veins"], 2, "Aortic dilatation and dissection risk: cardiology assessment (cardiac MRI) before pregnancy. Pregnancy increases aortic dissection risk in Turner syndrome."]];
+const SRT14=[["Not doing a karyotype in a girl with unexplained short stature", "Trap", "An exam trap"], ["Karyotype (suspected Turner syndrome), with referral to paediatric endocrinology: Short stature and delayed puberty in…", "Correct", ""], ["Forgetting coarctation / bicuspid valve in Turner", "Trap", "An exam trap"], ["Coarctation of the aorta: Coarctation is associated with Turner syndrome.", "Correct", ""], ["Assuming Turner causes learning disability (intelligence usually normal)", "Trap", "An exam trap"], ["Klinefelter syndrome (47,XXY): Tall stature, small firm testes and gynaecomastia suggest Klinefelter syndrome.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 21",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">21<\/div><div><b style=\"font-size:20px\">Turner syndrome, Klinefelter syndrome and fragile X syndrome<\/b><p>Recognising Turner syndrome (short stature, delayed puberty, coarctation, lymphoedema in newborns), Klinefelter syndrome (tall, small testes, gynaecomastia, learning and behaviour problems), and fragile X (the commonest inherited cause of learning disability), with the tests and the long-term health issues of each<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>Turner syndrome<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>Klinefelter syndrome<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>fragile X syndrome<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 21: Turner syndrome, Klinefelter syndrome and fragile X syndrome."], [1, "Turner syndrome."], [2, "Klinefelter syndrome."], [3, "fragile X syndrome."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What these conditions are<\/h3><ul class=\"b\"><li>These are three <b>chromosomal or single-gene<\/b> conditions that are <b>under-diagnosed<\/b> and often present to GPs with <b>growth<\/b>, <b>puberty<\/b>, <b>learning<\/b> or <b>behaviour<\/b> concerns.<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What these conditions are<\/h3><ul class=\"b\"><li>Turner syndrome affects about 1 in 2,500 girls: one X chromosome is missing or abnormal (45,X or mosaic). Klinefelter syndrome affects about 1 in 600 boys: an extra X chromosome (47,XXY); most are never diagnosed. Fragile X syndrome is caused by an expansion…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Girls<\/h3><ul class=\"b\"><li><b>Boys<\/b><\/li><li><b>Boys<\/b> more than girls<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Short stature<\/h3><ul class=\"b\"><li><b>Tall<\/b><\/li><li>Long face, <b>large ears<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "What these conditions are. These are three &lt;b&gt;chromosomal or single-gene&lt;/b&gt; conditions that are &lt;b&gt;under-diagnosed&lt;/b&gt; and often present to GPs with &lt;b&gt;growth&lt;/b&gt;, &lt;b&gt;puberty&lt;/b&gt;, &lt;b&gt;learning&lt;/b&gt; or &lt;b&gt;behaviour&lt;/b&gt; concerns."], [2, "What these conditions are. Turner syndrome affects about 1 in 2,500 girls: one X chromosome is missing or abnormal (45,X or mosaic). Klinefelter syndrome affects about 1 in 600 boys: an extra X chromosome (47,XXY); most are never diagnosed. Fragile X syndrome is caused by an expansion…."], [3, "Girls. &lt;b&gt;Boys&lt;/b&gt;. &lt;b&gt;Boys&lt;/b&gt; more than girls."], [4, "Short stature. &lt;b&gt;Tall&lt;/b&gt;. Long face, &lt;b&gt;large ears&lt;/b&gt;."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Delayed puberty, ovarian failure<\/h3><ul class=\"b\"><li><b>Small testes<\/b>, gynaecomastia, hypogonadism<\/li><li><b>Macroorchidism<\/b> (after puberty)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Coarctation, bicuspid valve<\/h3><ul class=\"b\"><li>Infertility<\/li><li><b>Learning disability<\/b>, <b>autism<\/b>, ADHD<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Usually normal intelligence<\/h3><ul class=\"b\"><li>Learning, speech, behaviour difficulties<\/li><li>Seizures, hypermobility<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Karyotype<\/h3><ul class=\"b\"><li><b>Karyotype<\/b><\/li><li><b>FMR1 DNA test<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Delayed puberty, ovarian failure. &lt;b&gt;Small testes&lt;/b&gt;, gynaecomastia, hypogonadism. &lt;b&gt;Macroorchidism&lt;/b&gt; (after puberty)."], [2, "Coarctation, bicuspid valve. Infertility. &lt;b&gt;Learning disability&lt;/b&gt;, &lt;b&gt;autism&lt;/b&gt;, ADHD."], [3, "Usually normal intelligence. Learning, speech, behaviour difficulties. Seizures, hypermobility."], [4, "Karyotype. &lt;b&gt;Karyotype&lt;/b&gt;. &lt;b&gt;FMR1 DNA test&lt;/b&gt;."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>A GP may be the first to wonder about these diagnoses in a short girl, a boy with gynaecomastia and small testes, or a child with learning disability and autistic features. Diagnosis opens access to growth hormone, hormone replacement, cardiac surveillance,…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Karyotype<\/h3><ul class=\"b\"><li>Chromosome analysis<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Mosaicism<\/h3><ul class=\"b\"><li>Some cells normal, some abnormal<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Primary ovarian insufficiency<\/h3><ul class=\"b\"><li>Ovaries stop working early<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Any girl with unexplained short stature<\/b> should have a <b>karyotype<\/b> to look for Turner syndrome.<\/div>",b:[[1, "Why it matters in UK general practice. A GP may be the first to wonder about these diagnoses in a short girl, a boy with gynaecomastia and small testes, or a child with learning disability and autistic features. Diagnosis opens access to growth hormone, hormone replacement, cardiac surveillance,…."], [2, "Karyotype. Chromosome analysis."], [3, "Mosaicism. Some cells normal, some abnormal."], [4, "Primary ovarian insufficiency. Ovaries stop working early."], [5, "Any girl with unexplained short stature should have a karyotype to look for Turner syndrome."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Antenatal / newborn<\/h3><ul class=\"b\"><li>Cystic hygroma, <b>lymphoedema of hands and feet<\/b>, <b>webbed neck<\/b>, <b>coarctation<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Childhood<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Short stature<\/b><\/b> (falling height centile), wide-spaced nipples, low posterior hairline, cubitus valgus, short 4th metacarpals, recurrent otitis media, hearing loss<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Adolescence<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Delayed or absent puberty<\/b><\/b>, <b>primary amenorrhoea<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Associations<\/h3><ul class=\"b\"><li><b>Coarctation<\/b>, <b>bicuspid aortic valve<\/b>, <b>aortic dilatation/dissection<\/b>, <b>horseshoe kidney<\/b>, <b>hypothyroidism<\/b>, coeliac, diabetes, hypertension<\/li><\/ul><\/div><\/div>",b:[[1, "Antenatal / newborn. Cystic hygroma, &lt;b&gt;lymphoedema of hands and feet&lt;/b&gt;, &lt;b&gt;webbed neck&lt;/b&gt;, &lt;b&gt;coarctation&lt;/b&gt;."], [2, "Childhood. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Short stature&lt;/b&gt;&lt;/b&gt; (falling height centile), wide-spaced nipples, low posterior hairline, cubitus valgus, short 4th metacarpals, recurrent otitis media, hearing loss."], [3, "Adolescence. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Delayed or absent puberty&lt;/b&gt;&lt;/b&gt;, &lt;b&gt;primary amenorrhoea&lt;/b&gt;."], [4, "Associations. &lt;b&gt;Coarctation&lt;/b&gt;, &lt;b&gt;bicuspid aortic valve&lt;/b&gt;, &lt;b&gt;aortic dilatation/dissection&lt;/b&gt;, &lt;b&gt;horseshoe kidney&lt;/b&gt;, &lt;b&gt;hypothyroidism&lt;/b&gt;, coeliac, diabetes, hypertension."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Klinefelter<\/h3><ul class=\"b\"><li>Tall (long legs), small firm testes, gynaecomastia, sparse body hair, delayed/incomplete puberty, infertility (often diagnosed in adults), speech delay, learning and…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Fragile X<\/h3><ul class=\"b\"><li>Learning disability, speech delay, autism, ADHD, anxiety, hand-flapping, hand-biting, poor eye contact; long face, large prominent ears, prominent jaw, hypermobility,…<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\"><b>Learning disability + autism + large ears + maternal family history<\/b> → test for <b>fragile X<\/b>.<\/div>",b:[[1, "Klinefelter. Tall (long legs), small firm testes, gynaecomastia, sparse body hair, delayed/incomplete puberty, infertility (often diagnosed in adults), speech delay, learning and…."], [2, "Fragile X. Learning disability, speech delay, autism, ADHD, anxiety, hand-flapping, hand-biting, poor eye contact; long face, large prominent ears, prominent jaw, hypermobility,…."], [3, "Learning disability + autism + large ears + maternal family history → test for fragile X."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Turner<\/h3><ul class=\"b\"><li><b>Karyotype<\/b><\/li><li>Echo/cardiac MRI, renal ultrasound, TFT, coeliac, hearing; LH/FSH high in adolescence<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Klinefelter<\/h3><ul class=\"b\"><li><b>Karyotype<\/b><\/li><li><b>High LH/FSH, low testosterone<\/b> (from puberty)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Fragile X<\/h3><ul class=\"b\"><li><b>FMR1 DNA test<\/b> (not routine karyotype)<\/li><li>Often part of microarray + fragile X in learning disability<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Fragile X needs a <b>specific DNA test<\/b> (FMR1); a standard karyotype can miss it.<\/div>",b:[[1, "Turner. &lt;b&gt;Karyotype&lt;/b&gt;. Echo/cardiac MRI, renal ultrasound, TFT, coeliac, hearing; LH/FSH high in adolescence."], [2, "Klinefelter. &lt;b&gt;Karyotype&lt;/b&gt;. &lt;b&gt;High LH/FSH, low testosterone&lt;/b&gt; (from puberty)."], [3, "Fragile X. &lt;b&gt;FMR1 DNA test&lt;/b&gt; (not routine karyotype). Often part of microarray + fragile X in learning disability."], [4, "Fragile X needs a specific DNA test (FMR1); a standard karyotype can miss it."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Girl with unexplained short stature or delayed puberty<\/h3><ul class=\"b\"><li><b>Karyotype<\/b>; refer to paediatric endocrinology<\/li><li>Turner syndrome<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Turner confirmed<\/h3><ul class=\"b\"><li>Growth hormone (specialist), oestrogen to induce puberty, cardiac surveillance (BP, echo/MRI; aortic dissection risk, especially in pregnancy), annual TFT, coeliac…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Boy with small testes, gynaecomastia, delayed puberty<\/h3><ul class=\"b\"><li><b>Karyotype<\/b>, LH/FSH, testosterone; refer endocrinology<\/li><li>Klinefelter<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Klinefelter confirmed<\/h3><ul class=\"b\"><li><b>Testosterone<\/b> replacement from puberty; educational and speech support; <b>fertility<\/b> counselling (sperm retrieval); bone health; psychological support<\/li><\/ul><\/div><\/div>",b:[[1, "Girl with unexplained short stature or delayed puberty. &lt;b&gt;Karyotype&lt;/b&gt;; refer to paediatric endocrinology. Turner syndrome."], [2, "Turner confirmed. Growth hormone (specialist), oestrogen to induce puberty, cardiac surveillance (BP, echo/MRI; aortic dissection risk, especially in pregnancy), annual TFT, coeliac…."], [3, "Boy with small testes, gynaecomastia, delayed puberty. &lt;b&gt;Karyotype&lt;/b&gt;, LH/FSH, testosterone; refer endocrinology. Klinefelter."], [4, "Klinefelter confirmed. &lt;b&gt;Testosterone&lt;/b&gt; replacement from puberty; educational and speech support; &lt;b&gt;fertility&lt;/b&gt; counselling (sperm retrieval); bone health; psychological support."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Child with learning disability/autism and fragile X features<\/h3><ul class=\"b\"><li><b>FMR1 testing<\/b> (genetics / paediatrics)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Fragile X confirmed<\/h3><ul class=\"b\"><li>Education (<b>EHCP<\/b>), SLT, OT, treat <b>ADHD<\/b>/anxiety, seizures; <b>genetic counselling<\/b> and <b>cascade testing<\/b> (mother, sisters; female carriers: <b>premature ovarian insufficiency<\/b>)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\"><b>Turner<\/b>: lifelong <b>cardiac<\/b> surveillance (bicuspid valve, coarctation, aortic dissection risk).<\/div>",b:[[1, "Child with learning disability/autism and fragile X features. &lt;b&gt;FMR1 testing&lt;/b&gt; (genetics / paediatrics)."], [2, "Fragile X confirmed. Education (&lt;b&gt;EHCP&lt;/b&gt;), SLT, OT, treat &lt;b&gt;ADHD&lt;/b&gt;/anxiety, seizures; &lt;b&gt;genetic counselling&lt;/b&gt; and &lt;b&gt;cascade testing&lt;/b&gt; (mother, sisters; female carriers: &lt;b&gt;premature ovarian insufficiency&lt;/b&gt;)."], [3, "Turner: lifelong cardiac surveillance (bicuspid valve, coarctation, aortic dissection risk)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Short stature (girls), delayed puberty<\/h3><ul class=\"b\"><li>Paediatric endocrinology (+ karyotype)<\/li><li>Routine–soon<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Turner with chest pain or high BP<\/h3><ul class=\"b\"><li>Cardiology / emergency<\/li><li><b style=\"color:var(--red)\"><b>Urgent<\/b><\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Small testes, gynaecomastia, absent puberty<\/h3><ul class=\"b\"><li>Paediatric endocrinology<\/li><li>Routine<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Learning disability with fragile X features<\/h3><ul class=\"b\"><li>Paediatrics / clinical genetics<\/li><li>Routine<\/li><\/ul><\/div><\/div>",b:[[1, "Short stature (girls), delayed puberty. Paediatric endocrinology (+ karyotype). Routine–soon."], [2, "Turner with chest pain or high BP. Cardiology / emergency. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Urgent&lt;/b&gt;&lt;/b&gt;."], [3, "Small testes, gynaecomastia, absent puberty. Paediatric endocrinology. Routine."], [4, "Learning disability with fragile X features. Paediatrics / clinical genetics. Routine."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Family members of affected individuals<\/h3><ul class=\"b\"><li>Clinical genetics<\/li><li>Routine<\/li><\/ul><\/div><\/div>",b:[[1, "Family members of affected individuals. Clinical genetics. Routine."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Chloe, 13, is on the 0.4th centile for height (her parents are average height), has no breast development, and has had recurrent ear infections. She has a low posterior hairline and wide-spaced nipples. Her BP is high in the right arm and her femoral pulses…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Short stature, absent puberty, typical features, possible coarctation: Turner syndrome<\/li><li><b>Diagnose<\/b>: Karyotype (45,X); LH/FSH high; echo; renal ultrasound; TFT, coeliac<\/li><li><b>Manage<\/b>: Paediatric endocrinology and cardiology referral<\/li><li><b>Prescribe<\/b>: Growth hormone; oestrogen for puberty; cardiac follow-up<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Why are her femoral pulses weak?<\/h3><ul class=\"b\"><li><b>Coarctation<\/b> of the aorta<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Will she have learning disability?<\/h3><ul class=\"b\"><li>Usually <b>no<\/b>; specific learning difficulties possible<\/li><\/ul><\/div><\/div>",b:[[1, "The case. Chloe, 13, is on the 0.4th centile for height (her parents are average height), has no breast development, and has had recurrent ear infections. She has a low posterior hairline and wide-spaced nipples. Her BP is high in the right arm and her femoral pulses…."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Short stature, absent puberty, typical features, possible coarctation: Turner syndrome. &lt;b&gt;Diagnose&lt;/b&gt;: Karyotype (45,X); LH/FSH high; echo; renal ultrasound; TFT, coeliac. &lt;b&gt;Manage&lt;/b&gt;: Paediatric endocrinology and cardiology referral. &lt;b&gt;Prescribe&lt;/b&gt;: Growth hormone; oestrogen for puberty; cardiac follow-up."], [3, "Why are her femoral pulses weak?. &lt;b&gt;Coarctation&lt;/b&gt; of the aorta."], [4, "Will she have learning disability?. Usually &lt;b&gt;no&lt;/b&gt;; specific learning difficulties possible."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Her 15-year-old cousin is tall with gynaecomastia and small testes.<\/h3><ul class=\"b\"><li><b>Klinefelter<\/b>: karyotype<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>A boy with learning disability, autism and large ears?<\/h3><ul class=\"b\"><li><b>FMR1<\/b> test for fragile X<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>His mother had early menopause.<\/h3><ul class=\"b\"><li>Possible <b>fragile X premutation<\/b> carrier<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">These questions test <b>recognition<\/b>, <b>the right test (karyotype vs FMR1)<\/b>, and <b>associated health issues<\/b>.<\/div>",b:[[1, "Her 15-year-old cousin is tall with gynaecomastia and small testes.. &lt;b&gt;Klinefelter&lt;/b&gt;: karyotype."], [2, "A boy with learning disability, autism and large ears?. &lt;b&gt;FMR1&lt;/b&gt; test for fragile X."], [3, "His mother had early menopause.. Possible &lt;b&gt;fragile X premutation&lt;/b&gt; carrier."], [4, "These questions test recognition, the right test (karyotype vs FMR1), and associated health issues."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Not doing a karyotype in a girl with unexplained short stature<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Karyotype (suspected Turner syndrome), with referral to paediatric endocrinology: Short stature and delayed puberty in…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Forgetting coarctation / bicuspid valve in Turner<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Coarctation of the aorta: Coarctation is associated with Turner syndrome.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Assuming Turner causes learning disability (intelligence usually normal)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Klinefelter syndrome (47,XXY): Tall stature, small firm testes and gynaecomastia suggest Klinefelter syndrome.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT14)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Coarctation, Klinefelter, neonatal Turner<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>Karyotype, FMR1<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Carriers<\/div><div class=\"num r\" data-i=\"4\"><b>Treatment and counselling<\/b>Learning, oestrogen, fertility, pregnancy<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>These questions test recognition, the right test (karyotype vs FMR1), and associated health issues.<\/div><\/div>",b:[[1, "Recognise: Coarctation, Klinefelter, neonatal Turner."], [2, "Diagnose: Karyotype, FMR1."], [3, "Decisions: Carriers."], [4, "Treatment and counselling: Learning, oestrogen, fertility, pregnancy."], [5, "These questions test recognition, the right test (karyotype vs FMR1), and associated health issues."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

@@ -1057,7 +1057,7 @@ const STEPS=[
   "Speech delay: hearing test first",
   "Refer autism and ADHD; support now",
   "ADHD drugs: specialist starts; GP monitors"]},
- {id:"climp",kw:"limping child septic arthritis transient synovitis Perthes SUFE Kocher JIA uveitis non-accidental injury",cat:"children",topic:"The limping child",src:"NICE CKS Acute childhood limp",url:"https://cks.nice.org.uk/topics/acute-childhood-limp/",lesson:"../children/",steps:[
+ {id:"climp",kw:"limping child septic arthritis transient synovitis Perthes SUFE Kocher JIA uveitis non-accidental injury",cat:"children",topic:"The limping child",src:"NICE CKS Acute childhood limp",url:"https://cks.nice.org.uk/topics/acute-childhood-limp/",lesson:"../children/limping-child.html",steps:[
   "Ask age, fever, trauma, night pain",
   "Examine all joints, hip and spine",
   "Same day: under 3, fever, 9+ with painful hip, NAI",
@@ -1093,7 +1093,7 @@ const STEPS=[
   "Anaphylaxis: IM adrenaline, 999",
   "Two auto-injectors and an action plan",
   "Refer after anaphylaxis or if complex"]},
- {id:"ct1dm",kw:"type 1 diabetes children DKA 4 Ts same day referral NG18 HbA1c 48 CGM hybrid closed loop glucagon sick day",cat:"children",topic:"Type 1 diabetes and DKA in children",src:"NICE NG18",url:"https://www.nice.org.uk/guidance/ng18",lesson:"../children/",steps:[
+ {id:"ct1dm",kw:"type 1 diabetes children DKA 4 Ts same day referral NG18 HbA1c 48 CGM hybrid closed loop glucagon sick day",cat:"children",topic:"Type 1 diabetes and DKA in children",src:"NICE NG18",url:"https://www.nice.org.uk/guidance/ng18",lesson:"../children/type-1-diabetes-children.html",steps:[
   "Think of the 4 Ts",
   "Capillary glucose (and ketones) in surgery",
   "Same-day referral; DKA signs: emergency",

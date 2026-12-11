@@ -96,30 +96,30 @@ Volumes: 1 Normal child, screening, acutely unwell, newborn · 2 Infections and 
 | 83 | Nephrotic syndrome | ★★ | 3 | C | published 11 Dec 2026 |
 | 84 | Glomerulonephritis | ★★ | 3 | C | published 11 Dec 2026 |
 | 85 | Haemolytic uraemic syndrome (HUS) | ★★ | 3 | C | published 11 Dec 2026 |
-| 86 | Limping child | ★★★★★ | 5 | C | to do |
-| 87 | Developmental dysplasia of the hip (DDH) | ★★★★ | 5 | C | to do |
-| 88 | Osteomyelitis | ★★★ | 5 | C | to do |
-| 89 | Juvenile idiopathic arthritis (JIA) | ★★★ | 5 | C | to do |
-| 90 | Osgood–Schlatter and Sever's disease | ★★★ | 5 | C | to do |
-| 91 | Pulled elbow | ★★★ | 5 | C | to do |
-| 92 | Buckle and greenstick fractures | ★★★ | 5 | C | to do |
-| 93 | Normal variants (including hypermobility, Ehlers–Danlos and Marfan) | ★★★ | 5 | C | to do |
-| 94 | Scoliosis | ★ | 5 | C | to do |
-| 95 | Atopic eczema (including eczema herpeticum) | ★★★★★ | 5 | C | to do |
-| 96 | Impetigo, molluscum, head lice and scabies | ★★★★ | 5 | C | to do |
-| 97 | Urticaria and angioedema | ★★ | 5 | C | to do |
-| 98 | Type 1 diabetes and DKA | ★★★★ | 5 | C | to do |
-| 99 | Childhood obesity | ★★★ | 5 | C | to do |
-| 100 | Congenital hypothyroidism | ★ | 5 | C | to do |
-| 101 | Childhood cancers | ★★★★★ | 5 | C | to do |
-| 102 | Anaemia and sickle cell disease | ★★★ | 5 | C | to do |
-| 103 | Bruising and bleeding disorders | ★★★★ | 5 | C | to do |
-| 104 | Immune thrombocytopenia (ITP) | ★★ | 5 | C | to do |
-| 105 | Down syndrome | ★★★ | 5 | C | to do |
-| 106 | Turner, Klinefelter and fragile X | ★★ | 5 | C | to do |
-| 107 | Heart murmurs and congenital heart disease | ★★★ | 5 | C | to do |
-| 108 | Fainting and cardiac red flags | ★★★ | 5 | C | to do |
-| 109 | Squint | ★★★ | 5 | C | to do |
+| 86 | Limping child | ★★★★★ | 5 | C | published 11 Dec 2026 |
+| 87 | Developmental dysplasia of the hip (DDH) | ★★★★ | 5 | C | published 11 Dec 2026 |
+| 88 | Osteomyelitis | ★★★ | 5 | C | published 11 Dec 2026 |
+| 89 | Juvenile idiopathic arthritis (JIA) | ★★★ | 5 | C | published 11 Dec 2026 |
+| 90 | Osgood–Schlatter and Sever's disease | ★★★ | 5 | C | published 11 Dec 2026 |
+| 91 | Pulled elbow | ★★★ | 5 | C | published 11 Dec 2026 |
+| 92 | Buckle and greenstick fractures | ★★★ | 5 | C | published 11 Dec 2026 |
+| 93 | Normal variants (including hypermobility, Ehlers–Danlos and Marfan) | ★★★ | 5 | C | published 11 Dec 2026 |
+| 94 | Scoliosis | ★ | 5 | C | published 11 Dec 2026 |
+| 95 | Atopic eczema (including eczema herpeticum) | ★★★★★ | 5 | C | published 11 Dec 2026 |
+| 96 | Impetigo, molluscum, head lice and scabies | ★★★★ | 5 | C | published 11 Dec 2026 |
+| 97 | Urticaria and angioedema | ★★ | 5 | C | published 11 Dec 2026 |
+| 98 | Type 1 diabetes and DKA | ★★★★ | 5 | C | published 11 Dec 2026 |
+| 99 | Childhood obesity | ★★★ | 5 | C | published 11 Dec 2026 |
+| 100 | Congenital hypothyroidism | ★ | 5 | C | published 11 Dec 2026 |
+| 101 | Childhood cancers | ★★★★★ | 5 | C | published 11 Dec 2026 |
+| 102 | Anaemia and sickle cell disease | ★★★ | 5 | C | published 11 Dec 2026 |
+| 103 | Bruising and bleeding disorders | ★★★★ | 5 | C | published 11 Dec 2026 |
+| 104 | Immune thrombocytopenia (ITP) | ★★ | 5 | C | published 11 Dec 2026 |
+| 105 | Down syndrome | ★★★ | 5 | C | published 11 Dec 2026 |
+| 106 | Turner, Klinefelter and fragile X | ★★ | 5 | C | published 11 Dec 2026 |
+| 107 | Heart murmurs and congenital heart disease | ★★★ | 5 | C | published 11 Dec 2026 |
+| 108 | Fainting and cardiac red flags | ★★★ | 5 | C | published 11 Dec 2026 |
+| 109 | Squint | ★★★ | 5 | C | published 11 Dec 2026 |
 | 110 | Child abuse, neglect and fabricated illness (including information sharing) | ★★★★★ | 6 | N | to do |
 | 111 | Children not brought to appointments | ★★★ | 6 | N | to do |
 | 112 | Child sexual exploitation and FGM | ★★★★ | 6 | N | to do |
@@ -132,6 +132,6 @@ Volumes: 1 Normal child, screening, acutely unwell, newborn · 2 Infections and 
 | 119 | Prescribing in children (including pain management) | ★★★★ | 6 | N | to do |
 | 120 | Refugee and migrant children | ★ | 6 | N | to do |
 | 121 | Palliative care and transition to adult services | ★ | 6 | N | to do |
-| 122 | Nosebleeds in children | ★ | 5 | C | to do |
-| 123 | Dental caries and oral health | ★ | 5 | C | to do |
-| 124 | High blood pressure in children | ★ | 5 | C | to do |
+| 122 | Nosebleeds in children | ★ | 5 | C | published 11 Dec 2026 |
+| 123 | Dental caries and oral health | ★ | 5 | C | published 11 Dec 2026 |
+| 124 | High blood pressure in children | ★ | 5 | C | published 11 Dec 2026 |

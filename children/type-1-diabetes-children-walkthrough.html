@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type 1 diabetes and DKA in children · Children and Young People · Volume 5 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 5</a></nav>
+<h1>Type 1 diabetes and DKA in children</h1>
+<p class="sub">Topic 13 of Core Children and Young People for the GP AKT · Volume 5, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Type 1 diabetes and DKA in children data ---------- */
+const QS=[["An 8-year-old girl has new bedwetting, constant thirst, tiredness and weight loss for 2 weeks. She's alert, not vomiting and breathing normally. Capillary glucose is 24 mmol/L. What is the most appropriate action?", ["Arrange fasting glucose and HbA1c and review in 2 days", "Advise reducing sugary drinks and review in a week", "Start metformin", "Same-day referral to the paediatric diabetes team", "Start insulin in primary care"], 3, "Same-day referral to the paediatric diabetes team. Suspected type 1 diabetes needs same-day specialist referral."], ["A 10-year-old boy has vomited 6 times today, has abdominal pain and deep sighing breathing. His mother says he's been drinking a lot and lost weight recently. He's drowsy. What is the most likely diagnosis and action?", ["Diabetic ketoacidosis: emergency (999) transfer", "Gastroenteritis: oral rehydration", "Appendicitis: surgical referral only", "Asthma: salbutamol", "Migraine: antiemetic"], 0, "Diabetic ketoacidosis: emergency (999) transfer. Vomiting, abdominal pain and Kussmaul breathing with polydipsia suggest DKA."], ["A 9-year-old with type 1 diabetes at school has a glucose of 3.2 mmol/L and feels shaky. She's fully conscious and can swallow. What is the most appropriate immediate management?", ["Give fast-acting glucose (about 10–20 g, such as glucose tablets or juice), recheck in 10–15 minutes and repeat if still under 4, then give longer-acting carbohydrate", "Give a sandwich and recheck in an hour", "Glucagon injection", "Call 999 immediately", "Skip her next insulin dose"], 0, "Give fast-acting glucose (about 10–20 g, such as glucose tablets or juice), recheck in 10–15 minutes and repeat if still under 4, then give longer-acting carbohydrate. Mild hypoglycaemia is treated with fast-acting glucose and rechecked."], ["A 12-year-old with type 1 diabetes has gastroenteritis and isn't eating. His mother asks whether to stop his insulin. What is the most appropriate advice?", ["Stop insulin until he eats", "Halve all insulin and don't check ketones", "Never stop insulin; check glucose and ketones every 2–4 hours, give extra insulin per the sick day plan, maintain fluids, and seek urgent help if ketones are high or he keeps vomiting", "Give insulin only if glucose over 20", "Switch to tablets"], 2, "Never stop insulin; check glucose and ketones every 2–4 hours, give extra insulin per the sick day plan, maintain fluids, and seek urgent help if ketones are high or he keeps vomiting. Insulin must never be stopped during illness."], ["A 7-year-old has newly diagnosed type 1 diabetes. Which conditions should be screened for at diagnosis?", ["Hypertension and lipids only", "Coeliac disease and thyroid disease", "Cystic fibrosis", "Retinopathy", "Kidney disease only"], 1, "Coeliac disease and thyroid disease. Autoimmune coeliac and thyroid disease are associated with type 1 diabetes."], ["A 14-year-old with type 1 diabetes asks what his HbA1c target should be. What does NICE recommend?", ["Under 58 mmol/mol", "No target in children", "Under 75 mmol/mol", "Under 42 mmol/mol at all costs", "48 mmol/mol (6.5%) or lower"], 4, "48 mmol/mol (6.5%) or lower. NICE recommends an HbA1c target of 48 mmol/mol or lower."], ["A 6-year-old with type 1 diabetes on injections has frequent hypos and variable glucose. His parents ask about technology. What do current recommendations support?", ["Finger-prick testing only", "Continuous glucose monitoring for all children, and hybrid closed loop systems for children and young people (via the phased NHS rollout)", "No technology until 18", "Pumps only for adults", "Urine glucose monitoring"], 1, "Continuous glucose monitoring for all children, and hybrid closed loop systems for children and young people (via the phased NHS rollout). CGM and hybrid closed loop are recommended for children."], ["A 13-year-old with type 1 diabetes is found unconscious at home with a glucose of 1.9 mmol/L. What is the most appropriate immediate management by her parent?", ["Pour juice into her mouth", "Give a sandwich", "Give her insulin", "Wait for her to wake", "Give glucagon (intramuscular or nasal), place her in the recovery position and call 999"], 4, "Give glucagon (intramuscular or nasal), place her in the recovery position and call 999. Severe hypoglycaemia needs glucagon and emergency help."], ["A 15-year-old girl with type 1 diabetes has had 3 admissions with DKA this year, weight loss and a rising HbA1c. She's preoccupied with her weight. What should be suspected?", ["Insulin resistance", "Pump failure only", "Coeliac disease only", "Deliberate insulin omission related to an eating disorder", "Normal adolescence"], 3, "Deliberate insulin omission related to an eating disorder. Recurrent DKA and weight loss in a teenage girl suggest insulin omission."], ["A 17-year-old with type 1 diabetes has passed his driving theory test. What advice should he be given?", ["Nothing: diabetes doesn't affect driving", "He can't drive", "Inform the DVLA, check glucose before driving (it should be above 5 mmol/L), carry fast-acting glucose, and stop and treat if hypoglycaemic", "Only drive at night", "Stop insulin before driving"], 2, "Inform the DVLA, check glucose before driving (it should be above 5 mmol/L), carry fast-acting glucose, and stop and treat if hypoglycaemic. Insulin-treated drivers must follow DVLA rules."]];
+const SRT16=[["Arranging fasting glucose or HbA1c and sending home", "Trap", "An exam trap"], ["Same-day referral to the paediatric diabetes team: Suspected type 1 diabetes needs same-day specialist referral.", "Correct", ""], ["Calling DKA gastroenteritis or a chest infection", "Trap", "An exam trap"], ["Diabetic ketoacidosis: emergency (999) transfer: Vomiting, abdominal pain and Kussmaul breathing with polydipsia…", "Correct", ""], ["Advising to stop insulin when unwell or not eating", "Trap", "An exam trap"], ["Give fast-acting glucose (about 10–20 g, such as glucose tablets or juice), recheck in 10–15 minutes and repeat if…", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 13",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">13<\/div><div><b style=\"font-size:20px\">Type 1 diabetes and DKA in children<\/b><p>Recognising new type 1 diabetes (the 4 Ts), same-day referral without delay for tests, DKA, HbA1c target 48, insulin regimens, continuous glucose monitoring and hybrid closed loop, hypoglycaemia treatment, sick day rules, screening for coeliac and thyroid disease, school, driving and transition<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>recognition<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>referral<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>DKA<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>targets<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>technology<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 13: Type 1 diabetes and DKA in children."], [1, "recognition."], [2, "referral."], [3, "DKA."], [4, "targets."], [5, "technology."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What type 1 diabetes is<\/h3><ul class=\"b\"><li>Type 1 diabetes is an autoimmune destruction of the insulin-producing beta cells of the pancreas, leading to absolute insulin deficiency. It's the commonest form of diabetes in children (over 30,000 children and young people in England). It can start at any…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What type 1 diabetes is<\/h3><ul class=\"b\"><li>About 1 in 4 children are diagnosed in DKA, often after missed opportunities: thirst, frequent urination, bedwetting and weight loss put down to a 'virus', or vomiting labelled gastroenteritis. A simple finger-prick glucose in primary care, followed by…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Toilet<\/h3><ul class=\"b\"><li>Frequent urination, <b>new bedwetting<\/b>, heavy nappies<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Thirsty<\/h3><ul class=\"b\"><li>Constant thirst, drinking a lot<\/li><\/ul><\/div><\/div>",b:[[1, "What type 1 diabetes is. Type 1 diabetes is an autoimmune destruction of the insulin-producing beta cells of the pancreas, leading to absolute insulin deficiency. It's the commonest form of diabetes in children (over 30,000 children and young people in England). It can start at any…."], [2, "What type 1 diabetes is. About 1 in 4 children are diagnosed in DKA, often after missed opportunities: thirst, frequent urination, bedwetting and weight loss put down to a 'virus', or vomiting labelled gastroenteritis. A simple finger-prick glucose in primary care, followed by…."], [3, "Toilet. Frequent urination, &lt;b&gt;new bedwetting&lt;/b&gt;, heavy nappies."], [4, "Thirsty. Constant thirst, drinking a lot."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Tired<\/h3><ul class=\"b\"><li>Lethargy<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Thinner<\/h3><ul class=\"b\"><li><b>Weight loss<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>GPs are often the first contact, and <b>delay<\/b> (sending a child home with a plan for fasting bloods) is a recurrent cause of harm. GPs also support children with established diabetes: <b>sick days<\/b>, <b>vaccines<\/b>, <b>prescriptions<\/b>, <b>school letters<\/b> and <b>mental health<\/b>.<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>DKA<\/h3><ul class=\"b\"><li>Hyperglycaemia, ketosis and acidosis<\/li><\/ul><\/div><\/div>",b:[[1, "Tired. Lethargy."], [2, "Thinner. &lt;b&gt;Weight loss&lt;/b&gt;."], [3, "Why it matters in UK general practice. GPs are often the first contact, and &lt;b&gt;delay&lt;/b&gt; (sending a child home with a plan for fasting bloods) is a recurrent cause of harm. GPs also support children with established diabetes: &lt;b&gt;sick days&lt;/b&gt;, &lt;b&gt;vaccines&lt;/b&gt;, &lt;b&gt;prescriptions&lt;/b&gt;, &lt;b&gt;school letters&lt;/b&gt; and &lt;b&gt;mental health&lt;/b&gt;."], [4, "DKA. Hyperglycaemia, ketosis and acidosis."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Kussmaul breathing<\/h3><ul class=\"b\"><li>Deep sighing breathing in acidosis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>HbA1c<\/h3><ul class=\"b\"><li>Average glucose over 2–3 months<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>MDI<\/h3><ul class=\"b\"><li>Multiple daily injections (basal-bolus)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>CGM<\/h3><ul class=\"b\"><li>Continuous glucose monitoring (sensor)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">Suspected type 1 diabetes in a child: <b>finger-prick glucose<\/b> and <b>same-day referral<\/b>. <b>Never<\/b> book a fasting test and wait.<\/div>",b:[[1, "Kussmaul breathing. Deep sighing breathing in acidosis."], [2, "HbA1c. Average glucose over 2–3 months."], [3, "MDI. Multiple daily injections (basal-bolus)."], [4, "CGM. Continuous glucose monitoring (sensor)."], [5, "Suspected type 1 diabetes in a child: finger-prick glucose and same-day referral. Never book a fasting test and wait."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>4 Ts<\/h3><ul class=\"b\"><li>Toilet, Thirsty, Tired, Thinner<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Other<\/h3><ul class=\"b\"><li>Recurrent infections, <b>genital thrush<\/b>, blurred vision, behaviour change<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>DKA<\/h3><ul class=\"b\"><li><b>Vomiting<\/b>, <b>abdominal pain<\/b>, <b>deep sighing (Kussmaul) breathing<\/b>, <b>ketotic (pear-drop) breath<\/b>, <b>dehydration<\/b>, <b>drowsiness<\/b>, confusion<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Misdiagnoses<\/h3><ul class=\"b\"><li><b>Gastroenteritis<\/b>, chest infection/asthma (breathing), UTI, appendicitis<\/li><\/ul><\/div><\/div>",b:[[1, "4 Ts. Toilet, Thirsty, Tired, Thinner."], [2, "Other. Recurrent infections, &lt;b&gt;genital thrush&lt;/b&gt;, blurred vision, behaviour change."], [3, "DKA. &lt;b&gt;Vomiting&lt;/b&gt;, &lt;b&gt;abdominal pain&lt;/b&gt;, &lt;b&gt;deep sighing (Kussmaul) breathing&lt;/b&gt;, &lt;b&gt;ketotic (pear-drop) breath&lt;/b&gt;, &lt;b&gt;dehydration&lt;/b&gt;, &lt;b&gt;drowsiness&lt;/b&gt;, confusion."], [4, "Misdiagnoses. &lt;b&gt;Gastroenteritis&lt;/b&gt;, chest infection/asthma (breathing), UTI, appendicitis."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Young children<\/h3><ul class=\"b\"><li>Heavy nappies, irritability, faltering growth; DKA more common<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Obesity, family history, South Asian/African-Caribbean heritage<\/h3><ul class=\"b\"><li>Teenagers<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Acanthosis nigricans<\/h3><ul class=\"b\"><li>Insulin resistance<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Ketones less marked<\/h3><ul class=\"b\"><li>But DKA can occur<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Vomiting + fast breathing<\/b> in a child: check <b>glucose and ketones<\/b>, not just 'gastroenteritis'.<\/div>",b:[[1, "Young children. Heavy nappies, irritability, faltering growth; DKA more common."], [2, "Obesity, family history, South Asian/African-Caribbean heritage. Teenagers."], [3, "Acanthosis nigricans. Insulin resistance."], [4, "Ketones less marked. But DKA can occur."], [5, "Vomiting + fast breathing in a child: check glucose and ketones, not just 'gastroenteritis'."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Capillary glucose (random over 11 strongly suggests diabetes)<\/h3><ul class=\"b\"><li>Arrange a <b>fasting glucose<\/b> or <b>OGTT<\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Capillary or urine ketones<\/h3><ul class=\"b\"><li>Wait for <b>HbA1c<\/b> results<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Same-day phone referral to the paediatric diabetes team<\/h3><ul class=\"b\"><li>Send home and review<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>999 if DKA signs (vomiting, drowsy, Kussmaul)<\/h3><ul class=\"b\"><li>Start insulin or IV fluids in primary care (unless directed)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">If you can't do a finger-prick test, <b>refer the same day anyway<\/b>.<\/div>",b:[[1, "Capillary glucose (random over 11 strongly suggests diabetes). Arrange a &lt;b&gt;fasting glucose&lt;/b&gt; or &lt;b&gt;OGTT&lt;/b&gt;."], [2, "Capillary or urine ketones. Wait for &lt;b&gt;HbA1c&lt;/b&gt; results."], [3, "Same-day phone referral to the paediatric diabetes team. Send home and review."], [4, "999 if DKA signs (vomiting, drowsy, Kussmaul). Start insulin or IV fluids in primary care (unless directed)."], [5, "If you can't do a finger-prick test, refer the same day anyway."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Targets<\/h3><ul class=\"b\"><li><b>HbA1c 48 mmol/mol (6.5%) or lower<\/b>; fasting glucose <b>4–7<\/b>, after meals <b>5–9<\/b>; time in range<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Insulin<\/h3><ul class=\"b\"><li><b>MDI basal-bolus<\/b> from diagnosis, or <b>pump<\/b>; <b>carbohydrate counting<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Glucose monitoring<\/h3><ul class=\"b\"><li><b>CGM<\/b> (real-time or intermittently scanned) offered to all; capillary tests as backup<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Hybrid closed loop<\/h3><ul class=\"b\"><li>Recommended for children and young people (NICE TA943); <b>phased NHS rollout<\/b> from 2024<\/li><\/ul><\/div><\/div>",b:[[1, "Targets. &lt;b&gt;HbA1c 48 mmol/mol (6.5%) or lower&lt;/b&gt;; fasting glucose &lt;b&gt;4–7&lt;/b&gt;, after meals &lt;b&gt;5–9&lt;/b&gt;; time in range."], [2, "Insulin. &lt;b&gt;MDI basal-bolus&lt;/b&gt; from diagnosis, or &lt;b&gt;pump&lt;/b&gt;; &lt;b&gt;carbohydrate counting&lt;/b&gt;."], [3, "Glucose monitoring. &lt;b&gt;CGM&lt;/b&gt; (real-time or intermittently scanned) offered to all; capillary tests as backup."], [4, "Hybrid closed loop. Recommended for children and young people (NICE TA943); &lt;b&gt;phased NHS rollout&lt;/b&gt; from 2024."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Education<\/h3><ul class=\"b\"><li>Structured; family and school<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>School<\/h3><ul class=\"b\"><li><b>Individual healthcare plan<\/b>; trained staff; exams adjustments<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Psychological<\/h3><ul class=\"b\"><li>Screening for anxiety, depression, <b>eating disorders<\/b>; diabetes distress<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Vaccines<\/h3><ul class=\"b\"><li><b>Annual flu<\/b> (and routine schedule)<\/li><\/ul><\/div><\/div>",b:[[1, "Education. Structured; family and school."], [2, "School. &lt;b&gt;Individual healthcare plan&lt;/b&gt;; trained staff; exams adjustments."], [3, "Psychological. Screening for anxiety, depression, &lt;b&gt;eating disorders&lt;/b&gt;; diabetes distress."], [4, "Vaccines. &lt;b&gt;Annual flu&lt;/b&gt; (and routine schedule)."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Driving<\/h3><ul class=\"b\"><li><b>DVLA<\/b> rules; glucose over <b>5<\/b> before driving<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Transition<\/h3><ul class=\"b\"><li>Planned move to adult services<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Coeliac disease<\/h3><ul class=\"b\"><li>At <b>diagnosis<\/b> (and if symptoms)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Thyroid disease<\/h3><ul class=\"b\"><li>At <b>diagnosis<\/b>, then <b>annually<\/b><\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">Screen for <b>coeliac and thyroid<\/b> disease at diagnosis; <b>retinopathy and albuminuria<\/b> yearly from <b>12<\/b>.<\/div>",b:[[1, "Driving. &lt;b&gt;DVLA&lt;/b&gt; rules; glucose over &lt;b&gt;5&lt;/b&gt; before driving."], [2, "Transition. Planned move to adult services."], [3, "Coeliac disease. At &lt;b&gt;diagnosis&lt;/b&gt; (and if symptoms)."], [4, "Thyroid disease. At &lt;b&gt;diagnosis&lt;/b&gt;, then &lt;b&gt;annually&lt;/b&gt;."], [5, "Screen for coeliac and thyroid disease at diagnosis; retinopathy and albuminuria yearly from 12."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Hypoglycaemia (under 4 mmol/L), conscious<\/h3><ul class=\"b\"><li><b>Fast-acting glucose<\/b> (about <b>10–20 g<\/b>: glucose tablets or juice), <b>recheck in 10–15 minutes<\/b>; repeat if still low; then <b>longer-acting carbohydrate<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Severe hypo (unconscious, seizure, can't swallow)<\/h3><ul class=\"b\"><li><b>Glucagon<\/b> IM/SC or <b>nasal<\/b>, recovery position, <b>999<\/b>; nothing by mouth<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Causes<\/h3><ul class=\"b\"><li>Missed meal, extra exercise, too much insulin, <b>alcohol<\/b> (teens)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Sick day rules<\/h3><ul class=\"b\"><li><b>Never stop insulin<\/b>; check <b>glucose and ketones<\/b> every 2–4 hours; <b>extra correction insulin<\/b> per plan; plenty of sugar-free fluids (sugary if glucose low)<\/li><\/ul><\/div><\/div>",b:[[1, "Hypoglycaemia (under 4 mmol/L), conscious. &lt;b&gt;Fast-acting glucose&lt;/b&gt; (about &lt;b&gt;10–20 g&lt;/b&gt;: glucose tablets or juice), &lt;b&gt;recheck in 10–15 minutes&lt;/b&gt;; repeat if still low; then &lt;b&gt;longer-acting carbohydrate&lt;/b&gt;."], [2, "Severe hypo (unconscious, seizure, can't swallow). &lt;b&gt;Glucagon&lt;/b&gt; IM/SC or &lt;b&gt;nasal&lt;/b&gt;, recovery position, &lt;b&gt;999&lt;/b&gt;; nothing by mouth."], [3, "Causes. Missed meal, extra exercise, too much insulin, &lt;b&gt;alcohol&lt;/b&gt; (teens)."], [4, "Sick day rules. &lt;b&gt;Never stop insulin&lt;/b&gt;; check &lt;b&gt;glucose and ketones&lt;/b&gt; every 2–4 hours; &lt;b&gt;extra correction insulin&lt;/b&gt; per plan; plenty of sugar-free fluids (sugary if glucose low)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Ketones<\/h3><ul class=\"b\"><li><b>Blood ketones 0.6–1.5<\/b>: extra insulin, recheck; <b>over 1.5<\/b>: contact team; <b>over 3<\/b> or <b>vomiting<\/b>: <b>urgent hospital assessment<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Suspected new type 1 diabetes<\/h3><ul class=\"b\"><li>Paediatric diabetes team<\/li><li><b style=\"color:var(--red)\"><b>Same day<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>DKA signs<\/h3><ul class=\"b\"><li>999 / emergency<\/li><li><b style=\"color:var(--red)\"><b>Emergency<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Vomiting, high ketones on sick days<\/h3><ul class=\"b\"><li>Diabetes team / hospital<\/li><li><b style=\"color:var(--red)\"><b>Urgent<\/b><\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Ketones. &lt;b&gt;Blood ketones 0.6–1.5&lt;/b&gt;: extra insulin, recheck; &lt;b&gt;over 1.5&lt;/b&gt;: contact team; &lt;b&gt;over 3&lt;/b&gt; or &lt;b&gt;vomiting&lt;/b&gt;: &lt;b&gt;urgent hospital assessment&lt;/b&gt;."], [2, "Suspected new type 1 diabetes. Paediatric diabetes team. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day&lt;/b&gt;&lt;/b&gt;."], [3, "DKA signs. 999 / emergency. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Emergency&lt;/b&gt;&lt;/b&gt;."], [4, "Vomiting, high ketones on sick days. Diabetes team / hospital. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Urgent&lt;/b&gt;&lt;/b&gt;."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Recurrent DKA, rising HbA1c, weight loss<\/h3><ul class=\"b\"><li>Diabetes team + mental health (eating disorder, insulin omission, safeguarding)<\/li><li>Urgent<\/li><\/ul><\/div><\/div>",b:[[1, "Recurrent DKA, rising HbA1c, weight loss. Diabetes team + mental health (eating disorder, insulin omission, safeguarding). Urgent."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li><b>Ella, 8<\/b>, has been <b>wetting the bed<\/b> again for 2 weeks after being dry for years, is <b>always thirsty<\/b>, <b>tired<\/b> and has <b>lost weight<\/b>. Her mother thought it was a virus. She's alert, not vomiting, breathing normally. <b>Capillary glucose is 24 mmol/L<\/b>, ketones 1.2 mmol/L.<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: The 4 Ts with high glucose: new type 1 diabetes, not yet in DKA<\/li><li><b>Diagnose<\/b>: Capillary glucose and ketones; no fasting tests<\/li><li><b>Manage<\/b>: Same-day phone referral to the paediatric diabetes team<\/li><li><b>Prescribe<\/b>: Specialist: insulin (MDI or pump), CGM, education; screen coeliac and thyroid<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Can she come back tomorrow for fasting bloods?<\/h3><ul class=\"b\"><li><b>No<\/b>: same-day referral<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>If she were vomiting and breathing deeply?<\/h3><ul class=\"b\"><li><b>DKA<\/b>: 999<\/li><\/ul><\/div><\/div>",b:[[1, "The case. &lt;b&gt;Ella, 8&lt;/b&gt;, has been &lt;b&gt;wetting the bed&lt;/b&gt; again for 2 weeks after being dry for years, is &lt;b&gt;always thirsty&lt;/b&gt;, &lt;b&gt;tired&lt;/b&gt; and has &lt;b&gt;lost weight&lt;/b&gt;. Her mother thought it was a virus. She's alert, not vomiting, breathing normally. &lt;b&gt;Capillary glucose is 24 mmol/L&lt;/b&gt;, ketones 1.2 mmol/L."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: The 4 Ts with high glucose: new type 1 diabetes, not yet in DKA. &lt;b&gt;Diagnose&lt;/b&gt;: Capillary glucose and ketones; no fasting tests. &lt;b&gt;Manage&lt;/b&gt;: Same-day phone referral to the paediatric diabetes team. &lt;b&gt;Prescribe&lt;/b&gt;: Specialist: insulin (MDI or pump), CGM, education; screen coeliac and thyroid."], [3, "Can she come back tomorrow for fasting bloods?. &lt;b&gt;No&lt;/b&gt;: same-day referral."], [4, "If she were vomiting and breathing deeply?. &lt;b&gt;DKA&lt;/b&gt;: 999."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Months later, glucose 3.2 at school, she's conscious.<\/h3><ul class=\"b\"><li><b>Fast-acting glucose<\/b>, recheck in 10–15 minutes<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>She has gastroenteritis and isn't eating: stop insulin?<\/h3><ul class=\"b\"><li><b>Never<\/b>: sick day rules, ketones<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>What's her HbA1c target?<\/h3><ul class=\"b\"><li><b>48 mmol/mol or lower<\/b><\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Type 1 diabetes questions test <b>same-day referral<\/b>, <b>DKA recognition<\/b>, <b>hypo and sick day rules<\/b>, <b>targets<\/b>, <b>screening<\/b> and <b>technology<\/b>.<\/div>",b:[[1, "Months later, glucose 3.2 at school, she's conscious.. &lt;b&gt;Fast-acting glucose&lt;/b&gt;, recheck in 10–15 minutes."], [2, "She has gastroenteritis and isn't eating: stop insulin?. &lt;b&gt;Never&lt;/b&gt;: sick day rules, ketones."], [3, "What's her HbA1c target?. &lt;b&gt;48 mmol/mol or lower&lt;/b&gt;."], [4, "Type 1 diabetes questions test same-day referral, DKA recognition, hypo and sick day rules, targets, screening and technology."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Arranging fasting glucose or HbA1c and sending home<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Same-day referral to the paediatric diabetes team: Suspected type 1 diabetes needs same-day specialist referral.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Calling DKA gastroenteritis or a chest infection<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Diabetic ketoacidosis: emergency (999) transfer: Vomiting, abdominal pain and Kussmaul breathing with polydipsia…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Advising to stop insulin when unwell or not eating<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Give fast-acting glucose (about 10–20 g, such as glucose tablets or juice), recheck in 10–15 minutes and repeat if…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT16)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>DKA, insulin omission<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>Screening<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Same day, target, technology, driving<\/div><div class=\"num r\" data-i=\"4\"><b>Hypo and sick days<\/b>Hypo, sick day, severe hypo<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Type 1 diabetes questions test same-day referral, DKA recognition, hypo and sick day rules, targets, screening and technology.<\/div><\/div>",b:[[1, "Recognise: DKA, insulin omission."], [2, "Diagnose: Screening."], [3, "Decisions: Same day, target, technology, driving."], [4, "Hypo and sick days: Hypo, sick day, severe hypo."], [5, "Type 1 diabetes questions test same-day referral, DKA recognition, hypo and sick day rules, targets, screening and technology."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

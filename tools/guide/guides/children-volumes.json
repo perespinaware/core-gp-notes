@@ -710,6 +710,222 @@
    "Alcohol, cannabis, nitrous oxide, ketamine and other drugs, vaping and smoking (including the 2025 disposable vape ban and the Tobacco and Vapes Act 2026), how to ask, confidentiality and Gillick competence, harm reduction, young people's substance misuse services, and links with mental health, exploitation and county lines",
    "substance-misuse-vaping.html",
    2
+  ],
+  "limping-child.html": [
+   86,
+   5,
+   "The limping child",
+   "A structured approach by age: septic arthritis and osteomyelitis (emergencies), transient synovitis, Perthes disease, slipped capital femoral epiphysis (SCFE), DDH, JIA, fractures including toddler's fracture, malignancy and non-accidental injury; red flags, the Kocher criteria, and when to refer the same day",
+   "limping-child.html",
+   5
+  ],
+  "ddh.html": [
+   87,
+   5,
+   "Developmental dysplasia of the hip (DDH)",
+   "Risk factors (breech, family history), newborn and 6–8 week hip checks (Barlow and Ortolani, limited abduction), who gets a hip ultrasound and when, late presentation signs, the Pavlik harness, and safe swaddling",
+   "ddh.html",
+   4
+  ],
+  "osteomyelitis-children.html": [
+   88,
+   5,
+   "Osteomyelitis in children",
+   "Acute haematogenous osteomyelitis: who gets it, bone pain and tenderness at the metaphysis, fever and refusal to use a limb, why X-rays are often normal early, MRI, blood cultures, Staph aureus and Kingella, IV then oral antibiotics, and complications including septic arthritis and chronic osteomyelitis",
+   "osteomyelitis-children.html",
+   3
+  ],
+  "juvenile-idiopathic-arthritis.html": [
+   89,
+   5,
+   "Juvenile idiopathic arthritis (JIA)",
+   "Arthritis for 6 weeks or more under 16, recognising morning stiffness and swollen joints, subtypes (oligoarticular, polyarticular, systemic, enthesitis-related, psoriatic), uveitis screening (ANA-positive), systemic JIA and macrophage activation syndrome, what not to miss, and treatment with NSAIDs, steroid injections, methotrexate and biologics",
+   "juvenile-idiopathic-arthritis.html",
+   3
+  ],
+  "osgood-schlatter-sever.html": [
+   90,
+   5,
+   "Osgood-Schlatter and Sever's disease (and other growing-pain conditions)",
+   "Traction apophysitis at the tibial tuberosity and the heel in active children, Sinding-Larsen-Johansson, benign growing pains, how to tell these from serious causes, and management with activity modification, ice, analgesia and stretching",
+   "osgood-schlatter-sever.html",
+   3
+  ],
+  "pulled-elbow.html": [
+   91,
+   5,
+   "Pulled elbow (radial head subluxation)",
+   "The typical story of a sudden pull on the arm in a child aged 1–4, the pseudoparalysed arm held by the side, reduction by hyperpronation or supination-flexion, when to X-ray, recurrence, and when to think of fracture or non-accidental injury",
+   "pulled-elbow.html",
+   3
+  ],
+  "childhood-fractures.html": [
+   92,
+   5,
+   "Buckle, greenstick and other childhood fractures",
+   "How children's bones break differently, buckle (torus) fractures of the distal radius managed with a removable splint and no follow-up, greenstick fractures, growth plate (Salter-Harris) injuries, supracondylar and clavicle fractures, scaphoid, and when fractures should raise concern about non-accidental injury",
+   "childhood-fractures.html",
+   3
+  ],
+  "normal-variants-hypermobility.html": [
+   93,
+   5,
+   "Normal variants of the legs and feet, and hypermobility (including Ehlers-Danlos and Marfan)",
+   "Bow legs, knock knees, in-toeing, flat feet and toe walking: what's normal for age and the red flags; joint hypermobility, the Beighton score, hypermobility spectrum disorder and hypermobile Ehlers-Danlos syndrome; and recognising Marfan syndrome",
+   "normal-variants-hypermobility.html",
+   3
+  ],
+  "scoliosis-children.html": [
+   94,
+   5,
+   "Scoliosis and back pain in children",
+   "Adolescent idiopathic scoliosis (painless, girls, growth spurt), the Adams forward bend test, postural vs structural curves, red flags (pain, neurology, left thoracic curve, young age), referral, bracing and surgery, and red flags in childhood back pain",
+   "scoliosis-children.html",
+   1
+  ],
+  "atopic-eczema-children.html": [
+   95,
+   5,
+   "Atopic eczema (including eczema herpeticum)",
+   "Diagnosing and grading eczema, the stepped approach (emollients in large amounts, topical steroids matched to severity and site, fingertip units), addressing steroid fears, infected eczema, eczema herpeticum as an emergency, food allergy and when to test, calcineurin inhibitors, and when to refer",
+   "atopic-eczema-children.html",
+   5
+  ],
+  "impetigo-molluscum-lice-scabies.html": [
+   96,
+   5,
+   "Impetigo, molluscum, head lice and scabies",
+   "Recognising and treating impetigo (hydrogen peroxide or topical vs oral antibiotics, school exclusion), molluscum contagiosum (leave alone), head lice (wet combing or dimeticone, treat only live lice), and scabies (permethrin for everyone in the household at the same time, burrows, persistent itch), plus tinea capitis and warts",
+   "impetigo-molluscum-lice-scabies.html",
+   4
+  ],
+  "urticaria-angioedema-children.html": [
+   97,
+   5,
+   "Urticaria and angioedema in children",
+   "Acute urticaria (viral, food, drugs), chronic urticaria (6 weeks or more), recognising anaphylaxis, non-sedating antihistamines, when to suspect food allergy, angioedema without hives (hereditary angioedema), urticarial vasculitis, and when to refer",
+   "urticaria-angioedema-children.html",
+   2
+  ],
+  "type-1-diabetes-children.html": [
+   98,
+   5,
+   "Type 1 diabetes and DKA in children",
+   "Recognising new type 1 diabetes (the 4 Ts), same-day referral without delay for tests, DKA, HbA1c target 48, insulin regimens, continuous glucose monitoring and hybrid closed loop, hypoglycaemia treatment, sick day rules, screening for coeliac and thyroid disease, school, driving and transition",
+   "type-1-diabetes-children.html",
+   4
+  ],
+  "obesity-children.html": [
+   99,
+   5,
+   "Childhood obesity",
+   "Measuring with BMI centiles and waist-to-height ratio, raising weight sensitively, looking for complications (hypertension, type 2 diabetes, sleep apnoea, SCFE, PCOS, fatty liver, mental health), when to suspect an underlying cause (short stature, developmental delay), family-based behavioural programmes, and the limited role of medicines in young people",
+   "obesity-children.html",
+   3
+  ],
+  "congenital-hypothyroidism.html": [
+   100,
+   5,
+   "Congenital hypothyroidism (and thyroid disease in children)",
+   "Newborn blood spot screening on day 5, why early levothyroxine prevents learning disability, clinical signs (prolonged jaundice, constipation, large tongue, umbilical hernia, poor feeding), missed cases, acquired hypothyroidism in older children (Hashimoto's, Down syndrome, type 1 diabetes) and hyperthyroidism",
+   "congenital-hypothyroidism.html",
+   1
+  ],
+  "childhood-cancers.html": [
+   101,
+   5,
+   "Childhood cancers: recognising the red flags",
+   "The NICE NG12 referral rules for children: leukaemia (very urgent FBC), brain tumours (HeadSmart), neuroblastoma and Wilms tumour (abdominal mass), retinoblastoma (absent red reflex), bone and soft tissue sarcomas, lymphoma (lymph nodes), and the importance of parental concern, repeated attendance and safety-netting",
+   "childhood-cancers.html",
+   5
+  ],
+  "anaemia-sickle-cell.html": [
+   102,
+   5,
+   "Anaemia and sickle cell disease in children",
+   "Iron deficiency anaemia (excess cow's milk, diet, menstruation), when to look for other causes, oral iron dosing and duration, thalassaemia trait, sickle cell disease screening, penicillin prophylaxis, vaccines, painful crises, acute chest syndrome, splenic sequestration, stroke risk, and fever as an emergency",
+   "anaemia-sickle-cell.html",
+   3
+  ],
+  "bruising-bleeding-disorders.html": [
+   103,
+   5,
+   "Bruising and bleeding disorders in children",
+   "Telling normal bruising from concerning bruising (non-mobile babies, TEN-4-FACESp, patterns), when bruising means safeguarding, bleeding disorders (haemophilia, von Willebrand disease), leukaemia, ITP and meningococcal disease, what tests to do, and Mongolian blue spots",
+   "bruising-bleeding-disorders.html",
+   4
+  ],
+  "immune-thrombocytopenia.html": [
+   104,
+   5,
+   "Immune thrombocytopenia (ITP) in children",
+   "Recognising acute ITP after a viral illness (well child, petechiae and bruising, isolated low platelets), same-day referral to exclude leukaemia, why most children need only observation, when treatment is needed (significant bleeding), advice on activity, NSAIDs and head injury, and chronic ITP",
+   "immune-thrombocytopenia.html",
+   2
+  ],
+  "down-syndrome.html": [
+   105,
+   5,
+   "Down syndrome",
+   "Recognising Down syndrome at birth, the conditions it brings (heart defects, gut problems, thyroid disease, hearing and vision, sleep apnoea, coeliac disease, leukaemia, atlantoaxial instability), the health surveillance schedule including annual thyroid tests, Down syndrome growth charts, learning disability health checks, and transition",
+   "down-syndrome.html",
+   3
+  ],
+  "turner-klinefelter-fragile-x.html": [
+   106,
+   5,
+   "Turner syndrome, Klinefelter syndrome and fragile X syndrome",
+   "Recognising Turner syndrome (short stature, delayed puberty, coarctation, lymphoedema in newborns), Klinefelter syndrome (tall, small testes, gynaecomastia, learning and behaviour problems), and fragile X (the commonest inherited cause of learning disability), with the tests and the long-term health issues of each",
+   "turner-klinefelter-fragile-x.html",
+   2
+  ],
+  "heart-murmurs-chd.html": [
+   107,
+   5,
+   "Heart murmurs and congenital heart disease",
+   "Innocent murmurs (the 'S' features), pathological murmur red flags, murmurs found at the newborn and 6–8 week checks, duct-dependent lesions and the collapsing newborn, heart failure in infants (poor feeding, sweating, tachypnoea, hepatomegaly), cyanotic and acyanotic lesions, endocarditis prophylaxis, and Kawasaki and rheumatic disease",
+   "heart-murmurs-chd.html",
+   3
+  ],
+  "fainting-cardiac-red-flags.html": [
+   108,
+   5,
+   "Fainting and cardiac red flags in children and young people",
+   "Vasovagal syncope and postural hypotension (common, benign), the 12-lead ECG for everyone with a blackout, the red flags (exertion, swimming, startle, lying down, palpitations, chest pain, family history of sudden death), long QT, WPW, Brugada, hypertrophic cardiomyopathy, POTS, and chest pain and palpitations in children",
+   "fainting-cardiac-red-flags.html",
+   3
+  ],
+  "squint-strabismus.html": [
+   109,
+   5,
+   "Squint (strabismus)",
+   "What's normal in young babies, pseudosquint, the corneal light reflex and cover test, when to refer (any squint after 3 months, constant squint at any age), red flags (absent red reflex, sudden onset, headache, diplopia, nerve palsy), amblyopia, and treatment with glasses, patching and surgery",
+   "squint-strabismus.html",
+   3
+  ],
+  "nosebleeds-children.html": [
+   122,
+   5,
+   "Nosebleeds in children",
+   "Why children get nosebleeds (Little's area, picking, dryness, colds), first aid, antiseptic nasal cream (Naseptin and peanut allergy), when to refer for cautery, and red flags: infants under 2, bleeding disorders, foreign bodies and juvenile nasopharyngeal angiofibroma",
+   "nosebleeds-children.html",
+   1
+  ],
+  "dental-caries-oral-health.html": [
+   123,
+   5,
+   "Dental caries and oral health in children",
+   "Preventing tooth decay (fluoride toothpaste strengths and amounts by age, brushing twice daily, spit don't rinse, sugar frequency, bottles at night), registering with a dentist, fluoride varnish, teething, dental abscess and facial swelling, knocked-out teeth, and dental neglect as a safeguarding issue",
+   "dental-caries-oral-health.html",
+   1
+  ],
+  "hypertension-children.html": [
+   124,
+   5,
+   "High blood pressure in children",
+   "Measuring BP correctly (cuff size, centiles by age, sex and height), who should have BP checked, defining hypertension (95th centile on 3 occasions), why secondary causes are common (kidney disease, coarctation, endocrine, drugs), obesity-related hypertension in teenagers, hypertensive emergencies, and when to refer",
+   "hypertension-children.html",
+   1
   ]
  }
 }

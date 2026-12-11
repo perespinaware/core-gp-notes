@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High blood pressure in children · Children and Young People · Volume 5 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 5</a></nav>
+<h1>High blood pressure in children</h1>
+<p class="sub">Topic 27 of Core Children and Young People for the GP AKT · Volume 5, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- High blood pressure in children data ---------- */
+const QS=[["An 8-year-old boy with headaches has a BP above the 99th centile on repeated readings with the correct cuff. He had recurrent UTIs as a toddler and urine shows protein 2+. Femoral pulses are normal and he has no visual symptoms. What is the most appropriate action?", ["Lifestyle advice and review in 6 months", "Repeat BP in a year", "Start amlodipine and review", "Reassure: white coat effect", "Urgent paediatric/nephrology referral for likely secondary (renal) hypertension, with U&E and urine ACR"], 4, "Urgent paediatric/nephrology referral for likely secondary (renal) hypertension, with U&E and urine ACR. Hypertension in a young child with renal history is usually secondary."], ["A practice nurse measures a 7-year-old boy's BP as raised using a small paediatric cuff that's too narrow for his arm. What effect does a cuff that's too small have?", ["Underestimates BP", "Only affects diastolic", "No effect", "Overestimates BP", "Makes BP unmeasurable"], 3, "Overestimates BP. A small cuff overestimates BP."], ["A 10-year-old has BP of 150/95 in the right arm but weak, delayed femoral pulses. What is the most likely cause?", ["Coarctation of the aorta", "Essential hypertension", "Renal artery stenosis", "White coat hypertension", "Anxiety"], 0, "Coarctation of the aorta. Arm hypertension with weak femoral pulses suggests coarctation."], ["A 12-year-old has a severe headache, vomiting and blurred vision. BP is 180/110. What is the most appropriate action?", ["Repeat BP next week", "Oral amlodipine and review tomorrow", "Emergency admission for hypertensive emergency (encephalopathy)", "Analgesia and rest", "Eye drops"], 2, "Emergency admission for hypertensive emergency (encephalopathy). Severe hypertension with neurological symptoms is an emergency."], ["A 16-year-old with obesity has BP at the 95th centile on three occasions. Urinalysis, U&E and femoral pulses are normal. His father has hypertension. What is the most likely type and initial approach?", ["Secondary renal hypertension: biopsy", "Primary (essential) hypertension associated with obesity: lifestyle changes (weight, salt, activity), assessment for comorbidities and specialist referral", "Coarctation: surgery", "Phaeochromocytoma: urgent CT", "White coat: ignore"], 1, "Primary (essential) hypertension associated with obesity: lifestyle changes (weight, salt, activity), assessment for comorbidities and specialist referral. Obesity-related primary hypertension is commonest in adolescents."], ["A 15-year-old girl on the combined oral contraceptive pill has a BP at the 97th centile on repeated readings. What is the most appropriate action?", ["Continue the pill", "Add an antihypertensive", "Review contraception (switch to a progestogen-only or non-hormonal method) and recheck BP; refer if it remains high", "Stop all contraception", "Ignore"], 2, "Review contraception (switch to a progestogen-only or non-hormonal method) and recheck BP; refer if it remains high. The COCP can raise BP."], ["A 14-year-old with ADHD on methylphenidate has BP above the 95th centile on two occasions. What is the most appropriate action?", ["Increase the dose", "Reduce the dose and refer to the ADHD specialist (NICE NG87)", "Stop monitoring", "Add a sedative", "Ignore"], 1, "Reduce the dose and refer to the ADHD specialist (NICE NG87). Stimulants can raise BP."], ["A 9-year-old has episodes of pounding headache, sweating and palpitations, with BP 170/100 during an episode. She has several café-au-lait spots. What should be suspected?", ["Phaeochromocytoma (associated with neurofibromatosis type 1)", "Anxiety", "Migraine", "Hyperthyroidism only", "White coat hypertension"], 0, "Phaeochromocytoma (associated with neurofibromatosis type 1). Episodic headache, sweating and palpitations with hypertension suggest phaeochromocytoma."], ["A healthy 6-year-old has a single BP reading at the 92nd centile at a routine visit. What is the most appropriate action?", ["Diagnose hypertension and refer", "Renal ultrasound", "Start medication", "Recheck at future visits with the correct cuff; hypertension is diagnosed at or above the 95th centile on three occasions", "No further checks ever"], 3, "Recheck at future visits with the correct cuff; hypertension is diagnosed at or above the 95th centile on three occasions. Elevated BP (90th–95th centile) needs rechecking, not diagnosis."], ["A 13-year-old with type 1 diabetes attends his annual review. Which checks related to blood pressure and kidneys are recommended from age 12?", ["None", "24-hour BP monitoring yearly", "Renal biopsy", "Echo yearly", "Annual blood pressure measurement and urine albumin:creatinine ratio"], 4, "Annual blood pressure measurement and urine albumin:creatinine ratio. Annual BP and albuminuria screening from 12 in type 1 diabetes."]];
+const SRT16=[["Using an adult cuff on a child (or too small a cuff)", "Trap", "An exam trap"], ["Urgent paediatric/nephrology referral for likely secondary (renal) hypertension, with U&E and urine ACR: Hypertension…", "Correct", ""], ["Using adult BP thresholds instead of centiles", "Trap", "An exam trap"], ["Overestimates BP: A small cuff overestimates BP.", "Correct", ""], ["Diagnosing on one reading", "Trap", "An exam trap"], ["Coarctation of the aorta: Arm hypertension with weak femoral pulses suggests coarctation.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 27",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">27<\/div><div><b style=\"font-size:20px\">High blood pressure in children<\/b><p>Measuring BP correctly (cuff size, centiles by age, sex and height), who should have BP checked, defining hypertension (95th centile on 3 occasions), why secondary causes are common (kidney disease, coarctation, endocrine, drugs), obesity-related hypertension in teenagers, hypertensive emergencies, and when to refer<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>measurement<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>who to check<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>definitions<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>causes<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>red flags<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 27: High blood pressure in children."], [1, "measurement."], [2, "who to check."], [3, "definitions."], [4, "causes."], [5, "red flags."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What high blood pressure in children is<\/h3><ul class=\"b\"><li>Blood pressure in children rises with age, height and sex, so there's no single cut-off: BP is compared with centiles. Hypertension means BP at or above the 95th centile for age, sex and height on three separate occasions. It affects perhaps 2–4% of children,…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What high blood pressure in children is<\/h3><ul class=\"b\"><li>Hypertension in children is usually silent and found incidentally, but severe hypertension can cause headache, vomiting, visual disturbance, seizures and heart failure (a hypertensive emergency). The most common error is a falsely high reading from a cuff…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Normal<\/h3><ul class=\"b\"><li>Below <b>90th<\/b> centile<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Elevated / high-normal<\/h3><ul class=\"b\"><li><b>90th–95th<\/b> centile (or 120/80 or more in adolescents)<\/li><\/ul><\/div><\/div>",b:[[1, "What high blood pressure in children is. Blood pressure in children rises with age, height and sex, so there's no single cut-off: BP is compared with centiles. Hypertension means BP at or above the 95th centile for age, sex and height on three separate occasions. It affects perhaps 2–4% of children,…."], [2, "What high blood pressure in children is. Hypertension in children is usually silent and found incidentally, but severe hypertension can cause headache, vomiting, visual disturbance, seizures and heart failure (a hypertensive emergency). The most common error is a falsely high reading from a cuff…."], [3, "Normal. Below &lt;b&gt;90th&lt;/b&gt; centile."], [4, "Elevated / high-normal. &lt;b&gt;90th–95th&lt;/b&gt; centile (or 120/80 or more in adolescents)."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Hypertension (stage 1)<\/h3><ul class=\"b\"><li><b>95th centile or above<\/b> (on 3 occasions)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Stage 2<\/h3><ul class=\"b\"><li>Above <b>95th centile + 12 mmHg<\/b> (or 140/90+ in teens)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>GPs measure BP in children with <b>kidney problems<\/b>, <b>obesity<\/b>, <b>headaches<\/b>, on <b>stimulants<\/b>, the <b>COCP<\/b> or <b>steroids<\/b>, and when unwell. Recognising <b>true<\/b> hypertension, <b>secondary causes<\/b> and <b>emergencies<\/b> is the core.<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>BP centile<\/h3><ul class=\"b\"><li>BP compared with children of same age, sex and height<\/li><\/ul><\/div><\/div>",b:[[1, "Hypertension (stage 1). &lt;b&gt;95th centile or above&lt;/b&gt; (on 3 occasions)."], [2, "Stage 2. Above &lt;b&gt;95th centile + 12 mmHg&lt;/b&gt; (or 140/90+ in teens)."], [3, "Why it matters in UK general practice. GPs measure BP in children with &lt;b&gt;kidney problems&lt;/b&gt;, &lt;b&gt;obesity&lt;/b&gt;, &lt;b&gt;headaches&lt;/b&gt;, on &lt;b&gt;stimulants&lt;/b&gt;, the &lt;b&gt;COCP&lt;/b&gt; or &lt;b&gt;steroids&lt;/b&gt;, and when unwell. Recognising &lt;b&gt;true&lt;/b&gt; hypertension, &lt;b&gt;secondary causes&lt;/b&gt; and &lt;b&gt;emergencies&lt;/b&gt; is the core."], [4, "BP centile. BP compared with children of same age, sex and height."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Secondary hypertension<\/h3><ul class=\"b\"><li>Caused by an identifiable condition<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Reflux nephropathy<\/h3><ul class=\"b\"><li>Kidney scarring from vesicoureteric reflux and UTIs<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Coarctation<\/h3><ul class=\"b\"><li>Narrowed aorta: arm hypertension, weak femorals<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Phaeochromocytoma<\/h3><ul class=\"b\"><li>Catecholamine-secreting tumour<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Too small a cuff over-reads<\/b> BP: use the right size.<\/div>",b:[[1, "Secondary hypertension. Caused by an identifiable condition."], [2, "Reflux nephropathy. Kidney scarring from vesicoureteric reflux and UTIs."], [3, "Coarctation. Narrowed aorta: arm hypertension, weak femorals."], [4, "Phaeochromocytoma. Catecholamine-secreting tumour."], [5, "Too small a cuff over-reads BP: use the right size."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Renal (commonest secondary)<\/h3><ul class=\"b\"><li>Previous <b>UTIs<\/b>/reflux, <b>haematuria<\/b>, <b>proteinuria<\/b>, oedema, <b>HSP<\/b>, glomerulonephritis, polycystic kidneys (family history), renal artery stenosis (bruit)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Coarctation<\/h3><ul class=\"b\"><li><b>Weak/delayed femoral pulses<\/b>, arm &gt; leg BP, murmur (back)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Endocrine<\/h3><ul class=\"b\"><li><b>Cushing's<\/b> (steroids, striae), <b>phaeochromocytoma<\/b> (episodic sweating, palpitations, headache), <b>hyperthyroidism<\/b>, congenital adrenal hyperplasia<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Drugs<\/h3><ul class=\"b\"><li><b>Stimulants<\/b> (ADHD), <b>steroids<\/b>, <b>COCP<\/b>, decongestants, <b>energy drinks<\/b>, cocaine, liquorice<\/li><\/ul><\/div><\/div>",b:[[1, "Renal (commonest secondary). Previous &lt;b&gt;UTIs&lt;/b&gt;/reflux, &lt;b&gt;haematuria&lt;/b&gt;, &lt;b&gt;proteinuria&lt;/b&gt;, oedema, &lt;b&gt;HSP&lt;/b&gt;, glomerulonephritis, polycystic kidneys (family history), renal artery stenosis (bruit)."], [2, "Coarctation. &lt;b&gt;Weak/delayed femoral pulses&lt;/b&gt;, arm &gt; leg BP, murmur (back)."], [3, "Endocrine. &lt;b&gt;Cushing's&lt;/b&gt; (steroids, striae), &lt;b&gt;phaeochromocytoma&lt;/b&gt; (episodic sweating, palpitations, headache), &lt;b&gt;hyperthyroidism&lt;/b&gt;, congenital adrenal hyperplasia."], [4, "Drugs. &lt;b&gt;Stimulants&lt;/b&gt; (ADHD), &lt;b&gt;steroids&lt;/b&gt;, &lt;b&gt;COCP&lt;/b&gt;, decongestants, &lt;b&gt;energy drinks&lt;/b&gt;, cocaine, liquorice."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Primary<\/h3><ul class=\"b\"><li><b>Adolescents<\/b>, <b>obesity<\/b>, family history, sleep apnoea<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Neurofibromatosis<\/h3><ul class=\"b\"><li>Café-au-lait spots (renal artery stenosis, phaeochromocytoma)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Turner, Williams syndromes<\/h3><ul class=\"b\"><li>Coarctation, renal artery stenosis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Severe BP with headache, vomiting, visual disturbance, seizures,…<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Same-day/emergency<\/b> admission<\/b><\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Feel the femoral pulses<\/b> in every child with high BP (coarctation).<\/div>",b:[[1, "Primary. &lt;b&gt;Adolescents&lt;/b&gt;, &lt;b&gt;obesity&lt;/b&gt;, family history, sleep apnoea."], [2, "Neurofibromatosis. Café-au-lait spots (renal artery stenosis, phaeochromocytoma)."], [3, "Turner, Williams syndromes. Coarctation, renal artery stenosis."], [4, "Severe BP with headache, vomiting, visual disturbance, seizures,…. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same-day/emergency&lt;/b&gt; admission&lt;/b&gt;."], [5, "Feel the femoral pulses in every child with high BP (coarctation)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Cuff<\/h3><ul class=\"b\"><li>Bladder covers <b>80–100%<\/b> of arm circumference, width about 40%<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Conditions<\/h3><ul class=\"b\"><li>Seated, rested 5 minutes, right arm at heart level; auscultation or validated device<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Repeat<\/h3><ul class=\"b\"><li>Confirm on <b>3 occasions<\/b> (unless very high or symptomatic)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Compare<\/h3><ul class=\"b\"><li>Centile charts for <b>age, sex, height<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Cuff. Bladder covers &lt;b&gt;80–100%&lt;/b&gt; of arm circumference, width about 40%."], [2, "Conditions. Seated, rested 5 minutes, right arm at heart level; auscultation or validated device."], [3, "Repeat. Confirm on &lt;b&gt;3 occasions&lt;/b&gt; (unless very high or symptomatic)."], [4, "Compare. Centile charts for &lt;b&gt;age, sex, height&lt;/b&gt;."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Ambulatory BP (specialist)<\/h3><ul class=\"b\"><li>White coat hypertension, confirmation<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Urinalysis (blood, protein), urine ACR<\/h3><ul class=\"b\"><li>Kidney disease<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>U&E, creatinine<\/h3><ul class=\"b\"><li>Renal function, potassium (hyperaldosteronism)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>FBC, lipids, glucose/HbA1c (obesity)<\/h3><ul class=\"b\"><li>Comorbidities<\/li><\/ul><\/div><\/div>",b:[[1, "Ambulatory BP (specialist). White coat hypertension, confirmation."], [2, "Urinalysis (blood, protein), urine ACR. Kidney disease."], [3, "U&E, creatinine. Renal function, potassium (hyperaldosteronism)."], [4, "FBC, lipids, glucose/HbA1c (obesity). Comorbidities."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Renal ultrasound<\/h3><ul class=\"b\"><li>Structural kidney disease<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Echo/ECG (specialist)<\/h3><ul class=\"b\"><li>LVH, coarctation<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\"><b>Urinalysis<\/b> for every child with hypertension: kidney disease is the commonest secondary cause.<\/div>",b:[[1, "Renal ultrasound. Structural kidney disease."], [2, "Echo/ECG (specialist). LVH, coarctation."], [3, "Urinalysis for every child with hypertension: kidney disease is the commonest secondary cause."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Raised reading<\/h3><ul class=\"b\"><li><b>Repeat<\/b> with the <b>right cuff<\/b>, relaxed; check centiles; <b>femoral pulses<\/b><\/li><li>Avoid false positives<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Confirmed hypertension (3 occasions)<\/h3><ul class=\"b\"><li><b>Refer<\/b> to paediatrics / paediatric nephrology; urinalysis, U&amp;E<\/li><li>Secondary causes common<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Severe hypertension with symptoms<\/h3><ul class=\"b\"><li><b>Emergency<\/b> admission<\/li><li>Encephalopathy, heart failure<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Obesity-related in adolescents<\/h3><ul class=\"b\"><li><b>Lifestyle<\/b>: weight management, <b>less salt<\/b>, activity, sleep (OSA); refer for assessment<\/li><\/ul><\/div><\/div>",b:[[1, "Raised reading. &lt;b&gt;Repeat&lt;/b&gt; with the &lt;b&gt;right cuff&lt;/b&gt;, relaxed; check centiles; &lt;b&gt;femoral pulses&lt;/b&gt;. Avoid false positives."], [2, "Confirmed hypertension (3 occasions). &lt;b&gt;Refer&lt;/b&gt; to paediatrics / paediatric nephrology; urinalysis, U&amp;E. Secondary causes common."], [3, "Severe hypertension with symptoms. &lt;b&gt;Emergency&lt;/b&gt; admission. Encephalopathy, heart failure."], [4, "Obesity-related in adolescents. &lt;b&gt;Lifestyle&lt;/b&gt;: weight management, &lt;b&gt;less salt&lt;/b&gt;, activity, sleep (OSA); refer for assessment."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Drug-related<\/h3><ul class=\"b\"><li>Review stimulants, steroids, COCP (switch contraception)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Medication<\/h3><ul class=\"b\"><li>Specialist (ACE inhibitor, ARB, calcium channel blocker); ACE inhibitors teratogenic (counsel girls)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>At-risk children<\/h3><ul class=\"b\"><li>Regular BP: kidney disease, diabetes (from 12), CHD, on stimulants, ex-preterm with complications<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Confirm on <b>3 occasions<\/b>, then <b>refer<\/b>: most hypertensive children need specialist assessment for a cause.<\/div>",b:[[1, "Drug-related. Review stimulants, steroids, COCP (switch contraception)."], [2, "Medication. Specialist (ACE inhibitor, ARB, calcium channel blocker); ACE inhibitors teratogenic (counsel girls)."], [3, "At-risk children. Regular BP: kidney disease, diabetes (from 12), CHD, on stimulants, ex-preterm with complications."], [4, "Confirm on 3 occasions, then refer: most hypertensive children need specialist assessment for a cause."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Severe BP + symptoms (headache, vomiting, vision, seizures)<\/h3><ul class=\"b\"><li>Emergency / paediatrics<\/li><li><b style=\"color:var(--red)\"><b>Same day<\/b><\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Hypertension + weak femorals<\/h3><ul class=\"b\"><li>Paediatric cardiology<\/li><li>Urgent<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Hypertension + haematuria/proteinuria/oedema<\/h3><ul class=\"b\"><li>Paediatrics / nephrology<\/li><li>Urgent (same day if nephritic)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Confirmed hypertension (stage 1)<\/h3><ul class=\"b\"><li>Paediatrics<\/li><li>Routine–soon<\/li><\/ul><\/div><\/div>",b:[[1, "Severe BP + symptoms (headache, vomiting, vision, seizures). Emergency / paediatrics. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day&lt;/b&gt;&lt;/b&gt;."], [2, "Hypertension + weak femorals. Paediatric cardiology. Urgent."], [3, "Hypertension + haematuria/proteinuria/oedema. Paediatrics / nephrology. Urgent (same day if nephritic)."], [4, "Confirmed hypertension (stage 1). Paediatrics. Routine–soon."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Episodic sweating, palpitations, headache<\/h3><ul class=\"b\"><li>Paediatric endocrinology (phaeochromocytoma)<\/li><li>Urgent<\/li><\/ul><\/div><\/div>",b:[[1, "Episodic sweating, palpitations, headache. Paediatric endocrinology (phaeochromocytoma). Urgent."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li><b>Leo, 8<\/b>, has had <b>headaches<\/b> for a month. His BP is <b>142/94<\/b> (above the 99th centile) on repeated readings with the correct cuff. He had <b>recurrent UTIs<\/b> as a toddler. Urine dipstick shows <b>protein 2+<\/b>. <b>Femoral pulses<\/b> are normal. No visual symptoms, no vomiting, alert.<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Confirmed hypertension in a young child with past UTIs and proteinuria: likely secondary (reflux nephropathy)<\/li><li><b>Diagnose<\/b>: U&amp;E, creatinine, urine ACR, renal ultrasound (DMSA in hospital)<\/li><li><b>Manage<\/b>: Urgent paediatric nephrology referral (same day if symptoms escalate)<\/li><li><b>Prescribe<\/b>: Specialist: ACE inhibitor<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Is this likely primary hypertension?<\/h3><ul class=\"b\"><li><b>No<\/b>: young child, renal history: <b>secondary<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Why check femoral pulses?<\/h3><ul class=\"b\"><li><b>Coarctation<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "The case. &lt;b&gt;Leo, 8&lt;/b&gt;, has had &lt;b&gt;headaches&lt;/b&gt; for a month. His BP is &lt;b&gt;142/94&lt;/b&gt; (above the 99th centile) on repeated readings with the correct cuff. He had &lt;b&gt;recurrent UTIs&lt;/b&gt; as a toddler. Urine dipstick shows &lt;b&gt;protein 2+&lt;/b&gt;. &lt;b&gt;Femoral pulses&lt;/b&gt; are normal. No visual symptoms, no vomiting, alert."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Confirmed hypertension in a young child with past UTIs and proteinuria: likely secondary (reflux nephropathy). &lt;b&gt;Diagnose&lt;/b&gt;: U&amp;E, creatinine, urine ACR, renal ultrasound (DMSA in hospital). &lt;b&gt;Manage&lt;/b&gt;: Urgent paediatric nephrology referral (same day if symptoms escalate). &lt;b&gt;Prescribe&lt;/b&gt;: Specialist: ACE inhibitor."], [3, "Is this likely primary hypertension?. &lt;b&gt;No&lt;/b&gt;: young child, renal history: &lt;b&gt;secondary&lt;/b&gt;."], [4, "Why check femoral pulses?. &lt;b&gt;Coarctation&lt;/b&gt;."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>If he developed vomiting, blurred vision and a seizure?<\/h3><ul class=\"b\"><li><b>Hypertensive emergency<\/b>: 999<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>A 16-year-old with obesity and BP on 95th centile?<\/h3><ul class=\"b\"><li>Confirm; lifestyle; assess for cause<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>A 15-year-old on methylphenidate with high BP?<\/h3><ul class=\"b\"><li><b>Drug-related<\/b>: reduce dose, specialist<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Hypertension questions test <b>measurement<\/b>, <b>centiles<\/b>, <b>secondary causes in young children<\/b>, and <b>emergencies<\/b>.<\/div>",b:[[1, "If he developed vomiting, blurred vision and a seizure?. &lt;b&gt;Hypertensive emergency&lt;/b&gt;: 999."], [2, "A 16-year-old with obesity and BP on 95th centile?. Confirm; lifestyle; assess for cause."], [3, "A 15-year-old on methylphenidate with high BP?. &lt;b&gt;Drug-related&lt;/b&gt;: reduce dose, specialist."], [4, "Hypertension questions test measurement, centiles, secondary causes in young children, and emergencies."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Using an adult cuff on a child (or too small a cuff)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Urgent paediatric/nephrology referral for likely secondary (renal) hypertension, with U&amp;E and urine ACR: Hypertension…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Using adult BP thresholds instead of centiles<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Overestimates BP: A small cuff overestimates BP.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Diagnosing on one reading<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Coarctation of the aorta: Arm hypertension with weak femoral pulses suggests coarctation.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT16)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Coarctation, phaeochromocytoma<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>Cuff, one reading, diabetes<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Renal, emergency, obesity, COCP<\/div><div class=\"num r\" data-i=\"4\"><b>Prescribing<\/b>Stimulants<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Hypertension questions test measurement, centiles, secondary causes in young children, and emergencies.<\/div><\/div>",b:[[1, "Recognise: Coarctation, phaeochromocytoma."], [2, "Diagnose: Cuff, one reading, diabetes."], [3, "Decisions: Renal, emergency, obesity, COCP."], [4, "Prescribing: Stimulants."], [5, "Hypertension questions test measurement, centiles, secondary causes in young children, and emergencies."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>
