@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duchenne muscular dystrophy · Children and Young People · Volume 4 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 4</a></nav>
+<h1>Duchenne muscular dystrophy</h1>
+<p class="sub">Topic 7 of Core Children and Young People for the GP AKT · Volume 4, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Duchenne muscular dystrophy data ---------- */
+const QS=[["A 4-year-old boy walked at 20 months, falls frequently, uses the rail on stairs, and gets up from the floor by pushing on his thighs. His calves are large and firm. What is the most appropriate first investigation?", ["Serum creatine kinase", "MRI brain", "EEG", "Thyroid function only", "Hip X-ray"], 0, "Serum creatine kinase. Proximal weakness, Gowers' sign and calf pseudohypertrophy suggest DMD: CK is the first test."], ["A 3-year-old boy has bloods for tiredness showing ALT 210 U/L and AST 190 U/L. Liver ultrasound is normal. He walked late and struggles to climb stairs. What is the most appropriate next test?", ["Liver biopsy", "Repeat LFTs in 6 months", "Hepatitis serology only", "Creatine kinase", "Abdominal CT"], 3, "Creatine kinase. Raised transaminases with motor delay may be from muscle."], ["A boy aged 20 months isn't walking yet. He's otherwise developing normally and was born at term. What blood test should be considered?", ["Ferritin", "Glucose", "Vitamin B12", "Calcium", "Creatine kinase"], 4, "Creatine kinase. CK should be checked in boys not walking by 18 months."], ["A boy is diagnosed with Duchenne muscular dystrophy. His mother asks about the risk to her other children. What is the most accurate information?", ["Only daughters can be affected", "It's autosomal dominant", "DMD is X-linked: if she's a carrier, each son has a 50% chance of being affected and each daughter a 50% chance of being a carrier; she and daughters should be offered carrier testing", "There's no risk", "Only boys over 10 can be affected"], 2, "DMD is X-linked: if she's a carrier, each son has a 50% chance of being affected and each daughter a 50% chance of being a carrier; she and daughters should be offered carrier testing. DMD is X-linked recessive."], ["A 5-year-old boy with DMD is about to start daily corticosteroids. He hasn't had his chickenpox and his MMR booster is due. What is the most appropriate advice?", ["Give vaccines after starting steroids", "Give only flu nasal spray", "Avoid all vaccines", "Give live vaccines (MMR, and varicella if non-immune) before starting steroids", "Delay vaccines until he stops walking"], 3, "Give live vaccines (MMR, and varicella if non-immune) before starting steroids. Live vaccines should be given before immunosuppressive doses of steroids."], ["An 8-year-old boy with DMD needs a general anaesthetic for a fracture. What is the most important safety alert?", ["Avoid suxamethonium and volatile anaesthetic agents because of the risk of hyperkalaemia and rhabdomyolysis", "Avoid paracetamol", "Avoid local anaesthetic", "Avoid oxygen", "No special precautions"], 0, "Avoid suxamethonium and volatile anaesthetic agents because of the risk of hyperkalaemia and rhabdomyolysis. Boys with DMD are at risk of life-threatening reactions to certain anaesthetic drugs."], ["A 14-year-old with DMD who uses a wheelchair complains of morning headaches, poor sleep and daytime sleepiness. What is the most likely cause?", ["Migraine", "Nocturnal hypoventilation from respiratory muscle weakness", "Depression only", "Sinusitis", "Steroid side effect"], 1, "Nocturnal hypoventilation from respiratory muscle weakness. Morning headaches and sleepiness suggest nocturnal hypoventilation."], ["The mother of a boy with DMD is a confirmed carrier. She has no symptoms. What health check should she be offered?", ["None", "Muscle biopsy", "Cardiac assessment (ECG and echocardiography), because female carriers can develop cardiomyopathy", "Annual CK only", "Lung function only"], 2, "Cardiac assessment (ECG and echocardiography), because female carriers can develop cardiomyopathy. Female carriers of DMD can develop cardiomyopathy."], ["A 7-year-old boy with DMD on daily deflazacort has had vomiting for 24 hours and is drowsy. What is the most important concern?", ["Viral gastroenteritis only", "Adrenal crisis from steroid dependence: give emergency hydrocortisone and arrange urgent assessment", "Constipation", "Migraine", "Food poisoning"], 1, "Adrenal crisis from steroid dependence: give emergency hydrocortisone and arrange urgent assessment. Long-term steroids suppress the adrenal response."], ["A 6-year-old boy with confirmed DMD can still walk. His parents ask about newer treatments. Which medicine has recently been recommended by NICE for ambulant boys aged 6 and over?", ["Methotrexate", "Insulin", "Botulinum toxin", "Levetiracetam", "Givinostat"], 4, "Givinostat. NICE recommended givinostat in 2026."]];
+const SRT18=[["Not checking CK in a late-walking boy", "Trap", "An exam trap"], ["Serum creatine kinase: Proximal weakness, Gowers' sign and calf pseudohypertrophy suggest DMD: CK is the first test.", "Correct", ""], ["Investigating the liver for raised ALT/AST in a boy with weakness", "Trap", "An exam trap"], ["Creatine kinase: Raised transaminases with motor delay may be from muscle.", "Correct", ""], ["Missing Gowers' sign", "Trap", "An exam trap"], ["Creatine kinase: CK should be checked in boys not walking by 18 months.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 07",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">7<\/div><div><b style=\"font-size:20px\">Duchenne muscular dystrophy<\/b><p>X-linked inheritance, early signs (late walking, frequent falls, difficulty climbing stairs, calf pseudohypertrophy, Gowers' sign), creatine kinase as the first test, why boys not walking by 18 months need CK, corticosteroids and new treatments, cardiac and respiratory care, anaesthetic risks, and carrier testing<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>genetics<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>early signs<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>Gowers' sign<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>first test<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>treatment<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 7: Duchenne muscular dystrophy."], [1, "genetics."], [2, "early signs."], [3, "Gowers' sign."], [4, "first test."], [5, "treatment."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What Duchenne muscular dystrophy is<\/h3><ul class=\"b\"><li>Duchenne muscular dystrophy (DMD) is the commonest childhood muscular dystrophy, affecting about 1 in 3,500–5,000 boys. A fault in the dystrophin gene on the X chromosome means muscle cells lack dystrophin, so they are damaged and replaced by fat and scar…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What Duchenne muscular dystrophy is<\/h3><ul class=\"b\"><li>Diagnosis is often delayed (average about 4–5 years) because early signs look like 'clumsiness'. A simple blood test, creatine kinase (CK), is very high and makes the diagnosis likely. Early diagnosis allows steroids and newer treatments, genetic counselling…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>No functional dystrophin<\/h3><ul class=\"b\"><li><b>Reduced<\/b> or partly functional dystrophin<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Onset 3–5 years<\/h3><ul class=\"b\"><li>Later onset (teens or adulthood)<\/li><\/ul><\/div><\/div>",b:[[1, "What Duchenne muscular dystrophy is. Duchenne muscular dystrophy (DMD) is the commonest childhood muscular dystrophy, affecting about 1 in 3,500–5,000 boys. A fault in the dystrophin gene on the X chromosome means muscle cells lack dystrophin, so they are damaged and replaced by fat and scar…."], [2, "What Duchenne muscular dystrophy is. Diagnosis is often delayed (average about 4–5 years) because early signs look like 'clumsiness'. A simple blood test, creatine kinase (CK), is very high and makes the diagnosis likely. Early diagnosis allows steroids and newer treatments, genetic counselling…."], [3, "No functional dystrophin. &lt;b&gt;Reduced&lt;/b&gt; or partly functional dystrophin."], [4, "Onset 3–5 years. Later onset (teens or adulthood)."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Loss of walking by about 10–14<\/h3><ul class=\"b\"><li>Walking often into adulthood<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Very high CK<\/h3><ul class=\"b\"><li>High CK<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Cardiomyopathy, respiratory failure<\/h3><ul class=\"b\"><li>Cardiomyopathy can be prominent<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>GPs may see the boy who is late walking, falls a lot, can't keep up with friends, or has unexplained raised liver enzymes. A CK in primary care can shorten the diagnostic delay. GPs later support steroid treatment, vaccinations, anaesthetic alerts, family…<\/li><\/ul><\/div><\/div>",b:[[1, "Loss of walking by about 10–14. Walking often into adulthood."], [2, "Very high CK. High CK."], [3, "Cardiomyopathy, respiratory failure. Cardiomyopathy can be prominent."], [4, "Why it matters in UK general practice. GPs may see the boy who is late walking, falls a lot, can't keep up with friends, or has unexplained raised liver enzymes. A CK in primary care can shorten the diagnostic delay. GPs later support steroid treatment, vaccinations, anaesthetic alerts, family…."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Dystrophin<\/h3><ul class=\"b\"><li>Muscle protein missing in DMD<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>X-linked recessive<\/h3><ul class=\"b\"><li>Affects males; females are usually carriers<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Creatine kinase (CK)<\/h3><ul class=\"b\"><li>Muscle enzyme, very high in DMD<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Gowers' sign<\/h3><ul class=\"b\"><li>Using hands on thighs to rise from the floor (proximal weakness)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Check CK<\/b> in any <b>boy not walking by 18 months<\/b> or with <b>unexplained motor delay or falls<\/b>.<\/div>",b:[[1, "Dystrophin. Muscle protein missing in DMD."], [2, "X-linked recessive. Affects males; females are usually carriers."], [3, "Creatine kinase (CK). Muscle enzyme, very high in DMD."], [4, "Gowers' sign. Using hands on thighs to rise from the floor (proximal weakness)."], [5, "Check CK in any boy not walking by 18 months or with unexplained motor delay or falls."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Late walking<\/h3><ul class=\"b\"><li>Often <b>after 18 months<\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Motor difficulty<\/h3><ul class=\"b\"><li><b>Frequent falls<\/b>, can't <b>run<\/b>, <b>jump<\/b> or keep up; difficulty <b>climbing stairs<\/b> (uses rail)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Gait<\/h3><ul class=\"b\"><li><b>Waddling<\/b>, <b>toe walking<\/b>, lumbar lordosis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Gowers' sign<\/h3><ul class=\"b\"><li>Rises from the floor by <b>turning prone and 'climbing up' his legs<\/b> with his hands<\/li><\/ul><\/div><\/div>",b:[[1, "Late walking. Often &lt;b&gt;after 18 months&lt;/b&gt;."], [2, "Motor difficulty. &lt;b&gt;Frequent falls&lt;/b&gt;, can't &lt;b&gt;run&lt;/b&gt;, &lt;b&gt;jump&lt;/b&gt; or keep up; difficulty &lt;b&gt;climbing stairs&lt;/b&gt; (uses rail)."], [3, "Gait. &lt;b&gt;Waddling&lt;/b&gt;, &lt;b&gt;toe walking&lt;/b&gt;, lumbar lordosis."], [4, "Gowers' sign. Rises from the floor by &lt;b&gt;turning prone and 'climbing up' his legs&lt;/b&gt; with his hands."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Calf pseudohypertrophy<\/h3><ul class=\"b\"><li>Large, firm calves<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Speech / learning<\/h3><ul class=\"b\"><li><b>Speech delay<\/b>, learning difficulties, autism, ADHD in some<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Blood tests<\/h3><ul class=\"b\"><li><b>Very high CK<\/b>; raised <b>ALT/AST<\/b> (from muscle, not liver)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Normal variation / clumsy child<\/h3><ul class=\"b\"><li>Normal CK, no Gowers', not progressive<\/li><\/ul><\/div><\/div>",b:[[1, "Calf pseudohypertrophy. Large, firm calves."], [2, "Speech / learning. &lt;b&gt;Speech delay&lt;/b&gt;, learning difficulties, autism, ADHD in some."], [3, "Blood tests. &lt;b&gt;Very high CK&lt;/b&gt;; raised &lt;b&gt;ALT/AST&lt;/b&gt; (from muscle, not liver)."], [4, "Normal variation / clumsy child. Normal CK, no Gowers', not progressive."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Cerebral palsy<\/h3><ul class=\"b\"><li>Increased tone, brisk reflexes, non-progressive (topic 64)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Spinal muscular atrophy<\/h3><ul class=\"b\"><li>Floppy, <b>absent reflexes<\/b>, tongue fasciculation; normal or mildly raised CK<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Becker MD<\/h3><ul class=\"b\"><li>Later, milder<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Liver disease<\/h3><ul class=\"b\"><li>Raised ALT/AST with <b>normal CK<\/b><\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Raised ALT/AST in a boy with motor delay<\/b>: check <b>CK<\/b> before investigating the liver.<\/div>",b:[[1, "Cerebral palsy. Increased tone, brisk reflexes, non-progressive (topic 64)."], [2, "Spinal muscular atrophy. Floppy, &lt;b&gt;absent reflexes&lt;/b&gt;, tongue fasciculation; normal or mildly raised CK."], [3, "Becker MD. Later, milder."], [4, "Liver disease. Raised ALT/AST with &lt;b&gt;normal CK&lt;/b&gt;."], [5, "Raised ALT/AST in a boy with motor delay: check CK before investigating the liver."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Creatine kinase<\/h3><ul class=\"b\"><li><b>Very high<\/b> (10–100× upper limit)<\/li><li><b>GP<\/b> can request<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>ALT, AST<\/h3><ul class=\"b\"><li>Raised (muscle origin)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Genetic testing (dystrophin gene)<\/h3><ul class=\"b\"><li>Confirms; identifies mutation (for exon-skipping eligibility)<\/li><li>Specialist<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Muscle biopsy<\/h3><ul class=\"b\"><li>Rarely needed now<\/li><li>Specialist<\/li><\/ul><\/div><\/div>",b:[[1, "Creatine kinase. &lt;b&gt;Very high&lt;/b&gt; (10–100× upper limit). &lt;b&gt;GP&lt;/b&gt; can request."], [2, "ALT, AST. Raised (muscle origin)."], [3, "Genetic testing (dystrophin gene). Confirms; identifies mutation (for exon-skipping eligibility). Specialist."], [4, "Muscle biopsy. Rarely needed now. Specialist."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>ECG, echo / cardiac MRI<\/h3><ul class=\"b\"><li>Cardiomyopathy<\/li><li>Specialist, regular<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Lung function, sleep studies<\/h3><ul class=\"b\"><li>Respiratory weakness<\/li><li>Specialist<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>DEXA, spine X-ray<\/h3><ul class=\"b\"><li>Bones, scoliosis<\/li><li>Specialist<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">A <b>normal CK<\/b> essentially excludes DMD.<\/div>",b:[[1, "ECG, echo / cardiac MRI. Cardiomyopathy. Specialist, regular."], [2, "Lung function, sleep studies. Respiratory weakness. Specialist."], [3, "DEXA, spine X-ray. Bones, scoliosis. Specialist."], [4, "A normal CK essentially excludes DMD."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Boy not walking by 18 months or unexplained motor delay<\/h3><ul class=\"b\"><li><b>CK<\/b> (and check development, hearing, vision)<\/li><li>Early diagnosis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Raised CK<\/h3><ul class=\"b\"><li><b>Urgent<\/b> referral to paediatric neurology / neuromuscular service<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Diagnosis<\/h3><ul class=\"b\"><li>Specialist neuromuscular <b>MDT<\/b>: neurology, physio, OT, cardiology, respiratory, endocrine, orthopaedics, psychology<\/li><li>DMD Care Considerations<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Genetic counselling<\/h3><ul class=\"b\"><li><b>Mother<\/b> and <b>sisters<\/b> offered <b>carrier testing<\/b>; carrier females need <b>cardiac<\/b> screening<\/li><li>Cardiomyopathy in carriers<\/li><\/ul><\/div><\/div>",b:[[1, "Boy not walking by 18 months or unexplained motor delay. &lt;b&gt;CK&lt;/b&gt; (and check development, hearing, vision). Early diagnosis."], [2, "Raised CK. &lt;b&gt;Urgent&lt;/b&gt; referral to paediatric neurology / neuromuscular service."], [3, "Diagnosis. Specialist neuromuscular &lt;b&gt;MDT&lt;/b&gt;: neurology, physio, OT, cardiology, respiratory, endocrine, orthopaedics, psychology. DMD Care Considerations."], [4, "Genetic counselling. &lt;b&gt;Mother&lt;/b&gt; and &lt;b&gt;sisters&lt;/b&gt; offered &lt;b&gt;carrier testing&lt;/b&gt;; carrier females need &lt;b&gt;cardiac&lt;/b&gt; screening. Cardiomyopathy in carriers."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Vaccines<\/h3><ul class=\"b\"><li>Complete the schedule; <b>live vaccines before starting steroids<\/b>; <b>annual flu<\/b>, <b>pneumococcal<\/b>; <b>varicella<\/b> if non-immune<\/li><li>Steroids<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Steroids<\/h3><ul class=\"b\"><li><b>Steroid card<\/b>, sick-day rules, <b>adrenal crisis<\/b> risk; monitor weight, BP, glucose, cataracts, bone health, behaviour, puberty<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Anaesthesia<\/h3><ul class=\"b\"><li>Alert: <b>avoid suxamethonium<\/b> and <b>volatile anaesthetics<\/b> (hyperkalaemia, rhabdomyolysis); medical alert<\/li><li>Life-threatening reactions<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Chest infections<\/h3><ul class=\"b\"><li><b>Low threshold<\/b> for treatment; cough assist<\/li><li>Weak cough<\/li><\/ul><\/div><\/div>",b:[[1, "Vaccines. Complete the schedule; &lt;b&gt;live vaccines before starting steroids&lt;/b&gt;; &lt;b&gt;annual flu&lt;/b&gt;, &lt;b&gt;pneumococcal&lt;/b&gt;; &lt;b&gt;varicella&lt;/b&gt; if non-immune. Steroids."], [2, "Steroids. &lt;b&gt;Steroid card&lt;/b&gt;, sick-day rules, &lt;b&gt;adrenal crisis&lt;/b&gt; risk; monitor weight, BP, glucose, cataracts, bone health, behaviour, puberty."], [3, "Anaesthesia. Alert: &lt;b&gt;avoid suxamethonium&lt;/b&gt; and &lt;b&gt;volatile anaesthetics&lt;/b&gt; (hyperkalaemia, rhabdomyolysis); medical alert. Life-threatening reactions."], [4, "Chest infections. &lt;b&gt;Low threshold&lt;/b&gt; for treatment; cough assist. Weak cough."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>School, equipment<\/h3><ul class=\"b\"><li>EHCP, wheelchair, home adaptations, <b>benefits<\/b>, respite<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\"><b>Live vaccines before steroids<\/b>, and an <b>anaesthetic alert<\/b> for every boy with DMD.<\/div>",b:[[1, "School, equipment. EHCP, wheelchair, home adaptations, &lt;b&gt;benefits&lt;/b&gt;, respite."], [2, "Live vaccines before steroids, and an anaesthetic alert for every boy with DMD."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Corticosteroids (prednisolone, deflazacort)<\/h3><ul class=\"b\"><li>Slow muscle decline, prolong walking; started around <b>4–6 years<\/b>; side effects: weight, short stature, bones, behaviour, cataracts, delayed puberty<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Vamorolone<\/h3><ul class=\"b\"><li>Steroid-like drug; NICE recommended (2025) from <b>4 years<\/b>; fewer growth and bone effects<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Givinostat<\/h3><ul class=\"b\"><li>NICE recommended (2026) from <b>6 years<\/b> in <b>ambulant<\/b> boys, with steroids<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Ataluren / exon skipping<\/h3><ul class=\"b\"><li>Mutation-specific (specialist; availability varies)<\/li><\/ul><\/div><\/div>",b:[[1, "Corticosteroids (prednisolone, deflazacort). Slow muscle decline, prolong walking; started around &lt;b&gt;4–6 years&lt;/b&gt;; side effects: weight, short stature, bones, behaviour, cataracts, delayed puberty."], [2, "Vamorolone. Steroid-like drug; NICE recommended (2025) from &lt;b&gt;4 years&lt;/b&gt;; fewer growth and bone effects."], [3, "Givinostat. NICE recommended (2026) from &lt;b&gt;6 years&lt;/b&gt; in &lt;b&gt;ambulant&lt;/b&gt; boys, with steroids."], [4, "Ataluren / exon skipping. Mutation-specific (specialist; availability varies)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Heart<\/h3><ul class=\"b\"><li><b>ACE inhibitors<\/b> (cardioprotection from about 10), beta-blockers<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Breathing<\/h3><ul class=\"b\"><li><b>Night-time non-invasive ventilation<\/b> when needed; cough assist<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Bones<\/h3><ul class=\"b\"><li><b>Vitamin D<\/b>, calcium; bisphosphonates for fractures<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Scoliosis<\/h3><ul class=\"b\"><li>Spinal surgery<\/li><\/ul><\/div><\/div>",b:[[1, "Heart. &lt;b&gt;ACE inhibitors&lt;/b&gt; (cardioprotection from about 10), beta-blockers."], [2, "Breathing. &lt;b&gt;Night-time non-invasive ventilation&lt;/b&gt; when needed; cough assist."], [3, "Bones. &lt;b&gt;Vitamin D&lt;/b&gt;, calcium; bisphosphonates for fractures."], [4, "Scoliosis. Spinal surgery."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Puberty<\/h3><ul class=\"b\"><li>Testosterone for delayed puberty (steroids)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Raised CK with motor delay<\/h3><ul class=\"b\"><li>Paediatric neurology / neuromuscular<\/li><li><b style=\"color:var(--red)\"><b>Urgent<\/b><\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Breathlessness, morning headaches (nocturnal hypoventilation),…<\/h3><ul class=\"b\"><li>Neuromuscular / respiratory / cardiology<\/li><li>Urgent<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Steroid-treated boy unwell, vomiting<\/h3><ul class=\"b\"><li>Emergency (adrenal crisis)<\/li><li><b style=\"color:var(--red)\"><b>Same day<\/b><\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Puberty. Testosterone for delayed puberty (steroids)."], [2, "Raised CK with motor delay. Paediatric neurology / neuromuscular. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Urgent&lt;/b&gt;&lt;/b&gt;."], [3, "Breathlessness, morning headaches (nocturnal hypoventilation),…. Neuromuscular / respiratory / cardiology. Urgent."], [4, "Steroid-treated boy unwell, vomiting. Emergency (adrenal crisis). &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day&lt;/b&gt;&lt;/b&gt;."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Leo, 4, walked at 20 months. Nursery say he falls a lot and can't keep up running. He uses the rail on stairs. When getting up from the floor, he turns onto his front and pushes on his thighs to stand. His calves are large and firm. Bloods for a recent…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Late walking, falls, Gowers' sign, calf pseudohypertrophy, raised ALT: Duchenne muscular dystrophy<\/li><li><b>Diagnose<\/b>: CK very high (for example 15,000 U/L); genetic testing by specialist<\/li><li><b>Manage<\/b>: Urgent paediatric neurology referral; genetic counselling; vaccines before steroids; anaesthetic alert<\/li><li><b>Prescribe<\/b>: Specialist: corticosteroids or vamorolone; later givinostat, cardiac and respiratory care<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Why was his ALT raised?<\/h3><ul class=\"b\"><li><b>Muscle<\/b> damage, not liver<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Should his mother be tested?<\/h3><ul class=\"b\"><li><b>Yes<\/b>: carrier testing and <b>cardiac<\/b> screening<\/li><\/ul><\/div><\/div>",b:[[1, "The case. Leo, 4, walked at 20 months. Nursery say he falls a lot and can't keep up running. He uses the rail on stairs. When getting up from the floor, he turns onto his front and pushes on his thighs to stand. His calves are large and firm. Bloods for a recent…."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Late walking, falls, Gowers' sign, calf pseudohypertrophy, raised ALT: Duchenne muscular dystrophy. &lt;b&gt;Diagnose&lt;/b&gt;: CK very high (for example 15,000 U/L); genetic testing by specialist. &lt;b&gt;Manage&lt;/b&gt;: Urgent paediatric neurology referral; genetic counselling; vaccines before steroids; anaesthetic alert. &lt;b&gt;Prescribe&lt;/b&gt;: Specialist: corticosteroids or vamorolone; later givinostat, cardiac and respiratory care."], [3, "Why was his ALT raised?. &lt;b&gt;Muscle&lt;/b&gt; damage, not liver."], [4, "Should his mother be tested?. &lt;b&gt;Yes&lt;/b&gt;: carrier testing and &lt;b&gt;cardiac&lt;/b&gt; screening."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>What should happen before steroids?<\/h3><ul class=\"b\"><li>Ensure <b>live vaccines<\/b> (and varicella) are given<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>He needs grommets under general anaesthetic.<\/h3><ul class=\"b\"><li><b>Alert<\/b>: avoid suxamethonium and volatile agents<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>At 13 he has morning headaches and poor sleep.<\/h3><ul class=\"b\"><li><b>Nocturnal hypoventilation<\/b>: respiratory referral<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Duchenne questions test <b>early signs<\/b>, <b>CK first<\/b>, <b>X-linked genetics<\/b>, and <b>steroid, vaccine and anaesthetic<\/b> issues.<\/div>",b:[[1, "What should happen before steroids?. Ensure &lt;b&gt;live vaccines&lt;/b&gt; (and varicella) are given."], [2, "He needs grommets under general anaesthetic.. &lt;b&gt;Alert&lt;/b&gt;: avoid suxamethonium and volatile agents."], [3, "At 13 he has morning headaches and poor sleep.. &lt;b&gt;Nocturnal hypoventilation&lt;/b&gt;: respiratory referral."], [4, "Duchenne questions test early signs, CK first, X-linked genetics, and steroid, vaccine and anaesthetic issues."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Not checking CK in a late-walking boy<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Serum creatine kinase: Proximal weakness, Gowers&#x27; sign and calf pseudohypertrophy suggest DMD: CK is the first test.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Investigating the liver for raised ALT/AST in a boy with weakness<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Creatine kinase: Raised transaminases with motor delay may be from muscle.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Missing Gowers&#x27; sign<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Creatine kinase: CK should be checked in boys not walking by 18 months.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT18)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Diagnose<\/b>CK, transaminases<\/div><div class=\"num r\" data-i=\"2\"><b>Decisions<\/b>Late walking, genetics, vaccines, anaesthesia, carriers<\/div><div class=\"num r\" data-i=\"3\"><b>Treatment and complications<\/b>Hypoventilation, adrenal crisis, givinostat<\/div><div class=\"num r\" data-i=\"4\"><b>Pearl<\/b>Duchenne questions test early signs, CK first, X-linked genetics, and steroid, vaccine and anaesthetic issues.<\/div><\/div>",b:[[1, "Diagnose: CK, transaminases."], [2, "Decisions: Late walking, genetics, vaccines, anaesthesia, carriers."], [3, "Treatment and complications: Hypoventilation, adrenal crisis, givinostat."], [4, "Duchenne questions test early signs, CK first, X-linked genetics, and steroid, vaccine and anaesthetic issues."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

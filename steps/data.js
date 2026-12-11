@@ -991,7 +991,7 @@ const STEPS=[
   "Give benzylpenicillin and call 999",
   "Think encephalitis with fever and confusion or seizures",
   "Notify; UKHSA arranges contact prophylaxis"]},
- {id:"cseiz",kw:"febrile seizure simple complex epilepsy absence reflex anoxic breath-holding buccal midazolam funny turns children",cat:"children",topic:"Febrile seizures, epilepsy and funny turns in children",src:"NICE NG217",url:"https://www.nice.org.uk/guidance/ng217",lesson:"../children/",steps:[
+ {id:"cseiz",kw:"febrile seizure simple complex epilepsy absence reflex anoxic breath-holding buccal midazolam funny turns children",cat:"children",topic:"Febrile seizures, epilepsy and funny turns in children",src:"NICE NG217",url:"https://www.nice.org.uk/guidance/ng217",lesson:"../children/febrile-seizures.html",steps:[
   "Get a clear description (video helps)",
   "Simple or complex febrile seizure?",
   "Find the fever source; assess first seizures",
@@ -1051,7 +1051,7 @@ const STEPS=[
   "Short stature: velocity and mid-parental height",
   "Obesity: family-based lifestyle support",
   "Early or late puberty: refer"]},
- {id:"cdev",kw:"development milestones delay regression autism ADHD hearing cerebral palsy Duchenne methylphenidate NG87",cat:"children",topic:"Development, autism and ADHD",src:"NICE NG87 · CG128",url:"https://www.nice.org.uk/guidance/ng87",lesson:"../children/",steps:[
+ {id:"cdev",kw:"development milestones delay regression autism ADHD hearing cerebral palsy Duchenne methylphenidate NG87",cat:"children",topic:"Development, autism and ADHD",src:"NICE NG87 · CG128",url:"https://www.nice.org.uk/guidance/ng87",lesson:"../children/milestones.html",steps:[
   "Know milestones and red-flag ages",
   "Regression: urgent paediatrics",
   "Speech delay: hearing test first",
@@ -1099,7 +1099,7 @@ const STEPS=[
   "Same-day referral; DKA signs: emergency",
   "Targets and technology (HbA1c 48, CGM, HCL)",
   "Hypos, sick days, annual checks"]},
- {id:"cflags",kw:"childhood cancer leukaemia brain tumour HeadSmart retinoblastoma neuroblastoma Wilms NG12 headache migraine",cat:"children",topic:"Childhood cancer red flags and headache",src:"NICE NG12",url:"https://www.nice.org.uk/guidance/ng12",lesson:"../children/",steps:[
+ {id:"cflags",kw:"childhood cancer leukaemia brain tumour HeadSmart retinoblastoma neuroblastoma Wilms NG12 headache migraine",cat:"children",topic:"Childhood cancer red flags and headache",src:"NICE NG12",url:"https://www.nice.org.uk/guidance/ng12",lesson:"../children/headache-children.html",steps:[
   "Listen to parental concern and repeat visits",
   "Petechiae or hepatosplenomegaly: immediate",
   "Pallor, bruising, bone pain: very urgent FBC",
@@ -1117,7 +1117,7 @@ const STEPS=[
   "Under 13 or exploitation: safeguard",
   "Emergency contraception: copper IUD best",
   "Test and treat STIs; vaccinate"]},
- {id:"cypmh",kw:"mental health children young people depression NG134 fluoxetine self-harm NG225 eating disorder MEED anorexia psychosis CAMHS",cat:"children",topic:"Mental health in children and young people",src:"NICE NG134 · NG225",url:"https://www.nice.org.uk/guidance/ng134",lesson:"../children/",steps:[
+ {id:"cypmh",kw:"mental health children young people depression NG134 fluoxetine self-harm NG225 eating disorder MEED anorexia psychosis CAMHS",cat:"children",topic:"Mental health in children and young people",src:"NICE NG134 · NG225",url:"https://www.nice.org.uk/guidance/ng134",lesson:"../children/depression-anxiety-young-people.html",steps:[
   "Ask directly about mood and self-harm",
   "Mild: watchful waiting 2 weeks, digital or group therapy",
   "Moderate–severe: CAMHS",

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullying and cyberbullying · Children and Young People · Volume 4 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 4</a></nav>
+<h1>Bullying and cyberbullying</h1>
+<p class="sub">Topic 16 of Core Children and Young People for the GP AKT · Volume 4, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Bullying and cyberbullying data ---------- */
+const QS=[["A 12-year-old boy has tummy aches every school morning and has missed school for 6 weeks. Examination is normal. Seen alone, he says classmates send him abusive messages in a group chat. He has no thoughts of self-harm. What is the most appropriate management?", ["Abdominal ultrasound", "Tell him to fight back", "Support him to involve his parents and school, advise keeping evidence and reporting/blocking, and plan a supported return to school", "Advise home schooling", "Prescribe an antispasmodic"], 2, "Support him to involve his parents and school, advise keeping evidence and reporting/blocking, and plan a supported return to school. Somatic symptoms and school avoidance can be caused by bullying."], ["A 14-year-old girl discloses that a nude image she sent to a boy has been shared around her school. What is the most appropriate action?", ["Ask to see the image to assess it", "Advise her to delete social media only", "Tell her she shouldn't have sent it", "Don't view or forward the image; support her, use Report Remove (Childline/IWF) to remove it online, and involve the police and safeguarding procedures", "Keep it confidential"], 3, "Don't view or forward the image; support her, use Report Remove (Childline/IWF) to remove it online, and involve the police and safeguarding procedures. Sharing sexual images of under 18s is illegal and a safeguarding issue."], ["A 13-year-old boy who is being bullied about his sexuality has become withdrawn and tearful. What must be asked during the consultation?", ["Directly about self-harm and suicidal thoughts, as well as how the bullying is affecting his mood", "Nothing further", "Only about his grades", "Whether he's sure about his sexuality", "Only about sleep"], 0, "Directly about self-harm and suicidal thoughts, as well as how the bullying is affecting his mood. Bullying increases the risk of self-harm and suicide."], ["A 15-year-old boy says someone online is threatening to share intimate images of him unless he pays money. He's terrified. What is the most appropriate response?", ["Advise him to pay", "Refer to CAMHS only", "Tell him to delete his accounts and forget it", "Keep it secret", "Reassure him he's not in trouble, advise not to pay or engage, keep evidence, and involve the police and safeguarding (sextortion); use Report Remove"], 4, "Reassure him he's not in trouble, advise not to pay or engage, keep evidence, and involve the police and safeguarding (sextortion); use Report Remove. Sextortion is a crime requiring police and safeguarding involvement."], ["A 10-year-old autistic girl is repeatedly excluded and mocked by classmates. Her parents ask what the school must do. What is the most accurate answer?", ["Every school must have an anti-bullying policy and act on bullying; they can raise it with the head teacher and governors", "Nothing: it's normal", "Only private schools must act", "Only physical bullying counts", "The GP must investigate"], 0, "Every school must have an anti-bullying policy and act on bullying; they can raise it with the head teacher and governors. Schools have a legal duty to have and apply anti-bullying policies."], ["The parents of a 12-year-old being bullied online want to know what practical steps to take. What is the most appropriate advice?", ["Retaliate online", "Screenshot and save evidence, block and report the accounts, review privacy settings, and inform the school", "Delete all evidence", "Confiscate his phone permanently", "Nothing can be done"], 1, "Screenshot and save evidence, block and report the accounts, review privacy settings, and inform the school. Evidence and reporting are key for online bullying."], ["A 9-year-old with recurrent headaches on school days has normal examination and growth. His teacher notes he's often alone at break time. What should be explored?", ["Brain tumour only", "Eye strain only", "Migraine only", "Bullying and social difficulties at school, as well as anxiety", "Malingering"], 3, "Bullying and social difficulties at school, as well as anxiety. Somatic symptoms tied to school may reflect bullying or anxiety."], ["A 13-year-old was assaulted on the way home by pupils who used racist abuse. What is the most appropriate action alongside treating his injuries?", ["School action only", "Wait and see", "Advise him to change route only", "Keep it confidential", "Support him and his family to report to the police (assault and possible hate crime), and inform the school"], 4, "Support him and his family to report to the police (assault and possible hate crime), and inform the school. Assault with racist abuse is a crime and a possible hate crime."], ["A teacher reports that a 12-year-old boy has been bullying younger pupils. His mother brings him to the GP. What is the most appropriate approach?", ["Refuse to see him", "Explore his own difficulties (home problems, being bullied himself, SEND, mental health) and support the family and school", "Prescribe medication", "Report to police immediately", "Advise exclusion"], 1, "Explore his own difficulties (home problems, being bullied himself, SEND, mental health) and support the family and school. Children who bully often have their own difficulties."], ["A 14-year-old who is being bullied wants someone to talk to but doesn't want to tell his parents yet. Which free, confidential service can he contact any time?", ["NHS 111 only", "The school receptionist", "Childline (0800 1111)", "Police non-emergency only", "His GP's reception"], 2, "Childline (0800 1111). Childline offers free, confidential support for under 19s."]];
+const SRT16=[["Investigating school-morning symptoms without asking about bullying", "Trap", "An exam trap"], ["Support him to involve his parents and school, advise keeping evidence and reporting/blocking, and plan a supported…", "Correct", ""], ["Not asking about self-harm after a bullying disclosure", "Trap", "An exam trap"], ["Don't view or forward the image; support her, use Report Remove (Childline/IWF) to remove it online, and involve the…", "Correct", ""], ["Viewing or forwarding sexual images", "Trap", "An exam trap"], ["Directly about self-harm and suicidal thoughts, as well as how the bullying is affecting his mood: Bullying increases…", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 16",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">16<\/div><div><b style=\"font-size:20px\">Bullying and cyberbullying<\/b><p>Recognising bullying (including online), its effects on physical and mental health, who is at risk, what to ask, working with parents and schools, when bullying becomes a safeguarding or police matter (image sharing, threats, hate crime), and resources<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>recognition<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>who's at risk<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>what to do<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>escalate<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>support<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 16: Bullying and cyberbullying."], [1, "recognition."], [2, "who's at risk."], [3, "what to do."], [4, "escalate."], [5, "support."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What bullying is<\/h3><ul class=\"b\"><li>Bullying is behaviour that is repeated, intended to hurt someone physically or emotionally, and involves an imbalance of power. It can be physical (hitting), verbal (name-calling, threats), relational (exclusion, rumours) or online (cyberbullying: abusive…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What bullying is<\/h3><ul class=\"b\"><li>Bullying is linked to anxiety, depression, self-harm, suicidal thoughts, school refusal, poor attainment and long-term mental health problems. Children who bully others also need support (often with their own difficulties). Some behaviours are crimes…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Physical<\/h3><ul class=\"b\"><li>Hitting, pushing, damaging belongings<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Verbal<\/h3><ul class=\"b\"><li>Name-calling, insults, threats<\/li><\/ul><\/div><\/div>",b:[[1, "What bullying is. Bullying is behaviour that is repeated, intended to hurt someone physically or emotionally, and involves an imbalance of power. It can be physical (hitting), verbal (name-calling, threats), relational (exclusion, rumours) or online (cyberbullying: abusive…."], [2, "What bullying is. Bullying is linked to anxiety, depression, self-harm, suicidal thoughts, school refusal, poor attainment and long-term mental health problems. Children who bully others also need support (often with their own difficulties). Some behaviours are crimes…."], [3, "Physical. Hitting, pushing, damaging belongings."], [4, "Verbal. Name-calling, insults, threats."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Relational / social<\/h3><ul class=\"b\"><li>Exclusion, spreading rumours<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Online (cyberbullying)<\/h3><ul class=\"b\"><li>Abusive messages, group exclusion, posting photos, impersonation<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Prejudice-based<\/h3><ul class=\"b\"><li>Racist, homophobic, transphobic, disability-related (may be hate crime)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>Children rarely say 'I'm being bullied'. They present with <b>physical symptoms<\/b>, <b>sleep<\/b> problems, <b>mood<\/b> change or <b>school refusal<\/b>. GPs should <b>ask<\/b>, assess <b>risk<\/b>, and support families and schools to act.<\/li><\/ul><\/div><\/div>",b:[[1, "Relational / social. Exclusion, spreading rumours."], [2, "Online (cyberbullying). Abusive messages, group exclusion, posting photos, impersonation."], [3, "Prejudice-based. Racist, homophobic, transphobic, disability-related (may be hate crime)."], [4, "Why it matters in UK general practice. Children rarely say 'I'm being bullied'. They present with &lt;b&gt;physical symptoms&lt;/b&gt;, &lt;b&gt;sleep&lt;/b&gt; problems, &lt;b&gt;mood&lt;/b&gt; change or &lt;b&gt;school refusal&lt;/b&gt;. GPs should &lt;b&gt;ask&lt;/b&gt;, assess &lt;b&gt;risk&lt;/b&gt;, and support families and schools to act."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Cyberbullying<\/h3><ul class=\"b\"><li>Bullying using phones, social media, games<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Report Remove<\/h3><ul class=\"b\"><li>Childline/IWF tool for under 18s to remove nude images online<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Sextortion<\/h3><ul class=\"b\"><li>Blackmail using sexual images<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Anti-bullying policy<\/h3><ul class=\"b\"><li>Every school must have one (Education and Inspections Act 2006)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Ask about bullying<\/b> in any child with <b>unexplained physical symptoms<\/b>, <b>school refusal<\/b> or <b>mood change<\/b>.<\/div>",b:[[1, "Cyberbullying. Bullying using phones, social media, games."], [2, "Report Remove. Childline/IWF tool for under 18s to remove nude images online."], [3, "Sextortion. Blackmail using sexual images."], [4, "Anti-bullying policy. Every school must have one (Education and Inspections Act 2006)."], [5, "Ask about bullying in any child with unexplained physical symptoms, school refusal or mood change."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Physical<\/h3><ul class=\"b\"><li><b>Unexplained injuries<\/b>, torn clothes, lost belongings or money<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Somatic<\/h3><ul class=\"b\"><li><b>Stomach aches<\/b>, headaches, especially on <b>school mornings<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Behaviour<\/h3><ul class=\"b\"><li><b>School refusal<\/b>, withdrawal, anger, changes in friendships, avoiding phone or becoming secretive online<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Mood<\/h3><ul class=\"b\"><li>Anxiety, low mood, <b>self-harm<\/b>, suicidal thoughts<\/li><\/ul><\/div><\/div>",b:[[1, "Physical. &lt;b&gt;Unexplained injuries&lt;/b&gt;, torn clothes, lost belongings or money."], [2, "Somatic. &lt;b&gt;Stomach aches&lt;/b&gt;, headaches, especially on &lt;b&gt;school mornings&lt;/b&gt;."], [3, "Behaviour. &lt;b&gt;School refusal&lt;/b&gt;, withdrawal, anger, changes in friendships, avoiding phone or becoming secretive online."], [4, "Mood. Anxiety, low mood, &lt;b&gt;self-harm&lt;/b&gt;, suicidal thoughts."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Sleep and eating<\/h3><ul class=\"b\"><li>Problems, nightmares<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>School<\/h3><ul class=\"b\"><li>Falling grades<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>SEND, autism, learning disability<\/h3><ul class=\"b\"><li>Social vulnerability<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>LGBTQ+ young people<\/h3><ul class=\"b\"><li>Homophobic/transphobic bullying<\/li><\/ul><\/div><\/div>",b:[[1, "Sleep and eating. Problems, nightmares."], [2, "School. Falling grades."], [3, "SEND, autism, learning disability. Social vulnerability."], [4, "LGBTQ+ young people. Homophobic/transphobic bullying."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Ethnic and religious minorities<\/h3><ul class=\"b\"><li>Racist bullying<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Visible difference, chronic illness, obesity<\/h3><ul class=\"b\"><li><b>Visible difference<\/b>, chronic illness, <b>obesity<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Young carers, children in care<\/h3><ul class=\"b\"><li><b>Young carers<\/b>, children in care<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\"><b>School-morning tummy aches<\/b> can be bullying.<\/div>",b:[[1, "Ethnic and religious minorities. Racist bullying."], [2, "Visible difference, chronic illness, obesity. &lt;b&gt;Visible difference&lt;/b&gt;, chronic illness, &lt;b&gt;obesity&lt;/b&gt;."], [3, "Young carers, children in care. &lt;b&gt;Young carers&lt;/b&gt;, children in care."], [4, "School-morning tummy aches can be bullying."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>See the young person alone for part of the consultation<\/h3><ul class=\"b\"><li>Disclosure<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Ask directly and listen; believe them<\/h3><ul class=\"b\"><li>Support<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>What, who, where, how long, online?<\/h3><ul class=\"b\"><li>Nature and severity<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Mood, self-harm, suicidal thoughts<\/h3><ul class=\"b\"><li>Risk<\/li><\/ul><\/div><\/div>",b:[[1, "See the young person alone for part of the consultation. Disclosure."], [2, "Ask directly and listen; believe them. Support."], [3, "What, who, where, how long, online?. Nature and severity."], [4, "Mood, self-harm, suicidal thoughts. Risk."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Images, threats, extortion, assault, hate<\/h3><ul class=\"b\"><li>Crime; safeguarding<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Home: support, abuse, domestic abuse<\/h3><ul class=\"b\"><li>Context<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Exclude physical causes of symptoms<\/h3><ul class=\"b\"><li>Appropriately, without over-investigating<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Always ask about <b>self-harm and suicidal thoughts<\/b> when bullying is disclosed.<\/div>",b:[[1, "Images, threats, extortion, assault, hate. Crime; safeguarding."], [2, "Home: support, abuse, domestic abuse. Context."], [3, "Exclude physical causes of symptoms. Appropriately, without over-investigating."], [4, "Always ask about self-harm and suicidal thoughts when bullying is disclosed."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Bullying disclosed<\/h3><ul class=\"b\"><li>Listen; reassure it's <b>not their fault<\/b>; agree a plan; involve <b>parents<\/b> and the <b>school<\/b> (with consent where possible)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>School action<\/h3><ul class=\"b\"><li>Schools must act under their <b>anti-bullying policy<\/b>; parents can escalate to head teacher, governors<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Online bullying<\/h3><ul class=\"b\"><li><b>Keep evidence<\/b> (screenshots), <b>block and report<\/b> on the platform, privacy settings; don't retaliate<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Nude or sexual images of an under 18<\/h3><ul class=\"b\"><li><b>Don't view, copy or forward<\/b>; <b>Report Remove<\/b> (Childline/IWF); <b>police<\/b> and <b>safeguarding<\/b><\/li><li>Illegal; exploitation<\/li><\/ul><\/div><\/div>",b:[[1, "Bullying disclosed. Listen; reassure it's &lt;b&gt;not their fault&lt;/b&gt;; agree a plan; involve &lt;b&gt;parents&lt;/b&gt; and the &lt;b&gt;school&lt;/b&gt; (with consent where possible)."], [2, "School action. Schools must act under their &lt;b&gt;anti-bullying policy&lt;/b&gt;; parents can escalate to head teacher, governors."], [3, "Online bullying. &lt;b&gt;Keep evidence&lt;/b&gt; (screenshots), &lt;b&gt;block and report&lt;/b&gt; on the platform, privacy settings; don't retaliate."], [4, "Nude or sexual images of an under 18. &lt;b&gt;Don't view, copy or forward&lt;/b&gt;; &lt;b&gt;Report Remove&lt;/b&gt; (Childline/IWF); &lt;b&gt;police&lt;/b&gt; and &lt;b&gt;safeguarding&lt;/b&gt;. Illegal; exploitation."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Threats, assault, hate crime, extortion<\/h3><ul class=\"b\"><li><b>Police<\/b>; safeguarding<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Mental health impact<\/h3><ul class=\"b\"><li>Support, school counselling/MHST; <b>CAMHS<\/b> if moderate–severe or self-harm<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>School refusal<\/h3><ul class=\"b\"><li>Plan a <b>supported return<\/b> with school<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Child who bullies<\/h3><ul class=\"b\"><li>Support too: look for their own difficulties (home problems, SEND)<\/li><\/ul><\/div><\/div>",b:[[1, "Threats, assault, hate crime, extortion. &lt;b&gt;Police&lt;/b&gt;; safeguarding."], [2, "Mental health impact. Support, school counselling/MHST; &lt;b&gt;CAMHS&lt;/b&gt; if moderate–severe or self-harm."], [3, "School refusal. Plan a &lt;b&gt;supported return&lt;/b&gt; with school."], [4, "Child who bullies. Support too: look for their own difficulties (home problems, SEND)."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Resources<\/h3><ul class=\"b\"><li><b>Childline<\/b> 0800 1111, <b>Kidscape<\/b>, <b>Anti-Bullying Alliance<\/b>, <b>NSPCC<\/b><\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\"><b>Sexual images<\/b> of under 18s: <b>don't view or forward<\/b>; use <b>Report Remove<\/b> and involve <b>police/safeguarding<\/b>.<\/div>",b:[[1, "Resources. &lt;b&gt;Childline&lt;/b&gt; 0800 1111, &lt;b&gt;Kidscape&lt;/b&gt;, &lt;b&gt;Anti-Bullying Alliance&lt;/b&gt;, &lt;b&gt;NSPCC&lt;/b&gt;."], [2, "Sexual images of under 18s: don't view or forward; use Report Remove and involve police/safeguarding."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Suicidal plans, serious self-harm<\/h3><ul class=\"b\"><li>CAMHS crisis / ED<\/li><li><b style=\"color:var(--red)\"><b>Same day<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Sexual images, extortion, threats, assault<\/h3><ul class=\"b\"><li>Police / children's social care<\/li><li><b style=\"color:var(--red)\"><b>Urgent<\/b><\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Moderate-severe anxiety or depression<\/h3><ul class=\"b\"><li>CAMHS<\/li><li>Urgent / routine<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Bullying affecting wellbeing<\/h3><ul class=\"b\"><li>School, parents, support services<\/li><li>Routine<\/li><\/ul><\/div><\/div>",b:[[1, "Suicidal plans, serious self-harm. CAMHS crisis / ED. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day&lt;/b&gt;&lt;/b&gt;."], [2, "Sexual images, extortion, threats, assault. Police / children's social care. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Urgent&lt;/b&gt;&lt;/b&gt;."], [3, "Moderate-severe anxiety or depression. CAMHS. Urgent / routine."], [4, "Bullying affecting wellbeing. School, parents, support services. Routine."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Kian, 12, has tummy aches every school morning for 6 weeks and has missed school. Seen alone, he says classmates are sending abusive messages in a group chat and have shared an edited photo of him. He feels low but has no thoughts of self-harm. He hasn't told…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Somatic symptoms and school avoidance from cyberbullying<\/li><li><b>Diagnose<\/b>: Mood and risk assessed; no self-harm; image is non-sexual<\/li><li><b>Manage<\/b>: Support him to tell parents; school anti-bullying action; keep evidence, block, report; supported return<\/li><li><b>Prescribe<\/b>: No medication; Childline; review mood<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Should you arrange abdominal tests?<\/h3><ul class=\"b\"><li>Only if clinical features suggest; likely <b>anxiety<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>If the image were sexual?<\/h3><ul class=\"b\"><li><b>Report Remove<\/b>, <b>police<\/b>, safeguarding; don't view<\/li><\/ul><\/div><\/div>",b:[[1, "The case. Kian, 12, has tummy aches every school morning for 6 weeks and has missed school. Seen alone, he says classmates are sending abusive messages in a group chat and have shared an edited photo of him. He feels low but has no thoughts of self-harm. He hasn't told…."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Somatic symptoms and school avoidance from cyberbullying. &lt;b&gt;Diagnose&lt;/b&gt;: Mood and risk assessed; no self-harm; image is non-sexual. &lt;b&gt;Manage&lt;/b&gt;: Support him to tell parents; school anti-bullying action; keep evidence, block, report; supported return. &lt;b&gt;Prescribe&lt;/b&gt;: No medication; Childline; review mood."], [3, "Should you arrange abdominal tests?. Only if clinical features suggest; likely &lt;b&gt;anxiety&lt;/b&gt;."], [4, "If the image were sexual?. &lt;b&gt;Report Remove&lt;/b&gt;, &lt;b&gt;police&lt;/b&gt;, safeguarding; don't view."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>If he had suicidal thoughts?<\/h3><ul class=\"b\"><li>Risk assessment; CAMHS<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Should he just leave the group chat?<\/h3><ul class=\"b\"><li>Help, but also <b>evidence<\/b>, <b>report<\/b> and <b>school<\/b> action<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>What resource can he use?<\/h3><ul class=\"b\"><li><b>Childline<\/b> 0800 1111<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Bullying questions test <b>recognition<\/b>, <b>risk<\/b>, <b>school and parent action<\/b>, and <b>when it becomes a police matter<\/b>.<\/div>",b:[[1, "If he had suicidal thoughts?. Risk assessment; CAMHS."], [2, "Should he just leave the group chat?. Help, but also &lt;b&gt;evidence&lt;/b&gt;, &lt;b&gt;report&lt;/b&gt; and &lt;b&gt;school&lt;/b&gt; action."], [3, "What resource can he use?. &lt;b&gt;Childline&lt;/b&gt; 0800 1111."], [4, "Bullying questions test recognition, risk, school and parent action, and when it becomes a police matter."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Investigating school-morning symptoms without asking about bullying<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Support him to involve his parents and school, advise keeping evidence and reporting/blocking, and plan a supported…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Not asking about self-harm after a bullying disclosure<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Don&#x27;t view or forward the image; support her, use Report Remove (Childline/IWF) to remove it online, and involve the…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Viewing or forwarding sexual images<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Directly about self-harm and suicidal thoughts, as well as how the bullying is affecting his mood: Bullying increases…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT16)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Somatic symptoms<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>Self-harm risk<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Support, images, extortion, school, evidence, crime, child who bullies, Childline<\/div><div class=\"num r\" data-i=\"4\"><b>Pearl<\/b>Bullying questions test recognition, risk, school and parent action, and when it becomes a police matter.<\/div><\/div>",b:[[1, "Recognise: Somatic symptoms."], [2, "Diagnose: Self-harm risk."], [3, "Decisions: Support, images, extortion, school, evidence, crime, child who bullies, Childline."], [4, "Bullying questions test recognition, risk, school and parent action, and when it becomes a police matter."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

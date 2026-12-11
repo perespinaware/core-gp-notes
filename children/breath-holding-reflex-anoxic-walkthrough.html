@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breath-holding spells and reflex anoxic seizures · Children and Young People · Volume 4 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 4</a></nav>
+<h1>Breath-holding spells and reflex anoxic seizures</h1>
+<p class="sub">Topic 4 of Core Children and Young People for the GP AKT · Volume 4, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Breath-holding spells and reflex anoxic seizures data ---------- */
+const QS=[["An 18-month-old girl bumped her head, gave a short gasp, went white and floppy, and her arms jerked for a few seconds. She recovered within a minute and slept. She's had two similar episodes after minor knocks. Examination is normal. What is the most likely diagnosis?", ["Reflex anoxic seizure", "Epilepsy", "Cyanotic breath-holding spell", "Febrile seizure", "Concussion"], 0, "Reflex anoxic seizure. Pain-triggered pallor, limpness and brief jerks suggest a reflex anoxic seizure."], ["A 2-year-old boy, when told 'no', cries furiously, then stops breathing, goes blue and briefly limp, recovering within 30 seconds. What is the most likely diagnosis?", ["Reflex anoxic seizure", "Cyanotic breath-holding spell", "Absence epilepsy", "Long QT syndrome", "Asthma attack"], 1, "Cyanotic breath-holding spell. Anger-triggered crying then cyanosis is a cyanotic breath-holding spell."], ["A 2-year-old has recurrent reflex anoxic seizures. What investigations are most appropriate?", ["EEG and MRI", "12-lead ECG and full blood count with ferritin", "Lumbar puncture", "Glucose tolerance test", "No investigations"], 1, "12-lead ECG and full blood count with ferritin. ECG excludes long QT; iron deficiency is associated."], ["A 20-month-old with frequent cyanotic breath-holding spells has a ferritin of 6 µg/L and a normal haemoglobin. What is the most appropriate management?", ["Iron supplementation, as treating iron deficiency reduces breath-holding spells", "No treatment as he's not anaemic", "Levetiracetam", "Refer for EEG", "Atropine"], 0, "Iron supplementation, as treating iron deficiency reduces breath-holding spells. Iron supplementation reduces breath-holding spells even without anaemia."], ["A 4-year-old girl collapsed suddenly while swimming and again when the doorbell rang loudly; both times she went pale and jerked. Her father's brother died suddenly aged 20. What is the most appropriate action?", ["Reassure: reflex anoxic seizures", "Iron supplements", "EEG", "ECG and urgent paediatric cardiology referral for possible long QT syndrome", "Behavioural advice"], 3, "ECG and urgent paediatric cardiology referral for possible long QT syndrome. Collapse with swimming or startle and family history of sudden death suggests long QT."], ["The parents of a 2-year-old with reflex anoxic seizures ask whether he needs medication to prevent them. What is the most appropriate advice?", ["Start an antiseizure medicine", "Sedatives", "Daily atropine", "Pacemaker", "No antiseizure medicine: these are reflex events, not epilepsy, and he'll grow out of them; iron if deficient"], 4, "No antiseizure medicine: these are reflex events, not epilepsy, and he'll grow out of them; iron if deficient. Reflex spells aren't epilepsy and don't need antiseizure drugs."], ["A 3-year-old has episodes of going stiff and jerking. They happen in the night from sleep with no trigger, last 3 minutes, and he's confused afterwards. What is the most appropriate action?", ["Reassure: breath-holding", "No action", "Iron and review", "Behavioural advice", "Refer to a paediatric epilepsy specialist (to be seen within 2 weeks)"], 4, "Refer to a paediatric epilepsy specialist (to be seen within 2 weeks). Unprovoked events from sleep with postictal confusion suggest epilepsy."], ["The mother of a 2-year-old with cyanotic breath-holding spells asks what to do during an episode. What is the most appropriate advice?", ["Splash cold water on his face", "Shake him to make him breathe", "Lay him on his side, stay with him and wait; respond calmly afterwards without rewarding or punishing", "Put a spoon in his mouth", "Call 999 every time"], 2, "Lay him on his side, stay with him and wait; respond calmly afterwards without rewarding or punishing. Calm first aid and consistent behaviour management are recommended."], ["The father of a 2-year-old girl with typical reflex anoxic seizures asks at what age she's likely to grow out of them. What is the correct answer?", ["By 1 year", "By puberty", "By about 5–6 years", "In adulthood", "They're lifelong"], 2, "By about 5–6 years. These spells usually resolve by school age."], ["A 15-month-old had a spell at nursery after falling over: he went white and limp briefly. Nursery staff are worried and ask what to do next time. What is the most appropriate approach?", ["Exclude him from nursery", "Call an ambulance every time", "Give staff buccal midazolam", "Provide a care plan and written information explaining the spells and first aid", "Restrict play"], 3, "Provide a care plan and written information explaining the spells and first aid. Care plans help nurseries manage reflex spells confidently."]];
+const SRT16=[["Diagnosing epilepsy in a triggered spell", "Trap", "An exam trap"], ["Reflex anoxic seizure: Pain-triggered pallor, limpness and brief jerks suggest a reflex anoxic seizure.", "Correct", ""], ["Starting antiseizure medicine", "Trap", "An exam trap"], ["Cyanotic breath-holding spell: Anger-triggered crying then cyanosis is a cyanotic breath-holding spell.", "Correct", ""], ["Missing long QT (exercise, startle, family history)", "Trap", "An exam trap"], ["12-lead ECG and full blood count with ferritin: ECG excludes long QT; iron deficiency is associated.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 04",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">4<\/div><div><b style=\"font-size:20px\">Breath-holding spells and reflex anoxic seizures<\/b><p>Cyanotic breath-holding (triggered by anger or frustration) and pallid spells / reflex anoxic seizures (triggered by pain or fright), how they differ from epilepsy, the link with iron deficiency, when to do an ECG, and how to reassure parents<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>cyanotic breath-holding<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>reflex anoxic seizures / pallid spells<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>what they are not<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>what to do<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>when to refer<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 4: Breath-holding spells and reflex anoxic seizures."], [1, "cyanotic breath-holding."], [2, "reflex anoxic seizures / pallid spells."], [3, "what they are not."], [4, "what to do."], [5, "when to refer."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What these spells are<\/h3><ul class=\"b\"><li>Breath-holding spells and reflex anoxic seizures are common, harmless reflex events in young children (about 1 in 20). They look terrifying: the child stops breathing, changes colour and may lose consciousness and jerk. But they are reflexes, not epilepsy,…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What these spells are<\/h3><ul class=\"b\"><li>Cyanotic breath-holding follows anger, frustration or upset: the child cries hard, breathes out and doesn't breathe in, goes blue and may faint. Reflex anoxic seizures (pallid breath-holding) follow sudden pain or a fright (a bump on the head): a strong vagal…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Trigger: anger, frustration<\/h3><ul class=\"b\"><li>Trigger: <b>sudden pain or fright<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Prolonged crying first<\/h3><ul class=\"b\"><li><b>Little or no crying<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "What these spells are. Breath-holding spells and reflex anoxic seizures are common, harmless reflex events in young children (about 1 in 20). They look terrifying: the child stops breathing, changes colour and may lose consciousness and jerk. But they are reflexes, not epilepsy,…."], [2, "What these spells are. Cyanotic breath-holding follows anger, frustration or upset: the child cries hard, breathes out and doesn't breathe in, goes blue and may faint. Reflex anoxic seizures (pallid breath-holding) follow sudden pain or a fright (a bump on the head): a strong vagal…."], [3, "Trigger: anger, frustration. Trigger: &lt;b&gt;sudden pain or fright&lt;/b&gt;."], [4, "Prolonged crying first. &lt;b&gt;Little or no crying&lt;/b&gt;."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Goes blue<\/h3><ul class=\"b\"><li>Goes <b>pale / white<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Breath held in expiration<\/h3><ul class=\"b\"><li>Vagal reflex: brief <b>asystole<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>May go limp, brief jerks<\/h3><ul class=\"b\"><li><b>Limp<\/b>, may <b>stiffen and jerk<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>Parents bring these children frightened, often fearing epilepsy. GPs <b>take a careful history<\/b> (the <b>trigger<\/b> is the key), <b>exclude<\/b> cardiac and epileptic causes, <b>check iron<\/b>, and <b>reassure<\/b>.<\/li><\/ul><\/div><\/div>",b:[[1, "Goes blue. Goes &lt;b&gt;pale / white&lt;/b&gt;."], [2, "Breath held in expiration. Vagal reflex: brief &lt;b&gt;asystole&lt;/b&gt;."], [3, "May go limp, brief jerks. &lt;b&gt;Limp&lt;/b&gt;, may &lt;b&gt;stiffen and jerk&lt;/b&gt;."], [4, "Why it matters in UK general practice. Parents bring these children frightened, often fearing epilepsy. GPs &lt;b&gt;take a careful history&lt;/b&gt; (the &lt;b&gt;trigger&lt;/b&gt; is the key), &lt;b&gt;exclude&lt;/b&gt; cardiac and epileptic causes, &lt;b&gt;check iron&lt;/b&gt;, and &lt;b&gt;reassure&lt;/b&gt;."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Breath-holding spell (cyanotic)<\/h3><ul class=\"b\"><li>Crying, then breath held, blue, may faint<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Reflex anoxic seizure (RAS)<\/h3><ul class=\"b\"><li>Pain/fright, vagal asystole, pale, limp, may jerk<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Anoxic seizure<\/h3><ul class=\"b\"><li>Jerking from reduced brain oxygen, not epilepsy<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Vagal reflex<\/h3><ul class=\"b\"><li>Nerve reflex that slows or stops the heart<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">The <b>trigger<\/b> makes the diagnosis: <b>always provoked<\/b>, never from sleep.<\/div>",b:[[1, "Breath-holding spell (cyanotic). Crying, then breath held, blue, may faint."], [2, "Reflex anoxic seizure (RAS). Pain/fright, vagal asystole, pale, limp, may jerk."], [3, "Anoxic seizure. Jerking from reduced brain oxygen, not epilepsy."], [4, "Vagal reflex. Nerve reflex that slows or stops the heart."], [5, "The trigger makes the diagnosis: always provoked, never from sleep."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Trigger<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Always<\/b><\/b>: upset, pain, fright<\/li><li>Usually <b>unprovoked<\/b><\/li><li><b>Exercise<\/b>, <b>swimming<\/b>, <b>startle<\/b> (loud noise), emotion<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>From sleep<\/h3><ul class=\"b\"><li><b>Never<\/b><\/li><li>Can occur<\/li><li>Can occur<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Colour<\/h3><ul class=\"b\"><li>Blue (cyanotic) or white (pallid)<\/li><li>Variable<\/li><li>Pale<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Duration<\/h3><ul class=\"b\"><li>Seconds–1 minute<\/li><li>Variable<\/li><li>Variable<\/li><\/ul><\/div><\/div>",b:[[1, "Trigger. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Always&lt;/b&gt;&lt;/b&gt;: upset, pain, fright. Usually &lt;b&gt;unprovoked&lt;/b&gt;. &lt;b&gt;Exercise&lt;/b&gt;, &lt;b&gt;swimming&lt;/b&gt;, &lt;b&gt;startle&lt;/b&gt; (loud noise), emotion."], [2, "From sleep. &lt;b&gt;Never&lt;/b&gt;. Can occur. Can occur."], [3, "Colour. Blue (cyanotic) or white (pallid). Variable. Pale."], [4, "Duration. Seconds–1 minute. Variable. Variable."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Recovery<\/h3><ul class=\"b\"><li><b>Quick<\/b> (may sleep after)<\/li><li>Postictal confusion<\/li><li>Variable<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Family history<\/h3><ul class=\"b\"><li>Often similar spells<\/li><li>Epilepsy<\/li><li><b>Sudden death<\/b>, deafness<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>No clear trigger, events from sleep<\/h3><ul class=\"b\"><li>Epilepsy<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Exercise, swimming, startle (alarm, doorbell)<\/h3><ul class=\"b\"><li><b>Long QT<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Recovery. &lt;b&gt;Quick&lt;/b&gt; (may sleep after). Postictal confusion. Variable."], [2, "Family history. Often similar spells. Epilepsy. &lt;b&gt;Sudden death&lt;/b&gt;, deafness."], [3, "No clear trigger, events from sleep. Epilepsy."], [4, "Exercise, swimming, startle (alarm, doorbell). &lt;b&gt;Long QT&lt;/b&gt;."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Family history of sudden death, deafness<\/h3><ul class=\"b\"><li>Long QT (Jervell and Lange-Nielsen)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Prolonged jerking, slow recovery<\/h3><ul class=\"b\"><li>Epilepsy<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Onset under 6 months or after 6 years<\/h3><ul class=\"b\"><li>Atypical<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Developmental concerns<\/h3><ul class=\"b\"><li>Other diagnosis<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">Collapse with <b>exercise or startle<\/b> = think <b>long QT<\/b>: ECG.<\/div>",b:[[1, "Family history of sudden death, deafness. Long QT (Jervell and Lange-Nielsen)."], [2, "Prolonged jerking, slow recovery. Epilepsy."], [3, "Onset under 6 months or after 6 years. Atypical."], [4, "Developmental concerns. Other diagnosis."], [5, "Collapse with exercise or startle = think long QT: ECG."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Detailed history: what happened just before, colour, duration,…<\/h3><ul class=\"b\"><li>Trigger confirms diagnosis<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Video from parents<\/h3><ul class=\"b\"><li>Very helpful<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Examination: heart, neurology, development, pallor<\/h3><ul class=\"b\"><li>Usually normal<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>ECG (12-lead, with QTc)<\/h3><ul class=\"b\"><li>Exclude <b>long QT<\/b> (NICE: ECG for all with transient loss of consciousness)<\/li><\/ul><\/div><\/div>",b:[[1, "Detailed history: what happened just before, colour, duration,…. Trigger confirms diagnosis."], [2, "Video from parents. Very helpful."], [3, "Examination: heart, neurology, development, pallor. Usually normal."], [4, "ECG (12-lead, with QTc). Exclude &lt;b&gt;long QT&lt;/b&gt; (NICE: ECG for all with transient loss of consciousness)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>FBC and ferritin<\/h3><ul class=\"b\"><li><b>Iron deficiency<\/b> (treating reduces spells)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Assessment and tests<\/h3><ul class=\"b\"><li><b>EEG<\/b> isn't needed for typical spells (and can mislead).<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\"><b>ECG<\/b> and <b>iron studies<\/b> in children with spells.<\/div>",b:[[1, "FBC and ferritin. &lt;b&gt;Iron deficiency&lt;/b&gt; (treating reduces spells)."], [2, "Assessment and tests. &lt;b&gt;EEG&lt;/b&gt; isn't needed for typical spells (and can mislead)."], [3, "ECG and iron studies in children with spells."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Typical spells<\/h3><ul class=\"b\"><li><b>Reassure<\/b>: harmless, not epilepsy, grow out of it by 5–6; give written information (STARS)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>During a spell<\/h3><ul class=\"b\"><li>Lie child on their <b>side<\/b>, stay with them, <b>don't<\/b> shake or put anything in the mouth; time it<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Behaviour<\/h3><ul class=\"b\"><li>Respond <b>calmly<\/b>; don't reward with treats after or give in to avoid tantrums (cyanotic spells); consistent parenting<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Iron deficiency<\/h3><ul class=\"b\"><li><b>Treat with iron<\/b> even if not anaemic<\/li><li>Reduces frequency<\/li><\/ul><\/div><\/div>",b:[[1, "Typical spells. &lt;b&gt;Reassure&lt;/b&gt;: harmless, not epilepsy, grow out of it by 5–6; give written information (STARS)."], [2, "During a spell. Lie child on their &lt;b&gt;side&lt;/b&gt;, stay with them, &lt;b&gt;don't&lt;/b&gt; shake or put anything in the mouth; time it."], [3, "Behaviour. Respond &lt;b&gt;calmly&lt;/b&gt;; don't reward with treats after or give in to avoid tantrums (cyanotic spells); consistent parenting."], [4, "Iron deficiency. &lt;b&gt;Treat with iron&lt;/b&gt; even if not anaemic. Reduces frequency."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Frequent RAS<\/h3><ul class=\"b\"><li>Paediatric referral; rarely <b>atropine<\/b> or <b>pacemaker<\/b> (very frequent asystole)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Atypical features, abnormal ECG<\/h3><ul class=\"b\"><li>Refer: paediatrics / cardiology / neurology<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Nursery<\/h3><ul class=\"b\"><li>Care plan; staff reassured<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Don't start <b>antiseizure medicine<\/b> for reflex spells.<\/div>",b:[[1, "Frequent RAS. Paediatric referral; rarely &lt;b&gt;atropine&lt;/b&gt; or &lt;b&gt;pacemaker&lt;/b&gt; (very frequent asystole)."], [2, "Atypical features, abnormal ECG. Refer: paediatrics / cardiology / neurology."], [3, "Nursery. Care plan; staff reassured."], [4, "Don't start antiseizure medicine for reflex spells."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Iron (for example sodium feredetate or ferrous sulfate)<\/h3><ul class=\"b\"><li>Iron deficiency (even without anaemia)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Antiseizure drugs<\/h3><ul class=\"b\"><li><b>Not<\/b> indicated<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Atropine / pacemaker<\/h3><ul class=\"b\"><li>Rare, specialist, very frequent RAS<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Abnormal ECG (long QT); collapse with exercise/startle; family…<\/h3><ul class=\"b\"><li>Paediatric cardiology<\/li><li><b style=\"color:var(--red)\"><b>Urgent<\/b><\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Iron (for example sodium feredetate or ferrous sulfate). Iron deficiency (even without anaemia)."], [2, "Antiseizure drugs. &lt;b&gt;Not&lt;/b&gt; indicated."], [3, "Atropine / pacemaker. Rare, specialist, very frequent RAS."], [4, "Abnormal ECG (long QT); collapse with exercise/startle; family…. Paediatric cardiology. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Urgent&lt;/b&gt;&lt;/b&gt;."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Atypical events: no trigger, from sleep, prolonged<\/h3><ul class=\"b\"><li>Paediatric neurology<\/li><li>Within 2 weeks<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Frequent RAS, parental distress<\/h3><ul class=\"b\"><li>Paediatrics<\/li><li>Routine<\/li><\/ul><\/div><\/div>",b:[[1, "Atypical events: no trigger, from sleep, prolonged. Paediatric neurology. Within 2 weeks."], [2, "Frequent RAS, parental distress. Paediatrics. Routine."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Lily, 18 months, bumped her head on a table, gave a short gasp, went white and floppy, and her arms jerked for a few seconds. She came round within a minute, then slept. Her mother is terrified it's epilepsy. She's had two similar episodes, both after minor…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Pain-triggered pallor, limpness and brief jerks with quick recovery: reflex anoxic seizure<\/li><li><b>Diagnose<\/b>: ECG normal; FBC/ferritin show iron deficiency<\/li><li><b>Manage<\/b>: Reassure; information; first aid; treat iron deficiency<\/li><li><b>Prescribe<\/b>: Iron supplement; no antiseizure medicine<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Is it epilepsy?<\/h3><ul class=\"b\"><li><b>No<\/b>: triggered reflex; anoxic jerks<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Does she need an EEG?<\/h3><ul class=\"b\"><li><b>No<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "The case. Lily, 18 months, bumped her head on a table, gave a short gasp, went white and floppy, and her arms jerked for a few seconds. She came round within a minute, then slept. Her mother is terrified it's epilepsy. She's had two similar episodes, both after minor…."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Pain-triggered pallor, limpness and brief jerks with quick recovery: reflex anoxic seizure. &lt;b&gt;Diagnose&lt;/b&gt;: ECG normal; FBC/ferritin show iron deficiency. &lt;b&gt;Manage&lt;/b&gt;: Reassure; information; first aid; treat iron deficiency. &lt;b&gt;Prescribe&lt;/b&gt;: Iron supplement; no antiseizure medicine."], [3, "Is it epilepsy?. &lt;b&gt;No&lt;/b&gt;: triggered reflex; anoxic jerks."], [4, "Does she need an EEG?. &lt;b&gt;No&lt;/b&gt;."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Why check iron?<\/h3><ul class=\"b\"><li><b>Iron deficiency<\/b> increases spells; treating reduces them<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>If she collapsed while swimming?<\/h3><ul class=\"b\"><li><b>Long QT<\/b>: urgent cardiology<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Will she grow out of it?<\/h3><ul class=\"b\"><li><b>Yes<\/b>, usually by 5–6<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">These questions test <b>the trigger<\/b>, <b>not epilepsy<\/b>, <b>ECG and iron<\/b>, and <b>reassurance<\/b>.<\/div>",b:[[1, "Why check iron?. &lt;b&gt;Iron deficiency&lt;/b&gt; increases spells; treating reduces them."], [2, "If she collapsed while swimming?. &lt;b&gt;Long QT&lt;/b&gt;: urgent cardiology."], [3, "Will she grow out of it?. &lt;b&gt;Yes&lt;/b&gt;, usually by 5–6."], [4, "These questions test the trigger, not epilepsy, ECG and iron, and reassurance."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Diagnosing epilepsy in a triggered spell<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Reflex anoxic seizure: Pain-triggered pallor, limpness and brief jerks suggest a reflex anoxic seizure.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Starting antiseizure medicine<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Cyanotic breath-holding spell: Anger-triggered crying then cyanosis is a cyanotic breath-holding spell.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Missing long QT (exercise, startle, family history)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>12-lead ECG and full blood count with ferritin: ECG excludes long QT; iron deficiency is associated.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT16)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>RAS, cyanotic, epilepsy<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>ECG and iron<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>No drugs, first aid, nursery<\/div><div class=\"num r\" data-i=\"4\"><b>Treatment and prognosis<\/b>Iron, long QT, outgrown<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>These questions test the trigger, not epilepsy, ECG and iron, and reassurance.<\/div><\/div>",b:[[1, "Recognise: RAS, cyanotic, epilepsy."], [2, "Diagnose: ECG and iron."], [3, "Decisions: No drugs, first aid, nursery."], [4, "Treatment and prognosis: Iron, long QT, outgrown."], [5, "These questions test the trigger, not epilepsy, ECG and iron, and reassurance."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

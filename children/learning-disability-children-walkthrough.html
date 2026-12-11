@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning disability in children · Children and Young People · Volume 4 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 4</a></nav>
+<h1>Learning disability in children</h1>
+<p class="sub">Topic 10 of Core Children and Young People for the GP AKT · Volume 4, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Learning disability in children data ---------- */
+const QS=[["A 15-year-old girl with a moderate learning disability and limited speech has been hitting her head and refusing food for 2 weeks. Her mother asks for something to calm her down. What is the most appropriate first step?", ["Look for a physical cause of pain or distress (for example dental, constipation, reflux, infection) before considering any medication", "Prescribe risperidone", "Refer to CAMHS and wait", "Prescribe diazepam", "Reassure: part of her learning disability"], 0, "Look for a physical cause of pain or distress (for example dental, constipation, reflux, infection) before considering any medication. New behaviour in someone with learning disability may signal pain or illness."], ["A 14-year-old boy with Down syndrome is on the practice learning disability register. What should the practice offer?", ["Nothing until 18", "An annual learning disability health check with a health action plan", "Only an annual flu vaccine", "A 5-yearly review", "Hospital referral annually"], 1, "An annual learning disability health check with a health action plan. Annual health checks are offered from age 14."], ["A 9-year-old girl struggles with reading and spelling despite good understanding, a strong vocabulary and good maths. Her parents ask whether she has a learning disability. What is the most likely explanation?", ["Learning disability", "Global developmental delay", "A specific learning difficulty such as dyslexia, where general intelligence is typical", "Autism", "Hearing loss certainly"], 2, "A specific learning difficulty such as dyslexia, where general intelligence is typical. A specific difficulty with reading despite typical ability suggests dyslexia."], ["A 3-year-old boy has delayed speech, motor skills and play compared with peers. His maternal uncle has a learning disability. What genetic test is particularly relevant?", ["Cystic fibrosis testing", "Factor V Leiden", "HLA typing", "Fragile X testing", "BRCA testing"], 3, "Fragile X testing. Fragile X is the commonest inherited cause of learning disability."], ["A 12-year-old with a severe learning disability has been on risperidone for 4 years for behaviour that challenges, started during a crisis. There's been no review. What is the most appropriate action?", ["Continue indefinitely", "Double the dose", "Review the medication with the specialist as part of STOMP, considering whether it can be reduced or stopped, with a behaviour support plan", "Add another antipsychotic", "Stop it abruptly today"], 2, "Review the medication with the specialist as part of STOMP, considering whether it can be reduced or stopped, with a behaviour support plan. STOMP aims to stop overuse of psychotropics in learning disability."], ["A 17-year-old with a mild learning disability needs a minor operation. Her mother says she will sign the consent form because her daughter 'has a learning disability'. What is the correct approach?", ["Mother consents automatically", "The surgeon decides alone", "A court must decide", "She can't consent until 18", "From 16, the Mental Capacity Act applies: presume capacity, support her to decide, and assess capacity for this decision; if she lacks capacity, act in her best interests"], 4, "From 16, the Mental Capacity Act applies: presume capacity, support her to decide, and assess capacity for this decision; if she lacks capacity, act in her best interests. Capacity is decision-specific and presumed from 16."], ["A practice nurse is preparing for a blood test for a 15-year-old autistic boy with a learning disability who's very anxious about needles. What is the most appropriate reasonable adjustment?", ["Hold him down", "Sedate him routinely", "Cancel the test permanently", "Do it in a busy clinic", "Plan ahead: a quiet first appointment, easy-read or picture information, desensitisation visits, and topical anaesthetic cream"], 4, "Plan ahead: a quiet first appointment, easy-read or picture information, desensitisation visits, and topical anaesthetic cream. Reasonable adjustments improve access to care."], ["A 16-year-old with a severe learning disability has had several chest infections this year and coughs when eating. What is an important cause to consider?", ["Asthma", "Cystic fibrosis", "Lung cancer", "Dysphagia with aspiration", "Allergy"], 3, "Dysphagia with aspiration. Swallowing problems and aspiration are common in learning disability."], ["A 4-year-old has delays in speech, motor skills and social play. What term describes this and what should be checked?", ["Dyslexia; reading test", "Global developmental delay; hearing and vision should be checked, with referral to child development services", "Autism; no tests", "ADHD; medication", "Normal variation"], 1, "Global developmental delay; hearing and vision should be checked, with referral to child development services. Delay in two or more domains under 5 is global developmental delay."], ["The parents of a 15-year-old with a learning disability ask when to start planning for adult services. What is the recommended approach?", ["Start transition planning from about age 14 (in year 9), involving the young person, family, school, health and social care", "At 18", "At 21", "Only when problems arise", "At 16 exactly"], 0, "Start transition planning from about age 14 (in year 9), involving the young person, family, school, health and social care. Transition planning should start early."]];
+const SRT18=[["Confusing learning disability with dyslexia", "Trap", "An exam trap"], ["Look for a physical cause of pain or distress (for example dental, constipation, reflux, infection) before considering…", "Correct", ""], ["Forgetting annual health checks from 14", "Trap", "An exam trap"], ["An annual learning disability health check with a health action plan: Annual health checks are offered from age 14.", "Correct", ""], ["Diagnostic overshadowing: missing pain, constipation, illness", "Trap", "An exam trap"], ["A specific learning difficulty such as dyslexia, where general intelligence is typical: A specific difficulty with…", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 10",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">10<\/div><div><b style=\"font-size:20px\">Learning disability in children<\/b><p>The difference between learning disability and specific learning difficulties, global developmental delay, causes and investigations, the learning disability register and annual health checks from 14, reasonable adjustments, health problems that are often missed, STOMP, capacity and consent at 16, and LeDeR<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>definitions<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>causes<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>tests<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>health care<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>often-missed problems<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 10: Learning disability in children."], [1, "definitions."], [2, "causes."], [3, "tests."], [4, "health care."], [5, "often-missed problems."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What learning disability is<\/h3><ul class=\"b\"><li>A learning disability means a significantly reduced ability to understand new or complex information and to learn new skills (impaired intelligence), with a reduced ability to cope independently (social and adaptive functioning), starting in childhood. It can…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What learning disability is<\/h3><ul class=\"b\"><li>A learning disability is different from a specific learning difficulty (dyslexia, dyscalculia, dyspraxia/DCD), where general intelligence is typical but one area of learning is affected. People with learning disabilities die on average years earlier than…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Reduced general intellectual ability<\/h3><ul class=\"b\"><li><b>Typical<\/b> general intelligence<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Reduced adaptive functioning<\/h3><ul class=\"b\"><li>Difficulty in <b>one area<\/b> (reading, maths, coordination)<\/li><\/ul><\/div><\/div>",b:[[1, "What learning disability is. A learning disability means a significantly reduced ability to understand new or complex information and to learn new skills (impaired intelligence), with a reduced ability to cope independently (social and adaptive functioning), starting in childhood. It can…."], [2, "What learning disability is. A learning disability is different from a specific learning difficulty (dyslexia, dyscalculia, dyspraxia/DCD), where general intelligence is typical but one area of learning is affected. People with learning disabilities die on average years earlier than…."], [3, "Reduced general intellectual ability. &lt;b&gt;Typical&lt;/b&gt; general intelligence."], [4, "Reduced adaptive functioning. Difficulty in &lt;b&gt;one area&lt;/b&gt; (reading, maths, coordination)."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Examples: Down syndrome, fragile X<\/h3><ul class=\"b\"><li>Examples: <b>dyslexia<\/b>, dyscalculia, <b>dyspraxia<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>LD register, annual health checks<\/h3><ul class=\"b\"><li>School support<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>GPs keep the <b>learning disability register<\/b>, offer <b>annual health checks<\/b> from 14, make <b>reasonable adjustments<\/b>, prevent <b>diagnostic overshadowing<\/b>, review <b>psychotropic<\/b> prescribing (<b>STOMP<\/b>), and support families, especially around <b>transition<\/b> at 16–18 and <b>capacity<\/b>.<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Global developmental delay<\/h3><ul class=\"b\"><li>Delay in 2+ domains under 5<\/li><\/ul><\/div><\/div>",b:[[1, "Examples: Down syndrome, fragile X. Examples: &lt;b&gt;dyslexia&lt;/b&gt;, dyscalculia, &lt;b&gt;dyspraxia&lt;/b&gt;."], [2, "LD register, annual health checks. School support."], [3, "Why it matters in UK general practice. GPs keep the &lt;b&gt;learning disability register&lt;/b&gt;, offer &lt;b&gt;annual health checks&lt;/b&gt; from 14, make &lt;b&gt;reasonable adjustments&lt;/b&gt;, prevent &lt;b&gt;diagnostic overshadowing&lt;/b&gt;, review &lt;b&gt;psychotropic&lt;/b&gt; prescribing (&lt;b&gt;STOMP&lt;/b&gt;), and support families, especially around &lt;b&gt;transition&lt;/b&gt; at 16–18 and &lt;b&gt;capacity&lt;/b&gt;."], [4, "Global developmental delay. Delay in 2+ domains under 5."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Adaptive functioning<\/h3><ul class=\"b\"><li>Everyday skills: communication, self-care, social<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Diagnostic overshadowing<\/h3><ul class=\"b\"><li>Attributing symptoms to the learning disability rather than a new problem<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Annual health check<\/h3><ul class=\"b\"><li>Yearly GP check for people on the LD register from 14<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>STOMP<\/h3><ul class=\"b\"><li>Stopping Over-Medication of People with a learning disability, autism or both<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Annual health checks from age 14<\/b> for people on the <b>learning disability register<\/b>.<\/div>",b:[[1, "Adaptive functioning. Everyday skills: communication, self-care, social."], [2, "Diagnostic overshadowing. Attributing symptoms to the learning disability rather than a new problem."], [3, "Annual health check. Yearly GP check for people on the LD register from 14."], [4, "STOMP. Stopping Over-Medication of People with a learning disability, autism or both."], [5, "Annual health checks from age 14 for people on the learning disability register."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Infant / toddler<\/h3><ul class=\"b\"><li><b>Global developmental delay<\/b>: motor, speech, social, play<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>School age<\/h3><ul class=\"b\"><li>Struggles to learn across subjects; needs a lot of support; immature social skills<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Adolescence<\/h3><ul class=\"b\"><li>Difficulty with independence, money, travel; vulnerability to <b>exploitation<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Genetic<\/h3><ul class=\"b\"><li><b>Down syndrome<\/b>, <b>fragile X<\/b> (commonest inherited cause), Williams, Angelman, Prader-Willi, tuberous sclerosis<\/li><\/ul><\/div><\/div>",b:[[1, "Infant / toddler. &lt;b&gt;Global developmental delay&lt;/b&gt;: motor, speech, social, play."], [2, "School age. Struggles to learn across subjects; needs a lot of support; immature social skills."], [3, "Adolescence. Difficulty with independence, money, travel; vulnerability to &lt;b&gt;exploitation&lt;/b&gt;."], [4, "Genetic. &lt;b&gt;Down syndrome&lt;/b&gt;, &lt;b&gt;fragile X&lt;/b&gt; (commonest inherited cause), Williams, Angelman, Prader-Willi, tuberous sclerosis."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Prenatal<\/h3><ul class=\"b\"><li><b>Fetal alcohol spectrum disorder<\/b>, infections (CMV, rubella), drugs (valproate)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Perinatal<\/h3><ul class=\"b\"><li>Extreme <b>prematurity<\/b>, <b>HIE<\/b>, kernicterus<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Postnatal<\/h3><ul class=\"b\"><li><b>Meningitis<\/b>, encephalitis, head injury, <b>non-accidental injury<\/b>, severe neglect<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Metabolic / endocrine<\/h3><ul class=\"b\"><li><b>Congenital hypothyroidism<\/b>, PKU (screened)<\/li><\/ul><\/div><\/div>",b:[[1, "Prenatal. &lt;b&gt;Fetal alcohol spectrum disorder&lt;/b&gt;, infections (CMV, rubella), drugs (valproate)."], [2, "Perinatal. Extreme &lt;b&gt;prematurity&lt;/b&gt;, &lt;b&gt;HIE&lt;/b&gt;, kernicterus."], [3, "Postnatal. &lt;b&gt;Meningitis&lt;/b&gt;, encephalitis, head injury, &lt;b&gt;non-accidental injury&lt;/b&gt;, severe neglect."], [4, "Metabolic / endocrine. &lt;b&gt;Congenital hypothyroidism&lt;/b&gt;, PKU (screened)."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Unknown<\/h3><ul class=\"b\"><li>Many cases<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\"><b>Fragile X<\/b> is the commonest <b>inherited<\/b> cause; <b>Down syndrome<\/b> the commonest <b>genetic<\/b> cause.<\/div>",b:[[1, "Unknown. Many cases."], [2, "Fragile X is the commonest inherited cause; Down syndrome the commonest genetic cause."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Assessment<\/h3><ul class=\"b\"><li>Children with global developmental delay or suspected learning disability are assessed by the child development team (paediatrician, psychology, therapists). Hearing and vision must be checked. Investigations are guided by findings: chromosomal microarray,…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Development across domains; regression?<\/h3><ul class=\"b\"><li>Regression → urgent referral<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Hearing, vision<\/h3><ul class=\"b\"><li>Contribute to delay<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Growth, head circumference<\/h3><ul class=\"b\"><li>Syndromes, microcephaly<\/li><\/ul><\/div><\/div>",b:[[1, "Assessment. Children with global developmental delay or suspected learning disability are assessed by the child development team (paediatrician, psychology, therapists). Hearing and vision must be checked. Investigations are guided by findings: chromosomal microarray,…."], [2, "Development across domains; regression?. Regression → urgent referral."], [3, "Hearing, vision. Contribute to delay."], [4, "Growth, head circumference. Syndromes, microcephaly."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Skin (café-au-lait, ash-leaf), dysmorphic features<\/h3><ul class=\"b\"><li>NF1, tuberous sclerosis, syndromes<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Family history<\/h3><ul class=\"b\"><li>Fragile X, inherited conditions<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Safeguarding<\/h3><ul class=\"b\"><li>Neglect, abuse<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\"><b>Hearing and vision<\/b> in every child with developmental delay.<\/div>",b:[[1, "Skin (café-au-lait, ash-leaf), dysmorphic features. NF1, tuberous sclerosis, syndromes."], [2, "Family history. Fragile X, inherited conditions."], [3, "Safeguarding. Neglect, abuse."], [4, "Hearing and vision in every child with developmental delay."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Global developmental delay<\/h3><ul class=\"b\"><li>Refer to <b>child development services<\/b>; hearing and vision<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Learning disability register<\/h3><ul class=\"b\"><li>Add the child (with consent); flag for <b>reasonable adjustments<\/b><\/li><li>Access to care<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Annual health check from 14<\/h3><ul class=\"b\"><li>Physical and mental health review, <b>health action plan<\/b>; <b>vaccines<\/b>, <b>screening<\/b><\/li><li>Reduce health inequalities<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Reasonable adjustments<\/h3><ul class=\"b\"><li><b>Longer appointments<\/b>, quiet times, <b>easy-read<\/b> information, involving carers, desensitisation for examinations or bloods<\/li><li>Equality Act 2010<\/li><\/ul><\/div><\/div>",b:[[1, "Global developmental delay. Refer to &lt;b&gt;child development services&lt;/b&gt;; hearing and vision."], [2, "Learning disability register. Add the child (with consent); flag for &lt;b&gt;reasonable adjustments&lt;/b&gt;. Access to care."], [3, "Annual health check from 14. Physical and mental health review, &lt;b&gt;health action plan&lt;/b&gt;; &lt;b&gt;vaccines&lt;/b&gt;, &lt;b&gt;screening&lt;/b&gt;. Reduce health inequalities."], [4, "Reasonable adjustments. &lt;b&gt;Longer appointments&lt;/b&gt;, quiet times, &lt;b&gt;easy-read&lt;/b&gt; information, involving carers, desensitisation for examinations or bloods. Equality Act 2010."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Diagnostic overshadowing<\/h3><ul class=\"b\"><li><b>New behaviour = look for a cause<\/b>: <b>pain<\/b> (constipation, dental, reflux, ear, fracture), <b>infection<\/b>, epilepsy, <b>mental illness<\/b>, abuse<\/li><li>Treatable problems missed<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Behaviour that challenges<\/h3><ul class=\"b\"><li>Functional assessment, positive behaviour support; <b>psychotropics only<\/b> as part of a plan, reviewed (<b>STOMP<\/b>)<\/li><li>NICE NG11<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Education<\/h3><ul class=\"b\"><li><b>EHCP<\/b>; special school or support<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Transition and capacity<\/h3><ul class=\"b\"><li>From <b>16<\/b>: <b>Mental Capacity Act<\/b>; presume capacity, support decisions; <b>best interests<\/b>; plan <b>transition<\/b> to adult services from <b>14<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Diagnostic overshadowing. &lt;b&gt;New behaviour = look for a cause&lt;/b&gt;: &lt;b&gt;pain&lt;/b&gt; (constipation, dental, reflux, ear, fracture), &lt;b&gt;infection&lt;/b&gt;, epilepsy, &lt;b&gt;mental illness&lt;/b&gt;, abuse. Treatable problems missed."], [2, "Behaviour that challenges. Functional assessment, positive behaviour support; &lt;b&gt;psychotropics only&lt;/b&gt; as part of a plan, reviewed (&lt;b&gt;STOMP&lt;/b&gt;). NICE NG11."], [3, "Education. &lt;b&gt;EHCP&lt;/b&gt;; special school or support."], [4, "Transition and capacity. From &lt;b&gt;16&lt;/b&gt;: &lt;b&gt;Mental Capacity Act&lt;/b&gt;; presume capacity, support decisions; &lt;b&gt;best interests&lt;/b&gt;; plan &lt;b&gt;transition&lt;/b&gt; to adult services from &lt;b&gt;14&lt;/b&gt;."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Vulnerability<\/h3><ul class=\"b\"><li>Exploitation, abuse: safeguarding<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Carers<\/h3><ul class=\"b\"><li>Carer's assessment, respite, benefits<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\"><b>Behaviour change<\/b> in someone with learning disability is <b>pain or illness until proven otherwise<\/b>.<\/div>",b:[[1, "Vulnerability. Exploitation, abuse: safeguarding."], [2, "Carers. Carer's assessment, respite, benefits."], [3, "Behaviour change in someone with learning disability is pain or illness until proven otherwise."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Constipation<\/h3><ul class=\"b\"><li>Very common; a cause of death (LeDeR)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Dysphagia / aspiration<\/h3><ul class=\"b\"><li>Recurrent chest infections: SLT<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Epilepsy<\/h3><ul class=\"b\"><li>Much more common<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Reflux, dental disease<\/h3><ul class=\"b\"><li>Pain, behaviour change<\/li><\/ul><\/div><\/div>",b:[[1, "Constipation. Very common; a cause of death (LeDeR)."], [2, "Dysphagia / aspiration. Recurrent chest infections: SLT."], [3, "Epilepsy. Much more common."], [4, "Reflux, dental disease. Pain, behaviour change."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Hearing, vision problems<\/h3><ul class=\"b\"><li>Often unrecognised<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Obesity, underweight<\/h3><ul class=\"b\"><li>Diet, mobility, medicines<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Mental illness<\/h3><ul class=\"b\"><li>Anxiety, depression, psychosis: often missed<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Thyroid disease<\/h3><ul class=\"b\"><li>Down syndrome (annual TFT)<\/li><\/ul><\/div><\/div>",b:[[1, "Hearing, vision problems. Often unrecognised."], [2, "Obesity, underweight. Diet, mobility, medicines."], [3, "Mental illness. Anxiety, depression, psychosis: often missed."], [4, "Thyroid disease. Down syndrome (annual TFT)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Sepsis<\/h3><ul class=\"b\"><li>Atypical presentation; <b>NEWS2 / soft signs<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>STOMP<\/h3><ul class=\"b\"><li>Review <b>antipsychotics<\/b>, antidepressants and other psychotropics used for behaviour; reduce or stop where possible<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Easy-read information<\/h3><ul class=\"b\"><li>Medicines, procedures<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Liquid formulations, swallowing<\/h3><ul class=\"b\"><li>Adapt<\/li><\/ul><\/div><\/div>",b:[[1, "Sepsis. Atypical presentation; &lt;b&gt;NEWS2 / soft signs&lt;/b&gt;."], [2, "STOMP. Review &lt;b&gt;antipsychotics&lt;/b&gt;, antidepressants and other psychotropics used for behaviour; reduce or stop where possible."], [3, "Easy-read information. Medicines, procedures."], [4, "Liquid formulations, swallowing. Adapt."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Rosie, 15, has a moderate learning disability of unknown cause and limited speech. Over 2 weeks she's been hitting her head and refusing food. Her mother asks if she needs 'something to calm her down'. She's on the LD register but hasn't had an annual health…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: New challenging behaviour in a young person with learning disability: look for pain<\/li><li><b>Diagnose<\/b>: Dental abscess (diagnostic overshadowing avoided)<\/li><li><b>Manage<\/b>: Urgent dental care with reasonable adjustments; annual health check and health action plan<\/li><li><b>Prescribe<\/b>: Analgesia, antibiotics if indicated; no sedative or antipsychotic (STOMP)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Should she be prescribed risperidone?<\/h3><ul class=\"b\"><li><b>No<\/b>: treat the cause; STOMP<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>From what age are annual health checks offered?<\/h3><ul class=\"b\"><li><b>14<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "The case. Rosie, 15, has a moderate learning disability of unknown cause and limited speech. Over 2 weeks she's been hitting her head and refusing food. Her mother asks if she needs 'something to calm her down'. She's on the LD register but hasn't had an annual health…."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: New challenging behaviour in a young person with learning disability: look for pain. &lt;b&gt;Diagnose&lt;/b&gt;: Dental abscess (diagnostic overshadowing avoided). &lt;b&gt;Manage&lt;/b&gt;: Urgent dental care with reasonable adjustments; annual health check and health action plan. &lt;b&gt;Prescribe&lt;/b&gt;: Analgesia, antibiotics if indicated; no sedative or antipsychotic (STOMP)."], [3, "Should she be prescribed risperidone?. &lt;b&gt;No&lt;/b&gt;: treat the cause; STOMP."], [4, "From what age are annual health checks offered?. &lt;b&gt;14&lt;/b&gt;."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Does she have capacity to consent to dental treatment?<\/h3><ul class=\"b\"><li>Assess under the <b>MCA<\/b> (she's 15: Gillick and parental consent; from 16 MCA)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>What helps her appointments?<\/h3><ul class=\"b\"><li><b>Reasonable adjustments<\/b>: quiet time, longer slot, easy-read, carer<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>What's the difference from dyslexia?<\/h3><ul class=\"b\"><li><b>Dyslexia<\/b>: typical intelligence, specific difficulty<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Learning disability questions test <b>definitions<\/b>, <b>annual health checks from 14<\/b>, <b>diagnostic overshadowing<\/b>, <b>reasonable adjustments<\/b> and <b>STOMP<\/b>.<\/div>",b:[[1, "Does she have capacity to consent to dental treatment?. Assess under the &lt;b&gt;MCA&lt;/b&gt; (she's 15: Gillick and parental consent; from 16 MCA)."], [2, "What helps her appointments?. &lt;b&gt;Reasonable adjustments&lt;/b&gt;: quiet time, longer slot, easy-read, carer."], [3, "What's the difference from dyslexia?. &lt;b&gt;Dyslexia&lt;/b&gt;: typical intelligence, specific difficulty."], [4, "Learning disability questions test definitions, annual health checks from 14, diagnostic overshadowing, reasonable adjustments and STOMP."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Confusing learning disability with dyslexia<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Look for a physical cause of pain or distress (for example dental, constipation, reflux, infection) before considering…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Forgetting annual health checks from 14<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>An annual learning disability health check with a health action plan: Annual health checks are offered from age 14.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Diagnostic overshadowing: missing pain, constipation, illness<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>A specific learning difficulty such as dyslexia, where general intelligence is typical: A specific difficulty with…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT18)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Dyslexia vs LD<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>Fragile X, GDD<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Overshadowing, checks, capacity, adjustments, transition<\/div><div class=\"num r\" data-i=\"4\"><b>Medicines and risks<\/b>STOMP, aspiration<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Learning disability questions test definitions, annual health checks from 14, diagnostic overshadowing, reasonable adjustments and STOMP.<\/div><\/div>",b:[[1, "Recognise: Dyslexia vs LD."], [2, "Diagnose: Fragile X, GDD."], [3, "Decisions: Overshadowing, checks, capacity, adjustments, transition."], [4, "Medicines and risks: STOMP, aspiration."], [5, "Learning disability questions test definitions, annual health checks from 14, diagnostic overshadowing, reasonable adjustments and STOMP."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

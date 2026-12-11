@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech and language delay · Children and Young People · Volume 4 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Children and Young People · Volume 4</a></nav>
+<h1>Speech and language delay</h1>
+<p class="sub">Topic 11 of Core Children and Young People for the GP AKT · Volume 4, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Speech and language delay data ---------- */
+const QS=[["A 2-year-old boy says about 10 words and no phrases. He understands instructions, points, plays pretend and is sociable. He's had several ear infections and turns the TV up loud. What is the most important first step?", ["Refer for autism assessment", "Arrange a hearing assessment (audiology) and refer to speech and language therapy", "Reassure until age 4", "Tongue tie division", "MRI brain"], 1, "Arrange a hearing assessment (audiology) and refer to speech and language therapy. Hearing loss must be excluded in language delay, especially with ear infections."], ["The parents of a 2-year-old girl who speak Polish at home ask if they should switch to English only because she's a late talker. What is the most appropriate advice?", ["Switch to English only", "Use only Polish", "Stop talking to her until nursery", "Continue using the home language: bilingualism doesn't cause language delay; her language should be assessed across both languages", "Use flashcards only"], 3, "Continue using the home language: bilingualism doesn't cause language delay; her language should be assessed across both languages. Bilingualism doesn't cause language delay."], ["A 20-month-old girl used about 15 words at 15 months but now says none and seems less interested in people. What is the most appropriate action?", ["Reassure: language fluctuates", "Reduce screen time", "Speech therapy only", "Hearing test and review in 6 months", "Urgent paediatric referral for regression of language and social skills"], 4, "Urgent paediatric referral for regression of language and social skills. Loss of language and social skills needs urgent assessment."], ["A 3-year-old has started repeating the first sound of words ('b-b-b-ball') for the past 2 months. He's not bothered by it and there's no family history. What is the most appropriate advice?", ["Reassure that dysfluency is common at this age; give advice (slow down, give time, don't finish his words) and refer to SLT if it persists beyond about 6 months, causes distress, or there's family history", "Urgent SLT referral", "Tell him to stop", "Refer to ENT", "Refer to neurology"], 0, "Reassure that dysfluency is common at this age; give advice (slow down, give time, don't finish his words) and refer to SLT if it persists beyond about 6 months, causes distress, or there's family history. Dysfluency is common in preschoolers and often resolves."], ["A 2-year-old has a short frenulum and his parents believe it's why he isn't talking. He has 10 words, normal tongue movement and good understanding. What is the most appropriate advice?", ["Refer for frenotomy", "Wait until 5", "Tongue tie rarely causes speech delay; check hearing and refer to SLT for the language delay", "Refer to orthodontics", "Prescribe nothing and discharge"], 2, "Tongue tie rarely causes speech delay; check hearing and refer to SLT for the language delay. Tongue tie rarely affects speech."], ["A 5-year-old girl talks freely at home but hasn't said a word at school for a year. She's anxious in new situations. What is the most likely diagnosis?", ["Autism", "Developmental language disorder", "Hearing loss", "Selective mutism", "Learning disability"], 3, "Selective mutism. Consistent failure to speak in specific settings suggests selective mutism."], ["A 4-year-old has very nasal speech and air escaping through his nose on certain sounds, and had feeding difficulties as a baby. What should be considered?", ["Stammering", "Allergic rhinitis", "Autism", "Tongue tie", "Submucous cleft palate or velopharyngeal insufficiency: refer to the cleft team / SLT"], 4, "Submucous cleft palate or velopharyngeal insufficiency: refer to the cleft team / SLT. Hypernasal speech suggests velopharyngeal dysfunction."], ["A 30-month-old boy has limited words. At home he spends many hours on a tablet and uses a dummy most of the day. Hearing is normal and he's sociable. What advice would help alongside SLT?", ["None", "Use only flashcards", "Reduce screen time, limit daytime dummy use, and talk, read and play together, commenting on what he's doing", "Ignore him until he asks", "Speak only in full adult sentences"], 2, "Reduce screen time, limit daytime dummy use, and talk, read and play together, commenting on what he's doing. Interaction-rich environments support language development."], ["A 7-year-old boy has persistent difficulty understanding instructions and expressing himself despite normal hearing, good social skills, normal non-verbal ability and good home stimulation. What is the most likely diagnosis?", ["Developmental language disorder", "Autism", "Learning disability", "Selective mutism", "ADHD"], 0, "Developmental language disorder. Persistent language difficulties without another cause suggest DLD."], ["A health visitor at the 2-year review finds a child with only a few words and concerns about neglect: little interaction at home and missed appointments. What is the most appropriate action?", ["Ignore the neglect concerns", "Refer for hearing and SLT, and follow safeguarding procedures regarding possible neglect", "Only SLT", "Wait for nursery", "Discharge"], 1, "Refer for hearing and SLT, and follow safeguarding procedures regarding possible neglect. Language delay can be a sign of neglect."]];
+const SRT17=[["Not checking hearing", "Trap", "An exam trap"], ["Arrange a hearing assessment (audiology) and refer to speech and language therapy: Hearing loss must be excluded in…", "Correct", ""], ["Telling bilingual families to stop the home language", "Trap", "An exam trap"], ["Continue using the home language: bilingualism doesn't cause language delay; her language should be assessed across…", "Correct", ""], ["Blaming bilingualism for delay", "Trap", "An exam trap"], ["Urgent paediatric referral for regression of language and social skills: Loss of language and social skills needs…", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 11",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">11<\/div><div><b style=\"font-size:20px\">Speech and language delay<\/b><p>Normal speech milestones, red flags at each age, hearing as the first check, the difference between language delay, speech sound disorders and stammering, causes (hearing loss, autism, learning disability, developmental language disorder, neglect), bilingual children, tongue tie myths, and referral to speech and language therapy<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>milestones and red flags<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>hearing first<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>causes<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>the types<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>bilingual children<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 11: Speech and language delay."], [1, "milestones and red flags."], [2, "hearing first."], [3, "causes."], [4, "the types."], [5, "bilingual children."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What speech and language delay is<\/h3><ul class=\"b\"><li>Language is understanding (receptive) and using (expressive) words and sentences; speech is the physical production of sounds. Children develop at different rates, and late talkers often catch up, but about 1 in 10 children have long-term speech, language and…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What speech and language delay is<\/h3><ul class=\"b\"><li>The first step for any child with delayed speech or language is a hearing test. Then the question is: is it language alone (a developmental language disorder), part of autism (with social communication differences), part of global developmental delay /…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>12 months<\/h3><ul class=\"b\"><li><b>Babbles<\/b> with varied sounds, <b>points<\/b>, waves, responds to name, first word around now<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>18 months<\/h3><ul class=\"b\"><li><b>10–20 words<\/b> (or more), understands simple instructions, points to body parts<\/li><\/ul><\/div><\/div>",b:[[1, "What speech and language delay is. Language is understanding (receptive) and using (expressive) words and sentences; speech is the physical production of sounds. Children develop at different rates, and late talkers often catch up, but about 1 in 10 children have long-term speech, language and…."], [2, "What speech and language delay is. The first step for any child with delayed speech or language is a hearing test. Then the question is: is it language alone (a developmental language disorder), part of autism (with social communication differences), part of global developmental delay /…."], [3, "12 months. &lt;b&gt;Babbles&lt;/b&gt; with varied sounds, &lt;b&gt;points&lt;/b&gt;, waves, responds to name, first word around now."], [4, "18 months. &lt;b&gt;10–20 words&lt;/b&gt; (or more), understands simple instructions, points to body parts."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>2 years<\/h3><ul class=\"b\"><li><b>50+ words<\/b>, <b>two-word phrases<\/b> ('more juice'), understood about <b>half<\/b> the time by strangers<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>3 years<\/h3><ul class=\"b\"><li>Short sentences, asks questions, understood by strangers <b>most<\/b> of the time<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>4–5 years<\/h3><ul class=\"b\"><li>Tells simple stories, uses longer sentences, mostly clear speech<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>Parents, health visitors (at the <b>2–2½ year review<\/b>) and nurseries raise concerns. GPs check <b>hearing<\/b>, look for <b>autism<\/b>, <b>global delay<\/b>, <b>neglect<\/b> and <b>red flags<\/b>, and refer to SLT and other services.<\/li><\/ul><\/div><\/div>",b:[[1, "2 years. &lt;b&gt;50+ words&lt;/b&gt;, &lt;b&gt;two-word phrases&lt;/b&gt; ('more juice'), understood about &lt;b&gt;half&lt;/b&gt; the time by strangers."], [2, "3 years. Short sentences, asks questions, understood by strangers &lt;b&gt;most&lt;/b&gt; of the time."], [3, "4–5 years. Tells simple stories, uses longer sentences, mostly clear speech."], [4, "Why it matters in UK general practice. Parents, health visitors (at the &lt;b&gt;2–2½ year review&lt;/b&gt;) and nurseries raise concerns. GPs check &lt;b&gt;hearing&lt;/b&gt;, look for &lt;b&gt;autism&lt;/b&gt;, &lt;b&gt;global delay&lt;/b&gt;, &lt;b&gt;neglect&lt;/b&gt; and &lt;b&gt;red flags&lt;/b&gt;, and refer to SLT and other services."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Receptive language<\/h3><ul class=\"b\"><li>Understanding<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Expressive language<\/h3><ul class=\"b\"><li>Using words and sentences<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Developmental language disorder (DLD)<\/h3><ul class=\"b\"><li>Persistent language difficulty without another explanation<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Speech sound disorder<\/h3><ul class=\"b\"><li>Difficulty producing sounds (beyond expected for age)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Every child with speech or language delay needs a hearing test.<\/b><\/div>",b:[[1, "Receptive language. Understanding."], [2, "Expressive language. Using words and sentences."], [3, "Developmental language disorder (DLD). Persistent language difficulty without another explanation."], [4, "Speech sound disorder. Difficulty producing sounds (beyond expected for age)."], [5, "Every child with speech or language delay needs a hearing test."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>No babble or pointing by 12 months<\/h3><ul class=\"b\"><li>Hearing test; refer<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>No words by 16–18 months<\/h3><ul class=\"b\"><li>Hearing test; refer SLT<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>No two-word phrases by 2 years<\/h3><ul class=\"b\"><li>Hearing test; refer SLT<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Loss of words or skills at any age<\/h3><ul class=\"b\"><li><b>Urgent<\/b> paediatric referral<\/li><\/ul><\/div><\/div>",b:[[1, "No babble or pointing by 12 months. Hearing test; refer."], [2, "No words by 16–18 months. Hearing test; refer SLT."], [3, "No two-word phrases by 2 years. Hearing test; refer SLT."], [4, "Loss of words or skills at any age. &lt;b&gt;Urgent&lt;/b&gt; paediatric referral."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Not understanding simple instructions<\/h3><ul class=\"b\"><li>Receptive delay: more concern<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Unintelligible to family at 3<\/h3><ul class=\"b\"><li>SLT<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Stammering with distress, family history, over 6 months, or after age…<\/h3><ul class=\"b\"><li>SLT<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Recurrent ear infections, not responding to quiet sounds, TV loud<\/h3><ul class=\"b\"><li><b>Glue ear<\/b>, hearing loss<\/li><\/ul><\/div><\/div>",b:[[1, "Not understanding simple instructions. Receptive delay: more concern."], [2, "Unintelligible to family at 3. SLT."], [3, "Stammering with distress, family history, over 6 months, or after age…. SLT."], [4, "Recurrent ear infections, not responding to quiet sounds, TV loud. &lt;b&gt;Glue ear&lt;/b&gt;, hearing loss."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Limited eye contact, pointing, social interest, repetitive play<\/h3><ul class=\"b\"><li><b>Autism<\/b> (topic 66)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Delay in motor, play and other areas too<\/h3><ul class=\"b\"><li><b>Global developmental delay<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Language alone delayed, good social skills and play<\/h3><ul class=\"b\"><li><b>Developmental language disorder<\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Nasal speech, feeding problems, cleft<\/h3><ul class=\"b\"><li><b>Cleft palate<\/b> / velopharyngeal insufficiency<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Good social communication<\/b> with delayed words suggests <b>hearing loss<\/b> or <b>language disorder<\/b>, not autism.<\/div>",b:[[1, "Limited eye contact, pointing, social interest, repetitive play. &lt;b&gt;Autism&lt;/b&gt; (topic 66)."], [2, "Delay in motor, play and other areas too. &lt;b&gt;Global developmental delay&lt;/b&gt;."], [3, "Language alone delayed, good social skills and play. &lt;b&gt;Developmental language disorder&lt;/b&gt;."], [4, "Nasal speech, feeding problems, cleft. &lt;b&gt;Cleft palate&lt;/b&gt; / velopharyngeal insufficiency."], [5, "Good social communication with delayed words suggests hearing loss or language disorder, not autism."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Audiology referral<\/h3><ul class=\"b\"><li>Hearing loss (glue ear, sensorineural)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Developmental history across domains<\/h3><ul class=\"b\"><li>Global delay<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Social communication: eye contact, pointing, play<\/h3><ul class=\"b\"><li>Autism<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Ears: otoscopy<\/h3><ul class=\"b\"><li>Glue ear<\/li><\/ul><\/div><\/div>",b:[[1, "Audiology referral. Hearing loss (glue ear, sensorineural)."], [2, "Developmental history across domains. Global delay."], [3, "Social communication: eye contact, pointing, play. Autism."], [4, "Ears: otoscopy. Glue ear."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Mouth: palate, tongue movement<\/h3><ul class=\"b\"><li>Cleft, tongue tie (rarely relevant)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Home environment, language exposure, screen time, dummy use<\/h3><ul class=\"b\"><li>Stimulation<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Languages spoken at home<\/h3><ul class=\"b\"><li>Bilingual: assess both<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">A <b>bilingual<\/b> child should be assessed for delay in <b>both<\/b> languages together.<\/div>",b:[[1, "Mouth: palate, tongue movement. Cleft, tongue tie (rarely relevant)."], [2, "Home environment, language exposure, screen time, dummy use. Stimulation."], [3, "Languages spoken at home. Bilingual: assess both."], [4, "A bilingual child should be assessed for delay in both languages together."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Speech or language delay<\/h3><ul class=\"b\"><li><b>Hearing test<\/b>; <b>SLT referral<\/b> (often parents can <b>self-refer<\/b>); involve <b>health visitor<\/b> / nursery<\/li><li>Early intervention<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Glue ear with hearing loss<\/h3><ul class=\"b\"><li>Active monitoring 3 months; <b>hearing aids<\/b> or <b>grommets<\/b> if persistent with impact (ENT)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Possible autism<\/h3><ul class=\"b\"><li>Autism pathway (topic 66)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Global delay<\/h3><ul class=\"b\"><li>Child development services<\/li><\/ul><\/div><\/div>",b:[[1, "Speech or language delay. &lt;b&gt;Hearing test&lt;/b&gt;; &lt;b&gt;SLT referral&lt;/b&gt; (often parents can &lt;b&gt;self-refer&lt;/b&gt;); involve &lt;b&gt;health visitor&lt;/b&gt; / nursery. Early intervention."], [2, "Glue ear with hearing loss. Active monitoring 3 months; &lt;b&gt;hearing aids&lt;/b&gt; or &lt;b&gt;grommets&lt;/b&gt; if persistent with impact (ENT)."], [3, "Possible autism. Autism pathway (topic 66)."], [4, "Global delay. Child development services."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Regression<\/h3><ul class=\"b\"><li><b>Urgent<\/b> paediatric referral<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Stammering<\/h3><ul class=\"b\"><li><b>Reassure<\/b> for brief, mild stammering at 2–5; <b>refer to SLT<\/b> if persisting <b>over 6 months<\/b>, <b>family history<\/b>, <b>distress<\/b>, or starting after 5<\/li><li>Early therapy (Lidcombe)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Bilingual family<\/h3><ul class=\"b\"><li><b>Continue the home language<\/b>; don't switch to English only<\/li><li>Bilingualism doesn't cause delay<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Advice for parents<\/h3><ul class=\"b\"><li>Talk and <b>read<\/b> together, <b>comment<\/b> on play, <b>limit screens<\/b>, <b>reduce dummy<\/b> use during the day, give time to respond<\/li><\/ul><\/div><\/div>",b:[[1, "Regression. &lt;b&gt;Urgent&lt;/b&gt; paediatric referral."], [2, "Stammering. &lt;b&gt;Reassure&lt;/b&gt; for brief, mild stammering at 2–5; &lt;b&gt;refer to SLT&lt;/b&gt; if persisting &lt;b&gt;over 6 months&lt;/b&gt;, &lt;b&gt;family history&lt;/b&gt;, &lt;b&gt;distress&lt;/b&gt;, or starting after 5. Early therapy (Lidcombe)."], [3, "Bilingual family. &lt;b&gt;Continue the home language&lt;/b&gt;; don't switch to English only. Bilingualism doesn't cause delay."], [4, "Advice for parents. Talk and &lt;b&gt;read&lt;/b&gt; together, &lt;b&gt;comment&lt;/b&gt; on play, &lt;b&gt;limit screens&lt;/b&gt;, &lt;b&gt;reduce dummy&lt;/b&gt; use during the day, give time to respond."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Tongue tie<\/h3><ul class=\"b\"><li>Rarely affects speech; refer only if tongue movement clearly restricted and SLT advises<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>School<\/h3><ul class=\"b\"><li>SENCo, EHCP if needed<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">Encourage families to keep using their <b>home language<\/b>: bilingualism is an <b>asset<\/b>, not a cause of delay.<\/div>",b:[[1, "Tongue tie. Rarely affects speech; refer only if tongue movement clearly restricted and SLT advises."], [2, "School. SENCo, EHCP if needed."], [3, "Encourage families to keep using their home language: bilingualism is an asset, not a cause of delay."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Regression<\/h3><ul class=\"b\"><li>Paediatrics<\/li><li><b style=\"color:var(--red)\"><b>Urgent<\/b><\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Any speech/language delay<\/h3><ul class=\"b\"><li><b>Audiology<\/b> and <b>SLT<\/b><\/li><li>Soon<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Social communication concerns<\/h3><ul class=\"b\"><li>Autism pathway<\/li><li>Routine<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Delay in multiple domains<\/h3><ul class=\"b\"><li>Child development<\/li><li>Routine<\/li><\/ul><\/div><\/div>",b:[[1, "Regression. Paediatrics. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Urgent&lt;/b&gt;&lt;/b&gt;."], [2, "Any speech/language delay. &lt;b&gt;Audiology&lt;/b&gt; and &lt;b&gt;SLT&lt;/b&gt;. Soon."], [3, "Social communication concerns. Autism pathway. Routine."], [4, "Delay in multiple domains. Child development. Routine."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Nasal speech, cleft signs<\/h3><ul class=\"b\"><li>Cleft team / SLT<\/li><li>Soon<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Neglect concerns<\/h3><ul class=\"b\"><li>Safeguarding<\/li><li>Per policy<\/li><\/ul><\/div><\/div>",b:[[1, "Nasal speech, cleft signs. Cleft team / SLT. Soon."], [2, "Neglect concerns. Safeguarding. Per policy."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li>Arjun, 2 years 4 months, says about 10 words and no phrases. He understands simple instructions, points to show his parents things, plays pretend with his sister and is very sociable. He's had several ear infections; his parents say he has the TV loud. The…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Expressive language delay with good social communication; recurrent ear infections<\/li><li><b>Diagnose<\/b>: Audiology: bilateral glue ear with mild hearing loss<\/li><li><b>Manage<\/b>: SLT referral; ENT/audiology plan; continue both languages; talking and reading advice<\/li><li><b>Prescribe<\/b>: No medicines; hearing aids or grommets if persistent<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Should the family stop Punjabi?<\/h3><ul class=\"b\"><li><b>No<\/b>: bilingualism doesn't cause delay<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Is autism likely?<\/h3><ul class=\"b\"><li><b>Less likely<\/b>: good pointing, pretend play, sociable<\/li><\/ul><\/div><\/div>",b:[[1, "The case. Arjun, 2 years 4 months, says about 10 words and no phrases. He understands simple instructions, points to show his parents things, plays pretend with his sister and is very sociable. He's had several ear infections; his parents say he has the TV loud. The…."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Expressive language delay with good social communication; recurrent ear infections. &lt;b&gt;Diagnose&lt;/b&gt;: Audiology: bilateral glue ear with mild hearing loss. &lt;b&gt;Manage&lt;/b&gt;: SLT referral; ENT/audiology plan; continue both languages; talking and reading advice. &lt;b&gt;Prescribe&lt;/b&gt;: No medicines; hearing aids or grommets if persistent."], [3, "Should the family stop Punjabi?. &lt;b&gt;No&lt;/b&gt;: bilingualism doesn't cause delay."], [4, "Is autism likely?. &lt;b&gt;Less likely&lt;/b&gt;: good pointing, pretend play, sociable."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>If he had lost words?<\/h3><ul class=\"b\"><li><b>Regression<\/b>: urgent referral<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Should he have his tongue tie cut?<\/h3><ul class=\"b\"><li>Rarely relevant to speech<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>How many words at 2?<\/h3><ul class=\"b\"><li>About <b>50<\/b>, with <b>two-word phrases<\/b><\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Speech questions test <b>milestones<\/b>, <b>hearing first<\/b>, <b>autism vs language disorder<\/b>, <b>bilingualism<\/b> and <b>when to refer<\/b>.<\/div>",b:[[1, "If he had lost words?. &lt;b&gt;Regression&lt;/b&gt;: urgent referral."], [2, "Should he have his tongue tie cut?. Rarely relevant to speech."], [3, "How many words at 2?. About &lt;b&gt;50&lt;/b&gt;, with &lt;b&gt;two-word phrases&lt;/b&gt;."], [4, "Speech questions test milestones, hearing first, autism vs language disorder, bilingualism and when to refer."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Not checking hearing<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Arrange a hearing assessment (audiology) and refer to speech and language therapy: Hearing loss must be excluded in…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Telling bilingual families to stop the home language<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Continue using the home language: bilingualism doesn&#x27;t cause language delay; her language should be assessed across…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Blaming bilingualism for delay<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Urgent paediatric referral for regression of language and social skills: Loss of language and social skills needs…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT17)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Regression, mutism, cleft, DLD<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>Hearing<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Bilingual, stammer, tongue tie, environment, neglect<\/div><div class=\"num r\" data-i=\"4\"><b>Pearl<\/b>Speech questions test milestones, hearing first, autism vs language disorder, bilingualism and when to refer.<\/div><\/div>",b:[[1, "Recognise: Regression, mutism, cleft, DLD."], [2, "Diagnose: Hearing."], [3, "Decisions: Bilingual, stammer, tongue tie, environment, neglect."], [4, "Speech questions test milestones, hearing first, autism vs language disorder, bilingualism and when to refer."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

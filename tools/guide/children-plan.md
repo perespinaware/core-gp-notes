@@ -69,23 +69,23 @@ Volumes: 1 Normal child, screening, acutely unwell, newborn · 2 Infections and 
 | 56 | Neonatal sepsis and neonatal herpes | ★★★ | 1 | C | published 10 Dec 2026 |
 | 57 | Birthmarks (including haemangiomas needing referral) | ★★★ | 1 | C | published 10 Dec 2026 |
 | 58 | Common newborn problems (including low blood sugar) | ★★ | 1 | C | published 10 Dec 2026 |
-| 59 | Febrile seizures | ★★★★ | 4 | C | to do |
-| 60 | Epilepsy | ★★★ | 4 | C | to do |
-| 61 | Headache and migraine | ★★★ | 4 | C | to do |
-| 62 | Breath-holding spells and reflex anoxic seizures | ★★ | 4 | C | to do |
-| 63 | Tics and Tourette syndrome | ★★ | 4 | C | to do |
-| 64 | Cerebral palsy | ★★ | 4 | C | to do |
-| 65 | Duchenne muscular dystrophy | ★★ | 4 | C | to do |
-| 66 | Autism | ★★★★ | 4 | C | to do |
-| 67 | ADHD | ★★★★ | 4 | C | to do |
-| 68 | Learning disability | ★★ | 4 | C | to do |
-| 69 | Speech and language delay | ★★ | 4 | C | to do |
-| 70 | Sleep and behaviour problems | ★★ | 4 | C | to do |
-| 71 | Depression and anxiety | ★★★★ | 4 | C | to do |
-| 72 | Self-harm and suicide risk | ★★★★ | 4 | C | to do |
-| 73 | Eating disorders | ★★★ | 4 | C | to do |
-| 74 | Bullying and cyberbullying | ★ | 4 | C | to do |
-| 75 | Substance misuse and vaping | ★★ | 4 | C | to do |
+| 59 | Febrile seizures | ★★★★ | 4 | C | published 11 Dec 2026 |
+| 60 | Epilepsy | ★★★ | 4 | C | published 11 Dec 2026 |
+| 61 | Headache and migraine | ★★★ | 4 | C | published 11 Dec 2026 |
+| 62 | Breath-holding spells and reflex anoxic seizures | ★★ | 4 | C | published 11 Dec 2026 |
+| 63 | Tics and Tourette syndrome | ★★ | 4 | C | published 11 Dec 2026 |
+| 64 | Cerebral palsy | ★★ | 4 | C | published 11 Dec 2026 |
+| 65 | Duchenne muscular dystrophy | ★★ | 4 | C | published 11 Dec 2026 |
+| 66 | Autism | ★★★★ | 4 | C | published 11 Dec 2026 |
+| 67 | ADHD | ★★★★ | 4 | C | published 11 Dec 2026 |
+| 68 | Learning disability | ★★ | 4 | C | published 11 Dec 2026 |
+| 69 | Speech and language delay | ★★ | 4 | C | published 11 Dec 2026 |
+| 70 | Sleep and behaviour problems | ★★ | 4 | C | published 11 Dec 2026 |
+| 71 | Depression and anxiety | ★★★★ | 4 | C | published 11 Dec 2026 |
+| 72 | Self-harm and suicide risk | ★★★★ | 4 | C | published 11 Dec 2026 |
+| 73 | Eating disorders | ★★★ | 4 | C | published 11 Dec 2026 |
+| 74 | Bullying and cyberbullying | ★ | 4 | C | published 11 Dec 2026 |
+| 75 | Substance misuse and vaping | ★★ | 4 | C | published 11 Dec 2026 |
 | 76 | Bedwetting | ★★★★ | 3 | C | published 11 Dec 2026 |
 | 77 | Daytime wetting | ★★ | 3 | C | published 11 Dec 2026 |
 | 78 | Undescended testis | ★★★★ | 3 | C | published 11 Dec 2026 |

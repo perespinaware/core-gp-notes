@@ -574,6 +574,142 @@
    "Shiga toxin-producing E. coli (STEC, including O157), bloody diarrhoea in young children, the triad of haemolytic anaemia, low platelets and acute kidney injury, avoiding antibiotics and antimotility drugs, urgent bloods and stool tests, notification, and exclusion rules",
    "haemolytic-uraemic-syndrome.html",
    3
+  ],
+  "febrile-seizures.html": [
+   59,
+   4,
+   "Febrile seizures",
+   "Simple vs complex febrile seizures, what to do during and after a seizure, when to admit, finding the source of fever, why antipyretics don't prevent recurrence, recurrence and epilepsy risk, and buccal midazolam for prolonged seizures",
+   "febrile-seizures.html",
+   4
+  ],
+  "epilepsy-children.html": [
+   60,
+   4,
+   "Epilepsy in children",
+   "Recognising seizures and their mimics, referral within 2 weeks after a first afebrile seizure, common childhood epilepsy syndromes (absence, infantile spasms, self-limited epilepsy with centrotemporal spikes, juvenile myoclonic), first-line drugs, valproate restrictions, rescue medication, safety advice and SUDEP",
+   "epilepsy-children.html",
+   3
+  ],
+  "headache-children.html": [
+   61,
+   4,
+   "Headache and migraine in children",
+   "Telling primary headaches (migraine, tension-type) from red flags for a brain tumour or raised intracranial pressure, HeadSmart, migraine features in children, acute treatment (ibuprofen, paracetamol, nasal triptans for 12–17), prophylaxis, medication overuse, and when to refer",
+   "headache-children.html",
+   3
+  ],
+  "breath-holding-reflex-anoxic.html": [
+   62,
+   4,
+   "Breath-holding spells and reflex anoxic seizures",
+   "Cyanotic breath-holding (triggered by anger or frustration) and pallid spells / reflex anoxic seizures (triggered by pain or fright), how they differ from epilepsy, the link with iron deficiency, when to do an ECG, and how to reassure parents",
+   "breath-holding-reflex-anoxic.html",
+   2
+  ],
+  "tics-tourette.html": [
+   63,
+   4,
+   "Tics and Tourette syndrome",
+   "Simple and complex motor and vocal tics, the premonitory urge and suppressibility, transient tics vs Tourette syndrome, associations with ADHD and OCD, what makes tics worse, reassurance and school support, behavioural therapy (CBIT, ERP), and when medication is considered",
+   "tics-tourette.html",
+   2
+  ],
+  "cerebral-palsy.html": [
+   64,
+   4,
+   "Cerebral palsy",
+   "Risk factors, early signs (abnormal tone, delayed motor milestones, early hand preference), types (spastic, dyskinetic, ataxic), referral, the multidisciplinary team, associated problems (epilepsy, feeding, drooling, hips, constipation, pain, sleep, communication), and spasticity treatments",
+   "cerebral-palsy.html",
+   2
+  ],
+  "duchenne-muscular-dystrophy.html": [
+   65,
+   4,
+   "Duchenne muscular dystrophy",
+   "X-linked inheritance, early signs (late walking, frequent falls, difficulty climbing stairs, calf pseudohypertrophy, Gowers' sign), creatine kinase as the first test, why boys not walking by 18 months need CK, corticosteroids and new treatments, cardiac and respiratory care, anaesthetic risks, and carrier testing",
+   "duchenne-muscular-dystrophy.html",
+   2
+  ],
+  "autism-children.html": [
+   66,
+   4,
+   "Autism in children and young people",
+   "Recognising social communication differences and restricted, repetitive behaviours at different ages, red flags (regression in language or social skills at any age), referral to the autism assessment team without waiting for a diagnosis to give support, co-occurring conditions, and what not to use",
+   "autism-children.html",
+   4
+  ],
+  "adhd-children.html": [
+   67,
+   4,
+   "ADHD in children and young people",
+   "Recognising inattention, hyperactivity and impulsivity across settings, referral (not diagnosis or initiating medication in primary care), environmental modifications and parent training, methylphenidate first line from 5, monitoring (height, weight, pulse, BP), cardiac screening, shared care, and stimulant side effects",
+   "adhd-children.html",
+   4
+  ],
+  "learning-disability-children.html": [
+   68,
+   4,
+   "Learning disability in children",
+   "The difference between learning disability and specific learning difficulties, global developmental delay, causes and investigations, the learning disability register and annual health checks from 14, reasonable adjustments, health problems that are often missed, STOMP, capacity and consent at 16, and LeDeR",
+   "learning-disability-children.html",
+   2
+  ],
+  "speech-language-delay.html": [
+   69,
+   4,
+   "Speech and language delay",
+   "Normal speech milestones, red flags at each age, hearing as the first check, the difference between language delay, speech sound disorders and stammering, causes (hearing loss, autism, learning disability, developmental language disorder, neglect), bilingual children, tongue tie myths, and referral to speech and language therapy",
+   "speech-language-delay.html",
+   2
+  ],
+  "sleep-behaviour-problems.html": [
+   70,
+   4,
+   "Sleep and behaviour problems",
+   "Normal sleep needs, settling and night-waking problems, night terrors vs nightmares, sleep hygiene, obstructive sleep apnoea, when melatonin is (and isn't) appropriate, toddler tantrums, oppositional and conduct problems, parenting programmes, and looking for underlying causes including safeguarding",
+   "sleep-behaviour-problems.html",
+   2
+  ],
+  "depression-anxiety-young-people.html": [
+   71,
+   4,
+   "Depression and anxiety in children and young people",
+   "Recognising depression and anxiety disorders, asking about self-harm and suicidal thoughts, mild vs moderate-severe depression, watchful waiting, digital CBT and group therapy, CAMHS referral, fluoxetine only with psychological therapy and specialist initiation, monitoring for suicidal thoughts, and confidentiality",
+   "depression-anxiety-young-people.html",
+   4
+  ],
+  "self-harm-young-people.html": [
+   72,
+   4,
+   "Self-harm and suicide risk in young people",
+   "Responding to self-harm with compassion, why risk tools and scores shouldn't be used to predict suicide, assessing needs and safety, when to send to the emergency department (all overdoses), urgent CAMHS referral, safety planning, involving parents and confidentiality, safe prescribing, and supporting families after a suicide",
+   "self-harm-young-people.html",
+   4
+  ],
+  "eating-disorders-young-people.html": [
+   73,
+   4,
+   "Eating disorders in children and young people",
+   "Recognising anorexia, bulimia, binge eating disorder and ARFID, why BMI alone is misleading, physical risk assessment (heart rate, blood pressure, temperature, ECG, electrolytes, sit-up-squat-stand test), refeeding risk, urgent referral to community eating disorder services, family therapy first line, and what to monitor in primary care",
+   "eating-disorders-young-people.html",
+   3
+  ],
+  "bullying-cyberbullying.html": [
+   74,
+   4,
+   "Bullying and cyberbullying",
+   "Recognising bullying (including online), its effects on physical and mental health, who is at risk, what to ask, working with parents and schools, when bullying becomes a safeguarding or police matter (image sharing, threats, hate crime), and resources",
+   "bullying-cyberbullying.html",
+   1
+  ],
+  "substance-misuse-vaping.html": [
+   75,
+   4,
+   "Substance misuse and vaping in young people",
+   "Alcohol, cannabis, nitrous oxide, ketamine and other drugs, vaping and smoking (including the 2025 disposable vape ban and the Tobacco and Vapes Act 2026), how to ask, confidentiality and Gillick competence, harm reduction, young people's substance misuse services, and links with mental health, exploitation and county lines",
+   "substance-misuse-vaping.html",
+   2
   ]
  }
 }
