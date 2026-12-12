@@ -109,7 +109,7 @@ T = topic("tia", "TIA", "What a transient ischaemic attack is, recognising it an
         ["**Suspected TIA more than 7 days ago**", "TIA clinic", "**Within 7 days**"],
         ["**On anticoagulant**", "Urgent specialist assessment with imaging", "==**Same day**=="]], w=[36, 40, 24]),
    table(["Driver", "TIA rule (DVLA)"], [
-        ["==**Group 1** (car, motorcycle)==", "**Don't drive for 1 month**; no need to tell DVLA if fully recovered; **multiple TIAs** over a short period: **3 months** free of attacks"],
+        ["==**Group 1** (car, motorcycle)==", "**Don't drive for 1 month**; no need to tell DVLA if fully recovered; **multiple TIAs**: **1 month** off after **each** one (DVLA, November 2025)"],
         ["**Group 2** (bus, lorry)", "**Don't drive for 1 year**; **must tell DVLA**; return depends on assessment"]], w=[30, 70]),
    trap("Traps the AKT sets", [
         "Using **ABCD2** to decide urgency or delay referral",
@@ -214,10 +214,10 @@ T = topic("tia", "TIA", "What a transient ischaemic attack is, recognising it an
   Q("A 66-year-old woman with a car licence had a single TIA 1 week ago, fully recovered. She asks when she can drive. What is the correct advice?",
     ["She can drive immediately", "She mustn't drive for 1 month; she doesn't need to inform the DVLA if fully recovered", "She mustn't drive for 1 year and must inform the DVLA", "She mustn't drive for 3 months", "She must surrender her licence"], "B",
     "Group 1 drivers must stop driving for 1 month after a single TIA.",
-    lp="DVLA: after a single TIA, Group 1 (car) drivers mustn't drive for 1 month and needn't notify the DVLA if there's no residual deficit; multiple TIAs need 3 months free of attacks. Group 2 drivers stop for 1 year and must notify the DVLA.",
+    lp="DVLA: after a single TIA, Group 1 (car) drivers mustn't drive for 1 month and needn't notify the DVLA if there's no residual deficit; after multiple TIAs, the same 1 month applies after each one. Group 2 drivers stop for 1 year and must notify the DVLA.",
     wrong={"A": "Unsafe and against DVLA rules.",
            "C": "This is the Group 2 (bus and lorry) rule.",
-           "D": "Three months applies to multiple TIAs over a short period.",
+           "D": "Not the current rule: even after multiple TIAs it is 1 month off after each (Group 1).",
            "E": "Not required for a single TIA with full recovery."},
     trap="Mixing up Group 1 and Group 2 rules.", go=4),
   Q("A 73-year-old man is seen in the TIA clinic. ECG confirms new atrial fibrillation and MRI shows no haemorrhage. What is the most appropriate long-term antithrombotic treatment?",

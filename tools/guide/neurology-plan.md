@@ -45,19 +45,19 @@ Volumes: 1 Assessment, headache and emergencies · 2 Seizures, movement, multipl
 | 31 | Motor neurone disease | ★★★ | 2 | C | published 12 Dec 2026 |
 | 32 | Myasthenia gravis | ★★★ | 2 | C | published 12 Dec 2026 |
 | 33 | Muscle problems: myopathy, raised CK and statin myopathy | ★★★ | 2 | C | published 12 Dec 2026 |
-| 34 | Bell's palsy and facial weakness (including Ramsay Hunt syndrome) | ★★★★★ | 3 | C | planned |
-| 35 | Cranial nerves: palsies, double vision, pupils, Horner's syndrome, visual fields, smell and taste | ★★★★★ | 3 | C | planned |
-| 36 | Peripheral neuropathy (diabetes, B12, alcohol, drugs, autonomic) | ★★★★ | 3 | C | planned |
-| 37 | Carpal tunnel syndrome and other nerve entrapments | ★★★★ | 3 | C | planned |
-| 38 | Neuropathic pain, postherpetic neuralgia and complex regional pain syndrome | ★★★★ | 3 | C | planned |
-| 39 | Vertigo and dizziness (BPPV, vestibular neuritis, central red flags) | ★★★★ | 3 | C | planned |
-| 40 | Memory problems and diagnosing dementia | ★★★★★ | 3 | C | planned |
-| 41 | Dementia: management, antipsychotics and changed behaviour | ★★★★ | 3 | C | planned |
-| 42 | Wernicke's encephalopathy and alcohol-related brain damage | ★★★ | 3 | C | planned |
-| 43 | Functional neurological disorder | ★★★ | 3 | C | planned |
-| 44 | ME/chronic fatigue syndrome | ★★★ | 3 | C | planned |
-| 45 | Narcolepsy and excessive daytime sleepiness | ★★ | 3 | C | planned |
-| 46 | Neurology and driving (DVLA) | ★★★★★ | 3 | N | planned |
-| 47 | Living with a long-term neurological condition: spasticity, rehabilitation and palliative care | ★★ | 3 | C | planned |
-| 48 | Adults with cerebral palsy | ★ | 3 | C | planned |
-| 49 | Neurology referrals and investigations (urgent cancer referral, MRI, EEG) | ★★ | 3 | N | planned |
+| 34 | Bell's palsy and facial weakness (including Ramsay Hunt syndrome) | ★★★★★ | 3 | C | published 12 Dec 2026 |
+| 35 | Cranial nerves: palsies, double vision, pupils, Horner's syndrome, visual fields, smell and taste | ★★★★★ | 3 | C | published 12 Dec 2026 |
+| 36 | Peripheral neuropathy (diabetes, B12, alcohol, drugs, autonomic) | ★★★★ | 3 | C | published 12 Dec 2026 |
+| 37 | Carpal tunnel syndrome and other nerve entrapments | ★★★★ | 3 | C | published 12 Dec 2026 |
+| 38 | Neuropathic pain, postherpetic neuralgia and complex regional pain syndrome | ★★★★ | 3 | C | published 12 Dec 2026 |
+| 39 | Vertigo and dizziness (BPPV, vestibular neuritis, central red flags) | ★★★★ | 3 | C | published 12 Dec 2026 |
+| 40 | Memory problems and diagnosing dementia | ★★★★★ | 3 | C | published 12 Dec 2026 |
+| 41 | Dementia: management, antipsychotics and changed behaviour | ★★★★ | 3 | C | published 12 Dec 2026 |
+| 42 | Wernicke's encephalopathy and alcohol-related brain damage | ★★★ | 3 | C | published 12 Dec 2026 |
+| 43 | Functional neurological disorder | ★★★ | 3 | C | published 12 Dec 2026 |
+| 44 | ME/chronic fatigue syndrome | ★★★ | 3 | C | published 12 Dec 2026 |
+| 45 | Narcolepsy and excessive daytime sleepiness | ★★ | 3 | C | published 12 Dec 2026 |
+| 46 | Neurology and driving (DVLA) | ★★★★★ | 3 | N | published 12 Dec 2026 |
+| 47 | Living with a long-term neurological condition: spasticity, rehabilitation and palliative care | ★★ | 3 | C | published 12 Dec 2026 |
+| 48 | Adults with cerebral palsy | ★ | 3 | C | published 12 Dec 2026 |
+| 49 | Neurology referrals and investigations (urgent cancer referral, MRI, EEG) | ★★ | 3 | N | published 12 Dec 2026 |

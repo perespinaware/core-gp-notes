@@ -1,11 +1,15 @@
 {
  "superseded": [
+  "bells-palsy-neuropathy.html",
+  "dementia-cognitive-impairment.html",
   "epilepsy.html",
+  "functional-disorders-brain-tumours.html",
   "migraine-primary-headache.html",
   "mnd-myasthenia-gbs.html",
   "movement-spinal-cord-other-neuro.html",
   "neuro-examination-localisation.html",
-  "parkinsons-tremor.html"
+  "parkinsons-tremor.html",
+  "sleep-rls-neuro-driving.html"
  ],
  "lessons": {
   "headache-red-flags.html": [
@@ -271,6 +275,134 @@
    "Assessing muscle weakness and pain (myopathy vs neuropathy vs joint), causes of myopathy (drugs, thyroid, steroids, alcohol, inflammatory myositis, muscular dystrophy), interpreting a raised CK (exercise, ethnicity, injections, hypothyroidism), statin-associated muscle symptoms and the CK thresholds, rhabdomyolysis, inflammatory myositis and its cancer link, polymyalgia rheumatica, and when to refer",
    "myopathy-raised-ck-statins.html",
    3
+  ],
+  "bells-palsy-facial-weakness.html": [
+   34,
+   3,
+   "Bell's palsy and facial weakness (including Ramsay Hunt syndrome)",
+   "Telling a lower motor neurone facial palsy (whole side, forehead involved) from an upper motor neurone one (forehead spared: stroke), Bell's palsy, red flags for other causes, prednisolone within 72 hours, eye protection, Ramsay Hunt syndrome, pregnancy, recovery and referral",
+   "bells-palsy-facial-weakness.html",
+   5
+  ],
+  "cranial-nerves-eyes-pupils.html": [
+   35,
+   3,
+   "Cranial nerves: palsies, double vision, pupils, Horner's syndrome, visual fields, smell and taste",
+   "Applying cranial nerve anatomy to common presentations: third, fourth and sixth nerve palsies (surgical vs medical third nerve palsy), double vision, pupil abnormalities (Horner's, Holmes-Adie, relative afferent pupillary defect, Argyll Robertson), visual field defects and where the lesion is, loss of smell and taste, and the lower cranial nerves",
+   "cranial-nerves-eyes-pupils.html",
+   5
+  ],
+  "peripheral-neuropathy.html": [
+   36,
+   3,
+   "Peripheral neuropathy (diabetes, B12, alcohol, drugs, autonomic)",
+   "Recognising a length-dependent sensory neuropathy, the first-line blood tests, common causes (diabetes, alcohol, B12 deficiency, drugs, hypothyroidism, CKD, paraprotein), diabetic foot risk, B12 deficiency and nitrous oxide, drug-induced neuropathy, autonomic neuropathy (postural hypotension, gastroparesis, erectile dysfunction), and red flags for rapid or asymmetric neuropathy",
+   "peripheral-neuropathy.html",
+   4
+  ],
+  "carpal-tunnel-entrapments.html": [
+   37,
+   3,
+   "Carpal tunnel syndrome and other nerve entrapments",
+   "Recognising carpal tunnel syndrome (median nerve) and its risk factors, Phalen's and Tinel's tests, conservative treatment (splints, steroid injection), when to refer for decompression, carpal tunnel in pregnancy, and other entrapments: ulnar nerve at the elbow, radial nerve (wrist drop), common peroneal nerve (foot drop), meralgia paraesthetica and tarsal tunnel",
+   "carpal-tunnel-entrapments.html",
+   4
+  ],
+  "neuropathic-pain-phn-crps.html": [
+   38,
+   3,
+   "Neuropathic pain, postherpetic neuralgia and complex regional pain syndrome",
+   "Recognising neuropathic pain, the NICE first-line choices (amitriptyline, duloxetine, gabapentin, pregabalin) and how to switch, topical capsaicin, what not to start in primary care, gabapentinoid safety (misuse, opioids, pregnancy, renal), postherpetic neuralgia and its prevention, and complex regional pain syndrome",
+   "neuropathic-pain-phn-crps.html",
+   4
+  ],
+  "vertigo-dizziness.html": [
+   39,
+   3,
+   "Vertigo and dizziness (BPPV, vestibular neuritis, central red flags)",
+   "Sorting dizziness (vertigo, presyncope, imbalance), timing and triggers, BPPV with the Dix-Hallpike test and Epley manoeuvre, vestibular neuritis and labyrinthitis, Meniere's disease, vestibular migraine, central causes (posterior circulation stroke) and HINTS red flags, sudden hearing loss, acoustic neuroma, drugs, and driving",
+   "vertigo-dizziness.html",
+   4
+  ],
+  "memory-problems-diagnosing-dementia.html": [
+   40,
+   3,
+   "Memory problems and diagnosing dementia",
+   "Assessing someone with memory concerns: history from the person and someone who knows them, brief cognitive tests, the reversible-cause blood screen, excluding delirium, depression and drugs (anticholinergic burden), the main types of dementia (Alzheimer's, vascular, Lewy body, frontotemporal), young-onset dementia, mild cognitive impairment, referral to memory services, and early planning",
+   "memory-problems-diagnosing-dementia.html",
+   5
+  ],
+  "dementia-management-behaviour.html": [
+   41,
+   3,
+   "Dementia: management, antipsychotics and changed behaviour",
+   "Drug treatment by dementia type (acetylcholinesterase inhibitors and memantine), their side effects (bradycardia), assessing changed behaviour (pain, infection, delirium, environment), non-drug approaches, when antipsychotics are justified and how to review them, depression, sleep, capacity and best interests (including covert medication), carers, safeguarding and end-of-life care",
+   "dementia-management-behaviour.html",
+   4
+  ],
+  "wernicke-alcohol-brain-damage.html": [
+   42,
+   3,
+   "Wernicke's encephalopathy and alcohol-related brain damage",
+   "Recognising Wernicke's encephalopathy (often without the full triad), who is at risk of thiamine deficiency (alcohol, malnutrition, vomiting, bariatric surgery), emergency parenteral thiamine, oral thiamine prophylaxis in primary care, thiamine before glucose, Korsakoff syndrome, alcohol-related brain damage and its partial recovery with abstinence, and capacity and safeguarding",
+   "wernicke-alcohol-brain-damage.html",
+   3
+  ],
+  "functional-neurological-disorder.html": [
+   43,
+   3,
+   "Functional neurological disorder",
+   "Understanding FND as a common, genuine, treatable disorder of nervous system functioning, making a positive diagnosis from rule-in signs (Hoover's sign, give-way weakness, tremor entrainment, dissociative seizure features), telling it apart from feigning, explaining the diagnosis, physiotherapy and psychological treatment, dissociative seizures (no anti-seizure drugs, driving rules), coexisting conditions, and avoiding harm from repeated tests",
+   "functional-neurological-disorder.html",
+   3
+  ],
+  "me-chronic-fatigue-syndrome.html": [
+   44,
+   3,
+   "ME/chronic fatigue syndrome",
+   "Suspecting ME/CFS from the four core features (including post-exertional malaise), the tests to exclude other causes, when to diagnose and refer, energy management, what NICE says not to offer (graded exercise therapy, CBT as a cure, Lightning Process), symptom management (sleep, pain, orthostatic intolerance), severe ME/CFS, children and young people, work and school, and safeguarding",
+   "me-chronic-fatigue-syndrome.html",
+   3
+  ],
+  "narcolepsy-daytime-sleepiness.html": [
+   45,
+   3,
+   "Narcolepsy and excessive daytime sleepiness",
+   "Assessing excessive daytime sleepiness (Epworth Sleepiness Scale), common causes (insufficient sleep, obstructive sleep apnoea, drugs, depression, shift work), recognising narcolepsy (cataplexy, sleep paralysis, hypnagogic hallucinations), referral to a sleep service, specialist treatments (modafinil and contraception, sodium oxybate, pitolisant), and driving rules for sleepiness, OSA and narcolepsy",
+   "narcolepsy-daytime-sleepiness.html",
+   2
+  ],
+  "neurology-driving-dvla.html": [
+   46,
+   3,
+   "Neurology and driving (DVLA)",
+   "Who must tell DVLA, Group 1 and Group 2 licences, the key neurological standards (first seizure, epilepsy, asleep seizures, medication withdrawal, provoked seizures, TIA and stroke, blackouts and syncope, dissociative seizures, narcolepsy, Parkinson's, MS, dementia, visual fields), the GP's duty to advise, and when and how to tell DVLA without consent (GMC guidance)",
+   "neurology-driving-dvla.html",
+   5
+  ],
+  "long-term-neuro-spasticity-palliative.html": [
+   47,
+   3,
+   "Living with a long-term neurological condition: spasticity, rehabilitation and palliative care",
+   "Supporting people with long-term neurological conditions (MS, stroke, MND, Parkinson's, brain and spinal cord injury): spasticity and its triggers, oral antispasticity drugs and botulinum toxin, baclofen withdrawal, bladder and bowel care, pressure areas, swallowing, fatigue, mood and cognition, multidisciplinary rehabilitation and goal setting, carers and equipment, and advance care planning and palliative care",
+   "long-term-neuro-spasticity-palliative.html",
+   2
+  ],
+  "adults-cerebral-palsy.html": [
+   48,
+   3,
+   "Adults with cerebral palsy",
+   "Caring for adults with cerebral palsy: transition from children's services, changing mobility and pain, spasticity, bone health and fractures, eating, drinking and swallowing (aspiration, drooling, nutrition), reflux and constipation, bladder problems, epilepsy, communication, learning disability and annual health checks, mental health, reasonable adjustments and access to specialist care",
+   "adults-cerebral-palsy.html",
+   1
+  ],
+  "neurology-referrals-investigations.html": [
+   49,
+   3,
+   "Neurology referrals and investigations (urgent cancer referral, MRI, EEG)",
+   "Choosing the right referral route and urgency for neurological symptoms (999, same day, 2-week suspected cancer, urgent and routine), NICE NG12 for suspected brain tumours, NICE NG127 recognition and referral rules, when to request MRI or CT and their limits, why EEG isn't a primary care test, nerve conduction studies, incidental findings, and writing a useful referral",
+   "neurology-referrals-investigations.html",
+   2
   ]
  }
 }
