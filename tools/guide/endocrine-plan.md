@@ -12,22 +12,22 @@ Volumes: 1 Diabetes · 2 Thyroid, adrenal, pituitary and bone · 3 Results, meta
 
 | No | Topic | Stars | Vol | Format | Status |
 |---|---|---|---|---|---|
-| 1 | Diagnosing diabetes and its type (HbA1c, OGTT, when HbA1c misleads) | ★★★★★ | 1 | C | planned |
-| 2 | Non-diabetic hyperglycaemia (prediabetes) and prevention | ★★★ | 1 | C | planned |
-| 3 | Type 2 diabetes: targets, lifestyle, remission and metformin | ★★★★★ | 1 | C | planned |
-| 4 | Type 2 diabetes: choosing medicines by heart, kidney, weight and frailty | ★★★★★ | 1 | C | planned |
-| 5 | Diabetes drug safety: side effects and MHRA alerts | ★★★★ | 1 | C | planned |
-| 6 | Starting and adjusting insulin in type 2 diabetes | ★★★★ | 1 | C | planned |
-| 7 | Type 1 diabetes in adults: diagnosis, insulin regimens and technology | ★★★★ | 1 | C | planned |
-| 8 | Hypoglycaemia (including unawareness) | ★★★★★ | 1 | C | planned |
-| 9 | Sick-day rules and intercurrent illness | ★★★★★ | 1 | C | planned |
-| 10 | DKA and HHS | ★★★★ | 1 | C | planned |
-| 11 | Annual review: foot and eye screening | ★★★★ | 1 | C | planned |
-| 12 | Diabetic kidney disease and cardiovascular protection | ★★★★ | 1 | C | planned |
-| 13 | Diabetes and driving (DVLA) | ★★★★★ | 1 | N | planned |
-| 14 | Pre-existing diabetes: preconception and pregnancy | ★★★ | 1 | C | planned |
-| 15 | Diabetes in special circumstances: Ramadan, steroids, surgery, frailty and end of life | ★★★ | 1 | C | planned |
-| 16 | Other types of diabetes: MODY, LADA, pancreatic and drug-induced | ★★ | 1 | C | planned |
+| 1 | Diagnosing diabetes and its type (HbA1c, OGTT, when HbA1c misleads) | ★★★★★ | 1 | C | published 12 Dec 2026 |
+| 2 | Non-diabetic hyperglycaemia (prediabetes) and prevention | ★★★ | 1 | C | published 12 Dec 2026 |
+| 3 | Type 2 diabetes: targets, lifestyle, remission and metformin | ★★★★★ | 1 | C | published 12 Dec 2026 |
+| 4 | Type 2 diabetes: choosing medicines by heart, kidney, weight and frailty | ★★★★★ | 1 | C | published 12 Dec 2026 |
+| 5 | Diabetes drug safety: side effects and MHRA alerts | ★★★★ | 1 | C | published 12 Dec 2026 |
+| 6 | Starting and adjusting insulin in type 2 diabetes | ★★★★ | 1 | C | published 12 Dec 2026 |
+| 7 | Type 1 diabetes in adults: diagnosis, insulin regimens and technology | ★★★★ | 1 | C | published 12 Dec 2026 |
+| 8 | Hypoglycaemia (including unawareness) | ★★★★★ | 1 | C | published 12 Dec 2026 |
+| 9 | Sick-day rules and intercurrent illness | ★★★★★ | 1 | C | published 12 Dec 2026 |
+| 10 | DKA and HHS | ★★★★ | 1 | C | published 12 Dec 2026 |
+| 11 | Annual review: foot and eye screening | ★★★★ | 1 | C | published 12 Dec 2026 |
+| 12 | Diabetic kidney disease and cardiovascular protection | ★★★★ | 1 | C | published 12 Dec 2026 |
+| 13 | Diabetes and driving (DVLA) | ★★★★★ | 1 | N | published 12 Dec 2026 |
+| 14 | Pre-existing diabetes: preconception and pregnancy | ★★★ | 1 | C | published 12 Dec 2026 |
+| 15 | Diabetes in special circumstances: Ramadan, steroids, surgery, frailty and end of life | ★★★ | 1 | C | published 12 Dec 2026 |
+| 16 | Other types of diabetes: MODY, LADA, pancreatic and drug-induced | ★★ | 1 | C | published 12 Dec 2026 |
 | 17 | Interpreting thyroid function tests | ★★★★★ | 2 | C | planned |
 | 18 | Hypothyroidism (including subclinical) | ★★★★★ | 2 | C | planned |
 | 19 | Hyperthyroidism and thyroid eye disease | ★★★★★ | 2 | C | planned |

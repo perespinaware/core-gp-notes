@@ -1,0 +1,138 @@
+{
+ "superseded": [
+  "diabetes-care-complications.html",
+  "diabetes-emergencies-special-situations.html",
+  "type-1-diabetes.html",
+  "type-2-diabetes.html"
+ ],
+ "lessons": {
+  "diagnosing-diabetes.html": [
+   1,
+   1,
+   "Diagnosing diabetes and its type (HbA1c, OGTT, when HbA1c misleads)",
+   "The diagnostic thresholds (HbA1c, fasting and random glucose, OGTT), when one result is enough and when to repeat, situations where HbA1c is unreliable, telling type 1 from type 2 (and spotting LADA, MODY, pancreatic and drug-induced diabetes), same-day referral for suspected type 1, and new diabetes with weight loss over 60 (pancreatic cancer)",
+   "diagnosing-diabetes.html",
+   5
+  ],
+  "non-diabetic-hyperglycaemia.html": [
+   2,
+   1,
+   "Non-diabetic hyperglycaemia (prediabetes) and prevention",
+   "Identifying people at high risk of type 2 diabetes (risk scores, NHS Health Check, ethnicity and BMI thresholds), the blood test ranges for non-diabetic hyperglycaemia, referral to the NHS Diabetes Prevention Programme, lifestyle targets, annual monitoring, metformin for prevention, and special groups (previous gestational diabetes, antipsychotics, PCOS)",
+   "non-diabetic-hyperglycaemia.html",
+   3
+  ],
+  "t2dm-targets-lifestyle-metformin.html": [
+   3,
+   1,
+   "Type 2 diabetes: targets, lifestyle, remission and metformin",
+   "Individualised HbA1c targets (48, 53 and 58 mmol/mol) and when to relax them, structured education, diet and activity, weight-loss remission (low-calorie programmes and what counts as remission), self-monitoring, metformin modified-release (starting, titrating, renal thresholds, contrast, B12) and the review rhythm",
+   "t2dm-targets-lifestyle-metformin.html",
+   5
+  ],
+  "t2dm-choosing-medicines.html": [
+   4,
+   1,
+   "Type 2 diabetes: choosing medicines by heart, kidney, weight and frailty",
+   "The NICE NG28 February 2026 pathway: metformin modified-release plus an SGLT2 inhibitor as the usual starting pair, the seven comorbidity pathways (no relevant comorbidity, obesity, heart failure, ASCVD, CKD, early onset, frailty), what to use when metformin or an SGLT2 inhibitor can't be used, intensifying (DPP-4 inhibitors, sulfonylureas, pioglitazone, GLP-1 receptor agonists, tirzepatide, insulin), combinations to avoid, keeping cardiorenal drugs, and choosing the least expensive suitable drug",
+   "t2dm-choosing-medicines.html",
+   5
+  ],
+  "diabetes-drug-safety.html": [
+   5,
+   1,
+   "Diabetes drug safety: side effects and MHRA alerts",
+   "The important side effects and safety alerts for each class of diabetes medicine: metformin (B12, lactic acidosis), SGLT2 inhibitors (DKA including euglycaemic, ketone checks around surgery and illness, Fournier's gangrene, genital infections), sulfonylureas (hypoglycaemia), pioglitazone (heart failure, fractures, bladder cancer), DPP-4 inhibitors (pancreatitis, pemphigoid), GLP-1 receptor agonists and tirzepatide (pancreatitis, aspiration under anaesthesia, contraception and pregnancy, NAION), and insulin errors",
+   "diabetes-drug-safety.html",
+   4
+  ],
+  "insulin-type-2-diabetes.html": [
+   6,
+   1,
+   "Starting and adjusting insulin in type 2 diabetes",
+   "When insulin is needed in type 2 diabetes, starting basal insulin (and when to add mealtime insulin or use premixed), continuing metformin and cardiorenal drugs, titrating doses, injection technique and lipohypertrophy, hypoglycaemia education, self-monitoring, DVLA and occupation, safe prescribing (brand, device, strength), and insulin in older or frail people",
+   "insulin-type-2-diabetes.html",
+   4
+  ],
+  "type-1-diabetes-adults.html": [
+   7,
+   1,
+   "Type 1 diabetes in adults: diagnosis, insulin regimens and technology",
+   "Recognising type 1 diabetes in adults and same-day referral, basal-bolus insulin and carbohydrate counting (structured education such as DAFNE), glucose targets, continuous glucose monitoring for all adults, insulin pumps and hybrid closed-loop systems, ketone testing, associated autoimmune disease, cardiovascular protection, and the GP's role",
+   "type-1-diabetes-adults.html",
+   4
+  ],
+  "hypoglycaemia.html": [
+   8,
+   1,
+   "Hypoglycaemia (including unawareness)",
+   "Recognising hypoglycaemia and its causes, the levels (below 4, below 3, severe), treating conscious and unconscious hypos (fast-acting carbohydrate, recheck, then longer-acting carbohydrate; glucagon; IV glucose), sulfonylurea hypos, impaired awareness, prevention (dose review, alcohol, exercise, renal decline, lipohypertrophy, Addison's, coeliac), relaxed targets, driving, and hypoglycaemia without diabetes",
+   "hypoglycaemia.html",
+   5
+  ],
+  "sick-day-rules.html": [
+   9,
+   1,
+   "Sick-day rules and intercurrent illness",
+   "Advising people with diabetes when they're unwell: which medicines to pause when dehydrated (SADMANS), never stopping insulin, monitoring glucose and ketones, fluids and carbohydrate, when to seek urgent help, restarting medicines, special risks with SGLT2 inhibitors and GLP-1 receptor agonists, steroids during illness, and writing a sick-day plan",
+   "sick-day-rules.html",
+   5
+  ],
+  "dka-hhs.html": [
+   10,
+   1,
+   "DKA and HHS",
+   "Recognising diabetic ketoacidosis and hyperosmolar hyperglycaemic state in primary care, the diagnostic criteria, who's at risk (type 1, new diagnosis, SGLT2 inhibitors, older people with type 2), precipitants, what to do before transfer, the principles of hospital treatment, and prevention after discharge",
+   "dka-hhs.html",
+   4
+  ],
+  "diabetes-annual-review-foot-eye.html": [
+   11,
+   1,
+   "Annual review: foot and eye screening",
+   "The annual diabetes care processes, foot assessment and NICE risk classification (low, moderate, high, active) with review intervals and when to refer (active ulcer within 1 working day, Charcot foot, limb-threatening ischaemia), foot protection services, the Diabetic Eye Screening Programme (from age 12, annual or every 2 years for lower risk), retinopathy and maculopathy grades and referral, sudden visual loss, pregnancy and rapid HbA1c falls, and erectile dysfunction",
+   "diabetes-annual-review-foot-eye.html",
+   4
+  ],
+  "diabetic-kidney-disease-cv-protection.html": [
+   12,
+   1,
+   "Diabetic kidney disease and cardiovascular protection",
+   "Detecting diabetic kidney disease (eGFR and urine ACR, confirming albuminuria), ACE inhibitors or ARBs, SGLT2 inhibitors for kidney protection, finerenone, blood pressure targets, statins in type 1 and type 2 diabetes, aspirin, smoking and lifestyle, monitoring potassium and creatinine, referral to nephrology, and drug dosing in CKD",
+   "diabetic-kidney-disease-cv-protection.html",
+   4
+  ],
+  "diabetes-driving-dvla.html": [
+   13,
+   1,
+   "Diabetes and driving (DVLA)",
+   "Who must tell DVLA (insulin, Group 2 on hypo-risk tablets, complications), Group 1 and Group 2 standards, severe hypoglycaemia rules, impaired awareness, glucose testing before and during driving (including CGM, now allowed for Group 2), what to do if low before or while driving, temporary insulin (including gestational diabetes), visual and other complications, and the GP's duty to advise and when to tell DVLA",
+   "diabetes-driving-dvla.html",
+   5
+  ],
+  "preexisting-diabetes-pregnancy.html": [
+   14,
+   1,
+   "Pre-existing diabetes: preconception and pregnancy",
+   "Pre-pregnancy care for women with type 1 or type 2 diabetes: contraception until ready, HbA1c targets (aim under 48, avoid pregnancy above 86), high-dose folic acid, switching medicines (metformin and insulin only; stop ACE inhibitors, ARBs and statins), aspirin from 12 weeks, CGM in type 1, retinal and renal assessment, hypoglycaemia in early pregnancy, glucose targets, timing of birth, and postnatal care and breastfeeding",
+   "preexisting-diabetes-pregnancy.html",
+   3
+  ],
+  "diabetes-special-circumstances.html": [
+   15,
+   1,
+   "Diabetes in special circumstances: Ramadan, steroids, surgery, frailty and end of life",
+   "Adjusting diabetes care for fasting in Ramadan (risk assessment, medicine changes, when to break the fast), steroid-induced hyperglycaemia (pattern, monitoring, morning gliclazide or NPH insulin), elective surgery (HbA1c before referral, peri-operative medicine changes), frailty and care homes (relaxed targets, deprescribing), and the last months and days of life",
+   "diabetes-special-circumstances.html",
+   3
+  ],
+  "other-types-diabetes.html": [
+   16,
+   1,
+   "Other types of diabetes: MODY, LADA, pancreatic and drug-induced",
+   "Recognising diabetes that isn't typical type 1 or type 2: maturity-onset diabetes of the young (HNF1A, HNF4A, GCK) and why the gene changes treatment, latent autoimmune diabetes in adults, pancreatic (type 3c) diabetes after pancreatitis, pancreatic cancer, cystic fibrosis or haemochromatosis, drug-induced diabetes (steroids, antipsychotics, thiazides, immunosuppressants, immune checkpoint inhibitors), and endocrine causes",
+   "other-types-diabetes.html",
+   2
+  ]
+ }
+}

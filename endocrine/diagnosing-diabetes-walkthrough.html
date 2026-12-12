@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosing diabetes and its type (HbA1c, OGTT, when HbA1c misleads) · Metabolic and Endocrine · Volume 1 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Metabolic and Endocrine · Volume 1</a></nav>
+<h1>Diagnosing diabetes and its type (HbA1c, OGTT, when HbA1c misleads)</h1>
+<p class="sub">Topic 1 of Core Metabolic and Endocrine for the GP AKT · Volume 1, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Diagnosing diabetes and its type (HbA1c, OGTT, when HbA1c misleads) data ---------- */
+const QS=[["A 54-year-old man with no symptoms has an HbA1c of 51 mmol/mol at an NHS Health Check. What is the most appropriate next step?", ["Diagnose type 2 diabetes and start treatment", "Arrange an OGTT in 1 year", "Repeat the HbA1c (or another diagnostic test) to confirm before diagnosing", "Reassure: this is prediabetes", "Refer to the diabetes team"], 2, "Repeat the HbA1c (or another diagnostic test) to confirm before diagnosing. Without symptoms, a diagnostic result needs confirming."], ["A 31-year-old woman with a BMI of 22 has 3 weeks of thirst, polyuria and 6 kg weight loss. Capillary glucose is 21 mmol/L and blood ketones are 1.8 mmol/L. She's alert and not vomiting. What is the most appropriate action?", ["Same-day referral to the diabetes team for suspected type 1 diabetes", "Start metformin and review in 2 weeks", "Request HbA1c and review results", "Request GAD antibodies first", "Advise a low-carbohydrate diet"], 0, "Same-day referral to the diabetes team for suspected type 1 diabetes. Hyperglycaemia with ketosis, weight loss and a low BMI suggests type 1."], ["A 47-year-old woman with heavy menstrual bleeding and iron deficiency anaemia (Hb 92 g/L) has an HbA1c of 49 mmol/mol. She has no symptoms of diabetes. How should this be interpreted?", ["Diagnose diabetes", "Iron deficiency can falsely raise HbA1c; use glucose-based testing (and treat the anaemia)", "HbA1c is falsely low in iron deficiency; she certainly has diabetes", "Repeat HbA1c in 1 week", "Start metformin"], 1, "Iron deficiency can falsely raise HbA1c; use glucose-based testing (and treat the anaemia). Iron deficiency prolongs red cell lifespan and raises HbA1c."], ["A 64-year-old man has lost 7 kg unintentionally over 3 months and has newly diagnosed diabetes. What should be considered?", ["Type 1 diabetes only", "Reassure: weight loss is due to diabetes", "Coeliac disease", "Start insulin immediately", "Urgent direct access CT abdomen (within 2 weeks) for possible pancreatic cancer"], 4, "Urgent direct access CT abdomen (within 2 weeks) for possible pancreatic cancer. New diabetes with weight loss over 60 can signal pancreatic cancer."], ["A 38-year-old woman is 10 weeks pregnant. Her midwife asks whether HbA1c can be used to diagnose diabetes now. What is the correct answer?", ["Yes, HbA1c is the best test in pregnancy", "Urine glucose is diagnostic", "Only random glucose is used", "HbA1c isn't reliable for diagnosing diabetes in pregnancy; glucose testing (OGTT) is used", "Diabetes can't be diagnosed until after delivery"], 3, "HbA1c isn't reliable for diagnosing diabetes in pregnancy; glucose testing (OGTT) is used. Red cell changes in pregnancy make HbA1c unreliable."], ["A 58-year-old man has a fasting plasma glucose of 7.4 mmol/L and, 2 weeks later, 7.2 mmol/L. He has no symptoms. What does this show?", ["Impaired fasting glucose", "Need for HbA1c before any diagnosis", "Normal", "Type 2 diabetes (two fasting results of 7.0 mmol/L or more)", "Type 1 diabetes"], 3, "Type 2 diabetes (two fasting results of 7.0 mmol/L or more). Two fasting plasma glucose results of 7.0 or more confirm diabetes."], ["A 45-year-old slim man diagnosed with 'type 2 diabetes' 18 months ago now has rising HbA1c despite metformin and an SGLT2 inhibitor, and is losing weight. His mother has hypothyroidism. What should be considered?", ["Non-adherence only", "Latent autoimmune diabetes in adults (LADA): refer for assessment (antibodies, C-peptide); insulin likely needed", "MODY", "Pancreatic cancer only", "Add gliclazide and review in a year"], 1, "Latent autoimmune diabetes in adults (LADA): refer for assessment (antibodies, C-peptide); insulin likely needed. A slim adult progressing quickly on tablets with autoimmune family history suggests LADA."], ["A 44-year-old woman started prednisolone 40 mg daily for a vasculitis 3 weeks ago and now has thirst. Which test is most appropriate to look for diabetes?", ["HbA1c", "C-peptide", "Urine dipstick only", "OGTT in 3 months", "Capillary/plasma glucose, ideally in the afternoon or evening"], 4, "Capillary/plasma glucose, ideally in the afternoon or evening. HbA1c lags behind rapid rises from steroids."], ["A 22-year-old man has mild hyperglycaemia (HbA1c 52 mmol/mol), BMI 23, no ketones, and his mother and grandmother were diagnosed with diabetes in their 20s and never needed insulin. What is the most likely diagnosis?", ["Type 1 diabetes", "Type 2 diabetes from obesity", "Maturity-onset diabetes of the young (MODY)", "LADA", "Drug-induced diabetes"], 2, "Maturity-onset diabetes of the young (MODY). Young onset, not obese, no ketones and an autosomal dominant family history suggest MODY."], ["A 50-year-old man with thirst, polyuria and recurrent thrush has a random plasma glucose of 13.6 mmol/L. What is the correct interpretation?", ["Diabetes is diagnosed: symptoms plus a random glucose of 11.1 mmol/L or more", "Repeat before diagnosing", "Impaired glucose tolerance", "Normal after a meal", "Need OGTT"], 0, "Diabetes is diagnosed: symptoms plus a random glucose of 11.1 mmol/L or more. With symptoms, one random glucose of 11.1 or more is diagnostic."]];
+const SRT19=[["Diagnosing from one HbA1c in someone without symptoms", "Trap", "An exam trap"], ["Repeat the HbA1c (or another diagnostic test) to confirm before diagnosing: Without symptoms, a diagnostic result needs…", "Correct", ""], ["Using HbA1c in suspected type 1, pregnancy, anaemia or haemoglobinopathy", "Trap", "An exam trap"], ["Same-day referral to the diabetes team for suspected type 1 diabetes: Hyperglycaemia with ketosis, weight loss and a…", "Correct", ""], ["Calling an adult with weight loss and ketones type 2", "Trap", "An exam trap"], ["Iron deficiency can falsely raise HbA1c; use glucose-based testing (and treat the anaemia): Iron deficiency prolongs…", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 01",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">1<\/div><div><b style=\"font-size:20px\">Diagnosing diabetes and its type (HbA1c, OGTT, when HbA1c misleads)<\/b><p>The diagnostic thresholds (HbA1c, fasting and random glucose, OGTT), when one result is enough and when to repeat, situations where HbA1c is unreliable, telling type 1 from type 2 (and spotting LADA, MODY, pancreatic and drug-induced diabetes), same-day referral for suspected type 1, and new diabetes with weight loss over 60 (pancreatic cancer)<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>the thresholds<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>how many tests<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>when HbA1c misleads<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>type 1 vs type 2<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>other types<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 1: Diagnosing diabetes and its type (HbA1c, OGTT, when HbA1c misleads)."], [1, "the thresholds."], [2, "how many tests."], [3, "when HbA1c misleads."], [4, "type 1 vs type 2."], [5, "other types."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What diabetes is<\/h3><ul class=\"b\"><li>Diabetes mellitus is persistently raised blood glucose from insulin deficiency (type 1), insulin resistance with relative deficiency (type 2), or other causes. About 4.6 million people in the UK are diagnosed, around 90% with type 2, and many more are…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>HbA1c<\/h3><ul class=\"b\"><li><b>48 mmol/mol (6.5%)<\/b> or more<\/li><li><b>42–47 mmol/mol<\/b> (6.0–6.4%)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Fasting plasma glucose<\/h3><ul class=\"b\"><li><b>7.0 mmol/L<\/b> or more<\/li><li>5.5–6.9 (NICE) / impaired fasting glucose 6.1–6.9 (WHO)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Random plasma glucose<\/h3><ul class=\"b\"><li><b>11.1 mmol/L<\/b> or more (with symptoms)<\/li><\/ul><\/div><\/div>",b:[[1, "What diabetes is. Diabetes mellitus is persistently raised blood glucose from insulin deficiency (type 1), insulin resistance with relative deficiency (type 2), or other causes. About 4.6 million people in the UK are diagnosed, around 90% with type 2, and many more are…."], [2, "HbA1c. &lt;b&gt;48 mmol/mol (6.5%)&lt;/b&gt; or more. &lt;b&gt;42–47 mmol/mol&lt;/b&gt; (6.0–6.4%)."], [3, "Fasting plasma glucose. &lt;b&gt;7.0 mmol/L&lt;/b&gt; or more. 5.5–6.9 (NICE) / impaired fasting glucose 6.1–6.9 (WHO)."], [4, "Random plasma glucose. &lt;b&gt;11.1 mmol/L&lt;/b&gt; or more (with symptoms)."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>75 g OGTT (2-hour)<\/h3><ul class=\"b\"><li><b>11.1 mmol/L<\/b> or more<\/li><li>Impaired glucose tolerance 7.8–11.0<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Type 2<\/h3><ul class=\"b\"><li>Older, overweight, gradual; insulin resistance; family history; South Asian, Black African and African-Caribbean ancestry (earlier, at lower BMI)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Type 1<\/h3><ul class=\"b\"><li>Autoimmune; usually young but <b>any age<\/b>; weight loss, ketones; needs insulin<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>LADA<\/h3><ul class=\"b\"><li>Latent autoimmune diabetes in adults: looks like type 2, antibodies positive, needs insulin within years<\/li><\/ul><\/div><\/div>",b:[[1, "75 g OGTT (2-hour). &lt;b&gt;11.1 mmol/L&lt;/b&gt; or more. Impaired glucose tolerance 7.8–11.0."], [2, "Type 2. Older, overweight, gradual; insulin resistance; family history; South Asian, Black African and African-Caribbean ancestry (earlier, at lower BMI)."], [3, "Type 1. Autoimmune; usually young but &lt;b&gt;any age&lt;/b&gt;; weight loss, ketones; needs insulin."], [4, "LADA. Latent autoimmune diabetes in adults: looks like type 2, antibodies positive, needs insulin within years."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>MODY<\/h3><ul class=\"b\"><li>Monogenic; young onset, strong family history (see topic 16)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Pancreatic (type 3c)<\/h3><ul class=\"b\"><li>Pancreatitis, pancreatic cancer, cystic fibrosis, haemochromatosis<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Drug-induced<\/h3><ul class=\"b\"><li>Steroids, antipsychotics, thiazides, immunosuppressants<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Gestational<\/h3><ul class=\"b\"><li>Pregnancy (Maternity guide)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>HbA1c 48<\/b> or more = diabetes; <b>42–47<\/b> = non-diabetic hyperglycaemia.<\/div>",b:[[1, "MODY. Monogenic; young onset, strong family history (see topic 16)."], [2, "Pancreatic (type 3c). Pancreatitis, pancreatic cancer, cystic fibrosis, haemochromatosis."], [3, "Drug-induced. Steroids, antipsychotics, thiazides, immunosuppressants."], [4, "Gestational. Pregnancy (Maternity guide)."], [5, "HbA1c 48 or more = diabetes; 42–47 = non-diabetic hyperglycaemia."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Recognising diabetes and its type<\/h3><ul class=\"b\"><li><b>Classic exam stem:<\/b> 'A 28-year-old woman with a BMI of 21 has 3 weeks of thirst, polyuria and 5 kg weight loss. Capillary glucose is 19 mmol/L and urine ketones are 2+.' (Suspected type 1: same-day referral.)<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Thirst, polyuria, nocturia, tiredness, blurred vision<\/h3><ul class=\"b\"><li>Hyperglycaemia<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Recurrent thrush, UTIs, skin infections, slow healing<\/h3><ul class=\"b\"><li>Hyperglycaemia<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Rapid weight loss, ketones, age under 50, BMI under 25<\/h3><ul class=\"b\"><li><b>Type 1<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Recognising diabetes and its type. &lt;b&gt;Classic exam stem:&lt;/b&gt; 'A 28-year-old woman with a BMI of 21 has 3 weeks of thirst, polyuria and 5 kg weight loss. Capillary glucose is 19 mmol/L and urine ketones are 2+.' (Suspected type 1: same-day referral.)."], [2, "Thirst, polyuria, nocturia, tiredness, blurred vision. Hyperglycaemia."], [3, "Recurrent thrush, UTIs, skin infections, slow healing. Hyperglycaemia."], [4, "Rapid weight loss, ketones, age under 50, BMI under 25. &lt;b&gt;Type 1&lt;/b&gt;."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Personal or family autoimmune disease<\/h3><ul class=\"b\"><li>Type 1, LADA<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Obesity, acanthosis nigricans, family history<\/h3><ul class=\"b\"><li>Type 2<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Diagnosed young, 3 generations affected, not obese, no ketones<\/h3><ul class=\"b\"><li><b>MODY<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Adult 'type 2' failing tablets quickly, slim<\/h3><ul class=\"b\"><li><b>LADA<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Personal or family autoimmune disease. Type 1, LADA."], [2, "Obesity, acanthosis nigricans, family history. Type 2."], [3, "Diagnosed young, 3 generations affected, not obese, no ketones. &lt;b&gt;MODY&lt;/b&gt;."], [4, "Adult 'type 2' failing tablets quickly, slim. &lt;b&gt;LADA&lt;/b&gt;."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Over 60 with weight loss and new diabetes<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Pancreatic cancer<\/b><\/b> (NG12)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Recurrent pancreatitis, alcohol, steatorrhoea<\/h3><ul class=\"b\"><li>Pancreatic (type 3c)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Recently started steroids or antipsychotics<\/h3><ul class=\"b\"><li>Drug-induced<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Type 1 can start at <b>any age<\/b>: weight loss and ketones in an adult need <b>same-day<\/b> referral.<\/div>",b:[[1, "Over 60 with weight loss and new diabetes. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Pancreatic cancer&lt;/b&gt;&lt;/b&gt; (NG12)."], [2, "Recurrent pancreatitis, alcohol, steatorrhoea. Pancreatic (type 3c)."], [3, "Recently started steroids or antipsychotics. Drug-induced."], [4, "Type 1 can start at any age: weight loss and ketones in an adult need same-day referral."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Symptoms present<\/h3><ul class=\"b\"><li><b>One<\/b> diagnostic result is enough<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>No symptoms<\/h3><ul class=\"b\"><li><b>Repeat<\/b> to confirm (ideally the same test), usually within about 2 weeks<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Two different tests disagree<\/h3><ul class=\"b\"><li>Repeat the abnormal one; diagnose if it's confirmed<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Suspected type 1<\/h3><ul class=\"b\"><li>Capillary glucose and <b>ketones<\/b> now; don't wait for HbA1c; <b>same-day<\/b> referral<\/li><\/ul><\/div><\/div>",b:[[1, "Symptoms present. &lt;b&gt;One&lt;/b&gt; diagnostic result is enough."], [2, "No symptoms. &lt;b&gt;Repeat&lt;/b&gt; to confirm (ideally the same test), usually within about 2 weeks."], [3, "Two different tests disagree. Repeat the abnormal one; diagnose if it's confirmed."], [4, "Suspected type 1. Capillary glucose and &lt;b&gt;ketones&lt;/b&gt; now; don't wait for HbA1c; &lt;b&gt;same-day&lt;/b&gt; referral."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Suspected type 1, children and young people<\/h3><ul class=\"b\"><li>Rapid onset; HbA1c lags<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Symptoms for under 2 months<\/h3><ul class=\"b\"><li>HbA1c reflects ~3 months<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Acutely ill, recent surgery or pancreatic damage<\/h3><ul class=\"b\"><li>Rapid change<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Pregnancy or within 2 months postpartum<\/h3><ul class=\"b\"><li>Red cell turnover changes<\/li><\/ul><\/div><\/div>",b:[[1, "Suspected type 1, children and young people. Rapid onset; HbA1c lags."], [2, "Symptoms for under 2 months. HbA1c reflects ~3 months."], [3, "Acutely ill, recent surgery or pancreatic damage. Rapid change."], [4, "Pregnancy or within 2 months postpartum. Red cell turnover changes."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Drugs causing rapid rise (steroids, antipsychotics)<\/h3><ul class=\"b\"><li>Lag<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Anaemia: iron/B12 deficiency (falsely high); haemolysis, recent blood…<\/h3><ul class=\"b\"><li>Red cell lifespan<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Haemoglobinopathies (sickle cell, thalassaemia)<\/h3><ul class=\"b\"><li>Assay interference<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>End-stage CKD, HIV treatment, splenectomy<\/h3><ul class=\"b\"><li>Red cell changes<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Asymptomatic<\/b> + one raised HbA1c = <b>repeat<\/b> before diagnosing.<\/div>",b:[[1, "Drugs causing rapid rise (steroids, antipsychotics). Lag."], [2, "Anaemia: iron/B12 deficiency (falsely high); haemolysis, recent blood…. Red cell lifespan."], [3, "Haemoglobinopathies (sickle cell, thalassaemia). Assay interference."], [4, "End-stage CKD, HIV treatment, splenectomy. Red cell changes."], [5, "Asymptomatic + one raised HbA1c = repeat before diagnosing."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Suspected type 1 (ketones, weight loss, young, slim)<\/h3><ul class=\"b\"><li><b>Same-day<\/b> referral to the diabetes team (emergency if vomiting, unwell, ketones high)<\/li><li>Risk of DKA<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>DKA features (vomiting, abdominal pain, Kussmaul breathing, drowsy)<\/h3><ul class=\"b\"><li><b>999 / emergency department<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Diabetes confirmed, type 2<\/h3><ul class=\"b\"><li>Explain; structured education (e.g. DESMOND); lifestyle; start medicines by pathway (topic 4); add to register; annual care processes<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Asymptomatic, single raised result<\/h3><ul class=\"b\"><li>Repeat test before diagnosing<\/li><li>Avoid misdiagnosis<\/li><\/ul><\/div><\/div>",b:[[1, "Suspected type 1 (ketones, weight loss, young, slim). &lt;b&gt;Same-day&lt;/b&gt; referral to the diabetes team (emergency if vomiting, unwell, ketones high). Risk of DKA."], [2, "DKA features (vomiting, abdominal pain, Kussmaul breathing, drowsy). &lt;b&gt;999 / emergency department&lt;/b&gt;."], [3, "Diabetes confirmed, type 2. Explain; structured education (e.g. DESMOND); lifestyle; start medicines by pathway (topic 4); add to register; annual care processes."], [4, "Asymptomatic, single raised result. Repeat test before diagnosing. Avoid misdiagnosis."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>HbA1c unreliable<\/h3><ul class=\"b\"><li>Use fasting or random glucose or OGTT<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Over 60, weight loss, new diabetes<\/h3><ul class=\"b\"><li>Consider <b>urgent direct access CT<\/b> abdomen (2 weeks) for pancreatic cancer (NICE NG12)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Suspected MODY<\/h3><ul class=\"b\"><li>Refer for specialist assessment and genetic testing<\/li><li>Changes treatment<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Drug-induced<\/h3><ul class=\"b\"><li>Review drug; monitor glucose<\/li><\/ul><\/div><\/div>",b:[[1, "HbA1c unreliable. Use fasting or random glucose or OGTT."], [2, "Over 60, weight loss, new diabetes. Consider &lt;b&gt;urgent direct access CT&lt;/b&gt; abdomen (2 weeks) for pancreatic cancer (NICE NG12)."], [3, "Suspected MODY. Refer for specialist assessment and genetic testing. Changes treatment."], [4, "Drug-induced. Review drug; monitor glucose."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>HbA1c 42–47<\/h3><ul class=\"b\"><li>Non-diabetic hyperglycaemia pathway (topic 2)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Driving, work<\/h3><ul class=\"b\"><li>Advise on DVLA rules once treatment chosen (topic 13)<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">New diabetes + <b>weight loss<\/b> + age <b>60 or over<\/b> = think <b>pancreatic cancer<\/b>.<\/div>",b:[[1, "HbA1c 42–47. Non-diabetic hyperglycaemia pathway (topic 2)."], [2, "Driving, work. Advise on DVLA rules once treatment chosen (topic 13)."], [3, "New diabetes + weight loss + age 60 or over = think pancreatic cancer."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Type 1<\/h3><ul class=\"b\"><li><b>Insulin<\/b> started by diabetes team same day; never 'try tablets first'<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Type 2<\/h3><ul class=\"b\"><li>Metformin M/R + SGLT2i in most (topic 4); check DKA risk first<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Steroid-induced<\/h3><ul class=\"b\"><li>Afternoon/evening glucose rises; morning gliclazide or NPH insulin (topic 15)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Antipsychotics<\/h3><ul class=\"b\"><li>Baseline and monitoring HbA1c (e.g. at 12 weeks, then annually)<\/li><\/ul><\/div><\/div>",b:[[1, "Type 1. &lt;b&gt;Insulin&lt;/b&gt; started by diabetes team same day; never 'try tablets first'."], [2, "Type 2. Metformin M/R + SGLT2i in most (topic 4); check DKA risk first."], [3, "Steroid-induced. Afternoon/evening glucose rises; morning gliclazide or NPH insulin (topic 15)."], [4, "Antipsychotics. Baseline and monitoring HbA1c (e.g. at 12 weeks, then annually)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>MODY (HNF1A)<\/h3><ul class=\"b\"><li>Very sensitive to <b>low-dose sulfonylurea<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Suspected DKA<\/h3><ul class=\"b\"><li>Emergency department<\/li><li><b style=\"color:var(--red)\"><b>Emergency<\/b><\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Suspected type 1<\/h3><ul class=\"b\"><li>Diabetes team<\/li><li><b style=\"color:var(--red)\"><b>Same day<\/b><\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Over 60, weight loss, new diabetes<\/h3><ul class=\"b\"><li>Urgent direct access CT / suspected cancer pathway<\/li><li>2 weeks<\/li><\/ul><\/div><\/div>",b:[[1, "MODY (HNF1A). Very sensitive to &lt;b&gt;low-dose sulfonylurea&lt;/b&gt;."], [2, "Suspected DKA. Emergency department. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Emergency&lt;/b&gt;&lt;/b&gt;."], [3, "Suspected type 1. Diabetes team. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Same day&lt;/b&gt;&lt;/b&gt;."], [4, "Over 60, weight loss, new diabetes. Urgent direct access CT / suspected cancer pathway. 2 weeks."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Suspected MODY or LADA<\/h3><ul class=\"b\"><li>Diabetes specialist<\/li><li>Routine / soon<\/li><\/ul><\/div><\/div>",b:[[1, "Suspected MODY or LADA. Diabetes specialist. Routine / soon."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li><b>Kofi, 45<\/b>, has <b>sickle cell trait<\/b> and attends for an NHS Health Check. He has no symptoms. HbA1c is <b>50 mmol/mol<\/b> but the lab comments that a <b>haemoglobin variant<\/b> may affect the result. BMI <b>29<\/b>, family history of type 2 diabetes.<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Possible type 2 diabetes, asymptomatic, with a result that may be unreliable<\/li><li><b>Diagnose<\/b>: Confirm with glucose testing: fasting plasma glucose (or OGTT); repeat to confirm as he's asymptomatic<\/li><li><b>Manage<\/b>: If confirmed, structured education, lifestyle, register; if not, non-diabetic hyperglycaemia advice and annual check<\/li><li><b>Prescribe<\/b>: If confirmed type 2: metformin M/R + SGLT2i per NICE 2026 (check eGFR, DKA risk)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Why not diagnose now?<\/h3><ul class=\"b\"><li><b>Asymptomatic<\/b> (needs confirmation) and HbA1c may be <b>unreliable<\/b><\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Which test instead?<\/h3><ul class=\"b\"><li><b>Fasting plasma glucose<\/b> or <b>OGTT<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "The case. &lt;b&gt;Kofi, 45&lt;/b&gt;, has &lt;b&gt;sickle cell trait&lt;/b&gt; and attends for an NHS Health Check. He has no symptoms. HbA1c is &lt;b&gt;50 mmol/mol&lt;/b&gt; but the lab comments that a &lt;b&gt;haemoglobin variant&lt;/b&gt; may affect the result. BMI &lt;b&gt;29&lt;/b&gt;, family history of type 2 diabetes."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Possible type 2 diabetes, asymptomatic, with a result that may be unreliable. &lt;b&gt;Diagnose&lt;/b&gt;: Confirm with glucose testing: fasting plasma glucose (or OGTT); repeat to confirm as he's asymptomatic. &lt;b&gt;Manage&lt;/b&gt;: If confirmed, structured education, lifestyle, register; if not, non-diabetic hyperglycaemia advice and annual check. &lt;b&gt;Prescribe&lt;/b&gt;: If confirmed type 2: metformin M/R + SGLT2i per NICE 2026 (check eGFR, DKA risk)."], [3, "Why not diagnose now?. &lt;b&gt;Asymptomatic&lt;/b&gt; (needs confirmation) and HbA1c may be &lt;b&gt;unreliable&lt;/b&gt;."], [4, "Which test instead?. &lt;b&gt;Fasting plasma glucose&lt;/b&gt; or &lt;b&gt;OGTT&lt;/b&gt;."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Fasting threshold?<\/h3><ul class=\"b\"><li><b>7.0 mmol/L<\/b> or more<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>If he had thirst and weight loss?<\/h3><ul class=\"b\"><li>One abnormal result is enough<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Other HbA1c pitfalls?<\/h3><ul class=\"b\"><li>Anaemia, pregnancy, CKD, transfusion, steroids, suspected type 1<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Diagnosis questions test <b>thresholds<\/b>, <b>one vs two tests<\/b>, <b>when HbA1c misleads<\/b>, <b>type 1 red flags<\/b> and <b>pancreatic cancer<\/b>.<\/div>",b:[[1, "Fasting threshold?. &lt;b&gt;7.0 mmol/L&lt;/b&gt; or more."], [2, "If he had thirst and weight loss?. One abnormal result is enough."], [3, "Other HbA1c pitfalls?. Anaemia, pregnancy, CKD, transfusion, steroids, suspected type 1."], [4, "Diagnosis questions test thresholds, one vs two tests, when HbA1c misleads, type 1 red flags and pancreatic cancer."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Diagnosing from one HbA1c in someone without symptoms<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Repeat the HbA1c (or another diagnostic test) to confirm before diagnosing: Without symptoms, a diagnostic result needs…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Using HbA1c in suspected type 1, pregnancy, anaemia or haemoglobinopathy<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Same-day referral to the diabetes team for suspected type 1 diabetes: Hyperglycaemia with ketosis, weight loss and a…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Calling an adult with weight loss and ketones type 2<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Iron deficiency can falsely raise HbA1c; use glucose-based testing (and treat the anaemia): Iron deficiency prolongs…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT19)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Basics<\/b>Thresholds<\/div><div class=\"num r\" data-i=\"2\"><b>Recognise<\/b>LADA, MODY<\/div><div class=\"num r\" data-i=\"3\"><b>Diagnose<\/b>Repeat, anaemia, pregnancy, steroids, symptomatic<\/div><div class=\"num r\" data-i=\"4\"><b>Decisions<\/b>Type 1, pancreatic cancer<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>Diagnosis questions test thresholds, one vs two tests, when HbA1c misleads, type 1 red flags and pancreatic cancer.<\/div><\/div>",b:[[1, "Basics: Thresholds."], [2, "Recognise: LADA, MODY."], [3, "Diagnose: Repeat, anaemia, pregnancy, steroids, symptomatic."], [4, "Decisions: Type 1, pancreatic cancer."], [5, "Diagnosis questions test thresholds, one vs two tests, when HbA1c misleads, type 1 red flags and pancreatic cancer."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

@@ -1123,13 +1123,13 @@ const STEPS=[
   "Moderate–severe: CAMHS",
   "Self-harm: assess needs, no risk tools, urgent referral",
   "Eating disorders: MEED; unstable = admit"]},
- {id:"ltdm",kw:"type 2 diabetes HbA1c 48 NG28 2026 metformin SGLT-2 semaglutide prediabetes remission euglycaemic DKA",cat:"longterm",topic:"Type 2 diabetes: diagnosis and medicines",src:"NICE NG28",url:"https://www.nice.org.uk/guidance/ng28",lesson:"../endocrine/type-2-diabetes.html",steps:[
+ {id:"ltdm",kw:"type 2 diabetes HbA1c 48 NG28 2026 metformin SGLT-2 semaglutide prediabetes remission euglycaemic DKA",cat:"longterm",topic:"Type 2 diabetes: diagnosis and medicines",src:"NICE NG28",url:"https://www.nice.org.uk/guidance/ng28",lesson:"../endocrine/t2dm-choosing-medicines.html",steps:[
   "Confirm diagnosis and type",
   "Check when HbA1c is unreliable",
   "Education, lifestyle, remission",
   "First line by comorbidity (2026)",
   "Know each drug's cautions"]},
- {id:"ltdcare",kw:"diabetes annual review care processes foot risk Charcot hypoglycaemia SADMANS sick day CGM retinal screening",cat:"longterm",topic:"Diabetes care: reviews, complications, hypos and sick days",src:"NICE NG28 · NG19 · NG17",url:"https://www.nice.org.uk/guidance/ng19",lesson:"../endocrine/diabetes-care-complications.html",steps:[
+ {id:"ltdcare",kw:"diabetes annual review care processes foot risk Charcot hypoglycaemia SADMANS sick day CGM retinal screening",cat:"longterm",topic:"Diabetes care: reviews, complications, hypos and sick days",src:"NICE NG28 · NG19 · NG17",url:"https://www.nice.org.uk/guidance/ng19",lesson:"../endocrine/diabetes-annual-review-foot-eye.html",steps:[
   "Run the care processes and eye screening",
   "Classify foot risk; act on active foot",
   "Agree individual targets",

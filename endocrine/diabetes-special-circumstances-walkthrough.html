@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabetes in special circumstances: Ramadan, steroids, surgery, frailty and end of life · Metabolic and Endocrine · Volume 1 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Metabolic and Endocrine · Volume 1</a></nav>
+<h1>Diabetes in special circumstances: Ramadan, steroids, surgery, frailty and end of life</h1>
+<p class="sub">Topic 15 of Core Metabolic and Endocrine for the GP AKT · Volume 1, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Ramadan","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Diabetes in special circumstances: Ramadan, steroids, surgery, frailty and end of life data ---------- */
+const QS=[["A 70-year-old woman with type 2 diabetes on metformin has started prednisolone 40 mg each morning. Her fasting glucose is 7.0 mmol/L. When should glucose be checked to detect steroid-induced hyperglycaemia?", ["Fasting only", "Not needed", "At 3am", "Only HbA1c in 3 months", "Before lunch or the evening meal (afternoon), when steroid effects peak"], 4, "Before lunch or the evening meal (afternoon), when steroid effects peak. Morning steroids raise glucose later in the day."], ["A 68-year-old man on prednisolone 30 mg each morning has evening glucose readings repeatedly over 14 mmol/L. He has type 2 diabetes on metformin. What is the most appropriate treatment?", ["Evening long-acting insulin", "No treatment", "Stop the prednisolone", "Add an SGLT2 inhibitor at night", "Morning gliclazide (titrated), or morning NPH insulin, and reduce as the steroid dose falls"], 4, "Morning gliclazide (titrated), or morning NPH insulin, and reduce as the steroid dose falls. Morning treatment matches the steroid's glucose profile."], ["A 60-year-old man with type 2 diabetes on gliclazide 80 mg twice daily wants to fast during Ramadan. How should gliclazide be adjusted?", ["Take the main dose at iftar and reduce or omit the suhoor dose", "No change", "Take both doses at suhoor", "Double the dose", "Stop all diabetes medicines"], 0, "Take the main dose at iftar and reduce or omit the suhoor dose. Long fasting days increase sulfonylurea hypo risk."], ["A 55-year-old woman with type 2 diabetes fasting in Ramadan checks her glucose at 2pm: 3.6 mmol/L. What should she do?", ["Continue fasting", "Wait until iftar", "Break the fast and treat the hypo", "Take extra gliclazide", "Drink water only"], 2, "Break the fast and treat the hypo. Fasting must be broken for hypoglycaemia."], ["A 62-year-old woman with type 2 diabetes is being referred for elective knee replacement. Her HbA1c is 81 mmol/mol. What is the most appropriate step?", ["Optimise glucose control first, aiming for HbA1c under 69 mmol/mol before referral where possible", "Refer and ignore HbA1c", "Start insulin the day before surgery", "Cancel surgery permanently", "Stop all diabetes medicines"], 0, "Optimise glucose control first, aiming for HbA1c under 69 mmol/mol before referral where possible. High HbA1c raises peri-operative complications."], ["A 70-year-old man with type 2 diabetes on dapagliflozin has elective surgery on Thursday. When should dapagliflozin be omitted?", ["Only on Thursday", "The day before (Wednesday) and the day of surgery (Thursday), restarting when eating, drinking and ketones normal", "One week before", "Not at all", "Stop permanently"], 1, "The day before (Wednesday) and the day of surgery (Thursday), restarting when eating, drinking and ketones normal. SGLT2 inhibitors increase peri-operative DKA risk."], ["An 89-year-old woman in a care home with dementia and type 2 diabetes takes gliclazide and has had two falls. HbA1c is 51 mmol/mol. What is the most appropriate approach?", ["Increase gliclazide", "Start insulin", "Relax her target (e.g. to 53–70 individually) and deprescribe gliclazide to avoid hypoglycaemia", "Target HbA1c 42", "No change"], 2, "Relax her target (e.g. to 53–70 individually) and deprescribe gliclazide to avoid hypoglycaemia. In frailty, avoiding hypoglycaemia outweighs tight control."], ["A 58-year-old man with type 1 diabetes is in the last weeks of life with advanced cancer and eating very little. What should happen to his insulin?", ["Stop all insulin", "Switch to metformin", "Continue full basal-bolus regimen", "Continue a reduced once-daily basal insulin to prevent DKA, with simple glucose checks", "Increase insulin"], 3, "Continue a reduced once-daily basal insulin to prevent DKA, with simple glucose checks. Stopping insulin in type 1 causes DKA and distress."], ["A 79-year-old woman with type 2 diabetes on metformin is in her last days of life and no longer eating. What is the most appropriate diabetes management?", ["Continue metformin and test glucose four times daily", "Stop metformin and routine glucose monitoring", "Start insulin", "Increase metformin", "Daily HbA1c"], 1, "Stop metformin and routine glucose monitoring. In the last days, type 2 drugs and monitoring usually stop."], ["A 66-year-old woman with type 1 diabetes, recent DKA and CKD stage 4 asks whether she can fast during Ramadan. What is the most appropriate advice?", ["Fasting is fine with no changes", "Fast with double insulin", "Fast but stop insulin", "She's at very high risk; advise against fasting, explaining religious exemptions for illness, and involve her diabetes team", "Fast only on weekends"], 3, "She's at very high risk; advise against fasting, explaining religious exemptions for illness, and involve her diabetes team. Type 1 with recent DKA and advanced CKD is very high risk."]];
+const SRT17=[["Checking only fasting glucose on steroids", "Trap", "An exam trap"], ["Before lunch or the evening meal (afternoon), when steroid effects peak: Morning steroids raise glucose later in the…", "Correct", ""], ["Not reducing glucose-lowering drugs as steroids taper", "Trap", "An exam trap"], ["Morning gliclazide (titrated), or morning NPH insulin, and reduce as the steroid dose falls: Morning treatment matches…", "Correct", ""], ["Leaving gliclazide at suhoor unchanged in Ramadan", "Trap", "An exam trap"], ["Take the main dose at iftar and reduce or omit the suhoor dose: Long fasting days increase sulfonylurea hypo risk.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 15",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">15<\/div><div><b style=\"font-size:20px\">Diabetes in special circumstances: Ramadan, steroids, surgery, frailty and end of life<\/b><p>Adjusting diabetes care for fasting in Ramadan (risk assessment, medicine changes, when to break the fast), steroid-induced hyperglycaemia (pattern, monitoring, morning gliclazide or NPH insulin), elective surgery (HbA1c before referral, peri-operative medicine changes), frailty and care homes (relaxed targets, deprescribing), and the last months and days of life<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>Ramadan<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>steroids<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>surgery<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>frailty and care homes<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>end of life<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 15: Diabetes in special circumstances: Ramadan, steroids, surgery, frailty and end of life."], [1, "Ramadan."], [2, "steroids."], [3, "surgery."], [4, "frailty and care homes."], [5, "end of life."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Adapting diabetes care<\/h3><ul class=\"b\"><li>Standard targets and regimens don't fit every situation. Fasting, steroids, surgery, frailty and the end of life all change the balance between preventing long-term complications and avoiding short-term harm (hypoglycaemia, DKA, dehydration, distress). The…<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Ramadan fasting<\/h3><ul class=\"b\"><li>Hypos (suhoor to iftar), dehydration, DKA<\/li><li>Pre-Ramadan review; move doses to iftar; reduce SU/insulin<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Steroids<\/h3><ul class=\"b\"><li>Afternoon/evening hyperglycaemia, HHS<\/li><li>Morning gliclazide or NPH; taper with steroid<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Surgery<\/h3><ul class=\"b\"><li>Hypos, DKA (SGLT2i), aspiration (GLP-1)<\/li><li>HbA1c under 69; peri-operative plan<\/li><\/ul><\/div><\/div>",b:[[1, "Adapting diabetes care. Standard targets and regimens don't fit every situation. Fasting, steroids, surgery, frailty and the end of life all change the balance between preventing long-term complications and avoiding short-term harm (hypoglycaemia, DKA, dehydration, distress). The…."], [2, "Ramadan fasting. Hypos (suhoor to iftar), dehydration, DKA. Pre-Ramadan review; move doses to iftar; reduce SU/insulin."], [3, "Steroids. Afternoon/evening hyperglycaemia, HHS. Morning gliclazide or NPH; taper with steroid."], [4, "Surgery. Hypos, DKA (SGLT2i), aspiration (GLP-1). HbA1c under 69; peri-operative plan."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Frailty<\/h3><ul class=\"b\"><li>Hypos, falls<\/li><li>Relax targets; deprescribe<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>End of life<\/h3><ul class=\"b\"><li>Distress, DKA (type 1), hypos<\/li><li>Simplify; keep basal in type 1<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">In <b>frailty<\/b> and at <b>end of life<\/b>, <b>avoiding hypos<\/b> matters more than HbA1c.<\/div>",b:[[1, "Frailty. Hypos, falls. Relax targets; deprescribe."], [2, "End of life. Distress, DKA (type 1), hypos. Simplify; keep basal in type 1."], [3, "In frailty and at end of life, avoiding hypos matters more than HbA1c."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Recognising the situation<\/h3><ul class=\"b\"><li><b>Classic exam stem:<\/b> 'A 71-year-old man with type 2 diabetes on metformin is started on prednisolone 30 mg each morning for polymyalgia. His fasting glucose is 6.8 but his evening readings are 17–19.'<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Normal fasting glucose, high afternoon/evening readings, on…<\/h3><ul class=\"b\"><li><b>Steroid-induced hyperglycaemia<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Patient asks about fasting next month<\/h3><ul class=\"b\"><li><b>Ramadan<\/b> pre-review<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Weight loss, falls, care home, dementia<\/h3><ul class=\"b\"><li><b>Frailty<\/b>: relax targets<\/li><\/ul><\/div><\/div>",b:[[1, "Recognising the situation. &lt;b&gt;Classic exam stem:&lt;/b&gt; 'A 71-year-old man with type 2 diabetes on metformin is started on prednisolone 30 mg each morning for polymyalgia. His fasting glucose is 6.8 but his evening readings are 17–19.'."], [2, "Normal fasting glucose, high afternoon/evening readings, on…. &lt;b&gt;Steroid-induced hyperglycaemia&lt;/b&gt;."], [3, "Patient asks about fasting next month. &lt;b&gt;Ramadan&lt;/b&gt; pre-review."], [4, "Weight loss, falls, care home, dementia. &lt;b&gt;Frailty&lt;/b&gt;: relax targets."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Eating very little, deteriorating, palliative<\/h3><ul class=\"b\"><li><b>End of life<\/b> adjustments<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Elective hip replacement, HbA1c 82<\/h3><ul class=\"b\"><li>Optimise before <b>surgery<\/b><\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">Steroids raise glucose <b>later in the day<\/b>: test <b>before the evening meal<\/b>, not just fasting.<\/div>",b:[[1, "Eating very little, deteriorating, palliative. &lt;b&gt;End of life&lt;/b&gt; adjustments."], [2, "Elective hip replacement, HbA1c 82. Optimise before &lt;b&gt;surgery&lt;/b&gt;."], [3, "Steroids raise glucose later in the day: test before the evening meal, not just fasting."]]},
+{ch:2,tag:"STEP 2 · RAMADAN AND STEROIDS",h:"Ramadan and steroids",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Metformin<\/h3><ul class=\"b\"><li>Take at iftar (and suhoor if twice daily); M/R once at iftar<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>SGLT2 inhibitor<\/h3><ul class=\"b\"><li>Take at <b>iftar<\/b>; extra fluids overnight; avoid starting just before Ramadan<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Sulfonylurea (gliclazide)<\/h3><ul class=\"b\"><li>Main dose at <b>iftar<\/b>; <b>reduce/omit<\/b> suhoor dose<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>DPP-4i, GLP-1 RA<\/h3><ul class=\"b\"><li>Low hypo risk; usually unchanged (GLP-1: don't start just before)<\/li><\/ul><\/div><\/div>",b:[[1, "Metformin. Take at iftar (and suhoor if twice daily); M/R once at iftar."], [2, "SGLT2 inhibitor. Take at &lt;b&gt;iftar&lt;/b&gt;; extra fluids overnight; avoid starting just before Ramadan."], [3, "Sulfonylurea (gliclazide). Main dose at &lt;b&gt;iftar&lt;/b&gt;; &lt;b&gt;reduce/omit&lt;/b&gt; suhoor dose."], [4, "DPP-4i, GLP-1 RA. Low hypo risk; usually unchanged (GLP-1: don't start just before)."]]},
+{ch:2,tag:"STEP 2 · RAMADAN AND STEROIDS",h:"Ramadan and steroids (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Insulin<\/h3><ul class=\"b\"><li>Reduce basal (often <b>15–30%<\/b>); main bolus at iftar, reduced at suhoor; specialist plan for type 1<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Break the fast<\/h3><ul class=\"b\"><li>Glucose <b>under 3.9<\/b> (or hypo symptoms), <b>over 16.7<\/b>, or unwell/dehydrated<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Who<\/h3><ul class=\"b\"><li>People with diabetes on steroids; also new hyperglycaemia without known diabetes<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Monitor<\/h3><ul class=\"b\"><li>Capillary glucose before <b>lunch or evening meal<\/b> (ideally afternoon)<\/li><\/ul><\/div><\/div>",b:[[1, "Insulin. Reduce basal (often &lt;b&gt;15–30%&lt;/b&gt;); main bolus at iftar, reduced at suhoor; specialist plan for type 1."], [2, "Break the fast. Glucose &lt;b&gt;under 3.9&lt;/b&gt; (or hypo symptoms), &lt;b&gt;over 16.7&lt;/b&gt;, or unwell/dehydrated."], [3, "Who. People with diabetes on steroids; also new hyperglycaemia without known diabetes."], [4, "Monitor. Capillary glucose before &lt;b&gt;lunch or evening meal&lt;/b&gt; (ideally afternoon)."]]},
+{ch:2,tag:"STEP 2 · RAMADAN AND STEROIDS",h:"Ramadan and steroids (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Treat if repeatedly over 12 mmol/L<\/h3><ul class=\"b\"><li><b>Morning gliclazide<\/b> (titrate) or <b>morning NPH insulin<\/b> (titrate)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>As steroids reduce<\/h3><ul class=\"b\"><li><b>Reduce<\/b> glucose-lowering treatment (hypo risk)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Type 1<\/h3><ul class=\"b\"><li>Increase insulin (often daytime/basal) per team<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Steroid hyperglycaemia: <b>morning gliclazide or NPH<\/b>, then <b>reduce<\/b> as the steroid tapers.<\/div>",b:[[1, "Treat if repeatedly over 12 mmol/L. &lt;b&gt;Morning gliclazide&lt;/b&gt; (titrate) or &lt;b&gt;morning NPH insulin&lt;/b&gt; (titrate)."], [2, "As steroids reduce. &lt;b&gt;Reduce&lt;/b&gt; glucose-lowering treatment (hypo risk)."], [3, "Type 1. Increase insulin (often daytime/basal) per team."], [4, "Steroid hyperglycaemia: morning gliclazide or NPH, then reduce as the steroid tapers."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Wants to fast in Ramadan<\/h3><ul class=\"b\"><li>Review <b>6–8 weeks<\/b> before; risk-stratify; advise high-risk not to fast; adjust medicines; teach when to break the fast; glucose checks don't break the fast<\/li><li>Hypos, dehydration<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Started on steroids<\/h3><ul class=\"b\"><li>Test pre-evening meal glucose; treat if repeatedly over 12; reduce as steroids taper<\/li><li>HHS risk<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Referral for elective surgery<\/h3><ul class=\"b\"><li>Aim <b>HbA1c under 69<\/b> before referral; include diabetes details in referral; peri-operative plan<\/li><li>Complications<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Day before / day of surgery<\/h3><ul class=\"b\"><li><b>Omit SGLT2i<\/b> (day before and day of); metformin per local guidance (omit if &gt;1 meal missed); basal insulin often reduced ~20%; tell anaesthetist about GLP-1 RA<\/li><li>DKA, hypos, aspiration<\/li><\/ul><\/div><\/div>",b:[[1, "Wants to fast in Ramadan. Review &lt;b&gt;6–8 weeks&lt;/b&gt; before; risk-stratify; advise high-risk not to fast; adjust medicines; teach when to break the fast; glucose checks don't break the fast. Hypos, dehydration."], [2, "Started on steroids. Test pre-evening meal glucose; treat if repeatedly over 12; reduce as steroids taper. HHS risk."], [3, "Referral for elective surgery. Aim &lt;b&gt;HbA1c under 69&lt;/b&gt; before referral; include diabetes details in referral; peri-operative plan. Complications."], [4, "Day before / day of surgery. &lt;b&gt;Omit SGLT2i&lt;/b&gt; (day before and day of); metformin per local guidance (omit if &gt;1 meal missed); basal insulin often reduced ~20%; tell anaesthetist about GLP-1 RA. DKA, hypos, aspiration."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Frail / care home<\/h3><ul class=\"b\"><li>Relax HbA1c target (individualised, often <b>53–70<\/b>); stop sulfonylureas where possible; simple once-daily regimens; monitor weight<\/li><li>Falls, hypos<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Last year of life<\/h3><ul class=\"b\"><li>Discuss goals; relax targets; stop statins and preventative drugs<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Last weeks, type 2<\/h3><ul class=\"b\"><li>Reduce/stop glucose-lowering drugs as intake falls; minimal monitoring<\/li><li>Avoid hypos<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Last weeks, type 1<\/h3><ul class=\"b\"><li><b>Keep once-daily basal<\/b> (reduced); occasional glucose checks<\/li><li>Prevent DKA<\/li><\/ul><\/div><\/div>",b:[[1, "Frail / care home. Relax HbA1c target (individualised, often &lt;b&gt;53–70&lt;/b&gt;); stop sulfonylureas where possible; simple once-daily regimens; monitor weight. Falls, hypos."], [2, "Last year of life. Discuss goals; relax targets; stop statins and preventative drugs."], [3, "Last weeks, type 2. Reduce/stop glucose-lowering drugs as intake falls; minimal monitoring. Avoid hypos."], [4, "Last weeks, type 1. &lt;b&gt;Keep once-daily basal&lt;/b&gt; (reduced); occasional glucose checks. Prevent DKA."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Last days<\/h3><ul class=\"b\"><li>Type 2 off insulin: stop monitoring; type 1: continue low basal, daily check; aim glucose ~6–15<\/li><li>Comfort<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"2\">At end of life in <b>type 1<\/b>, <b>keep some basal insulin<\/b> to prevent DKA.<\/div>",b:[[1, "Last days. Type 2 off insulin: stop monitoring; type 1: continue low basal, daily check; aim glucose ~6–15. Comfort."], [2, "At end of life in type 1, keep some basal insulin to prevent DKA."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Ramadan<\/h3><ul class=\"b\"><li>Prefer drugs with low hypo risk; adjust timing to iftar<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Steroids<\/h3><ul class=\"b\"><li>Gliclazide (morning, titrated) or NPH insulin (morning); review daily-weekly<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Surgery<\/h3><ul class=\"b\"><li>Written plan; SGLT2i restart when eating, drinking, ketones normal<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Frailty<\/h3><ul class=\"b\"><li>Deprescribe sulfonylureas; DPP-4i is low risk; avoid SGLT2i if dehydration-prone<\/li><\/ul><\/div><\/div>",b:[[1, "Ramadan. Prefer drugs with low hypo risk; adjust timing to iftar."], [2, "Steroids. Gliclazide (morning, titrated) or NPH insulin (morning); review daily-weekly."], [3, "Surgery. Written plan; SGLT2i restart when eating, drinking, ketones normal."], [4, "Frailty. Deprescribe sulfonylureas; DPP-4i is low risk; avoid SGLT2i if dehydration-prone."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>End of life<\/h3><ul class=\"b\"><li>Stop statins, ACEi if not needed; simplify; family and care team plan<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Steroid emergency card<\/h3><ul class=\"b\"><li>If on long-term steroids with adrenal suppression (Vol 2)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Type 1 wanting to fast<\/h3><ul class=\"b\"><li>Diabetes team (pre-Ramadan)<\/li><li>Before Ramadan<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Steroid hyperglycaemia over 20 or symptomatic<\/h3><ul class=\"b\"><li>Same-day assessment (HHS/DKA)<\/li><li>Same day<\/li><\/ul><\/div><\/div>",b:[[1, "End of life. Stop statins, ACEi if not needed; simplify; family and care team plan."], [2, "Steroid emergency card. If on long-term steroids with adrenal suppression (Vol 2)."], [3, "Type 1 wanting to fast. Diabetes team (pre-Ramadan). Before Ramadan."], [4, "Steroid hyperglycaemia over 20 or symptomatic. Same-day assessment (HHS/DKA). Same day."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>HbA1c over 69 awaiting surgery<\/h3><ul class=\"b\"><li>Optimise; diabetes team if needed<\/li><li>Before referral<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>End of life<\/h3><ul class=\"b\"><li>Palliative care team<\/li><li>As needed<\/li><\/ul><\/div><\/div>",b:[[1, "HbA1c over 69 awaiting surgery. Optimise; diabetes team if needed. Before referral."], [2, "End of life. Palliative care team. As needed."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li><b>Mr Rahman, 64<\/b>, has type 2 diabetes on <b>metformin M/R<\/b>, <b>dapagliflozin<\/b> and <b>gliclazide 80 mg twice daily<\/b>. HbA1c <b>55<\/b>. Ramadan starts in <b>7 weeks<\/b> and he wants to fast. He has no CKD or heart failure and had no hypos last year.<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Pre-Ramadan review; moderate risk (sulfonylurea); able to fast with adjustments<\/li><li><b>Diagnose<\/b>: Risk stratification; check eGFR, hydration, hypo history<\/li><li><b>Manage<\/b>: Education: glucose checks (don't break the fast), break fast if under 3.9 or over 16.7 or unwell; fluids at night<\/li><li><b>Prescribe<\/b>: Metformin M/R at iftar; dapagliflozin at iftar with extra fluids; gliclazide 80 mg at iftar, reduce or stop suhoor dose; review after Ramadan<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>When should the review happen?<\/h3><ul class=\"b\"><li><b>6–8 weeks<\/b> before Ramadan<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Gliclazide change?<\/h3><ul class=\"b\"><li>Main dose at <b>iftar<\/b>, <b>reduce<\/b> suhoor dose<\/li><\/ul><\/div><\/div>",b:[[1, "The case. &lt;b&gt;Mr Rahman, 64&lt;/b&gt;, has type 2 diabetes on &lt;b&gt;metformin M/R&lt;/b&gt;, &lt;b&gt;dapagliflozin&lt;/b&gt; and &lt;b&gt;gliclazide 80 mg twice daily&lt;/b&gt;. HbA1c &lt;b&gt;55&lt;/b&gt;. Ramadan starts in &lt;b&gt;7 weeks&lt;/b&gt; and he wants to fast. He has no CKD or heart failure and had no hypos last year."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Pre-Ramadan review; moderate risk (sulfonylurea); able to fast with adjustments. &lt;b&gt;Diagnose&lt;/b&gt;: Risk stratification; check eGFR, hydration, hypo history. &lt;b&gt;Manage&lt;/b&gt;: Education: glucose checks (don't break the fast), break fast if under 3.9 or over 16.7 or unwell; fluids at night. &lt;b&gt;Prescribe&lt;/b&gt;: Metformin M/R at iftar; dapagliflozin at iftar with extra fluids; gliclazide 80 mg at iftar, reduce or stop suhoor dose; review after Ramadan."], [3, "When should the review happen?. &lt;b&gt;6–8 weeks&lt;/b&gt; before Ramadan."], [4, "Gliclazide change?. Main dose at &lt;b&gt;iftar&lt;/b&gt;, &lt;b&gt;reduce&lt;/b&gt; suhoor dose."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>SGLT2i risk?<\/h3><ul class=\"b\"><li><b>Dehydration<\/b>, DKA: take at iftar, drink fluids<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>When to break the fast?<\/h3><ul class=\"b\"><li>Glucose <b>under 3.9<\/b> or <b>over 16.7<\/b>, or unwell<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Does testing break the fast?<\/h3><ul class=\"b\"><li><b>No<\/b><\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Special-circumstance questions test <b>Ramadan adjustments<\/b>, <b>steroid patterns<\/b>, <b>surgery rules<\/b>, <b>relaxed targets<\/b> and <b>end-of-life basal insulin<\/b>.<\/div>",b:[[1, "SGLT2i risk?. &lt;b&gt;Dehydration&lt;/b&gt;, DKA: take at iftar, drink fluids."], [2, "When to break the fast?. Glucose &lt;b&gt;under 3.9&lt;/b&gt; or &lt;b&gt;over 16.7&lt;/b&gt;, or unwell."], [3, "Does testing break the fast?. &lt;b&gt;No&lt;/b&gt;."], [4, "Special-circumstance questions test Ramadan adjustments, steroid patterns, surgery rules, relaxed targets and end-of-life basal insulin."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Checking only fasting glucose on steroids<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Before lunch or the evening meal (afternoon), when steroid effects peak: Morning steroids raise glucose later in the…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Not reducing glucose-lowering drugs as steroids taper<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Morning gliclazide (titrated), or morning NPH insulin, and reduce as the steroid dose falls: Morning treatment matches…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Leaving gliclazide at suhoor unchanged in Ramadan<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Take the main dose at iftar and reduce or omit the suhoor dose: Long fasting days increase sulfonylurea hypo risk.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT17)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Steroid pattern<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>SU in Ramadan, breaking fast<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Steroid treatment, surgery, frailty, end of life, Ramadan risk<\/div><div class=\"num r\" data-i=\"4\"><b>Pearl<\/b>Special-circumstance questions test Ramadan adjustments, steroid patterns, surgery rules, relaxed targets and end-of-life basal insulin.<\/div><\/div>",b:[[1, "Recognise: Steroid pattern."], [2, "Diagnose: SU in Ramadan, breaking fast."], [3, "Decisions: Steroid treatment, surgery, frailty, end of life, Ramadan risk."], [4, "Special-circumstance questions test Ramadan adjustments, steroid patterns, surgery rules, relaxed targets and end-of-life basal insulin."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>
