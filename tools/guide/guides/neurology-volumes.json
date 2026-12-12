@@ -1,7 +1,11 @@
 {
  "superseded": [
+  "epilepsy.html",
   "migraine-primary-headache.html",
-  "neuro-examination-localisation.html"
+  "mnd-myasthenia-gbs.html",
+  "movement-spinal-cord-other-neuro.html",
+  "neuro-examination-localisation.html",
+  "parkinsons-tremor.html"
  ],
  "lessons": {
   "headache-red-flags.html": [
@@ -163,6 +167,110 @@
    "Assessing transient loss of consciousness: the witness history, telling vasovagal syncope, situational syncope, orthostatic hypotension, cardiac syncope, epileptic seizures and dissociative (non-epileptic) attacks apart, the 12-lead ECG for everyone, red flags needing cardiac assessment within 24 hours, when to refer to a first seizure clinic, and driving advice",
    "blackouts-tloc.html",
    4
+  ],
+  "first-seizure.html": [
+   21,
+   2,
+   "First seizure",
+   "Assessing an adult after a first suspected seizure: the witness history, provoked vs unprovoked seizures (alcohol withdrawal, hypoglycaemia, hyponatraemia, drugs, sleep deprivation, acute brain injury), when to send to hospital and when to refer to a first seizure clinic within 2 weeks, the ECG and bloods, why GPs don't start antiseizure medicines, safety advice, and driving rules",
+   "first-seizure.html",
+   4
+  ],
+  "epilepsy-treatment.html": [
+   22,
+   2,
+   "Epilepsy: diagnosis and drug treatment",
+   "What epilepsy is, seizure types (focal, generalised tonic-clonic, absence, myoclonic, atonic), who diagnoses it, first-line antiseizure medicines by seizure type and sex, side effects and interactions (lamotrigine, levetiracetam, carbamazepine, phenytoin, valproate), brand switching categories, monitoring, annual review, mood and bone health, and stopping treatment",
+   "epilepsy-treatment.html",
+   5
+  ],
+  "epilepsy-women-pregnancy.html": [
+   23,
+   2,
+   "Epilepsy in women: contraception, pregnancy and valproate",
+   "Contraception with enzyme-inducing antiseizure medicines and with lamotrigine, emergency contraception, the valproate and topiramate pregnancy prevention programmes, safer medicines in pregnancy, high-dose folic acid, what to do when a woman on antiseizure medicine becomes pregnant, seizures in pregnancy, breastfeeding, menstrual (catamenial) epilepsy, menopause and HRT, and valproate advice for men",
+   "epilepsy-women-pregnancy.html",
+   5
+  ],
+  "epilepsy-emergencies-safety.html": [
+   24,
+   2,
+   "Epilepsy: prolonged seizures, rescue medicines, safety and SUDEP",
+   "Seizure first aid, when a seizure is an emergency, status epilepticus and cluster seizures, buccal midazolam and individual emergency care plans, when to call 999, sudden unexpected death in epilepsy (SUDEP) and how to reduce it, everyday safety (bathing, swimming, heights, cooking, sleep, alcohol, photosensitivity), and practical support (prescription exemption, work, travel, learning disability)",
+   "epilepsy-emergencies-safety.html",
+   3
+  ],
+  "parkinsons-disease.html": [
+   25,
+   2,
+   "Parkinson's disease",
+   "Recognising Parkinson's disease (bradykinesia with rest tremor, rigidity or postural instability), non-motor features, telling it apart from drug-induced parkinsonism, essential tremor and atypical parkinsonism, referring quickly and untreated, first-line drugs (levodopa, dopamine agonists, MAO-B inhibitors), side effects (impulse control disorders, sleepiness, hallucinations, dyskinesia, wearing off), time-critical medicines in hospital, drugs to avoid, non-motor management, driving and palliative care",
+   "parkinsons-disease.html",
+   5
+  ],
+  "tremor.html": [
+   26,
+   2,
+   "Tremor (essential, drug-induced and other)",
+   "Classifying tremor by when it happens (rest, postural, action, intention), essential tremor, enhanced physiological tremor (anxiety, caffeine, thyrotoxicosis, drugs, alcohol withdrawal), drug causes (salbutamol, lithium, valproate, SSRIs, amiodarone, ciclosporin and tacrolimus), Parkinson's tremor, cerebellar tremor, functional tremor, asterixis, tests, and treatment (propranolol, primidone, specialist options)",
+   "tremor.html",
+   3
+  ],
+  "ataxia-unsteadiness-falls.html": [
+   27,
+   2,
+   "Unsteadiness, ataxia and falls (including cerebellar disease)",
+   "Assessing unsteadiness: cerebellar, sensory and vestibular ataxia, causes of cerebellar disease (alcohol, stroke, MS, drugs, B12 and vitamin E deficiency, hypothyroidism, tumours, paraneoplastic and inherited ataxias), normal pressure hydrocephalus, Wernicke's, and falls in older people: multifactorial assessment, medicines that cause falls, strength and balance training, bone health and home safety",
+   "ataxia-unsteadiness-falls.html",
+   3
+  ],
+  "other-movement-disorders.html": [
+   28,
+   2,
+   "Other movement disorders: dystonia, chorea, Huntington's disease and drug-induced",
+   "Recognising dystonia (cervical dystonia, blepharospasm, writer's cramp) and acute dystonic reactions to antiemetics and antipsychotics, chorea (Huntington's disease, drugs, pregnancy and the pill, Sydenham's, SLE, thyrotoxicosis), Huntington's genetics and predictive testing, tardive dyskinesia and akathisia, tics, hemiballismus, and the emergencies neuroleptic malignant syndrome and serotonin syndrome",
+   "other-movement-disorders.html",
+   2
+  ],
+  "restless-legs-syndrome.html": [
+   29,
+   2,
+   "Restless legs syndrome",
+   "Diagnosing restless legs syndrome from the four features, mimics (cramps, akathisia, neuropathy), secondary causes (iron deficiency, pregnancy, kidney disease, neuropathy, drugs), checking ferritin and treating iron deficiency, non-drug measures, drug treatment (gabapentinoids and dopamine agonists), augmentation and impulse control problems, and pregnancy",
+   "restless-legs-syndrome.html",
+   3
+  ],
+  "multiple-sclerosis.html": [
+   30,
+   2,
+   "Multiple sclerosis (including optic neuritis)",
+   "Recognising MS (optic neuritis, sensory and motor episodes, internuclear ophthalmoplegia, Lhermitte's sign, Uhthoff's phenomenon), relapsing and progressive types, referral to neurology, relapses and pseudo-relapses, steroid treatment of relapses, disease-modifying therapies, managing fatigue, spasticity, bladder, pain, mood and cognition, pregnancy, vaccines, smoking and driving",
+   "multiple-sclerosis.html",
+   4
+  ],
+  "motor-neurone-disease.html": [
+   31,
+   2,
+   "Motor neurone disease",
+   "Recognising motor neurone disease (progressive weakness, wasting, fasciculation, cramps, speech and swallowing problems, mixed upper and lower motor neurone signs, no sensory loss), its types, benign fasciculation, urgent referral, riluzole, the multidisciplinary team, breathing (non-invasive ventilation), nutrition (gastrostomy), saliva, cramps, communication, cognition and mood, advance care planning and end of life",
+   "motor-neurone-disease.html",
+   3
+  ],
+  "myasthenia-gravis.html": [
+   32,
+   2,
+   "Myasthenia gravis",
+   "Recognising myasthenia gravis (fatigable weakness, ptosis, diplopia, bulbar and limb weakness, ocular vs generalised), antibodies and thymoma, myasthenic crisis, drugs that worsen myasthenia, pyridostigmine and immunosuppression, pregnancy, and differentials (Lambert-Eaton, botulism, MND, third nerve palsy)",
+   "myasthenia-gravis.html",
+   3
+  ],
+  "myopathy-raised-ck-statins.html": [
+   33,
+   2,
+   "Muscle problems: myopathy, raised CK and statin myopathy",
+   "Assessing muscle weakness and pain (myopathy vs neuropathy vs joint), causes of myopathy (drugs, thyroid, steroids, alcohol, inflammatory myositis, muscular dystrophy), interpreting a raised CK (exercise, ethnicity, injections, hypothyroidism), statin-associated muscle symptoms and the CK thresholds, rhabdomyolysis, inflammatory myositis and its cancer link, polymyalgia rheumatica, and when to refer",
+   "myopathy-raised-ck-statins.html",
+   3
   ]
  }
 }

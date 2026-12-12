@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myasthenia gravis · Neurology · Volume 2 · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a revision lesson that plays like a video, then lets you touch the numbers
+   IDEA the Core Cardiology guide come to life: same ink, red and step colours, scenes that build as they are narrated
+   PICTURE the player stage itself: each scene animates in, with live sliders, gauges and a quiz inside it
+   COLOUR ink #16212a ground in the controls, white stage, red #b3263a accent, step colours blue, teal, amber, purple
+   TYPE Bricolage Grotesque headings (the guide's own face) + Atkinson Hyperlegible text
+   LAYOUT laptop: chapter rail on top, stage, caption bar, controls; phone: same order stacked, controls wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0f1519);--stage:light-dark(#ffffff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dfe3e6,#2a3a44);--soft:light-dark(#f4f6f6,#1c2a33);--red:light-dark(#b3263a,#ff7385);--blue:light-dark(#2f66d0,#79a2f2);--teal:light-dark(#0b8577,#3cc7b3);--amber:light-dark(#b86e00,#f1aa45);--purple:light-dark(#7b46c7,#b08cf0);--bar:#16212a;--okbg:light-dark(#e3f4f0,#123630);--stopbg:light-dark(#fbe6e9,#3d1820)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+h1{font:800 clamp(26px,3.4vw,38px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rail button{font:700 14px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:30px;padding:8px 14px;min-height:38px;background:var(--line);color:var(--mut);cursor:pointer}
+.rail button.on{color:#fff;background:var(--c)}
+.rail button:focus-visible,.ctl button:focus-visible,.ctl select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.player{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.stage{position:relative;min-height:540px;padding:26px clamp(16px,3vw,36px) 22px}
+.tag{display:inline-block;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:5px;padding:4px 10px}
+.stage h2{font:800 clamp(24px,3vw,36px)/1.1 "Bricolage Grotesque",sans-serif;margin:10px 0 18px;letter-spacing:-.01em}
+.r:not(.in){display:none}
+.r.in{animation:rin .5s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.card.red h3{color:var(--red)}.card.amber h3{color:var(--amber)}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b li{position:relative;padding:5px 8px 5px 26px;border-radius:8px;margin-bottom:2px}
+ul.b li:before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+ol.dec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+ol.dec li{counter-increment:n;display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,22px);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.dec li:before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+ol.dec li span{display:block}
+.title{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.big{font:800 clamp(70px,11vw,130px)/.9 "Bricolage Grotesque",sans-serif;color:var(--red)}
+.title p{margin:6px 0 0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .3s,border-color .3s}
+.chip small{display:block;font-weight:700;margin-top:4px}
+.chip.q{background:var(--okbg);border-color:var(--teal)}.chip.q small{color:var(--teal)}
+.chip.t{background:var(--stopbg);border-color:var(--red)}.chip.t small{color:var(--red)}
+.chip.sel{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.try{margin-top:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:14px 16px}
+.try h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--c)}
+.meter{margin:6px 0 12px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .val{font:800 26px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;display:flex;overflow:hidden;margin:8px 0 2px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transition:left .6s ease}
+.tw{position:relative}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:700;margin-top:4px;transition:background .3s}
+.verdict.ok{background:var(--okbg);color:var(--teal)}.verdict.mid{background:color-mix(in srgb,var(--amber) 16%,var(--stage));color:var(--amber)}.verdict.stop{background:var(--stopbg);color:var(--red)}
+.dosebox{text-align:center;padding:22px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.pill{font:800 clamp(30px,4.4vw,48px) "Bricolage Grotesque",sans-serif;padding:10px 26px;border-radius:60px;background:color-mix(in srgb,var(--amber) 18%,var(--stage));color:var(--amber);transition:transform .35s,background .3s,color .3s}
+.pill.hi{background:var(--red);color:#fff}
+.pill.pop{transform:scale(1.08)}
+.plist{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;margin-bottom:16px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .4s,background .4s}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.st.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--stage))}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{font:800 clamp(34px,5vw,54px) "Bricolage Grotesque",sans-serif;line-height:1}
+.fallbar{position:relative;height:22px;background:var(--line);border-radius:11px;margin:12px 0 26px}
+.fallbar span{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--red);transition:width .6s ease,background .3s}
+.fallbar em{position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px dashed var(--teal)}
+.fallbar em:after{content:"40% aim";position:absolute;top:30px;left:-26px;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--teal);white-space:nowrap;font-style:normal}
+.ladder{display:grid;gap:8px}
+.rung{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+.rung b{display:block;font:700 17px "Bricolage Grotesque",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:8px}
+.qz .stem{font-size:clamp(17px,2vw,20px);margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt i{font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--teal)}.opt.right i{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--stopbg);border-color:var(--red)}.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--teal);background:var(--okbg);border-radius:8px;padding:10px 14px}
+.fb.no{border-color:var(--red);background:var(--stopbg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.qdots span.ok{background:var(--teal)}.qdots span.no{background:var(--red)}.qdots span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--stage);cursor:pointer}
+.btn.ghost{background:var(--line);color:var(--ink)}
+.cap{background:var(--bar);color:#fff;min-height:74px;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,36px);font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+.cap:before{content:"";width:5px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--c);flex:none}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.ctl button{font:700 15px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ctl button.play{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl .grow{flex:1}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ctl select{font:16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:8px;min-height:40px;padding:0 6px;max-width:230px}
+.prog{height:5px;background:var(--line)}
+.prog span{display:block;height:100%;background:var(--c);transition:width .4s}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.r.in{animation:none}.pulse{animation:none}.pin,.fallbar span{transition:none}}
+@media(max-width:760px){.g2,.g3,.calc{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}.title{grid-template-columns:minmax(0,1fr);gap:8px}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ty b{display:block;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.strips{display:grid;gap:8px;margin-bottom:14px}
+.strip svg{display:block;width:100%;height:64px;border-radius:8px}
+.cap2{font-size:15px;margin-bottom:3px}.cap2 span{color:var(--mut)}
+.strip.in .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tog{font:inherit;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.tog b{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.tog.on{background:color-mix(in srgb,var(--c) 14%,var(--stage));border-color:var(--c)}.tog.on b{color:var(--c)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.scorebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.scorebox .res{font-size:clamp(56px,8vw,88px)}
+.pearl{margin-top:14px;border:2px dashed color-mix(in srgb,var(--red) 50%,transparent);border-radius:12px;padding:12px 16px}
+.sl{margin-bottom:8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.drow b{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--c)}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.togs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.strip.in .ln{animation:none;stroke-dashoffset:0}}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc1{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sc1 p{margin:0 0 8px;font-weight:700}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.sbtn button.right{background:var(--okbg);border-color:var(--teal);color:var(--teal);font-weight:700}
+.sbtn button.wrong{background:var(--stopbg);border-color:var(--red);color:var(--red)}
+.sfb{font-size:15px;margin-top:6px}.sfb.ok{color:var(--teal)}.sfb.no{color:var(--red)}
+@media(max-width:820px){.scn{grid-template-columns:minmax(0,1fr)}}
+.exitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#dfe3e6)}
+.exitbar a{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px}
+.exitbar .exit{background:var(--c,#16212a);color:#fff}
+.exitbar .exit2{border:1px solid var(--line,#dfe3e6);color:inherit}
+.exitbar a:hover{text-decoration:underline}
+.exitbar.now{box-shadow:none}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:8px;font-weight:700;color:var(--mut)"><a href="../" style="color:inherit;text-decoration:none">← Home</a> <span aria-hidden="true">›</span> <a href="./" style="color:inherit;text-decoration:none">Neurology · Volume 2</a></nav>
+<h1>Myasthenia gravis</h1>
+<p class="sub">Topic 12 of Core Neurology for the GP AKT · Volume 2, as a narrated lesson. Press play, or tap any chapter. Try every interactive yourself.</p>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<section class="player" id="player" aria-label="Lesson player">
+<div class="prog"><span id="prog"></span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap" id="cap">Press play to start. The narration uses a voice on your device.</div>
+<div class="ctl">
+<button id="prev" aria-label="Previous scene">◀</button>
+<button class="play" id="play">▶ Play</button>
+<button id="next" aria-label="Next scene">▶▶</button>
+<span class="grow"></span>
+<label for="speed">Speed <select id="speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+<label for="voice">Voice <select id="voice"><option value="">Captions only</option></select></label>
+</div>
+</section>
+<p class="hint" id="vhint">For the most natural voice, choose one marked Natural, Enhanced, Premium or Siri, if your device has one. Microsoft Edge offers natural online voices; on iPhone and Mac you can download Enhanced voices in your Accessibility settings.</p>
+</div>
+<script>
+{
+const C={0:"light-dark(#16212a,#3a4a55)",1:"var(--blue)",2:"var(--teal)",3:"var(--amber)",4:"var(--purple)",5:"var(--red)",6:"light-dark(#16212a,#3a4a55)"};
+const CH=["Intro","1 Recognise","2 Diagnose","3 Manage","4 Prescribe","5 Quiz","Recap"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),cap=$("cap"),playB=$("play"),voiceS=$("voice"),speedS=$("speed");
+
+/* ---------- Myasthenia gravis data ---------- */
+const QS=[["A 30-year-old woman has a drooping right eyelid and double vision that are worse in the evenings. Her jaw tires when chewing. Pupils and reflexes are normal. What is the most likely diagnosis?", ["Third nerve palsy", "Myasthenia gravis", "Horner syndrome", "Multiple sclerosis", "Bell's palsy"], 1, "Myasthenia gravis. Fatigable ptosis, diplopia and jaw fatigue with normal pupils suggest myasthenia."], ["A 45-year-old man with known myasthenia gravis has a chest infection. He now has a nasal voice, coughs when he drinks and feels breathless lying flat. What is the most appropriate action?", ["Oral antibiotics and review in 48 hours", "Arrange CT chest", "Increase pyridostigmine and review next week", "Start prednisolone 60 mg", "Emergency hospital admission for suspected myasthenic crisis"], 4, "Emergency hospital admission for suspected myasthenic crisis. Bulbar and respiratory weakness with infection suggests impending crisis."], ["A 50-year-old woman with myasthenia gravis needs an antibiotic for a urinary tract infection. Which antibiotic is best avoided?", ["Nitrofurantoin", "Cefalexin", "Ciprofloxacin", "Amoxicillin", "Fosfomycin"], 2, "Ciprofloxacin. Fluoroquinolones can worsen myasthenia."], ["A 58-year-old man with myasthenia gravis has new hypertension and angina. Which drug class may worsen his myasthenia?", ["ACE inhibitors", "Nitrates", "Beta-blockers", "Angiotensin receptor blockers", "Thiazide-like diuretics"], 2, "Beta-blockers. Beta-blockers can worsen myasthenia."], ["A 35-year-old woman started pyridostigmine for myasthenia. She has abdominal cramps, diarrhoea and excessive sweating. What is the most likely cause?", ["Cholinergic side effects of pyridostigmine", "Gastroenteritis", "Thyrotoxicosis", "Myasthenic crisis", "Irritable bowel syndrome"], 0, "Cholinergic side effects of pyridostigmine. Pyridostigmine increases acetylcholine, causing muscarinic effects."], ["A 65-year-old smoker has proximal leg weakness that improves after repeated effort, a dry mouth and reduced reflexes. What is the most likely diagnosis?", ["Myasthenia gravis", "Guillain-Barre syndrome", "Motor neurone disease", "Polymyalgia rheumatica", "Lambert-Eaton myasthenic syndrome (associated with small cell lung cancer)"], 4, "Lambert-Eaton myasthenic syndrome (associated with small cell lung cancer). Improvement with effort, autonomic features and reduced reflexes suggest Lambert-Eaton."], ["A 28-year-old woman has newly diagnosed AChR antibody-positive myasthenia. Which investigation should follow?", ["Brain MRI", "Muscle biopsy", "Lumbar puncture", "CT chest for thymoma", "Echocardiogram"], 3, "CT chest for thymoma. Thymoma occurs in about 10% of MG."], ["A 40-year-old man has a sudden painful droop of the left eyelid; the eye is 'down and out' and the pupil is dilated. What is the most appropriate action?", ["Check AChR antibodies and refer routinely", "Emergency referral for a compressive third nerve palsy (possible aneurysm)", "Ice-pack test", "Start pyridostigmine", "Reassure"], 1, "Emergency referral for a compressive third nerve palsy (possible aneurysm). A painful pupil-involving third nerve palsy suggests a posterior communicating artery aneurysm."], ["A 38-year-old woman with myasthenia gravis is 34 weeks pregnant and develops pre-eclampsia. Which treatment must be used with great caution or avoided?", ["Labetalol is always fine", "Nifedipine", "Antenatal corticosteroids", "Magnesium sulfate", "Paracetamol"], 3, "Magnesium sulfate. Magnesium can precipitate myasthenic crisis."], ["A 55-year-old man with generalised myasthenia is starting prednisolone. What is the recommended approach?", ["Start at a low dose and increase gradually, because high starting doses can cause an initial worsening", "Start at 60 mg daily", "Avoid steroids completely", "Use only intravenous methylprednisolone", "Give for 5 days only"], 0, "Start at a low dose and increase gradually, because high starting doses can cause an initial worsening. Steroids can cause transient worsening of MG."]];
+const SRT18=[["Missing fatigability (ptosis worse in the evening)", "Trap", "An exam trap"], ["Myasthenia gravis: Fatigable ptosis, diplopia and jaw fatigue with normal pupils suggest myasthenia.", "Correct", ""], ["Missing myasthenic crisis (breathing, swallowing)", "Trap", "An exam trap"], ["Emergency hospital admission for suspected myasthenic crisis: Bulbar and respiratory weakness with infection suggests…", "Correct", ""], ["Prescribing gentamicin, clarithromycin, ciprofloxacin or beta-blockers", "Trap", "An exam trap"], ["Ciprofloxacin: Fluoroquinolones can worsen myasthenia.", "Correct", ""]];
+
+/* ---------- shared lesson helpers ---------- */
+function bindSorter(data){stage.querySelectorAll(".sc1").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=data[d.dataset.a],ok=b.dataset.o===s[1];d.querySelectorAll("button").forEach(x=>x.classList.toggle("right",x.dataset.o===s[1]));if(!ok)b.classList.add("wrong");const f=d.querySelector(".sfb");f.className="sfb "+(ok?"ok":"no");f.textContent=(ok?"Correct: ":"Answer: "+s[1]+". ")+s[2]}))}
+function pick(id,P,k){if(!$(id+"p"))return;stage.querySelectorAll("[data-pk]").forEach(b=>b.classList.toggle("on",b.dataset.pk===k));const v=P[k];$(id+"q").textContent=v[0];$(id+"p").textContent=v[1];$(id+"n").textContent=v[2];const p=$(id+"p");p.style.color=v[3]==="red"?"var(--red)":v[3]==="teal"?"var(--teal)":"";p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),350)}
+function bindPick(id,P){stage.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(id,P,b.dataset.pk))}
+let TG=new Set();
+function upTog(T,F){if(!$("tgs"))return;stage.querySelectorAll("[data-tg]").forEach(b=>{const on=TG.has(+b.dataset.tg);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const s=[...TG].reduce((a,k)=>a+T[k][1],0),r=F(s);$("tgh").textContent=r[0];$("tgs").textContent=r[1];$("tgs").style.color=r[2]==="stop"?"var(--red)":r[2]==="mid"?"var(--amber)":"var(--teal)";const v=$("tgv");v.className="verdict "+r[2];v.textContent=r[3]}
+function bindTog(T,F){TG=new Set();stage.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=+b.dataset.tg;TG.has(k)?TG.delete(k):TG.add(k);upTog(T,F)});upTog(T,F)}
+function setTog(T,F,ks){TG=new Set(ks);upTog(T,F)}
+
+/* ---------- scenes ---------- */
+const S=[
+{ch:0,tag:"TOPIC 12",h:"What the AKT tests",html:()=>"<div class=\"title r in\" data-i=\"0\"><div class=\"big\">12<\/div><div><b style=\"font-size:20px\">Myasthenia gravis<\/b><p>Recognising myasthenia gravis (fatigable weakness, ptosis, diplopia, bulbar and limb weakness, ocular vs generalised), antibodies and thymoma, myasthenic crisis, drugs that worsen myasthenia, pyridostigmine and immunosuppression, pregnancy, and differentials (Lambert-Eaton, botulism, MND, third nerve palsy)<\/p><\/div><\/div><ol class=\"dec\"><li class=\"r\" data-i=\"1\"><span><b>recognition<\/b><\/span><\/li><li class=\"r\" data-i=\"2\"><span><b>types<\/b><\/span><\/li><li class=\"r\" data-i=\"3\"><span><b>tests<\/b><\/span><\/li><li class=\"r\" data-i=\"4\"><span><b>urgent action<\/b><\/span><\/li><li class=\"r\" data-i=\"5\"><span><b>drugs that worsen MG<\/b><\/span><\/li><\/ol>",b:[[0, "Topic 12: Myasthenia gravis."], [1, "recognition."], [2, "types."], [3, "tests."], [4, "urgent action."], [5, "drugs that worsen MG."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>What myasthenia gravis is<\/h3><ul class=\"b\"><li>Myasthenia gravis (MG) is an autoimmune disease of the neuromuscular junction. Antibodies (usually against the acetylcholine receptor, sometimes MuSK) reduce transmission from nerve to muscle, so muscles tire with use (fatigability) and recover with rest. It…<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>What myasthenia gravis is<\/h3><ul class=\"b\"><li>About 1 in 10 have a thymoma, and many young patients have thymic hyperplasia. MG is associated with other autoimmune disease, especially thyroid disease. It's treatable: most people do well with pyridostigmine, immunosuppression and sometimes thymectomy, but…<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Ocular MG<\/h3><ul class=\"b\"><li>Ptosis and diplopia only (about 15% stay ocular)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Generalised MG<\/h3><ul class=\"b\"><li>Bulbar, neck, limb and respiratory muscles<\/li><\/ul><\/div><\/div>",b:[[1, "What myasthenia gravis is. Myasthenia gravis (MG) is an autoimmune disease of the neuromuscular junction. Antibodies (usually against the acetylcholine receptor, sometimes MuSK) reduce transmission from nerve to muscle, so muscles tire with use (fatigability) and recover with rest. It…."], [2, "What myasthenia gravis is. About 1 in 10 have a thymoma, and many young patients have thymic hyperplasia. MG is associated with other autoimmune disease, especially thyroid disease. It's treatable: most people do well with pyridostigmine, immunosuppression and sometimes thymectomy, but…."], [3, "Ocular MG. Ptosis and diplopia only (about 15% stay ocular)."], [4, "Generalised MG. Bulbar, neck, limb and respiratory muscles."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Seronegative MG<\/h3><ul class=\"b\"><li>No detectable antibodies<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Why it matters in UK general practice<\/h3><ul class=\"b\"><li>GPs see the first <b>intermittent<\/b> symptoms (droopy eyelid, double vision, tired jaw), which are easily missed. They also prescribe for people with MG, so need to know which <b>drugs worsen<\/b> it, and must recognise <b>crisis<\/b>.<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Fatigability<\/h3><ul class=\"b\"><li>Weakness that worsens with repeated use<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Myasthenic crisis<\/h3><ul class=\"b\"><li>Respiratory or bulbar weakness needing ventilation or airway support<\/li><\/ul><\/div><\/div>",b:[[1, "Seronegative MG. No detectable antibodies."], [2, "Why it matters in UK general practice. GPs see the first &lt;b&gt;intermittent&lt;/b&gt; symptoms (droopy eyelid, double vision, tired jaw), which are easily missed. They also prescribe for people with MG, so need to know which &lt;b&gt;drugs worsen&lt;/b&gt; it, and must recognise &lt;b&gt;crisis&lt;/b&gt;."], [3, "Fatigability. Weakness that worsens with repeated use."], [4, "Myasthenic crisis. Respiratory or bulbar weakness needing ventilation or airway support."]]},
+{ch:0,tag:"START HERE · THE BASICS",h:"The basics (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Cholinergic crisis<\/h3><ul class=\"b\"><li>Weakness from too much anticholinesterase (rare)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Thymoma<\/h3><ul class=\"b\"><li>Tumour of the thymus<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Lambert-Eaton syndrome<\/h3><ul class=\"b\"><li>Pre-synaptic autoimmune disorder, often with small cell lung cancer<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">Ptosis and diplopia that are <b>worse in the evening<\/b> with <b>normal pupils<\/b> = think <b>myasthenia<\/b>.<\/div>",b:[[1, "Cholinergic crisis. Weakness from too much anticholinesterase (rare)."], [2, "Thymoma. Tumour of the thymus."], [3, "Lambert-Eaton syndrome. Pre-synaptic autoimmune disorder, often with small cell lung cancer."], [4, "Ptosis and diplopia that are worse in the evening with normal pupils = think myasthenia."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Fatigable weakness<\/h3><ul class=\"b\"><li>Worse at the <b>end of the day<\/b>, after exertion; better after rest<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Ptosis<\/h3><ul class=\"b\"><li>Often asymmetrical; worse on <b>sustained upgaze<\/b>; <b>pupils normal<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Diplopia<\/h3><ul class=\"b\"><li>Variable, not fitting a single nerve<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Bulbar<\/h3><ul class=\"b\"><li>Nasal or slurred speech during talking, <b>jaw tiring<\/b> while chewing, swallowing difficulty<\/li><\/ul><\/div><\/div>",b:[[1, "Fatigable weakness. Worse at the &lt;b&gt;end of the day&lt;/b&gt;, after exertion; better after rest."], [2, "Ptosis. Often asymmetrical; worse on &lt;b&gt;sustained upgaze&lt;/b&gt;; &lt;b&gt;pupils normal&lt;/b&gt;."], [3, "Diplopia. Variable, not fitting a single nerve."], [4, "Bulbar. Nasal or slurred speech during talking, &lt;b&gt;jaw tiring&lt;/b&gt; while chewing, swallowing difficulty."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Facial<\/h3><ul class=\"b\"><li>Weak eye closure, 'snarling' smile<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Neck and proximal limbs<\/h3><ul class=\"b\"><li>Head drop, difficulty lifting arms (hair washing), climbing stairs<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Respiratory<\/h3><ul class=\"b\"><li>Breathlessness, especially lying flat<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Normal<\/h3><ul class=\"b\"><li><b>Reflexes<\/b>, <b>sensation<\/b>, <b>pupils<\/b>; no wasting (usually)<\/li><\/ul><\/div><\/div>",b:[[1, "Facial. Weak eye closure, 'snarling' smile."], [2, "Neck and proximal limbs. Head drop, difficulty lifting arms (hair washing), climbing stairs."], [3, "Respiratory. Breathlessness, especially lying flat."], [4, "Normal. &lt;b&gt;Reflexes&lt;/b&gt;, &lt;b&gt;sensation&lt;/b&gt;, &lt;b&gt;pupils&lt;/b&gt;; no wasting (usually)."]]},
+{ch:1,tag:"STEP 1 · RECOGNISE",h:"Recognise (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Recognising myasthenia<\/h3><ul class=\"b\"><li><b>Classic exam stem:<\/b> 'A 32-year-old woman has a droopy left eyelid and double vision in the evenings, and her jaw gets tired when eating. Pupils are normal; ptosis worsens on sustained upward gaze.'<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Third nerve palsy<\/h3><ul class=\"b\"><li>Ptosis with eye 'down and out'; <b>dilated pupil<\/b> if compressive (aneurysm): emergency<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Horner syndrome<\/h3><ul class=\"b\"><li>Mild ptosis with <b>small pupil<\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Lambert-Eaton<\/h3><ul class=\"b\"><li>Proximal leg weakness that <b>improves<\/b> with repeated effort, <b>reduced reflexes<\/b>, dry mouth; <b>small cell lung cancer<\/b><\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\"><b>Pupil involvement<\/b> points away from myasthenia (third nerve palsy, Horner, botulism).<\/div>",b:[[1, "Recognising myasthenia. &lt;b&gt;Classic exam stem:&lt;/b&gt; 'A 32-year-old woman has a droopy left eyelid and double vision in the evenings, and her jaw gets tired when eating. Pupils are normal; ptosis worsens on sustained upward gaze.'."], [2, "Third nerve palsy. Ptosis with eye 'down and out'; &lt;b&gt;dilated pupil&lt;/b&gt; if compressive (aneurysm): emergency."], [3, "Horner syndrome. Mild ptosis with &lt;b&gt;small pupil&lt;/b&gt;."], [4, "Lambert-Eaton. Proximal leg weakness that &lt;b&gt;improves&lt;/b&gt; with repeated effort, &lt;b&gt;reduced reflexes&lt;/b&gt;, dry mouth; &lt;b&gt;small cell lung cancer&lt;/b&gt;."], [5, "Pupil involvement points away from myasthenia (third nerve palsy, Horner, botulism)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Acetylcholine receptor antibodies<\/h3><ul class=\"b\"><li>Positive in about 85% of generalised and 50% of ocular MG<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>MuSK antibodies<\/h3><ul class=\"b\"><li>If AChR negative<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>TFTs<\/h3><ul class=\"b\"><li>Associated thyroid disease<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>CT or MRI chest<\/h3><ul class=\"b\"><li><b style=\"color:var(--red)\"><b>Thymoma<\/b><\/b> (specialist)<\/li><\/ul><\/div><\/div>",b:[[1, "Acetylcholine receptor antibodies. Positive in about 85% of generalised and 50% of ocular MG."], [2, "MuSK antibodies. If AChR negative."], [3, "TFTs. Associated thyroid disease."], [4, "CT or MRI chest. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Thymoma&lt;/b&gt;&lt;/b&gt; (specialist)."]]},
+{ch:2,tag:"STEP 2 · DIAGNOSE",h:"Diagnose (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>Neurophysiology<\/h3><ul class=\"b\"><li>Repetitive nerve stimulation (decrement), single-fibre EMG (specialist)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Ice-pack test<\/h3><ul class=\"b\"><li>Ptosis improves after 2 minutes of ice (bedside)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Respiratory function<\/h3><ul class=\"b\"><li>Forced vital capacity (not peak flow) in hospital<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Tests<\/h3><ul class=\"b\"><li>Refer to <b>neurology<\/b> for diagnosis; antibody results can come back after referral. Request <b>ophthalmology<\/b> or <b>neurology<\/b> input early for ocular symptoms.<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"5\">Monitor breathing with <b>forced vital capacity<\/b>, not oxygen saturation or peak flow.<\/div>",b:[[1, "Neurophysiology. Repetitive nerve stimulation (decrement), single-fibre EMG (specialist)."], [2, "Ice-pack test. Ptosis improves after 2 minutes of ice (bedside)."], [3, "Respiratory function. Forced vital capacity (not peak flow) in hospital."], [4, "Tests. Refer to &lt;b&gt;neurology&lt;/b&gt; for diagnosis; antibody results can come back after referral. Request &lt;b&gt;ophthalmology&lt;/b&gt; or &lt;b&gt;neurology&lt;/b&gt; input early for ocular symptoms."], [5, "Monitor breathing with forced vital capacity, not oxygen saturation or peak flow."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Breathing difficulty, swallowing problems, weak cough<\/h3><ul class=\"b\"><li><b>Emergency admission<\/b> (999 if severe)<\/li><li><b>Myasthenic crisis<\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Rapidly worsening bulbar or limb weakness<\/h3><ul class=\"b\"><li><b>Same-day<\/b> neurology / medical assessment<\/li><li>Impending crisis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Suspected MG, stable<\/h3><ul class=\"b\"><li><b>Urgent<\/b> neurology referral; check AChR antibodies, TFTs<\/li><li>Diagnosis, thymoma screen<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Ptosis with dilated pupil or painful third nerve palsy<\/h3><ul class=\"b\"><li><b>Emergency<\/b> (aneurysm)<\/li><li>Not MG<\/li><\/ul><\/div><\/div>",b:[[1, "Breathing difficulty, swallowing problems, weak cough. &lt;b&gt;Emergency admission&lt;/b&gt; (999 if severe). &lt;b&gt;Myasthenic crisis&lt;/b&gt;."], [2, "Rapidly worsening bulbar or limb weakness. &lt;b&gt;Same-day&lt;/b&gt; neurology / medical assessment. Impending crisis."], [3, "Suspected MG, stable. &lt;b&gt;Urgent&lt;/b&gt; neurology referral; check AChR antibodies, TFTs. Diagnosis, thymoma screen."], [4, "Ptosis with dilated pupil or painful third nerve palsy. &lt;b&gt;Emergency&lt;/b&gt; (aneurysm). Not MG."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Known MG needing an antibiotic<\/h3><ul class=\"b\"><li>Avoid <b>aminoglycosides<\/b>, <b>macrolides<\/b>, <b>fluoroquinolones<\/b> where possible; choose e.g. penicillins, cephalosporins, doxycycline; safety-net for weakness<\/li><li>Can precipitate crisis<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Known MG with infection<\/h3><ul class=\"b\"><li>Treat promptly; advise to seek help if weakness or breathing worsens<\/li><li>Infection triggers crisis<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Surgery / anaesthesia<\/h3><ul class=\"b\"><li>Tell the anaesthetist<\/li><li>Sensitivity to neuromuscular blockers<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"4\"><h3>Pregnancy<\/h3><ul class=\"b\"><li>Plan with neurology and obstetrics; avoid <b>magnesium sulfate<\/b>; paediatric review for <b>neonatal myasthenia<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Known MG needing an antibiotic. Avoid &lt;b&gt;aminoglycosides&lt;/b&gt;, &lt;b&gt;macrolides&lt;/b&gt;, &lt;b&gt;fluoroquinolones&lt;/b&gt; where possible; choose e.g. penicillins, cephalosporins, doxycycline; safety-net for weakness. Can precipitate crisis."], [2, "Known MG with infection. Treat promptly; advise to seek help if weakness or breathing worsens. Infection triggers crisis."], [3, "Surgery / anaesthesia. Tell the anaesthetist. Sensitivity to neuromuscular blockers."], [4, "Pregnancy. Plan with neurology and obstetrics; avoid &lt;b&gt;magnesium sulfate&lt;/b&gt;; paediatric review for &lt;b&gt;neonatal myasthenia&lt;/b&gt;."]]},
+{ch:3,tag:"STEP 3 · MANAGE",h:"Manage (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Driving<\/h3><ul class=\"b\"><li>Tell <b>DVLA<\/b> (diplopia, weakness)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Vaccination<\/h3><ul class=\"b\"><li>Inactivated vaccines (flu, pneumococcal, COVID-19) recommended; live vaccines avoided on immunosuppression<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"3\">Myasthenia + <b>breathing or swallowing<\/b> problems = <b>emergency admission<\/b>.<\/div>",b:[[1, "Driving. Tell &lt;b&gt;DVLA&lt;/b&gt; (diplopia, weakness)."], [2, "Vaccination. Inactivated vaccines (flu, pneumococcal, COVID-19) recommended; live vaccines avoided on immunosuppression."], [3, "Myasthenia + breathing or swallowing problems = emergency admission."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer",html:()=>"<div class=\"g2\"><div class=\"card red r\" data-i=\"1\"><h3>Pyridostigmine<\/h3><ul class=\"b\"><li>Anticholinesterase; first line for symptoms; <b>cholinergic<\/b> side effects: <b>diarrhoea<\/b>, abdominal cramps, <b>sweating<\/b>, <b>salivation<\/b>, fasciculation (propantheline can help)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Prednisolone<\/h3><ul class=\"b\"><li>Start <b>low<\/b>, increase <b>slowly<\/b> (can worsen MG initially), alternate-day regimens; <b>bone protection<\/b>, PPI if needed<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Azathioprine<\/h3><ul class=\"b\"><li>Steroid-sparing; check <b>TPMT<\/b>; FBC and LFT monitoring<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Mycophenolate, methotrexate<\/h3><ul class=\"b\"><li>Alternatives (specialist)<\/li><\/ul><\/div><\/div>",b:[[1, "Pyridostigmine. Anticholinesterase; first line for symptoms; &lt;b&gt;cholinergic&lt;/b&gt; side effects: &lt;b&gt;diarrhoea&lt;/b&gt;, abdominal cramps, &lt;b&gt;sweating&lt;/b&gt;, &lt;b&gt;salivation&lt;/b&gt;, fasciculation (propantheline can help)."], [2, "Prednisolone. Start &lt;b&gt;low&lt;/b&gt;, increase &lt;b&gt;slowly&lt;/b&gt; (can worsen MG initially), alternate-day regimens; &lt;b&gt;bone protection&lt;/b&gt;, PPI if needed."], [3, "Azathioprine. Steroid-sparing; check &lt;b&gt;TPMT&lt;/b&gt;; FBC and LFT monitoring."], [4, "Mycophenolate, methotrexate. Alternatives (specialist)."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>IVIg, plasma exchange<\/h3><ul class=\"b\"><li>Crisis or before surgery (hospital)<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Thymectomy<\/h3><ul class=\"b\"><li>Thymoma, and generalised AChR-positive MG in younger adults<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Rituximab, efgartigimod, eculizumab<\/h3><ul class=\"b\"><li>Refractory (specialist)<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>Antibiotics<\/h3><ul class=\"b\"><li><b>Gentamicin<\/b> (aminoglycosides), <b>clarithromycin/erythromycin<\/b>, <b>ciprofloxacin/levofloxacin<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "IVIg, plasma exchange. Crisis or before surgery (hospital)."], [2, "Thymectomy. Thymoma, and generalised AChR-positive MG in younger adults."], [3, "Rituximab, efgartigimod, eculizumab. Refractory (specialist)."], [4, "Antibiotics. &lt;b&gt;Gentamicin&lt;/b&gt; (aminoglycosides), &lt;b&gt;clarithromycin/erythromycin&lt;/b&gt;, &lt;b&gt;ciprofloxacin/levofloxacin&lt;/b&gt;."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Prescribe / Refer (continued)",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>Cardiovascular<\/h3><ul class=\"b\"><li><b>Beta-blockers<\/b> (including eye drops), procainamide, some calcium channel blockers<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"2\"><h3>Others<\/h3><ul class=\"b\"><li><b>Magnesium<\/b>, <b>quinine<\/b>, <b>hydroxychloroquine<\/b>, <b>penicillamine<\/b>, <b>lithium<\/b>, <b>statins<\/b>, <b>botulinum toxin<\/b>, <b>immune checkpoint inhibitors<\/b>, neuromuscular blockers<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Respiratory or bulbar weakness<\/h3><ul class=\"b\"><li>Emergency department<\/li><li><b style=\"color:var(--red)\"><b>Emergency<\/b><\/b><\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"4\"><h3>Suspected MG<\/h3><ul class=\"b\"><li>Neurology<\/li><li><b>Urgent<\/b><\/li><\/ul><\/div><\/div>",b:[[1, "Cardiovascular. &lt;b&gt;Beta-blockers&lt;/b&gt; (including eye drops), procainamide, some calcium channel blockers."], [2, "Others. &lt;b&gt;Magnesium&lt;/b&gt;, &lt;b&gt;quinine&lt;/b&gt;, &lt;b&gt;hydroxychloroquine&lt;/b&gt;, &lt;b&gt;penicillamine&lt;/b&gt;, &lt;b&gt;lithium&lt;/b&gt;, &lt;b&gt;statins&lt;/b&gt;, &lt;b&gt;botulinum toxin&lt;/b&gt;, &lt;b&gt;immune checkpoint inhibitors&lt;/b&gt;, neuromuscular blockers."], [3, "Respiratory or bulbar weakness. Emergency department. &lt;b style=\"color:var(--red)\"&gt;&lt;b&gt;Emergency&lt;/b&gt;&lt;/b&gt;."], [4, "Suspected MG. Neurology. &lt;b&gt;Urgent&lt;/b&gt;."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example",html:()=>"<div class=\"g2\"><div class=\"card  r\" data-i=\"1\"><h3>The case<\/h3><ul class=\"b\"><li><b>Aisha, 34<\/b>, has <b>generalised myasthenia<\/b> (AChR antibody positive), on <b>pyridostigmine<\/b>. She has a chest infection and is penicillin-allergic. The out-of-hours doctor considered <b>clarithromycin<\/b>. She says talking makes her voice nasal, and she coughs when drinking.<\/li><\/ul><\/div><div class=\"card teal r\" data-i=\"2\"><h3>Pathway<\/h3><ul class=\"b\"><li><b>Recognise<\/b>: Infection in MG with new bulbar symptoms: risk of myasthenic crisis<\/li><li><b>Diagnose<\/b>: Assess breathing and swallowing; bulbar symptoms are red flags<\/li><li><b>Manage<\/b>: Same-day hospital assessment (FVC, swallowing); infection is a crisis trigger<\/li><li><b>Prescribe<\/b>: Avoid macrolides, quinolones and aminoglycosides; doxycycline is a common alternative; neurology advice<\/li><\/ul><\/div><div class=\"card  r\" data-i=\"3\"><h3>Why avoid clarithromycin?<\/h3><ul class=\"b\"><li><b>Macrolides<\/b> can worsen MG<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"4\"><h3>What's the crisis red flag here?<\/h3><ul class=\"b\"><li><b>Bulbar<\/b> weakness (nasal speech, coughing on drinking)<\/li><\/ul><\/div><\/div>",b:[[1, "The case. &lt;b&gt;Aisha, 34&lt;/b&gt;, has &lt;b&gt;generalised myasthenia&lt;/b&gt; (AChR antibody positive), on &lt;b&gt;pyridostigmine&lt;/b&gt;. She has a chest infection and is penicillin-allergic. The out-of-hours doctor considered &lt;b&gt;clarithromycin&lt;/b&gt;. She says talking makes her voice nasal, and she coughs when drinking."], [2, "Pathway. &lt;b&gt;Recognise&lt;/b&gt;: Infection in MG with new bulbar symptoms: risk of myasthenic crisis. &lt;b&gt;Diagnose&lt;/b&gt;: Assess breathing and swallowing; bulbar symptoms are red flags. &lt;b&gt;Manage&lt;/b&gt;: Same-day hospital assessment (FVC, swallowing); infection is a crisis trigger. &lt;b&gt;Prescribe&lt;/b&gt;: Avoid macrolides, quinolones and aminoglycosides; doxycycline is a common alternative; neurology advice."], [3, "Why avoid clarithromycin?. &lt;b&gt;Macrolides&lt;/b&gt; can worsen MG."], [4, "What's the crisis red flag here?. &lt;b&gt;Bulbar&lt;/b&gt; weakness (nasal speech, coughing on drinking)."]]},
+{ch:4,tag:"WORKED EXAMPLE · WORKED EXAMPLE",h:"Worked example (continued)",html:()=>"<div class=\"g2\"><div class=\"card teal r\" data-i=\"1\"><h3>How is breathing monitored?<\/h3><ul class=\"b\"><li><b>Forced vital capacity<\/b><\/li><\/ul><\/div><div class=\"card  r\" data-i=\"2\"><h3>Pyridostigmine side effects?<\/h3><ul class=\"b\"><li><b>Diarrhoea<\/b>, cramps, sweating, salivation<\/li><\/ul><\/div><div class=\"card red r\" data-i=\"3\"><h3>Which scan after diagnosis?<\/h3><ul class=\"b\"><li><b>CT chest<\/b> for thymoma<\/li><\/ul><\/div><\/div><div class=\"pearl r\" data-i=\"4\">MG questions test <b>fatigability<\/b>, <b>crisis<\/b>, <b>drugs to avoid<\/b>, <b>thymoma<\/b> and <b>pyridostigmine<\/b>.<\/div>",b:[[1, "How is breathing monitored?. &lt;b&gt;Forced vital capacity&lt;/b&gt;."], [2, "Pyridostigmine side effects?. &lt;b&gt;Diarrhoea&lt;/b&gt;, cramps, sweating, salivation."], [3, "Which scan after diagnosis?. &lt;b&gt;CT chest&lt;/b&gt; for thymoma."], [4, "MG questions test fatigability, crisis, drugs to avoid, thymoma and pyridostigmine."]]},
+{ch:4,tag:"STEP 4 · PRESCRIBE / REFER",h:"Correct, or exam trap?",stop:1,html:()=>"<div class=\"scn r\" data-i=\"1\"><div class=\"sc1\" data-a=\"0\"><p>Missing fatigability (ptosis worse in the evening)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"1\"><p>Myasthenia gravis: Fatigable ptosis, diplopia and jaw fatigue with normal pupils suggest myasthenia.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"2\"><p>Missing myasthenic crisis (breathing, swallowing)<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"3\"><p>Emergency hospital admission for suspected myasthenic crisis: Bulbar and respiratory weakness with infection suggests…<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"4\"><p>Prescribing gentamicin, clarithromycin, ciprofloxacin or beta-blockers<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><div class=\"sc1\" data-a=\"5\"><p>Ciprofloxacin: Fluoroquinolones can worsen myasthenia.<\/p><div class=\"sbtn\"><button data-o=\"Correct\">Correct<\/button><button data-o=\"Trap\">Trap<\/button><\/div><div class=\"sfb\"><\/div><\/div><\/div>",init(){bindSorter(SRT18)},b:[[1, "Correct, or a trap? Sort each one, then press next."]]},
+{ch:5,tag:"QUIZ",h:"Ten questions",stop:1,html:()=>`<div class="qz r in" data-i="0" id="qz"></div>`,init(){quiz()},b:[[0,"Ten questions from the guide. Pick the single best answer for each, and you'll get your score at the end."]]},
+{ch:6,tag:"RECAP",h:"The facts to take into the exam",html:()=>"<div class=\"nums\"><div class=\"num r\" data-i=\"1\"><b>Recognise<\/b>Fatigable ptosis, LEMS, third nerve palsy<\/div><div class=\"num r\" data-i=\"2\"><b>Diagnose<\/b>Thymoma<\/div><div class=\"num r\" data-i=\"3\"><b>Decisions<\/b>Crisis, pregnancy<\/div><div class=\"num r\" data-i=\"4\"><b>Prescribing<\/b>Antibiotics, beta-blockers, pyridostigmine, steroids<\/div><div class=\"num r\" data-i=\"5\"><b>Pearl<\/b>MG questions test fatigability, crisis, drugs to avoid, thymoma and pyridostigmine.<\/div><\/div>",b:[[1, "Recognise: Fatigable ptosis, LEMS, third nerve palsy."], [2, "Diagnose: Thymoma."], [3, "Decisions: Crisis, pregnancy."], [4, "Prescribing: Antibiotics, beta-blockers, pyridostigmine, steroids."], [5, "MG questions test fatigability, crisis, drugs to avoid, thymoma and pyridostigmine."]]}
+];
+let qi=0,qa=[];
+function quiz(){const q=QS[qi],L="ABCDE",box=$("qz");if(!box)return;const done=qa[qi]!==undefined;
+ box.innerHTML=`<p class="stem"><b>Q${qi+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${done?(k===q[2]?" right":k===qa[qi]?" wrong":""):""}" data-o="${k}" ${done?"disabled":""}><i>${L[k]}</i>${o}</button>`).join("")}</div>
+ ${done?`<div class="fb${qa[qi]===q[2]?"":" no"}"><b>${qa[qi]===q[2]?"Correct.":"Not quite: the answer is "+L[q[2]]+"."}</b> ${q[3]}</div>`:""}
+ <div class="qnav"><div class="qdots">${QS.map((_,k)=>`<span class="${qa[k]===undefined?"":qa[k]===QS[k][2]?"ok":"no"}${k===qi?" cur":""}"></span>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qread">Read aloud</button>${qi>0?`<button class="btn ghost" id="qprev">Back</button>`:""}${qi<QS.length-1?`<button class="btn" id="qnext">Next question</button>`:`<button class="btn" id="qscore">See my score</button>`}</div></div>`;
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.o;quiz();const ok=qa[qi]===q[2];try{const K="cgn-v1",D=JSON.parse(localStorage.getItem(K)||"null")||{q:{},log:[],cases:{}},ID=location.pathname.replace(/^.*?(\/[^/]+\/[^/]+\.html)$/,"$1")+"#"+qi,C=D.q[ID]||{box:0,due:0,n:0,ok:0},G=[0,1,3,7,14,30,60];C.n++;if(ok){C.ok++;C.box=Math.min(6,C.box+1);C.due=Date.now()+G[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}D.q[ID]=C;D.log.push({t:Date.now(),theme:(document.querySelector("h1")||{}).textContent||"",ok,id:ID});localStorage.setItem(K,JSON.stringify(D))}catch(e){}say((ok?"Correct. ":"Not quite. The answer is "+L[q[2]]+". ")+q[3])});
+ $("qread").onclick=()=>say(`Question ${qi+1}. ${q[0]} `+q[1].map((o,k)=>L[k]+": "+o+".").join(" "));
+ if($("qprev"))$("qprev").onclick=()=>{qi--;quiz()};if($("qnext"))$("qnext").onclick=()=>{qi++;quiz()};if($("qscore"))$("qscore").onclick=score}
+function score(){const n=qa.filter((a,k)=>a===QS[k][2]).length,box=$("qz");
+ const band=n>=9?["var(--teal)","Exam-ready","Move on, and re-test once in 2 weeks."]:n>=7?["var(--blue)","Nearly there","Revisit the chapters behind the questions you missed, then re-test within a week."]:n>=5?["var(--amber)","Shaky","Replay Steps 3 and 4, then repeat the questions in 48 hours."]:["var(--red)","Not yet","Replay the whole lesson before re-attempting."];
+ box.innerHTML=`<div class="card" style="border-top:6px solid ${band[0]}"><div class="res" style="color:${band[0]}">${n} / 10</div><h3 style="color:${band[0]};margin-top:10px">${band[1]}</h3><p style="margin:0 0 12px">${band[2]}</p><button class="btn" id="qagain">Try again</button></div>`;
+ $("qagain").onclick=()=>{qi=0;qa=[];quiz()};say(`You scored ${n} out of 10. ${band[1]}. ${band[2]}`)}
+
+/* ---------- speech ---------- */
+const REP=[[/CHA₂DS₂-VASc|CHA2DS2-VASc/g,"chads vasc"],[/\bDOACs?\b/g,"D O A C"],[/\bTIA\b/g,"T I A"],[/\bPAD\b/g,"P A D"],[/\bWPW\b/g,"W P W"],[/\bCrCl\b/g,"creatinine clearance"],[/\bINR\b/g,"I N R"],[/\bTOE\b/g,"T O E"],[/QRISK3/g,"Q-risk three"],[/non-HDL/g,"non H D L"],[/\bLDL\b/g,"L D L"],[/\bHDL\b/g,"H D L"],[/\bHbA1c\b/g,"H B A 1 C"],[/\beGFR\b/g,"e G F R"],[/\bALT\b/g,"A L T"],[/\bCK\b/g,"C K"],[/\bTSH\b/g,"T S H"],[/\bCKD\b/g,"C K D"],[/\bCVD\b/g,"cardiovascular disease"],[/\bCHD\b/g,"coronary heart disease"],[/\bFH\b/g,"F H"],[/\bMI\b/g,"M I"],[/\bACR\b/g,"A C R"],[/(\d)\s*mg\b/g,"$1 milligrams"],[/mmol\/L/g,"millimoles per litre"],[/(\d)\s*%/g,"$1 percent"],[/(\d)\s*×/g,"$1 times"],[/(\d)\s*[–-]\s*(\d)/g,"$1 to $2"],[/IU\/L/g,"units per litre"]];
+const clean=t=>REP.reduce((s,[a,b])=>s.replace(a,b),t);
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!voices.length)return;
+ const rank=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?2:0)+(/google uk|sonia|libby|ryan|serena|daniel|kate/i.test(v.name)?1:0);
+ voices.sort((a,b)=>rank(b)-rank(a));let keep=voiceS.value;
+ voiceS.innerHTML=`<option value="">Captions only</option>`+voices.map((v,k)=>`<option value="${k}">${v.name.replace(/[<>&"]/g,"")} (${v.lang})</option>`).join("");
+ voiceS.value=keep===""&&!voiceS.dataset.touched?"0":keep}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("vhint").textContent="This browser can't speak the narration, so captions only."}
+voiceS.onchange=()=>{voiceS.dataset.touched=1};
+function say(text,onend){cap.textContent=text;const v=voices[+voiceS.value];
+ if(synth)synth.cancel();
+ if(!synth||voiceS.value===""||!v){if(onend)timer=setTimeout(onend,(1200+text.split(/\s+/).length*330)/+speedS.value);return}
+ const u=new SpeechSynthesisUtterance(clean(text));u.voice=v;u.lang=v.lang;u.rate=+speedS.value;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(guard);if(onend)timer=setTimeout(onend,350)};
+ u.onend=fin;u.onerror=fin;const guard=setTimeout(fin,(4000+text.split(/\s+/).length*700)/+speedS.value);synth.speak(u)}
+
+/* ---------- player ---------- */
+let si=0,bi=-1,playing=false,timer=null;
+$("rail").innerHTML=CH.map((c,k)=>`<button data-ch="${k}" style="--c:${C[k]}">${c}</button>`).join("");
+$("rail").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.ch===+b.dataset.ch);go(k,true)});
+function render(){const s=S[si];document.documentElement.style.setProperty("--c",C[s.ch]);$("player").style.setProperty("--c",C[s.ch]);
+ stage.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.h}</h2>`+s.html();if(s.init)s.init();if(si===S.length-1)stage.insertAdjacentHTML("beforeend",`<div class="exitbar r" data-i="${Math.max(0,...s.b.map(x=>x[0]))}"><a class="exit" href="./">Exit lesson ✓</a><a class="exit2" href="../akt/">Practise questions</a></div>`);
+ $("rail").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.ch===s.ch));
+ $("prog").style.width=((si+1)/S.length*100)+"%";$("next").classList.remove("pulse")}
+function reveal(i){stage.querySelectorAll(".r").forEach(e=>{const d=+e.dataset.i;e.classList.toggle("in",d<=i);e.classList.toggle("now",d===i&&d>0)})}
+function beat(){const s=S[si];bi++;
+ if(bi>=s.b.length){if(s.stop||si===S.length-1){stop();if(si<S.length-1){$("next").classList.add("pulse");cap.textContent="Your turn. Press ▶▶ for the next scene when you're ready."}return}
+  timer=setTimeout(()=>{si++;bi=-1;render();beat()},700);return}
+ const [i,t,f]=s.b[bi];reveal(i);if(f)f();say(t,()=>{if(playing)beat()})}
+function start(){playing=true;playB.textContent="❚❚ Pause";if(bi>=S[si].b.length-1&&S[si].b.length){bi=-1;render()}beat()}
+function stop(){playing=false;playB.textContent="▶ Play";clearTimeout(timer);if(synth)synth.cancel()}
+function go(k,autoplay){stop();si=Math.max(0,Math.min(S.length-1,k));bi=-1;render();
+ if(autoplay){start()}else{reveal(99);cap.textContent=S[si].b[0][1]}}
+playB.onclick=()=>playing?stop():(bi>=0&&bi<S[si].b.length?(bi--,start()):start());
+$("next").onclick=()=>go(si+1,true);$("prev").onclick=()=>go(si-1,true);
+speedS.onchange=()=>{};
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playB.click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+render();reveal(99);
+}
+</script>
+<script src="/time.js" defer></script>
+<script src="/studied.js"></script>
+</body>
+</html>

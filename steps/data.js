@@ -1189,13 +1189,13 @@ const STEPS=[
   "PMR: pred 15 mg; rethink if no response",
   "GCA: pred 40–60 mg same day; IV if visual loss",
   "Protect bones; taper slowly"]},
- {id:"ltepil",kw:"epilepsy adults first seizure syncope tongue bite DVLA valproate topiramate pregnancy prevention lamotrigine enzyme inducer contraception buccal midazolam",cat:"longterm",topic:"Epilepsy in adults",src:"NICE NG217",url:"https://www.nice.org.uk/guidance/ng217",lesson:"../neurology/epilepsy.html",steps:[
+ {id:"ltepil",kw:"epilepsy adults first seizure syncope tongue bite DVLA valproate topiramate pregnancy prevention lamotrigine enzyme inducer contraception buccal midazolam",cat:"longterm",topic:"Epilepsy in adults",src:"NICE NG217",url:"https://www.nice.org.uk/guidance/ng217",lesson:"../neurology/epilepsy-treatment.html",steps:[
   "Seizure or syncope? (history, eyewitness)",
   "First seizure: specialist within 2 weeks; ECG",
   "Advise: no driving; safety",
   "Specialist chooses drug; GP shared care",
   "Women: valproate/topiramate rules; contraception"]},
- {id:"ltneuro",kw:"Parkinson disease levodopa dopamine agonist impulse control domperidone metoclopramide time-critical multiple sclerosis relapse optic neuritis Lhermitte motor neurone disease riluzole",cat:"longterm",topic:"Parkinson's disease, multiple sclerosis and motor neurone disease",src:"NICE NG71 · NG220 · NG42",url:"https://www.nice.org.uk/guidance/ng71",lesson:"../neurology/parkinsons-tremor.html",steps:[
+ {id:"ltneuro",kw:"Parkinson disease levodopa dopamine agonist impulse control domperidone metoclopramide time-critical multiple sclerosis relapse optic neuritis Lhermitte motor neurone disease riluzole",cat:"longterm",topic:"Parkinson's disease, multiple sclerosis and motor neurone disease",src:"NICE NG71 · NG220 · NG42",url:"https://www.nice.org.uk/guidance/ng71",lesson:"../neurology/parkinsons-disease.html",steps:[
   "Recognise Parkinson's; exclude drug-induced",
   "Refer quickly and untreated",
   "Avoid dopamine blockers; meds are time-critical",

@@ -32,19 +32,19 @@ Volumes: 1 Assessment, headache and emergencies · 2 Seizures, movement, multipl
 | 18 | Guillain-Barré syndrome | ★★★ | 1 | C | published 12 Dec 2026 |
 | 19 | Delirium | ★★★★ | 1 | C | published 12 Dec 2026 |
 | 20 | Blackouts: seizure, syncope or something else | ★★★★ | 1 | C | published 12 Dec 2026 |
-| 21 | First seizure | ★★★★ | 2 | C | planned |
-| 22 | Epilepsy: diagnosis and drug treatment | ★★★★★ | 2 | C | planned |
-| 23 | Epilepsy in women: contraception, pregnancy and valproate | ★★★★★ | 2 | C | planned |
-| 24 | Epilepsy: prolonged seizures, rescue medicines, safety and SUDEP | ★★★ | 2 | C | planned |
-| 25 | Parkinson's disease | ★★★★★ | 2 | C | planned |
-| 26 | Tremor (essential, drug-induced and other) | ★★★ | 2 | C | planned |
-| 27 | Unsteadiness, ataxia and falls (including cerebellar disease) | ★★★ | 2 | C | planned |
-| 28 | Other movement disorders: dystonia, chorea, Huntington's disease and drug-induced | ★★ | 2 | C | planned |
-| 29 | Restless legs syndrome | ★★★ | 2 | C | planned |
-| 30 | Multiple sclerosis (including optic neuritis) | ★★★★ | 2 | C | planned |
-| 31 | Motor neurone disease | ★★★ | 2 | C | planned |
-| 32 | Myasthenia gravis | ★★★ | 2 | C | planned |
-| 33 | Muscle problems: myopathy, raised CK and statin myopathy | ★★★ | 2 | C | planned |
+| 21 | First seizure | ★★★★ | 2 | C | published 12 Dec 2026 |
+| 22 | Epilepsy: diagnosis and drug treatment | ★★★★★ | 2 | C | published 12 Dec 2026 |
+| 23 | Epilepsy in women: contraception, pregnancy and valproate | ★★★★★ | 2 | C | published 12 Dec 2026 |
+| 24 | Epilepsy: prolonged seizures, rescue medicines, safety and SUDEP | ★★★ | 2 | C | published 12 Dec 2026 |
+| 25 | Parkinson's disease | ★★★★★ | 2 | C | published 12 Dec 2026 |
+| 26 | Tremor (essential, drug-induced and other) | ★★★ | 2 | C | published 12 Dec 2026 |
+| 27 | Unsteadiness, ataxia and falls (including cerebellar disease) | ★★★ | 2 | C | published 12 Dec 2026 |
+| 28 | Other movement disorders: dystonia, chorea, Huntington's disease and drug-induced | ★★ | 2 | C | published 12 Dec 2026 |
+| 29 | Restless legs syndrome | ★★★ | 2 | C | published 12 Dec 2026 |
+| 30 | Multiple sclerosis (including optic neuritis) | ★★★★ | 2 | C | published 12 Dec 2026 |
+| 31 | Motor neurone disease | ★★★ | 2 | C | published 12 Dec 2026 |
+| 32 | Myasthenia gravis | ★★★ | 2 | C | published 12 Dec 2026 |
+| 33 | Muscle problems: myopathy, raised CK and statin myopathy | ★★★ | 2 | C | published 12 Dec 2026 |
 | 34 | Bell's palsy and facial weakness (including Ramsay Hunt syndrome) | ★★★★★ | 3 | C | planned |
 | 35 | Cranial nerves: palsies, double vision, pupils, Horner's syndrome, visual fields, smell and taste | ★★★★★ | 3 | C | planned |
 | 36 | Peripheral neuropathy (diabetes, B12, alcohol, drugs, autonomic) | ★★★★ | 3 | C | planned |
