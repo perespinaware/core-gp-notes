@@ -1,5 +1,7 @@
 {
- "superseded": [],
+ "superseded": [
+  "neuro-examination-localisation.html"
+ ],
  "lessons": {
   "headache-red-flags.html": [
    3,
@@ -7,6 +9,54 @@
    "Headache: assessment and red flags",
    "How to take a headache history, tell primary headaches (tension-type, migraine, cluster) from secondary ones, examine (blood pressure, fundi, temporal arteries, neurological and cranial nerve examination), recognise the NICE red flags and the dangerous causes behind them (subarachnoid haemorrhage, meningitis, raised pressure, giant cell arteritis, glaucoma, pre-eclampsia, carbon monoxide), decide who needs imaging and how fast, and avoid medication overuse headache",
    "headache-red-flags.html",
+   5
+  ],
+  "neuro-localisation.html": [
+   1,
+   1,
+   "Neurological examination and localising the lesion",
+   "Upper vs lower motor neurone signs, working out where a lesion is (cortex, internal capsule, brainstem, cerebellum, spinal cord, nerve root, plexus, peripheral nerve, neuromuscular junction, muscle), dermatomes, myotomes and reflex root values, speech problems (dysarthria vs dysphasia), visual field patterns, gait patterns, and how this guides urgency",
+   "neuro-localisation.html",
+   5
+  ],
+  "weakness-numbness-tingling.html": [
+   2,
+   1,
+   "Weakness, numbness and tingling: assessment in primary care",
+   "A practical approach to the patient with weakness or sensory symptoms: speed of onset and distribution, red flags, common patterns (stroke, cord, Guillain-Barré, myasthenia, neuropathy, entrapment, radiculopathy, MS, myopathy), non-neurological causes (hyperventilation, hypocalcaemia, hypokalaemia, B12), first-line blood tests, functional neurological symptoms, and how fast to refer",
+   "weakness-numbness-tingling.html",
+   5
+  ],
+  "migraine.html": [
+   4,
+   1,
+   "Migraine (including menstrual migraine, aura and contraception, pregnancy and prevention)",
+   "Diagnosing migraine with and without aura, chronic migraine, acute treatment (triptan with NSAID or paracetamol, antiemetics, what to avoid), when to offer gepants, prevention (propranolol, amitriptyline, topiramate and its pregnancy prevention programme, candesartan, CGRP treatments), menstrual migraine, contraception and HRT, pregnancy and breastfeeding, and young people",
+   "migraine.html",
+   5
+  ],
+  "stroke-recognition.html": [
+   12,
+   1,
+   "Stroke: recognition and urgent referral",
+   "What a stroke is (ischaemic and haemorrhagic), recognising it with FAST and beyond (posterior circulation strokes, the BE-FAST signs), the Bamford (Oxford) classification, stroke in younger people (dissection), mimics, why every suspected stroke is a 999 call, time windows for thrombolysis and thrombectomy, what not to do in the community (aspirin, lowering BP, feeding), and anticoagulant-associated bleeds",
+   "stroke-recognition.html",
+   5
+  ],
+  "tia.html": [
+   13,
+   1,
+   "TIA",
+   "What a transient ischaemic attack is, recognising it and its mimics (hypoglycaemia, migraine aura, seizure, syncope), amaurosis fugax, immediate aspirin and specialist assessment within 24 hours (no ABCD2 scoring), when not to give aspirin, what happens in the TIA clinic (MRI, carotid imaging, endarterectomy), secondary prevention, atrial fibrillation, and driving rules",
+   "tia.html",
+   5
+  ],
+  "cord-compression-cauda-equina.html": [
+   17,
+   1,
+   "Spinal cord compression, cauda equina syndrome and spinal injury",
+   "The difference between cord and cauda equina compression, recognising cauda equina syndrome (bilateral sciatica, saddle numbness, bladder, bowel and sexual change), metastatic spinal cord compression in people with cancer, degenerative cervical myelopathy, spinal epidural abscess, suspected spinal injury after trauma, and how fast to refer, image and treat (dexamethasone, MSCC coordinator)",
+   "cord-compression-cauda-equina.html",
    5
   ]
  }

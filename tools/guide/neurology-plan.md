@@ -12,10 +12,10 @@ Volumes: 1 Assessment, headache and emergencies · 2 Seizures, movement, multipl
 
 | No | Topic | Stars | Vol | Format | Status |
 |---|---|---|---|---|---|
-| 1 | Neurological examination and localising the lesion (including speech: dysarthria vs dysphasia) | ★★★★★ | 1 | C | planned |
-| 2 | Weakness, numbness and tingling: assessment in primary care | ★★★★★ | 1 | C | planned |
-| 3 | Headache: assessment and red flags | ★★★★★ | 1 | C | planned |
-| 4 | Migraine (including menstrual, aura and contraception, pregnancy and prevention) | ★★★★★ | 1 | C | planned |
+| 1 | Neurological examination and localising the lesion (including speech: dysarthria vs dysphasia) | ★★★★★ | 1 | C | published 12 Dec 2026 |
+| 2 | Weakness, numbness and tingling: assessment in primary care | ★★★★★ | 1 | C | published 12 Dec 2026 |
+| 3 | Headache: assessment and red flags | ★★★★★ | 1 | C | published 12 Dec 2026 |
+| 4 | Migraine (including menstrual, aura and contraception, pregnancy and prevention) | ★★★★★ | 1 | C | published 12 Dec 2026 |
 | 5 | Tension-type and medication-overuse headache | ★★★★ | 1 | C | planned |
 | 6 | Cluster headache | ★★★ | 1 | C | planned |
 | 7 | Trigeminal neuralgia | ★★★ | 1 | C | planned |
@@ -23,12 +23,12 @@ Volumes: 1 Assessment, headache and emergencies · 2 Seizures, movement, multipl
 | 9 | Idiopathic intracranial hypertension | ★★★ | 1 | C | planned |
 | 10 | Subarachnoid haemorrhage, thunderclap headache and venous sinus thrombosis | ★★★★ | 1 | C | planned |
 | 11 | Brain tumours and raised intracranial pressure | ★★★ | 1 | C | planned |
-| 12 | Stroke: recognition and urgent referral | ★★★★★ | 1 | C | planned |
-| 13 | TIA | ★★★★★ | 1 | C | planned |
+| 12 | Stroke: recognition and urgent referral | ★★★★★ | 1 | C | published 12 Dec 2026 |
+| 13 | TIA | ★★★★★ | 1 | C | published 12 Dec 2026 |
 | 14 | After a stroke: secondary prevention and rehabilitation | ★★★★ | 1 | C | planned |
 | 15 | Head injury and concussion (including chronic subdural haematoma) | ★★★★ | 1 | C | planned |
 | 16 | Meningitis and encephalitis in adults | ★★★ | 1 | C | planned |
-| 17 | Spinal cord compression, cauda equina syndrome and spinal injury | ★★★★★ | 1 | C | planned |
+| 17 | Spinal cord compression, cauda equina syndrome and spinal injury | ★★★★★ | 1 | C | published 12 Dec 2026 |
 | 18 | Guillain-Barré syndrome | ★★★ | 1 | C | planned |
 | 19 | Delirium | ★★★★ | 1 | C | planned |
 | 20 | Blackouts: seizure, syncope or something else | ★★★★ | 1 | C | planned |
