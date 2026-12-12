@@ -1,5 +1,6 @@
 {
  "superseded": [
+  "migraine-primary-headache.html",
   "neuro-examination-localisation.html"
  ],
  "lessons": {
@@ -58,6 +59,110 @@
    "The difference between cord and cauda equina compression, recognising cauda equina syndrome (bilateral sciatica, saddle numbness, bladder, bowel and sexual change), metastatic spinal cord compression in people with cancer, degenerative cervical myelopathy, spinal epidural abscess, suspected spinal injury after trauma, and how fast to refer, image and treat (dexamethasone, MSCC coordinator)",
    "cord-compression-cauda-equina.html",
    5
+  ],
+  "tension-type-moh.html": [
+   5,
+   1,
+   "Tension-type and medication-overuse headache",
+   "Recognising episodic and chronic tension-type headache, simple acute treatment, prevention (acupuncture, amitriptyline), recognising medication-overuse headache from the days of use, withdrawing overused medicines (abruptly or gradually for opioids), what to expect during withdrawal, and preventing relapse",
+   "tension-type-moh.html",
+   4
+  ],
+  "cluster-headache.html": [
+   6,
+   1,
+   "Cluster headache",
+   "Recognising cluster headache (severe one-sided orbital pain lasting 15–180 minutes with same-side autonomic features and restlessness), episodic and chronic forms, acute treatment with oxygen and subcutaneous or nasal triptans, what not to use, prevention (verapamil with ECG monitoring, short steroid courses, nerve blocks), referral, and look-alikes",
+   "cluster-headache.html",
+   3
+  ],
+  "trigeminal-neuralgia.html": [
+   7,
+   1,
+   "Trigeminal neuralgia",
+   "Recognising trigeminal neuralgia (brief electric-shock facial pain triggered by light touch, eating or talking), secondary causes such as multiple sclerosis and tumours, red flags for referral, carbamazepine treatment and its safety issues (HLA-B*1502, hyponatraemia, blood counts, interactions, contraception, pregnancy), what not to use, and surgical options",
+   "trigeminal-neuralgia.html",
+   3
+  ],
+  "giant-cell-arteritis.html": [
+   8,
+   1,
+   "Giant cell arteritis",
+   "What giant cell arteritis is, who gets it, the symptoms that matter (new headache over 50, scalp tenderness, jaw claudication, visual symptoms, polymyalgia), why steroids start before tests, the right prednisolone dose, the fast-track pathway (temporal artery ultrasound or biopsy), steroid safety (bone, stomach, glucose, steroid card), tapering, relapse and tocilizumab, and the link with polymyalgia rheumatica",
+   "giant-cell-arteritis.html",
+   4
+  ],
+  "idiopathic-intracranial-hypertension.html": [
+   9,
+   1,
+   "Idiopathic intracranial hypertension",
+   "Recognising raised pressure without a mass (daily headache, transient visual obscurations, pulsatile tinnitus, double vision, papilloedema) in women with obesity, drug causes (tetracyclines, retinoids, vitamin A, steroid withdrawal, lithium), why papilloedema needs same-day assessment, excluding venous sinus thrombosis, lumbar puncture pressure, weight loss and acetazolamide, protecting vision, and pregnancy",
+   "idiopathic-intracranial-hypertension.html",
+   3
+  ],
+  "sah-thunderclap-cvst.html": [
+   10,
+   1,
+   "Subarachnoid haemorrhage, thunderclap headache and venous sinus thrombosis",
+   "Recognising thunderclap headache and its causes (aneurysmal subarachnoid haemorrhage, reversible cerebral vasoconstriction, cervical artery dissection, pituitary apoplexy, cerebral venous sinus thrombosis), why every first thunderclap headache goes to hospital the same day, CT and lumbar puncture timing, hospital treatment (nimodipine, coiling), life after SAH, and recognising venous sinus thrombosis in young women, pregnancy and the postpartum period",
+   "sah-thunderclap-cvst.html",
+   4
+  ],
+  "brain-tumours-raised-icp.html": [
+   11,
+   1,
+   "Brain tumours and raised intracranial pressure",
+   "Types of brain tumour in adults (metastases, gliomas, meningiomas, pituitary tumours, vestibular schwannomas), how they present (progressive neurological loss, new seizures, cognitive or personality change, headache with raised pressure), features of raised intracranial pressure, NICE NG12 referral (direct-access MRI within 2 weeks) and when to act the same day, steroids and antiepileptic drugs, driving, and supporting people and families",
+   "brain-tumours-raised-icp.html",
+   3
+  ],
+  "after-stroke.html": [
+   14,
+   1,
+   "After a stroke: secondary prevention and rehabilitation",
+   "Long-term antithrombotic treatment (clopidogrel, anticoagulation for AF), lipid and blood pressure targets, lifestyle, haemorrhagic stroke differences, rehabilitation and early supported discharge, common problems after stroke (depression, emotionalism, fatigue, cognitive change, aphasia, dysphagia, spasticity, shoulder pain, central pain, seizures, continence, falls), the 6-month review, carers, driving, work and contraception",
+   "after-stroke.html",
+   4
+  ],
+  "head-injury-adults.html": [
+   15,
+   1,
+   "Head injury and concussion (including chronic subdural haematoma)",
+   "Assessing adults after a head injury in the community, who must go to the emergency department (and by ambulance), the CT criteria used in hospital, people on anticoagulants or antiplatelets, signs of skull fracture, concussion and graded return to activity and sport, post-concussion symptoms, safeguarding, and chronic subdural haematoma in older people",
+   "head-injury-adults.html",
+   4
+  ],
+  "meningitis-encephalitis-adults.html": [
+   16,
+   1,
+   "Meningitis and encephalitis in adults",
+   "Recognising bacterial meningitis, meningococcal disease, viral meningitis and encephalitis in adults (including older and immunosuppressed people), the non-blanching rash, pre-hospital benzylpenicillin, what happens in hospital (blood cultures, lumbar puncture, ceftriaxone, dexamethasone, aciclovir), notification and contact prophylaxis, vaccination, and follow-up of hearing and other complications",
+   "meningitis-encephalitis-adults.html",
+   3
+  ],
+  "guillain-barre.html": [
+   18,
+   1,
+   "Guillain-Barré syndrome",
+   "Recognising Guillain-Barré syndrome (rapidly progressive, symmetrical, ascending weakness with lost reflexes, often after a gut or chest infection), early pain and tingling, facial and bulbar weakness, autonomic instability and respiratory failure, the Miller Fisher variant, why same-day admission is needed, hospital diagnosis (nerve conduction, CSF protein) and treatment (immunoglobulin or plasma exchange, not steroids), and recovery and support in primary care",
+   "guillain-barre.html",
+   3
+  ],
+  "delirium.html": [
+   19,
+   1,
+   "Delirium",
+   "What delirium is, who is at risk, the hyperactive, hypoactive and mixed types, telling it apart from dementia, depression and psychosis, the 4AT screening tool, finding the cause (infection, drugs, retention, constipation, dehydration, electrolytes, hypoxia, pain, alcohol withdrawal), non-drug management, when (and when not) to use haloperidol, capacity, home vs hospital, and follow-up of cognition",
+   "delirium.html",
+   4
+  ],
+  "blackouts-tloc.html": [
+   20,
+   1,
+   "Blackouts: seizure, syncope or something else",
+   "Assessing transient loss of consciousness: the witness history, telling vasovagal syncope, situational syncope, orthostatic hypotension, cardiac syncope, epileptic seizures and dissociative (non-epileptic) attacks apart, the 12-lead ECG for everyone, red flags needing cardiac assessment within 24 hours, when to refer to a first seizure clinic, and driving advice",
+   "blackouts-tloc.html",
+   4
   ]
  }
 }
