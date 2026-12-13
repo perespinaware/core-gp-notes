@@ -313,5 +313,467 @@ algven:[{"k": 1, "s": "Arm swollen wrist to elbow, no other symptoms?", "o": ["L
 algtest:[{"k": 1, "s": "Positive sIgE to a food eaten safely?", "o": ["Sensitisation only", "Allergy", "Anaphylaxis risk", "Coeliac"], "e": "Step 1: Keep eating it."}, {"k": 2, "s": "SPT and antihistamines?", "o": ["Stop first", "No effect", "Increase dose", "Use steroids"], "e": "Step 2: False negative."}, {"k": 3, "s": "Ara h 2 positive?", "o": ["True peanut risk", "Birch-related", "Meaningless", "Latex"], "e": "Step 3: Ara h 8 is birch."}, {"k": 4, "s": "Contact dermatitis test?", "o": ["Patch test", "SPT", "Tryptase", "IgG"], "e": "Step 4: Delayed."}, {"k": 5, "s": "Food IgG panel?", "o": ["Not valid", "Gold standard", "For anaphylaxis", "For coeliac"], "e": "Step 5: Shows exposure."}],
 algimmune:[{"k": 1, "s": "First-line tests?", "o": ["FBC, Ig, SPEP, HIV", "Total IgE", "ANA", "Skin prick"], "e": "Step 1: Then refer."}, {"k": 2, "s": "Commonest primary immunodeficiency?", "o": ["IgA deficiency", "CVID", "SCID", "XLA"], "e": "Step 2: Often silent."}, {"k": 3, "s": "Recurrent meningococcal disease?", "o": ["Complement", "IgE", "IgA", "T cells"], "e": "Step 3: Late components."}, {"k": 4, "s": "Low IgG after rituximab?", "o": ["Secondary", "CVID", "XLA", "Normal"], "e": "Step 4: B-cell depletion."}, {"k": 5, "s": "Adult, bronchiectasis, low IgG and IgA?", "o": ["CVID", "IgA deficiency", "SCID", "CGD"], "e": "Step 5: Immunoglobulin replacement."}],
 algspleen:[{"k": 1, "s": "Daily antibiotic after splenectomy?", "o": ["Phenoxymethylpenicillin", "Doxycycline", "Trimethoprim", "Ciprofloxacin"], "e": "Step 1: Macrolide if allergic."}, {"k": 2, "s": "Live vaccine?", "o": ["Nasal flu", "Shingrix", "Pneumococcal", "Hepatitis B"], "e": "Step 2: LAIV."}, {"k": 3, "s": "Steroid dose that stops live vaccines?", "o": ["Over 20 mg for over 14 days", "5 mg for a week", "Inhaled", "Topical"], "e": "Step 3: Or over 40 mg for a week."}, {"k": 4, "s": "Non-immune on azathioprine after chickenpox contact?", "o": ["Aciclovir day 7–14", "MMR", "Nothing", "Varicella vaccine"], "e": "Step 4: Oral antiviral."}, {"k": 5, "s": "Steroid Emergency Card?", "o": ["Pred 5 mg+ for 4 weeks+", "Any steroid", "Creams", "IV only"], "e": "Step 5: Adrenal crisis."}],
-algabs:[{"k": 1, "s": "Most specific for SLE?", "o": ["Anti-dsDNA", "ANA", "RF", "AMA"], "e": "Step 1: Or anti-Sm."}, {"k": 2, "s": "Drug-induced lupus?", "o": ["Anti-histone", "Anti-dsDNA", "Anti-Jo-1", "TRAb"], "e": "Step 2: Hydralazine."}, {"k": 3, "s": "Anti-Ro in pregnancy?", "o": ["Congenital heart block", "Neural tube defect", "Cleft lip", "Macrosomia"], "e": "Step 3: Fetal monitoring."}, {"k": 4, "s": "More specific for RA?", "o": ["Anti-CCP", "RF", "ANA", "p-ANCA"], "e": "Step 4: NG100."}, {"k": 5, "s": "ANCA with haematuria?", "o": ["Same-day referral", "Routine", "Repeat in 3 months", "Reassure"], "e": "Step 5: Vasculitis."}]
+algabs:[{"k": 1, "s": "Most specific for SLE?", "o": ["Anti-dsDNA", "ANA", "RF", "AMA"], "e": "Step 1: Or anti-Sm."}, {"k": 2, "s": "Drug-induced lupus?", "o": ["Anti-histone", "Anti-dsDNA", "Anti-Jo-1", "TRAb"], "e": "Step 2: Hydralazine."}, {"k": 3, "s": "Anti-Ro in pregnancy?", "o": ["Congenital heart block", "Neural tube defect", "Cleft lip", "Macrosomia"], "e": "Step 3: Fetal monitoring."}, {"k": 4, "s": "More specific for RA?", "o": ["Anti-CCP", "RF", "ANA", "p-ANCA"], "e": "Step 4: NG100."}, {"k": 5, "s": "ANCA with haematuria?", "o": ["Same-day referral", "Routine", "Repeat in 3 months", "Reassure"], "e": "Step 5: Vasculitis."}],
+"gy-aub":[
+ {k:1,s:"A 38-year-old woman says her periods are so heavy she floods through clothes and misses work. What defines heavy menstrual bleeding for treatment decisions?",o:["Impact on her quality of life","Measured blood loss over 80 mL","Haemoglobin under 100 g/L","Periods lasting over 7 days"],e:"Step 1: HMB is judged by its impact on quality of life, not measured volume."},
+ {k:2,s:"A 35-year-old with heavy periods has a normal pelvic exam. Which test should every woman with HMB have?",o:["Full blood count","Pelvic ultrasound","Coagulation screen","Endometrial biopsy"],e:"Step 2: FBC for all; ultrasound only if fibroids or pathology suspected."},
+ {k:3,s:"A 61-year-old woman has a single episode of vaginal bleeding, 10 years after her last period. What next?",o:["Suspected cancer pathway referral (TVUS)","Vaginal oestrogen and review","Repeat if it recurs","Cervical smear"],e:"Step 3: PMB at 55+ needs a suspected cancer pathway referral."},
+ {k:4,s:"A 40-year-old with HMB and no fibroids wants long-term treatment and contraception. First line?",o:["LNG-IUS (Mirena)","Tranexamic acid","Norethisterone 5 mg three times daily","Endometrial ablation"],e:"Step 4: LNG-IUS is first line for HMB."},
+ {k:5,s:"A 44-year-old's HMB persists despite LNG-IUS and tranexamic acid; ultrasound shows a 5 cm fibroid distorting the cavity. Next?",o:["Refer to gynaecology","Add mefenamic acid and wait","Switch to the combined pill","Repeat ultrasound in a year"],e:"Step 5: failed treatment or large cavity-distorting fibroids need gynaecology."}
+],
+"gy-meno":[
+ {k:1,s:"A 49-year-old has irregular periods, night sweats and poor sleep. What is the likely diagnosis?",o:["Perimenopause","Hyperthyroidism","Depression","PCOS"],e:"Step 1: typical perimenopausal symptoms at the average age."},
+ {k:2,s:"A 48-year-old with flushes and irregular periods asks for an FSH test to confirm menopause. What do you advise?",o:["No test needed: diagnose clinically over 45","FSH on day 21","FSH twice 6 weeks apart","Oestradiol and LH"],e:"Step 2: over 45, diagnose clinically; FSH under 45 or for POI."},
+ {k:3,s:"A 52-year-old with a uterus and BMI 34 wants HRT for flushes. Best regimen?",o:["Transdermal oestradiol gel plus micronised progesterone","Oral oestradiol alone","Tibolone","Vaginal estriol only"],e:"Step 3: transdermal oestrogen if BMI over 30 (VTE risk) plus a progestogen if uterus."},
+ {k:4,s:"A 66-year-old has vaginal dryness and recurrent UTIs, no flushes. Treatment?",o:["Vaginal oestrogen (e.g. Vagifem)","Systemic HRT","Nitrofurantoin prophylaxis only","Oral fezolinetant"],e:"Step 4: vaginal oestrogen for genitourinary syndrome, safe long term."},
+ {k:5,s:"A 47-year-old's last period was 8 months ago. When can she stop contraception?",o:["2 years after her last period","1 year after her last period","Now","At age 50"],e:"Step 5: under 50, contraception until 2 years after the last period."}
+],
+"gy-amen":[
+ {k:1,s:"A 16-year-old has never had a period but has normal breast development. How is this classified?",o:["Primary amenorrhoea","Secondary amenorrhoea","Normal variant","Oligomenorrhoea"],e:"Step 1: no periods by 15 is primary amenorrhoea."},
+ {k:2,s:"A 28-year-old's periods stopped 5 months ago. First investigation?",o:["Pregnancy test","Prolactin","Pelvic ultrasound","FSH"],e:"Step 2: always exclude pregnancy first."},
+ {k:3,s:"A 34-year-old with 6 months of amenorrhoea and flushes has FSH 60 on two tests 6 weeks apart. Management?",o:["HRT or combined pill until about 51","Reassure and repeat in a year","Clomifene","Progestogen challenge only"],e:"Step 3: POI; hormone replacement until average menopause age for bone and heart."},
+ {k:4,s:"A 22-year-old runner with BMI 17 has had no periods for 8 months; pregnancy test negative. Most likely cause?",o:["Hypothalamic amenorrhoea","PCOS","Prolactinoma","Premature ovarian insufficiency"],e:"Step 4: low weight and excess exercise cause hypothalamic amenorrhoea."},
+ {k:5,s:"A 30-year-old has bloating, irritability and breast tenderness in the week before periods, confirmed on a 2-cycle diary. Lifestyle hasn't helped. Next option?",o:["Drospirenone-containing COC or an SSRI","Danazol","Progesterone pessaries","Diuretic"],e:"Step 5: PMS: COC (drospirenone) or SSRI (sertraline)."}
+],
+"gy-endo":[
+ {k:1,s:"A 27-year-old has period pain not helped by naproxen, deep dyspareunia and painful bowel movements during periods. Likely diagnosis?",o:["Endometriosis","IBS","PID","Ovarian cyst"],e:"Step 1: classic triad of endometriosis symptoms."},
+ {k:2,s:"A 40-year-old has heavy painful periods and a bulky tender uterus. Likely diagnosis?",o:["Adenomyosis","Endometrial cancer","Ovarian torsion","Vaginismus"],e:"Step 2: adenomyosis: heavy, painful periods with a bulky uterus."},
+ {k:3,s:"A woman with suspected endometriosis has a normal pelvic exam and transvaginal ultrasound. What does this mean?",o:["Endometriosis is not excluded","Endometriosis is excluded","She needs a CA125 to confirm","Refer for laparoscopy urgently"],e:"Step 3: normal exam and scan don't exclude endometriosis."},
+ {k:4,s:"A 25-year-old with suspected endometriosis doesn't want pregnancy. Initial management?",o:["NSAIDs plus a hormonal option (e.g. COC tricycling)","GnRH analogue","Laparoscopic excision","Opioids"],e:"Step 4: analgesia plus hormones (COC, desogestrel, LNG-IUS) first."},
+ {k:5,s:"A 30-year-old with suspected endometriosis is trying to conceive. Next step?",o:["Refer to gynaecology","Start the combined pill","Continue NSAIDs and review in a year","Desogestrel"],e:"Step 5: fertility wishes are a reason to refer."}
+],
+"gy-pcos":[
+ {k:1,s:"A 24-year-old has 4 periods a year and hirsutism. Ultrasound not done. Can PCOS be diagnosed?",o:["Yes: 2 of 3 Rotterdam criteria are met","No: ultrasound is required","No: testosterone must be over 5","Only after a glucose test"],e:"Step 1: irregular ovulation plus clinical androgen excess = 2 of 3."},
+ {k:2,s:"A woman with suspected PCOS has testosterone 7 nmol/L and a deepening voice over 6 months. Action?",o:["Refer to exclude an androgen-secreting tumour","Diagnose PCOS and start COC","Start metformin","Repeat in 3 months"],e:"Step 2: rapid virilisation or very high testosterone is not PCOS."},
+ {k:3,s:"A 30-year-old with PCOS and BMI 33. Which metabolic test should be offered?",o:["HbA1c or OGTT","Fasting insulin","Cortisol","Liver ultrasound"],e:"Step 3: screen for diabetes (and lipids, mood, OSA)."},
+ {k:4,s:"A 26-year-old with PCOS has 2 periods a year and doesn't want the pill. What protects the endometrium?",o:["Progestogen withdrawal bleed every 3 months","Metformin","Clomifene","Spironolactone"],e:"Step 4: induce a withdrawal bleed at least every 3 months."},
+ {k:5,s:"A 29-year-old with PCOS wants to conceive. First-line ovulation induction?",o:["Letrozole (specialist)","Clomifene alone in primary care","IVF","Metformin alone"],e:"Step 5: letrozole is first line, with weight loss."}
+],
+"gy-ovary":[
+ {k:1,s:"A 58-year-old reports 6 weeks of bloating, early satiety and urinary frequency. Next test?",o:["CA125","FIT","Pelvic MRI","Colonoscopy"],e:"Step 1–2: persistent symptoms suggesting ovarian cancer: check CA125."},
+ {k:2,s:"Her CA125 is 62 IU/mL. Next?",o:["Urgent pelvic and abdominal ultrasound","Suspected cancer referral without imaging","Repeat CA125 in 6 weeks","Reassure"],e:"Step 2: CA125 35+ → ultrasound."},
+ {k:3,s:"A 70-year-old has ascites on examination. Next?",o:["Suspected cancer pathway referral directly","Check CA125 and wait","Start spironolactone","Routine ultrasound"],e:"Step 3: ascites or pelvic mass: refer directly."},
+ {k:4,s:"A 32-year-old has sudden severe right iliac fossa pain with vomiting; she has a known 6 cm ovarian cyst. Action?",o:["Same-day gynaecology (torsion)","Analgesia and review in a week","CA125","Combined pill"],e:"Step 4: suspected torsion is an emergency."},
+ {k:5,s:"A 29-year-old with endometriosis has CA125 of 48. What is the likely explanation?",o:["Endometriosis can raise CA125","She has ovarian cancer","Lab error","Pregnancy is excluded"],e:"Step 5: CA125 false positives include endometriosis, PID, pregnancy."}
+],
+"gy-cervix":[
+ {k:1,s:"A 32-year-old has postcoital bleeding. Her smear last year was normal. What should you do first?",o:["Examine the cervix with a speculum","Reassure as smear was normal","Repeat the smear","Start the combined pill"],e:"Step 1/5: symptoms need examination; screening is not for symptoms."},
+ {k:2,s:"A 40-year-old is HPV negative at screening. When is her next test?",o:["5 years","3 years","1 year","Not needed"],e:"Step 2: HPV negative, 25–64, every 5 years."},
+ {k:3,s:"A 35-year-old is HPV positive with normal cytology. Next?",o:["Repeat test in 12 months","Colposcopy","Return to routine recall","Repeat in 3 months"],e:"Step 3: HPV+, cytology normal: repeat at 12 months."},
+ {k:4,s:"A 30-year-old's sample is reported as inadequate. Next?",o:["Repeat in 3 months","Repeat in 12 months","Colposcopy","Routine recall"],e:"Step 4: inadequate sample: repeat in 3 months."},
+ {k:5,s:"A 45-year-old has an irregular friable cervical lesion on speculum; her last smear was normal. Action?",o:["Suspected cancer pathway referral","Smear and await result","Treat as ectropion","Colposcopy routinely"],e:"Step 5: abnormal-looking cervix needs suspected cancer referral regardless of screening."}
+],
+"gy-discharge":[
+ {k:1,s:"A 28-year-old has thin grey fishy discharge without itch; pH 5.5. Likely diagnosis?",o:["Bacterial vaginosis","Candida","Chlamydia","Trichomonas"],e:"Step 1: BV: fishy, thin, pH over 4.5."},
+ {k:2,s:"A 22-year-old with new discharge has a new partner. Beyond treating symptoms, what else?",o:["STI testing (NAATs)","No further tests","HVS only","Urine dipstick"],e:"Step 2: assess STI risk and take NAATs."},
+ {k:3,s:"A woman 20 weeks pregnant has vulval itch and thick white discharge. Treatment?",o:["Clotrimazole pessary for 7 days","Fluconazole 150 mg orally","Metronidazole","No treatment in pregnancy"],e:"Step 3: avoid oral fluconazole in pregnancy; use topical."},
+ {k:4,s:"A 30-year-old has frothy yellow-green discharge; NAAT shows Trichomonas. Treatment?",o:["Metronidazole, treat partner, full STI screen","Clotrimazole","Doxycycline","Reassure"],e:"Step 4: TV is an STI: metronidazole plus partner treatment."},
+ {k:5,s:"A 60-year-old has itchy, white, shiny vulval skin. Treatment?",o:["Clobetasol propionate with long-term follow-up","Clotrimazole cream","Hydrocortisone 1% only","Vaginal oestrogen only"],e:"Step 5: lichen sclerosus: potent steroid, monitor for cancer."}
+],
+"gy-incont":[
+ {k:1,s:"A 45-year-old leaks urine when coughing or running. Type of incontinence?",o:["Stress","Urge","Overflow","Functional"],e:"Step 1: leakage with effort is stress incontinence."},
+ {k:2,s:"Before treating urinary incontinence, what should she complete?",o:["A 3-day bladder diary","Urodynamics","Cystoscopy","Renal ultrasound"],e:"Step 2: bladder diary, dipstick, pelvic exam."},
+ {k:3,s:"First-line treatment for her stress incontinence?",o:["Supervised pelvic floor training for 3+ months","Duloxetine","Mid-urethral sling","Solifenacin"],e:"Step 3: PFMT for at least 3 months."},
+ {k:4,s:"An 82-year-old frail woman with urge incontinence hasn't improved with bladder training. Which drug to avoid?",o:["Oxybutynin","Mirabegron","Solifenacin","Trospium"],e:"Step 4: avoid oxybutynin in frail older women (anticholinergic burden)."},
+ {k:5,s:"A 70-year-old has a dragging sensation and a lump at the introitus; she declines surgery. Option?",o:["Vaginal pessary (with vaginal oestrogen if atrophic)","Antimuscarinic","Antibiotics","No treatment available"],e:"Step 5: prolapse: PFMT, pessary or surgery."}
+],
+"br-symptoms":[
+ {k:1,s:"A 23-year-old has a mobile, smooth, rubbery 1 cm breast lump. Most likely?",o:["Fibroadenoma","Breast cancer","Abscess","Lipoma"],e:"Step 1: young woman, mobile lump: fibroadenoma (consider non-urgent referral)."},
+ {k:2,s:"A 34-year-old has an unexplained breast lump. Referral?",o:["Suspected cancer pathway","Non-urgent","Review after next period only","Ultrasound in primary care"],e:"Step 2: 30+ with an unexplained lump: suspected cancer pathway."},
+ {k:3,s:"A 55-year-old has new one-sided nipple retraction. Referral?",o:["Suspected cancer pathway","Reassure","Routine breast clinic","Mammogram at next screening"],e:"Step 2: 50+ with nipple change or one-sided discharge."},
+ {k:4,s:"A 62-year-old man has a firm lump under the areola. Action?",o:["Suspected cancer pathway","Reassure: gynaecomastia","Stop finasteride and review","Ultrasound routinely"],e:"Step 4: men 50+ with subareolar mass."},
+ {k:5,s:"A breastfeeding woman has a red, painful, warm wedge on the breast and fever for 24 hours. Management?",o:["Continue feeding plus flucloxacillin","Stop breastfeeding","Same-day surgery","Co-amoxiclav and stop feeding"],e:"Step 5: infective mastitis: keep feeding, flucloxacillin."}
+],
+"br-screen":[
+ {k:1,s:"A 72-year-old asks if she can still have breast screening. Answer?",o:["Yes, she can self-refer","No, screening stops at 70","Only if family history","Only with symptoms"],e:"Step 1: routine invites 50–71; older women can self-refer."},
+ {k:2,s:"A 35-year-old worried about family history. First step?",o:["Take a 3-generation family history","Order a mammogram","BRCA test","Refer to breast clinic"],e:"Step 2: three-generation family history both sides."},
+ {k:3,s:"Her mother had breast cancer at 64; no other relatives. Action?",o:["Reassure: near-population risk, no referral","Refer to genetics","Annual MRI","Tamoxifen"],e:"Step 3: one relative over 40: near-population risk."},
+ {k:4,s:"Her sister had breast cancer at 36 and her aunt ovarian cancer. Action?",o:["Refer to family history clinic or genetics","Reassure","Mammogram now","Repeat history in 5 years"],e:"Step 4: young onset and ovarian cancer: refer."},
+ {k:5,s:"A BRCA1 carrier aged 32 asks about options. Which is NOT offered?",o:["No surveillance until 50","Annual MRI","Risk-reducing surgery","Chemoprevention"],e:"Step 5: high-risk women get enhanced surveillance and risk-reducing options."}
+],
+"br-surv":[
+ {k:1,s:"A woman treated for breast cancer has a swollen arm on the operated side. Likely cause?",o:["Lymphoedema","DVT always","Cellulitis always","Recurrence always"],e:"Step 1: lymphoedema is common after axillary treatment; refer to service."},
+ {k:2,s:"A breast cancer survivor has new persistent back pain. Action?",o:["Urgent referral back to the breast team","Physio and review in 6 weeks","NSAIDs only","Reassure"],e:"Step 2: bone pain is a recurrence red flag."},
+ {k:3,s:"A woman on anastrozole asks about bone health. What's needed?",o:["Baseline DXA and bone protection if indicated","Nothing","Stop anastrozole","Calcium only"],e:"Step 3: aromatase inhibitors cause bone loss."},
+ {k:4,s:"A breast cancer survivor has troublesome hot flushes. Which is not recommended?",o:["Systemic HRT","CBT","Venlafaxine","Gabapentin"],e:"Step 4: avoid systemic HRT after breast cancer."},
+ {k:5,s:"A woman on tamoxifen becomes depressed. Which antidepressant to avoid?",o:["Paroxetine","Sertraline","Citalopram","Mirtazapine"],e:"Step 5: paroxetine and fluoxetine reduce tamoxifen's effect."}
+],
+"gy-cancers":[
+ {k:1,s:"Which is a risk factor for endometrial cancer?",o:["Tamoxifen use","Combined pill use","Multiparity","Smoking (protective)"],e:"Step 1: tamoxifen, obesity, unopposed oestrogen, Lynch."},
+ {k:2,s:"A 62-year-old with PMB has endometrial thickness 7 mm on TVUS. Next?",o:["Endometrial biopsy","Reassure","Repeat scan in 6 months","Start HRT"],e:"Step 2: 4 mm or more needs biopsy."},
+ {k:3,s:"A 38-year-old has intermenstrual bleeding and a normal-looking cervix; STI tests negative. Next?",o:["Investigate further (refer if persistent)","Ignore","Start HRT","Antibiotics"],e:"Step 3: persistent IMB needs investigation; abnormal cervix: cancer pathway."},
+ {k:4,s:"A 74-year-old with lichen sclerosus has a new non-healing vulval ulcer. Action?",o:["Suspected cancer pathway","More clobetasol","Swab and antibiotics","Review in 3 months"],e:"Step 4: vulval ulcer or lump: cancer pathway."},
+ {k:5,s:"A 51-year-old on HRT (oestrogen only) has a uterus. What's the risk?",o:["Endometrial cancer from unopposed oestrogen","None","Ovarian cancer only","Cervical cancer"],e:"Step 5: always add a progestogen if a uterus."}
+],
+"gy-intimate":[
+ {k:1,s:"Before a vaginal examination, what must you do?",o:["Explain, get consent, offer a chaperone and record it","Proceed if clinically needed","Only offer a chaperone if male doctor","Get written consent"],e:"Step 1: GMC: consent and chaperone offer recorded."},
+ {k:2,s:"Speculum shows a red velvety area around the os in a woman on the pill; no symptoms. Likely?",o:["Ectropion (benign)","Cervical cancer","Chlamydia","Polyp"],e:"Step 2: ectropion is benign and common with the pill."},
+ {k:3,s:"A 15-year-old discloses she had FGM as a child abroad. What must you do?",o:["Report to police (101) within 1 month","Record only","Refer to FGM clinic only","Tell her mother"],e:"Step 3: mandatory reporting in under 18s."},
+ {k:4,s:"A pregnant 30-year-old has type 3 FGM. Key action?",o:["Refer to specialist FGM clinic (deinfibulation) and assess risk to daughters","No action as adult","Police report","Caesarean booking only"],e:"Step 4: Enhanced Dataset, safeguarding, specialist clinic."},
+ {k:5,s:"A trans man (has a cervix) aged 30 asks about cervical screening. Advice?",o:["Offer screening (organs present)","Not eligible","Only if on testosterone","Only HPV vaccine"],e:"Step 5: screening by organs present."}
+],
+"ma-contra":[
+ {k:1,s:"Which method lasts 3 years?",o:["Nexplanon implant","Mirena IUS","Copper IUD","DMPA"],e:"Step 1: implant 3 years; DMPA every 13 weeks."},
+ {k:2,s:"A 36-year-old smoking 20 a day wants the combined pill. UKMEC?",o:["UKMEC 4: don't use","UKMEC 2","UKMEC 1","UKMEC 3 only"],e:"Step 2: smoker 35+ with 15+/day is UKMEC 4."},
+ {k:3,s:"A woman starts the combined pill on day 10 of her cycle. Extra precautions?",o:["Condoms for 7 days","None","2 days","Until next period"],e:"Step 3: outside days 1–5, 7 days extra cover."},
+ {k:4,s:"Which is the most effective reversible contraception?",o:["Implant","Combined pill","Condoms","POP"],e:"Step 4: LARC methods are most effective."},
+ {k:5,s:"A woman taking carbamazepine needs contraception. Best?",o:["Copper IUD, LNG-IUS or DMPA","Combined pill","Desogestrel","Implant"],e:"Step 5: enzyme inducers reduce pill and implant efficacy."}
+],
+"ma-ec":[
+ {k:1,s:"A woman on the COC missed one pill (36 hours late) in week 2. Advice?",o:["Take it now; no EC or extra precautions","EC needed","Condoms 7 days","Restart pack"],e:"Step 1: one missed pill: just take it."},
+ {k:2,s:"A woman on desogestrel took her pill 14 hours late. Advice?",o:["Take it, condoms for 2 days","No action","Condoms 7 days","Stop the pill"],e:"Step 2: desogestrel late over 12 h: 2 days cover."},
+ {k:3,s:"A woman vomits 1 hour after taking levonorgestrel EC. Advice?",o:["Take another dose","No action","Copper IUD only","Wait and see"],e:"Step 3: vomiting within 3 h of EC: repeat dose."},
+ {k:4,s:"Unprotected sex 4 days ago. Most effective EC?",o:["Copper IUD","Levonorgestrel","Ulipristal","None effective"],e:"Step 4: Cu-IUD up to 5 days, most effective."},
+ {k:5,s:"A woman weighing 82 kg needs levonorgestrel EC. Dose?",o:["3 mg (double dose)","1.5 mg","750 micrograms","Not suitable"],e:"Step 5: BMI 26+ or 70 kg+: double dose."}
+],
+"ma-antenatal":[
+ {k:1,s:"A woman with epilepsy on lamotrigine plans pregnancy. Folic acid dose?",o:["5 mg daily","400 micrograms","1 mg","Not needed"],e:"Step 1: high-risk: 5 mg."},
+ {k:2,s:"Which test is part of booking bloods?",o:["HIV, hepatitis B and syphilis","OGTT","CA125","TFT for all"],e:"Step 2: infectious disease screening at booking."},
+ {k:3,s:"A woman with BMI 34 and previous big baby is 25 weeks pregnant. Test?",o:["OGTT","HbA1c","Random glucose","None"],e:"Step 3: OGTT 24–28 weeks if GDM risk."},
+ {k:4,s:"A 41-year-old primigravida with chronic hypertension is 10 weeks pregnant. What to start at 12 weeks?",o:["Aspirin 75–150 mg nightly","Labetalol for all","LMWH","Iron"],e:"Step 4: aspirin if pre-eclampsia risk."},
+ {k:5,s:"A pregnant smoker. Best action?",o:["CO test and refer to stop smoking (NRT allowed)","Avoid NRT","No advice","Varenicline"],e:"Step 5: smoking cessation; NRT is acceptable."}
+],
+"ma-htndm":[
+ {k:1,s:"A woman at 32 weeks has BP 148/96 and uPCR 45. Diagnosis?",o:["Pre-eclampsia","Gestational hypertension","Chronic hypertension","Normal"],e:"Step 1: hypertension after 20 weeks with proteinuria."},
+ {k:2,s:"At 34 weeks a woman has headache, flashing lights and epigastric pain. Action?",o:["Same-day maternity assessment","Paracetamol and review","Antacids","Check BP next week"],e:"Step 3: pre-eclampsia symptoms: same day."},
+ {k:3,s:"A pregnant woman with asthma needs antihypertensive treatment. Choice?",o:["Nifedipine","Labetalol","Ramipril","Losartan"],e:"Step 4: labetalol first unless asthma; then nifedipine."},
+ {k:4,s:"At 26 weeks OGTT shows fasting 5.8. Diagnosis?",o:["Gestational diabetes","Normal","Type 1 diabetes","Repeat test"],e:"Step 4: fasting 5.6+ or 2-hour 7.8+."},
+ {k:5,s:"GDM not controlled after 2 weeks of diet and exercise. Next?",o:["Metformin","Insulin first","Gliclazide","SGLT2 inhibitor"],e:"Step 5: diet, then metformin, then insulin."}
+],
+"ma-common":[
+ {k:1,s:"An 8-week pregnant woman can't keep fluids down, has ketonuria and lost 6% weight. Action?",o:["Admit for IV fluids and antiemetics","Ginger","Review in a week","Ondansetron at home only"],e:"Step 1: hyperemesis criteria: admit."},
+ {k:2,s:"First-line antiemetic for nausea in pregnancy?",o:["Cyclizine","Ondansetron","Domperidone","Metoclopramide"],e:"Step 2: cyclizine or promethazine first."},
+ {k:3,s:"At 33 weeks a woman has itching of palms and soles, no rash. Test?",o:["Bile acids and LFTs","IgE","Skin scraping","Ferritin only"],e:"Step 3: obstetric cholestasis."},
+ {k:4,s:"At 30 weeks a woman reports reduced fetal movements. Advice?",o:["Same-day maternity assessment","Listen with handheld Doppler","Wait 24 h","Eat something and recheck next week"],e:"Step 4: same day; no handheld Doppler."},
+ {k:5,s:"Pregnant woman at 38 weeks with UTI. Avoid which antibiotic?",o:["Nitrofurantoin","Cefalexin","Amoxicillin (if sensitive)","None"],e:"Step 5: avoid nitrofurantoin near term."}
+],
+"ma-bleed":[
+ {k:1,s:"7 weeks pregnant, light bleeding, left iliac fossa pain and shoulder tip pain. Concern?",o:["Ectopic pregnancy","Threatened miscarriage only","UTI","Normal"],e:"Step 1: shoulder tip pain suggests ectopic."},
+ {k:2,s:"8 weeks pregnant with bleeding and mild pain. Refer to?",o:["Early pregnancy assessment service","Routine antenatal","GP review in a week","A&E only if heavy"],e:"Step 2: 6+ weeks or pain: EPAS."},
+ {k:3,s:"5 weeks pregnant, light bleeding, no pain. Management?",o:["Repeat pregnancy test in 7–10 days","Urgent scan","Methotrexate","Anti-D"],e:"Step 3: under 6 weeks, no pain: expectant."},
+ {k:4,s:"At 32 weeks painless bright red vaginal bleeding. Avoid?",o:["Digital vaginal examination","Same-day maternity","Speculum by obstetrician","Ultrasound"],e:"Step 4: possible praevia: no digital exam."},
+ {k:5,s:"A woman has had 3 consecutive miscarriages. Next?",o:["Specialist recurrent miscarriage clinic (antiphospholipid antibodies)","Reassure","Progesterone in primary care","Wait for a fourth"],e:"Step 5: recurrent miscarriage: specialist investigation."}
+],
+"ma-meds":[
+ {k:1,s:"Which drug is a known major teratogen?",o:["Sodium valproate","Sertraline","Labetalol","Paracetamol"],e:"Step 1: valproate causes NTDs and developmental harm."},
+ {k:2,s:"A woman on lamotrigine finds she's 6 weeks pregnant. Advice?",o:["Don't stop abruptly; urgent specialist review, folic acid 5 mg","Stop immediately","Switch to valproate","Halve the dose"],e:"Step 2: never stop antiepileptics abruptly."},
+ {k:3,s:"A non-immune pregnant woman had chickenpox contact 9 days ago. Action?",o:["Oral aciclovir/valaciclovir (days 7–14)","VZIG only","Nothing","Live varicella vaccine"],e:"Step 3: antivirals days 7–14 post exposure."},
+ {k:4,s:"A 20-week pregnant teacher develops a rash. Approach?",o:["Follow UKHSA rash-in-pregnancy testing (measles, rubella, parvovirus)","Reassure","Steroids","Antibiotics"],e:"Step 4: test per UKHSA."},
+ {k:5,s:"Which analgesic should be avoided after 20 weeks?",o:["Ibuprofen","Paracetamol","Codeine short-term","None"],e:"Step 5: avoid NSAIDs in later pregnancy."}
+],
+"ma-postnatal":[
+ {k:1,s:"10 days postpartum: offensive lochia, fever, tender uterus. Likely?",o:["Endometritis","Normal lochia","UTI","Mastitis"],e:"Step 1: secondary PPH/endometritis: same-day."},
+ {k:2,s:"Day 7 postpartum: confused, agitated, believes baby is evil. Action?",o:["Emergency psychiatric assessment","Reassure: baby blues","Talking therapies","Review in 2 weeks"],e:"Step 2: postpartum psychosis is an emergency."},
+ {k:3,s:"At the 6-week check, a woman had pre-eclampsia. What must you check?",o:["BP and discuss lifelong CV risk","Nothing extra","OGTT","Urine culture"],e:"Step 3–4: BP review and CV risk."},
+ {k:4,s:"After GDM, when to check glucose?",o:["6–13 weeks postpartum, then yearly","Never","Only if symptoms","At 1 year only"],e:"Step 4: postnatal glucose test then yearly HbA1c."},
+ {k:5,s:"Breastfeeding mother at 4 weeks wants the combined pill. Advice?",o:["Wait until 6 weeks","Start now","Never while breastfeeding","Start at 3 weeks"],e:"Step 5: CHC from 6 weeks if breastfeeding."}
+],
+"ma-fert":[
+ {k:1,s:"A couple have tried for 7 months; she's 29. When to investigate?",o:["After 1 year (unless known cause)","Now","After 2 years","Never in primary care"],e:"Step 1: subfertility is 1 year."},
+ {k:2,s:"Which male factor harms fertility?",o:["Anabolic steroid use","Cycling","Boxers","Vitamin D"],e:"Step 2: anabolic steroids suppress sperm."},
+ {k:3,s:"With a 28-day cycle, when to check progesterone?",o:["Day 21","Day 2","Day 14","Any day"],e:"Step 3: mid-luteal progesterone."},
+ {k:4,s:"Woman with irregular cycles and subfertility. Tests?",o:["TFT, prolactin, FSH/LH, testosterone","Only day 21 progesterone","CA125","Karyotype"],e:"Step 4: look for PCOS and endocrine causes."},
+ {k:5,s:"A 37-year-old has tried for 7 months. Refer?",o:["Yes: 36+ after 6 months","No: wait 12 months","Only if male factor","Only after HSG"],e:"Step 5: early referral if 36+."}
+],
+"ma-abortion":[
+ {k:1,s:"Under the Abortion Act, the usual limit is:",o:["24 weeks with two doctors","12 weeks","20 weeks with one doctor","No limit"],e:"Step 1: 24 weeks, two doctors."},
+ {k:2,s:"A woman wants an abortion. Must she see her GP?",o:["No: she can self-refer","Yes always","Only if under 18","Only after counselling"],e:"Step 2: self-referral allowed."},
+ {k:3,s:"A GP conscientiously objects to abortion. What must they do?",o:["Tell the patient and refer on promptly","Refuse and advise against it","Delay to allow reflection","Nothing"],e:"Step 3: must not obstruct."},
+ {k:4,s:"A 15-year-old requests abortion. Key assessment?",o:["Gillick competence and safeguarding","Parental consent required","Must be refused","Police report"],e:"Step 4: Gillick, safeguarding."},
+ {k:5,s:"Early medical abortion uses:",o:["Mifepristone then misoprostol","Methotrexate","Ulipristal","Oxytocin"],e:"Step 5: mifepristone + misoprostol."}
+],
+"ma-newborn":[
+ {k:1,s:"What's checked at the 6–8 week baby check?",o:["Hips, heart, eyes and testes","Only weight","Hearing only","Bloodspot"],e:"Step 1: NIPE components."},
+ {k:2,s:"Baby jaundiced at 12 hours old. Action?",o:["Same-day assessment","Normal: review in a week","Sunlight","More feeds only"],e:"Step 2: jaundice in first 24 h is pathological."},
+ {k:3,s:"3-week-old with jaundice, pale stools and dark urine. Action?",o:["Urgent referral (biliary atresia)","Reassure: breast milk jaundice","Phototherapy at home","Review at 6 weeks"],e:"Step 3: biliary atresia needs early surgery."},
+ {k:4,s:"A breastfed baby. Which supplement?",o:["Vitamin D 8.5–10 micrograms daily","Iron","Vitamin K weekly","None"],e:"Step 4: vitamin D for breastfed babies."},
+ {k:5,s:"When should cow's milk be the main drink?",o:["From 12 months","From 6 months","From 3 months","From 2 years"],e:"Step 5: cow's milk as main drink from 12 months."}
+],
+"ma-labour":[
+ {k:1,s:"At 34 weeks, a gush of clear fluid. Action?",o:["Same-day maternity assessment","Wait for contractions","GP review tomorrow","Antibiotics at home"],e:"Step 1: suspected PROM: same day."},
+ {k:2,s:"In PPROM, which antibiotic is given?",o:["Erythromycin","Co-amoxiclav","Ciprofloxacin","Doxycycline"],e:"Step 2: erythromycin."},
+ {k:3,s:"3 weeks after birth, heavy bleeding with clots and fever. Action?",o:["Same-day assessment (secondary PPH)","Normal lochia","Iron and review","Tranexamic acid at home"],e:"Step 3: secondary PPH is urgent."},
+ {k:4,s:"After a 3rd-degree tear, she has faecal urgency at 6 weeks. Action?",o:["Refer (pelvic floor or colorectal follow-up)","Reassure","Loperamide only","Ignore"],e:"Step 4: OASI follow-up."},
+ {k:5,s:"When is VTE risk highest?",o:["Postnatal period","First trimester","Second trimester","Pre-conception"],e:"Step 5: VTE risk peaks postnatally."}
+],
+"ma-preexist":[
+ {k:1,s:"A woman on levothyroxine has a positive pregnancy test. Action?",o:["Increase dose by 25–50 micrograms now","No change","Stop levothyroxine","Wait for TFT"],e:"Step 1: increase immediately."},
+ {k:2,s:"A pregnant woman with asthma wants to stop inhalers. Advice?",o:["Continue: poor control is the risk","Stop steroids","Only use SABA","Switch to oral steroids"],e:"Step 2: continue treatment."},
+ {k:3,s:"A 36-year-old with BMI 32, smoker, parity 3 and on IVF at booking. Thromboprophylaxis?",o:["LMWH from the first trimester (4+ risk factors)","From 28 weeks","Postnatal only","None"],e:"Step 3: 4+ risk factors: LMWH from first trimester."},
+ {k:4,s:"Postnatal: 2 risk factors (age 36, caesarean). LMWH duration?",o:["10 days","6 weeks","None","3 months"],e:"Step 4: 2+ risk factors: 10 days."},
+ {k:5,s:"How should domestic abuse be asked about in pregnancy?",o:["When she is alone","With partner present","Only if injuries","Never directly"],e:"Step 5: ask alone; DASH, MARAC."}
+],
+"ma-screening":[
+ {k:1,s:"When is the combined screening test done?",o:["11+2 to 14+1 weeks","8–10 weeks","16–20 weeks","20 weeks"],e:"Step 1: combined test window."},
+ {k:2,s:"Higher chance result 1 in 100. Which option has no miscarriage risk?",o:["NIPT","CVS","Amniocentesis","Cordocentesis"],e:"Step 2: NIPT is screening, no miscarriage risk."},
+ {k:3,s:"SFH at 32 weeks below 10th centile. Action?",o:["Growth scan","Repeat in 4 weeks","Reassure","Induce labour"],e:"Step 3: SGA: growth scan."},
+ {k:4,s:"A rhesus-negative woman at 16 weeks has abdominal trauma. Action?",o:["Anti-D within 72 hours","None until 28 weeks","Kleihauer only","Antibiotics"],e:"Step 4: sensitising event."},
+ {k:5,s:"Advice to reduce stillbirth risk from 28 weeks?",o:["Go to sleep on your side","Sleep on your back","Reduce fluids","Avoid exercise"],e:"Step 5: side-sleeping from 28 weeks."}
+],
+"on-recog":[
+ {k:1,s:"A 66-year-old has fatigue and a platelet count of 520. Why does this matter?",o:["Thrombocytosis can be a clue to cancer","It's always reactive","It means iron overload","It rules out cancer"],e:"Step 1: raised platelets, anaemia and raised calcium are cancer clues."},
+ {k:2,s:"A 62-year-old has a change in bowel habit. Which direct-access test first?",o:["FIT","CT colonography","CEA","Barium enema"],e:"Step 2: FIT 10+ → suspected cancer pathway."},
+ {k:3,s:"A child has unexplained petechiae and hepatosplenomegaly. Urgency?",o:["Immediate","Very urgent (48 h)","Suspected cancer pathway","Routine"],e:"Step 3: immediate referral."},
+ {k:4,s:"A 70-year-old has 3 months of weight loss, fatigue and nausea; no site-specific features. Pathway?",o:["Non-specific symptoms (rapid diagnostic) pathway","Routine medical referral","Review in 6 months","Upper GI 2WW only"],e:"Step 4: NSS pathway for vague, concerning symptoms."},
+ {k:5,s:"What is the Faster Diagnosis Standard?",o:["Cancer confirmed or ruled out within 28 days","Seen within 14 days","Treated within 62 days","Referred within 7 days"],e:"Step 5: 28-day FDS."}
+],
+"on-markers":[
+ {k:1,s:"A 45-year-old with no symptoms asks for a CA125 'to screen'. Advice?",o:["Not for screening the general population","Check it annually","Check with ultrasound","Check CEA instead"],e:"Step 3: markers aren't population screening."},
+ {k:2,s:"A man on finasteride has PSA 2.0. How to interpret?",o:["Double it (about 4.0)","Halve it","Ignore","Not valid"],e:"Step 5: finasteride halves PSA."},
+ {k:3,s:"PSA was taken 2 days after a UTI. Action?",o:["Repeat after the infection has settled (about 6 weeks)","Refer urgently","Ignore","Start tamsulosin"],e:"Step 4: UTI raises PSA."},
+ {k:4,s:"Which markers are used in testicular cancer?",o:["AFP, hCG and LDH","CEA and CA19-9","CA125","PSA"],e:"Step 2."},
+ {k:5,s:"What is CEA mainly used for?",o:["Monitoring known colorectal cancer","Diagnosing bowel cancer","Screening","Ovarian cancer"],e:"Step 5: monitoring trends."}
+],
+"on-uppergi":[
+ {k:1,s:"A 38-year-old has progressive dysphagia to solids over 2 months. Action?",o:["Urgent direct-access OGD","Trial PPI for 8 weeks","Barium swallow routine","Reassure: too young"],e:"Step 2: dysphagia at any age."},
+ {k:2,s:"A 58-year-old has weight loss and dyspepsia. Action?",o:["Urgent OGD","H. pylori test and PPI only","Routine referral","CT abdomen"],e:"Step 2: 55+ with weight loss and dyspepsia."},
+ {k:3,s:"A 67-year-old has painless jaundice. Action?",o:["Suspected cancer pathway","LFTs in 4 weeks","Gallstone ultrasound routinely","Hepatitis serology only"],e:"Step 3: 40+ with jaundice."},
+ {k:4,s:"A 64-year-old has new diabetes and weight loss. Consider?",o:["Urgent CT for pancreatic cancer","Metformin only","HbA1c in 3 months","Reassure"],e:"Step 4: 60+ weight loss plus new diabetes."},
+ {k:5,s:"A patient with cirrhosis needs HCC surveillance. How?",o:["6-monthly ultrasound ± AFP","Annual CT","CA19-9","None"],e:"Step 5."}
+],
+"on-emerg":[
+ {k:1,s:"10 days after chemo, a woman has temperature 38.3°C and feels unwell. Action?",o:["Send to hospital immediately","FBC first","Oral antibiotics","Review tomorrow"],e:"Step 1: neutropenic sepsis: don't wait for FBC."},
+ {k:2,s:"A man with prostate cancer has back pain and new leg weakness. Action?",o:["Urgent MRI within 24 h and dexamethasone 16 mg","Physio","MRI in 2 weeks","NSAIDs"],e:"Step 2: MSCC."},
+ {k:3,s:"A lung cancer patient has facial swelling and distended neck veins. Likely?",o:["SVC obstruction","Angioedema","Heart failure","Cellulitis"],e:"Step 3: SVCO is urgent."},
+ {k:4,s:"A myeloma patient is thirsty, constipated and confused. Likely?",o:["Hypercalcaemia: admit","Dehydration only","UTI","Opioid toxicity only"],e:"Step 4."},
+ {k:5,s:"A patient with breast cancer has back pain only, no neurology. Imaging?",o:["MRI within 1 week","No imaging","MRI in 24 h","X-ray only"],e:"Step 2/5: pain without neuro → MRI within 1 week."}
+],
+"on-treatfx":[
+ {k:1,s:"A patient on oxaliplatin develops tingling in hands and feet. Cause?",o:["Chemotherapy-induced neuropathy","B12 deficiency always","Diabetes","Stroke"],e:"Step 1: platinum drugs and taxanes."},
+ {k:2,s:"A patient on pembrolizumab has 6 watery stools a day. Concern?",o:["Immune-related colitis","Viral gastroenteritis only","IBS","C. diff only"],e:"Step 2: immunotherapy colitis."},
+ {k:3,s:"A patient mid-chemotherapy has a new symptom. Who to contact?",o:["Acute oncology helpline same day","GP next week","111","Wait for next cycle"],e:"Step 3."},
+ {k:4,s:"A man on ADT for prostate cancer. What monitoring?",o:["Bone health (DXA)","Thyroid only","Eye checks","None"],e:"Step 5: ADT causes bone loss."},
+ {k:5,s:"A patient on chemotherapy asks about vaccines. Which to avoid?",o:["Live vaccines (e.g. MMR)","Flu (inactivated)","COVID","Pneumococcal"],e:"Step 5: inactivated only."}
+],
+"on-children":[
+ {k:1,s:"A 4-year-old is pale, bruised and has bone pain. Next?",o:["Very urgent FBC within 48 h","Vitamin D","Reassure: growing pains","Iron"],e:"Step 1/3: leukaemia features."},
+ {k:2,s:"A 6-year-old has unexplained petechiae. Action?",o:["Immediate referral","FBC in 2 weeks","Reassure","Antihistamine"],e:"Step 2."},
+ {k:3,s:"A 14-year-old has night pain and swelling at the knee. Action?",o:["X-ray within 48 h","Physio","NSAIDs and review","MRI routine"],e:"Step 3: bone tumour."},
+ {k:4,s:"A baby's red reflex is absent in one eye. Action?",o:["Urgent ophthalmology","Repeat at 6 months","Reassure","Optician"],e:"Step 4: retinoblastoma."},
+ {k:5,s:"A 22-year-old has a growing soft tissue lump over 5 cm. Action?",o:["Urgent ultrasound within 2 weeks","Reassure: lipoma","Review in 6 months","Excise in GP"],e:"Step 5: sarcoma."}
+],
+"on-screen":[
+ {k:1,s:"Bowel screening in England offers:",o:["FIT every 2 years, 50–74","Colonoscopy at 55","FOBT annually from 40","Nothing"],e:"Step 1."},
+ {k:2,s:"Lung screening targets:",o:["55–74 who have ever smoked","Everyone over 50","Only current smokers over 70","Asbestos workers only"],e:"Step 2."},
+ {k:3,s:"A screening test shows improved 5-year survival but no fall in deaths. Likely bias?",o:["Lead-time bias","Selection bias","Recall bias","Confounding"],e:"Step 3: earlier diagnosis lengthens apparent survival."},
+ {k:4,s:"Which vaccine prevents liver cancer?",o:["Hepatitis B","HPV","MMR","BCG"],e:"Step 4."},
+ {k:5,s:"A 55-year-old man asks for a prostate screening test. Answer?",o:["No national programme; PSA after informed discussion","Mandatory annual PSA","Refuse","DRE only"],e:"Step 5."}
+],
+"on-surv":[
+ {k:1,s:"A year after breast cancer treatment a woman has profound fatigue. Approach?",o:["Graded activity, support; check for treatable causes","Bed rest","Stimulants","Nothing"],e:"Steps 1, 3."},
+ {k:2,s:"When should a cancer care review happen?",o:["Within 12 months of diagnosis","At 5 years","Only on request","At discharge"],e:"Step 2."},
+ {k:3,s:"A survivor has new back pain. What's the approach?",o:["Low threshold to re-refer","Wait 6 weeks","Physio only","Reassure"],e:"Step 5."},
+ {k:4,s:"Under the Equality Act, cancer is:",o:["A disability from diagnosis","Only a disability if terminal","Not covered","Covered after 12 months"],e:"Step 4."},
+ {k:5,s:"Prescriptions for people with cancer in England are:",o:["Free (exemption certificate)","Charged","Half price","Free only for chemo"],e:"Step 5."}
+],
+"on-glance":[
+ {k:1,s:"Threshold for referring unexplained visible haematuria?",o:["45+","60+","35+","Any age"],e:"Step 2."},
+ {k:2,s:"PMB referral age threshold?",o:["55+","45+","65+","Any age"],e:"Step 3."},
+ {k:3,s:"A 48-year-old with persistent hoarseness. Action?",o:["Suspected cancer pathway","Review in 3 months","Steroid inhaler","Voice rest"],e:"Step 4: 45+."},
+ {k:4,s:"CRAB stands for features of:",o:["Myeloma","Lymphoma","CLL","Bone metastases from breast"],e:"Step 5."},
+ {k:5,s:"A 35-year-old woman with a breast lump. Pathway?",o:["Suspected cancer pathway","Non-urgent","Mammogram routine","Review after period"],e:"Step 1: 30+."}
+],
+"rn-aki":[
+ {k:1,s:"Creatinine rose from 80 to 130 over 36 hours. Is this AKI?",o:["Yes: rise of 26+ within 48 h","No","Only if oliguric","Only if 3× baseline"],e:"Step 1."},
+ {k:2,s:"An elderly man with AKI and a palpable bladder. Likely cause?",o:["Post-renal obstruction","Pre-renal dehydration","Glomerulonephritis","Drug-induced"],e:"Step 2."},
+ {k:3,s:"Which test should be done in every AKI?",o:["Urine dipstick","CT","Renal biopsy","CK"],e:"Step 3."},
+ {k:4,s:"AKI with potassium 6.4. Action?",o:["Admit","Repeat in a week","Stop bananas","Calcium resonium at home"],e:"Step 4."},
+ {k:5,s:"Which drug to pause in AKI?",o:["Ramipril","Paracetamol","Amlodipine","Omeprazole"],e:"Step 5: ACEi, ARB, diuretics, NSAIDs, metformin."}
+],
+"rn-uti":[
+ {k:1,s:"An 85-year-old in a care home is confused; dipstick shows nitrites. No urinary symptoms. Action?",o:["Don't diagnose UTI on dipstick; look for other causes","Trimethoprim","Nitrofurantoin","Ciprofloxacin"],e:"Step 2: no dipstick over 65."},
+ {k:2,s:"A 30-year-old woman with dysuria and frequency, eGFR 90. Treatment?",o:["Nitrofurantoin MR 100 mg twice daily for 3 days","Amoxicillin 7 days","Ciprofloxacin","No treatment possible"],e:"Step 4."},
+ {k:3,s:"A 52-year-old man with dysuria. Duration of antibiotics?",o:["7 days and send culture","3 days","1 day","14 days"],e:"Steps 3, 4."},
+ {k:4,s:"Fever, loin pain, vomiting but able to take oral meds. Treatment?",o:["Cefalexin 7 days, culture","Nitrofurantoin","Trimethoprim 3 days","No antibiotics"],e:"Step 5: nitrofurantoin doesn't reach kidney."},
+ {k:5,s:"Postmenopausal woman with recurrent UTI. Before prophylaxis try?",o:["Vaginal oestrogen","Cranberry only","Fluids restriction","Methenamine first always"],e:"Step 5."}
+],
+"rn-haematuria":[
+ {k:1,s:"How is non-visible haematuria defined?",o:["1+ blood on 2 of 3 dipsticks","Trace once","Any blood on dipstick","Red cells on microscopy once"],e:"Step 1."},
+ {k:2,s:"A man on apixaban has visible haematuria. Action?",o:["Investigate as anyone else","Stop apixaban, no tests","Attribute to apixaban","Reduce dose"],e:"Step 2."},
+ {k:3,s:"A 48-year-old with unexplained visible haematuria, UTI excluded. Action?",o:["Suspected cancer pathway","Repeat dip","Routine urology","Reassure"],e:"Step 3."},
+ {k:4,s:"A 30-year-old with NVH, hypertension and proteinuria. Refer to?",o:["Nephrology","Urology 2WW","Gynaecology","None"],e:"Step 4: glomerular features."},
+ {k:5,s:"A 28-year-old has a painless hard testicular lump. Action?",o:["Urgent ultrasound and referral","Antibiotics","Review in 3 months","Reassure"],e:"Step 5."}
+],
+"rn-luts":[
+ {k:1,s:"Nocturia 4 times a night with large volumes; daytime normal. Think of?",o:["Nocturnal polyuria (e.g. heart failure, diabetes)","BPH only","Bladder cancer","Prostatitis"],e:"Step 1."},
+ {k:2,s:"What tool scores male LUTS severity?",o:["IPSS","AUDIT","PHQ-9","GAD-7"],e:"Step 2."},
+ {k:3,s:"Bothersome voiding LUTS despite lifestyle. Drug?",o:["Tamsulosin","Solifenacin","Finasteride alone first","Oxybutynin"],e:"Step 4."},
+ {k:4,s:"Large prostate on DRE with ongoing symptoms on tamsulosin. Add?",o:["Finasteride","Oxybutynin","Furosemide","Sildenafil"],e:"Step 4."},
+ {k:5,s:"Fever, perineal pain and dysuria in a man. Antibiotic duration?",o:["14 days (e.g. ciprofloxacin or trimethoprim)","3 days","7 days","None"],e:"Step 5."}
+],
+"rn-incont":[
+ {k:1,s:"An elderly man dribbles constantly and has a palpable bladder. Type?",o:["Overflow","Stress","Urge","Functional"],e:"Step 1."},
+ {k:2,s:"Before treatment, how long should a bladder diary be kept?",o:["At least 3 days","1 day","2 weeks","1 month"],e:"Step 2."},
+ {k:3,s:"Incontinence with visible haematuria. Action?",o:["Refer (red flag)","Bladder training","Antimuscarinic","Pads only"],e:"Step 3."},
+ {k:4,s:"First-line for urge incontinence?",o:["Bladder training for 6+ weeks","Mirabegron","Botox","Surgery"],e:"Step 4."},
+ {k:5,s:"A 7-year-old wets the bed nightly; family motivated. First line?",o:["Enuresis alarm","Desmopressin","Oxybutynin","Restrict fluids all day"],e:"Step 5."}
+],
+"rn-stones":[
+ {k:1,s:"Sudden loin-to-groin pain, writhing, blood on dip. Diagnosis?",o:["Renal colic","Appendicitis","Pyelonephritis","Muscular pain"],e:"Step 1."},
+ {k:2,s:"A 68-year-old with first 'renal colic'. Must exclude?",o:["Leaking AAA","Testicular torsion","Diverticulitis only","Hernia"],e:"Step 2."},
+ {k:3,s:"First-line analgesia for renal colic?",o:["NSAID (diclofenac)","Morphine","Paracetamol alone","Buscopan"],e:"Step 3."},
+ {k:4,s:"Renal colic with fever and rigors. Action?",o:["Admit (infected obstructed kidney)","Antibiotics at home","CT in 24 h as outpatient","Reassure"],e:"Step 4."},
+ {k:5,s:"Recurrent calcium stones. Advice?",o:["Drink 2.5–3 L daily, reduce salt","Reduce calcium intake drastically","Vitamin C supplements","Restrict fluids"],e:"Step 5."}
+],
+"rn-scrotal":[
+ {k:1,s:"A 14-year-old has sudden testicular pain, vomiting, high-riding testis. Action?",o:["Immediate surgical referral","Ultrasound first","Antibiotics","Analgesia and review"],e:"Step 1."},
+ {k:2,s:"A 25-year-old with gradual testicular pain and dysuria; STI risk. Treatment?",o:["Ceftriaxone + doxycycline (GUM)","Ofloxacin alone","Nitrofurantoin","No treatment"],e:"Step 2."},
+ {k:3,s:"A painless change in the consistency of a testis. Action?",o:["Ultrasound and urgent referral","Reassure","Antibiotics","Recheck in 3 months"],e:"Step 3."},
+ {k:4,s:"A man with sickle cell has an erection lasting 5 hours. Action?",o:["Emergency (priapism)","Wait","Analgesia","Sildenafil"],e:"Step 4."},
+ {k:5,s:"A man on GTN spray asks for sildenafil. Advice?",o:["Contraindicated with nitrates","Fine","Halve the dose","Take 6 hours apart"],e:"Step 5."}
+],
+"rn-glom":[
+ {k:1,s:"A 6-year-old has puffy eyes, frothy urine, low albumin. Action?",o:["Same-day paediatrics (nephrotic syndrome)","Antihistamine","Routine referral","Furosemide at home"],e:"Steps 1, 4."},
+ {k:2,s:"Haematuria, proteinuria and rising creatinine over a week. Action?",o:["Same-day nephrology","Repeat in a month","Antibiotics","Reassure"],e:"Step 4."},
+ {k:3,s:"Sinusitis, haemoptysis and AKI. Suspect?",o:["ANCA vasculitis","Pneumonia","Lupus","IgA nephropathy"],e:"Step 2."},
+ {k:4,s:"A 35-year-old with hypertension, haematuria and family history of kidney failure. Test?",o:["Renal ultrasound (ADPKD)","CT KUB","Cystoscopy","ANCA"],e:"Step 5."},
+ {k:5,s:"Creatinine rose 40% after starting ramipril. Consider?",o:["Renal artery stenosis","Normal","Increase dose","Add NSAID"],e:"Step 5."}
+],
+"rn-cath":[
+ {k:1,s:"A catheterised man has bacteria on dipstick but no symptoms. Action?",o:["Don't treat","Treat with trimethoprim","Change catheter and treat","Prophylaxis"],e:"Step 1."},
+ {k:2,s:"Symptomatic CAUTI, catheter in 3 weeks. Before antibiotics?",o:["Change the catheter and send a sample from the new one","Bladder washout","Nothing","Remove permanently"],e:"Step 1."},
+ {k:3,s:"A dialysis patient's fistula has no thrill. Action?",o:["Same-day renal referral","Warm compress","Review next week","Aspirin"],e:"Step 3."},
+ {k:4,s:"A transplant patient on tacrolimus has a chest infection. Which antibiotic to avoid?",o:["Clarithromycin","Amoxicillin","Doxycycline (check)","Co-amoxiclav"],e:"Step 4: raises tacrolimus levels."},
+ {k:5,s:"In CKD 4, which analgesic to avoid?",o:["NSAIDs","Paracetamol","Low-dose codeine with caution","Topical capsaicin"],e:"Step 5."}
+],
+"rn-children":[
+ {k:1,s:"A 2-month-old has fever 38.5°C. Action?",o:["Refer to paediatrics","Urine dip and oral antibiotics","Paracetamol and review","Reassure"],e:"Step 2: under 3 months → paediatrics."},
+ {k:2,s:"Urine sample method for a toddler?",o:["Clean catch before antibiotics","Bag sample after antibiotics","No sample needed","Catheter routinely"],e:"Step 2."},
+ {k:3,s:"A 5-year-old with cystitis. Treatment duration?",o:["3 days","7 days","10 days","Single dose"],e:"Step 3."},
+ {k:4,s:"Which UTI needs ultrasound per NG224?",o:["Atypical or recurrent, or under 6 months","All UTIs","None","Only boys"],e:"Step 4."},
+ {k:5,s:"A baby boy's testis isn't palpable at 3 months. Action?",o:["Refer","Reassure until 5","Ultrasound in GP","Hormones"],e:"Step 5."}
+],
+"rn-tests":[
+ {k:1,s:"Which drug raises creatinine without harming the kidney?",o:["Trimethoprim","Amoxicillin","Paracetamol","Omeprazole"],e:"Step 1."},
+ {k:2,s:"ACR of 4 on a random sample. Next?",o:["Repeat on early morning sample","Refer","Ignore","Start ACEi"],e:"Step 2."},
+ {k:3,s:"ACR 80 in a diabetic. Action?",o:["Refer to nephrology (ACR 70+)","Repeat in a year","Reassure","Stop metformin"],e:"Step 2."},
+ {k:4,s:"Best imaging for suspected kidney stones?",o:["Non-contrast CT KUB","Ultrasound always","IVU","MRI"],e:"Step 4."},
+ {k:5,s:"A 25-year-old with one episode of haematospermia, no other symptoms. Action?",o:["Reassure: usually benign","Urgent 2WW","PSA and MRI","Antibiotics"],e:"Step 5."}
+],
+"en-throat":[
+ {k:1,s:"FeverPAIN score of 5. Management?",o:["Phenoxymethylpenicillin","No antibiotic","Back-up antibiotic","Amoxicillin"],e:"Step 4."},
+ {k:2,s:"Sore throat with trismus and uvula deviation. Diagnosis?",o:["Quinsy: same-day ENT","Tonsillitis","Glandular fever","Epiglottitis"],e:"Step 2."},
+ {k:3,s:"A drooling, stridulous, toxic child. Action?",o:["Don't examine the throat; 999","Examine throat","Oral antibiotics","Nebulised salbutamol"],e:"Step 2."},
+ {k:4,s:"A 17-year-old with glandular fever plays rugby. Advice?",o:["Avoid contact sport for 4 weeks","Play as normal","Stop for 1 week","Amoxicillin"],e:"Step 3."},
+ {k:5,s:"Tonsillectomy criteria include:",o:["7 episodes in 1 year","2 episodes in a year","Any quinsy only","Snoring only"],e:"Step 5."}
+],
+"en-ear":[
+ {k:1,s:"A 3-year-old with AOM for 1 day, otherwise well. Management?",o:["Analgesia; no or back-up antibiotic","Amoxicillin now","Ciprofloxacin drops","ENT referral"],e:"Step 2."},
+ {k:2,s:"18-month-old with bilateral AOM. Treatment?",o:["Amoxicillin 5–7 days","No antibiotic","Clarithromycin first","Drops"],e:"Step 2: under 2 bilateral."},
+ {k:3,s:"Itchy, painful ear canal with discharge. Treatment?",o:["Acetic acid spray or steroid-antibiotic drops","Oral amoxicillin","Olive oil","Ear syringing"],e:"Step 3."},
+ {k:4,s:"An adult with one-sided glue ear. Action?",o:["ENT referral (exclude nasopharyngeal cancer)","Autoinflation","Reassure","Antibiotics"],e:"Step 4."},
+ {k:5,s:"Earwax causing hearing loss. First line?",o:["Olive oil drops for 3–5 days","Immediate syringing","Cotton buds","Antibiotic drops"],e:"Step 5."}
+],
+"en-hearing":[
+ {k:1,s:"Rinne negative in the left ear, Weber lateralises left. Type?",o:["Left conductive loss","Left sensorineural loss","Right conductive loss","Normal"],e:"Step 2."},
+ {k:2,s:"Sudden right hearing loss 2 days ago, normal otoscopy. Action?",o:["ENT within 24 h","Audiology routine","Decongestant","Reassure"],e:"Step 3."},
+ {k:3,s:"Unilateral tinnitus and asymmetric SNHL. Investigation?",o:["MRI (vestibular schwannoma)","CT sinus","Blood tests only","None"],e:"Step 4."},
+ {k:4,s:"Pulsatile tinnitus. Action?",o:["Refer (vascular cause)","Reassure","Sound therapy","Betahistine"],e:"Step 4."},
+ {k:5,s:"Which drug is ototoxic?",o:["Gentamicin","Amoxicillin","Paracetamol","Sertraline"],e:"Step 1/2."}
+],
+"en-vertigo":[
+ {k:1,s:"Brief vertigo turning over in bed. Test?",o:["Dix-Hallpike","Romberg","Rinne","Head CT"],e:"Step 2."},
+ {k:2,s:"Positive Dix-Hallpike. Treatment?",o:["Epley manoeuvre","Betahistine","Prochlorperazine long-term","MRI"],e:"Step 4."},
+ {k:3,s:"Constant vertigo for 2 days after a cold, normal hearing. Diagnosis?",o:["Vestibular neuritis","Meniere's","BPPV","Labyrinthitis"],e:"Step 1."},
+ {k:4,s:"Sudden vertigo, can't walk, dysarthria. Action?",o:["999 (posterior stroke)","Prochlorperazine","Epley","Review tomorrow"],e:"Step 3."},
+ {k:5,s:"Betahistine is indicated for:",o:["Meniere's disease","BPPV","Vestibular neuritis","Any vertigo"],e:"Step 5."}
+],
+"en-nose":[
+ {k:1,s:"Sinusitis for 5 days. Antibiotics?",o:["No: self-care","Yes: amoxicillin","Yes: doxycycline","Nasal steroids only"],e:"Step 3."},
+ {k:2,s:"Sinusitis 12 days, no worse. Option?",o:["High-dose nasal steroid ± back-up antibiotic","Immediate co-amoxiclav","CT sinus","ENT referral"],e:"Step 3."},
+ {k:3,s:"Periorbital swelling and double vision after sinusitis. Action?",o:["Same day (orbital cellulitis)","Oral antibiotics","Decongestant","Review in 48 h"],e:"Step 2."},
+ {k:4,s:"Recurrent anterior nosebleeds in a child. Treatment?",o:["Naseptin cream","Cautery first","Tranexamic acid","FBC only"],e:"Step 4."},
+ {k:5,s:"Nasal injury with a boggy septal swelling. Action?",o:["Same-day ENT (septal haematoma)","Review in 5–7 days","Ice","Reassure"],e:"Step 5."}
+],
+"en-headneck":[
+ {k:1,s:"A 50-year-old smoker with hoarseness for 4 weeks. Action?",o:["Suspected cancer pathway","Voice rest","PPI","Review in 3 months"],e:"Step 2."},
+ {k:2,s:"A mouth ulcer for 4 weeks. Action?",o:["Suspected cancer pathway","Chlorhexidine","Review in 3 months","Steroid paste"],e:"Step 3."},
+ {k:3,s:"A white patch on the tongue that won't rub off. Action?",o:["Urgent dental referral","Nystatin","Reassure","Swab"],e:"Step 3."},
+ {k:4,s:"Oral thrush in an asthmatic on beclometasone. Treatment and advice?",o:["Nystatin; rinse mouth after inhaler","Fluconazole long term","Stop inhaler","Antibiotics"],e:"Step 5."},
+ {k:5,s:"Risk factor for oropharyngeal cancer in young non-smokers?",o:["HPV","EBV","H. pylori","CMV"],e:"Step 1."}
+],
+"en-voice":[
+ {k:1,s:"Lump in throat, better when eating, no weight loss. Likely?",o:["Globus","Oesophageal cancer","Thyroid cancer","Pharyngeal pouch"],e:"Step 1."},
+ {k:2,s:"Hoarseness over 3 weeks in a 35-year-old non-smoker. Next?",o:["Laryngoscopy (ENT)","Reassure","PPI only","Antibiotics"],e:"Step 2."},
+ {k:3,s:"A parotid lump with facial weakness. Suspect?",o:["Malignancy","Stone","Mumps","Pleomorphic adenoma"],e:"Step 4."},
+ {k:4,s:"Croup in a 2-year-old. Treatment?",o:["Dexamethasone 0.15 mg/kg","Amoxicillin","Salbutamol","No treatment"],e:"Step 5."},
+ {k:5,s:"A laryngectomy patient is breathless. Give oxygen:",o:["To the stoma (and face)","Only via the face","Not at all","By nasal cannula"],e:"Step 5."}
+],
+"en-children":[
+ {k:1,s:"A child snores with pauses, wets the bed and has poor attention. Action?",o:["Refer to ENT (OSA)","Melatonin","Reassure","Nasal steroid only"],e:"Step 1."},
+ {k:2,s:"A 4-year-old with glue ear and hearing loss for 1 month. Action?",o:["Observe for 3 months","Grommets now","Antibiotics","Steroids"],e:"Step 2."},
+ {k:3,s:"A child with foul one-sided nasal discharge. Suspect?",o:["Foreign body","Sinusitis","Adenoid hypertrophy","Allergy"],e:"Step 3."},
+ {k:4,s:"A child put a button battery in the nose. Action?",o:["Emergency removal","Review tomorrow","Nasal drops","Wait for it to pass"],e:"Step 3."},
+ {k:5,s:"A baby with noisy breathing since birth, feeding well. Likely?",o:["Laryngomalacia","Croup","Epiglottitis","Foreign body"],e:"Step 4."}
+],
+"en-dental":[
+ {k:1,s:"A patient presents with toothache to the GP. Advice?",o:["See a dentist (or NHS 111)","Antibiotics","Tramadol","Refer to ENT"],e:"Step 1."},
+ {k:2,s:"Floor of mouth swelling, drooling, difficulty breathing. Action?",o:["Emergency (Ludwig's angina)","Oral amoxicillin","Dentist next week","Mouthwash"],e:"Step 2."},
+ {k:3,s:"Electric shock facial pain triggered by chewing. First line?",o:["Carbamazepine","Amitriptyline","Gabapentin","Codeine"],e:"Step 3."},
+ {k:4,s:"Jaw ache and clicking. Management?",o:["Soft diet, NSAIDs, splint via dentist","Antibiotics","MRI","Surgery"],e:"Step 4."},
+ {k:5,s:"Dry mouth on oxybutynin and amitriptyline. Cause?",o:["Anticholinergic drugs","Sjögren's only","Diabetes","Dehydration"],e:"Step 5."}
+],
+"hm-anaemia":[
+ {k:1,s:"Hb 98, MCV 72. Next test?",o:["Ferritin","B12","Folate","Electrophoresis"],e:"Steps 1, 2."},
+ {k:2,s:"A 66-year-old man with IDA. Action?",o:["GI investigation (OGD + colonoscopy)","Iron and recheck","Diet advice","Reassure"],e:"Step 3."},
+ {k:3,s:"Which test for everyone with IDA?",o:["Coeliac serology","CA125","TFT","CT"],e:"Step 3."},
+ {k:4,s:"Ferrous sulfate started. When recheck Hb?",o:["2–4 weeks","3 months","6 months","1 week"],e:"Step 4."},
+ {k:5,s:"B12 deficiency with numb feet. Treatment?",o:["IM hydroxocobalamin, alternate days until improved","Oral B12","Folic acid first","Iron"],e:"Step 5."}
+],
+"hm-fbc":[
+ {k:1,s:"A 68-year-old has back pain, anaemia and calcium 2.9. Test?",o:["Protein electrophoresis + free light chains","Bone scan","PSA only","Vitamin D"],e:"Step 4."},
+ {k:2,s:"FBC shows blasts. Action?",o:["Same-day haematology","Repeat in a week","Iron","Reassure"],e:"Step 3."},
+ {k:3,s:"A 75-year-old has lymphocytes 12, otherwise well. Likely?",o:["CLL","Infection","AML","Lymphoma"],e:"Step 5."},
+ {k:4,s:"Itch after a hot bath, plethora, raised Hb. Suspect?",o:["Polycythaemia vera","Iron deficiency","CLL","Myeloma"],e:"Step 1."},
+ {k:5,s:"Fatigue, bruising and recurrent infections in a 30-year-old. Next?",o:["Very urgent FBC (48 h)","Vitamin D","Antidepressant","Reassure"],e:"Step 2."}
+],
+"hm-anticoag":[
+ {k:1,s:"AF with a mechanical mitral valve. Anticoagulant?",o:["Warfarin","Apixaban","Rivaroxaban","Aspirin"],e:"Step 1."},
+ {k:2,s:"DOAC dose depends on:",o:["Creatinine clearance, age, weight","INR","Platelets only","Nothing"],e:"Step 2."},
+ {k:3,s:"On warfarin, started clarithromycin. Effect?",o:["INR rises","INR falls","No effect","Bleeding impossible"],e:"Step 3."},
+ {k:4,s:"INR 6.5, no bleeding. Action?",o:["Withhold 1–2 doses, reduce dose","Vitamin K IV","Hospital","Continue"],e:"Step 4."},
+ {k:5,s:"INR 9, no bleeding. Action?",o:["Stop warfarin and give oral vitamin K","Continue","Withhold 1 dose only","Prothrombin complex"],e:"Step 4."}
+],
+"hm-haemoglob":[
+ {k:1,s:"MCV 64, ferritin normal, Hb 118. Likely?",o:["Thalassaemia trait","Iron deficiency","B12 deficiency","CKD"],e:"Step 1."},
+ {k:2,s:"A woman with lifelong heavy periods, nosebleeds and gum bleeding. Test for?",o:["von Willebrand disease","Haemophilia A","ITP","Thalassaemia"],e:"Step 2."},
+ {k:3,s:"Sickle cell patient with chest pain, fever and low sats. Action?",o:["Hospital (acute chest syndrome)","Analgesia at home","Antibiotics only","Review tomorrow"],e:"Step 4."},
+ {k:4,s:"Raised ferritin and transferrin saturation 60%. Next?",o:["HFE genotype","Liver biopsy","Repeat in a year","Iron"],e:"Step 5."},
+ {k:5,s:"Long-term sickle cell care includes:",o:["Penicillin V, folic acid, vaccines, hydroxycarbamide","Iron supplements","Warfarin","Nothing"],e:"Step 4."}
+],
+"hm-film":[
+ {k:1,s:"Anaemia, jaundice, high LDH, low haptoglobin. Suggests?",o:["Haemolysis","Iron deficiency","Hepatitis","Myeloma"],e:"Step 1."},
+ {k:2,s:"Which test confirms autoimmune haemolysis?",o:["DAT (Coombs)","Ferritin","B12","Film only"],e:"Step 2."},
+ {k:3,s:"A man of Mediterranean origin haemolyses after nitrofurantoin. Likely?",o:["G6PD deficiency","Spherocytosis","Thalassaemia","Sickle cell"],e:"Step 3."},
+ {k:4,s:"Film shows schistocytes and low platelets. Action?",o:["Emergency (HUS/TTP/DIC)","Repeat","Iron","Reassure"],e:"Step 4."},
+ {k:5,s:"Howell–Jolly bodies indicate:",o:["Hyposplenism: vaccines and penicillin","Iron deficiency","Lead","Normal"],e:"Step 5."}
+],
+"hm-nodes":[
+ {k:1,s:"A tender 1 cm neck node after a cold. Action?",o:["Review in 2–6 weeks","Urgent biopsy","CT","Antibiotics"],e:"Step 1."},
+ {k:2,s:"A hard 3 cm supraclavicular node with night sweats. Action?",o:["Suspected cancer pathway","Review in 6 weeks","Antibiotics","Steroids"],e:"Steps 2, 4."},
+ {k:3,s:"Before lymphoma diagnosis, avoid:",o:["Steroids","Paracetamol","Blood tests","Ultrasound"],e:"Step 4."},
+ {k:4,s:"Massive splenomegaly suggests:",o:["CML or myelofibrosis","Glandular fever","Heart failure","Gallstones"],e:"Step 5."},
+ {k:5,s:"Which blood test for unexplained lymphadenopathy?",o:["HIV test","CA125","PSA","Troponin"],e:"Step 3."}
+],
+"hm-vte":[
+ {k:1,s:"Swollen calf, Wells score 2. Next?",o:["Proximal leg ultrasound within 4 h","D-dimer only","Reassure","CT"],e:"Step 3."},
+ {k:2,s:"Wells DVT unlikely. Next?",o:["D-dimer","Ultrasound","Anticoagulate","Discharge"],e:"Step 3."},
+ {k:3,s:"Ultrasound can't be done until tomorrow. Action?",o:["Interim apixaban","No treatment","Aspirin","Wait"],e:"Step 4."},
+ {k:4,s:"After a provoked DVT post surgery, test for thrombophilia?",o:["No","Yes, always","Only factor V","Only protein C"],e:"Step 5."},
+ {k:5,s:"Antiphospholipid syndrome with VTE. Anticoagulant?",o:["Warfarin","Rivaroxaban","Apixaban","Aspirin alone"],e:"Step 5."}
+],
+"hm-pancyto":[
+ {k:1,s:"A patient on methotrexate has pancytopenia. Action?",o:["Stop methotrexate; urgent review","Continue","Halve dose","Add folic acid only"],e:"Steps 2, 5."},
+ {k:2,s:"A patient on carbimazole has sore throat and fever. Test?",o:["Urgent FBC (agranulocytosis)","Throat swab only","TFT","Nothing"],e:"Step 2."},
+ {k:3,s:"An older adult with macrocytosis and cytopenias. Consider?",o:["Myelodysplasia","Iron deficiency","Thalassaemia","Normal ageing"],e:"Step 2."},
+ {k:4,s:"Neutropenic and febrile. Action?",o:["Same-day hospital","Oral antibiotics","Repeat FBC tomorrow","Paracetamol"],e:"Step 4."},
+ {k:5,s:"Who confirms MDS or aplastic anaemia?",o:["Haematologist via bone marrow biopsy","GP via FBC","Film only","Genetics"],e:"Step 5."}
+],
+"hm-pregkids":[
+ {k:1,s:"At 20 weeks Hb is 101. Is she anaemic?",o:["Yes (under 105 in 2nd trimester)","No","Only under 100","Only under 110"],e:"Step 1."},
+ {k:2,s:"Rhesus-negative woman bleeds at 18 weeks. Anti-D timing?",o:["Within 72 hours","At 28 weeks only","Not needed","After birth"],e:"Step 2."},
+ {k:3,s:"At 36 weeks platelets 85, BP 160/100, RUQ pain. Likely?",o:["HELLP syndrome","Gestational thrombocytopenia","ITP","Normal"],e:"Step 3."},
+ {k:4,s:"A toddler drinks 1 litre of cow's milk daily and is pale. Likely?",o:["Iron deficiency anaemia","Leukaemia","Thalassaemia","Lead poisoning"],e:"Step 4."},
+ {k:5,s:"A well child has petechiae 2 weeks after a viral illness; FBC platelets 20, otherwise normal. Likely?",o:["ITP (refer same day)","Leukaemia certain","Meningococcal","Normal"],e:"Step 4: ITP but needs same-day assessment."}
+]
 };
