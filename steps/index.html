@@ -123,7 +123,7 @@ function results(){const D=load(),q=norm(LQ).trim(),words=q.split(/\s+/).filter(
  let L=ITEMS.filter(s=>inSrc(s)&&(!LC||s.cat===LC)&&words.every(w=>hay(s).includes(w)));
  /* most relevant first: words in the topic title, then keywords and source, then mentions inside the steps */
  const score=s=>{if(!words.length)return 0;const t=norm(s.topic),k=norm((s.kw||"")+" "+s.src+" "+(CATN[s.cat]||""));let n=0;
-  if(t.includes(q))n+=30;if(words.every(w=>t.includes(w)))n+=100-Math.min(40,t.length/2);if(t.startsWith(words[0]))n+=30;words.forEach(w=>{if(new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(t))n+=40;else if(t.includes(w))n+=25;if(k.includes(w))n+=8});return n};
+  if(t.includes(q))n+=30;if(words.every(w=>t.includes(w)))n+=100-Math.min(40,t.length/2);if(words.some(w=>t.startsWith(w)))n+=30;words.forEach(w=>{if(new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(t))n+=40;else if(t.includes(w))n+=25;if(k.includes(w))n+=8});return n};
  if(words.length)L=L.map((s,i)=>({s,i,v:score(s)})).sort((a,b)=>b.v-a.v||a.i-b.i).map(x=>x.s);
  if(!q&&!LC){$("res").innerHTML=`<p class="src" style="margin:12px 0 0">Type to search, or choose an area to browse.${SRC==="cks"?" CKS specialties are added in batches: "+[...new Set(CKSL.map(c=>c.sp))].join(", ")+" so far.":""}</p>`;return}
  if(!L.length){$("res").innerHTML=`<p class="src" style="margin:12px 0 0">No topics match “${esc(LQ)}”.</p>`;return}
