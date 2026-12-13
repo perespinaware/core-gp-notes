@@ -1,7 +1,7 @@
 /* CKS in 5 Steps: the management of each NICE Clinical Knowledge Summary (CKS) topic in five steps, in our own words.
    Read from cks.nice.org.uk (Management sections only) on 13 Dec 2026; rev is the CKS "last revised" date at that time.
    Grouped by CKS specialty (sp). Not copied text: always check the current CKS topic. Shown in NICE in 5 Steps with a NICE / CKS switch.
-   Add specialties in batches; keep each step short (about 15–25 words). */
+   Add specialties in batches; keep each step short (about 15–25 words). Plain-English explainers for each step live in cks-explain.js. */
 const CKS=[
  {id:"cks-gilberts",lesson:"../endocrine/abnormal-liver-function-tests.html",sp:"Endocrine and metabolic",topic:"Gilbert's syndrome",rev:"November 2025",url:"https://cks.nice.org.uk/topics/gilberts-syndrome/",kw:"unconjugated bilirubin jaundice fasting benign",steps:[
   "Reassure: no treatment or monitoring needed; can't cause chronic liver disease; jaundice episodes are brief and harmless",
