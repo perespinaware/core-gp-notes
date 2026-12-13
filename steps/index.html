@@ -58,6 +58,8 @@ mark{background:color-mix(in srgb,#f2c94c 45%,transparent);color:inherit;border-
 .box5 li.now{background:color-mix(in srgb,var(--c) 12%,var(--card));border-radius:10px;padding:10px 8px;font-weight:700}.box5 li .tagnow{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
 .box5 li .exp{display:block;font-weight:400;color:var(--mut);font-size:14.5px;line-height:1.5;margin-top:3px}
 .case{font-size:18px;line-height:1.5;margin:0 0 4px}.why{border-left:4px solid var(--c);padding:8px 14px;margin:14px 0;background:color-mix(in srgb,var(--c) 6%,var(--card));border-radius:0 10px 10px 0}
+.sus{border-left:4px solid #1f5f8b;background:color-mix(in srgb,#1f5f8b 7%,var(--card));border-radius:0 10px 10px 0;padding:8px 14px;margin:6px 0 4px}.sus h3{margin:0 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#1f5f8b}.sus ul{margin:0;padding-left:18px}.sus li{margin:3px 0;line-height:1.45}
+.mh{margin:10px 0 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .box5 li.nonum{grid-template-columns:minmax(0,1fr) auto}.box5 li.nonum:before{display:none}
 @media(prefers-reduced-motion:reduce){.stp.bad,.placed li{animation:none}}
 </style>
@@ -75,10 +77,12 @@ mark{background:color-mix(in srgb,#f2c94c 45%,transparent);color:inherit;border-
 <script src="cases.js"></script>
 <script src="explain.js"></script>
 <script src="cks-explain.js"></script>
+<script src="cks-suspect.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),DAY=864e5,K="cgn-steps";
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const sus=s=>(typeof SUSPECT!=="undefined"&&SUSPECT[s.id])||null;
 const ex=(s,k)=>((typeof EXPLAIN!=="undefined"&&EXPLAIN[s.id])||[])[k]||"";
 const CATN={cardiology:"Cardiology",dermatology:"Dermatology",statistics:"Statistics",admin:"Admin",prescribing:"Prescribing",calculations:"Calculations",consulting:"Consulting",equality:"Equality",evidence:"Evidence and Learning",quality:"Quality and Safety",leadership:"Leadership",population:"Population Health",children:"Children",longterm:"Long-Term Conditions",older:"Older People",allergy:"Allergy"};
 const load=()=>{try{return JSON.parse(localStorage.getItem(K)||"null")||{t:{},days:{}}}catch(e){return {t:{},days:{}}}};
@@ -113,14 +117,14 @@ function home(){const D=load(),list=dueList(),today=D.days[dkey(new Date())]||0;
   <input id="lq" type="search" placeholder="e.g. apixaban, Wells, PEST, eczema" value="${esc(LQ)}" autocomplete="off" style="width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:6px 0 10px">
   <div class="row" role="group" aria-label="Area">${[["","All"],...cats.map(c=>[c,CATN[c]||c])].map(([c,l])=>`<button class="chip ${LC===c?"on":""}" data-c="${c}">${esc(l)} <small>${c?ITEMS.filter(s=>inSrc(s)&&s.cat===c).length:ITEMS.filter(inSrc).length}</small></button>`).join("")}</div>
   <div id="res" aria-live="polite"></div></div>
- <p class="note">Steps and explainers are summarised in our own words from the lessons, for revision only. CKS cards summarise the Management section of each NICE CKS topic in our own words, with the CKS revision date when read. Always check the current guidance.</p>`;
+ <p class="note">Steps and explainers are summarised in our own words from the lessons, for revision only. CKS cards summarise the Diagnosis and Management sections of each NICE CKS topic in our own words, with the CKS revision date when read. Always check the current guidance.</p>`;
  if($("go"))$("go").onclick=()=>run(list);if($("any"))$("any").onclick=()=>run(shuffle(STEPS).slice(0,3));
  $("lq").oninput=e=>{LQ=e.target.value;OPEN=null;results()};
  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{SRC=b.dataset.s;try{localStorage.setItem("cgn-steps-src",SRC)}catch(e){}OPEN=null;home()});
  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{LC=b.dataset.c;OPEN=null;document.querySelectorAll("[data-c]").forEach(x=>x.classList.toggle("on",x.dataset.c===LC));results()});
  results()}
 function results(){const D=load(),q=norm(LQ).trim(),words=q.split(/\s+/).filter(Boolean),end=startOfDay(Date.now())+DAY;
- const hay=s=>norm([s.topic,s.src,s.kw||"",CATN[s.cat]||"",s.k==="cks"?"cks clinical knowledge summary":"nice guideline",...s.steps,...(EXPLAIN[s.id]||[])].join(" "));
+ const hay=s=>norm([s.topic,s.src,s.kw||"",CATN[s.cat]||"",s.k==="cks"?"cks clinical knowledge summary":"nice guideline",...s.steps,...(EXPLAIN[s.id]||[]),...((sus(s)||{}).p||[])].join(" "));
  let L=ITEMS.filter(s=>inSrc(s)&&(!LC||s.cat===LC)&&words.every(w=>hay(s).includes(w)));
  /* most relevant first: words in the topic title, then keywords and source, then mentions inside the steps */
  const score=s=>{if(!words.length)return 0;const t=norm(s.topic),k=norm((s.kw||"")+" "+s.src+" "+(CATN[s.cat]||""));let n=0;
@@ -132,7 +136,7 @@ function results(){const D=load(),q=norm(LQ).trim(),words=q.split(/\s+/).filter(
  if(L.length===1)OPEN=L[0].id;
  $("res").innerHTML=`<p class="src" style="margin:12px 0 4px">${L.length} topic${L.length>1?"s":""}</p>`+L.map(s=>{const r=D.t[s.id],open=OPEN===s.id,due=!r?"New":r.due<end?"Due":"Done today",cks=s.k==="cks";
   return `<div class="hit ${open?"open":""}"><button class="hitb" data-o="${s.id}" aria-expanded="${open}"><span><b>${mark(s.topic)}</b><small>${esc(CATN[s.cat]||s.cat)} · ${esc(s.src)}</small></span>${cks?`<span class="due" style="background:#e8f1fb;color:#1f5f8b">CKS</span>`:`<span class="row" style="flex-wrap:nowrap"><span class="lvl" aria-label="${r?r.box:0} passes in a row">${[1,2,3,4,5,6].map(k=>`<i class="${r&&k<=r.box?"on":""}"></i>`).join("")}</span><span class="due ${due==="Done today"?"ok":""}">${due}</span></span>`}</button>
-  ${open?`<ol class="box5" style="margin-top:6px">${s.steps.map((t,k)=>`<li><span>${mark(t)}${ex(s,k)?`<span class="exp">${mark(ex(s,k))}</span>`:""}</span></li>`).join("")}</ol>
+  ${open?`${sus(s)?`<div class="sus"><h3>${esc(sus(s).h)}</h3><ul>${sus(s).p.map(t=>`<li>${mark(t)}</li>`).join("")}</ul></div><p class="mh">Management in 5 steps</p>`:""}<ol class="box5" style="margin-top:6px">${s.steps.map((t,k)=>`<li><span>${mark(t)}${ex(s,k)?`<span class="exp">${mark(ex(s,k))}</span>`:""}</span></li>`).join("")}</ol>
   <div class="row" style="margin:8px 0 6px">${cks?"":`<button class="btn ghost" data-one="${s.id}">Test me on this</button>`}${s.lesson?`<a class="btn ghost" href="${s.lesson}">Open the lesson</a>`:""}${s.url?`<a class="btn ghost" href="${s.url}" target="_blank" rel="noopener">${cks?"Open in CKS":esc(s.src.split(" · ")[0])} ↗</a>`:""}</div>`:""}</div>`}).join("");
  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{OPEN=OPEN===b.dataset.o?null:b.dataset.o;results()});
  document.querySelectorAll("[data-one]").forEach(b=>b.onclick=()=>run([STEPS.find(s=>s.id===b.dataset.one)]))}
