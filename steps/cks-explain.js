@@ -669,3 +669,436 @@ Object.assign(EXPLAIN,{
   "Health protection arranges antibiotic prophylaxis for priority contacts (infants, pregnant women, those who work with them). Prevention: pertussis vaccine in every pregnancy (ideally 16–32 weeks) and the childhood schedule."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-amenorrhoea": [
+  "First, for primary amenorrhoea, refer to secondary care if no periods by 15 with normal secondary sexual characteristics, by 13 with none, or 3 years after breast development began. Refer earlier if pain, androgen excess, suspected Turner's or genital tract abnormality.",
+  "For secondary amenorrhoea (no periods for 3–6 months), do a pregnancy test first. Then check FSH, LH, oestradiol, prolactin, TSH and testosterone, and review drugs (antipsychotics, DMPA, progestogen-only methods).",
+  "Manage common causes in primary care: pregnancy, contraception, breastfeeding, PCOS, menopause over 45, and hypothalamic causes (low weight, stress, excessive exercise) with weight gain and support.",
+  "Refer: persistently raised FSH and LH under 40 (premature ovarian insufficiency) to gynaecology; raised prolactin to endocrinology (MRI for prolactinoma); recent uterine surgery or infection (Asherman's syndrome) to gynaecology.",
+  "For low-oestrogen states (POI, hypothalamic), protect bones with HRT or a combined pill, screen for eating disorders, and consider DXA if prolonged."
+ ],
+ "cks-bv": [
+  "First, if she has no symptoms, BV doesn't usually need treating (except before some gynaecological procedures).",
+  "If symptomatic, advise avoiding vaginal douching, antiseptic or perfumed products and bubble baths, and stopping smoking.",
+  "Treat with oral metronidazole 400 mg twice daily for 5–7 days. A single 2 g dose is an option if adherence is a problem, but not in pregnancy. Avoid alcohol during and 48 hours after.",
+  "If she prefers topical treatment or can't tolerate oral metronidazole: metronidazole 0.75% vaginal gel nightly for 5 days, or clindamycin 2% cream for 7 days (weakens latex condoms). Male partners don't need treatment.",
+  "If BV recurs often, seek specialist or GUM advice; options include suppressive metronidazole gel twice weekly. Offer STI testing if at risk. In pregnancy, symptomatic BV is treated with the 5–7 day oral course."
+ ],
+ "cks-breastfh": [
+  "First, take a family history of breast and related cancers on both sides: first- and second-degree relatives, ages at diagnosis, bilateral disease, ovarian, prostate or pancreatic cancer, sarcoma, Ashkenazi Jewish ancestry, known BRCA1/2 or TP53.",
+  "Manage in primary care (near-population risk) if there's only one first- or second-degree relative diagnosed with breast cancer over 40 and none of the high-risk features.",
+  "Refer to the family history service if any first-degree relative diagnosed under 40, male breast cancer, bilateral breast cancer, two or more relatives (same side), ovarian cancer in the family, Jewish ancestry, or a known gene fault.",
+  "Advise breast awareness, attending NHS screening, healthy weight, exercise, limiting alcohol. Discuss the small extra risk from HRT and the combined pill in context.",
+  "Specialists offer enhanced surveillance (annual MRI or mammography by age and risk), genetic testing, chemoprevention (tamoxifen premenopausal, anastrozole postmenopausal) and risk-reducing surgery for high-risk women."
+ ],
+ "cks-breastpain": [
+  "First, take a history and examine both breasts and axillae to exclude a lump or other red flags.",
+  "Reassure that cyclical breast pain (worse before periods, both breasts) isn't associated with breast cancer; reassurance itself helps. Use a pain diary to confirm the cyclical pattern.",
+  "Advise a well-fitting supportive bra (and a soft one at night), simple analgesia (paracetamol, ibuprofen) and a topical NSAID such as diclofenac gel. Low-fat or low-caffeine diets and evening primrose oil aren't recommended.",
+  "Review medicines that may contribute (HRT, combined pill, SSRIs); if part of premenstrual syndrome, manage PMS. Stopping contraception isn't routinely advised.",
+  "Refer to a breast clinic if pain persists after 3 months and affects quality of life (specialists may use danazol or tamoxifen). Use the suspected cancer pathway for a lump at 30+, one-sided nipple changes at 50+, or skin changes."
+ ],
+ "cks-breastscreen": [
+  "First, explain the programme: women are invited every 3 years from age 50 up to their 71st birthday (first invite between 50 and 53); women over 71 can self-refer.",
+  "Explain the process: a 30-minute appointment, compression of each breast (can be uncomfortable), and to avoid talc or spray deodorant on the day.",
+  "Discuss benefits and harms so she can choose: screening reduces breast cancer deaths, but about 1 in 23 women are recalled for more tests (most don't have cancer), and some cancers found would never have caused harm (overdiagnosis).",
+  "Women with breast implants should tell the unit; extra views are taken because implants hide some tissue.",
+  "Remind her that screening is for women without symptoms: a lump or change between screens needs a GP review, not waiting for the next mammogram. High-risk women have separate surveillance."
+ ],
+ "cks-candida": [
+  "First, advise using an emollient as a soap substitute, avoiding irritant soaps, bubble baths and wipes, and avoiding tight or non-absorbent clothing.",
+  "For an acute episode, offer an intravaginal antifungal (clotrimazole 500 mg pessary) or a single oral fluconazole 150 mg, with clotrimazole cream for vulval symptoms. Severe symptoms: fluconazole 150 mg repeated after 3 days.",
+  "If pregnant or possibly pregnant, use clotrimazole pessary (up to 7 nights) and avoid oral fluconazole.",
+  "For recurrent thrush (4 or more episodes a year), confirm with a high vaginal swab, check HbA1c, and review drugs (antibiotics, steroids). Treat with an induction course then maintenance: fluconazole 150 mg every 72 hours for 3 doses, then 150 mg weekly for 6 months.",
+  "If not settling, think of other causes (lichen sclerosus, eczema, BV, trichomonas, herpes) and non-albicans species; seek specialist advice."
+ ],
+ "cks-cxca": [
+  "First, prevention: encourage the HPV vaccine for children at 12–13 (before sexual activity), cervical screening from 25 to 64, condom use, fewer partners and stopping smoking.",
+  "Suspect cervical cancer with postcoital, intermenstrual or postmenopausal bleeding, blood-stained discharge, or pelvic pain.",
+  "Examine with a speculum. If the cervix looks abnormal or cancer is suspected, refer on the suspected cancer pathway to colposcopy or gynaecology oncology. Refer all unexplained postmenopausal bleeding.",
+  "Don't delay referral because of a previous normal screening result, or until after pregnancy.",
+  "After diagnosis, treatment is by the MDT (surgery, chemoradiotherapy). Primary care helps with symptoms and complications such as bleeding, ureteric obstruction, fistulae and pain, and palliative care."
+ ],
+ "cks-cxscreen": [
+  "First, offer screening from 25 to 64. The sample is tested for high-risk HPV first; cytology is only done if HPV is found. Visualise the cervix and sample the whole transformation zone.",
+  "If HPV negative, she returns to routine recall every 5 years.",
+  "If HPV positive with normal cytology, repeat in 12 months; if still HPV positive at 24 months, refer to colposcopy.",
+  "If HPV positive with abnormal cytology (any grade), refer to colposcopy. If the sample is inadequate, repeat in 3 months; two inadequate samples: colposcopy.",
+  "Delay screening in pregnancy until 12 weeks after birth (and 12 weeks after miscarriage or termination). Screening isn't for symptoms: postcoital bleeding or an abnormal-looking cervix needs referral (suspected cancer pathway if suspicious)."
+ ],
+ "cks-contraassess": [
+  "First, discuss her needs, future pregnancy plans, beliefs, partner and family attitudes, and STI risk. Explain effectiveness: LARC (implant, IUS, IUD) are the most effective; offer to everyone.",
+  "Apply UKMEC for her medical history: migraine with aura, VTE, high BP, smoking aged 35+, breast cancer, liver disease, postpartum and breastfeeding all affect which methods are safe.",
+  "Check drug interactions: enzyme inducers (carbamazepine, phenytoin, rifampicin, some HIV drugs, St John's wort) reduce the effectiveness of the pill, patch, ring, POP and implant; use Cu-IUD, LNG-IUS or DMPA instead.",
+  "For under 16s, assess competence using the Fraser criteria and consider safeguarding (under 13: always refer). For women with learning disability, assess capacity and best interests.",
+  "Near the menopause, continue contraception until 2 years after the last period if under 50, or 1 year if over 50, or stop at 55."
+ ],
+ "cks-barrier": [
+  "First, explain effectiveness: male condoms fail in about 2 in 100 women a year with perfect use but around 13 with typical use. They're the only method that also protects against STIs.",
+  "Check for latex allergy (polyurethane or nitrile alternatives) and advise not to use oil-based products (Vaseline, baby oil, some vaginal creams) with latex condoms.",
+  "Female condoms, diaphragms and caps are options; diaphragms need fitting and are used with spermicide, and are less effective.",
+  "If a condom splits or slips off, she should get emergency contraception (Cu-IUD or oral EC) and consider STI testing.",
+  "Encourage dual protection: condoms for STIs plus a more effective method (LARC or hormonal) for pregnancy prevention."
+ ],
+ "cks-chc": [
+  "First, assess suitability with UKMEC, BP and BMI. For a first pill, choose one with levonorgestrel or norethisterone (lowest VTE risk), e.g. Microgynon 30 or Rigevidon. Patch (Evra) and ring (NuvaRing) are alternatives.",
+  "Start on day 1–5 of the cycle for immediate protection; otherwise use condoms for 7 days. Tailored regimens (no or shortened pill-free interval) are safe and may reduce bleeding and missed-pill risk.",
+  "Missed pills: if one is missed (48–72 hours since last), take it, no extra cover needed. Two or more: take the last missed pill, condoms for 7 days; emergency contraception if missed in the first week after UPSI in the pill-free interval; if in the last week, skip the pill-free interval.",
+  "If vomiting within 3 hours, take another pill. Severe vomiting or diarrhoea over 24 hours counts as missed pills.",
+  "Review at 3 months then yearly: BP (stop if 160/100), BMI, smoking, new migraine with aura, VTE risk. Stop 4 weeks before major surgery or immobilisation."
+ ],
+ "cks-ec": [
+  "First, confirm EC is needed (UPSI on any cycle day, method failure, from day 21 after birth unless fully breastfeeding under LAM criteria, or from day 5 after miscarriage or abortion). Take a menstrual and sexual history; assess Fraser competence if under 16.",
+  "Offer a copper IUD first: it's the most effective and provides ongoing contraception. It can be fitted up to 120 hours after the first UPSI, or up to 5 days after the earliest expected ovulation.",
+  "Oral options: ulipristal acetate 30 mg up to 120 hours (more effective than levonorgestrel, reduced by enzyme inducers and recent progestogen) or levonorgestrel 1.5 mg up to 72 hours. Give 3 mg levonorgestrel if BMI over 26 or weight over 70 kg, or on an enzyme inducer.",
+  "After ulipristal, wait 5 days before starting hormonal contraception (use condoms); after levonorgestrel, start immediately (quick start) with extra precautions. Repeat vomiting within 3 hours: repeat the dose.",
+  "Arrange a pregnancy test 3 weeks after the last UPSI, offer STI testing, and discuss ongoing contraception, ideally LARC."
+ ],
+ "cks-iuc": [
+  "First, assess suitability (UKMEC), STI risk and cervical screening. Test for chlamydia and gonorrhoea; insertion can go ahead with treatment if needed.",
+  "Choose the device: an LNG-IUD (Mirena) gives contraception for up to 8 years and endometrial protection for 5 years with HRT, and reduces heavy periods. A copper IUD lasts 5–10 years, is hormone-free, but periods may be heavier and more painful.",
+  "Timing: a Cu-IUD can be fitted any time if pregnancy is reasonably excluded and works immediately. An LNG-IUD fitted on days 1–7 works at once; otherwise use condoms for 7 days.",
+  "Explain risks: infection mainly in the first 20 days, expulsion (about 1 in 20), perforation (about 1 in 1,000), and if pregnancy occurs it's more likely ectopic. Teach checking threads.",
+  "If threads can't be felt: pregnancy test, condoms, and ultrasound to locate. Pelvic pain, fever or discharge: treat as PID (device can stay). A Cu-IUD fitted at 40 or over can stay until menopause; LNG-IUD fitted at 45+ can stay until 55 for contraception."
+ ],
+ "cks-fam": [
+  "First, explain fertility awareness methods (basal temperature, cervical secretions, calendar calculation) need training and motivation, and are much less effective with typical use than LARC.",
+  "Discuss apps and fertility monitors: effectiveness varies, and they need correct, consistent use.",
+  "The lactational amenorrhoea method is over 98% effective only if she is fully (or nearly fully) breastfeeding day and night, has no periods, and is under 6 months postpartum.",
+  "As soon as any LAM criterion lapses (periods return, feeds reduced, 6 months reached), she needs another method.",
+  "Offer emergency contraception for UPSI in the fertile window, and remind that these methods don't protect against STIs."
+ ],
+ "cks-pop": [
+  "First, the progestogen-only pill: desogestrel has a 12-hour window (traditional POPs 3 hours). Start days 1–5 for immediate cover, otherwise condoms for 2 days. Late or missed: take it, condoms for 2 days, EC if UPSI in that time.",
+  "The implant (Nexplanon) lasts 3 years and is the most effective method. If fitted outside days 1–5, use condoms for 7 days.",
+  "The injection (DMPA, Depo-Provera or Sayana Press self-injected) is given every 13 weeks (up to 14). It reduces bone density (review at 2 years; caution under 18) and fertility can take up to a year to return. Weight gain is possible.",
+  "Unscheduled bleeding is the commonest problem: exclude pregnancy, STIs and cervical pathology, then options include a short course of the combined pill (if eligible) or changing method.",
+  "Enzyme inducers make POP and implant unreliable: use DMPA or IUC. Progestogen-only methods are safe in most women who can't use oestrogen (migraine with aura, VTE risk, smokers over 35)."
+ ],
+ "cks-sterilisation": [
+  "First, explain sterilisation is permanent and discuss regret (higher under 30 or with relationship change). Check capacity. Mention that LARC is as effective as female sterilisation and reversible.",
+  "Vasectomy is simpler, done under local anaesthetic, with failure about 1 in 2,000 after clearance. Contraception must continue until a semen test (about 12 weeks after) confirms azoospermia.",
+  "Female sterilisation (laparoscopic clips) has a lifetime failure of about 1 in 200, and if it fails pregnancy is more likely ectopic. Continue contraception until the next period.",
+  "Neither method protects against STIs.",
+  "Reversal isn't usually available on the NHS and may not work. Consider which partner, and whether the other has health issues affecting choice."
+ ],
+ "cks-dysmenorrhoea": [
+  "First, distinguish primary dysmenorrhoea (starts within a year or two of menarche, pain with periods, normal exam) from secondary (new pain later, heavy or irregular bleeding, dyspareunia, discharge), which needs STI tests, examination and ultrasound.",
+  "For primary dysmenorrhoea, offer an NSAID (ibuprofen, naproxen or mefenamic acid) started at or just before the period and taken regularly; paracetamol if NSAIDs are unsuitable.",
+  "If contraception is also wanted or NSAIDs aren't enough, use hormonal contraception: a combined pill (tricycling reduces periods) or LNG-IUS; DMPA or the implant are alternatives.",
+  "Self-care: local heat, regular exercise, TENS.",
+  "If not responding after 3–6 months, or features suggest a secondary cause (endometriosis, adenomyosis, fibroids, PID), refer to gynaecology."
+ ],
+ "cks-endometriosis": [
+  "First, suspect endometriosis with chronic or cyclical pelvic pain, period pain affecting daily life, deep pain during sex, painful bowel movements or urination with periods, or subfertility. Examine and offer transvaginal ultrasound; a normal scan or exam doesn't rule it out.",
+  "Offer analgesia: an NSAID (naproxen, ibuprofen) alone or with paracetamol for a 3-month trial.",
+  "Offer hormonal treatment: combined pill (continuous or tricycled) or a progestogen such as desogestrel, medroxyprogesterone or the LNG-IUS. These can be started without a definitive diagnosis.",
+  "Refer to gynaecology if symptoms persist despite treatment, there's a suspected endometrioma or deep disease, or she wants to conceive; deep endometriosis involving bowel, bladder or ureter needs a specialist centre.",
+  "Support with information (Endometriosis UK), and address mood and pain impact. Specialists may use GnRH analogues (with add-back HRT) and laparoscopic surgery."
+ ],
+ "cks-fphl": [
+  "First, confirm the pattern: diffuse thinning over the crown with a widened parting and preserved frontal hairline. Check TFT and ferritin, and look for androgen excess (acne, hirsutism, irregular periods: PCOS).",
+  "Explain it's chronic and progressive; treatment slows or partly reverses loss, but takes at least 6 months to judge.",
+  "Offer topical minoxidil 2% or 5% (bought over the counter), applied daily for at least 6 months. Warn about initial shedding and that loss resumes if stopped.",
+  "Suggest camouflage products and wigs (NHS wigs for eligible people), and address the psychological impact.",
+  "Refer to dermatology if the diagnosis is uncertain, there's scarring, rapid loss, or no response. If androgen excess is suspected, investigate (testosterone) and refer; specialists may use anti-androgens (spironolactone)."
+ ],
+ "cks-fibroids": [
+  "First, suspect fibroids with heavy menstrual bleeding, pelvic pressure (urinary frequency, constipation), a bulky uterus on examination, or subfertility. Arrange pelvic ultrasound and FBC.",
+  "If fibroids cause no symptoms, no treatment is needed; they often shrink after the menopause.",
+  "For HMB with fibroids under 3 cm that don't distort the uterine cavity, treat as HMB: LNG-IUS, tranexamic acid, NSAIDs or combined pill. Treat iron deficiency.",
+  "Refer to gynaecology if fibroids are 3 cm or more, distort the cavity, cause pressure symptoms, or affect fertility, or if medical treatment fails.",
+  "Specialist options: GnRH analogues before surgery, relugolix combination therapy, myomectomy (fertility-sparing), uterine artery embolisation, or hysterectomy."
+ ],
+ "cks-hirsutism": [
+  "First, assess onset, severity and impact, look for PCOS features (irregular periods, acne, weight gain), drugs (anabolic steroids, danazol) and family/ethnic background. Rapid onset or virilisation (deep voice, clitoromegaly, male balding) is a red flag.",
+  "Check total testosterone (with SHBG), and consider LH/FSH, prolactin, TSH, 17-hydroxyprogesterone (CAH), and pelvic ultrasound for PCOS.",
+  "Refer urgently to endocrinology or gynaecology if onset is rapid, there's virilisation, or testosterone is over about 5 nmol/L (possible androgen-secreting tumour or Cushing's).",
+  "Treat mild hirsutism with weight loss if overweight and cosmetic methods (shaving, waxing, laser, electrolysis). Eflornithine cream slows facial hair growth.",
+  "For moderate hirsutism, a combined pill for at least 6 months (co-cyprindiol, or a standard COC). Specialists may add anti-androgens (spironolactone, finasteride) with reliable contraception."
+ ],
+ "cks-uiwomen": [
+  "First, classify the incontinence (stress, urge or mixed), ask her to keep a bladder diary for at least 3 days, dipstick the urine, do a pelvic exam (prolapse, atrophy, pelvic floor), and measure post-void residual if voiding symptoms.",
+  "Refer urgently for unexplained visible haematuria (45+), recurrent UTI with haematuria (40+), or a pelvic mass. Review drugs (diuretics), and advise weight loss, reducing caffeine, and adjusting fluids.",
+  "Stress incontinence: supervised pelvic floor muscle training for at least 3 months. Duloxetine only if she declines surgery.",
+  "Urge incontinence: bladder training for at least 6 weeks. If needed, an antimuscarinic (solifenacin, tolterodine; avoid oxybutynin in frail older women) or mirabegron (check BP). Vaginal oestrogen if atrophic. Review at 4 weeks.",
+  "Refer to urogynaecology if conservative and drug treatment fail (surgery for stress; botulinum toxin or neuromodulation for overactive bladder)."
+ ],
+ "cks-menopause": [
+  "First, diagnose perimenopause or menopause clinically in women over 45 with typical symptoms; don't test FSH. Under 45, consider FSH; under 40, two FSH tests 4–6 weeks apart for POI.",
+  "Discuss HRT benefits (symptoms, bone) and risks (breast cancer small increase with combined HRT, VTE with oral oestrogen). Use oestrogen, transdermal if VTE risk or BMI over 30, plus a progestogen if she has a uterus: micronised progesterone or the LNG-IUS.",
+  "If HRT is unsuitable or declined, offer CBT for flushes and mood, and consider fezolinetant, an SSRI or SNRI (venlafaxine), clonidine or gabapentin.",
+  "Offer vaginal oestrogen (estradiol tablet, estriol cream) for genitourinary syndrome; safe long term, even with systemic HRT or after some cancers (specialist advice).",
+  "Review at 3 months, then yearly. Unscheduled bleeding persisting beyond 6 months of starting HRT needs investigation. POI: HRT or COC until at least 51. Contraception until 2 years after last period under 50, 1 year over 50."
+ ],
+ "cks-hmb": [
+  "First, assess the impact on her life, ask about intermenstrual or postcoital bleeding, pain and pressure symptoms, and check FBC. Examine and arrange ultrasound if fibroids, adenomyosis or other pathology is suspected.",
+  "Offer the LNG-IUS first line for HMB with no or small fibroids (under 3 cm) not distorting the cavity.",
+  "If she declines or it's unsuitable: tranexamic acid during periods, an NSAID (mefenamic acid, naproxen), the combined pill, or cyclical oral progestogen (norethisterone).",
+  "Treat iron deficiency with oral iron. Review the response after 3 months.",
+  "Refer to gynaecology if treatment fails, fibroids 3 cm or more, suspected adenomyosis, persistent intermenstrual or postcoital bleeding, or endometrial cancer risk (obesity, PCOS, age 45+ with irregular bleeding: biopsy)."
+ ],
+ "cks-ovca": [
+  "First, suspect ovarian cancer in women (especially 50+) with persistent or frequent bloating, early satiety or appetite loss, pelvic or abdominal pain, or urinary urgency or frequency (12+ times a month). New IBS symptoms over 50 should raise suspicion.",
+  "If there's ascites or a pelvic or abdominal mass (not obviously fibroids), refer on the suspected cancer pathway.",
+  "Otherwise check CA125. If 35 IU/mL or more, arrange urgent pelvic and abdominal ultrasound.",
+  "If ultrasound suggests ovarian cancer, refer on the suspected cancer pathway. If CA125 is normal, or raised with a normal scan, look for other causes and safety-net to return if symptoms persist.",
+  "Women with strong family history (BRCA1/2, Lynch) should be referred to genetics. After diagnosis, the gynae-oncology MDT leads treatment."
+ ],
+ "cks-pid": [
+  "First, suspect PID in a sexually active woman with lower abdominal pain, deep dyspareunia, abnormal bleeding or discharge, and cervical motion or adnexal tenderness. Do a pregnancy test (exclude ectopic).",
+  "Admit if severely unwell, a surgical emergency can't be excluded (ectopic, appendicitis), pregnant, tubo-ovarian abscess suspected, or oral treatment fails or isn't tolerated.",
+  "Take swabs for chlamydia, gonorrhoea and Mycoplasma genitalium, but treat empirically straight away; negative tests don't exclude PID. Refer to GUM if possible.",
+  "Treat with ceftriaxone 1 g IM single dose, then doxycycline 100 mg twice daily plus metronidazole 400 mg twice daily for 14 days. Alternative: ofloxacin plus metronidazole for 14 days (or moxifloxacin, specialist).",
+  "Review at 72 hours (admit if not improving). Partners from the last 6 months should be tested and treated; no sex until treatment is complete. An IUD can usually stay if she improves. Explain risks of infertility and ectopic pregnancy."
+ ],
+ "cks-pcos": [
+  "First, diagnose with 2 of 3 Rotterdam criteria (irregular or absent ovulation, clinical or biochemical androgen excess, polycystic ovaries on ultrasound) after excluding other causes: TSH, prolactin, testosterone, FSH/LH, 17-OHP.",
+  "Explain long-term risks: type 2 diabetes (check HbA1c or OGTT), cardiovascular risk (lipids, BP), endometrial hyperplasia if infrequent periods, sleep apnoea, and depression or anxiety.",
+  "Advise weight loss of 5–10% if overweight and regular exercise; this improves cycles, fertility and metabolic risk. Screen for mood problems.",
+  "For irregular periods, a combined pill regulates cycles and helps acne and hirsutism. If not on the pill and fewer than 3–4 periods a year, induce a withdrawal bleed with a progestogen (medroxyprogesterone) or use an LNG-IUS to protect the endometrium.",
+  "For infertility, encourage weight loss and refer to fertility services (letrozole, clomifene). Metformin may be added for metabolic features or with ovulation induction (specialist). Eflornithine cream for facial hair."
+ ],
+ "cks-pms": [
+  "First, confirm the diagnosis with a prospective symptom diary for at least 2 cycles: symptoms in the luteal phase that resolve with the period and affect daily life.",
+  "For mild symptoms, advise regular exercise, sleep, stopping smoking, limiting alcohol and caffeine, and stress reduction.",
+  "For moderate symptoms, offer a combined pill containing drospirenone (Yasmin), ideally continuous, or an SSRI (sertraline, fluoxetine) continuously or in the luteal phase only. CBT helps.",
+  "For severe symptoms (premenstrual dysphoric disorder), an SSRI with or without a combined pill. Refer to gynaecology if not responding (GnRH analogue with add-back HRT, rarely surgery).",
+  "Review after 3 months. Exclude depression, anxiety, thyroid disease and perimenopause."
+ ],
+ "cks-pruritusvulvae": [
+  "First, take a history (duration, discharge, incontinence, products used, skin disease elsewhere) and examine the vulva for discharge, white or thickened skin, fissures, lumps or ulcers.",
+  "Consider common causes: candida, irritant or allergic dermatitis, lichen sclerosus, lichen simplex, atrophy, psoriasis, threadworms, STIs; in older women always consider VIN and cancer.",
+  "Advise emollients as a soap substitute, avoiding perfumed products, wipes and tight clothing; cotton underwear.",
+  "Treat the cause: antifungal for candida; a mild to moderate topical steroid for dermatitis; clobetasol propionate 0.05% (tapering regimen) for lichen sclerosus, with long-term follow-up; vaginal oestrogen for atrophy.",
+  "Refer on the suspected cancer pathway for a lump, ulcer or unexplained bleeding; refer to vulval clinic or dermatology if the diagnosis is uncertain or not responding."
+ ],
+ "cks-tamoxifen": [
+  "First, manage common side effects: hot flushes with lifestyle measures, CBT, or venlafaxine, gabapentin or clonidine. Avoid paroxetine and fluoxetine, which reduce tamoxifen's effect.",
+  "Any abnormal vaginal bleeding or postmenopausal bleeding needs urgent referral: tamoxifen increases endometrial cancer risk.",
+  "Watch for VTE (calf swelling, chest pain, breathlessness) and assess urgently. Discuss stopping before major surgery with the oncology team.",
+  "Advise non-hormonal contraception (copper IUD or barrier) because tamoxifen is teratogenic; avoid pregnancy during treatment and for 2 months after.",
+  "Don't stop tamoxifen without oncology advice; check for interacting drugs (strong CYP2D6 inhibitors) and support adherence."
+ ],
+ "cks-discharge": [
+  "First, assess: characteristics of the discharge, itch, odour, pain, bleeding, sexual history and STI risk, and pregnancy. Normal physiological discharge varies with the cycle and needs reassurance only.",
+  "If STI risk is low and symptoms are typical: treat BV with metronidazole 400 mg twice daily for 5–7 days, or thrush with clotrimazole pessary or fluconazole 150 mg.",
+  "If there's STI risk (under 25, new or multiple partners), take vulvovaginal NAAT swabs for chlamydia and gonorrhoea and test for trichomonas; refer to GUM and treat according to results.",
+  "Take a high vaginal swab if symptoms recur, treatment fails, or she is pregnant, postpartum, or after gynaecological procedures.",
+  "Examine and refer for red flags: blood-stained discharge, pelvic pain, fever (PID), or offensive discharge from a retained tampon or foreign body."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-abdopain": [
+  "First, assess ABC and vital signs, look for sepsis and peritonism, do a pregnancy test in anyone who could be pregnant, urine dipstick and capillary glucose.",
+  "Arrange emergency admission for suspected serious causes: ectopic pregnancy, ruptured AAA, appendicitis, perforation, obstruction, acute pancreatitis, DKA, testicular or ovarian torsion, mesenteric ischaemia, or severe IBD, cholangitis or pyelonephritis.",
+  "Refer urgently for red flags (weight loss, GI bleeding, jaundice, abdominal mass, iron deficiency) on the suspected cancer pathway, and for suspected IBD or biliary obstruction.",
+  "Give analgesia while waiting: it doesn't mask the diagnosis. Keep nil by mouth if surgery is likely.",
+  "For non-urgent causes (constipation, UTI, gastritis, IBS), treat the cause, investigate as needed, and safety-net: return if pain worsens, fever, vomiting or new symptoms."
+ ],
+ "cks-abortion": [
+  "First, if she is sure she wants an abortion, refer promptly to a local abortion provider or tell her how to self-refer. Don't require compulsory counselling or a reflection period.",
+  "If unsure, offer referral anyway and space to explore her feelings, and check she isn't being coerced into ending (or continuing) the pregnancy.",
+  "Don't let personal beliefs delay access: a clinician with a conscientious objection must refer on without delay.",
+  "Explain what the provider does: confirms gestation, health assessment and STI testing, discusses methods (medical with mifepristone then misoprostol, or surgical), contraception (ideally started at the time), and aftercare.",
+  "For under 16s, assess Gillick competence and safeguarding. Afterwards, offer support and advise seeking help for heavy bleeding, fever or ongoing pregnancy symptoms."
+ ],
+ "cks-antenatal": [
+  "First, book with a midwife by 10 weeks. Nulliparous women have 10 routine appointments and parous women 7, plus dating scan at 11+2 to 14+1 weeks and anomaly scan at 18+0 to 20+6 weeks.",
+  "Offer screening: blood group and antibodies, FBC, HIV, hepatitis B, syphilis, sickle cell and thalassaemia, combined test, and BP and urine protein at every visit.",
+  "Advise folic acid 400 micrograms until 12 weeks (5 mg if high risk), vitamin D 10 micrograms daily, vaccines (pertussis 16–32 weeks, flu, RSV from 28 weeks), no alcohol, stop smoking, food safety.",
+  "Assess risk for pre-eclampsia (aspirin 75–150 mg from 12 weeks if high risk), gestational diabetes (OGTT at 24–28 weeks), VTE, mental health and domestic abuse at booking and throughout.",
+  "Manage minor ailments with lifestyle measures first (nausea, heartburn, constipation, haemorrhoids, varicose veins, back pain), and refer anything outside normal."
+ ],
+ "cks-bfproblems": [
+  "First, for any breastfeeding problem, get a feed observed by someone trained (health visitor, infant feeding specialist) to check positioning and attachment and pumping technique. Signpost breastfeeding helplines.",
+  "Sore or damaged nipples usually mean poor attachment; also consider tongue-tie, dermatitis, vasospasm (Raynaud's) and thrush.",
+  "For engorgement or blocked ducts, keep feeding or expressing frequently, use analgesia (paracetamol, ibuprofen), and cold compresses; avoid deep massage.",
+  "For nipple thrush (burning pain, shiny nipples) treat mother and baby together: miconazole cream for the nipples and miconazole oral gel for the baby (nystatin under 4 months); oral fluconazole for the mother if deep ductal pain persists.",
+  "If supply seems low or the baby isn't gaining weight, assess the baby and refer to infant feeding or paediatrics. Mastitis or abscess: see the mastitis card."
+ ],
+ "cks-perinataldep": [
+  "First, ask the Whooley depression questions at booking, during pregnancy and after birth. Women with past severe mental illness (bipolar, psychosis, severe depression) should be referred to the perinatal mental health team for planning.",
+  "Refer urgently if depression is severe, there are suicidal thoughts, psychotic features, severe self-neglect, or risk to the baby. Suspected postpartum psychosis is a psychiatric emergency.",
+  "For mild to moderate depression, offer facilitated self-help or psychological therapy (CBT, IPT) with rapid access (start within 2 weeks).",
+  "For moderate to severe depression, or a previous good response, consider an antidepressant after discussing risks and benefits; sertraline is commonly used in pregnancy and breastfeeding (seek UKDILAS/UKTIS advice).",
+  "If already on an antidepressant and planning pregnancy or unexpectedly pregnant, don't stop abruptly: review risks and benefits (switch from paroxetine if possible). Continue to monitor mood after birth."
+ ],
+ "cks-da": [
+  "First, recognise possible indicators (unexplained injuries, repeated attendances, depression, anxiety, controlling partner, missed appointments, pregnancy complications). Ask in private, alone, using a professional interpreter, never a family member.",
+  "Assess immediate danger: call 999 if at imminent risk. Ask about children and other dependants; safeguarding referral if children are at risk.",
+  "Complete a risk assessment (DASH). High-risk cases go to MARAC; seek consent but information can be shared without it if there's serious risk of harm.",
+  "Refer to an IDVA or local specialist service, give the National Domestic Abuse Helpline (0808 2000 247), and help make a safety plan (safe contact details, escape plan).",
+  "Document carefully in the record (protected from the perpetrator's access), code it, and share only with consent unless safeguarding requires. Perpetrators can be referred to behaviour change programmes."
+ ],
+ "cks-pregdyspepsia": [
+  "First, make sure epigastric or RUQ pain isn't pre-eclampsia (check BP and urine protein) or another cause (gallstones, pancreatitis, HELLP).",
+  "Advise small frequent meals, avoiding eating within 3 hours of bed, raising the head of the bed, and avoiding triggers (fatty or spicy food, caffeine, alcohol, smoking).",
+  "If needed, an antacid or alginate (Gaviscon) after meals and at bedtime; take it apart from iron supplements.",
+  "If symptoms persist, use omeprazole (or an H2 blocker such as famotidine).",
+  "Refer if red flags: dysphagia, weight loss, persistent vomiting, GI bleeding."
+ ],
+ "cks-ectopic": [
+  "First, do a pregnancy test in any woman of reproductive age with abdominal or pelvic pain, bleeding, or unexplained collapse; ectopic pregnancy can present atypically (diarrhoea, dizziness).",
+  "If haemodynamically unstable or rupture is suspected, call 999 for emergency admission.",
+  "If the test is positive with pain, abdominal tenderness, pelvic tenderness or cervical motion tenderness, refer to the early pregnancy assessment unit to be seen the same day.",
+  "If under 6 weeks with bleeding but no pain or risk factors, manage expectantly: repeat pregnancy test after 7–10 days, return if pain develops or the test stays positive.",
+  "Specialist management is expectant, methotrexate, or laparoscopic surgery. Anti-D if surgically managed and rhesus negative. Offer bereavement support, and advise early scan in future pregnancies."
+ ],
+ "cks-pregbp": [
+  "First, before pregnancy, switch ACE inhibitors, ARBs and thiazides to labetalol or nifedipine. Offer aspirin 75–150 mg nightly from 12 weeks to anyone at high risk of pre-eclampsia (1 high or 2 moderate risk factors).",
+  "Diagnose hypertension with BP 140/90 or more on two readings; proteinuria is uPCR 30 mg/mmol or more. New hypertension after 20 weeks with proteinuria or organ dysfunction is pre-eclampsia.",
+  "Refer the same day to maternity for suspected pre-eclampsia (PlGF testing). Admit if BP 160/110 or more, or severe symptoms (headache, visual disturbance, epigastric pain).",
+  "Treat hypertension with labetalol first; nifedipine (or methyldopa) if labetalol is unsuitable (e.g. asthma). Target 135/85.",
+  "After birth, monitor BP, reduce treatment as BP falls (enalapril or amlodipine are compatible with breastfeeding), review at 6–8 weeks, and explain the lifelong increased cardiovascular risk (annual BP, healthy lifestyle)."
+ ],
+ "cks-infertility": [
+  "First, define infertility: no pregnancy after 1 year of regular unprotected intercourse. Investigate earlier (after 6 months) if the woman is 36 or over, or if there's a known cause (amenorrhoea, PID, undescended testes, previous chemotherapy).",
+  "Advise intercourse every 2–3 days, folic acid 400 micrograms, healthy weight (BMI 19–30), stopping smoking, limiting alcohol, and avoiding anabolic steroids and recreational drugs.",
+  "For the woman: mid-luteal progesterone (day 21 of a 28-day cycle; over 30 nmol/L shows ovulation), chlamydia test, rubella immunity, and cervical screening up to date. If irregular cycles: LH/FSH, prolactin, TSH, testosterone.",
+  "For the man: semen analysis (repeat after 3 months if abnormal); review medications and heat or steroid exposure.",
+  "Refer to fertility services after 1 year (6 months if she is 36+) or earlier if a cause is found. Specialists offer ovulation induction (letrozole, clomifene), IUI or IVF."
+ ],
+ "cks-pregitch": [
+  "First, if itching has no rash, especially affecting palms and soles and worse at night in the second half of pregnancy, check bile acids and LFTs for intrahepatic cholestasis of pregnancy.",
+  "If bile acids or LFTs are raised, refer to obstetrics (same day or urgently depending on levels). Normal results with ongoing itch: repeat every 1–2 weeks.",
+  "If there is a rash, consider polymorphic eruption of pregnancy (in stretch marks, spares umbilicus), pemphigoid gestationis (blisters around umbilicus: refer urgently), atopic eruption, or scabies.",
+  "For symptom relief, use emollients (e.g. menthol in aqueous cream); chlorphenamine is acceptable if needed. Specialists may use ursodeoxycholic acid for cholestasis.",
+  "After birth, check LFTs to confirm they normalise. Cholestasis tends to recur in future pregnancies and with the combined pill."
+ ],
+ "cks-mastitis": [
+  "First, in lactational mastitis, advise continuing to breastfeed or express from the affected breast (stopping makes it worse), with good attachment, rest, fluids and analgesia (paracetamol, ibuprofen).",
+  "If symptoms are severe, there's a nipple fissure, or no improvement within 12–24 hours of effective milk removal, prescribe flucloxacillin 500 mg four times daily for 10–14 days (erythromycin or clarithromycin if penicillin allergic).",
+  "Send breast milk for culture if mastitis is recurrent, severe, not responding, or hospital-acquired.",
+  "Refer the same day to the breast surgical team if there is a fluctuant mass (abscess needing aspiration) or she is systemically unwell or septic.",
+  "Non-lactational mastitis (often smokers): antibiotics (co-amoxiclav, or flucloxacillin with metronidazole) and refer if a mass persists after treatment to exclude cancer."
+ ],
+ "cks-miscarriage": [
+  "First, do a pregnancy test and consider ectopic pregnancy. If haemodynamically unstable or heavy bleeding with shock, call 999.",
+  "Refer to the early pregnancy assessment unit if 6 weeks or more or there is pain. Under 6 weeks with bleeding and no pain: expectant management, repeat pregnancy test after 7–10 days (negative = complete miscarriage; positive = refer).",
+  "After a confirmed miscarriage, expectant management for 7–14 days is usually first; then medical management (mifepristone followed by misoprostol) or surgical management (manual vacuum aspiration or surgery) depending on choice and findings.",
+  "Give anti-D if rhesus negative and surgically managed or over 12 weeks. Advise a urine pregnancy test 3 weeks after; positive means retained tissue or molar pregnancy: refer.",
+  "Offer emotional support and bereavement information; refer to a recurrent miscarriage clinic after 3 consecutive losses (antiphospholipid antibodies, karyotyping). In future pregnancies, offer an early scan."
+ ],
+ "cks-nvp": [
+  "First, assess severity (PUQE score), hydration, ketonuria and weight loss, and exclude other causes (UTI, gastroenteritis, thyroid, molar or multiple pregnancy).",
+  "Admit or refer to ambulatory day care if she can't keep fluids or antiemetics down, has ketonuria with over 5% weight loss, or has complications (electrolyte disturbance, comorbidity).",
+  "For mild symptoms, reassure that it usually settles by 16–20 weeks; advise rest, small frequent bland meals, ginger, and P6 acupressure.",
+  "If medication is needed: first line cyclizine, promethazine, prochlorperazine, chlorpromazine, or doxylamine/pyridoxine (Xonvea). Second line: ondansetron (discuss small cleft palate risk if first trimester) or metoclopramide (maximum 5 days).",
+  "For severe or prolonged vomiting, give thiamine, consider VTE prophylaxis if admitted, check U&E, and support mental health."
+ ],
+ "cks-postnatal": [
+  "First, watch for postnatal emergencies: heavy bleeding (secondary PPH), fever or offensive lochia (endometritis, sepsis), calf pain or breathlessness (VTE), headache or high BP (postpartum pre-eclampsia), and sudden mental change (psychosis).",
+  "At the 6–8 week check ask about mood, sleep, support and safety (domestic abuse), and check BP (if hypertension in pregnancy), wound or perineum, lochia, bladder and bowel continence, and sexual health.",
+  "Baby blues (days 3–10) are normal. Postnatal depression: psychological therapy with or without an antidepressant (sertraline is compatible with breastfeeding). Postpartum psychosis is an emergency.",
+  "Contraception: progestogen-only pill or implant any time; IUC within 48 hours or from 4 weeks; combined methods from 6 weeks if breastfeeding (from 3 weeks if not, without VTE risk factors).",
+  "After GDM, arrange a glucose check (HbA1c from 13 weeks) and yearly checks. After pre-eclampsia or gestational hypertension, review BP and discuss lifelong CV risk. Encourage pelvic floor exercises."
+ ],
+ "cks-preconception": [
+  "First, advise folic acid 400 micrograms daily before conception until 12 weeks (5 mg if diabetes, BMI 30+, antiepileptic drugs, previous neural tube defect, sickle cell or coeliac disease), and vitamin D 10 micrograms daily.",
+  "Lifestyle: stop smoking, avoid alcohol, aim for a healthy weight, limit caffeine (under 200 mg/day), and follow food safety advice.",
+  "Check rubella (MMR) and varicella immunity and vaccinate before conception (avoid pregnancy for 1 month after MMR or varicella vaccine).",
+  "Review all medicines: stop or switch teratogens (valproate, topiramate, isotretinoin, ACE inhibitors, ARBs, statins, methotrexate, mycophenolate, warfarin) with specialist advice; don't stop antiepileptics abruptly.",
+  "Optimise long-term conditions before pregnancy: diabetes (HbA1c under 48), epilepsy, thyroid (TSH), hypertension, mental illness. Offer carrier testing for haemoglobinopathies or other genetic conditions if indicated."
+ ],
+ "cks-tv": [
+  "First, suspect trichomoniasis with frothy, yellow-green, offensive discharge, vulval itch, dysuria, or strawberry cervix. Men are often asymptomatic or have urethritis.",
+  "Refer to GUM for testing (NAAT is most sensitive), a full STI screen (chlamydia, gonorrhoea, HIV, syphilis) and partner notification.",
+  "Treat with oral metronidazole 400 mg twice daily for 7 days (also in pregnancy and breastfeeding). Avoid alcohol during and 48 hours after.",
+  "Treat current partners at the same time; avoid sex until both have completed treatment and for at least a week after.",
+  "Repeat testing if symptoms persist or in pregnancy; consider reinfection, non-adherence or resistance (specialist)."
+ ],
+ "cks-uti": [
+  "First, diagnose from symptoms: dysuria, frequency, nocturia, urgency, cloudy urine. Under 65, use dipstick if unclear (nitrite and leucocytes positive = likely); don't dipstick over 65 (culture instead). Think of STIs, vaginal infections and pyelonephritis (fever, loin pain).",
+  "In non-pregnant women, consider a back-up prescription or an immediate antibiotic: nitrofurantoin 100 mg modified-release twice daily for 3 days (if eGFR 45+), or pivmecillinam 400 mg then 200 mg three times daily for 3 days; trimethoprim if low risk of resistance. Self-care: paracetamol, fluids.",
+  "In pregnancy, always send a culture. Treat with nitrofurantoin for 7 days (avoid at term), or amoxicillin or cefalexin if sensitive. Treat asymptomatic bacteriuria found on screening.",
+  "Send a culture for women 65+, pregnancy, recurrent UTI, treatment failure, or risk of resistance (recent antibiotics, catheter).",
+  "For recurrent UTI (2 in 6 months or 3 in a year): self-care advice, vaginal oestrogen if postmenopausal, methenamine hippurate, or antibiotic prophylaxis (single dose after sex or daily low-dose nitrofurantoin or trimethoprim), with review at 6 months."
+ ],
+ "cks-balanitis": [
+  "First, advise hygiene: gently wash under the foreskin daily with warm water or saline, avoid soaps and bubble baths, dry carefully, and use an emollient as a soap substitute.",
+  "For candidal balanitis (itchy, red rash with satellite lesions), use clotrimazole 1% cream (or miconazole), with hydrocortisone 1% if inflamed; check glucose if recurrent; treat the partner if symptomatic.",
+  "For bacterial balanitis (discharge, spreading redness), swab and treat with flucloxacillin (clarithromycin if allergic).",
+  "If there's STI risk, refer to GUM. For irritant or allergic balanitis, avoid the trigger and use a mild steroid such as hydrocortisone 1%.",
+  "Refer to urology or dermatology if persistent or recurrent (biopsy to exclude lichen sclerosus, Zoon's balanitis or penile cancer), or if there's phimosis or urinary obstruction."
+ ],
+ "cks-ed": [
+  "First, take a history: gradual vs sudden onset, presence of morning erections (suggests psychological cause), relationship and mood, drugs (beta-blockers, thiazides, SSRIs, antipsychotics, finasteride), alcohol, smoking, recreational drugs.",
+  "Examine (genitals, BP) and assess cardiovascular risk: BP, BMI, HbA1c, lipids and QRISK3, because ED often precedes heart disease. Check a morning testosterone if low libido or hypogonadism suspected.",
+  "Advise weight loss, exercise, stopping smoking and limiting alcohol, treat diabetes and hypertension, and change culprit drugs if possible.",
+  "Offer a PDE5 inhibitor (sildenafil 50 mg 1 hour before sex, tadalafil 10–20 mg or daily 5 mg, vardenafil, avanafil); try at least 6–8 times at maximum dose before judging. Never with nitrates or nicorandil; caution with alpha-blockers.",
+  "Refer to urology if young with lifelong ED, after pelvic trauma or surgery, penile deformity (Peyronie's), hormonal causes, or PDE5 failure (alprostadil, vacuum devices, prosthesis). Psychosexual therapy for psychological causes."
+ ],
+ "cks-haematospermia": [
+  "First, reassure that blood in the semen is usually benign and self-limiting, especially in men under 40 with a single episode (often after a prostate biopsy, infection or vigorous activity).",
+  "Ask about duration and recurrence, urinary symptoms, haematuria, weight loss, anticoagulants, bleeding disorders and recent urological procedures.",
+  "Examine: BP, genitals, and DRE if 40 or over. Urine dipstick and culture, STI screen if at risk, and PSA (after counselling) if 40 or over.",
+  "In men under 40 with a single episode and normal examination, reassure; most resolve.",
+  "Refer to urology if 40+ with persistent or recurrent haematospermia, visible haematuria, abnormal examination or PSA, or other red flags (weight loss, bone pain)."
+ ],
+ "cks-hiv": [
+  "First, offer HIV testing widely: indicator conditions (shingles under 65, oral candida, recurrent pneumonia, TB, lymphoma), a glandular fever-like illness after risk, high-risk groups, anyone with an STI, and opt-out testing in high-prevalence areas.",
+  "A positive result: refer to the HIV service within 2 weeks (same day if unwell). Offer support and help with partner notification.",
+  "Antiretroviral therapy is offered to everyone by specialists. With a sustained undetectable viral load the virus can't be passed on sexually (U=U).",
+  "In primary care: always check drug interactions (Liverpool HIV interactions checker), especially with boosters (statins, steroids, PPIs with some drugs); offer vaccines (avoid live vaccines if CD4 under 200), annual cervical screening, CV risk assessment and mental health support.",
+  "Prevention: refer HIV-negative people at risk to sexual health for PrEP; PEPSE within 72 hours (ideally 24) after a high-risk exposure."
+ ],
+ "cks-pubiclice": [
+  "First, diagnose by finding lice or eggs (nits) in pubic hair; they can also be in other coarse hair (armpits, beard, eyelashes). Itching is the main symptom.",
+  "Treat with permethrin 5% cream or malathion 0.5% aqueous lotion applied to all body hair (not just pubic), washed off after the recommended time, and repeated after 3–7 days.",
+  "For eyelash infestation, use an occlusive ophthalmic ointment or petroleum jelly, or seek specialist advice.",
+  "Sexual partners from the last 3 months should be treated; wash clothing, towels and bedding at 50°C or higher.",
+  "Offer a full STI screen (refer to GUM). Pubic lice on a child's eyelashes may indicate sexual abuse: consider safeguarding."
+ ],
+ "cks-urethritis": [
+  "First, suspect urethritis with urethral discharge, dysuria or penile irritation; it is usually sexually acquired (chlamydia, gonorrhoea, Mycoplasma genitalium, trichomonas).",
+  "Refer to GUM for urethral smear microscopy, NAAT for chlamydia and gonorrhoea, M. genitalium testing, and a full STI screen including HIV and syphilis.",
+  "If GUM isn't accessible, send a first-void urine NAAT and treat non-gonococcal urethritis or chlamydia with doxycycline 100 mg twice daily for 7 days.",
+  "Gonorrhoea is treated with ceftriaxone 1 g IM (culture first, ideally at GUM). M. genitalium: doxycycline 7 days then moxifloxacin (specialist, resistance testing).",
+  "Arrange partner notification; no sex until both have completed treatment; test of cure for gonorrhoea and M. genitalium."
+ ],
+ "cks-genitalwarts": [
+  "First, diagnose clinically (caused by HPV 6 and 11) and refer to GUM for treatment and a full STI screen.",
+  "For soft, non-keratinised warts, use podophyllotoxin solution or cream (not in pregnancy) or imiquimod cream.",
+  "For keratinised warts, use cryotherapy or imiquimod; other physical ablation (excision, electrocautery, laser) via GUM.",
+  "In pregnancy, use cryotherapy or physical methods; avoid podophyllotoxin and imiquimod.",
+  "Explain warts often recur, treatment doesn't eliminate the virus, condoms reduce but don't prevent spread, and current partners may already be infected. HPV vaccine for eligible groups. Atypical, pigmented or non-responding lesions need biopsy."
+ ],
+ "cks-parvo": [
+  "First, in children recognise erythema infectiosum: fever, 'slapped cheek' rash then a lacy rash on limbs. It's self-limiting; no school exclusion because they're no longer infectious once the rash appears.",
+  "In adults it often causes symmetrical small joint arthralgia and a rash; treat symptoms with paracetamol or NSAIDs.",
+  "If a pregnant woman has contact with parvovirus or develops a rash, test for parvovirus IgG and IgM (and measles/rubella as indicated) following UKHSA rash-in-pregnancy guidance.",
+  "If infection is confirmed in pregnancy (especially under 20 weeks), refer to fetal medicine for monitoring (risk of fetal anaemia, hydrops and miscarriage).",
+  "People with haemolytic anaemias (sickle cell, spherocytosis) can develop an aplastic crisis, and immunosuppressed people chronic anaemia: check FBC and refer urgently if pale or unwell."
+ ],
+ "cks-rubella": [
+  "First, suspect rubella with a mild illness, low-grade fever, a pink maculopapular rash starting on the face, and swollen post-auricular and occipital lymph nodes; adults may have arthralgia. It's notifiable: inform UKHSA on clinical suspicion.",
+  "Confirm with oral fluid or blood testing arranged with UKHSA.",
+  "Exclude from school, nursery or work for 5 days from rash onset and advise avoiding pregnant women.",
+  "If a pregnant woman has a rash or contact, arrange urgent testing (IgM and IgG) under UKHSA guidance. Confirmed infection, especially in the first 16–20 weeks, needs urgent fetal medicine referral (congenital rubella syndrome: deafness, cataracts, heart defects).",
+  "Prevention: two doses of MMR. Non-immune women should be vaccinated after pregnancy (MMR is live, so not during pregnancy; avoid pregnancy for 1 month after)."
+ ],
+ "cks-gonorrhoea": [
+  "First, refer to GUM (strongly recommended). Take a NAAT and, crucially, a culture before treatment to check antibiotic sensitivity, because resistance is rising.",
+  "Treat with ceftriaxone 1 g IM as a single dose. If IM isn't possible or allergic, treatment depends on sensitivities (specialist advice, e.g. oral cefixime or gentamicin plus azithromycin).",
+  "Do a full STI screen (chlamydia, syphilis, HIV, hepatitis by risk) and treat chlamydia if also present.",
+  "Arrange partner notification; avoid sex until at least 7 days after both have been treated.",
+  "Test of cure for everyone: culture at least 72 hours after treatment, or NAAT at least 2 weeks after. Report treatment failures to UKHSA."
+ ],
+ "cks-chlamydia": [
+  "First, strongly recommend GUM for testing, treatment and partner notification. If the person declines or can't attend, manage in primary care.",
+  "Treat with doxycycline 100 mg twice daily for 7 days (contraindicated in pregnancy and breastfeeding).",
+  "If doxycycline is unsuitable: azithromycin 1 g single dose then 500 mg daily for 2 days, or erythromycin. In pregnancy: azithromycin or erythromycin (or amoxicillin), discussed with maternity and GUM, with a test of cure.",
+  "Arrange partner notification: partners from the last 6 months (or 4 weeks for symptomatic men). No sex until 7 days after both have completed treatment.",
+  "Retest under 25s 3 months after treatment (high reinfection rate). Test of cure in pregnancy or if symptoms persist. For under 16s, consider safeguarding (under 13 always)."
+ ],
+ "cks-herpes": [
+  "First, take a swab from the lesion for HSV PCR and refer to GUM for confirmation and a full STI screen.",
+  "For a first episode (within 5 days of onset or new lesions forming), prescribe aciclovir 400 mg three times daily for 5 days (or valaciclovir 500 mg twice daily).",
+  "Relieve symptoms: saltwater bathing, petroleum jelly, topical lidocaine 5%, paracetamol; pass urine in the bath. Admit or refer if urinary retention, meningism or severe systemic illness.",
+  "Recurrences are milder: self-care, or episodic aciclovir 800 mg three times daily for 2 days started early. If 6 or more recurrences a year, suppressive aciclovir 400 mg twice daily (review after 1 year).",
+  "In pregnancy: a first episode in the third trimester means caesarean is advised; recurrent herpes: suppressive aciclovir from 36 weeks. Explain transmission (avoid sex during symptoms; condoms; asymptomatic shedding)."
+ ]
+});

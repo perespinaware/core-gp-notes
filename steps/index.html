@@ -102,7 +102,7 @@ function streak(D){let n=0,d=new Date();if(!D.days[dkey(d)])d=new Date(Date.now(
 let LQ="",LC="",OPEN=null,SRC=(()=>{try{return localStorage.getItem("cgn-steps-src")||"all"}catch(e){return "all"}})();
 /* one library, two sources: NICE guideline steps (STEPS, with daily cases) and CKS steps (CKS, look-up only) */
 const CKSL=typeof CKS!=="undefined"?CKS:[];
-const ITEMS=[...STEPS.map(s=>({...s,k:"nice"})),...CKSL.map(c=>({...c,k:"cks",cat:"cks-"+c.sp.toLowerCase().replace(/[^a-z]+/g,"-"),src:"CKS · revised "+c.rev}))];
+const ITEMS=[...STEPS.map(s=>({...s,k:"nice"})),...CKSL.map(c=>({...c,k:"cks",cat:"cks-"+c.sp.toLowerCase().replace(/[^a-z]+/g,"-"),src:/\d{4}/.test(c.rev||"")?"CKS · revised "+c.rev:"CKS"}))];
 CKSL.forEach(c=>{CATN["cks-"+c.sp.toLowerCase().replace(/[^a-z]+/g,"-")]=c.sp});
 const inSrc=s=>SRC==="all"||s.k===SRC;
 const norm=t=>String(t).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[₂]/g,"2");

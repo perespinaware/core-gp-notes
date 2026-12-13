@@ -781,3 +781,558 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-amenorrhoea": {
+  "h": "When to suspect",
+  "p": [
+   "No periods by 15 (or 13 without breasts)",
+   "Periods stopped 3–6 months: pregnancy first",
+   "Flushes under 40: POI",
+   "Galactorrhoea, headache: prolactin; low weight or heavy exercise: hypothalamic"
+  ]
+ },
+ "cks-bv": {
+  "h": "When to suspect",
+  "p": [
+   "Thin, white-grey, fishy-smelling discharge",
+   "Not itchy, no soreness",
+   "Worse after sex or periods",
+   "Vaginal pH over 4.5"
+  ]
+ },
+ "cks-breastfh": {
+  "h": "When to suspect",
+  "p": [
+   "Relative with breast cancer under 40, or bilateral",
+   "Male breast cancer in family",
+   "Breast and ovarian cancer on the same side",
+   "Known BRCA1/2, PALB2 or TP53 in the family"
+  ]
+ },
+ "cks-breastpain": {
+  "h": "When to suspect",
+  "p": [
+   "Bilateral, diffuse breast pain before periods",
+   "Relieved by menstruation",
+   "No lump or nipple change",
+   "Constant, one-sided, focal pain: look for another cause"
+  ]
+ },
+ "cks-breastscreen": {
+  "h": "When to suspect",
+  "p": [
+   "Age 50 to 71: routine invitation",
+   "Over 71: self-refer",
+   "Symptoms: not screening, see GP",
+   "Strong family history: high-risk surveillance"
+  ]
+ },
+ "cks-candida": {
+  "h": "When to suspect",
+  "p": [
+   "Vulval itch and soreness",
+   "Thick white 'cottage cheese' discharge, non-offensive",
+   "Superficial dyspareunia, dysuria",
+   "Risk: antibiotics, diabetes, pregnancy, immunosuppression"
+  ]
+ },
+ "cks-cxca": {
+  "h": "When to suspect",
+  "p": [
+   "Postcoital or intermenstrual bleeding",
+   "Postmenopausal bleeding",
+   "Offensive or bloody discharge, pelvic pain",
+   "Abnormal-looking cervix on speculum"
+  ]
+ },
+ "cks-cxscreen": {
+  "h": "When to suspect",
+  "p": [
+   "Routine: age 25–64",
+   "HPV positive: follow the result pathway",
+   "Bleeding or abnormal cervix: refer, not screen",
+   "Immunosuppressed (HIV): more frequent screening"
+  ]
+ },
+ "cks-contraassess": {
+  "h": "When to suspect",
+  "p": [
+   "Requesting contraception: assess UKMEC",
+   "Smoker 35+, migraine with aura, BP 160/100: avoid combined methods",
+   "On enzyme inducers: avoid pill and implant",
+   "Under 16: Fraser and safeguarding"
+  ]
+ },
+ "cks-barrier": {
+  "h": "When to suspect",
+  "p": [
+   "Wants STI protection",
+   "Latex allergy: non-latex condoms",
+   "Condom failure: emergency contraception",
+   "Typical-use failure high: offer LARC"
+  ]
+ },
+ "cks-chc": {
+  "h": "When to suspect",
+  "p": [
+   "Wants a pill with good cycle control, acne or PMS benefit",
+   "Avoid: migraine with aura, VTE history, smoker 35+, BP 160/100+",
+   "New migraine with aura on the pill: stop",
+   "Calf pain, chest pain, breathlessness: VTE"
+  ]
+ },
+ "cks-ec": {
+  "h": "When to suspect",
+  "p": [
+   "UPSI or condom failure",
+   "Missed pills or late injection",
+   "Postpartum from day 21",
+   "Cu-IUD preferred; oral EC by timing and BMI"
+  ]
+ },
+ "cks-iuc": {
+  "h": "When to suspect",
+  "p": [
+   "Wants long-acting, hormone-free (Cu-IUD) or light periods (LNG-IUD)",
+   "Missing threads: pregnancy test, ultrasound",
+   "Pelvic pain, fever, discharge: PID",
+   "Positive pregnancy test with IUD: exclude ectopic"
+  ]
+ },
+ "cks-fam": {
+  "h": "When to suspect",
+  "p": [
+   "Wants no hormones or devices",
+   "Fully breastfeeding, amenorrhoeic, under 6 months: LAM",
+   "Irregular cycles: FAM less reliable",
+   "STI risk: add condoms"
+  ]
+ },
+ "cks-pop": {
+  "h": "When to suspect",
+  "p": [
+   "Can't use oestrogen: smoker 35+, migraine with aura, VTE risk",
+   "Wants long-acting: implant or DMPA",
+   "Irregular bleeding: exclude pregnancy, STI",
+   "Bone concerns on DMPA: review"
+  ]
+ },
+ "cks-sterilisation": {
+  "h": "When to suspect",
+  "p": [
+   "Certain family complete",
+   "Under 30 or recent relationship change: higher regret",
+   "After vasectomy: semen test before stopping contraception",
+   "Pregnancy after sterilisation: exclude ectopic"
+  ]
+ },
+ "cks-dysmenorrhoea": {
+  "h": "When to suspect",
+  "p": [
+   "Cramping lower abdominal pain starting with periods",
+   "Primary: young, normal exam",
+   "Secondary: later onset, dyspareunia, heavy or irregular bleeding",
+   "Not helped by NSAIDs: think endometriosis"
+  ]
+ },
+ "cks-endometriosis": {
+  "h": "When to suspect",
+  "p": [
+   "Severe period pain not controlled by NSAIDs",
+   "Deep dyspareunia, painful defaecation with periods",
+   "Chronic pelvic pain, subfertility",
+   "Normal scan doesn't exclude"
+  ]
+ },
+ "cks-fphl": {
+  "h": "When to suspect",
+  "p": [
+   "Gradual thinning over the crown, widened parting",
+   "Frontal hairline preserved",
+   "Androgen excess signs: think PCOS",
+   "Patchy loss, scarring or rapid loss: other causes"
+  ]
+ },
+ "cks-fibroids": {
+  "h": "When to suspect",
+  "p": [
+   "Heavy periods with a bulky uterus",
+   "Pressure symptoms: frequency, constipation",
+   "Subfertility or recurrent miscarriage",
+   "Rapid growth after menopause: refer (sarcoma)"
+  ]
+ },
+ "cks-hirsutism": {
+  "h": "When to suspect",
+  "p": [
+   "Excess male-pattern hair (face, chest, abdomen)",
+   "With irregular periods, acne, weight gain: PCOS",
+   "Rapid onset or virilisation: tumour",
+   "Drug-induced: steroids, danazol"
+  ]
+ },
+ "cks-uiwomen": {
+  "h": "When to suspect",
+  "p": [
+   "Leaking with cough, sneeze, exercise: stress",
+   "Sudden urgency, frequency, nocturia: urge",
+   "Both: mixed",
+   "Haematuria, pain, mass, recurrent UTI: refer"
+  ]
+ },
+ "cks-menopause": {
+  "h": "When to suspect",
+  "p": [
+   "45+ with irregular periods and flushes, sweats, mood, sleep, joint pain",
+   "Vaginal dryness, dyspareunia, urinary symptoms",
+   "Under 40: POI",
+   "Bleeding over 6 months into HRT: investigate"
+  ]
+ },
+ "cks-hmb": {
+  "h": "When to suspect",
+  "p": [
+   "Heavy periods affecting quality of life",
+   "Flooding, clots, changing protection hourly",
+   "Iron deficiency anaemia",
+   "IMB, PCB, pelvic mass: investigate"
+  ]
+ },
+ "cks-ovca": {
+  "h": "When to suspect",
+  "p": [
+   "Persistent bloating, early satiety",
+   "Pelvic or abdominal pain, urinary frequency/urgency",
+   "New IBS symptoms over 50",
+   "Ascites or pelvic mass"
+  ]
+ },
+ "cks-pid": {
+  "h": "When to suspect",
+  "p": [
+   "Lower abdominal pain in a sexually active woman",
+   "Deep dyspareunia, IMB or PCB, discharge",
+   "Cervical motion tenderness, fever",
+   "Right upper quadrant pain: Fitz-Hugh–Curtis"
+  ]
+ },
+ "cks-pcos": {
+  "h": "When to suspect",
+  "p": [
+   "Irregular or absent periods",
+   "Hirsutism, acne, male-pattern hair loss",
+   "Weight gain, difficulty conceiving",
+   "Rapid virilisation: not PCOS"
+  ]
+ },
+ "cks-pms": {
+  "h": "When to suspect",
+  "p": [
+   "Mood change, irritability, bloating, breast tenderness before periods",
+   "Relieved by the period, symptom-free week after",
+   "Affects work or relationships",
+   "Symptoms all month: depression or anxiety"
+  ]
+ },
+ "cks-pruritusvulvae": {
+  "h": "When to suspect",
+  "p": [
+   "Itch with discharge: candida or STI",
+   "White, shiny, thinned skin: lichen sclerosus",
+   "Lump, ulcer or bleeding: cancer",
+   "Postmenopausal dryness: atrophy"
+  ]
+ },
+ "cks-tamoxifen": {
+  "h": "When to suspect",
+  "p": [
+   "Hot flushes on tamoxifen",
+   "Any abnormal or postmenopausal bleeding: refer",
+   "Leg swelling or breathlessness: VTE",
+   "Needs contraception: non-hormonal"
+  ]
+ },
+ "cks-discharge": {
+  "h": "When to suspect",
+  "p": [
+   "Fishy, thin: BV",
+   "Itchy, thick white: candida",
+   "Frothy, yellow-green, itchy: trichomonas",
+   "Pelvic pain, bleeding, new partner: STI/PID"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-abdopain": {
+  "h": "When to suspect",
+  "p": [
+   "Severe pain with peritonism, guarding, rigidity",
+   "Woman of childbearing age: ectopic until proven otherwise",
+   "Older man with back pain and collapse: AAA",
+   "Vomiting, distension, no flatus: obstruction"
+  ]
+ },
+ "cks-abortion": {
+  "h": "When to suspect",
+  "p": [
+   "Unplanned pregnancy requesting options",
+   "Uncertain: explore, don't delay",
+   "Possible coercion or abuse",
+   "Under 16: safeguarding"
+  ]
+ },
+ "cks-antenatal": {
+  "h": "When to suspect",
+  "p": [
+   "Positive pregnancy test: refer for booking by 10 weeks",
+   "Risk factors for pre-eclampsia or GDM",
+   "Mental health or safeguarding concerns",
+   "Bleeding, pain, reduced movements: same-day assessment"
+  ]
+ },
+ "cks-bfproblems": {
+  "h": "When to suspect",
+  "p": [
+   "Nipple pain, cracks or bleeding",
+   "Burning nipple pain with baby's oral thrush",
+   "Hard, painful, swollen breasts",
+   "Baby not gaining weight, few wet nappies"
+  ]
+ },
+ "cks-perinataldep": {
+  "h": "When to suspect",
+  "p": [
+   "Low mood or loss of interest for 2+ weeks in pregnancy or after birth",
+   "Anxiety, poor sleep beyond baby's demands, guilt, bonding difficulty",
+   "Suicidal thoughts, intrusive thoughts of harm to baby",
+   "Rapid onset confusion, mania or psychosis: emergency"
+  ]
+ },
+ "cks-da": {
+  "h": "When to suspect",
+  "p": [
+   "Unexplained or repeated injuries",
+   "Partner always present or answering for them",
+   "Depression, anxiety, substance misuse, frequent attendance",
+   "Pregnancy: abuse often starts or escalates"
+  ]
+ },
+ "cks-pregdyspepsia": {
+  "h": "When to suspect",
+  "p": [
+   "Heartburn, especially later in pregnancy",
+   "Worse lying down or after meals",
+   "Epigastric pain with high BP or proteinuria: pre-eclampsia",
+   "Dysphagia, weight loss, bleeding: refer"
+  ]
+ },
+ "cks-ectopic": {
+  "h": "When to suspect",
+  "p": [
+   "Positive pregnancy test with abdominal or pelvic pain",
+   "Vaginal bleeding, often light",
+   "Shoulder tip pain, dizziness, collapse",
+   "Risk: previous ectopic, PID, IUD, tubal surgery, IVF"
+  ]
+ },
+ "cks-pregbp": {
+  "h": "When to suspect",
+  "p": [
+   "BP 140/90+ in pregnancy",
+   "After 20 weeks with proteinuria: pre-eclampsia",
+   "Headache, visual disturbance, epigastric pain, swelling",
+   "BP 160/110+: admit"
+  ]
+ },
+ "cks-infertility": {
+  "h": "When to suspect",
+  "p": [
+   "No pregnancy after 1 year of regular UPSI",
+   "Woman 36+ after 6 months",
+   "Irregular or absent periods",
+   "Previous PID, endometriosis, undescended testes, chemotherapy"
+  ]
+ },
+ "cks-pregitch": {
+  "h": "When to suspect",
+  "p": [
+   "Itch without rash, palms and soles, at night",
+   "Third trimester",
+   "Dark urine, pale stools",
+   "Blisters around umbilicus: pemphigoid gestationis"
+  ]
+ },
+ "cks-mastitis": {
+  "h": "When to suspect",
+  "p": [
+   "Painful, red, hot wedge of breast while breastfeeding",
+   "Fever, flu-like symptoms",
+   "Fluctuant tender lump: abscess",
+   "Non-lactating: think duct ectasia, abscess, inflammatory cancer"
+  ]
+ },
+ "cks-miscarriage": {
+  "h": "When to suspect",
+  "p": [
+   "Bleeding in early pregnancy, with or without pain",
+   "Passing clots or tissue",
+   "Pain, shoulder tip pain or collapse: ectopic",
+   "3 or more consecutive losses: recurrent"
+  ]
+ },
+ "cks-nvp": {
+  "h": "When to suspect",
+  "p": [
+   "Nausea and vomiting in early pregnancy (peaks 9 weeks)",
+   "Can't keep fluids down, weight loss over 5%, ketones: hyperemesis",
+   "Starting after 10 weeks or with pain/fever: other cause",
+   "Severe: risk of Wernicke's (thiamine)"
+  ]
+ },
+ "cks-postnatal": {
+  "h": "When to suspect",
+  "p": [
+   "Heavy bleeding or offensive lochia with fever",
+   "Calf pain or breathlessness: VTE",
+   "Headache with high BP: postpartum pre-eclampsia",
+   "Confusion, mania, delusions: psychosis (emergency)"
+  ]
+ },
+ "cks-preconception": {
+  "h": "When to suspect",
+  "p": [
+   "Planning pregnancy",
+   "Diabetes, epilepsy, obesity, previous NTD: 5 mg folic acid",
+   "On teratogens (valproate, isotretinoin)",
+   "Non-immune to rubella or varicella"
+  ]
+ },
+ "cks-tv": {
+  "h": "When to suspect",
+  "p": [
+   "Frothy, yellow-green, offensive discharge",
+   "Vulval itch and soreness, dysuria",
+   "Strawberry cervix",
+   "Male partner with urethritis"
+  ]
+ },
+ "cks-uti": {
+  "h": "When to suspect",
+  "p": [
+   "Dysuria, frequency, urgency, suprapubic pain",
+   "Cloudy or smelly urine (less reliable)",
+   "Fever, loin pain, rigors: pyelonephritis",
+   "Vaginal discharge: think STI or vaginitis"
+  ]
+ },
+ "cks-balanitis": {
+  "h": "When to suspect",
+  "p": [
+   "Red, sore, itchy glans or foreskin",
+   "Satellite lesions: candida",
+   "Recurrent: diabetes, lichen sclerosus",
+   "Persistent lesion or ulcer: refer (cancer)"
+  ]
+ },
+ "cks-ed": {
+  "h": "When to suspect",
+  "p": [
+   "Persistent difficulty getting or keeping an erection",
+   "Gradual onset, no morning erections: organic",
+   "Sudden, situational, morning erections present: psychological",
+   "Cardiovascular risk marker: check BP, HbA1c, lipids"
+  ]
+ },
+ "cks-haematospermia": {
+  "h": "When to suspect",
+  "p": [
+   "Blood in semen",
+   "Under 40, single episode: usually benign",
+   "40+, persistent or recurrent: refer",
+   "With haematuria or abnormal DRE: refer"
+  ]
+ },
+ "cks-hiv": {
+  "h": "When to suspect",
+  "p": [
+   "Seroconversion: fever, rash, sore throat, nodes 2–6 weeks after exposure",
+   "Indicator conditions: shingles under 65, oral candida, TB, recurrent pneumonia",
+   "Unexplained weight loss, diarrhoea, lymphadenopathy",
+   "High-risk exposure"
+  ]
+ },
+ "cks-pubiclice": {
+  "h": "When to suspect",
+  "p": [
+   "Itch in the pubic area",
+   "Lice or nits visible on pubic hair",
+   "Blue spots (maculae caeruleae)",
+   "Child with eyelash lice: safeguarding"
+  ]
+ },
+ "cks-urethritis": {
+  "h": "When to suspect",
+  "p": [
+   "Urethral discharge",
+   "Dysuria or penile itch",
+   "New or multiple sexual partners",
+   "Testicular pain: epididymo-orchitis"
+  ]
+ },
+ "cks-genitalwarts": {
+  "h": "When to suspect",
+  "p": [
+   "Painless genital lumps (soft or keratinised)",
+   "Itch or bleeding occasionally",
+   "Pigmented, ulcerated or atypical: biopsy",
+   "Immunosuppressed: more extensive"
+  ]
+ },
+ "cks-parvo": {
+  "h": "When to suspect",
+  "p": [
+   "Child with bright red cheeks then lacy limb rash",
+   "Adult with symmetrical joint pains and rash",
+   "Pregnant contact or rash: test",
+   "Sickle cell patient with pallor and fatigue: aplastic crisis"
+  ]
+ },
+ "cks-rubella": {
+  "h": "When to suspect",
+  "p": [
+   "Mild fever with rash starting on face",
+   "Post-auricular and occipital lymph nodes",
+   "Arthralgia in adults",
+   "Pregnant contact: urgent testing"
+  ]
+ },
+ "cks-gonorrhoea": {
+  "h": "When to suspect",
+  "p": [
+   "Purulent urethral discharge, dysuria in men",
+   "Women often asymptomatic; discharge, IMB, pelvic pain",
+   "Pharyngeal or rectal infection in MSM",
+   "Disseminated: rash, arthritis, tenosynovitis"
+  ]
+ },
+ "cks-chlamydia": {
+  "h": "When to suspect",
+  "p": [
+   "Usually asymptomatic: screen under 25s and new partners",
+   "Women: PCB, IMB, discharge, pelvic pain",
+   "Men: dysuria, discharge, testicular pain",
+   "Reactive arthritis or conjunctivitis after sex"
+  ]
+ },
+ "cks-herpes": {
+  "h": "When to suspect",
+  "p": [
+   "Painful blisters or ulcers on genitals",
+   "First episode: fever, malaise, dysuria, lymph nodes",
+   "Recurrent tingling then lesions at same site",
+   "Urinary retention, headache, neck stiffness: complications"
+  ]
+ }
+});
