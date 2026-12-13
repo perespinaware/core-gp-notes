@@ -1475,5 +1475,334 @@ algabs:[{"k": 1, "s": "Most specific for SLE?", "o": ["Anti-dsDNA", "ANA", "RF",
  {k:3,s:"Refractory peptic ulcers. Consider?",o:["Gastrinoma","H. pylori only","NSAIDs","Stress"],e:"Step 3."},
  {k:4,s:"MEN1 involves:",o:["Parathyroid, pituitary, pancreas","Thyroid, phaeo","Adrenal only","Breast"],e:"Step 4."},
  {k:5,s:"NET symptom control?",o:["Octreotide or lanreotide","Steroids","Insulin","Propranolol"],e:"Step 5."}
+],
+"nr-local":[
+ {k:1,s:"Wasting, fasciculation and absent reflexes. Lesion type?",o:["LMN","UMN","Cerebellar","Functional"],e:"Step 1."},
+ {k:2,s:"Left facial weakness with right arm weakness. Where?",o:["Brainstem","Left cortex","Spinal cord","Peripheral nerve"],e:"Step 2: crossed signs."},
+ {k:3,s:"Bilateral leg weakness with a sensory level at T10. Where?",o:["Spinal cord","Brain","Nerve root","Muscle"],e:"Step 3."},
+ {k:4,s:"Absent ankle jerk. Root?",o:["S1","L3","C7","L5"],e:"Step 4."},
+ {k:5,s:"Ascending leg weakness with areflexia over 3 days. Action?",o:["Admit (GBS)","Physio","Bloods and review","MRI routine"],e:"Step 5."}
+],
+"nr-weak":[
+ {k:1,s:"Weakness worse at the end of the day, droopy eyelids. Think?",o:["Myasthenia gravis","Stroke","GBS","MND"],e:"Step 1."},
+ {k:2,s:"Tingling around mouth and both hands during panic. Cause?",o:["Hyperventilation","Stroke","MS","Neuropathy"],e:"Step 2."},
+ {k:3,s:"Glove and stocking numbness. Blood tests include:",o:["B12, HbA1c, TSH, electrophoresis","Troponin","CA125","PSA"],e:"Step 3."},
+ {k:4,s:"Bilateral leg weakness with urinary retention. Action?",o:["Emergency MRI","Bloods","Physio","Review in a week"],e:"Step 4."},
+ {k:5,s:"Numb feet on long-term metformin and omeprazole. Check?",o:["B12","Vitamin D","Magnesium only","Zinc"],e:"Step 5."}
+],
+"nr-headrf":[
+ {k:1,s:"Sudden worst-ever headache peaking in 1 minute. Suspect?",o:["SAH","Migraine","Tension","Cluster"],e:"Step 1."},
+ {k:2,s:"Whole household has headaches, better outdoors. Suspect?",o:["Carbon monoxide","Flu","Migraine","Stress"],e:"Step 2."},
+ {k:3,s:"Headache in a 68-year-old with jaw claudication. Test?",o:["ESR/CRP","CT head","LP","Nothing"],e:"Step 3."},
+ {k:4,s:"Fever, neck stiffness, non-blanching rash. Action?",o:["Benzylpenicillin and 999","Oral amoxicillin","Bloods","Paracetamol"],e:"Step 4."},
+ {k:5,s:"Opioids for primary headache?",o:["Avoid","First line","For migraine","For TTH"],e:"Step 5."}
+],
+"nr-migraine":[
+ {k:1,s:"Unilateral throbbing headache 8 hours with nausea and photophobia. Diagnosis?",o:["Migraine","TTH","Cluster","SAH"],e:"Step 1."},
+ {k:2,s:"Typical migraine, normal exam, wants a scan. Advice?",o:["No scan; diary","CT","MRI","LP"],e:"Step 2."},
+ {k:3,s:"Acute migraine treatment in adults?",o:["Triptan + NSAID ± antiemetic","Opioid","Ergot","Nothing"],e:"Step 3."},
+ {k:4,s:"5 migraines a month, asthmatic. Prevention?",o:["Amitriptyline or topiramate","Propranolol","Codeine","Sumatriptan daily"],e:"Step 4."},
+ {k:5,s:"Migraine with aura asking for contraception. Avoid?",o:["Combined pill","IUS","Implant","POP"],e:"Step 5."}
+],
+"nr-tth":[
+ {k:1,s:"Bilateral pressing headache, no nausea, not worse with activity. Likely?",o:["Tension-type","Migraine","Cluster","SAH"],e:"Step 1."},
+ {k:2,s:"Headache 20 days a month taking paracetamol daily. Likely?",o:["Medication overuse headache","Migraine","Brain tumour","Sinusitis"],e:"Step 2."},
+ {k:3,s:"Chronic TTH. Non-drug option?",o:["Acupuncture","Triptan","Opioid","Nothing"],e:"Step 3."},
+ {k:4,s:"MOH from paracetamol. Action?",o:["Stop abruptly; warn of temporary worsening","Taper over months","Switch to codeine","Add triptan"],e:"Step 4."},
+ {k:5,s:"Chronic TTH prophylaxis?",o:["Amitriptyline","Propranolol","Topiramate","Codeine"],e:"Step 5."}
+],
+"nr-cluster":[
+ {k:1,s:"Excruciating one-sided orbital pain 45 min, nightly, man. Likely?",o:["Cluster headache","Migraine","TN","Glaucoma"],e:"Step 1."},
+ {k:2,s:"Accompanying features?",o:["Same-side watery eye and blocked nose","Nausea and photophobia","Aura","Jaw pain"],e:"Step 2."},
+ {k:3,s:"Acute treatment?",o:["100% oxygen and SC sumatriptan","Paracetamol","Oral sumatriptan","Ibuprofen"],e:"Step 3."},
+ {k:4,s:"Avoid during a bout:",o:["Alcohol","Caffeine","Exercise","Sleep"],e:"Step 4."},
+ {k:5,s:"Prevention (specialist)?",o:["Verapamil with ECG","Propranolol","Amitriptyline","Topiramate"],e:"Step 5."}
+],
+"nr-tn":[
+ {k:1,s:"Seconds of electric facial pain triggered by eating. Diagnosis?",o:["Trigeminal neuralgia","Dental abscess","TMJ","Cluster"],e:"Step 1."},
+ {k:2,s:"Red flag in TN?",o:["Facial numbness","Pain on chewing","Age 65","Female"],e:"Step 2."},
+ {k:3,s:"First line?",o:["Carbamazepine","Gabapentin","Amitriptyline","Codeine"],e:"Step 3."},
+ {k:4,s:"On carbamazepine, check:",o:["FBC, sodium, LFTs","HbA1c","TFT","PSA"],e:"Step 4."},
+ {k:5,s:"On carbamazepine and the pill. Concern?",o:["Enzyme induction reduces pill efficacy","None","More side effects","Hypoglycaemia"],e:"Step 5."}
+],
+"nr-gca":[
+ {k:1,s:"Who to suspect GCA in?",o:["Over 50 with new headache","Under 30","Children","Any migraine"],e:"Step 1."},
+ {k:2,s:"CRP normal but classic GCA symptoms. Action?",o:["Treat anyway","Exclude GCA","Repeat CRP","MRI"],e:"Step 2."},
+ {k:3,s:"GCA with jaw claudication. Dose?",o:["Prednisolone 60 mg","40 mg","20 mg","10 mg"],e:"Step 3."},
+ {k:4,s:"GCA without visual loss. Specialist when?",o:["Fast-track 1–3 days","2 weeks","Routine","Same hour"],e:"Step 4."},
+ {k:5,s:"Steroid duration in GCA?",o:["Taper over 12–18 months","2 weeks","Lifelong","1 month"],e:"Step 5."}
+],
+"nr-iih":[
+ {k:1,s:"Obese young woman, daily headache, pulsatile tinnitus. Suspect?",o:["IIH","Migraine","TTH","Sinusitis"],e:"Step 1."},
+ {k:2,s:"IIH with papilloedema. Action?",o:["Same-day assessment","Acetazolamide in GP","Weight loss only","Optician"],e:"Step 2."},
+ {k:3,s:"Drugs to stop in IIH?",o:["Tetracyclines, retinoids","Paracetamol","SSRIs","PPIs"],e:"Step 3."},
+ {k:4,s:"Core IIH management?",o:["Weight loss 5–15%","Steroids","Triptans","Opioids"],e:"Step 4."},
+ {k:5,s:"Acetazolamide side effect?",o:["Tingling and taste change","Weight gain","Hypertension","Tremor"],e:"Step 5."}
+],
+"nr-sah":[
+ {k:1,s:"Thunderclap headache now settled. Action?",o:["Same-day emergency referral","Reassure","Triptan","Review tomorrow"],e:"Step 1."},
+ {k:2,s:"Normal neuro exam in suspected SAH means:",o:["Doesn't exclude SAH","Excludes SAH","Migraine","Discharge"],e:"Step 2."},
+ {k:3,s:"CT 8 hours after onset normal. Next?",o:["LP at 12 hours","Discharge","MRI","Repeat CT"],e:"Step 3."},
+ {k:4,s:"Postpartum woman, headache and seizure. Suspect?",o:["CVST","Eclampsia only","Migraine","Epilepsy"],e:"Step 4."},
+ {k:5,s:"After CVST, contraception?",o:["No oestrogen","Combined pill fine","Any","None needed"],e:"Step 5."}
+],
+"nr-tumour":[
+ {k:1,s:"New seizure in a 55-year-old. Consider?",o:["Brain tumour","Epilepsy only","Syncope","Normal"],e:"Step 1."},
+ {k:2,s:"Headache on waking with vomiting and papilloedema. Suggests?",o:["Raised ICP","Migraine","TTH","Sinusitis"],e:"Step 2."},
+ {k:3,s:"Progressive limb weakness over weeks. Imaging?",o:["Direct-access MRI within 2 weeks","None","CT in 6 months","X-ray"],e:"Step 3."},
+ {k:4,s:"Headache alone, normal exam. Scan?",o:["No","CT","MRI","LP"],e:"Step 4."},
+ {k:5,s:"On dexamethasone for brain tumour, monitor:",o:["Glucose","Potassium only","TFT","LFT only"],e:"Step 5."}
+],
+"nr-stroke":[
+ {k:1,s:"Sudden vertigo, ataxia and diplopia. Think?",o:["Posterior circulation stroke","BPPV","Migraine","Labyrinthitis"],e:"Step 1."},
+ {k:2,s:"Suspected stroke in surgery. Check first?",o:["Glucose","ECG","Cholesterol","CT"],e:"Step 2."},
+ {k:3,s:"Symptoms ongoing. Give aspirin?",o:["No: 999 first","Yes, 300 mg","Yes, 75 mg","Clopidogrel"],e:"Step 3."},
+ {k:4,s:"Thrombolysis window?",o:["4.5 hours","24 hours","1 hour","12 hours"],e:"Step 4."},
+ {k:5,s:"After stroke, can drive a car after:",o:["1 month if recovered","1 year","Never","1 week"],e:"Step 5."}
+],
+"nr-tia":[
+ {k:1,s:"Transient left arm weakness 20 min, now resolved. Diagnosis?",o:["TIA","Stroke","Migraine","Seizure"],e:"Step 1."},
+ {k:2,s:"Mimic to exclude in TIA?",o:["Hypoglycaemia","Hypertension","Asthma","AF"],e:"Step 2."},
+ {k:3,s:"TIA today. Action?",o:["Aspirin 300 mg, specialist within 24 h","ABCD2 score","Clopidogrel only","Routine"],e:"Step 3."},
+ {k:4,s:"TIA on apixaban. Action?",o:["No aspirin; same-day imaging","Aspirin","Stop apixaban","Routine"],e:"Step 4."},
+ {k:5,s:"After TIA, antiplatelet?",o:["Clopidogrel + aspirin 21 days then clopidogrel","Aspirin alone lifelong","Warfarin","Nothing"],e:"Step 5."}
+],
+"nr-afterstroke":[
+ {k:1,s:"Ischaemic stroke, no AF. After 2 weeks of aspirin?",o:["Clopidogrel 75 mg","Aspirin 75 mg","Warfarin","Nothing"],e:"Step 1."},
+ {k:2,s:"Secondary prevention statin?",o:["Atorvastatin 80 mg","Atorvastatin 20 mg","Simvastatin 10 mg","None"],e:"Step 2."},
+ {k:3,s:"After haemorrhagic stroke, key?",o:["BP control","Aspirin","Warfarin","Clopidogrel"],e:"Step 3."},
+ {k:4,s:"Common after stroke?",o:["Depression (1 in 3)","Hyperthyroidism","Gout","Asthma"],e:"Step 4."},
+ {k:5,s:"Post-stroke spasticity first?",o:["Stretching and physio","Surgery","Opioids","Rest"],e:"Step 5."}
+],
+"nr-headinj":[
+ {k:1,s:"Head injury on apixaban, no LOC. Action?",o:["Hospital (anticoagulated)","Home advice","Review tomorrow","Stop apixaban"],e:"Step 1."},
+ {k:2,s:"Unconscious after head injury. Action?",o:["Ambulance","Drive to A&E","Observe at home","GP visit"],e:"Step 2."},
+ {k:3,s:"Discharged home after head injury. Needs?",o:["Responsible adult for 24 h and written advice","Nothing","CT later","Sleep"],e:"Step 3."},
+ {k:4,s:"Concussion in a footballer. Return to sport?",o:["At least 21 days, graded","Next match","1 week","3 months"],e:"Step 4."},
+ {k:5,s:"Older man, new confusion 3 weeks after a fall. Suspect?",o:["Chronic subdural: same-day CT","Dementia","UTI","Delirium only"],e:"Step 5."}
+],
+"nr-mening":[
+ {k:1,s:"Elderly with fever and confusion only. Consider?",o:["Meningitis","UTI only","Dementia","Stroke"],e:"Step 1."},
+ {k:2,s:"Fever with behaviour change and seizure. Suspect?",o:["Encephalitis","Meningitis only","Delirium","Epilepsy"],e:"Step 2."},
+ {k:3,s:"Pre-hospital antibiotic for suspected meningitis?",o:["Benzylpenicillin 1.2 g IM/IV","Amoxicillin oral","Ceftriaxone oral","None"],e:"Step 3."},
+ {k:4,s:"Contacts of meningococcal disease get:",o:["Ciprofloxacin via health protection","Nothing","Penicillin V","Vaccine only"],e:"Step 4."},
+ {k:5,s:"Encephalitis hospital treatment?",o:["IV aciclovir","Oral aciclovir","Steroids only","Ceftriaxone only"],e:"Step 5."}
+],
+"nr-cord":[
+ {k:1,s:"Bilateral sciatica and saddle numbness. Suspect?",o:["Cauda equina","Disc prolapse only","Sciatica","Piriformis"],e:"Step 1."},
+ {k:2,s:"Breast cancer, band-like thoracic pain worse at night. Suspect?",o:["MSCC","Muscular","Shingles","Angina"],e:"Step 2."},
+ {k:3,s:"Suspected CES, normal bladder scan. Action?",o:["Still emergency MRI","Reassure","Physio","Review tomorrow"],e:"Step 3."},
+ {k:4,s:"MSCC with leg weakness. Steroid?",o:["Dexamethasone 16 mg","Prednisolone 5 mg","Hydrocortisone","None"],e:"Step 4."},
+ {k:5,s:"All patients with sciatica should get:",o:["Written CES safety-net","MRI","Opioids","Steroids"],e:"Step 5."}
+],
+"nr-gbs":[
+ {k:1,s:"Ascending weakness with absent reflexes. Diagnosis?",o:["GBS","MS","MND","Myasthenia"],e:"Step 1."},
+ {k:2,s:"Common trigger?",o:["Campylobacter diarrhoea","Vaccines always","Stress","Exercise"],e:"Step 2."},
+ {k:3,s:"Suspected GBS. Action?",o:["Same-day admission","Outpatient neurology","Physio","Steroids"],e:"Step 3."},
+ {k:4,s:"Monitor breathing in GBS with:",o:["FVC","Oxygen sats","Peak flow","Respiratory rate only"],e:"Step 4."},
+ {k:5,s:"GBS treatment?",o:["IVIg or plasma exchange","Steroids","Antibiotics","Pyridostigmine"],e:"Step 5."}
+],
+"nr-delirium":[
+ {k:1,s:"Acute fluctuating confusion with inattention. Likely?",o:["Delirium","Dementia","Depression","Psychosis"],e:"Step 1."},
+ {k:2,s:"Screening tool?",o:["4AT","PHQ-9","MMSE","AUDIT"],e:"Step 2."},
+ {k:3,s:"Confused 85-year-old. Urine dip?",o:["Not used over 65","Yes, diagnose UTI","Only if nitrites","Always"],e:"Step 3."},
+ {k:4,s:"First management?",o:["Non-drug care, find the cause","Haloperidol","Lorazepam","Restraint"],e:"Step 4."},
+ {k:5,s:"Patient with capacity refuses admission. Action?",o:["Respect it; plan care at home","Section","Admit anyway","Sedate"],e:"Step 5."}
+],
+"nr-tloc":[
+ {k:1,s:"Collapse after standing in a hot queue with sweating and nausea first. Likely?",o:["Vasovagal syncope","Seizure","Cardiac","Hypoglycaemia"],e:"Step 1."},
+ {k:2,s:"Everyone with blackout needs:",o:["12-lead ECG and lying/standing BP","EEG","CT","MRI"],e:"Step 2."},
+ {k:3,s:"Uncomplicated faint, normal ECG. Action?",o:["Reassure","Cardiology","EEG","Ban driving"],e:"Step 3."},
+ {k:4,s:"Collapse during exercise. Action?",o:["Cardiology within 24 h","Reassure","EEG","Tilt test routine"],e:"Step 4."},
+ {k:5,s:"Collapse with tongue biting and confusion after. Refer?",o:["First-seizure clinic within 2 weeks","Cardiology","Reassure","EEG in GP"],e:"Step 5."}
+],
+"nr-firstsz":[
+ {k:1,s:"Seizure feature?",o:["Lateral tongue bite and post-ictal confusion","Pallor and quick recovery","Chest pain","Sweating before"],e:"Step 1."},
+ {k:2,s:"First seizure after a night out drinking. Check?",o:["Provoking causes (alcohol, sleep, glucose)","EEG","MRI","Nothing"],e:"Step 2."},
+ {k:3,s:"Seizure lasting 6 minutes. Action?",o:["Buccal midazolam and 999","Wait","Diazepam oral","Recovery position only"],e:"Step 3."},
+ {k:4,s:"Recovered after first seizure. Refer?",o:["First-seizure clinic within 2 weeks","A&E","Routine","None"],e:"Step 4."},
+ {k:5,s:"Car driving after first unprovoked seizure?",o:["Stop 6 months; tell DVLA","Continue","1 month","5 years"],e:"Step 5."}
+],
+"nr-epwomen":[
+ {k:1,s:"On carbamazepine needing contraception. Best?",o:["Cu-IUD, IUS or injection","Combined pill","POP","Implant"],e:"Step 1."},
+ {k:2,s:"Emergency contraception on carbamazepine?",o:["Cu-IUD or levonorgestrel 3 mg","Ulipristal","Levonorgestrel 1.5 mg","None"],e:"Step 2."},
+ {k:3,s:"Valproate in a woman of 25 needs:",o:["Pregnancy prevention programme","Nothing","Annual EEG","Folic acid only"],e:"Step 3."},
+ {k:4,s:"Preferred antiseizure drugs in pregnancy?",o:["Lamotrigine or levetiracetam","Valproate","Phenytoin","Topiramate"],e:"Step 4."},
+ {k:5,s:"Pregnant on lamotrigine. Levels?",o:["Fall: monitor","Rise","Unchanged","Irrelevant"],e:"Step 5."}
+],
+"nr-epemerg":[
+ {k:1,s:"Status epilepticus definition?",o:["5+ minutes or repeated without recovery","30 minutes","1 minute","2 seizures a day"],e:"Step 1."},
+ {k:2,s:"First aid during a seizure?",o:["Protect head, nothing in mouth","Hold down","Put spoon in mouth","Give water"],e:"Step 2."},
+ {k:3,s:"Adult buccal midazolam dose?",o:["10 mg","2.5 mg","20 mg","5 mg"],e:"Step 3."},
+ {k:4,s:"Seizure in water. Action?",o:["999","Observe","Midazolam only","Home"],e:"Step 4."},
+ {k:5,s:"SUDEP should be discussed with:",o:["Everyone with epilepsy","Only children","Only uncontrolled","No one"],e:"Step 5."}
+],
+"nr-tremor":[
+ {k:1,s:"Tremor worse holding a cup, better with alcohol. Type?",o:["Essential (postural)","Parkinsonian","Cerebellar","Asterixis"],e:"Step 1."},
+ {k:2,s:"New tremor. Bloods?",o:["TSH, glucose, U&E, LFT, calcium","PSA","CA125","Troponin"],e:"Step 2."},
+ {k:3,s:"Fine tremor on salbutamol and caffeine. First?",o:["Remove drug and caffeine causes","Propranolol","Neurology","Primidone"],e:"Step 3."},
+ {k:4,s:"Essential tremor in an asthmatic. Drug?",o:["Primidone","Propranolol","Levodopa","Clonazepam"],e:"Step 4."},
+ {k:5,s:"Coarse tremor and vomiting on lithium. Action?",o:["Same-day (toxicity)","Propranolol","Reduce dose and review","Ignore"],e:"Step 5."}
+],
+"nr-ataxia":[
+ {k:1,s:"Positive Romberg. Type of ataxia?",o:["Sensory","Cerebellar","Vestibular","Functional"],e:"Step 1."},
+ {k:2,s:"Unsteady gait. Tests?",o:["B12, TSH, LFTs, drug levels","PSA","CA125","HbA1c only"],e:"Step 2."},
+ {k:3,s:"Alcoholic with ataxia and confusion. Give first?",o:["Thiamine (Pabrinex)","Glucose","Chlordiazepoxide","Nothing"],e:"Step 3."},
+ {k:4,s:"Gait apraxia, urinary incontinence and memory loss. Suspect?",o:["Normal pressure hydrocephalus","Parkinson's","Alzheimer's","Stroke"],e:"Step 4."},
+ {k:5,s:"Recurrent falls on zopiclone. Action?",o:["Stop sedatives; falls assessment","Add more","Hip protectors only","Nothing"],e:"Step 5."}
+],
+"nr-movement":[
+ {k:1,s:"Orofacial movements after years of antipsychotics. Diagnosis?",o:["Tardive dyskinesia","Dystonia","Chorea","Tremor"],e:"Step 1."},
+ {k:2,s:"Acute torticollis after metoclopramide. Cause?",o:["Drug-induced dystonia","Stroke","Muscle strain","Functional"],e:"Step 2."},
+ {k:3,s:"Treatment of acute dystonia?",o:["Procyclidine; stop the drug","Haloperidol","Diazepam only","Nothing"],e:"Step 3."},
+ {k:4,s:"Fever, rigidity, high CK on haloperidol. Suspect?",o:["NMS: emergency","Flu","Serotonin syndrome","Tetanus"],e:"Step 4."},
+ {k:5,s:"Huntington's predictive testing requires:",o:["Genetic counselling first","Nothing","MRI","Psychiatric review only"],e:"Step 5."}
+],
+"nr-rls":[
+ {k:1,s:"Urge to move legs in the evening, relieved by walking. Diagnosis?",o:["Restless legs","Neuropathy","Cramps","Claudication"],e:"Step 1."},
+ {k:2,s:"Key blood test?",o:["Ferritin","CK","PSA","Vitamin D"],e:"Step 2."},
+ {k:3,s:"First management?",o:["Sleep hygiene, cut caffeine and alcohol","Pramipexole","Opioids","Clonazepam"],e:"Step 3."},
+ {k:4,s:"Ferritin 40 with RLS. Action?",o:["Iron (under 75)","Nothing","Gabapentin","Ropinirole"],e:"Step 4."},
+ {k:5,s:"On ropinirole, symptoms earlier and worse. Action?",o:["Augmentation: switch, don't increase","Increase dose","Add more","Stop all"],e:"Step 5."}
+],
+"nr-ms":[
+ {k:1,s:"Young woman with painful visual loss and electric shocks on neck flexion. Suspect?",o:["MS","Migraine","Cervical spondylosis","Stroke"],e:"Step 1."},
+ {k:2,s:"Diagnosis of MS?",o:["Neurology (McDonald criteria)","MRI alone in GP","Bloods","LP in GP"],e:"Step 2."},
+ {k:3,s:"Suspected MS relapse. First exclude?",o:["Infection (UTI)","Stroke","Depression","Thyroid"],e:"Step 3."},
+ {k:4,s:"MS bladder symptoms. First?",o:["Post-void residual","Antimuscarinic","Catheter","Antibiotics"],e:"Step 4."},
+ {k:5,s:"On DMTs, avoid:",o:["Live vaccines","Flu vaccine","COVID vaccine","Vitamin D"],e:"Step 5."}
+],
+"nr-mnd":[
+ {k:1,s:"Asymmetric weakness, wasting and fasciculation, no sensory loss. Suspect?",o:["MND","MS","Myasthenia","GBS"],e:"Step 1."},
+ {k:2,s:"MND signs?",o:["Mixed UMN and LMN","Sensory loss","Ptosis","Sphincter loss early"],e:"Step 2."},
+ {k:3,s:"Suspected MND. Referral?",o:["Urgent neurology","Routine","Physio","None"],e:"Step 3."},
+ {k:4,s:"Disease-modifying drug?",o:["Riluzole","Pyridostigmine","Levodopa","Baclofen"],e:"Step 4."},
+ {k:5,s:"Discuss early:",o:["NIV, gastrostomy, advance decisions","Nothing","Surgery","Exercise"],e:"Step 5."}
+],
+"nr-mg":[
+ {k:1,s:"Ptosis and diplopia worse in the evening. Suspect?",o:["Myasthenia gravis","III palsy","Horner's","Stroke"],e:"Step 1."},
+ {k:2,s:"Test?",o:["AChR antibodies","ANCA","CK","ESR"],e:"Step 2."},
+ {k:3,s:"MG with difficulty swallowing and breathing. Action?",o:["Emergency","Pyridostigmine","Routine","Steroids"],e:"Step 3."},
+ {k:4,s:"First symptomatic drug?",o:["Pyridostigmine","Prednisolone high dose","Azathioprine","Riluzole"],e:"Step 4."},
+ {k:5,s:"Antibiotic to avoid in MG?",o:["Gentamicin","Amoxicillin","Cefalexin","Doxycycline"],e:"Step 5."}
+],
+"nr-myopathy":[
+ {k:1,s:"Proximal weakness on long-term prednisolone. Likely?",o:["Steroid myopathy","MND","GBS","MS"],e:"Step 1."},
+ {k:2,s:"Raised CK after gym. Action?",o:["Repeat after 7 days without exercise","Stop statin","Refer","Ignore"],e:"Step 2."},
+ {k:3,s:"Statin with muscle aches and CK 3× ULN, tolerable. Action?",o:["Continue","Stop","Double dose","Refer"],e:"Step 3."},
+ {k:4,s:"Dark urine, very high CK, AKI. Action?",o:["Emergency (rhabdomyolysis)","Fluids at home","Repeat CK","Stop statin only"],e:"Step 4."},
+ {k:5,s:"On simvastatin, starting clarithromycin. Action?",o:["Pause the statin","Continue","Double statin","Switch to fusidic acid"],e:"Step 5."}
+],
+"nr-bells":[
+ {k:1,s:"Facial weakness sparing the forehead. Think?",o:["UMN: stroke","Bell's palsy","Ramsay Hunt","Parotid"],e:"Step 1."},
+ {k:2,s:"Facial palsy with ear vesicles. Diagnosis?",o:["Ramsay Hunt","Bell's","Stroke","Otitis media"],e:"Step 2."},
+ {k:3,s:"Bell's palsy within 72 h. Treatment?",o:["Prednisolone","Aciclovir alone","Nothing","Antibiotics"],e:"Step 3."},
+ {k:4,s:"Eye care in Bell's?",o:["Lubricant drops, ointment, tape at night","Nothing","Patch only","Steroid drops"],e:"Step 4."},
+ {k:5,s:"No improvement at 3 weeks. Action?",o:["ENT referral","Wait 1 year","More steroids","MRI in GP"],e:"Step 5."}
+],
+"nr-cranial":[
+ {k:1,s:"Eye down and out with ptosis. Nerve?",o:["III","IV","VI","VII"],e:"Step 1."},
+ {k:2,s:"Double vision goes when covering either eye. Type?",o:["Binocular","Monocular","Functional","None"],e:"Step 2."},
+ {k:3,s:"Painful III palsy with dilated pupil. Action?",o:["Emergency (aneurysm)","Routine","Diabetes check","Steroids"],e:"Step 3."},
+ {k:4,s:"VI palsy with morning headache. Suspect?",o:["Raised ICP","Microvascular","Migraine","MS"],e:"Step 4."},
+ {k:5,s:"Sudden diplopia. Driving?",o:["Stop; tell DVLA","Continue","Patch one eye","Only daytime"],e:"Step 5."}
+],
+"nr-neuropathy":[
+ {k:1,s:"Glove and stocking numbness, absent ankle jerks. Type?",o:["Peripheral polyneuropathy","Radiculopathy","Myelopathy","Stroke"],e:"Step 1."},
+ {k:2,s:"Neuropathy bloods include:",o:["Protein electrophoresis","PSA","CA125","Troponin"],e:"Step 2."},
+ {k:3,s:"Rapidly progressive asymmetric neuropathy. Action?",o:["Urgent referral","Bloods and review in 3 months","Reassure","Physio"],e:"Step 3."},
+ {k:4,s:"Diabetic foot ulcer. Refer?",o:["Foot service within 1 working day","Routine podiatry","Antibiotics only","Dressing"],e:"Step 4."},
+ {k:5,s:"Painful diabetic neuropathy. Drug?",o:["Amitriptyline, duloxetine, gabapentin or pregabalin","Codeine","Tramadol first","NSAID"],e:"Step 5."}
+],
+"nr-cts":[
+ {k:1,s:"Night tingling in thumb, index and middle fingers, shaking helps. Diagnosis?",o:["Carpal tunnel","Ulnar neuropathy","C8 radiculopathy","MS"],e:"Step 1."},
+ {k:2,s:"CTS. Bloods?",o:["TFTs and HbA1c","PSA","CA125","CK"],e:"Step 2."},
+ {k:3,s:"First-line treatment?",o:["Night splint","Surgery","Gabapentin","NSAIDs"],e:"Step 3."},
+ {k:4,s:"Thenar wasting. Action?",o:["Refer for surgery","Splint","Injection","Reassure"],e:"Step 4."},
+ {k:5,s:"Foot drop after sitting cross-legged. Nerve?",o:["Common peroneal","Sciatic","Femoral","Tibial"],e:"Step 5."}
+],
+"nr-neuropain":[
+ {k:1,s:"Burning pain 4 months after shingles. Diagnosis?",o:["Postherpetic neuralgia","Recurrence","Cellulitis","Muscle pain"],e:"Step 1."},
+ {k:2,s:"First-line options?",o:["Amitriptyline, duloxetine, gabapentin or pregabalin","Codeine","Tramadol","NSAIDs"],e:"Step 2."},
+ {k:3,s:"Localised neuropathic pain, avoiding tablets. Option?",o:["Capsaicin cream","Lidocaine IV","Steroid","Opioid patch"],e:"Step 3."},
+ {k:4,s:"Gabapentinoids are:",o:["Schedule 3 controlled drugs","Uncontrolled","Schedule 2","OTC"],e:"Step 4."},
+ {k:5,s:"Severe pain, swelling and colour change after wrist fracture. Suspect?",o:["CRPS","Cellulitis","DVT","Gout"],e:"Step 5."}
+],
+"nr-vertigo":[
+ {k:1,s:"Vertigo with hearing loss after a virus. Diagnosis?",o:["Labyrinthitis","Neuritis","BPPV","Meniere's"],e:"Step 1."},
+ {k:2,s:"Test for BPPV?",o:["Dix-Hallpike","Romberg","Rinne","Weber"],e:"Step 2."},
+ {k:3,s:"Vertigo, can't walk, dysarthria. Action?",o:["999","Epley","Betahistine","Review tomorrow"],e:"Step 3."},
+ {k:4,s:"Vestibular neuritis. Prochlorperazine for how long?",o:["Up to 3 days","3 months","Lifelong","Not used"],e:"Step 4."},
+ {k:5,s:"Betahistine for:",o:["Meniere's","BPPV","Neuritis","All vertigo"],e:"Step 5."}
+],
+"nr-memory":[
+ {k:1,s:"Daughter reports her mother forgetting for 18 months, worsening. Approach?",o:["Informant history and assessment","Reassure","Donepezil","CT"],e:"Step 1."},
+ {k:2,s:"Brief cognitive test?",o:["6CIT or Mini-Cog","PHQ-9","GAD-7","AUDIT"],e:"Step 2."},
+ {k:3,s:"Memory problems on oxybutynin. First?",o:["Review anticholinergic drugs","Refer","MRI","Donepezil"],e:"Step 3."},
+ {k:4,s:"Who arranges brain imaging?",o:["Memory clinic","GP routinely","Neurology","A&E"],e:"Step 4."},
+ {k:5,s:"Early dementia diagnosis. Plan?",o:["LPA, advance care plan, DVLA, carers","Nothing","Care home","Driving fine"],e:"Step 5."}
+],
+"nr-demmgmt":[
+ {k:1,s:"Dementia patient newly agitated. First?",o:["Look for pain, infection, constipation","Haloperidol","Risperidone","Lorazepam"],e:"Step 1."},
+ {k:2,s:"Pain assessment in non-verbal dementia?",o:["PAINAD or Abbey","VAS","PHQ-9","4AT"],e:"Step 2."},
+ {k:3,s:"Lewy body dementia. Drug?",o:["Donepezil or rivastigmine","Haloperidol","Memantine first","Nothing"],e:"Step 3."},
+ {k:4,s:"Antipsychotic in dementia. Review at?",o:["6 weeks","1 year","Never","3 days"],e:"Step 4."},
+ {k:5,s:"Covert medication requires:",o:["Best interests decision","Family agreement only","Nothing","Court"],e:"Step 5."}
+],
+"nr-wernicke":[
+ {k:1,s:"Heavy drinker with confusion. Triad needed to suspect Wernicke's?",o:["No: any one feature","Yes, all three","Only eye signs","Only ataxia"],e:"Step 1."},
+ {k:2,s:"At risk of Wernicke's?",o:["Hyperemesis gravidarum","Hypertension","Asthma","Gout"],e:"Step 2."},
+ {k:3,s:"Suspected Wernicke's. Action?",o:["Emergency IV Pabrinex","Oral thiamine","Glucose first","Wait"],e:"Step 3."},
+ {k:4,s:"Prophylaxis for at-risk drinkers?",o:["Oral thiamine 200–300 mg daily","B12","Folic acid only","Nothing"],e:"Step 4."},
+ {k:5,s:"Detox with history of withdrawal seizures?",o:["Inpatient","Community","None","Home alone"],e:"Step 5."}
+],
+"nr-fnd":[
+ {k:1,s:"Weak leg with positive Hoover's sign. Diagnosis?",o:["Functional neurological disorder","Stroke","MS","Malingering"],e:"Step 1."},
+ {k:2,s:"Dissociative seizures usually have:",o:["Eyes closed","Eyes open","Tongue bitten laterally","Short duration"],e:"Step 2."},
+ {k:3,s:"FND is:",o:["Real and involuntary","Faked","Psychosis","Rare"],e:"Step 3."},
+ {k:4,s:"Motor FND treatment?",o:["Specialist physiotherapy","Steroids","Antiseizure drugs","Surgery"],e:"Step 4."},
+ {k:5,s:"Avoid in FND?",o:["Repeat tests and opioids","Explanation","Physio","Therapy"],e:"Step 5."}
+],
+"nr-mecfs":[
+ {k:1,s:"Fatigue worse days after exertion. Feature of?",o:["ME/CFS (post-exertional malaise)","Depression","Anaemia","Normal"],e:"Step 1."},
+ {k:2,s:"Diagnose ME/CFS in adults at:",o:["3 months","6 weeks","1 year","2 weeks"],e:"Step 2."},
+ {k:3,s:"ME/CFS tests include:",o:["CK and coeliac serology","MRI","EEG","PSA"],e:"Step 3."},
+ {k:4,s:"Referral?",o:["Specialist ME/CFS team","Psychiatry","Rheumatology","None"],e:"Step 4."},
+ {k:5,s:"Not recommended?",o:["Graded exercise therapy","Energy management","CBT support","Sleep advice"],e:"Step 5."}
+],
+"nr-sleepy":[
+ {k:1,s:"Epworth score 14. Meaning?",o:["Excessive sleepiness","Normal","Insomnia","Fatigue only"],e:"Step 1."},
+ {k:2,s:"Sudden muscle weakness with laughter. Suggests?",o:["Narcolepsy (cataplexy)","Epilepsy","Syncope","FND"],e:"Step 2."},
+ {k:3,s:"Sleepy shift worker. First?",o:["Look at drugs, mood, shift work","Modafinil","CPAP","MRI"],e:"Step 3."},
+ {k:4,s:"Excessively sleepy. Driving?",o:["Don't drive","Fine","Only short trips","Coffee first"],e:"Step 4."},
+ {k:5,s:"OSA treatment?",o:["CPAP","Modafinil","Zopiclone","Oxygen"],e:"Step 5."}
+],
+"nr-dvla":[
+ {k:1,s:"Who notifies the DVLA?",o:["The patient","The GP always","The hospital","The police"],e:"Step 1."},
+ {k:2,s:"Epilepsy, car driver. Seizure-free period?",o:["12 months","6 months","3 months","5 years"],e:"Step 2."},
+ {k:3,s:"TIA, car driver. Stop for?",o:["1 month","6 months","1 year","No restriction"],e:"Step 3."},
+ {k:4,s:"Dissociative seizures. Car driving?",o:["3 months","No restriction","1 year","Never"],e:"Step 4."},
+ {k:5,s:"Patient refuses to stop driving after a seizure. Action?",o:["Persuade, warn, then tell DVLA (inform patient)","Nothing","Tell police","Tell employer"],e:"Step 5."}
+],
+"nr-longterm":[
+ {k:1,s:"MS patient's spasticity suddenly worse. First?",o:["Look for UTI, constipation, pressure sores","Increase baclofen","Botulinum","Admit"],e:"Step 1."},
+ {k:2,s:"Spasticity drug?",o:["Baclofen","Pyridostigmine","Levodopa","Riluzole"],e:"Step 2."},
+ {k:3,s:"Baclofen risk?",o:["Withdrawal if stopped abruptly","Hypoglycaemia","Bleeding","Hypertension"],e:"Step 3."},
+ {k:4,s:"Neurogenic bladder. First?",o:["Post-void residual","Antimuscarinic","Catheter","Antibiotics"],e:"Step 4."},
+ {k:5,s:"Advance care planning in progressive neuro disease:",o:["Early","At end of life only","Never","When asked"],e:"Step 5."}
+],
+"nr-cp":[
+ {k:1,s:"Adult with CP has decline in mobility. Approach?",o:["Find a cause (CP doesn't progress)","Accept as CP","Physio only","Nothing"],e:"Step 1."},
+ {k:2,s:"Non-verbal adult with CP becomes distressed. Consider?",o:["Pain, fracture, reflux","Psychosis","Normal","Behaviour"],e:"Step 2."},
+ {k:3,s:"Swollen limb in a non-verbal adult with CP. Action?",o:["X-ray (fracture risk)","Ignore","Antibiotics","Physio"],e:"Step 3."},
+ {k:4,s:"Annual review for adults with CP and LD?",o:["Annual health check","Nothing","Neurology yearly","EEG"],e:"Step 4."},
+ {k:5,s:"Drooling treatment?",o:["Glycopyrronium","Atropine eye drops orally always","Hyoscine IV","Nothing"],e:"Step 5."}
+],
+"nr-referrals":[
+ {k:1,s:"Which needs 999?",o:["Suspected SAH","Migraine","Tremor","Neuropathy"],e:"Step 1."},
+ {k:2,s:"First seizure, recovered. Urgency?",o:["Urgent (within 2 weeks)","999","Routine","None"],e:"Step 2."},
+ {k:3,s:"Adult with progressive sub-acute deficit. Imaging?",o:["Direct-access MRI within 2 weeks","CT routine","None","X-ray"],e:"Step 3."},
+ {k:4,s:"EEG in primary care?",o:["No","Yes for all blackouts","For headaches","For dementia"],e:"Step 4."},
+ {k:5,s:"Before ordering any test ask:",o:["Will it change management?","Is it cheap?","Does patient want it?","Is it available?"],e:"Step 5."}
 ]
 };
