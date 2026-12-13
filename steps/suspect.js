@@ -591,3 +591,4 @@ Object.assign(SUSPECT,{"mh-dep":{"h":"When to suspect","p":["Low mood or loss of
 "mh-psychosis":{"h":"When to suspect","p":["Hearing voices, fixed false beliefs, paranoia","Disorganised speech or behaviour","Withdrawal, falling function in a young adult","Cannabis or stimulant use; rule out organic causes"]},
 "mh-ed":{"h":"When to suspect","p":["Low or falling weight, food restriction, excessive exercise","Vomiting, laxative use, swollen parotids, dental erosion","Amenorrhoea, dizziness, cold intolerance","Type 1 diabetes with high HbA1c and weight loss"]},
 "mh-perinatal":{"h":"When to suspect","p":["Low mood, anxiety or guilt persisting beyond 2 weeks after birth","Not bonding with baby, thoughts of harm","Confusion, mania or delusions in the first weeks (psychosis)","History of bipolar or previous postpartum psychosis"]}});
+Object.assign(SUSPECT,{});
