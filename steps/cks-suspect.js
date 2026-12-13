@@ -25,12 +25,12 @@ const SUSPECT={
  "Usually a chance blood result; mild slow-onset cases often have no symptoms",
  "Mild chronic: unsteadiness, falls, poor concentration, mood change",
  "Moderate: nausea, lethargy, headache, confusion. Severe or fast-falling: vomiting, drowsiness, seizures, coma",
- "Ask about diuretics, SSRIs, D&V, fluid intake and endurance exercise; assess volume status (lying/standing BP, JVP, oedema)"]},
+ "Ask about thiazides (bendroflumethiazide, indapamide), SSRIs (sertraline, citalopram), D&V, fluid intake and endurance exercise; assess volume status (lying/standing BP, JVP, oedema)"]},
 "cks-hypokalaemia":{h:"When to suspect",p:[
  "Often a chance blood result, especially mild (3.0–3.4) and slow onset",
  "Below 3.0: muscle weakness, cramps, tiredness, constipation, polyuria, palpitations",
  "Red flags (refer acutely): paralysis spreading up from the legs, breathing weakness, ileus, arrhythmia, rhabdomyolysis",
- "Common causes: diuretics, vomiting and diarrhoea, laxatives; do an ECG"]},
+ "Common causes: diuretics (furosemide, bendroflumethiazide), vomiting and diarrhoea, laxatives; do an ECG"]},
 "cks-neonatal-jaundice":{h:"When to suspect",p:[
  "Look at every contact, especially in the first 72 hours: skin in good light, sclerae and gums, blanch the nose",
  "Jaundice can be harder to see on darker skin; never estimate the level by eye",
@@ -50,7 +50,7 @@ const SUSPECT={
  "Most specific: proximal muscle weakness, plethoric face, purple striae, thin skin and easy bruising",
  "Also central weight gain, round face, fat pads, hypertension, diabetes, low potassium, low mood",
  "Think of it when features are unusual for age: hypertension under 40, osteoporosis in a young adult",
- "Ask about steroids first, including inhaled, topical and injected"]},
+ "Ask about steroids first: oral prednisolone, and also high-dose inhaled, topical and injected steroids"]},
 "cks-hepatitis-a":{h:"When to suspect",p:[
  "Flu-like illness for about a week: tiredness, aches, fever, nausea, RUQ discomfort",
  "Then jaundice, dark urine and itch; patients often feel better once jaundice appears",
@@ -125,7 +125,7 @@ const SUSPECT={
  "Thirst, passing urine often, blurred vision, weight loss, recurrent infections, tiredness; often none",
  "Acanthosis nigricans (dark velvety skin in folds) suggests insulin resistance",
  "Confirm: HbA1c 48 or more, fasting glucose 7.0 or more; repeat if no symptoms",
- "HbA1c isn't valid in under 18s, symptoms under 2 months, acute illness, steroids or pregnancy"]},
+ "HbA1c isn't valid in under 18s, symptoms under 2 months, acute illness, steroids (e.g. prednisolone) or pregnancy"]},
 "cks-t1dm":{h:"When to suspect",p:[
  "Child: thirst, passing urine often, weight loss, tiredness. Do a same-day finger-prick glucose and refer the same day",
  "Adult: high glucose with ketones, rapid weight loss, under 50, BMI under 25 or autoimmune history",
