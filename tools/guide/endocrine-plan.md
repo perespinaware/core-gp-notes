@@ -43,20 +43,20 @@ Volumes: 1 Diabetes · 2 Thyroid, adrenal, pituitary and bone · 3 Results, meta
 | 29 | Hypocalcaemia, vitamin D deficiency and osteomalacia | ★★★★ | 2 | C | published 13 Dec 2026 |
 | 30 | Osteoporosis and fracture risk | ★★★★★ | 2 | C | published 13 Dec 2026 |
 | 31 | Paget's disease of bone | ★★ | 2 | C | published 13 Dec 2026 |
-| 32 | Interpreting biochemistry results safely | ★★★★★ | 3 | N | planned |
-| 33 | Hyponatraemia (including SIADH) | ★★★★★ | 3 | C | planned |
-| 34 | Hypernatraemia and dehydration | ★★ | 3 | C | planned |
-| 35 | Hyperkalaemia | ★★★★★ | 3 | C | planned |
-| 36 | Hypokalaemia, magnesium and phosphate | ★★★★ | 3 | C | planned |
-| 37 | Drugs that disturb metabolism | ★★★★ | 3 | C | planned |
-| 38 | Abnormal liver function tests | ★★★★ | 3 | C | planned |
-| 39 | Fatty liver disease (MASLD) and metabolic syndrome | ★★★★ | 3 | C | planned |
-| 40 | Familial hypercholesterolaemia, high triglycerides and secondary dyslipidaemia | ★★★★ | 3 | C | planned |
-| 41 | Hyperuricaemia | ★★ | 3 | C | planned |
-| 42 | Obesity: assessment and management | ★★★★★ | 3 | C | planned |
-| 43 | Weight-loss medicines and bariatric surgery aftercare | ★★★★★ | 3 | C | planned |
-| 44 | Male hypogonadism and testosterone | ★★★ | 3 | C | planned |
-| 45 | Gynaecomastia and hirsutism | ★★ | 3 | C | planned |
-| 46 | Haemochromatosis and iron overload | ★★★ | 3 | C | planned |
-| 47 | Tiredness and weight change: when it's endocrine | ★★★ | 3 | C | planned |
-| 48 | Neuroendocrine tumours, MEN and rare endocrine conditions | ★ | 3 | C | planned |
+| 32 | Interpreting biochemistry results safely | ★★★★★ | 3 | N | published 13 Dec 2026 |
+| 33 | Hyponatraemia (including SIADH) | ★★★★★ | 3 | C | published 13 Dec 2026 |
+| 34 | Hypernatraemia and dehydration | ★★ | 3 | C | published 13 Dec 2026 |
+| 35 | Hyperkalaemia | ★★★★★ | 3 | C | published 13 Dec 2026 |
+| 36 | Hypokalaemia, magnesium and phosphate | ★★★★ | 3 | C | published 13 Dec 2026 |
+| 37 | Drugs that disturb metabolism | ★★★★ | 3 | C | published 13 Dec 2026 |
+| 38 | Abnormal liver function tests | ★★★★ | 3 | C | published 13 Dec 2026 |
+| 39 | Fatty liver disease (MASLD) and metabolic syndrome | ★★★★ | 3 | C | published 13 Dec 2026 |
+| 40 | Familial hypercholesterolaemia, high triglycerides and secondary dyslipidaemia | ★★★★ | 3 | C | published 13 Dec 2026 |
+| 41 | Hyperuricaemia | ★★ | 3 | C | published 13 Dec 2026 |
+| 42 | Obesity: assessment and management | ★★★★★ | 3 | C | published 13 Dec 2026 |
+| 43 | Weight-loss medicines and bariatric surgery aftercare | ★★★★★ | 3 | C | published 13 Dec 2026 |
+| 44 | Male hypogonadism and testosterone | ★★★ | 3 | C | published 13 Dec 2026 |
+| 45 | Gynaecomastia and hirsutism | ★★ | 3 | C | published 13 Dec 2026 |
+| 46 | Haemochromatosis and iron overload | ★★★ | 3 | C | published 13 Dec 2026 |
+| 47 | Tiredness and weight change: when it's endocrine | ★★★ | 3 | C | published 13 Dec 2026 |
+| 48 | Neuroendocrine tumours, MEN and rare endocrine conditions | ★ | 3 | C | published 13 Dec 2026 |

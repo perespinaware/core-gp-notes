@@ -4,6 +4,11 @@
   "calcium-parathyroid-vitamin-d.html",
   "diabetes-care-complications.html",
   "diabetes-emergencies-special-situations.html",
+  "growth-puberty-paediatric-endocrine.html",
+  "lipids-metabolic-syndrome-inherited.html",
+  "obesity-weight-management.html",
+  "sex-hormones-endocrine-tumours.html",
+  "sodium-potassium-disorders.html",
   "thyroid-disease.html",
   "type-1-diabetes.html",
   "type-2-diabetes.html"
@@ -256,6 +261,142 @@
    "Recognising Paget's disease (bone pain, deformity, an isolated raised ALP), the typical X-ray and bone scan findings, complications (deafness, fractures, osteoarthritis, nerve compression, high-output heart failure, osteosarcoma), when bisphosphonate treatment is indicated (bone pain), and how to tell it from osteomalacia, metastases and myeloma",
    "pagets-disease-of-bone.html",
    2
+  ],
+  "interpreting-biochemistry-results.html": [
+   32,
+   3,
+   "Interpreting biochemistry results safely",
+   "Handling abnormal results in general practice: reference ranges and what 'abnormal' means, spurious results (haemolysis, delayed samples, EDTA contamination, fist clenching), comparing with previous results and trends, critical values and the lab's out-of-hours phone call, when to repeat versus act today, tasking and filing safely, telling patients, and audit and safety-netting systems",
+   "interpreting-biochemistry-results.html",
+   5
+  ],
+  "hyponatraemia-siadh.html": [
+   33,
+   3,
+   "Hyponatraemia (including SIADH)",
+   "Grading hyponatraemia and deciding who needs admission (severe symptoms, sodium under 125 or falling fast), assessing fluid status, the common drug causes (thiazides, SSRIs, carbamazepine, PPIs, desmopressin), SIADH and its causes, hypothyroidism and adrenal insufficiency, first tests (serum and urine osmolality and urine sodium), fluid restriction, and the danger of correcting too fast (osmotic demyelination)",
+   "hyponatraemia-siadh.html",
+   5
+  ],
+  "hypernatraemia-dehydration.html": [
+   34,
+   3,
+   "Hypernatraemia and dehydration",
+   "Recognising hypernatraemia (usually water loss with poor access to water), who's at risk (frail older people, care home residents, dementia, infants, diabetes insipidus), assessing dehydration, causes (poor intake, diarrhoea, osmotic diuresis in hyperglycaemia, diuretics, lithium), when to admit, safe rehydration and correction speed, and preventing dehydration in care homes and end-of-life care",
+   "hypernatraemia-dehydration.html",
+   2
+  ],
+  "hyperkalaemia.html": [
+   35,
+   3,
+   "Hyperkalaemia",
+   "Grading a raised potassium and deciding between same-day admission, urgent repeat and routine review, excluding spurious results, ECG changes, the common causes (CKD, AKI, ACE inhibitors, ARBs, spironolactone, trimethoprim, NSAIDs, Addison's), the NICE rules for ACE inhibitors and ARBs in CKD, potassium binders, dietary advice, and preventing recurrence",
+   "hyperkalaemia.html",
+   5
+  ],
+  "hypokalaemia-magnesium-phosphate.html": [
+   36,
+   3,
+   "Hypokalaemia, magnesium and phosphate",
+   "Grading low potassium and when to admit, common causes (diuretics, vomiting, diarrhoea, laxative misuse, primary aldosteronism, salbutamol, insulin), oral potassium replacement, why magnesium must be checked and corrected, PPI-induced hypomagnesaemia, and low and high phosphate (refeeding syndrome, alcohol, vitamin D deficiency, CKD)",
+   "hypokalaemia-magnesium-phosphate.html",
+   4
+  ],
+  "drugs-disturb-metabolism.html": [
+   37,
+   3,
+   "Drugs that disturb metabolism",
+   "The common drug causes of abnormal metabolic results and how to monitor for them: glucose (steroids, antipsychotics, thiazides, statins), sodium, potassium, calcium and magnesium, thyroid (amiodarone, lithium, checkpoint inhibitors), lipids, weight gain, urate, liver tests, and lithium as the multi-system example; plus monitoring schedules and the 'prescribing cascade'",
+   "drugs-disturb-metabolism.html",
+   4
+  ],
+  "abnormal-liver-function-tests.html": [
+   38,
+   3,
+   "Abnormal liver function tests",
+   "Reading the liver blood test pattern (hepatitic, cholestatic, isolated bilirubin), Gilbert's syndrome, isolated raised ALP or GGT, the standard liver aetiology screen, alcohol and medicines (statins, antibiotics, methotrexate), when results need urgent or same-day action (jaundice, ALT over 10 times normal, synthetic failure), the suspected cancer rule for jaundice, and when to refer",
+   "abnormal-liver-function-tests.html",
+   4
+  ],
+  "masld-metabolic-syndrome.html": [
+   39,
+   3,
+   "Fatty liver disease (MASLD) and metabolic syndrome",
+   "The new names (MASLD, MASH, MetALD), who has it and what kills them (cardiovascular disease first), assessing fibrosis with FIB-4 then ELF or elastography, when to refer, managing with weight loss, exercise, alcohol advice, diabetes and lipid treatment, keeping statins, cirrhosis surveillance, and metabolic syndrome criteria",
+   "masld-metabolic-syndrome.html",
+   4
+  ],
+  "familial-hypercholesterolaemia-triglycerides.html": [
+   40,
+   3,
+   "Familial hypercholesterolaemia, high triglycerides and secondary dyslipidaemia",
+   "Suspecting familial hypercholesterolaemia (total cholesterol over 7.5 or LDL over 4.9, family history, tendon xanthomas), Simon Broome and Dutch Lipid Clinic criteria, specialist referral, genetic testing and cascade testing, treating FH (high-intensity statins, ezetimibe, PCSK9 inhibitors, inclisiran), managing high triglycerides by level (pancreatitis risk), and secondary causes of dyslipidaemia",
+   "familial-hypercholesterolaemia-triglycerides.html",
+   4
+  ],
+  "hyperuricaemia.html": [
+   41,
+   3,
+   "Hyperuricaemia",
+   "What a raised urate means (and doesn't), not treating asymptomatic hyperuricaemia, the causes (diuretics, CKD, alcohol, obesity, fructose, low-dose aspirin, ciclosporin, tumour lysis), the link with metabolic syndrome, CKD and cardiovascular disease, gout and urate stones, starting urate-lowering therapy (treat-to-target allopurinol, febuxostat cautions), and lifestyle advice",
+   "hyperuricaemia.html",
+   2
+  ],
+  "obesity-assessment-management.html": [
+   42,
+   3,
+   "Obesity: assessment and management",
+   "Measuring and classifying weight (BMI with lower thresholds for some ethnic groups, waist-to-height ratio), raising the subject sensitively, assessing causes and comorbidities, lifestyle and behavioural weight management, referral to tier 2 and specialist (tier 3) services, criteria for bariatric surgery, weight in children, and avoiding weight stigma",
+   "obesity-assessment-management.html",
+   5
+  ],
+  "weight-loss-medicines-bariatric-aftercare.html": [
+   43,
+   3,
+   "Weight-loss medicines and bariatric surgery aftercare",
+   "Who can have orlistat, semaglutide (Wegovy) and tirzepatide (Mounjaro) on the NHS, the phased primary care roll-out of tirzepatide, stopping rules, side effects and safety (GI effects, pancreatitis, gallstones, aspiration under anaesthesia, contraception and pregnancy), privately bought injections, and lifelong care after bariatric surgery (nutritional monitoring, supplements, B12, NSAIDs, pregnancy, dumping and late complications)",
+   "weight-loss-medicines-bariatric-aftercare.html",
+   5
+  ],
+  "male-hypogonadism-testosterone.html": [
+   44,
+   3,
+   "Male hypogonadism and testosterone",
+   "Recognising testosterone deficiency (low libido, erectile dysfunction, reduced morning erections, fatigue, loss of body hair), how and when to test (early-morning fasting samples, repeat, SHBG), primary versus secondary causes (Klinefelter, pituitary disease, obesity and type 2 diabetes, opioids, anabolic steroids, haemochromatosis), testosterone replacement and its monitoring (haematocrit, PSA), fertility, and anabolic steroid misuse",
+   "male-hypogonadism-testosterone.html",
+   3
+  ],
+  "gynaecomastia-hirsutism.html": [
+   45,
+   3,
+   "Gynaecomastia and hirsutism",
+   "Assessing gynaecomastia (physiological, drugs, liver disease, hypogonadism, hyperthyroidism, testicular tumours) and when a male breast lump needs the cancer pathway; assessing hirsutism (PCOS, idiopathic, drugs) and the red flags for an androgen-secreting tumour or other causes (rapid onset, virilisation, very high testosterone, Cushing's, late-onset CAH), and treatment options",
+   "gynaecomastia-hirsutism.html",
+   2
+  ],
+  "haemochromatosis-iron-overload.html": [
+   46,
+   3,
+   "Haemochromatosis and iron overload",
+   "Recognising hereditary haemochromatosis (fatigue, arthralgia of the 2nd and 3rd knuckles, diabetes, liver disease, erectile dysfunction, skin pigmentation), interpreting ferritin and transferrin saturation, HFE genotyping (C282Y), why a raised ferritin alone usually isn't iron overload, venesection targets, when to refer (ferritin over 1,000, abnormal LFTs), family screening, and lifestyle advice",
+   "haemochromatosis-iron-overload.html",
+   3
+  ],
+  "tiredness-weight-change-endocrine.html": [
+   47,
+   3,
+   "Tiredness and weight change: when it's endocrine",
+   "A structured approach to tiredness and unexplained weight change in primary care: the history and red flags, a sensible first set of blood tests, which endocrine and metabolic causes to look for (diabetes, thyroid, adrenal, calcium, pituitary, iron, B12, vitamin D), non-endocrine causes not to miss (cancer, depression, sleep apnoea, anaemia, coeliac, medicines), unexplained weight loss and the suspected cancer pathways, and when to stop testing (ME/CFS, reassurance)",
+   "tiredness-weight-change-endocrine.html",
+   3
+  ],
+  "neuroendocrine-tumours-men-rare.html": [
+   48,
+   3,
+   "Neuroendocrine tumours, MEN and rare endocrine conditions",
+   "Recognising neuroendocrine tumours and carcinoid syndrome (flushing, diarrhoea, wheeze), the tests (urine 5-HIAA, chromogranin A), insulinoma and Whipple's triad, gastrinoma, multiple endocrine neoplasia types 1 and 2 and family screening, the differential diagnosis of flushing, and rare endocrine conditions the AKT likes (Turner and Klinefelter syndromes, congenital adrenal hyperplasia, autoimmune polyendocrine syndromes)",
+   "neuroendocrine-tumours-men-rare.html",
+   1
   ]
  }
 }
