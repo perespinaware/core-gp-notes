@@ -596,3 +596,4 @@ Object.assign(SUSPECT,{"in-travel":{"h":"When to suspect malaria","p":["Fever wi
 "in-tb":{"h":"When to suspect","p":["Cough over 3 weeks, haemoptysis","Fever, night sweats, weight loss","Born in a high-incidence country, contact, HIV, on biologics","Painless matted neck lymph nodes"]}});
 Object.assign(SUSPECT,{"gy-endo":{"h":"When to suspect","p":["Period pain not controlled by NSAIDs","Deep pain during sex","Painful bowel movements or passing urine with periods","Subfertility"]}});
 Object.assign(SUSPECT,{});
+Object.assign(SUSPECT,{});
