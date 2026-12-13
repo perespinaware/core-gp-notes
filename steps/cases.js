@@ -1160,5 +1160,320 @@ algabs:[{"k": 1, "s": "Most specific for SLE?", "o": ["Anti-dsDNA", "ANA", "RF",
  {k:3,s:"Newborn bloodspot is taken on:",o:["Day 5","Day 1","Day 14","6 weeks"],e:"Step 3."},
  {k:4,s:"A patient brings a direct-to-consumer BRCA result. Action?",o:["Confirm in an NHS laboratory before acting","Act immediately","Ignore","Mastectomy referral"],e:"Step 4."},
  {k:5,s:"Under the Code on Genetic Testing and Insurance, insurers can ask about:",o:["Huntington's for large life policies","Any test","BRCA","None at all"],e:"Step 5."}
+],
+"en-dxdm":[
+ {k:1,s:"A 55-year-old with no symptoms has HbA1c 50. Diagnosis?",o:["Repeat HbA1c to confirm","Diabetes confirmed","NDH","Normal"],e:"Step 1: without symptoms, repeat."},
+ {k:2,s:"A 30-year-old woman with iron deficiency has HbA1c 45 but thirst. Best test?",o:["Glucose (HbA1c unreliable)","Repeat HbA1c","OGTT in 6 months","Nothing"],e:"Step 2: anaemia distorts HbA1c."},
+ {k:3,s:"A slim 35-year-old with weight loss and ketonuria, glucose 22. Action?",o:["Same-day referral (possible type 1)","Start metformin","Repeat HbA1c","Diet advice"],e:"Step 3."},
+ {k:4,s:"A 66-year-old with new diabetes and weight loss. Action?",o:["CT pancreas within 2 weeks","Metformin and review","HbA1c in 3 months","Reassure"],e:"Step 4."},
+ {k:5,s:"New type 2 diabetes. First steps?",o:["Education, register, care processes, then drugs","Insulin","Gliclazide","Nothing for a year"],e:"Step 5."}
+],
+"en-ndh":[
+ {k:1,s:"HbA1c 44. Classification?",o:["Non-diabetic hyperglycaemia","Diabetes","Normal","Impaired renal function"],e:"Step 1."},
+ {k:2,s:"NHS Health Check age range?",o:["40–74","18–40","50–80","Over 75"],e:"Step 2."},
+ {k:3,s:"Management of NDH?",o:["NHS Diabetes Prevention Programme","Metformin for all","Insulin","Nothing"],e:"Step 3."},
+ {k:4,s:"How often to retest HbA1c in NDH?",o:["Yearly","Every 5 years","Monthly","Never"],e:"Step 4."},
+ {k:5,s:"HbA1c rising in NDH despite lifestyle. Consider?",o:["Metformin","Gliclazide","Insulin","SGLT2"],e:"Step 5."}
+],
+"en-t2tgt":[
+ {k:1,s:"Target HbA1c for a type 2 diabetic on metformin only?",o:["48","53","58","64"],e:"Step 1."},
+ {k:2,s:"A frail 88-year-old with hypos on gliclazide. Target?",o:["Relax target","Lower to 42","Keep 48","Add insulin"],e:"Step 2."},
+ {k:3,s:"A newly diagnosed obese type 2 diabetic asks about remission. Advice?",o:["10–15 kg weight loss (low-calorie programme)","Insulin","Not possible","Surgery only"],e:"Step 3."},
+ {k:4,s:"Metformin with eGFR 28. Action?",o:["Stop metformin","Maximum 2 g","Maximum 1 g","No change"],e:"Step 4."},
+ {k:5,s:"Patient on metformin has diarrhoea and vomiting. Advice?",o:["Pause metformin until eating and drinking","Double dose","Continue","Switch to gliclazide"],e:"Step 5."}
+],
+"en-dmsafe":[
+ {k:1,s:"On dapagliflozin, vomiting, glucose 9. Concern?",o:["Euglycaemic DKA: check ketones","Normal","Hypoglycaemia","Gastroenteritis only"],e:"Step 1."},
+ {k:2,s:"Perineal pain, fever and swelling on empagliflozin. Suspect?",o:["Fournier's gangrene","Thrush","UTI","Haemorrhoids"],e:"Step 2."},
+ {k:3,s:"Pioglitazone is contraindicated in:",o:["Heart failure","Hypertension","Gout","Asthma"],e:"Step 3."},
+ {k:4,s:"On tirzepatide, which contraceptive is less reliable?",o:["Oral pill","Implant","IUS","Copper IUD"],e:"Step 4."},
+ {k:5,s:"Insulin should be prescribed by:",o:["Brand","Generic name","Units only","Syringe volume"],e:"Step 5."}
+],
+"en-insT2":[
+ {k:1,s:"Type 2 diabetic with HbA1c 80 on triple therapy. Consider?",o:["Insulin","Add a fourth tablet","Diet only","Nothing"],e:"Step 1."},
+ {k:2,s:"Usual starting insulin in type 2?",o:["Basal NPH (Humulin I)","Rapid-acting with meals","Premixed only","IV insulin"],e:"Step 2."},
+ {k:3,s:"On basal insulin, HbA1c still 76. Next?",o:["Add mealtime or switch to premixed","Increase basal indefinitely","Stop metformin","Add gliclazide"],e:"Step 3."},
+ {k:4,s:"On starting insulin, what to do with metformin?",o:["Continue","Stop","Halve","Swap to pioglitazone"],e:"Step 4."},
+ {k:5,s:"A patient on insulin drives a car. Must they tell DVLA?",o:["Yes","No","Only for Group 2","Only after a hypo"],e:"Step 5."}
+],
+"en-t1":[
+ {k:1,s:"A 45-year-old with weight loss and ketones, glucose 19. Action?",o:["Same-day referral","Metformin","Repeat HbA1c","Gliclazide"],e:"Step 1."},
+ {k:2,s:"Type 1 regimen?",o:["Basal-bolus with carb counting","Twice-daily premixed only","Metformin","Basal only"],e:"Step 2."},
+ {k:3,s:"Glucose monitoring for adults with type 1?",o:["CGM for all","Finger-prick only","HbA1c only","Urine testing"],e:"Step 3."},
+ {k:4,s:"Type 1 diabetic, vomiting, not eating. Insulin?",o:["Never stop; check ketones","Stop insulin","Halve basal and stop bolus","Switch to tablets"],e:"Step 4."},
+ {k:5,s:"Type 1 diabetic aged 42. Statin?",o:["Offer (over 40)","No","Only if LDL high","Only if smoker"],e:"Step 5."}
+],
+"en-hypo":[
+ {k:1,s:"Glucose 3.6 with sweating. Is this a hypo?",o:["Yes (under 4)","No","Only if under 3","Only if unconscious"],e:"Step 1."},
+ {k:2,s:"Conscious hypo. Treatment?",o:["15–20 g fast carbohydrate, recheck in 10–15 min","Glucagon","Chocolate","Nothing"],e:"Step 2."},
+ {k:3,s:"Unconscious diabetic, glucose 1.8. Action?",o:["IM glucagon 1 mg, 999, nothing by mouth","Give sugary drink","Wait","Insulin"],e:"Step 3."},
+ {k:4,s:"Recurrent hypos in a type 1 with weight loss and pigmentation. Consider?",o:["Addison's disease","Over-eating","Hyperthyroidism","Normal"],e:"Step 4."},
+ {k:5,s:"Elderly on gliclazide with hypos. Action?",o:["Reduce or stop gliclazide","Add more","Snacks only","Add insulin"],e:"Step 5."}
+],
+"en-sick":[
+ {k:1,s:"A type 2 diabetic has diarrhoea and fever. Risks?",o:["AKI, DKA, hypos, HHS","None","Only dehydration","Only infection"],e:"Step 1."},
+ {k:2,s:"On insulin while unwell, check glucose:",o:["Every 2–4 hours","Once daily","Weekly","Not needed"],e:"Step 2."},
+ {k:3,s:"Which is a SADMANS drug to pause?",o:["Ramipril","Amlodipine","Atorvastatin","Omeprazole"],e:"Step 3."},
+ {k:4,s:"Type 1 with ketones 3.4. Action?",o:["Emergency (999)","Extra water","Review tomorrow","Stop insulin"],e:"Step 4."},
+ {k:5,s:"When to restart paused drugs?",o:["24–48 h after eating and drinking normally","Immediately","1 week","Never"],e:"Step 5."}
+],
+"en-dka":[
+ {k:1,s:"Type 1 with abdominal pain, vomiting and deep breathing. Suspect?",o:["DKA","Gastroenteritis","Appendicitis","Hypo"],e:"Step 1."},
+ {k:2,s:"DKA criteria include:",o:["Ketones 3+ and pH under 7.3","Glucose 30+","Osmolality 320+","Lactate"],e:"Step 2."},
+ {k:3,s:"Elderly type 2, confused, glucose 42, ketones 0.8. Likely?",o:["HHS","DKA","Hypo","Stroke"],e:"Step 3."},
+ {k:4,s:"Suspected DKA in surgery. Action?",o:["999 transfer without waiting for bloods","Bloods then decide","Oral fluids","Stop all insulin"],e:"Step 4."},
+ {k:5,s:"Recurrent DKA in a teenager. Consider?",o:["Insulin omission","Wrong type","Gastroparesis","Normal"],e:"Step 5."}
+],
+"en-dkd":[
+ {k:1,s:"Diabetic with ACR 5 once. Next?",o:["Repeat to confirm","Start ACEi","Refer","Ignore"],e:"Step 1."},
+ {k:2,s:"Confirmed ACR 8 in a diabetic. Start?",o:["ACE inhibitor or ARB","Both ACEi and ARB","Amlodipine","Nothing"],e:"Step 2."},
+ {k:3,s:"ACR 40 on ramipril. Add?",o:["SGLT2 inhibitor","Losartan","Furosemide","Spironolactone"],e:"Step 3."},
+ {k:4,s:"BP target with ACR 80?",o:["Under 130/80","Under 140/90","Under 150/90","Under 120/70"],e:"Step 4."},
+ {k:5,s:"Diabetic with eGFR 25. Action?",o:["Refer to nephrology","Reassure","Stop statin","Add NSAID"],e:"Step 5."}
+],
+"en-dvla":[
+ {k:1,s:"Group 1 driver started on gliclazide. Tell DVLA?",o:["No","Yes","Only if hypo","Only Group 2"],e:"Step 1."},
+ {k:2,s:"Group 1 driver, 2 severe hypos while awake this year. Driving?",o:["Must stop and tell DVLA","Continue","Only daytime","Only short trips"],e:"Step 2."},
+ {k:3,s:"Hypo unawareness in a driver. Advice?",o:["Stop driving and tell DVLA","Carry sweets","Drive with a passenger","No change"],e:"Step 3."},
+ {k:4,s:"Glucose 4.6 before driving. Advice?",o:["Eat a snack first","Drive","Don't drive for 45 minutes","Inject insulin"],e:"Step 4."},
+ {k:5,s:"Hypo while driving. Action?",o:["Stop, move to passenger seat, wait 45 min after recovery","Drive slowly home","Eat while driving","Call DVLA immediately"],e:"Step 5."}
+],
+"en-dmpreg":[
+ {k:1,s:"Type 1 diabetic with HbA1c 90 wants pregnancy. Advice?",o:["Avoid pregnancy until improved","Go ahead","Stop insulin","Only folic acid needed"],e:"Step 1."},
+ {k:2,s:"Folic acid dose for diabetic women planning pregnancy?",o:["5 mg","400 micrograms","1 mg","None"],e:"Step 2."},
+ {k:3,s:"Type 2 diabetic on metformin, ramipril and atorvastatin is pregnant. Stop?",o:["Ramipril and atorvastatin","Metformin","Insulin","None"],e:"Step 3."},
+ {k:4,s:"From 12 weeks, diabetic pregnant women should take:",o:["Aspirin 75–150 mg","Iron","Warfarin","Labetalol"],e:"Step 4."},
+ {k:5,s:"After birth, type 1 insulin should be:",o:["Reduced immediately","Increased","Stopped","Unchanged"],e:"Step 5."}
+],
+"en-dmspec":[
+ {k:1,s:"A diabetic fasting for Ramadan on gliclazide. Advice?",o:["Take it at iftar","Take at suhoor","Double dose","Stop"],e:"Step 1."},
+ {k:2,s:"Diabetic started on morning prednisolone. Glucose peaks when?",o:["Afternoon/evening","Morning","Overnight","No effect"],e:"Step 2."},
+ {k:3,s:"Before elective surgery, HbA1c should be:",o:["Under 69","Under 48","Under 86","Irrelevant"],e:"Step 3."},
+ {k:4,s:"Frail 90-year-old diabetic. Approach?",o:["Relax targets, deprescribe sulfonylurea","Tighten targets","Add insulin","More monitoring"],e:"Step 4."},
+ {k:5,s:"Type 1 diabetic in last days of life. Insulin?",o:["Keep basal insulin","Stop all insulin","Increase","Bolus only"],e:"Step 5."}
+],
+"en-othdm":[
+ {k:1,s:"A slim 22-year-old with diabetes, parent and grandparent affected, no ketones. Suspect?",o:["MODY","Type 1","Type 2","LADA"],e:"Step 1."},
+ {k:2,s:"A slim 45-year-old's 'type 2' fails tablets in a year; GAD positive. Likely?",o:["LADA","MODY","Type 2","Type 3c"],e:"Step 2."},
+ {k:3,s:"Test to separate type 1 from type 2 later on?",o:["C-peptide","HbA1c","Ferritin","TFT"],e:"Step 3."},
+ {k:4,s:"HNF1A MODY treatment?",o:["Low-dose sulfonylurea","Insulin","Metformin","None"],e:"Step 4."},
+ {k:5,s:"Diabetes after chronic pancreatitis. Treatment?",o:["Insulin plus pancreatic enzymes","Metformin only","SGLT2","Diet"],e:"Step 5."}
+],
+"en-tfts":[
+ {k:1,s:"TSH 12, fT4 low. Diagnosis?",o:["Primary hypothyroidism","Hyperthyroidism","Subclinical","Pituitary"],e:"Step 1."},
+ {k:2,s:"TSH low-normal and fT4 low. Consider?",o:["Pituitary disease (check cortisol first)","Primary hypothyroidism","Normal","Thyroiditis"],e:"Step 2."},
+ {k:3,s:"TSH 7, fT4 normal. Next?",o:["Repeat in 3 months with TPO","Levothyroxine","Refer","Ignore forever"],e:"Step 3."},
+ {k:4,s:"Patient takes biotin. Before TFTs?",o:["Stop 2 days before","Take double","Nothing","Fast"],e:"Step 4."},
+ {k:5,s:"On amiodarone, TFTs:",o:["Every 6 months","Annually","Never","Weekly"],e:"Step 5."}
+],
+"en-hyperT":[
+ {k:1,s:"Low TSH, high fT4, eye signs. Test?",o:["TRAb","TPO only","Ultrasound","Calcitonin"],e:"Step 1."},
+ {k:2,s:"Palpitations while awaiting endocrinology. Give?",o:["Propranolol","Carbimazole in all","Amiodarone","Digoxin"],e:"Step 2."},
+ {k:3,s:"On carbimazole, sore throat and fever. Action?",o:["Stop it, urgent FBC","Antibiotics","Continue","Throat swab only"],e:"Step 3."},
+ {k:4,s:"After radioiodine, avoid pregnancy for:",o:["6 months","1 month","2 years","No restriction"],e:"Step 4."},
+ {k:5,s:"Graves' with eye disease. Advice?",o:["Stop smoking","Start radioiodine","Nothing","Antibiotics"],e:"Step 5."}
+],
+"en-thypreg":[
+ {k:1,s:"On levothyroxine, now pregnant. Action?",o:["Increase by 25–50 micrograms now","Wait for bloods","No change","Stop"],e:"Step 1."},
+ {k:2,s:"TSH monitoring in pregnancy:",o:["Every 4–6 weeks to ~20 weeks","Once","Every 3 months","Postnatally only"],e:"Step 2."},
+ {k:3,s:"Hyperthyroid in first trimester. Drug?",o:["Propylthiouracil","Carbimazole","Radioiodine","None"],e:"Step 3."},
+ {k:4,s:"Past Graves' treated with radioiodine, now pregnant. Check?",o:["TRAb","TPO","Calcitonin","Nothing"],e:"Step 4."},
+ {k:5,s:"After birth, levothyroxine dose:",o:["Return to pre-pregnancy dose","Keep pregnancy dose","Stop","Double"],e:"Step 5."}
+],
+"en-nodule":[
+ {k:1,s:"A thyroid nodule. First test?",o:["TFTs","FNA","CT","Calcitonin"],e:"Step 1."},
+ {k:2,s:"Unexplained thyroid lump. Referral?",o:["Suspected cancer pathway","Routine","Review in 6 months","Ultrasound in GP"],e:"Step 2."},
+ {k:3,s:"Thyroid lump with stridor. Action?",o:["Immediate referral","2-week wait","Routine","Antibiotics"],e:"Step 2."},
+ {k:4,s:"Red flag for thyroid cancer?",o:["Hoarseness","Painful tender goitre","Hyperthyroidism","Female"],e:"Step 3."},
+ {k:5,s:"Medullary thyroid cancer. Family?",o:["RET screening","No action","BRCA testing","Annual TFT"],e:"Step 5."}
+],
+"en-adrenal":[
+ {k:1,s:"Known Addison's, vomiting and collapsed. Action?",o:["Hydrocortisone 100 mg IM and 999","Oral hydrocortisone","Fluids only","Wait"],e:"Step 1."},
+ {k:2,s:"Suspected adrenal insufficiency. Test?",o:["8–9am cortisol","Random cortisol at 4pm","ACTH only","Dexamethasone test"],e:"Step 2."},
+ {k:3,s:"Primary adrenal insufficiency replacement?",o:["Hydrocortisone + fludrocortisone","Prednisolone only","Fludrocortisone only","Dexamethasone"],e:"Step 3."},
+ {k:4,s:"Addison's with fever. Advice?",o:["Double hydrocortisone (sick day rules)","Stop it","No change","Halve"],e:"Step 4."},
+ {k:5,s:"On prednisolone 5 mg for 6 months. Needs?",o:["Steroid Emergency Card","Nothing","DEXA only","Stop abruptly"],e:"Step 5."}
+],
+"en-cush":[
+ {k:1,s:"Cushingoid features. First exclude?",o:["Exogenous steroids (inhaled, topical, oral)","Pituitary tumour","Adrenal cancer","Alcohol"],e:"Step 1."},
+ {k:2,s:"Most discriminating sign of Cushing's?",o:["Proximal myopathy and wide purple striae","Obesity","Acne","Hypertension"],e:"Step 2."},
+ {k:3,s:"Screening test?",o:["Overnight 1 mg dexamethasone suppression","Random cortisol","ACTH","Synacthen"],e:"Step 3."},
+ {k:4,s:"Rapid Cushing's with low potassium. Suspect?",o:["Ectopic ACTH: urgent","Pituitary","Steroid use","Obesity"],e:"Step 4."},
+ {k:5,s:"High-dose long-term steroids. Avoid?",o:["Live vaccines","Inactivated flu","Calcium","Vitamin D"],e:"Step 5."}
+],
+"en-prl":[
+ {k:1,s:"Raised prolactin. First test?",o:["Pregnancy test","MRI","Visual fields","Cortisol"],e:"Step 1."},
+ {k:2,s:"Mildly raised prolactin. Next?",o:["Repeat at rest; macroprolactin","MRI","Cabergoline","Ignore"],e:"Step 2."},
+ {k:3,s:"On risperidone with raised prolactin. Option?",o:["Switch to aripiprazole via psychiatry","Cabergoline","Stop abruptly","MRI"],e:"Step 3."},
+ {k:4,s:"Prolactin 6,000 with headaches. Action?",o:["Urgent endocrinology","Repeat in 3 months","Reassure","Cabergoline in GP"],e:"Step 4."},
+ {k:5,s:"Prolactinoma treatment?",o:["Cabergoline","Surgery first","Radiotherapy","Metformin"],e:"Step 5."}
+],
+"en-pit":[
+ {k:1,s:"Enlarged hands, coarse face, sweating. Screen?",o:["IGF-1","GH random","Prolactin","Cortisol"],e:"Step 1."},
+ {k:2,s:"After severe PPH, failure to lactate and fatigue. Suspect?",o:["Sheehan's (hypopituitarism)","Postnatal depression","Anaemia","Thyroiditis"],e:"Step 2."},
+ {k:3,s:"Hypopituitarism tests include:",o:["9am cortisol, fT4, LH/FSH, prolactin","HbA1c","PSA","CA125"],e:"Step 3."},
+ {k:4,s:"Thunderclap headache and diplopia, known pituitary tumour. Action?",o:["Emergency (apoplexy), hydrocortisone","Triptan","MRI routine","Reassure"],e:"Step 4."},
+ {k:5,s:"Hypopituitarism replacement order?",o:["Hydrocortisone before levothyroxine","Levothyroxine first","Testosterone first","Together"],e:"Step 5."}
+],
+"en-endoHTN":[
+ {k:1,s:"Hypertension with potassium 3.2 on no diuretics. Test?",o:["Aldosterone-to-renin ratio","Metanephrines","Cortisol","Renal ultrasound"],e:"Steps 1, 2."},
+ {k:2,s:"Episodic headache, sweating, palpitations, high BP. Test?",o:["Plasma or urine metanephrines","ARR","TFT","Cortisol"],e:"Step 3."},
+ {k:3,s:"Bilateral adrenal hyperplasia with aldosteronism. Treatment?",o:["Spironolactone","Adrenalectomy","ACEi","Beta-blocker"],e:"Step 4."},
+ {k:4,s:"Phaeochromocytoma. Which first?",o:["Alpha-blocker","Beta-blocker","Diuretic","ACEi"],e:"Step 5."},
+ {k:5,s:"Who to test for primary aldosteronism?",o:["Resistant hypertension","Everyone","Only elderly","Only diabetics"],e:"Step 1."}
+],
+"en-avp":[
+ {k:1,s:"Polyuria 4 L/day. First exclude?",o:["Diabetes, high calcium, low potassium","DI","Prostate","UTI only"],e:"Step 1."},
+ {k:2,s:"Test for DI?",o:["Paired serum and urine osmolality","Urine dip only","HbA1c","MRI first"],e:"Step 2."},
+ {k:3,s:"Long-term lithium and polyuria. Cause?",o:["Nephrogenic DI","Cranial DI","Diabetes","Psychogenic"],e:"Step 3."},
+ {k:4,s:"Desmopressin risk?",o:["Hyponatraemia","Hypernatraemia","Hyperkalaemia","Hypoglycaemia"],e:"Step 5."},
+ {k:5,s:"DI patient admitted. Desmopressin?",o:["Never omit","Stop","Halve","Switch to IV fluids"],e:"Step 5."}
+],
+"en-hpt":[
+ {k:1,s:"Calcium 3.6. Action?",o:["Admit","Repeat in a week","Stop calcium","Reassure"],e:"Step 1."},
+ {k:2,s:"High calcium with raised PTH. Likely?",o:["Primary hyperparathyroidism","Malignancy","Myeloma","Vitamin D toxicity"],e:"Step 2."},
+ {k:3,s:"High calcium, suppressed PTH, 70-year-old. Next?",o:["Myeloma screen and look for cancer","Parathyroidectomy","Reassure","Cinacalcet"],e:"Steps 2, 3."},
+ {k:4,s:"On bendroflumethiazide with high calcium. Action?",o:["Stop it and recheck","Continue","Add calcium","Refer immediately"],e:"Step 4."},
+ {k:5,s:"Primary HPT with calcium 2.9 and stones. Management?",o:["Parathyroidectomy","Observe","Cinacalcet first","Vitamin D"],e:"Step 5."}
+],
+"en-hypoca":[
+ {k:1,s:"Calcium 1.7 with tingling. Action?",o:["Emergency","Oral calcium and review","Repeat","Vitamin D only"],e:"Step 1."},
+ {k:2,s:"Low calcium not correcting. Check?",o:["Magnesium","Potassium","Sodium","Glucose"],e:"Step 2."},
+ {k:3,s:"Vitamin D level 20. Status?",o:["Deficient","Insufficient","Normal","Toxic"],e:"Step 3."},
+ {k:4,s:"Vitamin D deficiency treatment?",o:["Loading ~300,000 IU over 6–10 weeks then maintenance","400 IU daily only","Calcitriol","Single 50,000 IU"],e:"Step 4."},
+ {k:5,s:"Before denosumab or zoledronate:",o:["Correct vitamin D","Nothing","Stop calcium","DXA"],e:"Step 5."}
+],
+"en-osteo":[
+ {k:1,s:"On prednisolone 7.5 mg for 4 months. Bone risk?",o:["Increased; assess and protect","None","Only if over 80","Only men"],e:"Step 1."},
+ {k:2,s:"FRAX 10-year major fracture risk 12%. Next?",o:["DXA","Treat without DXA","Reassure","Calcium only"],e:"Step 2."},
+ {k:3,s:"Previous hip fracture, 82. Treat?",o:["Yes","Only if T −2.5","No","Only HRT"],e:"Step 3."},
+ {k:4,s:"Alendronate instructions?",o:["Empty stomach, upright 30 minutes","With food","At bedtime","With calcium"],e:"Step 4."},
+ {k:5,s:"On denosumab, wants to stop. Advice?",o:["Never stop abruptly; follow-on bisphosphonate","Stop now","Taper","Switch to calcium"],e:"Step 5."}
+],
+"en-paget":[
+ {k:1,s:"A 72-year-old with bowing of tibia and bone pain. Suspect?",o:["Paget's disease","Osteomalacia","Myeloma","OA"],e:"Step 1."},
+ {k:2,s:"Biochemistry of Paget's?",o:["Raised ALP, normal calcium","High calcium","Low phosphate","High GGT"],e:"Step 2."},
+ {k:3,s:"Imaging?",o:["X-ray and bone scan","MRI only","DXA","CT"],e:"Step 3."},
+ {k:4,s:"Treatment for painful Paget's?",o:["IV zoledronate","Steroids","Calcitonin","Nothing"],e:"Step 4."},
+ {k:5,s:"Paget's with new severe pain and swelling. Concern?",o:["Osteosarcoma","Flare","OA","Fracture only"],e:"Step 5."}
+],
+"en-biochem":[
+ {k:1,s:"A healthy person has a slightly abnormal result. Why?",o:["Reference range covers 95%","Disease certain","Lab error always","Ignore all"],e:"Step 1."},
+ {k:2,s:"How to interpret a result?",o:["With the patient and previous values","In isolation","Only vs range","Ignore trends"],e:"Step 2."},
+ {k:3,s:"Potassium 6.8, sample delayed overnight. Action?",o:["Repeat promptly (possible spurious)","Admit","Ignore","Calcium resonium"],e:"Step 3."},
+ {k:4,s:"Lab phones a critical result. Action?",o:["Assess the same day","Next week","File","Letter"],e:"Step 4."},
+ {k:5,s:"Who is responsible for a test result?",o:["The requester","The lab","The patient","Reception"],e:"Step 5."}
+],
+"en-hypona":[
+ {k:1,s:"Sodium 122. Severity?",o:["Severe","Mild","Moderate","Normal"],e:"Step 1."},
+ {k:2,s:"Low sodium with glucose 35. Consider?",o:["Pseudohyponatraemia","SIADH","Addison's","Thiazide"],e:"Step 2."},
+ {k:3,s:"Sodium 128 on citalopram and bendroflumethiazide. Action?",o:["Stop/review culprit drugs, recheck","Admit","Salt tablets","Fluid load"],e:"Step 3."},
+ {k:4,s:"SIADH management?",o:["Fluid restriction and find cause","IV saline","Desmopressin","Diuretics"],e:"Step 4."},
+ {k:5,s:"Maximum correction rate?",o:["8–10 mmol/L in 24 h","20 mmol/L","2 mmol/L","No limit"],e:"Step 5."}
+],
+"en-hyperna":[
+ {k:1,s:"Care home resident with sodium 152. Cause?",o:["Water loss (dehydration)","Salt excess","SIADH","Thiazide"],e:"Step 1."},
+ {k:2,s:"Hypernatraemia check:",o:["Urea, glucose, calcium, lithium","PSA","CA125","TFT only"],e:"Step 2."},
+ {k:3,s:"Sodium 154 and confused. Action?",o:["Admit","Oral water at home","Repeat next week","Salt restriction"],e:"Step 3."},
+ {k:4,s:"Prevention in care homes?",o:["Hydration plans","Salt tablets","Fluid restriction","Diuretics"],e:"Step 4."},
+ {k:5,s:"Maximum lowering rate?",o:["About 10 mmol/L a day","30 mmol/L","No limit","1 mmol/L"],e:"Step 5."}
+],
+"en-hyperk":[
+ {k:1,s:"Potassium 6.6. Severity?",o:["Severe","Mild","Moderate","Normal"],e:"Step 1."},
+ {k:2,s:"Potassium 6.2 with a haemolysed sample. Action?",o:["Repeat promptly; ECG","Admit","Ignore","Stop all drugs"],e:"Step 2."},
+ {k:3,s:"Potassium 6.7. Action?",o:["Same-day hospital","Repeat in a week","Diet","Stop bananas"],e:"Step 3."},
+ {k:4,s:"On trimethoprim and ramipril, K 6.0. Stop?",o:["Trimethoprim","Amlodipine","Statin","PPI"],e:"Step 4."},
+ {k:5,s:"K 5.3 before starting ramipril. Start?",o:["No (over 5.0)","Yes","Half dose","With spironolactone"],e:"Step 5."}
+],
+"en-hypok":[
+ {k:1,s:"Potassium 2.4. Action?",o:["Admit","Oral supplement","Banana","Repeat"],e:"Step 1."},
+ {k:2,s:"Hypokalaemia: always check:",o:["Magnesium","Calcium","Sodium only","Glucose"],e:"Step 2."},
+ {k:3,s:"K 3.2 on furosemide. Action?",o:["Oral potassium and review diuretic","Admit","IV","Ignore"],e:"Step 3."},
+ {k:4,s:"Low Mg on omeprazole with low K. Order?",o:["Replace magnesium first","Potassium first","Stop both","IV potassium"],e:"Step 4."},
+ {k:5,s:"Hypertension with low potassium. Test?",o:["Aldosterone-to-renin ratio","Metanephrines","TFT","Cortisol"],e:"Step 5."}
+],
+"en-drugmet":[
+ {k:1,s:"Abnormal result. First?",o:["Look for a drug cause","Refer","Repeat","Ignore"],e:"Step 1."},
+ {k:2,s:"Low magnesium cause?",o:["PPIs","Statins","Metformin","ACEi"],e:"Step 2."},
+ {k:3,s:"Started olanzapine. Monitoring?",o:["Weight weekly for 6 weeks; glucose and lipids at 12 weeks","Annual only","None","ECG weekly"],e:"Step 3."},
+ {k:4,s:"Lithium patient prescribed ibuprofen. Risk?",o:["Lithium toxicity","No effect","Low lithium","Hypoglycaemia"],e:"Step 4."},
+ {k:5,s:"Prescribing cascade example?",o:["Amlodipine oedema treated with furosemide","Statin for high LDL","Metformin for diabetes","PPI with NSAID"],e:"Step 5."}
+],
+"en-lft":[
+ {k:1,s:"ALP high, GGT normal. Source?",o:["Bone","Liver","Muscle","Gut"],e:"Step 1."},
+ {k:2,s:"Raised ALT for 3 months. Next?",o:["Liver screen and ultrasound","Liver biopsy","Repeat in a year","Reassure"],e:"Step 2."},
+ {k:3,s:"Painless jaundice in a 50-year-old. Action?",o:["Suspected cancer pathway","Repeat LFTs","Reassure","Ultrasound routinely"],e:"Step 3."},
+ {k:4,s:"Isolated raised bilirubin, worse when fasting. Likely?",o:["Gilbert's","Hepatitis","Gallstones","Haemolysis"],e:"Step 4."},
+ {k:5,s:"Fatty liver: statin?",o:["Safe","Contraindicated","Half dose","Only fibrates"],e:"Step 5."}
+],
+"en-masld":[
+ {k:1,s:"MASLD often presents with:",o:["No symptoms","Jaundice","Ascites","Pain"],e:"Step 1."},
+ {k:2,s:"FIB-4 1.1. Risk?",o:["Low","High","Indeterminate","Cirrhosis"],e:"Step 2."},
+ {k:3,s:"Low-risk MASLD retest?",o:["Every 3 years","Monthly","Never","Yearly biopsy"],e:"Step 3."},
+ {k:4,s:"Main treatment?",o:["7–10% weight loss","Statin stop","Ursodeoxycholic acid","Liver transplant"],e:"Step 4."},
+ {k:5,s:"MASLD with type 2 diabetes. Useful drugs?",o:["GLP-1 RA, SGLT2i, pioglitazone","Gliclazide only","Insulin only","None"],e:"Step 5."}
+],
+"en-fhtg":[
+ {k:1,s:"Cholesterol 8.5, father MI at 48. Assess for?",o:["FH (no QRISK3)","QRISK3","Diet only","Fibrate"],e:"Step 1."},
+ {k:2,s:"Simon Broome criteria met. Action?",o:["Refer for genetics and cascade testing","Repeat in 5 years","Diet","Reassure"],e:"Step 2."},
+ {k:3,s:"FH first-line drug?",o:["High-intensity statin","Ezetimibe","Fibrate","Omega-3"],e:"Step 3."},
+ {k:4,s:"Triglycerides 24. Action?",o:["Urgent referral (pancreatitis risk)","Repeat in a year","Diet only","Statin"],e:"Step 4."},
+ {k:5,s:"Secondary cause of high lipids?",o:["Hypothyroidism","Hyperthyroidism","Anaemia","Asthma"],e:"Step 5."}
+],
+"en-urate":[
+ {k:1,s:"Urate 450, never had gout. Treat?",o:["No ULT","Allopurinol","Febuxostat","Colchicine"],e:"Step 1."},
+ {k:2,s:"Hyperuricaemia: also check?",o:["U&E, HbA1c, lipids, QRISK3","PSA","CA125","TFT only"],e:"Step 2."},
+ {k:3,s:"Recurrent gout flares. ULT target?",o:["Under 360","Under 500","Under 600","Any"],e:"Step 3."},
+ {k:4,s:"Starting allopurinol in CKD. Dose?",o:["50 mg, titrate","300 mg","900 mg","Avoid"],e:"Step 4."},
+ {k:5,s:"On azathioprine. Avoid?",o:["Allopurinol","Colchicine","Naproxen","Paracetamol"],e:"Step 5."}
+],
+"en-obes":[
+ {k:1,s:"BMI threshold for obesity in South Asian adults?",o:["27.5","30","25","35"],e:"Step 1."},
+ {k:2,s:"Before discussing weight:",o:["Ask permission","Lecture","Prescribe","Refer"],e:"Step 2."},
+ {k:3,s:"Calorie deficit target?",o:["About 600 kcal/day","1,500","200","None"],e:"Step 3."},
+ {k:4,s:"Lifestyle not enough. Next?",o:["Tier 3 specialist (medicines)","Bariatric surgery directly","Orlistat for all","Stop"],e:"Step 4."},
+ {k:5,s:"Bariatric surgery eligibility?",o:["BMI 40+, or 35+ with comorbidity","BMI 30","Any BMI","BMI 50 only"],e:"Step 5."}
+],
+"en-wlmed":[
+ {k:1,s:"Orlistat BMI threshold?",o:["30 (28 with risk factors)","25","35","40"],e:"Step 1."},
+ {k:2,s:"Under 5% weight loss at 6 months on orlistat. Action?",o:["Stop","Continue","Double","Add semaglutide"],e:"Step 2."},
+ {k:3,s:"On semaglutide, severe epigastric pain radiating to back. Suspect?",o:["Pancreatitis","Reflux","Gallbladder only","Muscle"],e:"Step 3."},
+ {k:4,s:"Stop semaglutide before pregnancy:",o:["2 months","1 week","6 months","Not needed"],e:"Step 4."},
+ {k:5,s:"After bariatric surgery, B12:",o:["3-monthly IM","Not needed","Oral only","Annual"],e:"Step 5."}
+],
+"en-hypog":[
+ {k:1,s:"Symptom of male hypogonadism?",o:["Loss of morning erections","Weight loss","Polyuria","Tremor"],e:"Step 1."},
+ {k:2,s:"When to measure testosterone?",o:["Fasting, 7–11am, repeated","Any time","Evening","After a meal"],e:"Step 2."},
+ {k:3,s:"Obese man with low testosterone. First?",o:["Treat obesity and review drugs","Testosterone","Clomifene","MRI"],e:"Step 3."},
+ {k:4,s:"Man wanting children asks for testosterone. Advice?",o:["Not if wanting fertility","Yes","Only gel","Only short term"],e:"Step 4."},
+ {k:5,s:"On testosterone, haematocrit 56%. Action?",o:["Stop","Continue","Increase","Add aspirin"],e:"Step 4."}
+],
+"en-gyno":[
+ {k:1,s:"Central rubbery breast disc in a 15-year-old boy. Likely?",o:["Pubertal gynaecomastia","Cancer","Abscess","Lipoma"],e:"Step 1."},
+ {k:2,s:"55-year-old man with hard unilateral subareolar lump. Action?",o:["2-week pathway","Reassure","Stop spironolactone","Ultrasound routine"],e:"Step 2."},
+ {k:3,s:"Gynaecomastia bloods include:",o:["hCG and AFP","CA125","PSA","Troponin"],e:"Step 3."},
+ {k:4,s:"Gynaecomastia on spironolactone. Switch to?",o:["Eplerenone","Furosemide","Amiloride","Indapamide"],e:"Step 4."},
+ {k:5,s:"Hirsutism with testosterone 6 and virilisation. Action?",o:["Urgent referral","COC","Eflornithine","Reassure"],e:"Step 5."}
+],
+"en-haemo":[
+ {k:1,s:"Screen for haemochromatosis with:",o:["Fasting transferrin saturation","Ferritin alone","Iron","Hb"],e:"Step 1."},
+ {k:2,s:"High ferritin, normal TSAT. Meaning?",o:["Not iron overload (inflammation, alcohol, MASLD)","Haemochromatosis","Anaemia","Error"],e:"Step 2."},
+ {k:3,s:"Ferritin 1,400 with raised ALT. Action?",o:["Hepatology referral","Venesection only","Repeat","Reassure"],e:"Step 3."},
+ {k:4,s:"Treatment?",o:["Venesection","Iron chelation first","Vitamin C","Iron"],e:"Step 4."},
+ {k:5,s:"Advice for haemochromatosis?",o:["Avoid iron and vitamin C supplements","Take iron","High red meat","No alcohol limit"],e:"Step 5."}
+],
+"en-tatt":[
+ {k:1,s:"Tired all the time with weight loss and night sweats. Concern?",o:["Red flags: investigate","Psychosocial","Sleep","Normal"],e:"Step 1."},
+ {k:2,s:"Which test is in the tiredness panel?",o:["Coeliac serology","CA125","PSA","Troponin"],e:"Step 2."},
+ {k:3,s:"Tired with unexplained weight loss, normal bloods. Pathway?",o:["Rapid Diagnostic Centre","Reassure","Repeat bloods","Antidepressant"],e:"Step 3."},
+ {k:4,s:"Tired on long-term metformin. Check?",o:["B12","Vitamin D only","Lactate","Copper"],e:"Step 4."},
+ {k:5,s:"Tired, pigmented, low BP, low sodium. Don't miss?",o:["Addison's","Depression","Anaemia","Hypothyroidism"],e:"Step 5."}
+],
+"en-net":[
+ {k:1,s:"Flushing, diarrhoea and wheeze. Test?",o:["Urine 5-HIAA","Cortisol","Metanephrines","TFT"],e:"Step 1."},
+ {k:2,s:"Recurrent hypos, high insulin and high C-peptide. Likely?",o:["Insulinoma","Injected insulin","Sulfonylurea always","Addison's"],e:"Step 2."},
+ {k:3,s:"Refractory peptic ulcers. Consider?",o:["Gastrinoma","H. pylori only","NSAIDs","Stress"],e:"Step 3."},
+ {k:4,s:"MEN1 involves:",o:["Parathyroid, pituitary, pancreas","Thyroid, phaeo","Adrenal only","Breast"],e:"Step 4."},
+ {k:5,s:"NET symptom control?",o:["Octreotide or lanreotide","Steroids","Insulin","Propranolol"],e:"Step 5."}
 ]
 };
