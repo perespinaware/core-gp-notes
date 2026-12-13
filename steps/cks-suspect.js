@@ -406,3 +406,204 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-aaa": {
+  "h": "When to suspect",
+  "p": [
+   "Usually no symptoms: found on screening or by chance",
+   "Older male smoker with hypertension, PAD or family history",
+   "Pulsatile abdominal mass",
+   "Sudden abdominal/back pain with collapse or hypotension: rupture"
+  ]
+ },
+ "cks-angina": {
+  "h": "When to suspect",
+  "p": [
+   "Chest tightness or heaviness brought on by exertion or emotion",
+   "Relieved within minutes by rest or GTN",
+   "May spread to arm, jaw, neck; breathlessness on exertion",
+   "Pain at rest, worsening or lasting over 15 minutes: ACS"
+  ]
+ },
+ "cks-anticoag": {
+  "h": "When to suspect",
+  "p": [
+   "Indications: AF with CHA₂DS₂-VASc 2+ (consider 1 in men), DVT or PE",
+   "Bleeding signs: melaena, haematuria, bruising, headache after a fall",
+   "Falling CrCl means the dose may need reducing",
+   "On warfarin: new interacting drug (clarithromycin, azoles, metronidazole) raises INR"
+  ]
+ },
+ "cks-antiplatelet": {
+  "h": "When to suspect",
+  "p": [
+   "Indication check: established CVD (MI, angina, stroke/TIA, PAD)",
+   "Bleeding: dyspepsia, melaena, bruising, haematuria",
+   "Breathlessness on ticagrelor (common side effect)",
+   "On DAPT: check the planned stop date (usually 12 months)"
+  ]
+ },
+ "cks-af": {
+  "h": "When to suspect",
+  "p": [
+   "Irregularly irregular pulse",
+   "Palpitations, breathlessness, dizziness, reduced exercise tolerance",
+   "Found with stroke or TIA, or on screening/devices",
+   "ECG: no P waves, irregular RR intervals"
+  ]
+ },
+ "cks-breathless": {
+  "h": "When to suspect",
+  "p": [
+   "Acute: chest pain, haemoptysis, wheeze, fever, unilateral leg swelling",
+   "Chronic: exertional, orthopnoea and ankle swelling (heart failure)",
+   "Red flags: sats under 92%, RR over 30, confusion, cyanosis, silent chest",
+   "Smoker with cough and sputum: COPD; anaemia, thyroid, obesity, anxiety"
+  ]
+ },
+ "cks-arrest": {
+  "h": "When to suspect",
+  "p": [
+   "Unresponsive and not breathing normally",
+   "Agonal gasping or brief seizure-like activity",
+   "Peri-arrest: chest pain, collapse, very fast or slow pulse, hypotension",
+   "Reversible causes: 4 Hs and 4 Ts"
+  ]
+ },
+ "cks-chestpain": {
+  "h": "When to suspect",
+  "p": [
+   "Central crushing pain with sweating, nausea, breathlessness: ACS",
+   "Tearing pain to the back, unequal arm BP: dissection",
+   "Pleuritic pain, breathlessness, haemoptysis: PE or pneumothorax",
+   "Sharp pain better leaning forward: pericarditis"
+  ]
+ },
+ "cks-compression": {
+  "h": "When to suspect",
+  "p": [
+   "Indications: venous disease, varicose veins, healed venous ulcer, oedema, post-thrombotic syndrome",
+   "Contraindications: PAD (ABPI under 0.5), severe neuropathy, fragile skin, heart failure with severe oedema",
+   "Claudication, rest pain or absent pulses: do ABPI first",
+   "Skin damage or pain after starting: remove and reassess"
+  ]
+ },
+ "cks-cvdrisk": {
+  "h": "When to suspect",
+  "p": [
+   "Age 40–74 with smoking, diabetes, hypertension, family history",
+   "QRISK3 10% or more",
+   "Cholesterol over 7.5 or premature family CHD: think FH",
+   "Secondary causes of high lipids: hypothyroid, diabetes, nephrotic, alcohol"
+  ]
+ },
+ "cks-dvt": {
+  "h": "When to suspect",
+  "p": [
+   "Unilateral calf pain, tenderness, swelling (3 cm+ difference)",
+   "Pitting oedema, dilated superficial veins, warmth",
+   "Risk: recent surgery, immobility, cancer, pregnancy, oestrogen, previous VTE",
+   "Breathlessness or chest pain: think PE"
+  ]
+ },
+ "cks-traveldvt": {
+  "h": "When to suspect",
+  "p": [
+   "Flights or journeys over 4 hours",
+   "Active cancer, recent surgery or birth, leg in plaster",
+   "Previous unprovoked or travel-related VTE",
+   "Pregnancy, obesity, oestrogen therapy (2+ factors = high risk)"
+  ]
+ },
+ "cks-hf": {
+  "h": "When to suspect",
+  "p": [
+   "Breathlessness on exertion, orthopnoea, paroxysmal nocturnal dyspnoea",
+   "Ankle swelling, fatigue, weight gain",
+   "Raised JVP, basal crackles, third heart sound, displaced apex",
+   "Risk: previous MI, hypertension, AF, valve disease, diabetes"
+  ]
+ },
+ "cks-htn": {
+  "h": "When to suspect",
+  "p": [
+   "Usually no symptoms: found on routine check",
+   "Clinic BP 140/90+; home or ABPM 135/85+",
+   "Under 40, resistant, low potassium: think secondary causes",
+   "Headache, visual change, chest pain or confusion with 180/120+: emergency"
+  ]
+ },
+ "cks-mi": {
+  "h": "When to suspect",
+  "p": [
+   "Post-MI: check rehab attendance and drug adherence",
+   "Breathlessness or oedema: heart failure",
+   "Low mood or anxiety after MI (common)",
+   "Recurrent chest pain: urgent review"
+  ]
+ },
+ "cks-palp": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden onset and offset of fast regular heartbeat: SVT",
+   "Irregular fast palpitations: AF",
+   "Missed or extra beats, worse at rest: ectopics",
+   "Red flags: syncope, exertional, family sudden death, chest pain"
+  ]
+ },
+ "cks-pad": {
+  "h": "When to suspect",
+  "p": [
+   "Calf, thigh or buttock pain on walking, relieved by rest",
+   "Rest pain at night relieved by hanging leg down, ulcers, gangrene",
+   "Cold, pale, hairless leg; weak or absent pulses; ABPI under 0.9",
+   "Sudden cold, pale, painful, pulseless leg: acute ischaemia"
+  ]
+ },
+ "cks-pe": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden breathlessness or pleuritic chest pain",
+   "Haemoptysis, tachycardia, low sats, syncope",
+   "Signs of DVT; risk factors (surgery, immobility, cancer, pregnancy, oestrogen)",
+   "Wells over 4: PE likely"
+  ]
+ },
+ "cks-raynauds": {
+  "h": "When to suspect",
+  "p": [
+   "Fingers turn white, then blue, then red with cold or stress",
+   "Clearly demarcated colour change starting at fingertips",
+   "Secondary: onset over 30, asymmetric, ulcers, systemic or CTD features",
+   "Painful digital ulcers or necrosis: urgent"
+  ]
+ },
+ "cks-svt": {
+  "h": "When to suspect",
+  "p": [
+   "Red, tender, firm cord along a superficial vein",
+   "Often in varicose veins (great saphenous)",
+   "Extending up the thigh towards the groin: higher risk",
+   "Unexplained or recurrent: think cancer or thrombophilia"
+  ]
+ },
+ "cks-vv": {
+  "h": "When to suspect",
+  "p": [
+   "Visible, dilated, tortuous superficial leg veins",
+   "Aching, heaviness, itching, swelling, worse on standing",
+   "Skin changes: pigmentation, eczema, lipodermatosclerosis, ulcer",
+   "Red, tender cord: superficial vein thrombosis"
+  ]
+ },
+ "cks-venouseczema": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy, scaly eczema on the lower legs (gaiter area)",
+   "Varicose veins, ankle oedema, haemosiderin pigmentation",
+   "Lipodermatosclerosis: hard, tight, woody skin, inverted champagne bottle",
+   "Not settling: contact allergy to topical treatments"
+  ]
+ }
+});

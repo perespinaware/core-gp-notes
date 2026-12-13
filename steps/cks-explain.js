@@ -376,3 +376,160 @@ Object.assign(EXPLAIN,{
   "Admit if unable to keep fluids down. If not improving after a week, refer; if symptoms persist beyond 6 weeks, refer for vestibular rehabilitation (Brandt–Daroff or Cawthorne–Cooksey exercises)."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-aaa": [
+  "First, know the programme: men are invited for a single ultrasound in the year they turn 65. Men aged 66 or over who were never screened can self-refer.",
+  "Encourage older men to self-refer if they have risk factors: smoking (current or past), COPD, coronary, cerebrovascular or peripheral arterial disease, family history of AAA, hypertension or high lipids.",
+  "If a small (3.0–4.4 cm) or medium (4.5–5.4 cm) aneurysm is found, the programme arranges surveillance scans. Your job: stop smoking support, healthy diet and weight, exercise, control BP, and offer a statin and antiplatelet as for CVD risk.",
+  "A large aneurysm (5.5 cm or more), or one growing over 1 cm a year, is referred to a vascular surgeon to be seen within 2 weeks for repair (usually EVAR or open).",
+  "Any suspected leak or rupture (sudden abdominal, back or loin pain, collapse, pulsatile mass, especially in an older man) is a 999 emergency."
+ ],
+ "cks-angina": [
+  "First, be alert to acute coronary syndrome (new, worsening or rest pain), which needs emergency admission. For suspected stable angina, refer to a rapid-access chest pain clinic for assessment (often CT coronary angiography).",
+  "For symptoms, offer a beta-blocker (bisoprolol, atenolol) or a calcium-channel blocker (diltiazem, verapamil, or amlodipine), and titrate to the maximum tolerated dose. If one isn't tolerated, switch to the other.",
+  "If symptoms persist, switch or use both together; when combining with a beta-blocker use a dihydropyridine CCB (amlodipine, felodipine, MR nifedipine), never verapamil. If neither works or is tolerated, use or add a long-acting nitrate (isosorbide mononitrate), nicorandil, ivabradine or ranolazine.",
+  "For attacks, give sublingual GTN spray (repeat after 5 minutes; call 999 if pain persists 5 minutes after the second dose); also before exertion. Reduce CV risk: aspirin 75 mg (clopidogrel if intolerant), atorvastatin 80 mg, ACE inhibitor if diabetes, BP control, stop smoking.",
+  "Review 2–4 weeks after starting or changing drugs, then every 6–12 months. If symptoms aren't controlled on two drugs, refer for specialist assessment (PCI or bypass); a third drug only while waiting or if revascularisation isn't appropriate."
+ ],
+ "cks-anticoag": [
+  "First, choose the drug. A DOAC is first line for AF and VTE. Warfarin is used for mechanical heart valves, antiphospholipid syndrome, and severe renal impairment (CrCl under 15).",
+  "Before starting, check FBC, U&E with creatinine clearance (Cockcroft–Gault, actual weight), LFT, clotting screen and weight.",
+  "Dose carefully. Apixaban (AF): 5 mg twice daily; 2.5 mg twice daily if two of age 80+, weight 60 kg or less, creatinine 133+ (or CrCl 15–29). Edoxaban: 60 mg daily; 30 mg if CrCl 15–50, weight 60 kg or less, or on ciclosporin, erythromycin or ketoconazole. Rivaroxaban 20 mg with food (15 mg if CrCl 15–49). Dabigatran 150 mg twice daily (110 mg if 80+ or on verapamil).",
+  "Review at least yearly (every 6 months if 75+ or frail; more often in CKD): renal function and dose, Hb, adherence, bleeding, falls, and interactions (enzyme inducers, other anticoagulants, NSAIDs).",
+  "Minor bleeding: withhold a dose and review. Major or life-threatening bleeding: hospital (reversal agents). Warfarin: target INR 2.5 (3.5 for some valves); INR 5–8 without bleeding withhold 1–2 doses; over 8 give oral vitamin K. Give an anticoagulant alert card."
+ ],
+ "cks-antiplatelet": [
+  "First, antiplatelets are for secondary prevention only: after ACS or MI, stable angina, PAD, stroke or TIA, and after PCI or bypass surgery. Don't use aspirin for primary prevention.",
+  "After acute coronary syndrome, specialists start aspirin 75 mg for life plus a second antiplatelet (dual antiplatelet therapy) for up to 12 months: ticagrelor 90 mg twice daily, prasugrel 10 mg (5 mg if under 60 kg or 75+), or clopidogrel 75 mg. Clopidogrel replaces aspirin if allergic.",
+  "After ischaemic stroke or TIA, and in peripheral arterial disease, use clopidogrel 75 mg alone long term (aspirin plus MR dipyridamole if clopidogrel unsuitable). Stable angina: aspirin 75 mg.",
+  "In atrial fibrillation, use an anticoagulant, not aspirin. Combining an anticoagulant with antiplatelets (e.g. after a stent) is only on specialist advice and for a fixed time.",
+  "Offer a PPI (lansoprazole, omeprazole; avoid omeprazole/esomeprazole with clopidogrel) if GI bleeding risk is high (age 65+, previous ulcer, NSAIDs, steroids, anticoagulants). Don't stop antiplatelets before surgery or dental work without specialist advice, especially after a stent."
+ ],
+ "cks-af": [
+  "First, if the pulse is irregular, do a 12-lead ECG to confirm AF (ambulatory monitoring for paroxysmal AF). Check TFT, U&E, FBC, LFT, glucose; echo if structural heart disease is suspected.",
+  "Admit if new AF within 48 hours with haemodynamic instability, or rate over 150 or under 40 with severe symptoms. New AF within 48 hours but stable, or pre-excitation (WPW): urgent specialist advice. Uncertain duration or structural heart disease: cardiology referral.",
+  "Assess stroke risk with CHA₂DS₂-VASc and bleeding risk with ORBIT. Offer anticoagulation if score 2 or more (consider at 1 in men): a DOAC (apixaban, edoxaban, rivaroxaban or dabigatran). Aspirin alone isn't used for stroke prevention.",
+  "Control rate with a beta-blocker (bisoprolol) or rate-limiting CCB (diltiazem, verapamil; not if heart failure). Digoxin if sedentary. If one drug fails, combine two (not beta-blocker with verapamil). Target resting rate under 110 (lower if symptomatic).",
+  "Refer for rhythm control (cardioversion, ablation, flecainide or amiodarone) if symptoms persist despite rate control, a reversible cause, or heart failure caused by AF. Review at least yearly: symptoms, rate, BP, stroke and bleeding risk (reassess at 65 or with new comorbidity), adherence and renal function."
+ ],
+ "cks-breathless": [
+  "First, assess airway, breathing and circulation and measure RR, sats, pulse, BP, temperature and consciousness. Vital signs can be normal even with a serious cause.",
+  "Admit as an emergency for: rapidly worsening heart failure, sepsis, anaphylaxis, suspected PE, pneumothorax, tamponade, ECG showing MI or arrhythmia, severe or life-threatening asthma (PEF under 50%, silent chest) or COPD exacerbation, sats under 92%, cyanosis, confusion or exhaustion.",
+  "If not an emergency, take a full history and examine (including PEFR). Investigate: FBC (anaemia), U&E, TFT, NT-proBNP (heart failure), ECG, chest X-ray, spirometry; consider D-dimer only if PE is possible and low probability.",
+  "Treat the cause found: asthma, COPD, heart failure, anaemia, arrhythmia, obesity, anxiety or deconditioning. Refer if the cause remains unclear (respiratory, cardiology or breathlessness clinic).",
+  "For persistent breathlessness despite treatment: breathing control techniques, pulmonary rehabilitation, a hand-held fan, pacing activities. In advanced disease, low-dose oral morphine may help, ideally with specialist palliative advice."
+ ],
+ "cks-arrest": [
+  "First, suspect cardiac arrest if someone is unresponsive and not breathing normally (slow gasping breaths count as arrest). Make it safe, call 999, and start chest compressions immediately: 30 compressions to 2 breaths, 5–6 cm deep, 100–120 a minute.",
+  "Send for and attach an AED as soon as possible and follow its prompts; keep interruptions to compressions minimal.",
+  "Shockable rhythm (VF or pulseless VT): give a shock, then CPR for 2 minutes straight away without a pulse check. In advanced life support, give adrenaline 1 mg IV/IO and amiodarone 300 mg after the third shock, then adrenaline every 3–5 minutes.",
+  "Non-shockable rhythm (asystole, PEA): give adrenaline 1 mg as soon as access is available, then every 3–5 minutes, and continue CPR. Look for and treat reversible causes: hypoxia, hypovolaemia, hypo/hyperkalaemia, hypothermia, thrombosis, tension pneumothorax, tamponade, toxins.",
+  "After return of circulation, reassess ABCDE, give oxygen (avoid hyperoxaemia), monitor, prevent fever and transfer to critical care. Stop resuscitation if unsafe, death is irreversible, or there is a valid DNACPR or advance decision."
+ ],
+ "cks-chestpain": [
+  "First, look for the serious causes: acute coronary syndrome, PE, aortic dissection, pneumothorax, pericarditis or oesophageal rupture. Check RR, pulse, BP in both arms, sats, temperature, consciousness and do an ECG if it won't delay transfer.",
+  "Call 999 for current chest pain or pain at rest or minimal exertion, signs of complications (pulmonary oedema), pain within the last 12 hours with an abnormal or unavailable ECG, or unstable vital signs (RR over 30, HR over 130, systolic under 90, sats under 92%).",
+  "While waiting: aspirin 300 mg chewed (unless allergic), sublingual GTN for pain (opioid by ambulance if needed), oxygen only if sats under 94%. Don't do troponin in primary care for recent pain. Send the ECG with the patient.",
+  "If pain-free with pain 12–72 hours ago and a normal ECG and no complications, arrange same-day hospital assessment. If over 72 hours ago, do a detailed assessment and ECG, and follow local pathway for troponin.",
+  "If clearly non-cardiac, treat the cause: musculoskeletal (analgesia), GORD (PPI), anxiety. Suspected stable angina: refer to the rapid-access chest pain clinic."
+ ],
+ "cks-compression": [
+  "First, assess the whole leg before prescribing compression: PAD risk factors and symptoms (claudication, rest pain), pulses, ABPI by Doppler, signs of venous disease (varicose veins, eczema, lipodermatosclerosis, ulcers), limb shape, oedema and skin.",
+  "ABPI under 0.5 means severe arterial disease: compression is contraindicated and urgent vascular assessment is needed. ABPI 0.5–0.79 suggests mixed disease: only reduced or light compression with specialist advice and monitoring.",
+  "ABPI 0.8–1.3 means no significant arterial disease, so full compression is generally safe. ABPI over 1.3 suggests calcified arteries (common in diabetes or CKD): ABPI is unreliable, so arrange toe-brachial pressure index first.",
+  "Light compression (class 1, under 20 mmHg) can be started without ABPI if there are no arterial red flags.",
+  "Measure and fit the garment correctly (wraps or flat-knit for oedema or misshapen legs), check they can put it on and off (applicators help), review skin for damage, and replace stockings every 3–6 months."
+ ],
+ "cks-cvdrisk": [
+  "First, find people at high risk systematically rather than opportunistically: NHS Health Checks (40–74 every 5 years) and records. Prioritise anyone with estimated 10-year risk of 10% or more.",
+  "Use QRISK3 for formal assessment. Don't use it for people 85+, type 1 diabetes, CKD 3–5 or familial hypercholesterolaemia; they're already high risk and statins are considered directly.",
+  "If risk is under 10%: give lifestyle advice (diet, activity, smoking, alcohol, weight), treat comorbidities, and reassess in 5 years. A lifetime risk tool can help motivate younger people.",
+  "If risk is 10% or more: check for familial hypercholesterolaemia and secondary causes (hypothyroidism, diabetes, liver disease, nephrotic syndrome, alcohol) with TFT, LFT, HbA1c, U&E, urine protein. Optimise lifestyle, then offer atorvastatin 20 mg (shared decision).",
+  "Recheck lipids and ALT at 3 months: aim for a 40% fall in non-HDL cholesterol. If not achieved, check adherence and timing, then increase the dose (up to 80 mg). ALT again at 12 months; stop statin only if ALT over 3 times normal."
+ ],
+ "cks-dvt": [
+  "First, if the woman is pregnant or within 6 weeks postpartum, refer for same-day assessment.",
+  "Otherwise use the two-level Wells score. DVT likely (2 points or more): proximal leg vein ultrasound with the result within 4 hours. If that's not possible, do a D-dimer, start interim anticoagulation and get the scan within 24 hours.",
+  "DVT unlikely (1 or less): D-dimer within 4 hours (interim anticoagulation if delayed). If positive, ultrasound as above. If negative, stop anticoagulation, consider another diagnosis and safety-net.",
+  "For interim or confirmed DVT, offer apixaban or rivaroxaban first. If unsuitable, LMWH for at least 5 days then dabigatran or edoxaban, or LMWH with warfarin. Adjust for renal function, weight and cancer.",
+  "Treat for at least 3 months (3–6 months for cancer). For unprovoked DVT, consider continuing longer, balancing bleeding risk. Look for cancer with history, exam and baseline bloods (no routine CT). Wells likely but scan negative: repeat scan at 6–8 days if D-dimer positive."
+ ],
+ "cks-traveldvt": [
+  "First, assess risk for each trip: risk rises with travel over 4 hours and with duration, and depends on personal risk factors.",
+  "Low risk (no risk factors): give general advice; no specific treatment needed.",
+  "High risk includes active cancer, birth within the last 6 weeks, previous unprovoked or travel-related VTE, significant immobility (leg plaster), major surgery within 4 weeks, or two or more of pregnancy, BMI 30+ and hormonal treatment.",
+  "For high-risk people, consider delaying the trip (e.g. after surgery). If travel is unavoidable, seek specialist advice about LMWH (e.g. enoxaparin) given 2–4 hours before each flight over 4 hours, with a letter for carrying needles; consider below-knee compression stockings. Aspirin isn't recommended.",
+  "For everyone: walk around and do calf exercises, drink water, avoid alcohol and sleeping tablets, wear loose clothing, and choose an aisle seat."
+ ],
+ "cks-hf": [
+  "First, if heart failure is suspected, measure NT-proBNP. Over 2,000 ng/L: refer for specialist assessment and echo within 2 weeks; 400–2,000: within 6 weeks; under 400 in an untreated person makes HF less likely (obesity lowers levels).",
+  "Give a loop diuretic (furosemide, bumetanide) to relieve breathlessness and oedema. Stop or avoid drugs that worsen HF: NSAIDs, pioglitazone, verapamil, diltiazem, some antiarrhythmics.",
+  "For reduced ejection fraction (HFrEF): ACE inhibitor (ramipril) or ARB plus a beta-blocker licensed for HF (bisoprolol, carvedilol), started low and titrated; then add an MRA (spironolactone) and an SGLT2 inhibitor (dapagliflozin, empagliflozin). Check U&E and potassium after each change. Specialists may switch to sacubitril/valsartan or add ivabradine.",
+  "For preserved ejection fraction (HFpEF): diuretics for congestion, an SGLT2 inhibitor, and treat hypertension, AF and other comorbidities.",
+  "For everyone: personalised exercise-based cardiac rehabilitation, flu and pneumococcal vaccines, daily weights (seek help if 1.5–2 kg gain in 2 days), salt advice, review at least 6-monthly. In end-stage disease, involve palliative care and consider deactivating ICD shocks."
+ ],
+ "cks-htn": [
+  "First, if clinic BP is 140/90 or more, confirm with ambulatory (ABPM) or home BP (average 135/85 or more = hypertension). If 180/120 or more with retinal haemorrhage or papilloedema, or new confusion, chest pain, heart failure or AKI, or suspected phaeochromocytoma: same-day specialist assessment.",
+  "Look for target organ damage and assess risk: urine ACR and dipstick haematuria, U&E/eGFR, HbA1c, lipids, fundoscopy, 12-lead ECG, and QRISK3. Under 40: consider specialist evaluation for secondary causes.",
+  "Offer lifestyle advice (diet, salt, exercise, alcohol, caffeine, smoking) to everyone. Offer drugs for stage 2 (ABPM 150/95+) at any age; and for stage 1 under 80 if target organ damage, CVD, renal disease, diabetes or QRISK 10%+.",
+  "Step 1: an ACE inhibitor (ramipril) or ARB (losartan) if type 2 diabetes or under 55 and not of Black African or African-Caribbean origin; otherwise a CCB (amlodipine). Step 2: add a CCB or thiazide-like diuretic (indapamide), or ARB rather than ACEi in Black people. Step 3: ACEi/ARB + CCB + thiazide-like diuretic.",
+  "Step 4: confirm with ABPM and check adherence, then add spironolactone if potassium is 4.5 or less (alpha-blocker such as doxazosin or beta-blocker if higher). Refer if not controlled on 4 drugs. Targets: under 140/90 clinic (135/85 home) if under 80; 150/90 (145/85) if 80+."
+ ],
+ "cks-mi": [
+  "First, make sure they're offered cardiac rehabilitation (exercise, education, lifestyle and stress management) and encourage them to attend; suggest a home-based programme if they decline.",
+  "Continue the drugs started in hospital: an ACE inhibitor (ramipril, titrated up; ARB if intolerant), dual antiplatelet therapy (aspirin 75 mg lifelong plus ticagrelor, prasugrel or clopidogrel, usually for 12 months), a beta-blocker (bisoprolol), and a high-intensity statin (atorvastatin 80 mg).",
+  "Monitor: U&E and potassium after ACE inhibitor dose changes, BP, lipids (aim LDL 2.0 or less; add ezetimibe if not reached), and HbA1c at least yearly if they had hyperglycaemia. Add an MRA (eplerenone) if heart failure with reduced EF (specialist).",
+  "Reinforce lifestyle: Mediterranean-style diet, regular exercise, stop smoking, keep alcohol within limits, lose weight. Don't recommend omega-3 capsules, oily fish to prevent MI, or antioxidant supplements.",
+  "Look for depression, anxiety and heart failure. Offer flu vaccine. Advise on driving (car: 1 week after successful angioplasty, 4 weeks otherwise), sexual activity (usually once comfortable, about 4 weeks; no PDE5 inhibitor with nitrates), and return to work."
+ ],
+ "cks-palp": [
+  "First, assess the palpitations: sudden or gradual onset and offset, triggers (exercise, caffeine, alcohol, drugs), duration and frequency. Ask about syncope, chest pain, breathlessness, and family history of sudden death under 40. Do a 12-lead ECG (ideally during symptoms) and bloods: FBC, U&E, TFT, glucose.",
+  "Admit if palpitations are current with VT, persistent SVT (if competent, try the Valsalva manoeuvre first, e.g. blowing into a 10 mL syringe), haemodynamic instability, high-risk structural heart disease, or serious features (chest pain, syncope, exertional onset, complete heart block).",
+  "Refer urgently to cardiology if there's a history of syncope or near syncope, palpitations triggered by exercise, a family history of sudden cardiac death under 40 or HCM, or second- or third-degree AV block.",
+  "Refer routinely if there's chest pain or light-headedness, structural heart disease or HF, an ECG abnormality, recurrent sustained tachyarrhythmia, clear paroxysmal SVT, or frequent ventricular ectopics (over 30/hour) or heart disease.",
+  "If palpitations are isolated, the ECG is normal and there are no red flags, reassure; advise reducing caffeine, alcohol and stimulants. Arrange ambulatory ECG (24-hour Holter or event monitor) if the diagnosis is unclear. Suspected paroxysmal AF: manage as AF."
+ ],
+ "cks-pad": [
+  "First, recognise acute limb ischaemia: the six Ps (pain, pallor, pulselessness, poikilothermia, paraesthesia, paralysis). Arrange emergency vascular assessment.",
+  "Chronic limb-threatening ischaemia (rest pain at night, ulcers, gangrene): refer urgently to the vascular MDT. Manage pain with paracetamol and weak or strong opioids (short-term) with laxatives and antiemetics.",
+  "For intermittent claudication, confirm with ABPI (under 0.9 suggests PAD; unreliable in diabetes or CKD). Offer a supervised exercise programme (about 2 hours a week for 3 months, walking to maximal pain); unsupervised walking if not available.",
+  "Treat cardiovascular risk for everyone: stop smoking (strongest factor), clopidogrel 75 mg, atorvastatin 80 mg, BP control, diabetes control, healthy diet and weight.",
+  "If exercise hasn't helped enough, refer for angioplasty or bypass. Naftidrofuryl oxalate is an option only if exercise hasn't helped and they don't want referral (review at 3–6 months). Advise foot care and podiatry, especially with diabetes."
+ ],
+ "cks-pe": [
+  "First, admit immediately if there's haemodynamic instability (systolic under 90 or a fall of 40+, shock, cardiac arrest), or the woman is pregnant or within 6 weeks postpartum.",
+  "Otherwise use the two-level PE Wells score. If over 4 (PE likely), arrange immediate CTPA via hospital; if it can't be done immediately, start interim therapeutic anticoagulation (one that can be continued).",
+  "If 4 or less (PE unlikely), consider the PERC rule if clinical suspicion is very low (if all negative, no further tests). Otherwise do a D-dimer with the result within 4 hours; if positive, arrange CTPA (interim anticoagulation if delayed); if negative, consider another diagnosis.",
+  "Treat confirmed PE with apixaban or rivaroxaban first line (LMWH then dabigatran or edoxaban, or warfarin if unsuitable; LMWH in pregnancy). Give an anticoagulant alert card and information on bleeding, interactions and pregnancy.",
+  "Continue for at least 3 months; for unprovoked PE consider longer, weighing bleeding risk (ORBIT). Check for cancer by history, exam and baseline bloods. Review persistent breathlessness for chronic thromboembolic pulmonary hypertension."
+ ],
+ "cks-raynauds": [
+  "First, check for digital ulceration, necrosis or severe infection: arrange admission or urgent rheumatology or vascular referral.",
+  "Refer to rheumatology if a secondary cause is suspected (connective tissue disease: onset over 30, asymmetrical, ulcers, skin thickening, rash, joint pains, positive ANA) or episodes are frequent and severe. Under 12s: paediatrics. Hand-arm vibration syndrome: occupational health.",
+  "Manage causes: stop or reduce drugs that worsen it (beta-blockers, ergotamine, triptans, some ADHD drugs). Advise keeping the whole body warm (layers, gloves, warm footwear), avoiding sudden cold and vibration, stopping smoking, and stress management.",
+  "If symptoms persist despite lifestyle measures, offer nifedipine: immediate-release 5 mg three times a day up to 20 mg three times a day, or modified-release 10 mg twice daily up to 40 mg twice daily (fewer side effects). If not tolerated or ineffective, amlodipine 5–10 mg daily.",
+  "In primary Raynaud's, treatment can be used just in cold weather. Monitor for side effects (flushing, headache, ankle swelling, hypotension). Refer if not controlled."
+ ],
+ "cks-svt": [
+  "First, look for features needing emergency admission or urgent assessment: suspected DVT, sepsis, or extension towards the groin.",
+  "Consider an urgent venous duplex ultrasound to confirm the diagnosis and exclude DVT, which coexists in up to a quarter of people.",
+  "If the SVT is within 3 cm of the saphenofemoral junction, therapeutic anticoagulation should be considered (specialist). If 5 cm or more long, or other risk factors for extension, specialists may offer prophylactic fondaparinux for 45 days or serial scans.",
+  "For low-risk SVT managed at home: simple analgesia, a topical NSAID for mild limited disease, warm moist compress, leg elevation, and compression stockings. Warn it may stay tender for weeks.",
+  "Refer to a haematology thrombosis clinic if recurrent with no obvious cause, or to vascular if a serious underlying cause is suspected (cancer, thrombophilia). Antibiotics only if signs of infection (e.g. at a cannula site)."
+ ],
+ "cks-vv": [
+  "First, if a varicose vein is bleeding, give first aid (lie down, elevate the leg, direct pressure) and admit to vascular services.",
+  "Give information: faulty valves cause pooling and visible veins. Advise weight loss, regular exercise, leg elevation, and avoiding long periods of standing.",
+  "Refer to a vascular service if: symptomatic (aching, heaviness, itching, swelling), skin changes (pigmentation, eczema, lipodermatosclerosis), superficial vein thrombosis, active or healed venous ulcer, or previous bleeding. Purely cosmetic veins aren't usually referred.",
+  "Specialists confirm with duplex ultrasound and treat: endothermal ablation (radiofrequency or laser) first, then ultrasound-guided foam sclerotherapy, then surgery.",
+  "Offer compression stockings only if intervention is unsuitable or declined, after an ABPI to exclude arterial disease. Don't use them for asymptomatic veins or during pregnancy as a substitute for referral."
+ ],
+ "cks-venouseczema": [
+  "First, confirm the venous cause: eczema on the lower legs with varicose veins, oedema, pigmentation or lipodermatosclerosis (hard, tight, woody skin, inverted champagne-bottle leg). Check ABPI before compression.",
+  "Use emollients liberally and as a soap substitute.",
+  "For flares, apply a potent topical steroid (e.g. betamethasone valerate 0.1%) once or twice daily for up to 2 weeks.",
+  "Treat the underlying venous hypertension: compression stockings if ABPI is 0.8 or more, leg elevation and calf muscle exercise; lose weight.",
+  "Refer to vascular services if varicose veins are present, as treating them may help. Refer to dermatology for patch testing if it isn't improving (contact allergy to creams, dressings or lanolin is common). Treat secondary infection; watch for ulceration."
+ ]
+});
