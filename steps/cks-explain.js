@@ -533,3 +533,139 @@ Object.assign(EXPLAIN,{
   "Refer to vascular services if varicose veins are present, as treating them may help. Refer to dermatology for patch testing if it isn't improving (contact allergy to creams, dressings or lanolin is common). Treat secondary infection; watch for ulceration."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-rhinitis": [
+  "First, give self-care advice: saline nasal irrigation, and avoid the trigger (stay indoors when pollen is high and keep windows shut; dust-mite measures such as hot-washing bedding; keep pets out of the bedroom).",
+  "Then use first-line treatment, often bought over the counter: an intranasal corticosteroid (mometasone, fluticasone, beclometasone), most effective for blockage, and/or a non-sedating oral antihistamine (cetirizine, loratadine, fexofenadine) or intranasal azelastine for itching and sneezing.",
+  "For seasonal hay fever, start the steroid spray about 2 weeks before symptoms are expected and use it regularly with the right technique (aim away from the septum). Review after 2–4 weeks.",
+  "If not controlled, combine an intranasal steroid with an antihistamine (azelastine/fluticasone spray), add ipratropium spray for persistent runny nose, and use eye drops (sodium cromoglicate, olopatadine) for eye symptoms. A short course of oral prednisolone only for important events (e.g. exams). Avoid long-term decongestants and depot steroid injections.",
+  "Refer to ENT or allergy if symptoms are one-sided, there's bleeding, pain or loss of smell, treatment fails (allergen immunotherapy), or occupational rhinitis is suspected. Check asthma control, which worsens with uncontrolled rhinitis."
+ ],
+ "cks-asthma": [
+  "First, confirm asthma objectively: FeNO, blood eosinophils, spirometry with bronchodilator reversibility, or peak flow variability. Advise on triggers, exercise (use reliever before exercise), stopping smoking, and give a written personalised action plan. Refer if occupational asthma is suspected.",
+  "For people aged 12 and over, start as-needed low-dose ICS/formoterol (budesonide/formoterol) as an anti-inflammatory reliever (AIR), not SABA alone. If still not controlled, move to low-dose maintenance and reliever therapy (MART), then moderate-dose MART.",
+  "If asthma remains uncontrolled on moderate-dose MART, check adherence, inhaler technique, comorbidities and triggers, measure FeNO and eosinophils, and refer to a specialist (LTRA, LAMA, biologics). Children 5–11: paediatric low-dose ICS with SABA or MART, then add montelukast, and refer if still uncontrolled.",
+  "Review at least once a year and after any attack: day and night symptoms, time off school or work, inhaler technique, adherence (prescription records), SABA over-ordering (more than 2 a year signals risk), steroid courses, and update the action plan. Consider stepping down after 3 months of good control.",
+  "For an attack, assess severity (PEF, sats, speech, RR, pulse). Give a SABA via spacer (up to 10 puffs) or nebuliser, and prednisolone 40–50 mg for 5 days (children 1–2 mg/kg, about 3 days). Admit severe attacks not responding, or any life-threatening feature (sats under 92%, PEF under 33%, silent chest, exhaustion). Review within 2 working days."
+ ],
+ "cks-bronchiectasis": [
+  "First, if bronchiectasis is suspected (chronic productive cough, recurrent infections), arrange sputum culture, chest X-ray, spirometry, sats and FBC, record smoking and BMI, and refer everyone to a respiratory specialist for HRCT and investigation of the cause.",
+  "Once confirmed: daily airway clearance techniques taught by a respiratory physiotherapist, flu and pneumococcal vaccines, stop smoking, pulmonary rehabilitation if breathless, and manage anxiety or depression.",
+  "For an exacerbation (more sputum, more purulent, more breathless), send sputum before starting antibiotics but don't wait for the result. Prescribe for 7–14 days: amoxicillin, clarithromycin or doxycycline, guided by previous culture results (ciprofloxacin if Pseudomonas). If already on long-term antibiotics, use a different class. Increase airway clearance.",
+  "Admit if cyanosis, confusion, marked breathlessness, temperature 38°C or more, sepsis, or IV antibiotics needed. Seek specialist advice if not improving with repeated courses or bacteria are resistant.",
+  "Frequent exacerbations (3 or more a year) are managed by specialists with long-term azithromycin or nebulised antibiotics, and eradication if Pseudomonas is newly grown."
+ ],
+ "cks-chestinf": [
+  "First, look for features of something more serious (sepsis, PE, lung cancer). Check temperature, RR, pulse, BP, sats and confusion; calculate CRB-65 (Confusion, RR 30+, BP under 90/60, age 65+).",
+  "Acute bronchitis: advise fluids, paracetamol or ibuprofen, honey or guaifenesin, stop smoking. Explain it lasts 3–4 weeks and antibiotics barely shorten it. Don't routinely prescribe an antibiotic if not systemically unwell or high risk.",
+  "If unsure or the person is at higher risk of complications, a point-of-care CRP helps: under 20 mg/L, no antibiotic; 20–100, back-up antibiotic; over 100, immediate antibiotic (doxycycline 200 mg day 1 then 100 mg daily, or amoxicillin).",
+  "Community-acquired pneumonia: CRB-65 of 0, treat at home with amoxicillin 500 mg three times daily for 5 days (doxycycline, clarithromycin or erythromycin if allergic). Score 1–2: consider hospital assessment (especially 2). Score 3+: urgent admission. Advise rest, fluids, analgesia.",
+  "Safety-net: return if worse rapidly or not improving after 3 days of antibiotics. Arrange a chest X-ray at 6 weeks for people at higher risk of lung cancer (smokers, over 50) to check resolution."
+ ],
+ "cks-copd": [
+  "First, confirm COPD with post-bronchodilator spirometry (FEV₁/FVC under 0.7) in someone with symptoms and risk factors. Then do the fundamentals for everyone: stop smoking support, flu, pneumococcal and RSV vaccines, pulmonary rehabilitation if MRC 3 or more, a self-management plan, and treat comorbidities.",
+  "Start with a short-acting bronchodilator as needed (salbutamol or ipratropium). If still breathless or exacerbating: without asthmatic features (no previous asthma, raised eosinophils or variability), add LAMA + LABA (e.g. umeclidinium/vilanterol). With asthmatic or steroid-responsive features, use LABA + ICS.",
+  "If symptoms or exacerbations continue, and after checking inhaler technique and adherence, step up to triple therapy (LAMA + LABA + ICS in one inhaler, e.g. Trelegy). Warn about pneumonia risk with ICS.",
+  "For an exacerbation: increase bronchodilator, prednisolone 30 mg daily for 5 days, and an antibiotic if sputum is purulent (amoxicillin, doxycycline or clarithromycin for 5 days). Offer rescue packs to suitable people. Admit if severe breathlessness, confusion, cyanosis, sats under 90%, or unable to cope at home. Review within 2 weeks.",
+  "Refer to a respiratory specialist if the diagnosis is uncertain, age under 40 or family history (alpha-1 antitrypsin), haemoptysis, rapid decline (FEV₁ under 30%), cor pulmonale, frequent infections, or for oxygen assessment if sats 92% or less. In end-stage COPD, plan palliative care and advance care planning."
+ ],
+ "cks-cold": [
+  "First, check for features of a complication or something else: breathing difficulty, stridor, signs of pneumonia, meningitis, or bacterial sinusitis or otitis media. Arrange follow-up for people at higher risk because of comorbidity.",
+  "Reassure: it's self-limiting and complications are rare. Symptoms peak at 2–3 days and settle in about 7 days in adults and 14 days in young children; a mild cough can last 3 weeks.",
+  "For fever, headache or aches, use paracetamol or ibuprofen. In children under 5, only treat fever if distressed; use one agent and switch if not helping rather than giving both together.",
+  "Advise fluids, rest, healthy food (children may eat less), saline nose drops, or steam inhalation with care. Antibiotics and antihistamines don't help and cause side effects; OTC decongestants are not for under 6s.",
+  "Encourage hand washing and not sharing towels or toys. Return if symptoms worsen, new symptoms develop, or not settling as expected."
+ ],
+ "cks-cough": [
+  "First, admit urgently if there are features of PE or pneumothorax, serious illness, pneumonia with CRB-65 2 or more, sats under 92%, RR over 30, or a suspected inhaled foreign body.",
+  "For acute cough from a cold or acute bronchitis, explain it can last 3–4 weeks, advise honey, paracetamol or ibuprofen, and guaifenesin or a suppressant if wanted. Don't give bronchodilators, steroids or mucolytics unless they have airways disease, and no routine antibiotic.",
+  "If systemically very unwell on examination, give an immediate antibiotic: doxycycline 200 mg on day 1 then 100 mg daily for 4 days (not in pregnancy), or amoxicillin or clarithromycin for 5 days. For higher-risk people consider immediate or back-up antibiotics.",
+  "For chronic cough (over 8 weeks), arrange a chest X-ray and spirometry, stop an ACE inhibitor (switch to an ARB), and treat common causes: asthma, GORD, rhinitis/post-nasal drip, smoking, COPD.",
+  "Red flags need a suspected cancer referral or urgent CXR: haemoptysis (40+), weight loss, smoker or ex-smoker over 40 with persistent cough, abnormal CXR. Refer to respiratory if chronic cough remains unexplained."
+ ],
+ "cks-coughkids": [
+  "First, assess severity in any child with cough and chest signs: agitation or drowsiness (hypoxia), RR, recession, grunting, nasal flaring, cyanosis, sats in air, and hydration (capillary refill, wet nappies).",
+  "Viral-induced wheeze or asthma attack: salbutamol via spacer (up to 10 puffs, repeat every 20 minutes if needed). For an asthma attack give prednisolone (about 3 days). Admit if severe or life-threatening (sats under 92%, can't talk, silent chest), or not responding.",
+  "Bronchiolitis (under 2, coryza then cough, crackles or wheeze): call 999 for apnoea, a seriously unwell child, grunting, marked recession, RR over 70, or cyanosis. Refer for sats persistently under 92%, poor feeding (under 50–75% of usual) or dehydration. Otherwise supportive care: fluids, saline drops. No salbutamol, steroids or antibiotics.",
+  "Pneumonia: 999 if sats under 92%, grunting, marked recession or RR over 60. Mild to moderate: amoxicillin for 5 days (clarithromycin if penicillin allergic or atypical suspected), fluids, antipyretics.",
+  "Give clear safety-netting (breathing, feeding, drowsiness). Review if not improving within 48 hours of antibiotics (empyema, abscess, foreign body, wrong diagnosis)."
+ ],
+ "cks-croup": [
+  "First, assess severity: barking cough, stridor (at rest or only when upset), chest recession, agitation or lethargy, colour and sats. Think of epiglottitis or a foreign body if atypical (drooling, toxic, sudden onset).",
+  "Admit any child with moderate or severe croup or impending respiratory failure. Lower the threshold if under 3 months, chronic lung disease, significant heart disease, neuromuscular disorder, immunodeficiency, poor fluid intake, or concerns about coping at home.",
+  "While awaiting admission: controlled oxygen if severe, and oral dexamethasone 0.15 mg/kg (nebulised budesonide 2 mg or IM dexamethasone if too unwell to swallow).",
+  "For mild croup at home: a single dose of oral dexamethasone 0.15 mg/kg straight away, regular fluids, and check the child through the night. Antibiotics and steam aren't used.",
+  "Safety-net: go to hospital if stridor is heard all the time, the skin between the ribs pulls in, or the child is restless or agitated. Call 999 if pale, grey or blue, unusually sleepy, struggling to breathe, drooling or unable to swallow."
+ ],
+ "cks-flu": [
+  "First, for otherwise healthy people, advise rest, fluids and paracetamol or ibuprofen, and to stay away from work or school until recovered. Most get better within a week.",
+  "Prescribe an antiviral (oral oseltamivir 75 mg twice daily for 5 days, or inhaled zanamivir) when national surveillance shows flu is circulating, the person is in an at-risk group (65+, pregnant, chronic disease, immunosuppressed, morbid obesity), and treatment can start within 48 hours of symptoms (36 hours for zanamivir in children).",
+  "Consider oseltamivir for previously healthy people judged at serious risk of complications. If COVID-19 is possible, test (PCR, or lateral flow to guide), but don't delay antivirals if flu is highly likely.",
+  "Post-exposure prophylaxis (oseltamivir 75 mg once daily for 10 days, or zanamivir) for at-risk people who have had close contact with flu, aren't protected by vaccination this season, and can start within 48 hours (36 for zanamivir). In care home outbreaks, consider regardless of vaccination.",
+  "Admit complicated flu (pneumonia, breathlessness, sepsis, dehydration, worsening of underlying condition). Prevention: annual flu vaccine for eligible groups, including healthcare workers."
+ ],
+ "cks-osa": [
+  "First, suspect OSA with loud snoring, witnessed pauses in breathing, choking at night, and daytime sleepiness. Use the Epworth Sleepiness Scale and STOP-BANG questionnaire, and look at BMI, neck size and BP.",
+  "Refer urgently to a sleep clinic (seen within 4 weeks) if sleepiness affects a professional driver or safety-critical job (advise not to drive), pregnancy, before major surgery, or with learning disability or autism.",
+  "Refer routinely if suspected moderate or severe OSA, or mild OSA affecting quality of life. Children with snoring and big tonsils go to paediatric ENT; those with developmental conditions to paediatrics.",
+  "Advise weight loss, avoiding alcohol and sedatives (benzodiazepines, opioids) before bed, stopping smoking, and sleeping on the side.",
+  "Specialists confirm with a sleep study (AHI 5–14 mild, 15–30 moderate, over 30 severe) and offer CPAP first-line for moderate to severe OSA; a mandibular advancement device for mild. People with excessive sleepiness that affects driving must stop driving and tell the DVLA until controlled."
+ ],
+ "cks-palbreath": [
+  "First, use non-drug measures: keep the room cool, use a hand-held fan or open window, find good positions (sitting forward with elbows on knees), teach pursed-lip and breathing-control techniques, and explore fears about breathlessness.",
+  "Look for and treat reversible causes, if appropriate to the person's stage of illness and wishes: chest infection, pleural effusion, anaemia, heart failure, bronchospasm, PE.",
+  "For acute severe airway obstruction (stridor, SVCO), sit upright, give dexamethasone 16 mg orally or by injection, and arrange emergency management or admission if consistent with their wishes.",
+  "For persistent breathlessness, offer an opioid: oral morphine 1–2.5 mg every 4 hours as needed in opioid-naive people (or a low-dose MR preparation), titrated. If anxiety drives the breathlessness, add a benzodiazepine (lorazepam 0.5–1 mg sublingually).",
+  "Oxygen only helps if the person is hypoxic (sats 90% or less); don't start it routinely in the last days. In the terminal phase, use subcutaneous morphine and midazolam (as needed, then in a syringe driver)."
+ ],
+ "cks-palcough": [
+  "First, identify and treat the cause if appropriate to the stage of illness: chest infection, pleural effusion, heart failure, reflux, post-nasal drip, or a drug (ACE inhibitor).",
+  "Use non-drug measures: cool moving air, sitting upright (coughing is less effective lying flat), breathing control and effective coughing techniques taught by a physiotherapist, and humidified air or steam.",
+  "For a dry cough, start with simple linctus, then an opioid such as codeine linctus or low-dose oral morphine.",
+  "For a wet cough in someone able to cough, nebulised saline and chest physiotherapy help clear sputum. Antibiotics may help comfort by reducing thick infected sputum even if they won't change prognosis.",
+  "In the terminal phase, if cough is distressing, use oral morphine: 1–2.5 mg every 4 hours if opioid naive (2.5–5 mg if previously on opioids), titrated, converting to subcutaneous when needed. Seek specialist palliative advice if uncontrolled."
+ ],
+ "cks-palsecretions": [
+  "First, recognise that the person is likely to be dying (deteriorating day by day, drowsy, bed-bound, taking little food or fluid). Explain to the family that the noisy breathing ('death rattle') happens because they can't clear secretions, and the person is unlikely to be distressed by it.",
+  "Try conservative measures first: reposition the person on their side with the upper body raised to help drainage. Gentle suction only if available and tolerated.",
+  "If the noise is distressing to the person or family despite this, consider an antisecretory drug subcutaneously (off-label): glycopyrronium bromide or hyoscine butylbromide (Buscopan); hyoscine hydrobromide works but can cause sedation and confusion.",
+  "Monitor ideally every 4 hours and at least every 12 hours for benefit and side effects (dry mouth, urinary retention, delirium, agitation, sedation).",
+  "If secretions don't improve, change or stop the drug. Give regular mouth care and continue to support and explain to the family."
+ ],
+ "cks-sarcoid": [
+  "First, suspect sarcoidosis with bilateral hilar lymphadenopathy, persistent dry cough or breathlessness, erythema nodosum, eye symptoms (uveitis), skin lesions, fatigue or raised calcium. Löfgren's syndrome is fever, erythema nodosum, arthritis and hilar nodes.",
+  "Check FBC, U&E, calcium, LFT, serum ACE and urine; arrange a chest X-ray and ECG. Refer everyone with suspected sarcoidosis to the specialist for the organ involved (usually respiratory).",
+  "Urgent cardiology if there's an arrhythmia or impaired cardiac function. If the eyes may be involved, arrange baseline assessment by an optician or ophthalmologist.",
+  "In primary care, manage fatigue, low mood and pain, and advise stopping smoking, healthy eating and activity; signpost Sarcoidosis UK.",
+  "Many need only monitoring; all active treatment (oral steroids, immunosuppressants) is managed by specialists. After discharge, re-refer if new or worsening symptoms; shared care for drugs; pulmonary rehab or palliative care for progressive fibrotic disease."
+ ],
+ "cks-smoking": [
+  "First, ask about smoking at every opportunity and deliver very brief advice: the best way to stop is with support and medication. Refer to the local NHS stop smoking service, which is especially important for heavily dependent smokers.",
+  "The most effective approach is behavioural support plus medication: varenicline, combination nicotine replacement (patch plus a short-acting form such as gum, lozenge or inhalator), or a nicotine-containing e-cigarette. Agree a quit date.",
+  "Varenicline: start 1–2 weeks before the quit date and continue for 12 weeks (watch for nausea, mood change). Bupropion is an alternative, but avoid if seizure risk, eating disorder or bipolar disorder.",
+  "Pregnant or breastfeeding women: refer to the stop smoking service (CO testing at booking); NRT can be used, but not varenicline or bupropion. Young people 12–17: behavioural support and NRT.",
+  "For people not ready to stop: harm reduction (cutting down with NRT, temporary abstinence) and keep asking. When someone stops, levels of clozapine, olanzapine, theophylline and warfarin can change: monitor and reduce doses."
+ ],
+ "cks-sorethroat": [
+  "First, call 999 for suspected epiglottitis (don't examine the throat). Admit if breathing difficulty, dehydration, quinsy or other deep neck abscess, sepsis, or a rare cause (Kawasaki, diphtheria).",
+  "If the person takes a DMARD (methotrexate) or carbimazole, check an urgent FBC and withhold the drug until the result (agranulocytosis). If on chemotherapy, after transplant or otherwise immunosuppressed, seek immediate specialist advice.",
+  "Use FeverPAIN or Centor to guide antibiotics. FeverPAIN 0–1 or Centor 0–2: no antibiotic. FeverPAIN 2–3: no antibiotic or a back-up prescription; antibiotics only shorten symptoms by about 16 hours.",
+  "FeverPAIN 4–5 or Centor 3–4: consider an immediate or back-up antibiotic: phenoxymethylpenicillin 500 mg four times daily (or 1 g twice daily) for 5–10 days; clarithromycin or erythromycin if allergic. Immediate antibiotics if very unwell or high risk.",
+  "Advise paracetamol or ibuprofen, fluids, and medicated lozenges or sprays. Most improve within a week. Return if not improving after a week, worsening, or difficulty swallowing or breathing."
+ ],
+ "cks-tb": [
+  "First, suspect TB with a cough over 3 weeks, fever, night sweats, weight loss or haemoptysis, especially in risk groups: born in a high-prevalence country, homeless, prison, drug or alcohol use, HIV, immunosuppression, close contacts.",
+  "Arrange a chest X-ray and three sputum samples (including one early morning) for microscopy and culture. Don't delay referral waiting for culture if TB is strongly suspected.",
+  "Admit if very unwell or with complex social needs (e.g. homelessness). Otherwise refer urgently to the local multidisciplinary TB team. TB is notifiable to UKHSA.",
+  "Specialists treat active TB with 6 months of isoniazid (with pyridoxine) and rifampicin, plus pyrazinamide and ethambutol for the first 2 months. CNS TB needs longer treatment with steroids. Drug-resistant TB is more complex.",
+  "Support adherence (directly observed therapy if needed). Warn that rifampicin turns urine orange and reduces the pill, warfarin and other drug levels; monitor LFTs and visual acuity (ethambutol). Screen for latent TB before biologics and in contacts and new entrants; treat latent TB with 3 months rifampicin + isoniazid or 6 months isoniazid."
+ ],
+ "cks-pertussis": [
+  "First, admit people with significant breathing problems (apnoea, severe paroxysms, cyanosis) or complications (seizures, pneumonia). Have a low threshold for infants 6 months or younger. Tell the hospital so they can isolate.",
+  "If the cough started within the last 21 days, prescribe a macrolide: under 1 month, clarithromycin; older children and non-pregnant adults, azithromycin or clarithromycin; pregnant women, erythromycin. Co-trimoxazole if macrolides are unsuitable (not in pregnancy or under 6 weeks).",
+  "Confirm with a nasopharyngeal swab PCR (early) or serology/oral fluid antibody test (after 2 weeks). Notify UKHSA on clinical suspicion; don't wait for results.",
+  "Explain the cough may last weeks to 3 months even with antibiotics (the '100-day cough'). Exclude from school, nursery or work until 48 hours of antibiotics, or 21 days from cough onset if untreated; health workers must inform occupational health.",
+  "Health protection arranges antibiotic prophylaxis for priority contacts (infants, pregnant women, those who work with them). Prevention: pertussis vaccine in every pregnancy (ideally 16–32 weeks) and the childhood schedule."
+ ]
+});

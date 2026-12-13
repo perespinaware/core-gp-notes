@@ -607,3 +607,177 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-rhinitis": {
+  "h": "When to suspect",
+  "p": [
+   "Sneezing, itchy watery nose, blockage, itchy eyes",
+   "Seasonal (pollen) or perennial (house dust mite, pets)",
+   "Personal or family history of atopy, asthma, eczema",
+   "One-sided blockage, bleeding, pain or loss of smell: not simple rhinitis"
+  ]
+ },
+ "cks-asthma": {
+  "h": "When to suspect",
+  "p": [
+   "Wheeze, breathlessness, chest tightness, cough",
+   "Worse at night, early morning, with exercise, cold air or allergens",
+   "Personal or family history of atopy",
+   "Objective evidence: raised FeNO, eosinophilia, reversibility or PEF variability"
+  ]
+ },
+ "cks-bronchiectasis": {
+  "h": "When to suspect",
+  "p": [
+   "Chronic cough with daily purulent sputum",
+   "Recurrent chest infections, haemoptysis",
+   "Coarse crackles, clubbing",
+   "Past severe pneumonia, TB, whooping cough; RA, IBD, immunodeficiency"
+  ]
+ },
+ "cks-chestinf": {
+  "h": "When to suspect",
+  "p": [
+   "Acute bronchitis: cough with or without sputum, no focal chest signs",
+   "Pneumonia: fever, breathlessness, pleuritic pain, focal crackles or bronchial breathing",
+   "Older person: confusion, falls, raised RR",
+   "CRB-65 2+ or sats under 92%: hospital"
+  ]
+ },
+ "cks-copd": {
+  "h": "When to suspect",
+  "p": [
+   "Smoker or ex-smoker over 35 with breathlessness on exertion",
+   "Chronic cough, regular sputum, frequent winter 'bronchitis'",
+   "Wheeze, reduced exercise tolerance",
+   "Post-bronchodilator FEV₁/FVC under 0.7"
+  ]
+ },
+ "cks-cold": {
+  "h": "When to suspect",
+  "p": [
+   "Runny or blocked nose, sneezing, sore throat, mild cough",
+   "Mild fever, malaise; peaks day 2–3",
+   "Settles within 7–10 days",
+   "Worsening after initial improvement or breathing difficulty: look for complications"
+  ]
+ },
+ "cks-cough": {
+  "h": "When to suspect",
+  "p": [
+   "Acute: under 3 weeks, usually viral",
+   "Chronic: over 8 weeks: asthma, GORD, rhinitis, ACE inhibitor, smoking",
+   "Red flags: haemoptysis, weight loss, night sweats, smoker 40+",
+   "Sudden cough after choking: foreign body"
+  ]
+ },
+ "cks-coughkids": {
+  "h": "When to suspect",
+  "p": [
+   "Infant with coryza then cough, wheeze or crackles, poor feeding: bronchiolitis",
+   "Fever, fast breathing, focal crackles: pneumonia",
+   "Wheeze with colds, responds to salbutamol: viral-induced wheeze",
+   "Red flags: grunting, recession, sats under 92%, apnoea, cyanosis"
+  ]
+ },
+ "cks-croup": {
+  "h": "When to suspect",
+  "p": [
+   "Barking 'seal-like' cough, hoarse voice",
+   "Stridor, worse at night and when upset",
+   "Age 6 months to 3 years, after a cold",
+   "Drooling, toxic, can't swallow: epiglottitis"
+  ]
+ },
+ "cks-flu": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden fever, muscle aches, headache, dry cough, exhaustion",
+   "During the flu season when flu is circulating",
+   "At-risk: 65+, pregnant, chronic disease, immunosuppressed",
+   "Breathlessness, chest pain, confusion: complicated flu"
+  ]
+ },
+ "cks-osa": {
+  "h": "When to suspect",
+  "p": [
+   "Loud snoring with witnessed apnoeas or choking",
+   "Excessive daytime sleepiness (Epworth over 10), unrefreshing sleep",
+   "Obesity, large neck, resistant hypertension, AF",
+   "Child: snoring, pauses, bedwetting, poor attention, big tonsils"
+  ]
+ },
+ "cks-palbreath": {
+  "h": "When to suspect",
+  "p": [
+   "Breathlessness at rest or on minimal exertion in advanced illness",
+   "Anxiety and panic with breathlessness",
+   "Sudden worsening: infection, effusion, PE, SVCO",
+   "Stridor: airway obstruction (emergency)"
+  ]
+ },
+ "cks-palcough": {
+  "h": "When to suspect",
+  "p": [
+   "Persistent dry or wet cough in advanced illness",
+   "Disturbing sleep, causing pain, vomiting or fatigue",
+   "Look for infection, effusion, heart failure, reflux",
+   "Drug cause: ACE inhibitor"
+  ]
+ },
+ "cks-palsecretions": {
+  "h": "When to suspect",
+  "p": [
+   "Last days of life: drowsy, bed-bound, minimal intake",
+   "Gurgling or rattling breathing",
+   "Unable to swallow or cough secretions",
+   "Distress in the person (rare) or the family"
+  ]
+ },
+ "cks-sarcoid": {
+  "h": "When to suspect",
+  "p": [
+   "Bilateral hilar lymphadenopathy on CXR",
+   "Dry cough, breathlessness, fatigue",
+   "Erythema nodosum, uveitis, skin plaques",
+   "Raised calcium or ACE; arrhythmia or heart block"
+  ]
+ },
+ "cks-smoking": {
+  "h": "When to suspect",
+  "p": [
+   "Every smoker: ask, advise, act",
+   "High dependence: smoking within 30 minutes of waking, 20+ a day",
+   "Pregnancy: CO 4 ppm+ at booking",
+   "Smoking-related disease: COPD, CVD, PAD, cancer"
+  ]
+ },
+ "cks-sorethroat": {
+  "h": "When to suspect",
+  "p": [
+   "Sore throat with fever, purulent tonsils, no cough: likely strep",
+   "Severe one-sided pain, trismus, uvula deviation: quinsy",
+   "Drooling, stridor, toxic: epiglottitis",
+   "On carbimazole or DMARDs: agranulocytosis"
+  ]
+ },
+ "cks-tb": {
+  "h": "When to suspect",
+  "p": [
+   "Cough over 3 weeks, haemoptysis",
+   "Fever, night sweats, weight loss",
+   "High-prevalence country, homeless, HIV, immunosuppressed, contact",
+   "Painless lymph nodes (often neck)"
+  ]
+ },
+ "cks-pertussis": {
+  "h": "When to suspect",
+  "p": [
+   "Paroxysms of coughing with inspiratory 'whoop' or vomiting after coughing",
+   "Well between paroxysms; cough over 2 weeks",
+   "Infants: apnoea or cyanosis without whoop",
+   "Unvaccinated or exposed; adults: persistent cough"
+  ]
+ }
+});
