@@ -775,5 +775,390 @@ algabs:[{"k": 1, "s": "Most specific for SLE?", "o": ["Anti-dsDNA", "ANA", "RF",
  {k:3,s:"At 36 weeks platelets 85, BP 160/100, RUQ pain. Likely?",o:["HELLP syndrome","Gestational thrombocytopenia","ITP","Normal"],e:"Step 3."},
  {k:4,s:"A toddler drinks 1 litre of cow's milk daily and is pale. Likely?",o:["Iron deficiency anaemia","Leukaemia","Thalassaemia","Lead poisoning"],e:"Step 4."},
  {k:5,s:"A well child has petechiae 2 weeks after a viral illness; FBC platelets 20, otherwise normal. Likely?",o:["ITP (refer same day)","Leukaemia certain","Meningococcal","Normal"],e:"Step 4: ITP but needs same-day assessment."}
+],
+"cv-chd":[
+ {k:1,s:"A 4-year-old with a fever has a soft systolic murmur at the left sternal edge that changes when lying down; otherwise well. Likely?",o:["Innocent murmur","VSD","Aortic stenosis","PDA"],e:"Step 1: the S's of an innocent murmur."},
+ {k:2,s:"A baby has weak femoral pulses and a high right arm BP. Suspect?",o:["Coarctation of the aorta","ASD","PDA","Innocent murmur"],e:"Step 2: radiofemoral delay."},
+ {k:3,s:"Which heart lesion is typical in Down syndrome?",o:["AVSD","Coarctation","Ebstein's","Pulmonary stenosis"],e:"Step 3."},
+ {k:4,s:"A 4-week-old sweats and tires with feeds and isn't gaining weight; murmur present. Action?",o:["Same-day paediatrics (heart failure)","Change formula","Review in 2 weeks","Reassure"],e:"Step 4."},
+ {k:5,s:"A child has fever for 6 days, red lips, conjunctivitis and rash. Treatment?",o:["IV immunoglobulin + aspirin, echo","Amoxicillin","Steroids alone","Antihistamine"],e:"Step 5: Kawasaki."}
+],
+"cv-vasc":[
+ {k:1,s:"Sudden tearing chest pain to the back, BP 170/100 right arm, 140/90 left. Action?",o:["999 (aortic dissection)","GTN and review","ECG and troponin in surgery","Analgesia"],e:"Step 1."},
+ {k:2,s:"After a left carotid TIA, ultrasound shows 75% symptomatic stenosis. Management?",o:["Endarterectomy within 2 weeks","Aspirin only","Repeat scan in 6 months","Warfarin"],e:"Step 2."},
+ {k:3,s:"A 45-year-old woman with new Raynaud's, finger ulcers and tight skin. Next?",o:["ANA, ESR, FBC and refer","Reassure","Nifedipine only","Beta-blocker"],e:"Step 3: secondary Raynaud's."},
+ {k:4,s:"Primary Raynaud's not controlled by warmth and stopping smoking. Drug?",o:["Modified-release nifedipine","Propranolol","Aspirin","Amlodipine is contraindicated"],e:"Step 4."},
+ {k:5,s:"BP falls from 140/80 lying to 115/70 standing at 2 minutes. First step?",o:["Review drugs (e.g. doxazosin, diuretics)","Start fludrocortisone","Midodrine","Admit"],e:"Step 5."}
+],
+"st-sens":[
+ {k:1,s:"A test is positive in 90 of 100 people with disease. What is this?",o:["Sensitivity 90%","Specificity 90%","PPV 90%","NPV 90%"],e:"Step 2: TP/(TP+FN)."},
+ {k:2,s:"Of 200 people without disease, 180 test negative. Specificity?",o:["90%","80%","10%","95%"],e:"Step 3: TN/(TN+FP)=180/200."},
+ {k:3,s:"A highly sensitive test is negative. What can you conclude?",o:["Disease is effectively ruled out (SnNout)","Disease is ruled in","Nothing","Repeat"],e:"Step 4."},
+ {k:4,s:"Prevalence of a disease doubles. What happens to sensitivity?",o:["Unchanged","Doubles","Halves","Falls"],e:"Step 5."},
+ {k:5,s:"Sensitivity 80%, specificity 90%. LR+?",o:["8","0.22","0.8","9"],e:"Step 5: 0.8/(1−0.9)=8."}
+],
+"st-ppv":[
+ {k:1,s:"TP 40, FP 60, FN 10, TN 890. PPV?",o:["40%","80%","94%","99%"],e:"Step 2: 40/(40+60)."},
+ {k:2,s:"Using the same table, NPV?",o:["About 99%","40%","80%","90%"],e:"Step 3: 890/900."},
+ {k:3,s:"A test is used in a low-prevalence screening population. Effect on PPV?",o:["Falls","Rises","Unchanged","Doubles"],e:"Step 4."},
+ {k:4,s:"Why does screening low-risk people cause harm?",o:["Many false positives","Many false negatives","Low sensitivity","High PPV"],e:"Step 5."},
+ {k:5,s:"NICE NG12 refers for suspected cancer when the PPV of symptoms is:",o:["3% or more","10%","1%","50%"],e:"Step 5."}
+],
+"ad-contract":[
+ {k:1,s:"Which contract can be held by a private company, often time-limited?",o:["APMS","GMS","PMS","QOF"],e:"Step 1."},
+ {k:2,s:"Global sum payments are weighted by:",o:["Carr–Hill formula","QOF points","Number of GPs","List turnover only"],e:"Step 2."},
+ {k:3,s:"QOF is:",o:["A voluntary incentive scheme","A mandatory contract","A CQC inspection","An enhanced service"],e:"Step 3."},
+ {k:4,s:"A patient declines a diabetes review after 3 invitations. QOF term?",o:["Personalised care adjustment","Exception","Removal","Breach"],e:"Step 4."},
+ {k:5,s:"PCNs typically cover:",o:["30,000–50,000 patients","5,000","500,000","1 million"],e:"Step 5."}
+],
+"lt-principles":[
+ {k:1,s:"An 81-year-old with 7 conditions and 14 medicines, 3 admissions this year. Approach?",o:["NG56 tailored approach: ask goals and priorities","Add more drugs to reach targets","Refer to every specialist","Discharge from care"],e:"Step 3."},
+ {k:2,s:"What helps reduce treatment burden?",o:["Combined reviews in one appointment","Separate clinics for each condition","More frequent bloods","More referrals"],e:"Step 2."},
+ {k:3,s:"A frail patient's HbA1c target can be:",o:["Relaxed (personalised care adjustment)","Always 48","Ignored completely","Lower than 48"],e:"Step 5."},
+ {k:4,s:"A lonely older patient with multiple LTCs. Option?",o:["Social prescribing","Antidepressant first","Admission","Nothing"],e:"Step 5."},
+ {k:5,s:"Care planning should be:",o:["Shared decision-making around their goals","Led by QOF targets only","Specialist-led","Fixed annually"],e:"Step 4."}
+],
+"lt-polypharm":[
+ {k:1,s:"An 80-year-old on amlodipine develops ankle swelling and is started on furosemide. What is this?",o:["Prescribing cascade","Appropriate care","Drug interaction","Allergy"],e:"Step 1."},
+ {k:2,s:"Which tool helps identify inappropriate drugs in older people?",o:["STOPP/START","FRAX","QRISK3","CHA₂DS₂-VASc"],e:"Step 2."},
+ {k:3,s:"A patient with diarrhoea and vomiting on metformin, ramipril and dapagliflozin. Advice?",o:["Pause them until eating and drinking (sick day rules)","Double fluids only","Continue all","Stop permanently"],e:"Step 3."},
+ {k:4,s:"Lithium monitoring includes:",o:["Levels every 3 months; U&E, TFT, calcium every 6 months","Annual levels only","FBC monthly","None once stable"],e:"Step 4."},
+ {k:5,s:"Amiodarone monitoring includes:",o:["TFT and LFT every 6 months","Lithium levels","Annual ECG only","Glucose"],e:"Step 5."}
+],
+"lt-diabetes":[
+ {k:1,s:"HbA1c 44 in a 52-year-old. What register?",o:["Non-diabetic hyperglycaemia","Type 2 diabetes","None","Pre-diabetes isn't recorded"],e:"Step 1."},
+ {k:2,s:"Which is one of the 8 care processes?",o:["Urine ACR","CA125","ECG","Spirometry"],e:"Step 2."},
+ {k:3,s:"A type 2 diabetic on gliclazide. HbA1c target?",o:["53","48","58","64"],e:"Step 3."},
+ {k:4,s:"A type 2 diabetic with heart failure on metformin. Add?",o:["SGLT2 inhibitor (dapagliflozin)","Pioglitazone","Gliclazide","Saxagliptin"],e:"Step 4."},
+ {k:5,s:"NDH management:",o:["NHS Diabetes Prevention Programme and yearly HbA1c","Metformin for all","No follow-up","Insulin"],e:"Step 5."}
+],
+"lt-cardiorenal":[
+ {k:1,s:"How is CKD confirmed?",o:["Two results at least 3 months apart","One eGFR under 60","Ultrasound","ACR once"],e:"Step 1."},
+ {k:2,s:"BP target for an 84-year-old with hypertension:",o:["Under 150/90","Under 130/80","Under 140/90","Under 120/80"],e:"Step 2."},
+ {k:3,s:"HFrEF on ramipril and bisoprolol, still symptomatic. Add?",o:["Spironolactone and/or dapagliflozin","Amlodipine","Diltiazem","Nothing"],e:"Step 3."},
+ {k:4,s:"CKD with ACR 35, diabetic. Add?",o:["ACE inhibitor (ramipril) and SGLT2 inhibitor","Nothing","Furosemide","NSAID"],e:"Step 4."},
+ {k:5,s:"KFRE 5-year risk 7%. Action?",o:["Refer to nephrology","Recheck in 5 years","Reassure","Stop statin"],e:"Step 5."}
+],
+"lt-resp":[
+ {k:1,s:"COPD is confirmed by:",o:["Post-bronchodilator FEV₁/FVC under 0.7","FeNO 50","CXR","Peak flow only"],e:"Step 1."},
+ {k:2,s:"An asthmatic uses salbutamol 5 times a week. What does this mean?",o:["Poor control: review and step up","Good control","Normal","Reduce ICS"],e:"Step 3."},
+ {k:3,s:"After an asthma attack treated in A&E, review within:",o:["2 working days","2 weeks","1 month","At annual review"],e:"Step 4."},
+ {k:4,s:"COPD MRC 3 with breathlessness. Offer?",o:["Pulmonary rehabilitation","Home oxygen","Theophylline","Antibiotics"],e:"Step 5."},
+ {k:5,s:"Asthma not controlled on low-dose MART. Next?",o:["Moderate-dose MART","Add theophylline","Oral steroids long term","Stop ICS"],e:"Step 4."}
+],
+"lt-mskendo":[
+ {k:1,s:"A woman on levothyroxine starts iron tablets. Advice?",o:["Take 4 hours apart","Take together","Stop levothyroxine","Double dose"],e:"Step 1."},
+ {k:2,s:"A woman has taken alendronic acid for 5 years. Action?",o:["Review for drug holiday","Continue for life","Stop and never review","Switch to denosumab"],e:"Step 2."},
+ {k:3,s:"A patient wants to stop denosumab. Advice?",o:["Not without a follow-on bisphosphonate","Fine to stop","Taper over a month","Switch to calcium"],e:"Step 2: rebound fractures."},
+ {k:4,s:"Gout urate target with tophi?",o:["Under 300","Under 360","Under 420","Under 500"],e:"Step 3."},
+ {k:5,s:"Starting allopurinol, how to prevent flares?",o:["Colchicine cover","Stop it if flares","Aspirin","Diuretics"],e:"Step 3."}
+],
+"lt-neuromh":[
+ {k:1,s:"A 24-year-old woman on valproate. What must be in place?",o:["Pregnancy Prevention Programme","Annual EEG","Nothing","Folic acid only"],e:"Step 1."},
+ {k:2,s:"A Parkinson's patient admitted can't take levodopa orally. Risk?",o:["Neuroleptic malignant-like syndrome","Nothing","Seizures","Hypoglycaemia"],e:"Step 2."},
+ {k:3,s:"Dementia care plan review should be:",o:["Face-to-face at least yearly","Every 5 years","Phone only","Not needed"],e:"Step 3."},
+ {k:4,s:"Patients with SMI need an annual:",o:["Physical health check","EEG","MRI","Psychiatric admission"],e:"Step 4."},
+ {k:5,s:"A 22-year-old starts sertraline. When to review?",o:["Within 1 week","2 weeks","4 weeks","3 months"],e:"Step 5: under 25 or suicide risk."}
+],
+"ol-osteo":[
+ {k:1,s:"A 68-year-old fractures her wrist falling from standing. Next?",o:["Assess fracture risk (FRAX) ± DEXA","Reassure","Calcium only","X-ray spine"],e:"Steps 1, 2."},
+ {k:2,s:"DEXA T-score −2.7. Diagnosis?",o:["Osteoporosis","Osteopenia","Normal","Osteomalacia"],e:"Step 2."},
+ {k:3,s:"New vertebral fracture in a 60-year-old. Additional test?",o:["Myeloma screen","CA125","TFT only","HbA1c"],e:"Step 3."},
+ {k:4,s:"How should alendronic acid be taken?",o:["Fasting, upright, with water, 30 min before food","With breakfast","At night","With milk"],e:"Step 4."},
+ {k:5,s:"A woman on zoledronic acid for 3 years. Action?",o:["Review for drug holiday","Continue indefinitely","Switch to oral","Stop all bone care"],e:"Step 5."}
+],
+"ol-nutrition":[
+ {k:1,s:"MUST score 2. Risk?",o:["High risk of malnutrition","Low","Medium","Not applicable"],e:"Step 1."},
+ {k:2,s:"First step for malnourished older person?",o:["Food first (fortified food)","Oral supplements first","PEG","Appetite stimulants"],e:"Step 2."},
+ {k:3,s:"Sudden distortion of straight lines in one eye. Action?",o:["Macular clinic within 1 week","Optician routine","Reassure","Glasses"],e:"Step 3."},
+ {k:4,s:"Older person with insomnia. First line?",o:["CBT-I and sleep hygiene","Zopiclone","Diazepam","Promethazine"],e:"Step 4."},
+ {k:5,s:"Driving licence renewal begins at:",o:["70, then every 3 years","65","75","80"],e:"Step 5."}
+],
+"dm-other":[
+ {k:1,s:"Coin-shaped itchy plaques on legs. Treatment?",o:["Emollients plus potent steroid","Hydrocortisone 1%","Antifungal","Antibiotics"],e:"Step 1: discoid eczema."},
+ {k:2,s:"A 20-year-old with sweaty palms, not at night. First line?",o:["Aluminium chloride 20%","Botulinum","Oxybutynin","Sympathectomy"],e:"Step 2."},
+ {k:3,s:"New generalised night sweats in a 50-year-old. Action?",o:["Investigate (TB, lymphoma, thyroid)","Aluminium chloride","Reassure","HRT"],e:"Step 3."},
+ {k:4,s:"Itchy bottom at night in a child. Treat household with?",o:["Mebendazole","Hydrocortisone","Clotrimazole","Permethrin"],e:"Step 4."},
+ {k:5,s:"High-risk patient for pressure ulcers. Reposition every:",o:["4 hours","6 hours","12 hours","24 hours"],e:"Step 5."}
+],
+"ms-back":[
+ {k:1,s:"Back pain with saddle numbness and urinary retention. Action?",o:["Immediate emergency MRI","Physio","NSAIDs","Review in 2 weeks"],e:"Step 2."},
+ {k:2,s:"Acute non-specific back pain. Imaging?",o:["None","X-ray","MRI","CT"],e:"Step 3."},
+ {k:3,s:"First-line drug for back pain?",o:["NSAID (ibuprofen/naproxen)","Paracetamol alone","Gabapentin","Diazepam"],e:"Step 5."},
+ {k:4,s:"Sciatica: which drug is NOT recommended?",o:["Gabapentin","Ibuprofen","Codeine short term","Naproxen"],e:"Step 5."},
+ {k:5,s:"High STarT Back score. Add?",o:["Psychological approaches with exercise","Opioids","Belts","Acupuncture"],e:"Step 4."}
+],
+"ms-oa":[
+ {k:1,s:"A 60-year-old with knee pain on walking and 15 min morning stiffness. Imaging?",o:["Not needed: clinical diagnosis","X-ray","MRI","CT"],e:"Step 1."},
+ {k:2,s:"Core treatment for everyone with OA?",o:["Therapeutic exercise","Paracetamol","Opioids","Injection"],e:"Step 3."},
+ {k:3,s:"First-line drug for knee OA?",o:["Topical NSAID","Paracetamol","Codeine","Glucosamine"],e:"Step 4."},
+ {k:4,s:"A flare of knee OA needing short-term relief. Option?",o:["Intra-articular steroid","Antibiotics","Hyaluronic acid","Strong opioid"],e:"Step 5."},
+ {k:5,s:"Referral for joint replacement should be based on:",o:["Symptoms and function","BMI","Age","X-ray severity"],e:"Step 5."}
+],
+"ms-regional":[
+ {k:1,s:"Shoulder stiffness with loss of external rotation in a diabetic. Diagnosis?",o:["Frozen shoulder","Rotator cuff tear","OA","Bursitis"],e:"Step 1."},
+ {k:2,s:"Night tingling of thumb and index finger in pregnancy. First line?",o:["Night wrist splint","Surgery","Gabapentin","Steroid injection always"],e:"Step 4."},
+ {k:3,s:"Heel pain on first steps in the morning. Diagnosis?",o:["Plantar fasciitis","Achilles rupture","Gout","Stress fracture"],e:"Step 3."},
+ {k:4,s:"Steroid injection consent should mention:",o:["Flare, skin atrophy, raised glucose","No side effects","Permanent cure","Infection only"],e:"Step 5."},
+ {k:5,s:"Which drug raises tendinopathy risk?",o:["Ciprofloxacin","Amoxicillin","Paracetamol","Omeprazole"],e:"Step 5."}
+],
+"ms-children":[
+ {k:1,s:"A 13-year-old overweight boy has knee pain and a limp. Suspect?",o:["SUFE: frog-leg X-ray","Osgood–Schlatter","Growing pains","Perthes"],e:"Steps 1, 3."},
+ {k:2,s:"A 4-year-old is febrile and won't weight-bear. Action?",o:["Same-day (septic arthritis)","Ibuprofen and review","X-ray in a week","Reassure"],e:"Step 2."},
+ {k:3,s:"A well 5-year-old limps after a cold, afebrile. Likely?",o:["Transient synovitis","Perthes","SUFE","Septic arthritis"],e:"Step 1."},
+ {k:4,s:"DDH risk factors include:",o:["Breech, family history, firstborn girl","Prematurity only","Boys","Caesarean"],e:"Step 4."},
+ {k:5,s:"Night leg pain in both legs, normal exam, running normally. Likely?",o:["Growing pains","Leukaemia","Osteosarcoma","JIA"],e:"Step 5."}
+],
+"ms-gca":[
+ {k:1,s:"A 72-year-old has temporal headache and jaw claudication, no visual symptoms. Action?",o:["Prednisolone 40–60 mg today and fast-track referral","Wait for biopsy before steroids","ESR only","Triptan"],e:"Step 2."},
+ {k:2,s:"Same patient with transient visual loss. Action?",o:["Same-day ophthalmology","Routine rheumatology","Aspirin only","Review tomorrow"],e:"Step 2."},
+ {k:3,s:"Long-term prednisolone. Add?",o:["Bone protection, PPI if needed, steroid card","Nothing","Calcium only","Insulin"],e:"Step 3."},
+ {k:4,s:"A child with purpura on buttocks, joint pain, abdominal pain. Check?",o:["Urine dipstick and BP","CK","ESR only","Platelets only"],e:"Step 3."},
+ {k:5,s:"Isolated raised ALP, normal calcium, bone pain. Suspect?",o:["Paget's disease","Osteomalacia","Myeloma","Hyperparathyroidism"],e:"Step 4."}
+],
+"ms-neck":[
+ {k:1,s:"Clumsy hands, unsteady gait, brisk reflexes. Diagnosis?",o:["Cervical myelopathy: urgent spinal referral","Radiculopathy","Carpal tunnel","Peripheral neuropathy"],e:"Step 2."},
+ {k:2,s:"Neck pain radiating down the arm in a C6 dermatome. Likely?",o:["Cervical radiculopathy","Myelopathy","Shoulder OA","Angina"],e:"Step 1."},
+ {k:3,s:"After a minor fall, which rule decides C-spine imaging?",o:["Canadian C-spine rule","Wells","CRB-65","Ottawa ankle"],e:"Step 3."},
+ {k:4,s:"Achilles tendinopathy. First line?",o:["Eccentric loading 12 weeks","Steroid injection into tendon","Rest for 6 months","Surgery"],e:"Step 5."},
+ {k:5,s:"Radiculopathy with progressive weakness. Action?",o:["Refer urgently","Physio only","Reassure","NSAIDs for 3 months"],e:"Step 4."}
+],
+"ms-septic":[
+ {k:1,s:"Hot swollen knee, temperature 37.2, CRP normal. Action?",o:["Same-day assessment; aspirate before antibiotics","Reassure (normal CRP)","Oral antibiotics","Steroid injection"],e:"Step 1."},
+ {k:2,s:"A knee replacement now painful and oozing. Action?",o:["Same-day orthopaedics","Oral flucloxacillin","Physio","Steroid injection"],e:"Step 2."},
+ {k:3,s:"Arthritis 2 weeks after chlamydia. Management?",o:["NSAIDs; treat STI and partners","Steroid injection only","Methotrexate","Nothing"],e:"Step 3."},
+ {k:4,s:"A 15-year-old with night pain and swelling around the knee. Action?",o:["X-ray within 48 h","Physio","Reassure","MRI routine"],e:"Step 4."},
+ {k:5,s:"A patient on methotrexate develops cellulitis. Action?",o:["Hold methotrexate during infection","Continue","Double dose","Switch to steroids"],e:"Step 5."}
+],
+"ms-tests":[
+ {k:1,s:"Most specific antibody for RA?",o:["Anti-CCP","RF","ANA","ANCA"],e:"Step 1."},
+ {k:2,s:"When to measure urate after a gout flare?",o:["2+ weeks after it settles","During the flare","Never","Same day"],e:"Step 2."},
+ {k:3,s:"Best imaging for tendon or effusion?",o:["Ultrasound","X-ray","CT","Bone scan"],e:"Step 3."},
+ {k:4,s:"Muscle pain on atorvastatin, CK 6× normal. Action?",o:["Stop the statin","Continue","Add CoQ10","Reduce dose only"],e:"Step 5."},
+ {k:5,s:"A 4-year-old boy uses hands to climb up his legs to stand. Test?",o:["CK (Duchenne)","TFT","ESR","Vitamin D"],e:"Step 5."}
+],
+"sh-chlam":[
+ {k:1,s:"Best sample for chlamydia in women?",o:["Vulvovaginal swab (NAAT)","Urine","HVS","Blood"],e:"Step 2."},
+ {k:2,s:"Unprotected sex 5 days ago, wants testing. Advice?",o:["Test now and repeat at 2 weeks","Test now is reliable","Wait 3 months","No testing"],e:"Step 3."},
+ {k:3,s:"Chlamydia treatment (not pregnant)?",o:["Doxycycline 100 mg twice daily 7 days","Azithromycin 1 g","Amoxicillin","Ceftriaxone"],e:"Step 4."},
+ {k:4,s:"Chlamydia in pregnancy. Treatment?",o:["Azithromycin with test of cure","Doxycycline","Ciprofloxacin","None"],e:"Step 4."},
+ {k:5,s:"A 20-year-old treated for chlamydia. Retest when?",o:["3 months","1 week","1 year","Not needed"],e:"Step 5."}
+],
+"sh-gc":[
+ {k:1,s:"Before treating gonorrhoea, take:",o:["Culture","Blood test","Urine dip","Nothing"],e:"Step 2."},
+ {k:2,s:"Gonorrhoea treatment?",o:["Ceftriaxone 1 g IM","Ciprofloxacin","Doxycycline","Azithromycin alone"],e:"Step 3."},
+ {k:3,s:"Pelvic pain, cervical motion tenderness, negative swabs. Action?",o:["Treat as PID","Reassure","Wait for repeat swabs","Ultrasound only"],e:"Step 4."},
+ {k:4,s:"PID outpatient regimen?",o:["Ceftriaxone IM + doxycycline + metronidazole 14 days","Amoxicillin 7 days","Metronidazole alone","Azithromycin"],e:"Step 4."},
+ {k:5,s:"Pregnant with PID. Action?",o:["Admit","Outpatient","No treatment","Doxycycline"],e:"Step 4."}
+],
+"sh-ulcers":[
+ {k:1,s:"Multiple painful vulval ulcers and dysuria. Likely?",o:["Genital herpes","Syphilis","Chancroid","Warts"],e:"Step 1."},
+ {k:2,s:"Herpes first episode. Treatment?",o:["Aciclovir 400 mg three times daily 5 days","Penicillin","Podophyllotoxin","No treatment"],e:"Step 3."},
+ {k:3,s:"A painless penile ulcer. Next?",o:["Syphilis testing (swab, serology) and HIV","Aciclovir","Reassure","Antifungal"],e:"Step 2."},
+ {k:4,s:"Genital warts in pregnancy. Avoid?",o:["Podophyllotoxin","Cryotherapy","Observation","Imiquimod is first line in pregnancy"],e:"Step 5."},
+ {k:5,s:"First-episode genital herpes at 32 weeks. Delivery?",o:["Caesarean recommended","Vaginal","Induction now","No change"],e:"Step 5."}
+],
+"sh-hiv":[
+ {k:1,s:"A 30-year-old has fever, rash and sore throat 3 weeks after condomless sex. Consider?",o:["HIV seroconversion: test","Glandular fever only","Strep throat","Measles"],e:"Step 1."},
+ {k:2,s:"4th-generation HIV test window period?",o:["45 days","2 weeks","3 months","6 months"],e:"Step 2."},
+ {k:3,s:"Shingles in a 35-year-old. Offer?",o:["HIV test (indicator condition)","Nothing","Varicella vaccine","Steroids"],e:"Step 1."},
+ {k:4,s:"A patient on ritonavir-boosted ART needs a statin. Avoid?",o:["Simvastatin","Atorvastatin (low dose with care)","Pravastatin","Rosuvastatin"],e:"Step 5."},
+ {k:5,s:"On cobicistat-boosted ART, starts fluticasone nasal spray, now cushingoid. Why?",o:["Interaction raising steroid levels","Allergy","Coincidence","HIV progression"],e:"Step 5."}
+],
+"sh-prep":[
+ {k:1,s:"PrEP drug?",o:["Tenofovir disoproxil + emtricitabine","Doxycycline","Aciclovir","Azithromycin"],e:"Step 1."},
+ {k:2,s:"Before starting PrEP, check:",o:["HIV test and renal function","LFT only","ECG","Nothing"],e:"Step 2."},
+ {k:3,s:"Exposure 80 hours ago. PEPSE?",o:["Too late (72 h maximum)","Start now","Start within a week","Only if source positive"],e:"Step 3."},
+ {k:4,s:"Which vaccine is offered to eligible GBMSM for gonorrhoea?",o:["4CMenB","MMR","BCG","Hepatitis E"],e:"Step 4."},
+ {k:5,s:"PEPSE course length?",o:["28 days","7 days","3 months","Single dose"],e:"Step 3."}
+],
+"sh-young":[
+ {k:1,s:"A 15-year-old wants contraception. Framework?",o:["Fraser criteria","Must tell parents","Refuse","Police report"],e:"Step 1."},
+ {k:2,s:"A 12-year-old is sexually active. Action?",o:["Safeguarding referral always","Contraception and confidentiality","Reassure","Tell school only"],e:"Step 2."},
+ {k:3,s:"A 15-year-old has a 24-year-old 'boyfriend' who buys her gifts. Concern?",o:["Child sexual exploitation","Normal relationship","None","Contraception only"],e:"Step 3."},
+ {k:4,s:"Assaulted 2 days ago. Where to refer?",o:["SARC (forensic within 7 days)","GP only","Police only","A&E only"],e:"Step 5."},
+ {k:5,s:"Assault 60 hours ago, unknown HIV status assailant. Offer?",o:["PEPSE (within 72 h) and EC","Nothing","HIV test only","Antibiotics only"],e:"Step 5."}
+],
+"sh-sexdys":[
+ {k:1,s:"Gradual-onset ED, no morning erections, smoker. Check?",o:["BP, HbA1c, lipids, QRISK","Nothing","Prolactin only","Urine dip"],e:"Step 2."},
+ {k:2,s:"ED treatment?",o:["Sildenafil or tadalafil","Testosterone for all","Finasteride","SSRI"],e:"Step 4."},
+ {k:3,s:"A man on isosorbide mononitrate asks for sildenafil. Advice?",o:["Contraindicated","Fine","Lower dose","Take at night"],e:"Step 4."},
+ {k:4,s:"A postmenopausal woman with dyspareunia and dryness. Treatment?",o:["Vaginal oestrogen","Sildenafil","Testosterone first","Antifungal"],e:"Step 5."},
+ {k:5,s:"Premature ejaculation. Licensed drug?",o:["Dapoxetine","Tadalafil","Finasteride","Amitriptyline"],e:"Step 4."}
+],
+"sh-trans":[
+ {k:1,s:"An adult asks for referral to gender services. Process?",o:["Refer directly to a gender identity clinic","Psychiatry first","Refuse","Endocrinology"],e:"Step 2."},
+ {k:2,s:"A trans man on testosterone. Key blood test?",o:["Haematocrit","Prolactin","CA125","PSA"],e:"Step 3."},
+ {k:3,s:"A trans woman on oestradiol. Key risk?",o:["VTE","Polycythaemia","Hypoglycaemia","Gout"],e:"Step 3."},
+ {k:4,s:"A trans man (has a cervix) on testosterone asks about contraception. Advice?",o:["Testosterone isn't contraceptive; use a non-oestrogen method","No need","Combined pill","Testosterone is enough"],e:"Step 5."},
+ {k:5,s:"Screening for a trans woman with breast tissue on oestrogen?",o:["Offer breast screening","Never","Cervical screening","Only if family history"],e:"Step 4."}
+],
+"ey-red":[
+ {k:1,s:"A gritty, sticky red eye with normal vision. Likely?",o:["Infective conjunctivitis","Uveitis","Angle closure","Keratitis"],e:"Step 1."},
+ {k:2,s:"Painful red eye, haloes, vomiting, fixed mid-dilated pupil. Action?",o:["Emergency ophthalmology (angle closure)","Chloramphenicol","Antiemetic","Review tomorrow"],e:"Step 4."},
+ {k:3,s:"Contact lens wearer with painful red eye. Action?",o:["Stop lenses; same-day ophthalmology","Chloramphenicol and review in a week","Antihistamine","Reassure"],e:"Step 4."},
+ {k:4,s:"A child with conjunctivitis. School exclusion?",o:["Not needed","1 week","Until drops finished","48 hours"],e:"Step 5."},
+ {k:5,s:"Which should a GP never start for red eye?",o:["Topical steroids","Chloramphenicol","Lubricants","Antihistamine drops"],e:"Step 5."}
+],
+"ey-sudden":[
+ {k:1,s:"Flashes, floaters and a curtain over vision. Action?",o:["Same-day ophthalmology (detachment)","Routine optician","Reassure","MRI"],e:"Step 4."},
+ {k:2,s:"New floaters only, no curtain. Urgency?",o:["Within 24 h","Same hour","Routine","Not needed"],e:"Step 4."},
+ {k:3,s:"Over 50, headache, jaw claudication, sudden visual loss. Action?",o:["Prednisolone now and same-day ophthalmology","Wait for ESR","Aspirin only","Triptan"],e:"Step 5."},
+ {k:4,s:"Transient monocular visual loss lasting minutes. Action?",o:["Aspirin 300 mg and TIA pathway","Reassure","Optician","MRI routine"],e:"Step 5."},
+ {k:5,s:"A 28-year-old with painful eye movement and colour desaturation. Likely?",o:["Optic neuritis","Migraine","Glaucoma","Detachment"],e:"Step 1."}
+],
+"ey-chronic":[
+ {k:1,s:"Glare from headlights and gradual blur in a 75-year-old. Likely?",o:["Cataract","AMD","Glaucoma","Detachment"],e:"Step 1."},
+ {k:2,s:"Optometrist finds IOP 26. Action?",o:["Refer","Repeat in 5 years","Start timolol in GP","Reassure"],e:"Step 2."},
+ {k:3,s:"Sudden distortion in a known dry AMD patient. Urgency?",o:["Macular clinic within 1 week","Routine","Not needed","Same hour"],e:"Step 3."},
+ {k:4,s:"Glaucoma patient with asthma. Avoid?",o:["Timolol","Latanoprost","SLT","Brimonidine"],e:"Step 4."},
+ {k:5,s:"A partially sighted patient sees vivid people and knows they're not real. Likely?",o:["Charles Bonnet syndrome","Psychosis","Dementia","Delirium"],e:"Step 5."}
+],
+"ey-lids":[
+ {k:1,s:"A swollen eyelid with painful eye movements and reduced vision. Action?",o:["Same-day admission (orbital cellulitis)","Oral co-amoxiclav","Warm compresses","Review tomorrow"],e:"Step 2."},
+ {k:2,s:"Preseptal cellulitis in an adult, no orbital signs. Treatment?",o:["Oral co-amoxiclav","Admit","No treatment","Chloramphenicol drops"],e:"Step 3."},
+ {k:3,s:"Gritty eyes with crusty lid margins. Treatment?",o:["Lid hygiene long term","Steroid drops","Oral antibiotics","Surgery"],e:"Step 4."},
+ {k:4,s:"Ptosis with a small pupil and neck pain. Suspect?",o:["Horner's (carotid dissection)","III nerve palsy","Myasthenia","Bell's palsy"],e:"Step 5."},
+ {k:5,s:"A pearly lid lump present for 6 months. Action?",o:["Refer (possible BCC)","Warm compresses","Reassure","Antibiotics"],e:"Step 5."}
+],
+"ey-children":[
+ {k:1,s:"At the 6-week check, red reflex absent in one eye. Action?",o:["Urgent ophthalmology","Repeat at 3 months","Reassure","Optician"],e:"Step 1."},
+ {k:2,s:"A 5-month-old has an intermittent squint. Action?",o:["Refer","Reassure","Patch","Glasses"],e:"Step 2."},
+ {k:3,s:"Amblyopia treatment?",o:["Glasses, patching or atropine","Surgery only","Nothing","Antibiotics"],e:"Step 3."},
+ {k:4,s:"A 2-month-old with a watery sticky eye, white conjunctiva. Likely?",o:["Nasolacrimal duct obstruction","Neonatal conjunctivitis","Glaucoma","Allergy"],e:"Step 4."},
+ {k:5,s:"A 10-day-old with red swollen eyelids and pus. Action?",o:["Same-day (neonatal conjunctivitis)","Massage","Chloramphenicol and review in a week","Reassure"],e:"Step 4."}
+],
+"ey-injury":[
+ {k:1,s:"Alkali splashed in the eye. First action?",o:["Irrigate 20–30 min immediately","Refer before irrigating","Chloramphenicol","Eye pad"],e:"Step 2."},
+ {k:2,s:"Hammering metal on metal, now gritty eye. Action?",o:["Same-day imaging (possible intraocular FB)","Fluorescein and reassure","Chloramphenicol only","Eye pad"],e:"Step 3."},
+ {k:3,s:"Group 1 driving: number plate distance?",o:["20 metres","10 metres","40 metres","5 metres"],e:"Step 4."},
+ {k:4,s:"Hydroxychloroquine for 5 years. Action?",o:["Annual retinal screening","Nothing","Stop drug","Monthly eye checks"],e:"Step 5."},
+ {k:5,s:"TB patient on ethambutol notices colour vision change. Concern?",o:["Optic neuropathy","Cataract","Glaucoma","Normal"],e:"Step 5."}
+],
+"ey-refraction":[
+ {k:1,s:"When does presbyopia usually start?",o:["Around 45","25","65","Childhood"],e:"Step 1."},
+ {k:2,s:"High myopia increases risk of:",o:["Retinal detachment","Cataract only","Angle closure","AMD only"],e:"Step 1."},
+ {k:3,s:"Diabetic retinopathy screening starts at age:",o:["12","18","5","At diagnosis only if over 40"],e:"Step 3."},
+ {k:4,s:"BP 220/130 with retinal haemorrhages and papilloedema. Action?",o:["Same-day assessment","Start amlodipine and review in 2 weeks","ABPM","Reassure"],e:"Step 4."},
+ {k:5,s:"Night blindness and tunnel vision in a young adult. Likely?",o:["Retinitis pigmentosa","Glaucoma","Cataract","Keratoconus"],e:"Step 2."}
+],
+"ey-neuro":[
+ {k:1,s:"Painful III nerve palsy with dilated pupil. Action?",o:["999 (aneurysm)","Routine neurology","Review tomorrow","Steroids"],e:"Step 3."},
+ {k:2,s:"Bitemporal hemianopia suggests a lesion at:",o:["Optic chiasm (pituitary)","Occipital lobe","Retina","Optic tract"],e:"Step 5."},
+ {k:3,s:"Swinging torch test shows RAPD. Meaning?",o:["Optic nerve disease","Cataract","Normal","III palsy"],e:"Step 2."},
+ {k:4,s:"Headache with bilateral papilloedema. Action?",o:["Same-day assessment","Routine","Triptan","Reassure"],e:"Step 4."},
+ {k:5,s:"Homonymous hemianopia after stroke. Driving?",o:["Must tell the DVLA","No restriction","Drive with glasses","Only Group 2 affected"],e:"Step 5."}
+],
+"nd-autism":[
+ {k:1,s:"A 2-year-old with language delay. First test?",o:["Hearing test","MRI","Genetic tests","EEG"],e:"Step 2."},
+ {k:2,s:"A 3-year-old loses words she had. Action?",o:["Urgent referral (regression)","Wait 6 months","Speech therapy only","Reassure"],e:"Step 2."},
+ {k:3,s:"An adult scores 7 on AQ-10. Action?",o:["Refer for autism assessment","Reassure","Start SSRI","Repeat in a year"],e:"Step 3."},
+ {k:4,s:"Drug treatment for core autism features?",o:["None","Risperidone","Methylphenidate","Melatonin"],e:"Step 5."},
+ {k:5,s:"An autistic adult has new behaviour change. Risk?",o:["Diagnostic overshadowing: look for physical cause","Attribute to autism","Increase antipsychotic","Ignore"],e:"Step 5."}
+],
+"nd-adhd":[
+ {k:1,s:"Symptoms of ADHD must be present in:",o:["More than one setting","School only","Home only","The last month only"],e:"Step 1."},
+ {k:2,s:"Before starting stimulants, record:",o:["HR, BP, height, weight, cardiac history","EEG","MRI","LFT only"],e:"Step 2."},
+ {k:3,s:"First-line drug for a 9-year-old with ADHD?",o:["Methylphenidate","Atomoxetine","Risperidone","Melatonin"],e:"Step 4."},
+ {k:4,s:"Adult with ADHD. Drug options?",o:["Lisdexamfetamine or methylphenidate","Risperidone","SSRIs","Benzodiazepines"],e:"Step 4."},
+ {k:5,s:"Monitoring on stimulants:",o:["HR, BP, weight (height in children) every 6 months","Annual ECG only","LFT monthly","None"],e:"Step 5."}
+],
+"nd-delay":[
+ {k:1,s:"Delay in motor and language skills. Term?",o:["Global developmental delay","Specific delay","Normal variant","Autism"],e:"Step 1."},
+ {k:2,s:"A 10-month-old has a strong hand preference. Concern?",o:["Cerebral palsy","Normal","Left-handedness","Autism"],e:"Step 2."},
+ {k:3,s:"An 18-month-old boy is not walking. Test?",o:["CK","TFT only","MRI","Karyotype only"],e:"Step 3."},
+ {k:4,s:"Tourette's requires:",o:["Multiple motor and at least one vocal tic for over a year","Vocal tics only","Tics for 1 month","Coprolalia"],e:"Step 4."},
+ {k:5,s:"A child with clumsiness and poor handwriting, normal intellect. Likely?",o:["Developmental coordination disorder","Cerebral palsy","Muscular dystrophy","Autism"],e:"Step 5."}
+],
+"nd-adults":[
+ {k:1,s:"A 35-year-old woman with lifelong social exhaustion, anxiety and masking. Consider?",o:["Autism","Personality disorder only","Depression only","Nothing"],e:"Step 1."},
+ {k:2,s:"Associated with neurodivergence?",o:["Joint hypermobility and PoTS","Gout","Psoriasis","Glaucoma"],e:"Step 2."},
+ {k:3,s:"Screening tool for adult ADHD?",o:["ASRS","AQ-10","PHQ-9","AUDIT"],e:"Step 3."},
+ {k:4,s:"A reasonable adjustment for an autistic patient?",o:["First appointment and a quiet waiting area","Longer wait in reception","Phone only","No adjustments"],e:"Step 4."},
+ {k:5,s:"Which law requires reasonable adjustments?",o:["Equality Act 2010","Mental Health Act","Care Act","Children Act"],e:"Step 5."}
+],
+"nd-language":[
+ {k:1,s:"A child pronounces words unclearly but understands well. Problem?",o:["Speech","Language","Hearing only","Autism"],e:"Step 1."},
+ {k:2,s:"First investigation for speech delay?",o:["Hearing test","MRI","Genetic test","EEG"],e:"Step 3."},
+ {k:3,s:"A child has no words at 18 months. Action?",o:["Refer to SLT","Wait until 3","Reassure","Bilingual home: ignore"],e:"Step 4."},
+ {k:4,s:"A child in a bilingual home has delayed speech. Is bilingualism the cause?",o:["No","Yes","Only in boys","Only if 3 languages"],e:"Step 5."},
+ {k:5,s:"Common reversible cause of speech delay?",o:["Glue ear","Autism","DLD","Dyslexia"],e:"Step 3."}
+],
+"ld-checks":[
+ {k:1,s:"Annual LD health checks start at age:",o:["14","18","5","25"],e:"Step 2."},
+ {k:2,s:"A common avoidable cause of death in LD?",o:["Aspiration pneumonia","Skin cancer","Gout","Glaucoma"],e:"Step 1."},
+ {k:3,s:"Down syndrome annual test?",o:["TFT","CA125","PSA","DEXA"],e:"Step 4."},
+ {k:4,s:"A man with Down syndrome, 48, has new forgetfulness. Consider?",o:["Early Alzheimer's","Normal ageing","Laziness","Hearing only"],e:"Step 4."},
+ {k:5,s:"Behaviour change in a non-verbal adult with LD. First?",o:["Look for physical cause (pain, constipation)","Increase antipsychotic","Psychiatry referral","Ignore"],e:"Step 1/3."}
+],
+"ld-capacity":[
+ {k:1,s:"An adult refuses treatment you think is unwise. Capacity?",o:["Unwise decision doesn't mean lack of capacity","Lacks capacity","Must be sectioned","Override"],e:"Step 1."},
+ {k:2,s:"Which is part of the capacity test?",o:["Understand, retain, weigh, communicate","Agree with the doctor","IQ over 70","Literacy"],e:"Step 2."},
+ {k:3,s:"Capacity is:",o:["Decision- and time-specific","Permanent","Global","Assessed yearly"],e:"Step 3."},
+ {k:4,s:"Patient lacks capacity and has a health and welfare LPA. Who decides?",o:["The attorney","The GP","The family","The court"],e:"Step 4."},
+ {k:5,s:"No family for a serious medical decision. Involve?",o:["IMCA","Police","Social worker only","No one"],e:"Step 5."}
+],
+"ld-stomp":[
+ {k:1,s:"A man with LD hits his head repeatedly. First consider?",o:["Pain (dental, ear) or illness","Antipsychotic","Restraint","Psychiatric admission"],e:"Step 1."},
+ {k:2,s:"Approach to behaviour that challenges?",o:["Physical causes first, then functional assessment","Medicate first","Ignore","Restrain"],e:"Step 2."},
+ {k:3,s:"Main non-drug intervention?",o:["Positive behaviour support","Isolation","Punishment","Sedation"],e:"Step 3."},
+ {k:4,s:"STOMP stands for:",o:["Stopping over-medication of people with LD or autism","A drug","Seizure treatment","A screening test"],e:"Step 5."},
+ {k:5,s:"Risperidone started for severe aggression. Review at?",o:["6 weeks; stop if no benefit","1 year","Never","When carer asks"],e:"Step 5."}
+],
+"ld-causes":[
+ {k:1,s:"A child with LD, small eyes, smooth philtrum, thin upper lip. Consider?",o:["Fetal alcohol spectrum disorder","Down syndrome","Fragile X","CP"],e:"Step 1."},
+ {k:2,s:"Cerebral palsy is:",o:["Non-progressive","Progressive","Genetic only","Curable"],e:"Step 2."},
+ {k:3,s:"A child with spastic CP needs:",o:["Hip surveillance","Annual MRI","Cardiac screening","No follow-up"],e:"Step 3."},
+ {k:4,s:"Spasticity treatment options:",o:["Physio, baclofen, botulinum toxin","Steroids","Antibiotics","None"],e:"Step 3."},
+ {k:5,s:"First-line genetic test for unexplained LD?",o:["Chromosomal microarray","Karyotype only","HLA typing","None"],e:"Step 5."}
+],
+"ld-life":[
+ {k:1,s:"Transition planning to adult services starts at:",o:["14","18","16","21"],e:"Step 1."},
+ {k:2,s:"A woman with LD wants contraception. Key consideration?",o:["Capacity and consent","Parental consent","Refuse","Sterilise"],e:"Step 1."},
+ {k:3,s:"Adults with Down syndrome may develop dementia from:",o:["Their 40s","Their 70s","Never","Childhood"],e:"Step 3."},
+ {k:4,s:"An elderly parent caring for her son with LD. Offer?",o:["Carer's assessment (Care Act)","Nothing","Respite only on request","Admission"],e:"Step 4."},
+ {k:5,s:"A man with LD has capacity to choose an attorney. Plan?",o:["Help him make an LPA","Wait until he loses capacity","Court of Protection","Not possible"],e:"Step 5."}
+],
+"gn-inherit":[
+ {k:1,s:"Father has an autosomal dominant condition. Risk to each child?",o:["50%","25%","100%","0%"],e:"Step 1."},
+ {k:2,s:"Both parents carriers of CF. Chance a child is affected?",o:["25%","50%","75%","0%"],e:"Step 1."},
+ {k:3,s:"Carrier mother of an X-linked condition. Risk to sons?",o:["50% affected","25%","100%","0%"],e:"Step 2."},
+ {k:4,s:"A condition passed only through the mother:",o:["Mitochondrial","X-linked","Autosomal dominant","Autosomal recessive"],e:"Step 2."},
+ {k:5,s:"After a family variant is found, relatives are offered:",o:["Cascade testing","Nothing","Whole genome sequencing","Annual MRI"],e:"Step 4."}
+],
+"gn-cancerfh":[
+ {k:1,s:"A woman with breast cancer at 35 and ovarian cancer in her mother. Suspect?",o:["BRCA","Lynch","FH","Li-Fraumeni only"],e:"Step 1."},
+ {k:2,s:"Lynch syndrome raises risk of:",o:["Colorectal and endometrial cancer","Breast only","Lung","Melanoma"],e:"Step 3."},
+ {k:3,s:"Lynch carrier surveillance?",o:["Colonoscopy every 2 years, daily aspirin","Annual CT","Mammogram","None"],e:"Step 3."},
+ {k:4,s:"Cholesterol 9.2 and father had MI at 45. Action?",o:["Assess for FH (Simon Broome/DLCN), refer lipid clinic","QRISK3","Diet only","Recheck in 5 years"],e:"Step 4."},
+ {k:5,s:"FH first treatment?",o:["Atorvastatin 80 mg","Atorvastatin 20 mg","Ezetimibe alone","Fibrate"],e:"Step 5."}
+],
+"gn-pgx":[
+ {k:1,s:"A Han Chinese patient needs carbamazepine. Test first?",o:["HLA-B*15:02","DPYD","CYP2D6","HLA-B*57:01"],e:"Step 1."},
+ {k:2,s:"Before capecitabine, test for:",o:["DPYD","HLA-B*58:01","TPMT","G6PD"],e:"Step 2."},
+ {k:3,s:"A CYP2C19 poor metaboliser after stroke on clopidogrel. Effect?",o:["Clopidogrel less effective","More bleeding","No effect","Toxicity"],e:"Step 3."},
+ {k:4,s:"Why avoid codeine in children under 12?",o:["CYP2D6 ultra-rapid metabolism risk","Allergy","Ineffective","Addiction"],e:"Step 3."},
+ {k:5,s:"m.1555A>G causes deafness with:",o:["Aminoglycosides","Macrolides","Penicillins","Quinolones"],e:"Step 4."}
+],
+"gn-chromo":[
+ {k:1,s:"Short stature, primary amenorrhoea and coarctation. Likely?",o:["Turner syndrome","Klinefelter","Down syndrome","Fragile X"],e:"Step 3."},
+ {k:2,s:"Tall man with small testes and infertility. Test?",o:["Karyotype (Klinefelter)","Prolactin only","Semen only","MRI"],e:"Step 4."},
+ {k:3,s:"A child with heart defect, cleft palate and low calcium. Consider?",o:["22q11 deletion","Down syndrome","Turner","Edwards"],e:"Step 5."},
+ {k:4,s:"A woman with POI whose nephew has LD. Consider?",o:["Fragile X premutation","Turner","BRCA","Down syndrome"],e:"Step 5."},
+ {k:5,s:"First-line genetic test for suspected chromosomal disorder via genetics?",o:["Chromosomal microarray","Ultrasound","CT","Blood film"],e:"Step 5."}
+],
+"gn-single":[
+ {k:1,s:"A 23-year-old collapsed and died suddenly while running. Action for relatives?",o:["Refer to inherited cardiac conditions clinic","Reassure","Annual ECG in GP","Nothing"],e:"Step 4."},
+ {k:2,s:"A boy with motor delay and very high CK. Likely?",o:["Duchenne muscular dystrophy","CP","Hypothyroidism","Normal"],e:"Step 2."},
+ {k:3,s:"Recurrent nosebleeds and telangiectasia with family history. Suspect?",o:["HHT","von Willebrand","ITP","Haemophilia"],e:"Step 1."},
+ {k:4,s:"Red flag for a genetic condition?",o:["Multiple relatives with early-onset disease","One elderly relative with cancer","Hypertension at 70","Smoking"],e:"Step 3."},
+ {k:5,s:"ADPKD treatment to slow progression (specialist)?",o:["Tolvaptan","Spironolactone","Furosemide","Metformin"],e:"Step 5."}
+],
+"gn-tests":[
+ {k:1,s:"A test in a healthy person for future risk of Huntington's is:",o:["Predictive","Diagnostic","Carrier","Pharmacogenomic"],e:"Step 1."},
+ {k:2,s:"Before predictive testing, the patient needs:",o:["Genetic counselling","Nothing","Psychiatric review","Insurance check"],e:"Step 2."},
+ {k:3,s:"Newborn bloodspot is taken on:",o:["Day 5","Day 1","Day 14","6 weeks"],e:"Step 3."},
+ {k:4,s:"A patient brings a direct-to-consumer BRCA result. Action?",o:["Confirm in an NHS laboratory before acting","Act immediately","Ignore","Mastectomy referral"],e:"Step 4."},
+ {k:5,s:"Under the Code on Genetic Testing and Insurance, insurers can ask about:",o:["Huntington's for large life policies","Any test","BRCA","None at all"],e:"Step 5."}
 ]
 };
