@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat list · Road to GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f4,#0f1519);--card:light-dark(#fff,#172128);--ink:light-dark(#16212a,#e8eef0);--mut:light-dark(#576470,#9aabb4);--line:light-dark(#dde3e7,#2a3a44);--soft:light-dark(#f4f7f8,#1c2a33);--acc:light-dark(#0b5f86,#5cc1ec);--or:light-dark(#c2410c,#fb923c);--teal:light-dark(#0b8577,#3fd1bd);--amber:light-dark(#a86500,#f0b44c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 70px}
+a{color:var(--acc)}
+h1{font:800 clamp(26px,3.6vw,36px)/1.08 "Bricolage Grotesque",sans-serif;margin:6px 0 4px}
+h2{font:800 20px "Bricolage Grotesque",sans-serif;margin:22px 0 8px}
+.sub{color:var(--mut);margin:0 0 14px}
+.note{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi b{display:block;font:800 28px/1.1 "Bricolage Grotesque",sans-serif}.kpi span{font-size:13px;color:var(--mut)}
+.btn{font:inherit;font-weight:700;border:0;background:var(--or);color:#fff;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{font-size:14px;min-height:38px;padding:7px 12px;border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.next{border-left:6px solid var(--or)}
+.next b.t{display:block;font:800 22px/1.2 "Bricolage Grotesque",sans-serif;margin:2px 0 6px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:5px minmax(0,1fr);gap:12px}
+.it>i{border-radius:3px;background:var(--c,var(--line))}
+.it b.t{display:block;font-size:16.5px;line-height:1.3}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut);margin:3px 0 8px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid var(--line);background:var(--soft)}
+.tag.new{color:var(--or);border-color:var(--or)}.tag.old{color:var(--amber);border-color:var(--amber)}.tag.ok{color:var(--teal);border-color:var(--teal)}
+.dots{display:inline-flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--or)}
+.add{display:flex;gap:8px;flex-wrap:wrap}.add input{flex:1 1 260px;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;min-height:44px}
+.lnk{font:inherit;font-size:13px;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:0}
+.empty{text-align:center;color:var(--mut);padding:24px 10px}
+</style>
+<script src="/sync.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="note" aria-label="Breadcrumb" style="font-size:14px"><a href="../" style="text-decoration:none">← Home</a></nav>
+<div id="app"><p>Loading your Repeat list…</p></div>
+</div>
+<script src="../lessons.js"></script>
+<script src="/studied.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),R=window.RTG_REPEAT,DAY=864e5;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=R.norm;
+/* every live lesson: name -> {path, area, colour} */
+const LES=[];(typeof CATS!=="undefined"?CATS:[]).forEach(c=>{if(c.id==="sca")return;c.lessons.forEach(l=>{if(l[2]&&!/^https?:/.test(l[2]))LES.push({name:norm(l[0]),path:`/${c.id}/${l[2]}`,area:c.name,c:c.c,cat:c.id})})});
+const byName={},byPath={};LES.forEach(x=>{byName[x.name.toLowerCase()]=byName[x.name.toLowerCase()]||x;byPath[x.path]=x});
+const where=it=>(it.l&&byPath[it.l])||byName[it.name.toLowerCase()]||(it.l?{path:it.l,area:(CATS.find(c=>it.l.startsWith("/"+c.id+"/"))||{}).name||"",c:""}:null);
+const ago=t=>{const d=Math.floor((Date.now()-t)/DAY);return d<1?"today":d===1?"yesterday":d<14?d+" days ago":d<60?Math.round(d/7)+" weeks ago":Math.round(d/30)+" months ago"};
+const fmt=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const last=it=>it.r.length?it.r[it.r.length-1]:0;
+/* order: never revised first (oldest added first), then the one revised longest ago */
+const order=L=>L.slice().sort((a,b)=>(last(a)||a.t-1e13)-(last(b)||b.t-1e13));
+const WT={};const hasWalk=async p=>{if(!p)return false;const w=p.replace(/\.html$/,"-walkthrough.html");if(WT[w]!==undefined)return WT[w];try{WT[w]=(await fetch(w,{method:"HEAD"})).ok}catch(e){WT[w]=false}return WT[w]};
+
+async function draw(){const L=order(R.all()),D=R.done(),now=Date.now();
+ const wk=L.concat(D).reduce((s,it)=>s+it.r.filter(t=>t>now-7*DAY).length,0);
+ const top=L[0],tw=top&&where(top);
+ $("app").innerHTML=`<h1>🔁 Repeat list</h1>
+ <p class="sub">Topics you want to re-read again and again until they stick. Revise the one at the top, tap <b>✓ Revised</b>, and it goes to the back of the queue. When a topic feels solid, tap <b>I'm comfortable</b>. This is for revising the content: it doesn't change your practice questions.</p>
+ <div class="kpis"><div class="kpi"><b>${L.length}</b><span>on your Repeat list</span></div><div class="kpi"><b>${wk}</b><span>revisions in the last 7 days</span></div><div class="kpi"><b>${D.length}</b><span>now comfortable</span></div></div>
+ ${top?`<div class="card next"><span class="note">Revise next</span><b class="t">${esc(top.name)}</b><div class="meta">${tw&&tw.area?`<span>${esc(tw.area)}</span>`:""}<span>${top.r.length?`revised ${top.r.length} time${top.r.length>1?"s":""}, last ${ago(last(top))}`:"not revised since you added it "+ago(top.t)}</span></div>
+  <div class="row">${tw?`<a class="btn" href="${esc(tw.path)}">Open the lesson →</a><span id="nw"></span>`:`<span class="note">Lesson not found: it may have been renamed. Use “Add a topic” below to add it again.</span>`}<button class="btn ghost" data-a="rev" data-n="${esc(top.name)}">✓ Revised</button></div></div>`:""}
+ <h2>On the list ${L.length?`<span class="note">(${L.length})</span>`:""}</h2>
+ ${L.length?L.map((it,i)=>{const w=where(it),o=last(it)&&now-last(it)>7*DAY;return `<div class="it" style="--c:${w&&w.c||"var(--or)"}"><i></i><div>
+  <b class="t">${i+1}. ${esc(it.name)}</b>
+  <div class="meta">${w&&w.area?`<span>${esc(w.area)}</span>·`:""}<span>added ${fmt(it.t)}</span>${it.r.length?`<span class="tag${o?" old":""}">revised ${it.r.length}× · last ${ago(last(it))}</span><span class="dots" title="${it.r.length} revisions">${it.r.slice(-10).map(()=>"<i></i>").join("")}</span>`:`<span class="tag new">not revised yet</span>`}</div>
+  <div class="row">${w?`<a class="btn sm" href="${esc(w.path)}">Revise</a><span data-w="${esc(w.path)}"></span>`:""}<button class="btn sm ghost" data-a="rev" data-n="${esc(it.name)}">✓ Revised</button><button class="btn sm ghost" data-a="ok" data-n="${esc(it.name)}">I'm comfortable</button><button class="lnk" data-a="rm" data-n="${esc(it.name)}">remove</button></div>
+ </div></div>`}).join(""):`<div class="card empty">Nothing on your Repeat list yet. On any lesson, tap <b>🔁 Add to Repeat list</b>, or add a topic below.</div>`}
+ <h2>Add a topic</h2>
+ <div class="card"><div class="add"><input id="q" list="all" placeholder="Start typing a topic, e.g. immunisation, exclusion…" autocomplete="off"><button class="btn" id="go">Add</button></div><datalist id="all">${LES.map(x=>`<option value="${esc(x.name)}">${esc(x.area)}</option>`).join("")}</datalist><p class="note" id="msg" style="margin:8px 0 0"></p></div>
+ ${D.length?`<h2>Comfortable <span class="note">(${D.length})</span></h2>${D.map(it=>`<div class="it" style="--c:var(--teal)"><i></i><div><b class="t">${esc(it.name)}</b><div class="meta"><span class="tag ok">comfortable since ${fmt(it.ok)}</span><span>revised ${it.r.length}×</span></div><div class="row"><button class="btn sm ghost" data-a="back" data-n="${esc(it.name)}">Put back on the list</button></div></div></div>`).join("")}`:""}
+ <p class="note" style="margin-top:18px">Each revision is counted once every 30 minutes. Finishing a lesson that's on your list counts as a revision automatically. The list syncs with your other devices when sync is on.</p>`;
+ if(tw&&await hasWalk(tw.path)&&$("nw"))$("nw").innerHTML=`<a class="btn ghost" href="${esc(tw.path.replace(/\.html$/,"-walkthrough.html"))}">Narrated walkthrough</a>`;
+ document.querySelectorAll("[data-w]").forEach(async el=>{if(await hasWalk(el.dataset.w))el.innerHTML=`<a class="btn sm ghost" href="${esc(el.dataset.w.replace(/\.html$/,"-walkthrough.html"))}">Walkthrough</a>`});
+ const add=()=>{const v=norm($("q").value),x=byName[v.toLowerCase()]||LES.find(l=>l.name.toLowerCase().includes(v.toLowerCase())&&v.length>3);
+  if(!v){return}if(!x){$("msg").textContent="No lesson matches that. Pick one from the suggestions as you type.";return}
+  if(R.is(x.name)){$("msg").textContent=`“${x.name}” is already on your list.`;return}R.add(x.name,x.path);draw()};
+ $("go").onclick=add;$("q").onkeydown=e=>{if(e.key==="Enter")add()}}
+$("app").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const n=b.dataset.n,a=b.dataset.a;
+ if(a==="rev"){if(!R.revised(n))alert("Already counted: revisions are logged at most once every 30 minutes.")}
+ else if(a==="ok"){if(!confirm(`Mark “${n}” as comfortable? It moves to the Comfortable section, where you can put it back any time.`))return;R.comfortable(n)}
+ else if(a==="rm"){if(!confirm(`Remove “${n}” from your Repeat list without marking it comfortable?`))return;R.remove(n)}
+ else if(a==="back")R.add(n);draw()});
+draw();addEventListener("rtg-sync",draw);addEventListener("storage",e=>{if(e.key==="cgn-v1")draw()});
+}
+</script>
+<script src="/time.js" defer></script>
+</body>
+</html>
