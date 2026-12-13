@@ -1804,5 +1804,355 @@ algabs:[{"k": 1, "s": "Most specific for SLE?", "o": ["Anti-dsDNA", "ANA", "RF",
  {k:3,s:"Adult with progressive sub-acute deficit. Imaging?",o:["Direct-access MRI within 2 weeks","CT routine","None","X-ray"],e:"Step 3."},
  {k:4,s:"EEG in primary care?",o:["No","Yes for all blackouts","For headaches","For dementia"],e:"Step 4."},
  {k:5,s:"Before ordering any test ask:",o:["Will it change management?","Is it cheap?","Does patient want it?","Is it available?"],e:"Step 5."}
+],
+"ch-falter":[
+ {k:1,s:"Baby lost 12% of birthweight by day 5. Concern?",o:["Faltering growth (over 10%)","Normal","Normal up to 15%","Only if jaundiced"],e:"Step 1."},
+ {k:2,s:"Infant drops across 2 centile spaces. Concern?",o:["Faltering growth","Normal","Only if 3 spaces","Measurement error always"],e:"Step 2."},
+ {k:3,s:"Faltering infant. First assessment?",o:["Observe a feed, food diary, urine culture","CT abdomen","Sweat test","Bone age"],e:"Step 3."},
+ {k:4,s:"Toddler drinking 1.2 L milk a day, poor appetite. Advice?",o:["Limit milk to about 500 mL; regular meals","More milk","Supplements","Formula"],e:"Step 4."},
+ {k:5,s:"Not improving despite support; signs of neglect. Action?",o:["Paediatrics and safeguarding","Wait","Dietitian only","Discharge"],e:"Step 5."}
+],
+"ch-puberty":[
+ {k:1,s:"First sign of puberty in girls?",o:["Breast development","Periods","Pubic hair","Growth spurt"],e:"Step 1."},
+ {k:2,s:"A girl of 7 with breast development. Classification?",o:["Precocious puberty","Normal","Delayed","Thelarche only always"],e:"Step 2."},
+ {k:3,s:"Boy with pubic hair but prepubertal testes. Suggests?",o:["Adrenal cause (not central)","Central puberty","Normal","Tumour of testis"],e:"Step 3."},
+ {k:4,s:"Precocious puberty with headaches and visual change. Action?",o:["Urgent referral","Reassure","Routine","Bone age only"],e:"Step 4."},
+ {k:5,s:"Boy aged 8 with puberty. Refer?",o:["Yes, all boys (MRI)","No","Only if family history","Only if tall"],e:"Step 5."}
+],
+"ch-bloodspot":[
+ {k:1,s:"Blood spot timing?",o:["Day 5","Day 1","Day 14","6 weeks"],e:"Step 1."},
+ {k:2,s:"Condition on the blood spot?",o:["MCADD","Coeliac","Asthma","DDH"],e:"Step 2."},
+ {k:3,s:"Born at 30 weeks. Extra test?",o:["Repeat thyroid at 28 days or discharge","None","Sweat test","Repeat all at 1 year"],e:"Step 3."},
+ {k:4,s:"Missed blood spot at 6 months. Action?",o:["Offer it (up to 1 year)","Too late","Only CF","Refer"],e:"Step 4."},
+ {k:5,s:"Positive congenital hypothyroidism. Action?",o:["Urgent levothyroxine","Repeat in 3 months","Watch","Iodine"],e:"Step 5."}
+],
+"ch-hearing":[
+ {k:1,s:"Newborn hearing screen first test?",o:["AOAE","AABR","Audiogram","Tympanometry"],e:"Step 1."},
+ {k:2,s:"Sensorineural hearing loss cause?",o:["Congenital CMV","Glue ear","Wax","Perforation"],e:"Step 2."},
+ {k:3,s:"Parent worried about hearing. Action?",o:["Audiology referral","Reassure","Wait 6 months","Grommets"],e:"Step 3."},
+ {k:4,s:"After bacterial meningitis. Hearing test within?",o:["4 weeks","1 year","6 months","Not needed"],e:"Step 4."},
+ {k:5,s:"Glue ear for 1 month. Action?",o:["Observe 3 months","Grommets","Antibiotics","Steroids"],e:"Step 5."}
+],
+"ch-vision":[
+ {k:1,s:"Cause of amblyopia?",o:["Squint","Myopia in adults","Cataract in elderly","Glaucoma"],e:"Step 1."},
+ {k:2,s:"Vision screening at:",o:["4–5 years","Birth only","10 years","2 years"],e:"Step 2."},
+ {k:3,s:"White pupil in a photo. Action?",o:["Urgent ophthalmology","Optician","Reassure","Repeat photo"],e:"Step 3."},
+ {k:4,s:"Treat amblyopia ideally before age:",o:["About 7","12","18","2"],e:"Step 4."},
+ {k:5,s:"Amblyopia first treatment?",o:["Glasses","Patching","Surgery","Drops"],e:"Step 5."}
+],
+"ch-vitd":[
+ {k:1,s:"Risk factor for vitamin D deficiency?",o:["Breastfed without drops","Formula-fed","Lots of outdoor play","Fair skin"],e:"Step 1."},
+ {k:2,s:"Toddler with bowed legs and wide wrists. Suspect?",o:["Rickets","Blount's always","Normal","Fracture"],e:"Step 2."},
+ {k:3,s:"Rickets bloods?",o:["Low phosphate, high ALP and PTH","High calcium","Low ALP","Normal PTH"],e:"Step 3."},
+ {k:4,s:"Infant with hypocalcaemic seizure. Action?",o:["Same day","Oral vitamin D","Routine","Calcium supplements at home"],e:"Step 4."},
+ {k:5,s:"After treating deficiency:",o:["Supplement the whole family","Stop all","Recheck annually only","Nothing"],e:"Step 5."}
+],
+"ch-imms":[
+ {k:1,s:"Vaccines at 8 weeks?",o:["6-in-1, MenB, rotavirus","MMR","HPV","BCG only"],e:"Step 1."},
+ {k:2,s:"At 1 year?",o:["MenB, PCV, MMRV","6-in-1","Rotavirus","HPV"],e:"Step 2."},
+ {k:3,s:"HPV vaccine given at:",o:["12–13 (1 dose)","8 weeks","3 years","18"],e:"Step 3."},
+ {k:4,s:"True contraindication to vaccine?",o:["Previous anaphylaxis to it","Cold","Prematurity","Egg allergy for MMR"],e:"Step 4."},
+ {k:5,s:"Missed second 6-in-1. Action?",o:["Continue; never restart","Restart course","Skip","Give MMR instead"],e:"Step 5."}
+],
+"ch-sepsis":[
+ {k:1,s:"Every febrile child, ask:",o:["Could this be sepsis?","Is it viral?","Antibiotics?","Is it teething?"],e:"Step 1."},
+ {k:2,s:"High-risk sepsis sign?",o:["Mottled skin and won't wake","Runny nose","Cough","Temperature 38"],e:"Step 2."},
+ {k:3,s:"Under 1, HR 170. Meaning?",o:["High risk","Normal","Moderate","Low"],e:"Step 3."},
+ {k:4,s:"High-risk sepsis, ambulance 90 minutes away. Action?",o:["Give antibiotics first","Wait","Paracetamol","Oral fluids"],e:"Step 4."},
+ {k:5,s:"Moderate risk sepsis. Action?",o:["Same-day assessment","Home","Review in a week","Antibiotics at home"],e:"Step 5."}
+],
+"ch-enceph":[
+ {k:1,s:"Fever, confusion and focal seizure. Suspect?",o:["Encephalitis","Febrile convulsion","Meningitis only","Migraine"],e:"Step 1."},
+ {k:2,s:"Teenager with psychosis, seizures and odd movements. Suspect?",o:["Autoimmune (anti-NMDA) encephalitis","Schizophrenia","Drugs","FND"],e:"Step 2."},
+ {k:3,s:"Suspected encephalitis. Action?",o:["999","Oral aciclovir","Review tomorrow","Antibiotics only"],e:"Step 3."},
+ {k:4,s:"Hospital treatment on suspicion?",o:["IV aciclovir","Oral steroids","Ceftriaxone only","Nothing until results"],e:"Step 4."},
+ {k:5,s:"Anti-NMDA encephalitis in a girl. Look for?",o:["Ovarian teratoma","Thyroid","Pituitary","Adrenal"],e:"Step 5."}
+],
+"ch-bls":[
+ {k:1,s:"Child arrest cause?",o:["Hypoxia usually","Cardiac usually","Trauma always","Drugs"],e:"Step 1."},
+ {k:2,s:"After opening the airway, no breathing. Next?",o:["5 rescue breaths","15 compressions","Call only","AED"],e:"Step 2."},
+ {k:3,s:"Paediatric CPR ratio (lay)?",o:["15:2","30:2","5:1","3:1"],e:"Step 3."},
+ {k:4,s:"Alone without a phone. Action?",o:["1 minute CPR then call","Call first","Leave to find help immediately","Wait"],e:"Step 4."},
+ {k:5,s:"Infant choking, ineffective cough. Action?",o:["5 back blows then 5 chest thrusts","Abdominal thrusts","Blind finger sweep","Water"],e:"Step 5."}
+],
+"ch-headinj":[
+ {k:1,s:"Toddler fell, cried at once, now normal. Likely?",o:["Minor head injury","Needs CT","Admit","Safeguarding"],e:"Step 1."},
+ {k:2,s:"Bruising behind the ear after head injury. Suggests?",o:["Base of skull fracture","Minor","Ear infection","Normal"],e:"Step 2."},
+ {k:3,s:"Head injury with vomiting twice. Action?",o:["ED","Home","GP review tomorrow","Paracetamol"],e:"Step 3."},
+ {k:4,s:"Tense fontanelle after head injury. CT within:",o:["1 hour","24 hours","1 week","Not needed"],e:"Step 4."},
+ {k:5,s:"Head injury in a non-mobile 4-month-old. Consider?",o:["Safeguarding","Rolling off bed","Normal","Rickets"],e:"Step 5."}
+],
+"ch-poison":[
+ {k:1,s:"Teenager took 20 paracetamol. Consider?",o:["Deliberate self-harm","Accident","Normal","Nothing"],e:"Step 1."},
+ {k:2,s:"Most dangerous ingestion?",o:["Button battery","Silica gel","Crayon","Small amount of toothpaste"],e:"Step 2."},
+ {k:3,s:"Information source for poisoning?",o:["TOXBASE / NPIS","Google","BNF only","Pharmacy"],e:"Step 3."},
+ {k:4,s:"Swallowed button battery, well. Action?",o:["A&E now","Wait for it to pass","Induce vomiting","X-ray next week"],e:"Step 4."},
+ {k:5,s:"Paracetamol overdose: level timed at:",o:["4 hours","1 hour","12 hours","Immediately"],e:"Step 5."}
+],
+"ch-scarlet":[
+ {k:1,s:"Sandpaper rash, strawberry tongue, fever. Diagnosis?",o:["Scarlet fever","Measles","Kawasaki","Roseola"],e:"Step 1."},
+ {k:2,s:"Scarlet fever diagnosis?",o:["Clinical","Swab always","Bloods","ASO"],e:"Step 2."},
+ {k:3,s:"Treatment?",o:["Phenoxymethylpenicillin 10 days","Amoxicillin 5 days","None","Clarithromycin 10 days"],e:"Step 3."},
+ {k:4,s:"Return to school after:",o:["24 h of antibiotics","1 week","When rash goes","Immediately"],e:"Step 4."},
+ {k:5,s:"After chickenpox, child very unwell with severe limb pain. Suspect?",o:["Invasive group A strep: 999","Normal","Cellulitis","Growing pains"],e:"Step 5."}
+],
+"ch-kawasaki":[
+ {k:1,s:"Fever 6 days, red eyes, red lips, rash, swollen hands. Diagnosis?",o:["Kawasaki","Scarlet fever","Measles","Viral"],e:"Step 1."},
+ {k:2,s:"Infant with prolonged fever and irritability only. Consider?",o:["Incomplete Kawasaki","Teething","Colic","UTI only"],e:"Step 2."},
+ {k:3,s:"Kawasaki. Action?",o:["Same-day paediatrics","Routine","Antibiotics","Paracetamol"],e:"Step 3."},
+ {k:4,s:"On aspirin for Kawasaki, avoid:",o:["Ibuprofen","Paracetamol","Fluids","Vaccines"],e:"Step 4."},
+ {k:5,s:"MMRV after IVIG:",o:["Delay 11 months","Give immediately","Never","1 week"],e:"Step 5."}
+],
+"ch-pertussis":[
+ {k:1,s:"Cough 3 weeks with paroxysms and vomiting, well between. Suspect?",o:["Pertussis","Asthma","Croup","Bronchiolitis"],e:"Step 1."},
+ {k:2,s:"Baby with apnoea and cough. Action?",o:["Admit","Antibiotics at home","Review","Nebuliser"],e:"Step 2."},
+ {k:3,s:"Child with cough for 4 weeks. Test?",o:["Oral fluid antibody","PCR","CXR","None"],e:"Step 3."},
+ {k:4,s:"Infant under 1 month. Antibiotic?",o:["Azithromycin","Clarithromycin","Amoxicillin","Erythromycin"],e:"Step 4."},
+ {k:5,s:"School exclusion with antibiotics?",o:["48 hours","21 days","None","1 week"],e:"Step 5."}
+],
+"ch-tb":[
+ {k:1,s:"Painless matted neck nodes, weight loss, night sweats. Consider?",o:["TB","Reactive nodes","Mumps","Cat scratch only"],e:"Step 1."},
+ {k:2,s:"Child diagnosed with TB. Also?",o:["Find the adult source","Nothing","Vaccinate","Repeat CXR"],e:"Step 2."},
+ {k:3,s:"Latent TB test?",o:["Mantoux or IGRA with normal X-ray","CXR only","Sputum","Biopsy"],e:"Step 3."},
+ {k:4,s:"BCG given at:",o:["28 days after normal SCID result","Birth day 1","1 year","Teenage"],e:"Step 4."},
+ {k:5,s:"Active TB treatment?",o:["2 months RIPE then 4 months RI","6 months isoniazid","Amoxicillin","3 months RI"],e:"Step 5."}
+],
+"ch-glue":[
+ {k:1,s:"3-year-old with speech delay and dull drum, no pain. Likely?",o:["Glue ear","AOM","Wax","Cholesteatoma"],e:"Step 1."},
+ {k:2,s:"Tympanogram?",o:["Flat","Peaked","Normal","Not used"],e:"Step 2."},
+ {k:3,s:"First management?",o:["Observe 3 months","Grommets","Antibiotics","Steroids"],e:"Step 3."},
+ {k:4,s:"Ineffective treatments?",o:["Antibiotics, steroids, antihistamines","Autoinflation","Observation","Hearing aids"],e:"Step 4."},
+ {k:5,s:"Persistent bilateral glue ear with hearing loss. Refer?",o:["ENT","Audiology only","None","Paediatrics"],e:"Step 5."}
+],
+"ch-throat":[
+ {k:1,s:"Sore throat with cough and runny nose. Likely?",o:["Viral","Strep","Quinsy","EBV"],e:"Step 1."},
+ {k:2,s:"Scoring tool?",o:["FeverPAIN","Wells","CRB-65","PHQ-9"],e:"Step 2."},
+ {k:3,s:"FeverPAIN 1. Antibiotics?",o:["No","Immediate","Back-up","Always"],e:"Step 3."},
+ {k:4,s:"Avoid amoxicillin if:",o:["Glandular fever possible","Penicillin allergy only","Under 5","Fever"],e:"Step 4."},
+ {k:5,s:"Tonsillectomy criteria?",o:["7 in 1 year, 5/yr ×2, 3/yr ×3","2 in a year","Snoring","Any quinsy"],e:"Step 5."}
+],
+"ch-eye":[
+ {k:1,s:"Itchy watery eyes both sides with hay fever. Type?",o:["Allergic","Bacterial","Viral","Orbital"],e:"Step 1."},
+ {k:2,s:"Eye swelling with painful eye movements. Action?",o:["Same day (orbital)","Oral antibiotics","Drops","Review in 48 h"],e:"Step 2."},
+ {k:3,s:"Conjunctivitis: school exclusion?",o:["None","48 hours","Until clear","1 week"],e:"Step 3."},
+ {k:4,s:"Antibiotic for bacterial conjunctivitis?",o:["Chloramphenicol drops","Oral amoxicillin","Steroid drops","Gentamicin oral"],e:"Step 4."},
+ {k:5,s:"Sticky eye in a 10-day-old with pus. Action?",o:["Swab and refer same day","Chloramphenicol","Massage","Reassure"],e:"Step 5."}
+],
+"ch-nodes":[
+ {k:1,s:"Soft mobile 1 cm neck node after a cold. Likely?",o:["Reactive","Lymphoma","TB","Leukaemia"],e:"Step 1."},
+ {k:2,s:"Red flag node?",o:["Supraclavicular","Tender","Under 1 cm","Recent cold"],e:"Step 2."},
+ {k:3,s:"Concerning node. Test?",o:["FBC and film within 48 h","Ultrasound in 3 months","Nothing","Antibiotics"],e:"Step 3."},
+ {k:4,s:"Node with petechiae and hepatosplenomegaly. Action?",o:["Immediate referral","FBC","Antibiotics","Review"],e:"Step 4."},
+ {k:5,s:"Unexplained node, should you give steroids?",o:["No","Yes","Only if large","Prednisolone 5 days"],e:"Step 5."}
+],
+"ch-viw":[
+ {k:1,s:"3-year-old wheezes only with colds. Diagnosis?",o:["Viral-induced wheeze","Asthma","Bronchiolitis","Croup"],e:"Step 1."},
+ {k:2,s:"Severe sign?",o:["Sats under 92%","Mild cough","Wheeze","Runny nose"],e:"Step 2."},
+ {k:3,s:"Treatment?",o:["Salbutamol via spacer, up to 10 puffs","Nebulised steroid","Antibiotics","Montelukast"],e:"Step 3."},
+ {k:4,s:"Oral steroids for mild VIW?",o:["Not routinely","Always","Prednisolone 5 days","Dexamethasone"],e:"Step 4."},
+ {k:5,s:"Frequent VIW. Trial?",o:["Low-dose ICS or montelukast","Oral steroids","Antibiotics","Nothing"],e:"Step 5."}
+],
+"ch-pneum":[
+ {k:1,s:"Child with fever, fast breathing and abdominal pain. Consider?",o:["Lower lobe pneumonia","Appendicitis only","UTI","Constipation"],e:"Step 1."},
+ {k:2,s:"Diagnosis at home?",o:["Clinical (no routine CXR)","CXR","Bloods","Sputum"],e:"Step 2."},
+ {k:3,s:"Severe sign needing same-day?",o:["Sats under 92% or grunting","Cough","Fever 38","Mild tachypnoea"],e:"Step 3."},
+ {k:4,s:"Mild pneumonia treatment?",o:["Amoxicillin 5 days","Clarithromycin 14 days","Co-amoxiclav IV","None"],e:"Step 4."},
+ {k:5,s:"Still febrile after 48 h antibiotics. Consider?",o:["Empyema","Normal","Viral","Asthma"],e:"Step 5."}
+],
+"ch-cough":[
+ {k:1,s:"Wet cough 6 weeks in a well child. Suspect?",o:["Protracted bacterial bronchitis","Asthma","Habit cough","Normal"],e:"Step 1."},
+ {k:2,s:"Honking cough that stops in sleep. Likely?",o:["Habit cough","PBB","Pertussis","Asthma"],e:"Step 2."},
+ {k:3,s:"Cough since a choking episode. Action?",o:["Investigate (foreign body)","Reassure","Antibiotics","Steroids"],e:"Step 3."},
+ {k:4,s:"PBB treatment?",o:["Co-amoxiclav or amoxicillin 2 weeks","5 days","Steroid","No treatment"],e:"Step 4."},
+ {k:5,s:"OTC cough medicines under 6?",o:["Avoid","Fine","Only honey-based","Only at night"],e:"Step 5."}
+],
+"ch-stridor":[
+ {k:1,s:"Stridor is noise on:",o:["Inspiration","Expiration","Coughing only","Swallowing"],e:"Step 1."},
+ {k:2,s:"Toxic child, drooling, sitting forward. Action?",o:["999; don't examine throat","Look in throat","Oral antibiotics","Nebuliser"],e:"Step 2."},
+ {k:3,s:"Sudden choking then unilateral wheeze, CXR normal. Action?",o:["Same day (FB not excluded)","Reassure","Antibiotics","Review"],e:"Step 3."},
+ {k:4,s:"Stridor since birth, thriving. Likely?",o:["Laryngomalacia","Croup","Epiglottitis","FB"],e:"Step 4."},
+ {k:5,s:"Bead in nose. First try?",o:["Parent's kiss","Forceps in GP","Nasal spray","Wait"],e:"Step 5."}
+],
+"ch-osa":[
+ {k:1,s:"Child snores with pauses and wets bed. Suspect?",o:["OSA","Enuresis only","Asthma","Normal"],e:"Step 1."},
+ {k:2,s:"Peak age?",o:["2–8","Teenage","Under 1","Any"],e:"Step 2."},
+ {k:3,s:"Normal overnight oximetry. Excludes OSA?",o:["No","Yes","Only in obese","Only in Down"],e:"Step 3."},
+ {k:4,s:"Child with OSA and big tonsils. Treatment?",o:["Adenotonsillectomy (ENT)","CPAP first","Steroid spray","Nothing"],e:"Step 4."},
+ {k:5,s:"After tonsillectomy, avoid:",o:["Codeine","Paracetamol","Ibuprofen","Fluids"],e:"Step 5."}
+],
+"ch-cf":[
+ {k:1,s:"Newborn with meconium ileus. Consider?",o:["Cystic fibrosis","Hirschsprung's only","Pyloric stenosis","Normal"],e:"Step 1."},
+ {k:2,s:"Diagnostic test?",o:["Sweat chloride 60+","Spirometry","CXR","Blood spot only"],e:"Step 2."},
+ {k:3,s:"CF care?",o:["CF centre MDT","GP only","Respiratory clinic once","None"],e:"Step 3."},
+ {k:4,s:"Pancreatic enzymes taken:",o:["With every meal and snack","Once daily","At night","Only with fat"],e:"Step 4."},
+ {k:5,s:"CF child coughing blood. Action?",o:["Contact CF centre","Reassure","Antibiotics only","Steroids"],e:"Step 5."}
+],
+"ch-reflux":[
+ {k:1,s:"Happy, thriving 6-week-old with effortless posseting. Likely?",o:["Physiological reflux","GORD","Pyloric stenosis","CMPA"],e:"Step 1."},
+ {k:2,s:"Infant arches and twists neck after feeds. Name?",o:["Sandifer syndrome","Seizure","Torticollis","Colic"],e:"Step 2."},
+ {k:3,s:"Red flag?",o:["Green (bilious) vomit","Posseting","Hiccups","Burping"],e:"Step 3."},
+ {k:4,s:"Formula-fed reflux. First?",o:["Review volume, smaller frequent feeds","PPI","Thickener and PPI","Switch to soya"],e:"Step 4."},
+ {k:5,s:"PPI used for:",o:["4 weeks if distress or faltering growth","All reflux","Lifelong","Never"],e:"Step 5."}
+],
+"ch-cmpa":[
+ {k:1,s:"Hives within minutes of formula. Type?",o:["IgE-mediated","Non-IgE","Lactose intolerance","Reflux"],e:"Step 1."},
+ {k:2,s:"Suspected non-IgE CMPA. Diagnosis?",o:["Exclude 2–4 weeks then reintroduce","Skin prick test","IgE blood test","Biopsy"],e:"Step 2."},
+ {k:3,s:"Breastfed baby with CMPA. Mother?",o:["Dairy-free + calcium and vitamin D","Stop breastfeeding","Soya formula","Nothing"],e:"Step 3."},
+ {k:4,s:"Severe CMPA with anaphylaxis. Formula?",o:["Amino acid formula","Extensively hydrolysed","Soya","Goat's milk"],e:"Step 4."},
+ {k:5,s:"Reintroduce milk using:",o:["Milk ladder at 9–12 months","At 5 years","Never","Straight cow's milk at 6 months"],e:"Step 5."}
+],
+"ch-foodall":[
+ {k:1,s:"First step in suspected food allergy?",o:["Allergy-focused history","Skin prick test","IgE panel","Exclusion diet"],e:"Step 1."},
+ {k:2,s:"Positive IgE to peanut, eats peanut without symptoms. Meaning?",o:["Sensitised, not allergic","Allergic","Anaphylaxis risk","Error"],e:"Step 2."},
+ {k:3,s:"Anaphylaxis to nuts. Action?",o:["Adrenaline, 999, allergy referral","Antihistamine only","Avoid nuts only","Steroids"],e:"Step 3."},
+ {k:4,s:"Non-IgE allergy management?",o:["Elimination then reintroduction","Skin testing","Adrenaline","Nothing"],e:"Step 4."},
+ {k:5,s:"When to introduce egg and peanut?",o:["Around 6 months","After 3 years","After 1 year","Never in atopic families"],e:"Step 5."}
+],
+"ch-colic":[
+ {k:1,s:"Thriving 5-week-old crying 4 hours a day. Diagnosis?",o:["Infantile colic","CMPA","Reflux","Sepsis"],e:"Step 1."},
+ {k:2,s:"Colic usually ends by:",o:["3–4 months","1 year","2 weeks","6 months"],e:"Step 2."},
+ {k:3,s:"Examination should include:",o:["Hernias, testes, hair tourniquet, bruising","Bloods","CXR","Urine culture"],e:"Step 3."},
+ {k:4,s:"Key advice for parents?",o:["Never shake; OK to walk away (ICON)","Give simeticone","Switch formula","Cry it out"],e:"Step 4."},
+ {k:5,s:"Medicines for colic?",o:["None recommended","Simeticone","Lactase","PPI"],e:"Step 5."}
+],
+"ch-pyloric":[
+ {k:1,s:"4-week-old with projectile non-bilious vomiting, hungry after. Suspect?",o:["Pyloric stenosis","Reflux","Malrotation","Gastroenteritis"],e:"Step 1."},
+ {k:2,s:"Risk factor?",o:["First-born boy","Girl","Formula","Prematurity"],e:"Step 2."},
+ {k:3,s:"Typical bloods?",o:["Hypochloraemic hypokalaemic alkalosis","Acidosis","High potassium","Normal"],e:"Step 3."},
+ {k:4,s:"Action?",o:["Same-day referral","Thickener","PPI","Review in a week"],e:"Step 4."},
+ {k:5,s:"Green vomit instead suggests:",o:["Malrotation","Pyloric stenosis","Reflux","Colic"],e:"Step 5."}
+],
+"ch-append":[
+ {k:1,s:"Central pain moving to RIF with anorexia. Suspect?",o:["Appendicitis","Gastroenteritis","Mesenteric adenitis","Constipation"],e:"Step 1."},
+ {k:2,s:"Under 5s with appendicitis often present:",o:["Atypically and late","Classically","With diarrhoea only","Never"],e:"Step 2."},
+ {k:3,s:"Teenage girl with RIF pain. Test?",o:["Pregnancy test","CA125","FBC only","Ultrasound only"],e:"Step 3."},
+ {k:4,s:"Suspected appendicitis. Action?",o:["Same-day surgical referral","Antibiotics","Laxatives","Review tomorrow"],e:"Step 4."},
+ {k:5,s:"Analgesia before referral?",o:["Yes (doesn't mask signs)","No","Only paracetamol","Only after surgeon"],e:"Step 5."}
+],
+"ch-fap":[
+ {k:1,s:"8-year-old with periumbilical pain for 3 months, well and growing. Likely?",o:["Functional abdominal pain","IBD","Appendicitis","Coeliac"],e:"Step 1."},
+ {k:2,s:"Red flag?",o:["Night pain waking the child","Pain at school","Periumbilical","Stress"],e:"Step 2."},
+ {k:3,s:"Baseline tests?",o:["FBC, CRP, coeliac serology, urine","CT","Endoscopy","None"],e:"Step 3."},
+ {k:4,s:"Management?",o:["Explain gut–brain link, keep at school","Remove from school","Opioids","Repeated tests"],e:"Step 4."},
+ {k:5,s:"Episodes of pain with pallor and vomiting, well between. Name?",o:["Abdominal migraine","FAP","IBS","Appendicitis"],e:"Step 5."}
+],
+"ch-coeliac":[
+ {k:1,s:"Child with iron deficiency and faltering growth. Test?",o:["Coeliac serology","CT","Sweat test","Stool culture"],e:"Step 1."},
+ {k:2,s:"Which group should be tested for coeliac?",o:["Type 1 diabetes","Asthma","Eczema","Migraine"],e:"Step 2."},
+ {k:3,s:"Before serology:",o:["Eat gluten for 6 weeks","Stop gluten","Fast","Nothing"],e:"Step 3."},
+ {k:4,s:"Positive tTG. Next?",o:["Paediatric gastroenterology","Start GF diet","Repeat","Reassure"],e:"Step 4."},
+ {k:5,s:"Coeliac vaccine recommended?",o:["Pneumococcal","BCG","Hep A","Typhoid"],e:"Step 5."}
+],
+"ch-ibd":[
+ {k:1,s:"Teen with weight loss, delayed puberty and perianal tags. Suspect?",o:["Crohn's","IBS","Coeliac","Anorexia"],e:"Step 1."},
+ {k:2,s:"Bloody diarrhoea with urgency. Suspect?",o:["Ulcerative colitis","Crohn's always","IBS","Gastroenteritis only"],e:"Step 2."},
+ {k:3,s:"Useful stool test?",o:["Faecal calprotectin","FIT","Ova","Elastase"],e:"Step 3."},
+ {k:4,s:"Suspected IBD. Referral?",o:["Urgent paediatric gastroenterology","Routine","None","Adult team"],e:"Step 4."},
+ {k:5,s:"First-line induction for paediatric Crohn's?",o:["Exclusive enteral nutrition","Steroids always","Surgery","Infliximab"],e:"Step 5."}
+],
+"ch-hirsch":[
+ {k:1,s:"Newborn hasn't passed meconium at 48 h with distension. Suspect?",o:["Hirschsprung disease","Normal","Pyloric stenosis","CMPA"],e:"Step 1."},
+ {k:2,s:"Constipation from birth with ribbon stools. Consider?",o:["Hirschsprung","Functional constipation","Coeliac","Hypothyroidism"],e:"Step 2."},
+ {k:3,s:"Constipation since birth. Action?",o:["Urgent referral","Macrogol only","Diet","Reassure"],e:"Step 3."},
+ {k:4,s:"Fever, distension and explosive diarrhoea. Suspect?",o:["Enterocolitis: 999","Gastroenteritis","Overflow","CMPA"],e:"Step 4."},
+ {k:5,s:"Diagnosis?",o:["Rectal suction biopsy","Barium enema only","Bloods","Ultrasound"],e:"Step 5."}
+],
+"ch-prbleed":[
+ {k:1,s:"Toddler with pain on defecation and blood on paper. Likely?",o:["Anal fissure","Polyp","Meckel's","IBD"],e:"Step 1."},
+ {k:2,s:"18-month-old with painless large maroon bleed. Suspect?",o:["Meckel's diverticulum","Fissure","Polyp","CMPA"],e:"Step 2."},
+ {k:3,s:"Rectal bleed in a child. Rectal exam?",o:["No (inspect only)","Yes always","Only if over 5","Only with consent"],e:"Step 3."},
+ {k:4,s:"Bloody diarrhoea then pallor and reduced urine. Suspect?",o:["HUS: same day","Gastroenteritis","Fissure","Polyp"],e:"Step 4."},
+ {k:5,s:"Fissure management?",o:["Treat constipation (macrogol)","Surgery","Steroid cream","Antibiotics"],e:"Step 5."}
+],
+"ch-hernia":[
+ {k:1,s:"Groin lump on crying; can't get above it. Diagnosis?",o:["Inguinal hernia","Hydrocele","Node","Undescended testis"],e:"Step 1."},
+ {k:2,s:"Scrotal swelling, can get above, transilluminates. Diagnosis?",o:["Hydrocele","Hernia","Torsion","Tumour"],e:"Step 2."},
+ {k:3,s:"Firm tender irreducible groin lump with vomiting. Action?",o:["Emergency","Routine","Reassure","Ultrasound"],e:"Step 3."},
+ {k:4,s:"Infant inguinal hernia. Referral?",o:["Urgent","Routine","Wait until 5","None"],e:"Step 4."},
+ {k:5,s:"Umbilical hernia in a 2-year-old. Action?",o:["Reassure; refer if persists after 4–5","Surgery now","Strapping","Coin"],e:"Step 5."}
+],
+"ch-neosepsis":[
+ {k:1,s:"Early-onset neonatal sepsis organisms?",o:["GBS and E. coli","Staph aureus","Pneumococcus","Listeria only"],e:"Step 1."},
+ {k:2,s:"Sign of neonatal sepsis?",o:["Poor feeding, temperature under 36","Good feeding","Normal temp excludes","Rash only"],e:"Step 2."},
+ {k:3,s:"Risk factor?",o:["Maternal GBS","Caesarean","Breastfeeding","Term birth"],e:"Step 3."},
+ {k:4,s:"2-month-old with temperature 38.2. Action?",o:["Same-day paediatrics","Paracetamol","Review tomorrow","Oral antibiotics"],e:"Step 4."},
+ {k:5,s:"Relative with a cold sore. Advice?",o:["No kissing the baby, hand hygiene","Fine","Aciclovir for baby","Stay away 1 day"],e:"Step 5."}
+],
+"ch-birthmark":[
+ {k:1,s:"Haemangioma timing?",o:["Appears after birth, grows to ~5 months, shrinks","Present at birth, permanent","Grows lifelong","Appears at puberty"],e:"Step 1."},
+ {k:2,s:"High-risk haemangioma site?",o:["Near the eye","Back","Arm","Leg"],e:"Step 2."},
+ {k:3,s:"Beard-area haemangioma with noisy breathing. Action?",o:["Same day (airway)","Propranolol in GP","Wait","Laser"],e:"Step 3."},
+ {k:4,s:"6 café-au-lait macules. Suspect?",o:["NF1","Normal","McCune-Albright only","Tuberous sclerosis"],e:"Step 4."},
+ {k:5,s:"Port-wine stain on forehead. Consider?",o:["Sturge–Weber","Haemangioma","NF1","Normal"],e:"Step 5."}
+],
+"ch-newborn":[
+ {k:1,s:"Small white spots on baby's nose. Name?",o:["Milia","Thrush","Acne","Infection"],e:"Step 1."},
+ {k:2,s:"Hypoglycaemia risk in newborn?",o:["Diabetic mother","Term AGA baby","Breastfed","Girl"],e:"Step 2."},
+ {k:3,s:"Purulent eye in a 10-day-old. Action?",o:["Same day (ophthalmia neonatorum)","Massage","Saline","Review in a week"],e:"Step 3."},
+ {k:4,s:"Nappy rash with satellite lesions in creases. Treatment?",o:["Clotrimazole","Zinc only","Hydrocortisone alone","Antibiotics"],e:"Step 4."},
+ {k:5,s:"Sticky eye from blocked tear duct. Advice?",o:["Massage; usually clears by 12 months","Antibiotics","Urgent referral","Surgery"],e:"Step 5."}
+],
+"ch-epilepsy":[
+ {k:1,s:"Infant with clusters of jerks and loss of skills. Action?",o:["Urgent referral (infantile spasms)","Reassure","Colic","EEG routine"],e:"Step 1."},
+ {k:2,s:"Morning jerks in a teenager. Likely?",o:["Juvenile myoclonic epilepsy","Rolandic","Absence","Tics"],e:"Step 2."},
+ {k:3,s:"Normal EEG excludes epilepsy?",o:["No","Yes","Only in under 5s","Only after sleep"],e:"Step 3."},
+ {k:4,s:"First afebrile seizure in a child. Referral?",o:["Specialist within 2 weeks","Routine","None","A&E only"],e:"Step 4."},
+ {k:5,s:"Absence epilepsy first-line?",o:["Ethosuximide","Carbamazepine","Phenytoin","Gabapentin"],e:"Step 5."}
+],
+"ch-bhs":[
+ {k:1,s:"Toddler cries, holds breath, goes blue and limp. Likely?",o:["Cyanotic breath-holding spell","Seizure","Cardiac","Choking"],e:"Step 1."},
+ {k:2,s:"Pale limp collapse after a bumped head with brief jerks. Likely?",o:["Reflex anoxic seizure","Epilepsy","Concussion","Cardiac arrest"],e:"Step 2."},
+ {k:3,s:"Breath-holding spells occur:",o:["Always triggered, never from sleep","During sleep","Spontaneously","In adults"],e:"Step 3."},
+ {k:4,s:"Test to do?",o:["ECG","EEG","MRI","CT"],e:"Step 4."},
+ {k:5,s:"Treatment if iron deficient?",o:["Iron","Antiepileptic","Nothing","Antihistamine"],e:"Step 5."}
+],
+"ch-tics":[
+ {k:1,s:"Brief repetitive blinking with an urge, suppressible. Diagnosis?",o:["Tic","Seizure","Chorea","OCD"],e:"Step 1."},
+ {k:2,s:"Tourette requires:",o:["Motor + vocal tics over 1 year","Coprolalia","Vocal only","1 month"],e:"Step 2."},
+ {k:3,s:"Screen for:",o:["ADHD, OCD, anxiety","Diabetes","Asthma","Coeliac"],e:"Step 3."},
+ {k:4,s:"First management?",o:["Reassure; CBIT if troublesome","Aripiprazole","Haloperidol","Ignore school"],e:"Step 4."},
+ {k:5,s:"Child with tics and ADHD. Stimulants?",o:["Usually OK","Contraindicated","Make tics permanent","Never"],e:"Step 5."}
+],
+"ch-cp":[
+ {k:1,s:"Cause of CP?",o:["Brain injury to the developing brain (e.g. HIE)","Genetic muscle disease","Spinal injury","Infection in adulthood"],e:"Step 1."},
+ {k:2,s:"Early sign of CP?",o:["Hand preference before 1 year","Late teeth","Big head","Rash"],e:"Step 2."},
+ {k:3,s:"Loss of skills in suspected CP. Meaning?",o:["Not CP: investigate","Typical CP","Normal","Behaviour"],e:"Step 3."},
+ {k:4,s:"CP surveillance?",o:["Hip X-rays","Annual MRI","EEG","Echo"],e:"Step 4."},
+ {k:5,s:"Baclofen risk?",o:["Withdrawal if stopped abruptly","Hypoglycaemia","Bleeding","None"],e:"Step 5."}
+],
+"ch-dmd":[
+ {k:1,s:"4-year-old boy with late walking and frequent falls. Suspect?",o:["Duchenne","CP","Normal","Clumsiness"],e:"Step 1."},
+ {k:2,s:"Sign?",o:["Gowers' sign","Babinski","Romberg","Kernig"],e:"Step 2."},
+ {k:3,s:"Test?",o:["CK","TFT","EMG in GP","MRI"],e:"Step 3."},
+ {k:4,s:"Duchenne inheritance. Test?",o:["Carrier testing for mother and sisters","Father","No one","Brothers only"],e:"Step 4."},
+ {k:5,s:"Before steroids:",o:["Give live vaccines","Stop vaccines","Nothing","MRI"],e:"Step 5."}
+],
+"ch-autism":[
+ {k:1,s:"Autism core features?",o:["Social communication differences + repetitive behaviours","Hyperactivity","Learning disability","Tics"],e:"Step 1."},
+ {k:2,s:"18-month-old not pointing or responding to name. Action?",o:["Refer for assessment","Reassure","Wait until 3","M-CHAT diagnosis"],e:"Step 2."},
+ {k:3,s:"First test for speech delay?",o:["Hearing test","EEG","MRI","Genetics"],e:"Step 3."},
+ {k:4,s:"While awaiting assessment:",o:["Start support (SLT, school)","Wait for diagnosis","Nothing","Medication"],e:"Step 4."},
+ {k:5,s:"Sleep problems in autism. Specialist option?",o:["Melatonin","Zopiclone","Promethazine","Diazepam"],e:"Step 5."}
+],
+"ch-adhd":[
+ {k:1,s:"ADHD symptoms must be present before age:",o:["12","5","18","3"],e:"Step 1."},
+ {k:2,s:"Differential for inattention?",o:["Hearing loss, OSA, absences","Asthma","Eczema","Constipation"],e:"Step 2."},
+ {k:3,s:"Moderate ADHD symptoms. First?",o:["10 weeks watchful waiting or parent training","Methylphenidate","Refer for drugs","Nothing"],e:"Step 3."},
+ {k:4,s:"Under 5 with ADHD. Drugs?",o:["Not without specialist","Methylphenidate","Atomoxetine","Melatonin"],e:"Step 4."},
+ {k:5,s:"Monitoring on stimulants?",o:["Height, weight, pulse, BP","EEG","ECG weekly","LFT"],e:"Step 5."}
+],
+"ch-ld":[
+ {k:1,s:"Learning disability differs from dyslexia because:",o:["Global reduced intellectual and adaptive function","It's reading only","It's temporary","It's behavioural"],e:"Step 1."},
+ {k:2,s:"Common genetic cause of LD in boys?",o:["Fragile X","Turner","CF","Haemophilia"],e:"Step 2."},
+ {k:3,s:"Child with global delay. Tests?",o:["Microarray, fragile X, thyroid, CK","MRI only","EEG","Nothing"],e:"Step 3."},
+ {k:4,s:"Annual health checks from age:",o:["14","18","5","10"],e:"Step 4."},
+ {k:5,s:"STOMP means:",o:["Review psychotropic medicines","Stop all medicines","Start antipsychotics","Screening test"],e:"Step 5."}
+],
+"ch-speech":[
+ {k:1,s:"2-year-old with 15 words. Delayed?",o:["Yes (expect 50 words and 2-word phrases)","No","Only if a boy","Only if bilingual"],e:"Step 1."},
+ {k:2,s:"Speech delay. First?",o:["Hearing test","SLT only","MRI","Wait"],e:"Step 2."},
+ {k:3,s:"Speech delay with poor eye contact and no pointing. Consider?",o:["Autism","Glue ear only","Normal","Tongue tie"],e:"Step 3."},
+ {k:4,s:"Refer to:",o:["Speech and language therapy","ENT","Neurology","Psychiatry"],e:"Step 4."},
+ {k:5,s:"Bilingual family asks to stop home language. Advice?",o:["Keep the home language","Stop it","English only","Switch at school"],e:"Step 5."}
 ]
 };
