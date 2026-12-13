@@ -142,3 +142,267 @@ const SUSPECT={
  "Frequent or unrecognised hypos: check injection sites for lipohypertrophy and review doses",
  "Illness, vomiting or high ketones: sick-day rules; never stop basal insulin"]}
 };
+
+Object.assign(SUSPECT,{
+ "cks-bells": {
+  "h": "When to suspect",
+  "p": [
+   "Facial weakness developing in under 72 hours, almost always one side",
+   "Whole side including forehead: can't raise eyebrow or close the eye",
+   "Ear or behind-the-ear pain, altered taste, hyperacusis, dry eye",
+   "Forehead spared or other signs: think stroke or another cause, not Bell's"
+  ]
+ },
+ "cks-bppv": {
+  "h": "When to suspect",
+  "p": [
+   "Spinning lasting under a minute, triggered by lying down, rolling over or looking up",
+   "Well between attacks; nausea possible; hearing normal",
+   "Positive Dix-Hallpike: delayed torsional upbeating nystagmus",
+   "Constant vertigo, deafness or neuro signs: not BPPV"
+  ]
+ },
+ "cks-syncope": {
+  "h": "When to suspect",
+  "p": [
+   "Faint: trigger (standing, heat, pain), prodrome of sweating and nausea, quick recovery",
+   "Cardiac: exertional, lying down, palpitations, no warning, abnormal ECG",
+   "Seizure: lateral tongue bite, prolonged confusion after, head turning",
+   "Orthostatic: dizziness on standing; BP fall 20/10 within 3 minutes"
+  ]
+ },
+ "cks-braincancer": {
+  "h": "When to suspect",
+  "p": [
+   "Progressive neurological deficit over days or weeks",
+   "New seizure in an adult; personality or cognitive change",
+   "Headache worse lying down or on waking, with vomiting; papilloedema",
+   "Child: persistent headache, vomiting, ataxia, squint, head tilt, behaviour change"
+  ]
+ },
+ "cks-cts": {
+  "h": "When to suspect",
+  "p": [
+   "Tingling or numbness in thumb, index, middle and half the ring finger",
+   "Worse at night, wakes them; relieved by shaking the hand",
+   "Positive Phalen's or Tinel's; later thenar wasting and weakness",
+   "Risk: pregnancy, hypothyroidism, diabetes, RA, obesity, wrist injury"
+  ]
+ },
+ "cks-cp": {
+  "h": "When to suspect",
+  "p": [
+   "Abnormal tone: floppy, stiff or fluctuating",
+   "Delayed motor milestones: not sitting by 8 months, not walking by 18 months",
+   "Hand preference before 1 year, asymmetric movements",
+   "Risk: prematurity, low birth weight, birth asphyxia, neonatal infection or jaundice"
+  ]
+ },
+ "cks-chronicpain": {
+  "h": "When to suspect",
+  "p": [
+   "Pain lasting over 3 months",
+   "Primary: no condition fully explains it; distress and disability (e.g. fibromyalgia)",
+   "Secondary: caused by another condition (OA, RA, endometriosis)",
+   "Red flags: weight loss, night pain, fever, neurology, cancer history"
+  ]
+ },
+ "cks-dementia": {
+  "h": "When to suspect",
+  "p": [
+   "Progressive memory loss: repeats questions, misses appointments, defers to family",
+   "Problems with reasoning, word-finding, getting lost, managing money",
+   "Personality or behaviour change; loss of function",
+   "Exclude delirium (acute, fluctuating), depression and drug effects"
+  ]
+ },
+ "cks-epilepsy": {
+  "h": "When to suspect",
+  "p": [
+   "Witness account: stiffening, jerking, unresponsive, lateral tongue bite, incontinence",
+   "Prolonged confusion or drowsiness afterwards",
+   "Focal: déjà vu, rising stomach feeling, lip-smacking, automatisms",
+   "Absences: brief staring spells many times a day (children)"
+  ]
+ },
+ "cks-febrile": {
+  "h": "When to suspect",
+  "p": [
+   "Age 6 months to 5 years with fever (often 39°C+), usually day 1 of illness",
+   "Simple: generalised, under 15 minutes, no recurrence in 24 hours, full recovery within an hour",
+   "Complex: focal, over 15 minutes, repeated in 24 hours, incomplete recovery",
+   "Look for meningitis signs: drowsy, neck stiffness, non-blanching rash, bulging fontanelle"
+  ]
+ },
+ "cks-fnd": {
+  "h": "When to suspect",
+  "p": [
+   "Symptoms vary, are distractible or inconsistent with anatomy",
+   "Positive signs: Hoover's sign, give-way weakness, tremor entrainment",
+   "Functional seizures: eyes closed, long events, side-to-side movements, recall",
+   "Often triggered by injury, illness or stress; can coexist with epilepsy or MS"
+  ]
+ },
+ "cks-gca": {
+  "h": "When to suspect",
+  "p": [
+   "Age 50+ with new headache, usually temporal",
+   "Jaw or tongue claudication, scalp tenderness, thickened or pulseless temporal artery",
+   "Visual disturbance: transient loss, double vision",
+   "Systemic: fatigue, weight loss, fever; PMR symptoms; raised ESR/CRP"
+  ]
+ },
+ "cks-headinj": {
+  "h": "When to suspect",
+  "p": [
+   "Loss of consciousness, amnesia, repeated vomiting or seizure after injury",
+   "Drowsiness, worsening headache, confusion, focal weakness",
+   "Battle's sign, panda eyes, CSF from nose or ear",
+   "Older person on anticoagulants with new confusion weeks later: subdural"
+  ]
+ },
+ "cks-headache": {
+  "h": "When to suspect",
+  "p": [
+   "Thunderclap: maximal within 5 minutes",
+   "Fever, neck stiffness, rash; papilloedema; new neuro deficit",
+   "Over 50 with new headache, jaw claudication, scalp tenderness",
+   "Worse lying down, coughing or straining; household affected (CO)"
+  ]
+ },
+ "cks-cluster": {
+  "h": "When to suspect",
+  "p": [
+   "Severe one-sided pain around the eye or temple, 15–180 minutes",
+   "Same-side red watering eye, blocked nose, droopy eyelid",
+   "Restless or pacing during attacks; often at night, same time daily",
+   "Bouts lasting weeks; usually men, smokers"
+  ]
+ },
+ "cks-moh": {
+  "h": "When to suspect",
+  "p": [
+   "Headache 15+ days a month in someone with migraine or TTH",
+   "Painkillers on 15+ days a month, or triptans/opioids on 10+ days",
+   "For over 3 months",
+   "Headache often present on waking; worsening despite more tablets"
+  ]
+ },
+ "cks-tth": {
+  "h": "When to suspect",
+  "p": [
+   "Bilateral, band-like pressing or tight pain",
+   "Mild to moderate; not worse with routine activity",
+   "No nausea or vomiting; maybe light or sound sensitivity (not both)",
+   "Episodes 30 minutes to 7 days; chronic if 15+ days a month"
+  ]
+ },
+ "cks-migraine": {
+  "h": "When to suspect",
+  "p": [
+   "Recurrent headache 4–72 hours, one-sided, throbbing, moderate–severe",
+   "Nausea or vomiting; light and sound sensitivity; worse with activity",
+   "Aura: visual zigzags or scotoma, tingling, lasting 5–60 minutes",
+   "Change in pattern, new aura types or neuro deficit: investigate"
+  ]
+ },
+ "cks-ms": {
+  "h": "When to suspect",
+  "p": [
+   "Age 20–50, women more often",
+   "Painful loss of vision in one eye, double vision",
+   "Ascending numbness or weakness, Lhermitte's sign, band-like sensation",
+   "Symptoms evolve over days, last over 24 hours, worse with heat"
+  ]
+ },
+ "cks-mecfs": {
+  "h": "When to suspect",
+  "p": [
+   "Fatigue for 6+ weeks, worse with activity, not relieved by rest",
+   "Post-exertional malaise delayed 12–48 hours",
+   "Unrefreshing sleep, brain fog",
+   "Blood tests normal; no other explanation"
+  ]
+ },
+ "cks-neuropain": {
+  "h": "When to suspect",
+  "p": [
+   "Burning, shooting, stabbing or electric pain",
+   "Allodynia (pain from light touch), numbness, pins and needles",
+   "In a nerve, root or dermatome distribution",
+   "Causes: diabetes, shingles, nerve injury, MS, chemotherapy"
+  ]
+ },
+ "cks-pd": {
+  "h": "When to suspect",
+  "p": [
+   "Slowness of movement with smaller, slower repetitive actions",
+   "Rest tremor ('pill-rolling'), rigidity, shuffling gait, reduced arm swing",
+   "Usually starts on one side; small handwriting, quiet voice, masked face",
+   "Early non-motor: loss of smell, constipation, acting out dreams, depression"
+  ]
+ },
+ "cks-phn": {
+  "h": "When to suspect",
+  "p": [
+   "Pain persisting 3+ months after shingles in the same dermatome",
+   "Burning, aching, itching or stabbing; one side",
+   "Allodynia: light touch or clothing hurts",
+   "Older age and severe acute shingles increase risk"
+  ]
+ },
+ "cks-rls": {
+  "h": "When to suspect",
+  "p": [
+   "Urge to move the legs with unpleasant sensations ('creepy-crawly')",
+   "Starts or worsens at rest and in the evening or night",
+   "Relieved by walking or stretching",
+   "Associated: iron deficiency, pregnancy, CKD, drugs"
+  ]
+ },
+ "cks-neuropathy": {
+  "h": "When to suspect",
+  "p": [
+   "Numbness or tingling in a glove and stocking pattern, feet first",
+   "Burning pain, allodynia, poor temperature sense",
+   "Imbalance and falls; reduced vibration and absent ankle jerks",
+   "Risk: diabetes, alcohol, B12 deficiency, CKD, hypothyroid, drugs"
+  ]
+ },
+ "cks-stroke": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden face droop, arm or leg weakness, speech disturbance (FAST)",
+   "Sudden visual loss, field defect or double vision",
+   "Sudden vertigo with ataxia or can't walk",
+   "Resolved completely within 24 hours (usually under 1 hour): TIA; check glucose"
+  ]
+ },
+ "cks-tn": {
+  "h": "When to suspect",
+  "p": [
+   "Electric shock-like pain in the cheek or jaw (V2/V3)",
+   "Lasts seconds to 2 minutes; many attacks a day",
+   "Triggered by touch, eating, talking, brushing teeth, wind",
+   "One side; normal examination between attacks"
+  ]
+ },
+ "cks-vertigo": {
+  "h": "When to suspect",
+  "p": [
+   "Spinning sensation, often with nausea",
+   "Seconds with head movement: BPPV; days after a virus: neuronitis",
+   "Recurrent hours with hearing loss and tinnitus: Meniere's",
+   "Sudden constant vertigo with headache, deafness or neuro signs: stroke"
+  ]
+ },
+ "cks-vn": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden constant spinning, often on waking",
+   "Nausea and vomiting, veering to the affected side",
+   "Hearing normal; often after a cold",
+   "Hearing loss: labyrinthitis; headache, ataxia or neuro signs: central cause"
+  ]
+ }
+});

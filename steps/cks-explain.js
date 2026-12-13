@@ -170,3 +170,209 @@ Object.assign(EXPLAIN,{
  "If hypos recur, happen at night, or they can't feel them coming: review insulin doses, food, alcohol and exercise. Ask about awareness at every annual review. If it persists, refer for CGM or a pump.",
  "Throughout: check injection sites for lumps (lipohypertrophy), teach sick-day rules, and remind them to tell the DVLA. Watch interactions: steroids raise glucose, alcohol lowers it."]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-bells": [
+  "First, if seen within 72 hours of onset: prescribe prednisolone 50 mg once daily for 10 days, or 60 mg for 5 days then cut by 10 mg a day. Steroids reduce incomplete recovery (NNT about 10).",
+  "Don't give aciclovir or valaciclovir alone; they don't help. Adding an antiviral to the steroid is only on specialist advice (e.g. very severe palsy).",
+  "At the same time protect the eye, because it can't close: lubricant drops (hypromellose) by day, paraffin ointment and tape the lid shut at night, glasses outdoors. A painful red eye needs same-day eye review.",
+  "Refer urgently if the diagnosis is in doubt: forehead spared (UMN, think stroke), other cranial nerves involved, vesicles in the ear (Ramsay Hunt: add aciclovir), parotid lump, or recurrent palsy.",
+  "Most recover in 3 weeks to 3 months. If no improvement by 3 weeks, refer to ENT; if still weak at 3 months, refer to a facial palsy/plastic surgery service."
+ ],
+ "cks-bppv": [
+  "First, confirm with the Dix-Hallpike test: brief (under a minute) vertigo triggered by lying down, rolling over or looking up, with torsional upbeating nystagmus after a short delay.",
+  "Explain it's a loose crystal in the inner ear and usually settles over weeks even without treatment, though it can come back. Get out of bed slowly and avoid tasks that need looking up.",
+  "If they want treatment, do the Epley manoeuvre, ideally at the first visit. Recovery can take days to 2 weeks. If not settled after a week and the diagnosis is secure, repeat it.",
+  "If they prefer self-treatment, teach Brandt–Daroff exercises. Don't prescribe prochlorperazine or betahistine; they don't help BPPV.",
+  "Refer to ENT or a balance service if repeated manoeuvres fail, the nystagmus is atypical, or any central signs. Advise not to drive while dizzy, tell employer if at risk at work, and reduce fall risks at home."
+ ],
+ "cks-syncope": [
+  "First, decide whether it's an emergency: a suspected life-threatening cause, not fully recovered, or a serious injury needs emergency admission.",
+  "Otherwise examine everyone: pulse, lying and standing BP (fall of 20 systolic or 10 diastolic = orthostatic hypotension), 12-lead ECG, glucose.",
+  "If a cardiac cause is suspected (collapse on exertion or lying down, no warning, abnormal ECG, murmur, family sudden death under 40): urgent cardiology referral; advise no exercise until seen. Over 40 with suspected carotid sinus syndrome: falls and syncope service.",
+  "Uncomplicated vasovagal: reassure (good prognosis), avoid triggers, recognise warning symptoms and sit or lie down, about 2 L water daily, counter-pressure manoeuvres (crossing legs, hand grip), and review causative drugs.",
+  "Orthostatic hypotension: sit before standing, small frequent meals, 2–3 L fluid (a 500 mL bolus helps quickly), stop or reduce culprit drugs (alpha-blockers, diuretics, nitrates); specialists may add midodrine or fludrocortisone. Suspected seizure: first-seizure clinic within 2 weeks. Always give DVLA advice."
+ ],
+ "cks-braincancer": [
+  "First, think of a brain tumour with progressive (days to weeks) neurological loss: weakness, speech, vision, personality or cognitive change, or new seizures in adults.",
+  "For adults with progressive sub-acute central neurological loss, request a direct-access MRI brain within 2 weeks (CT if MRI not possible).",
+  "Children: newly abnormal cerebellar (ataxia) or other central neurological function needs very urgent referral within 48 hours (HeadSmart symptoms: persistent headache, vomiting, visual change, head tilt, behaviour change).",
+  "If papilloedema or reduced consciousness, admit immediately. If you're unsure, phone the specialist; once you decide to refer, do it within 1 working day.",
+  "Tell the patient why you're referring and what to expect, make sure they attend, and safety-net. Isolated headache with a normal examination doesn't need a scan."
+ ],
+ "cks-cts": [
+  "First, make the diagnosis from the story: tingling, numbness or pain in thumb, index, middle and half the ring finger, worse at night, relieved by shaking the hand (Phalen's, Tinel's support it). Think of hypothyroidism, diabetes, pregnancy, RA.",
+  "Advise reducing repetitive wrist movements and taking breaks; consider occupational health; optimise the underlying condition.",
+  "For mild to moderate symptoms, offer a 6-week trial: a night-time wrist splint in neutral position, and/or a single corticosteroid injection into the carpal tunnel (in primary care if skilled, otherwise MSK service).",
+  "Review after 6 weeks, or sooner if symptoms worsen.",
+  "If it doesn't work, or there is wasting, weakness, constant numbness, or the diagnosis is unclear: refer to MSK, hand surgery or orthopaedics. Specialists may do nerve conduction studies; carpal tunnel decompression gives the best long-term result."
+ ],
+ "cks-cp": [
+  "First, suspect CP in a child with abnormal tone (floppy or stiff), asymmetric or few movements, delayed motor milestones (not sitting by 8 months, not walking by 18 months corrected), early hand preference, or feeding difficulty, especially after prematurity or birth asphyxia.",
+  "Refer urgently to the child development service. If features suggest another neurological disorder or loss of skills, refer to paediatric neurology instead.",
+  "For children with confirmed CP, the multidisciplinary team leads care. Your role: spot and treat chest infections, constipation, reflux and pain early, and tell the team about new problems.",
+  "For adults with CP, make sure they can access specialist services and offer an annual review of function if they have complex needs.",
+  "Associated problems are managed with the team: pain (look for hip dislocation, reflux, dental, constipation), spasticity (physio, baclofen, botulinum toxin), drooling (glycopyrronium), epilepsy, nutrition and bone health (vitamin D)."
+ ],
+ "cks-chronicpain": [
+  "First, look for red flags suggesting serious disease (weight loss, night pain, neurology, fever) and refer urgently if present.",
+  "Then do a person-centred assessment and agree a care and support plan: their goals, what already helps, and that pain may fluctuate, the cause may not be found, and quality of life can improve even if pain doesn't.",
+  "For chronic primary pain (e.g. fibromyalgia, chronic widespread pain), offer a supervised group exercise programme; consider acceptance and commitment therapy or CBT, and a short course of acupuncture.",
+  "Consider an antidepressant for adults (duloxetine, amitriptyline, citalopram, fluoxetine, paroxetine or sertraline), explained as helping sleep, function and quality of life, not as treating depression.",
+  "Don't start opioids, gabapentin or pregabalin, NSAIDs, paracetamol, benzodiazepines or anti-epileptics for chronic primary pain. If already on them, review and agree a gradual taper. Secondary pain is managed by its cause."
+ ],
+ "cks-dementia": [
+  "First, if dementia is suspected, exclude reversible causes: delirium, depression, poor hearing or vision, and anticholinergic drugs (oxybutynin, amitriptyline, chlorphenamine). Bloods: FBC, U&E, LFT, calcium, TFT, B12, folate, HbA1c.",
+  "If dementia is still suspected, refer to the memory clinic or old age psychiatry. Admit if severely disturbed or unsafe (Mental Health Act may be needed). People with learning disability go to an LD psychiatrist.",
+  "After diagnosis, give information on the subtype and what to expect, tell them to inform the DVLA and insurer, explain rights and carer support. Plan ahead while capacity remains: lasting power of attorney, advance decision, preferred place of care, will.",
+  "Drugs are started by specialists and continued in primary care: an AChE inhibitor (donepezil, rivastigmine, galantamine) for mild to moderate Alzheimer's; memantine for moderate (if AChEI not tolerated) or severe disease. Check pulse and ECG for bradycardia.",
+  "For distress or agitation, first look for pain, infection, constipation, delirium and unmet needs; use non-drug approaches. Antipsychotics (risperidone) only for severe risk, lowest dose, review at 6 weeks. In end-stage dementia, focus on comfort with anticipatory medicines."
+ ],
+ "cks-epilepsy": [
+  "First, if someone has a suspected first seizure, refer urgently to a first-seizure specialist (within 2 weeks), with a witness description or video. Meanwhile give safety advice (no bathing alone, heights, swimming) and tell them to stop driving and inform the DVLA.",
+  "If a seizure lasts over 5 minutes, give rescue medication if prescribed (buccal midazolam 10 mg in adults) and call 999. During any seizure: time it, cushion the head, don't restrain or put anything in the mouth, then recovery position.",
+  "Once epilepsy is confirmed, review in primary care at least yearly: seizure frequency, adherence, side effects, mood, bone health (enzyme-inducing drugs), and SUDEP awareness. Make sure they have an epilepsy specialist nurse contact.",
+  "For women who could become pregnant: no valproate or topiramate unless two specialists agree and a pregnancy prevention programme is in place. Enzyme inducers (carbamazepine, phenytoin) reduce pill and implant: use Cu-IUD, LNG-IUS or DMPA. Folic acid 5 mg if planning pregnancy.",
+  "Never stop or switch antiseizure drugs abruptly. Refer back to specialists if seizures aren't controlled, there are side effects, or she is planning or has a pregnancy."
+ ],
+ "cks-febrile": [
+  "First, advise parents during a seizure: note the time, cushion the head, move dangers away, don't restrain or put anything in the mouth; place in recovery position afterwards and give nothing by mouth until fully awake.",
+  "If jerking lasts over 5 minutes, call 999, or give buccal midazolam or rectal diazepam only if a specialist has prescribed it for recurrent seizures.",
+  "After the seizure, send by emergency ambulance if still fitting, or signs of meningitis, sepsis or serious illness.",
+  "Arrange immediate paediatric assessment if it's the first febrile seizure, the child is under 18 months, there are complex features (over 15 minutes, focal, recurs within 24 hours), no source for the fever, recent antibiotics, or parents can't cope.",
+  "If it was simple, the child has fully recovered and the cause is found: reassure. Antipyretics (paracetamol, ibuprofen) are for comfort only; they don't prevent recurrence (about 1 in 3). Explain the small epilepsy risk and safety-net."
+ ],
+ "cks-fnd": [
+  "First, if FND is suspected, refer to neurology (or a first-fit, movement or cognitive clinic) to confirm. It's reasonable to raise the possibility of FND while they wait.",
+  "Once confirmed, explain it's a positive diagnosis based on signs on examination (Hoover's sign, give-way weakness, tremor entrainment), not a diagnosis of exclusion. Symptoms are genuine, involuntary, common and can improve.",
+  "Explain the mechanism (a 'software' problem in how the brain controls movement and sensation), check their understanding and concerns, and signpost FND Connect and the MyFND app.",
+  "Offer individual rehabilitation: specialist physiotherapy for motor symptoms, occupational and speech therapy, and psychological therapy such as CBT for functional seizures. Treat coexisting anxiety, depression and pain.",
+  "Follow up with goals focused on function. Refer back if the diagnosis is uncertain, symptoms are severe or relapse, or new neurological signs appear. Avoid repeated investigations, opioids and benzodiazepines."
+ ],
+ "cks-gca": [
+  "First, check for visual symptoms. New visual loss (even transient), visual field defect or double vision: same-day ophthalmology. They may advise a one-off high dose of steroid while waiting.",
+  "If there are no visual symptoms, discuss urgently with rheumatology and refer through the local fast-track GCA pathway (temporal artery ultrasound and/or biopsy). Everyone should be seen within 3 working days.",
+  "If GCA is strongly suspected, start prednisolone 40–60 mg once daily today. Don't wait for the scan or biopsy; they remain positive for some days on steroids.",
+  "Take ESR and CRP before or straight after the first dose, but don't delay referral for the results; a normal result doesn't exclude GCA.",
+  "After confirmation, specialists taper steroids over 12–18 months (tocilizumab for relapsing disease). Give bone protection (alendronic acid, calcium and vitamin D), a PPI if GI risk, and a steroid card; review for relapse and steroid side effects."
+ ],
+ "cks-headinj": [
+  "First, take a history: how it happened (fall over 1 metre or 5 stairs, high-speed collision = dangerous), loss of consciousness, amnesia, vomiting, seizure, headache, alcohol, anticoagulants. Examine GCS, pupils, neurology, signs of skull base fracture (Battle's sign, panda eyes, CSF leak) and the neck.",
+  "Call an emergency ambulance if GCS is under 15 and not improving, focal deficit, seizure, suspected skull fracture, or neck injury risk (immobilise the spine).",
+  "Send to the emergency department if any loss of consciousness, amnesia, vomiting, persistent headache, taking an anticoagulant or with a bleeding disorder, intoxicated, previous brain surgery, or a safeguarding concern.",
+  "If none apply, manage at home with written head-injury advice and a responsible adult for 24 hours; return if drowsy, vomiting, worsening headache, confusion or weakness.",
+  "Concussion: relative rest for 24–48 hours, then a graded return to school, work and activity; no contact sport for at least 21 days. In children, think of non-accidental injury if the story doesn't fit."
+ ],
+ "cks-headache": [
+  "First, take a full history: how it started, how often, how long, where, what it feels like, triggers, associated symptoms, and how many days a month they take painkillers (medication overuse).",
+  "Examine: full neurological examination, fundoscopy (papilloedema), BP, and temporal arteries if over 50.",
+  "Look for red flags: thunderclap onset, fever with neck stiffness, papilloedema, new focal deficit, new headache over 50 with jaw claudication, worse on lying or coughing, household affected (carbon monoxide), immunosuppression or cancer. These need emergency or urgent referral.",
+  "If no red flags, classify the headache with ICHD criteria: migraine, tension-type, cluster, or medication overuse headache, and treat accordingly.",
+  "Use a headache diary for at least 8 weeks to clarify the type, triggers and analgesic use. Don't request imaging just for reassurance."
+ ],
+ "cks-cluster": [
+  "First, if cluster headache is suspected in a first bout, seek specialist advice or refer urgently to neurology to confirm the diagnosis (imaging may be needed). Red flags or a secondary cause: urgent referral.",
+  "For an acute attack, offer subcutaneous sumatriptan 6 mg (repeat after an hour if it recurs, maximum 12 mg/day) or nasal sumatriptan or zolmitriptan, plus high-flow 100% oxygen at 12–15 L/min via non-rebreathe mask (arrange home oxygen).",
+  "Advise avoiding alcohol and smoking during a bout. Oral triptans, paracetamol, NSAIDs and opioids don't work fast enough.",
+  "Prevention is started by the specialist: verapamil (needs ECG monitoring for heart block), with a short course of prednisolone as a bridge; lithium or occipital nerve block in some.",
+  "Ask about mood: attacks are severe and suicide risk is raised. Review response and side effects."
+ ],
+ "cks-moh": [
+  "First, explain the diagnosis: headache on 15+ days a month from regular use of painkillers (simple analgesics 15+ days; triptans, opioids, combinations 10+ days) for over 3 months, and that stopping them is the treatment.",
+  "Advise stopping all overused acute headache medicines for at least 1 month. Simple analgesics (paracetamol, ibuprofen) and triptans can be stopped abruptly.",
+  "Warn that headache and withdrawal symptoms (nausea, sleep problems, anxiety) may get worse for 1–2 weeks; plan the timing. Headache usually improves within 2 weeks, but recovery can continue for 2–3 months. Review regularly.",
+  "Consider prophylaxis for the underlying headache during or after withdrawal (e.g. propranolol or amitriptyline for migraine, amitriptyline for TTH). Afterwards limit acute medication to no more than 2 days a week.",
+  "Refer to neurology if overusing strong opioids, barbiturates or benzodiazepines (these need gradual withdrawal), repeated failed attempts, significant comorbidities, or uncertain diagnosis. Don't scan for reassurance."
+ ],
+ "cks-tth": [
+  "First, reassure and explain it's a common benign headache. Warn that using painkillers too often causes medication overuse headache.",
+  "For episodic attacks, take simple analgesia early: paracetamol, aspirin or an NSAID such as ibuprofen. Don't use opioids.",
+  "Look for and manage triggers: stress, anxiety or depression, poor posture, neck pain, diet and sleep problems.",
+  "If frequent episodic or chronic: suggest a course of 6–10 acupuncture sessions; physiotherapy, regular exercise, CBT or relaxation may also help.",
+  "If still frequent, consider amitriptyline 10 mg at night, increasing by 10–25 mg every 1–2 weeks (off-label), instead of acute painkillers. Try for 2–3 months; if it works for 6 months, taper off. Use a headache diary."
+ ],
+ "cks-migraine": [
+  "First, explain the diagnosis, advise a headache diary, regular sleep, meals and hydration, managing stress and triggers. Warn that triptans or painkillers on more than 10–15 days a month cause medication overuse headache.",
+  "For attacks, offer a triptan (sumatriptan 50–100 mg) with an NSAID (ibuprofen, naproxen) or paracetamol, taken early in the headache. Add an antiemetic (metoclopramide or prochlorperazine) if nauseated. If one triptan fails, try another. Young people 12–17: nasal sumatriptan or zolmitriptan.",
+  "If attacks are frequent or disabling, offer prophylaxis: propranolol, topiramate (teratogenic: not in pregnancy; ensure highly effective contraception) or amitriptyline. Candesartan is an off-label option. Riboflavin may help some.",
+  "Migraine with aura: avoid combined hormonal contraception (stroke risk). In pregnancy, use paracetamol first; check BP and urine for new headache (pre-eclampsia).",
+  "Review prophylaxis after 2–3 months at target dose. If three preventives fail, or there are red flags or atypical features, refer to neurology (CGRP monoclonal antibodies, botulinum toxin for chronic migraine)."
+ ],
+ "cks-ms": [
+  "First, if MS is suspected (neurological symptoms lasting over 24 hours, e.g. painful visual loss, double vision, ascending numbness, Lhermitte's), refer to neurology; optic neuritis also to ophthalmology.",
+  "Once confirmed, the person is under the neurologist and MS team; the MS nurse is the main contact. Encourage exercise, stopping smoking, vitamin D, and treat depression, anxiety and vascular risk. Check interactions with disease-modifying drugs and avoid live vaccines on immunosuppressants.",
+  "For a suspected relapse, first rule out infection (UTI, chest infection), which can mimic one. Admit if the relapse is severe, comorbidities need monitoring, oral steroids have failed, or care needs can't be met at home.",
+  "Otherwise discuss with the MS team: steroids aren't for every mild relapse. The standard is oral methylprednisolone 500 mg daily for 5 days, started within 14 days; warn about mood, sleep and glucose effects.",
+  "Primary care helps with complications: fatigue (exclude anaemia, thyroid, sleep, depression), spasticity (physio, baclofen or gabapentin), bladder (check post-void residual, then antimuscarinic such as solifenacin, or self-catheterisation), pain, mood and sexual problems."
+ ],
+ "cks-mecfs": [
+  "First, suspect ME/CFS if for at least 6 weeks there is debilitating fatigue not relieved by rest, post-exertional malaise (worse 12–48 hours after activity), unrefreshing sleep and cognitive difficulties. Explain it can only be confirmed after 3 months.",
+  "Exclude other causes with investigations: FBC, ferritin, U&E, LFT, TFT, HbA1c, CRP/ESR, calcium, phosphate, coeliac serology, CK and urinalysis.",
+  "Refer adults directly to an ME/CFS specialist team to confirm the diagnosis and make a personalised care and support plan.",
+  "While waiting, advise energy management: don't use more energy than they have or 'push through', rest when needed, balanced diet and fluids. Return before 3 months if worse or new symptoms.",
+  "Don't offer graded exercise therapy or treatments claimed to cure ME/CFS. CBT can support coping but isn't a cure. Review regularly, including mood, sleep and pain, and support work or education adjustments."
+ ],
+ "cks-neuropain": [
+  "First, check the type: trigeminal neuralgia is treated with carbamazepine, and sciatica has its own guidance.",
+  "For other neuropathic pain, including painful diabetic neuropathy, offer a choice of amitriptyline, duloxetine, gabapentin or pregabalin.",
+  "Start low and titrate according to response and side effects. If the first doesn't work or isn't tolerated, switch to another of the four (and then another); don't add them together.",
+  "Capsaicin cream is an option for localised pain if the person wants to avoid oral drugs. Tramadol only as short-term rescue (e.g. waiting for specialist review), never started long term.",
+  "Agree a plan: what it's for, dose titration, review dates, overdose risks. Gabapentin and pregabalin are Schedule 3 controlled drugs: watch for misuse, avoid with opioids, reduce in renal impairment. Refer to a pain service if pain stays severe or limits life."
+ ],
+ "cks-pd": [
+  "First, suspect Parkinson's with gradual bradykinesia plus rest tremor, rigidity or postural instability, usually one-sided at first. Refer urgently and untreated to a specialist in movement disorders (neurologist or elderly care).",
+  "If they're on a drug that can cause parkinsonism (antipsychotics, metoclopramide, prochlorperazine), reduce or stop it if possible, but don't wait to see if symptoms improve before referring.",
+  "Treatment is started by the specialist: levodopa (co-careldopa) for motor symptoms affecting quality of life; or a dopamine agonist (ropinirole, pramipexole) or MAO-B inhibitor (rasagiline). Primary care continues it.",
+  "Review at least every 6–12 months with the PD nurse: motor fluctuations, falls, depression, hallucinations, dementia, sleep, constipation, postural hypotension, swallowing, and impulse control disorders (gambling, hypersexuality) on dopamine agonists.",
+  "Never stop Parkinson's medicines abruptly (risk of neuroleptic malignant-like syndrome); give doses on time in hospital. Avoid metoclopramide and typical antipsychotics (use domperidone). In end-stage disease plan palliative and anticipatory care."
+ ],
+ "cks-phn": [
+  "First, advise self-care: loose cotton or silk clothing, protect sensitive skin with a firm bandage, cling film or a film dressing, and cold packs if they don't trigger pain.",
+  "For mild to moderate pain, offer paracetamol with or without codeine; it may help but rarely enough alone.",
+  "If pain remains uncontrolled, add a neuropathic pain drug: amitriptyline, duloxetine, gabapentin or pregabalin, titrated slowly. Older people: watch for drowsiness, falls and interactions.",
+  "Consider lidocaine 5% plasters if pain is mild, allodynia is prominent, or oral drugs cause side effects; capsaicin cream is an alternative. Tramadol only as short-term rescue.",
+  "Review early to adjust doses; it takes weeks to work. Refer to a pain service or for CBT if pain is severe or limits daily life. Prevention: the shingles (Shingrix) vaccine for eligible adults."
+ ],
+ "cks-rls": [
+  "First, look for causes: check FBC and ferritin. If ferritin is under 50–75, treat iron deficiency (and find its cause). Review drugs that worsen RLS: antidepressants, antipsychotics, antihistamines, metoclopramide.",
+  "In pregnancy, reassure that it usually improves after birth; correct iron and avoid drug treatment.",
+  "Give self-help advice to all: good sleep hygiene, cut caffeine and alcohol, stop smoking, moderate exercise; for episodes, walking, stretching, heat, massage, and mental distraction.",
+  "Mild symptoms: reassurance and self-help may be enough. Moderate or severe: consider a dopamine agonist (pramipexole, ropinirole, rotigotine patch) or an alpha-2-delta ligand (gabapentin or pregabalin, off-label).",
+  "On dopamine agonists, watch for augmentation (symptoms earlier, more severe, spreading): don't increase the dose; switch. Also ask about impulse control problems (gambling). Refer if not controlled."
+ ],
+ "cks-neuropathy": [
+  "First, if numbness and weakness or imbalance are rapidly progressive over hours to days, arrange neurological assessment urgently (within 2 weeks; same day if GBS is suspected or breathing is affected).",
+  "Take bloods: HbA1c, B12, folate, FBC, U&E, LFT, TFT, ESR/CRP and protein electrophoresis; add coeliac, HIV, hepatitis C serology by risk. Review drugs (chemotherapy, isoniazid, metronidazole, nitrofurantoin, amiodarone) and alcohol.",
+  "If it's a distal symmetrical sensory neuropathy, treat the cause: diabetes control, alcohol reduction, B12 replacement (hydroxocobalamin), thyroid, CKD.",
+  "Refer to neurology if it's asymmetric, motor-predominant, rapidly progressive (within 6 months), proximal, prominently autonomic, started young, or has brisk reflexes (cord involvement).",
+  "Treat neuropathic pain with amitriptyline, duloxetine, gabapentin or pregabalin. Advise foot care and falls prevention; idiopathic neuropathy may improve with weight loss and healthy lifestyle."
+ ],
+ "cks-stroke": [
+  "First, if there is any ongoing focal neurological deficit, treat it as a stroke even if FAST is negative: emergency transfer to a hyperacute stroke unit with a pre-alert. Check glucose; give oxygen only if saturations are under 95%. Don't give aspirin before brain imaging.",
+  "If symptoms have fully resolved (TIA) within the last 7 days: give aspirin 300 mg immediately (unless contraindicated or already on low-dose aspirin) and refer to a TIA clinic to be seen within 24 hours. Don't use ABCD2 scores.",
+  "If the person is on an anticoagulant or has a bleeding disorder, admit as an emergency for CT to exclude haemorrhage. TIA more than 7 days ago: specialist assessment within 7 days.",
+  "After specialist assessment: long-term antiplatelet (clopidogrel 75 mg, or aspirin + dipyridamole), atorvastatin (high-intensity), BP control, and a DOAC instead of antiplatelets if AF. Advise on smoking, alcohol, exercise; no car driving for 1 month.",
+  "Review at discharge, 6 months and yearly: mood (depression), spasticity, shoulder pain, continence, swallowing, fatigue, cognition, and carer support. Refer to the community stroke rehabilitation team if needs persist."
+ ],
+ "cks-tn": [
+  "First, look for red flags suggesting a secondary cause: sensory loss, deafness, history of MS or cancer, onset under 40, bilateral pain, optic neuritis. If present, admit or refer urgently.",
+  "If none, start carbamazepine 100 mg once or twice daily and increase by 100–200 mg every 2 weeks until pain is controlled (usually 200 mg three or four times daily; maximum 1,600 mg). Modified-release helps night-time pain.",
+  "When pain goes into remission, reduce gradually to the lowest effective dose, or stop until the next attack.",
+  "If carbamazepine is contraindicated, doesn't work or isn't tolerated, seek specialist advice rather than starting another drug yourself; specialists may use oxcarbazepine, lamotrigine, gabapentin, pregabalin or baclofen.",
+  "Ask about depression. Warn about rash, fever, sore throat or bruising (check FBC), and check sodium and LFTs; test HLA-B*1502 before starting in Han Chinese or Thai people. Refer to neurology or a pain service if pain is severe or disabling (MRI, microvascular decompression)."
+ ],
+ "cks-vertigo": [
+  "First, establish true vertigo (spinning) rather than light-headedness or imbalance. Timing and triggers point to the cause: seconds with head movement (BPPV), days after a virus (vestibular neuronitis), recurrent hours with hearing loss and tinnitus (Meniere's).",
+  "Look for central red flags: sudden onset persistent vertigo, a normal head impulse test, new headache (especially occipital), new deafness, cranial nerve or limb weakness or numbness, severe ataxia, vertical nystagmus. These need admission or urgent brain imaging (posterior stroke).",
+  "For peripheral causes, manage the specific condition. Admit if severe vomiting and unable to keep fluids or drugs down.",
+  "For symptoms, give buccal prochlorperazine or IM prochlorperazine or cyclizine for severe nausea; otherwise a short oral course of prochlorperazine or an antihistamine (cinnarizine, cyclizine, promethazine teoclate) for no more than about a week (they slow vestibular compensation).",
+  "If the cause is unclear, refer to a balance specialist (ENT, audiovestibular physician, neurologist). Advise not to drive while dizzy and reduce falls risk."
+ ],
+ "cks-vn": [
+  "First, confirm the picture: sudden constant rotational vertigo, often on waking, with nausea, vomiting and unsteadiness, usually after a viral illness. Hearing is normal (if hearing is affected, think labyrinthitis). Check for central signs, which need urgent assessment.",
+  "Reassure that the worst settles in a few days and recovery over 2–6 weeks. Rest only if severe; get moving as soon as possible. Advise not to drive while dizzy, inform the employer if at risk, and reduce fall risks.",
+  "For severe nausea and vomiting, give buccal prochlorperazine or IM prochlorperazine or cyclizine. For milder symptoms, a short oral course of prochlorperazine or an antihistamine (cinnarizine, cyclizine, promethazine teoclate).",
+  "Use these regularly for up to 3 days only: longer use slows the brain's compensation.",
+  "Admit if unable to keep fluids down. If not improving after a week, refer; if symptoms persist beyond 6 weeks, refer for vestibular rehabilitation (Brandt–Daroff or Cawthorne–Cooksey exercises)."
+ ]
+});
