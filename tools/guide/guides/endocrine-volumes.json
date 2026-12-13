@@ -1,7 +1,10 @@
 {
  "superseded": [
+  "adrenal-pituitary.html",
+  "calcium-parathyroid-vitamin-d.html",
   "diabetes-care-complications.html",
   "diabetes-emergencies-special-situations.html",
+  "thyroid-disease.html",
   "type-1-diabetes.html",
   "type-2-diabetes.html"
  ],
@@ -132,6 +135,126 @@
    "Other types of diabetes: MODY, LADA, pancreatic and drug-induced",
    "Recognising diabetes that isn't typical type 1 or type 2: maturity-onset diabetes of the young (HNF1A, HNF4A, GCK) and why the gene changes treatment, latent autoimmune diabetes in adults, pancreatic (type 3c) diabetes after pancreatitis, pancreatic cancer, cystic fibrosis or haemochromatosis, drug-induced diabetes (steroids, antipsychotics, thiazides, immunosuppressants, immune checkpoint inhibitors), and endocrine causes",
    "other-types-diabetes.html",
+   2
+  ],
+  "interpreting-thyroid-function-tests.html": [
+   17,
+   2,
+   "Interpreting thyroid function tests",
+   "Reading TSH, free T4 and free T3 patterns (primary and subclinical hypo- and hyperthyroidism, T3 toxicosis, central hypothyroidism, non-thyroidal illness, poor adherence on levothyroxine, assay interference with biotin), who to test, thyroid antibodies, drug effects (amiodarone, lithium, immune checkpoint inhibitors), pregnancy, and when to repeat versus refer",
+   "interpreting-thyroid-function-tests.html",
+   5
+  ],
+  "hypothyroidism.html": [
+   18,
+   2,
+   "Hypothyroidism (including subclinical)",
+   "Recognising hypothyroidism and its causes (Hashimoto's, post-treatment, drugs, central), starting levothyroxine (full dose versus low dose in older people and heart disease), how to take it and drug interactions, monitoring, over-replacement risks, persistent symptoms, subclinical hypothyroidism thresholds, liothyronine, and myxoedema coma",
+   "hypothyroidism.html",
+   5
+  ],
+  "hyperthyroidism-thyroid-eye-disease.html": [
+   19,
+   2,
+   "Hyperthyroidism and thyroid eye disease",
+   "Recognising thyrotoxicosis and its causes (Graves', toxic multinodular goitre, toxic adenoma, thyroiditis, drugs), what to do in primary care (beta-blocker, referral), antithyroid drugs (carbimazole and agranulocytosis, propylthiouracil), radioactive iodine and surgery, subclinical hyperthyroidism, thyroid storm, and thyroid eye disease (smoking, sight-threatening features)",
+   "hyperthyroidism-thyroid-eye-disease.html",
+   5
+  ],
+  "thyroid-pregnancy-postpartum.html": [
+   20,
+   2,
+   "Thyroid disease in pregnancy and after birth",
+   "Pre-existing hypothyroidism (increasing levothyroxine as soon as pregnancy is confirmed, TSH targets and monitoring), hyperthyroidism in pregnancy (propylthiouracil then carbimazole, TRAb and fetal/neonatal thyrotoxicosis), gestational thyrotoxicosis with hyperemesis, subclinical hypothyroidism in pregnancy, breastfeeding, and postpartum thyroiditis",
+   "thyroid-pregnancy-postpartum.html",
+   3
+  ],
+  "thyroid-nodules-goitre-cancer.html": [
+   21,
+   2,
+   "Thyroid nodules, goitre and thyroid cancer",
+   "Assessing a thyroid lump or goitre, the suspected cancer referral rule, red flags needing immediate or urgent action (stridor, rapid growth, hoarseness, lymph nodes, children), checking thyroid function, ultrasound grading and fine-needle aspiration, types of thyroid cancer, incidental nodules, compressive goitre, and follow-up after thyroid cancer",
+   "thyroid-nodules-goitre-cancer.html",
+   3
+  ],
+  "adrenal-insufficiency-steroid-emergency.html": [
+   22,
+   2,
+   "Adrenal insufficiency and steroid emergency (steroid card)",
+   "Recognising primary (Addison's), secondary and tertiary (steroid-induced) adrenal insufficiency, the 8–9am cortisol test, adrenal crisis and emergency IM hydrocortisone, hydrocortisone and fludrocortisone replacement, sick-day rules, the NHS Steroid Emergency Card, who's at risk from prescribed steroids, withdrawing long-term steroids safely, and surgery and procedures",
+   "adrenal-insufficiency-steroid-emergency.html",
+   4
+  ],
+  "cushings-long-term-steroids.html": [
+   23,
+   2,
+   "Cushing's syndrome and long-term steroid effects",
+   "Recognising Cushing's syndrome (exogenous steroids versus endogenous ACTH-dependent and independent causes), which features discriminate, first-line screening tests and pitfalls, and preventing and monitoring the harms of long-term glucocorticoids (bone protection, diabetes, BP, infection, mood, eyes, adrenal suppression)",
+   "cushings-long-term-steroids.html",
+   3
+  ],
+  "hyperprolactinaemia-prolactinoma.html": [
+   24,
+   2,
+   "Hyperprolactinaemia and prolactinoma",
+   "Recognising raised prolactin (galactorrhoea, amenorrhoea, infertility, low libido, erectile dysfunction), the common causes (pregnancy, drugs such as antipsychotics and metoclopramide, hypothyroidism, stress, macroprolactin), when to suspect a prolactinoma or pituitary mass (headache, visual field loss), how to repeat and interpret the test, and dopamine agonist treatment",
+   "hyperprolactinaemia-prolactinoma.html",
+   3
+  ],
+  "acromegaly-pituitary-hypopituitarism.html": [
+   25,
+   2,
+   "Acromegaly, pituitary tumours, hypopituitarism and apoplexy",
+   "Recognising acromegaly (and its IGF-1 test), non-functioning pituitary tumours and incidentalomas, hypopituitarism (which hormones fail, Sheehan's syndrome, replacement order), pituitary apoplexy as an emergency, and long-term care after pituitary surgery or radiotherapy",
+   "acromegaly-pituitary-hypopituitarism.html",
+   2
+  ],
+  "endocrine-hypertension-aldosteronism-phaeo.html": [
+   26,
+   2,
+   "Endocrine hypertension: primary aldosteronism and phaeochromocytoma",
+   "Who to test for secondary hypertension, recognising primary aldosteronism (hypokalaemia, resistant or young-onset hypertension), the aldosterone-to-renin ratio and drugs that interfere, mineralocorticoid receptor antagonist treatment, recognising phaeochromocytoma and paraganglioma (paroxysms, plasma or urine metanephrines), adrenal incidentalomas, and other endocrine causes",
+   "endocrine-hypertension-aldosteronism-phaeo.html",
+   3
+  ],
+  "avp-deficiency-diabetes-insipidus-polyuria.html": [
+   27,
+   2,
+   "Diabetes insipidus (AVP deficiency) and polyuria",
+   "Assessing polyuria and thirst (diabetes mellitus, hypercalcaemia, drugs, primary polydipsia, AVP deficiency and resistance), the new names for cranial and nephrogenic diabetes insipidus, lithium-induced nephrogenic DI, first tests (glucose, calcium, U&E, paired osmolalities), desmopressin safety and hyponatraemia, and the 'missed dose' risk in hospital",
+   "avp-deficiency-diabetes-insipidus-polyuria.html",
+   2
+  ],
+  "hypercalcaemia-hyperparathyroidism.html": [
+   28,
+   2,
+   "Hypercalcaemia and hyperparathyroidism",
+   "Recognising and grading hypercalcaemia, using PTH to split PTH-dependent (primary hyperparathyroidism) from PTH-independent causes (cancer, myeloma, vitamin D, drugs, sarcoidosis), when to admit, NICE criteria for referring primary hyperparathyroidism for surgery, familial hypocalciuric hypercalcaemia, thiazides and lithium, and secondary and tertiary hyperparathyroidism in CKD",
+   "hypercalcaemia-hyperparathyroidism.html",
+   4
+  ],
+  "hypocalcaemia-vitamin-d-osteomalacia.html": [
+   29,
+   2,
+   "Hypocalcaemia, vitamin D deficiency and osteomalacia",
+   "Recognising hypocalcaemia (tingling, cramps, tetany, Chvostek and Trousseau signs, long QT), its causes (vitamin D deficiency, post-thyroidectomy hypoparathyroidism, low magnesium from PPIs, CKD, drugs), who to test for vitamin D, the treatment thresholds and loading regimens, osteomalacia and rickets, and who should take daily vitamin D",
+   "hypocalcaemia-vitamin-d-osteomalacia.html",
+   4
+  ],
+  "osteoporosis-fracture-risk.html": [
+   30,
+   2,
+   "Osteoporosis and fracture risk",
+   "Who to assess for fracture risk (NICE NG259, 2026), using FRAX or QFracture, when to arrange DXA, interpreting T-scores, who to consider treating, first-line alendronate and how to take it, alternatives (risedronate, zoledronate, denosumab and why it mustn't be stopped abruptly), calcium and vitamin D, drug holidays, osteonecrosis of the jaw, atypical femoral fractures, HRT, and investigating secondary causes",
+   "osteoporosis-fracture-risk.html",
+   5
+  ],
+  "pagets-disease-of-bone.html": [
+   31,
+   2,
+   "Paget's disease of bone",
+   "Recognising Paget's disease (bone pain, deformity, an isolated raised ALP), the typical X-ray and bone scan findings, complications (deafness, fractures, osteoarthritis, nerve compression, high-output heart failure, osteosarcoma), when bisphosphonate treatment is indicated (bone pain), and how to tell it from osteomalacia, metastases and myeloma",
+   "pagets-disease-of-bone.html",
    2
   ]
  }

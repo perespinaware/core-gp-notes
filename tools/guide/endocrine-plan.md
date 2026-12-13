@@ -28,21 +28,21 @@ Volumes: 1 Diabetes · 2 Thyroid, adrenal, pituitary and bone · 3 Results, meta
 | 14 | Pre-existing diabetes: preconception and pregnancy | ★★★ | 1 | C | published 12 Dec 2026 |
 | 15 | Diabetes in special circumstances: Ramadan, steroids, surgery, frailty and end of life | ★★★ | 1 | C | published 12 Dec 2026 |
 | 16 | Other types of diabetes: MODY, LADA, pancreatic and drug-induced | ★★ | 1 | C | published 12 Dec 2026 |
-| 17 | Interpreting thyroid function tests | ★★★★★ | 2 | C | planned |
-| 18 | Hypothyroidism (including subclinical) | ★★★★★ | 2 | C | planned |
-| 19 | Hyperthyroidism and thyroid eye disease | ★★★★★ | 2 | C | planned |
-| 20 | Thyroid disease in pregnancy and after birth | ★★★ | 2 | C | planned |
-| 21 | Thyroid nodules, goitre and thyroid cancer | ★★★ | 2 | C | planned |
-| 22 | Adrenal insufficiency and steroid emergency (steroid card) | ★★★★ | 2 | C | planned |
-| 23 | Cushing's syndrome and long-term steroid effects | ★★★ | 2 | C | planned |
-| 24 | Hyperprolactinaemia and prolactinoma | ★★★ | 2 | C | planned |
-| 25 | Acromegaly, pituitary tumours, hypopituitarism and apoplexy | ★★ | 2 | C | planned |
-| 26 | Endocrine hypertension: primary aldosteronism and phaeochromocytoma | ★★★ | 2 | C | planned |
-| 27 | Diabetes insipidus (AVP deficiency) and polyuria | ★★ | 2 | C | planned |
-| 28 | Hypercalcaemia and hyperparathyroidism | ★★★★ | 2 | C | planned |
-| 29 | Hypocalcaemia, vitamin D deficiency and osteomalacia | ★★★★ | 2 | C | planned |
-| 30 | Osteoporosis and fracture risk | ★★★★★ | 2 | C | planned |
-| 31 | Paget's disease of bone | ★★ | 2 | C | planned |
+| 17 | Interpreting thyroid function tests | ★★★★★ | 2 | C | published 13 Dec 2026 |
+| 18 | Hypothyroidism (including subclinical) | ★★★★★ | 2 | C | published 13 Dec 2026 |
+| 19 | Hyperthyroidism and thyroid eye disease | ★★★★★ | 2 | C | published 13 Dec 2026 |
+| 20 | Thyroid disease in pregnancy and after birth | ★★★ | 2 | C | published 13 Dec 2026 |
+| 21 | Thyroid nodules, goitre and thyroid cancer | ★★★ | 2 | C | published 13 Dec 2026 |
+| 22 | Adrenal insufficiency and steroid emergency (steroid card) | ★★★★ | 2 | C | published 13 Dec 2026 |
+| 23 | Cushing's syndrome and long-term steroid effects | ★★★ | 2 | C | published 13 Dec 2026 |
+| 24 | Hyperprolactinaemia and prolactinoma | ★★★ | 2 | C | published 13 Dec 2026 |
+| 25 | Acromegaly, pituitary tumours, hypopituitarism and apoplexy | ★★ | 2 | C | published 13 Dec 2026 |
+| 26 | Endocrine hypertension: primary aldosteronism and phaeochromocytoma | ★★★ | 2 | C | published 13 Dec 2026 |
+| 27 | Diabetes insipidus (AVP deficiency) and polyuria | ★★ | 2 | C | published 13 Dec 2026 |
+| 28 | Hypercalcaemia and hyperparathyroidism | ★★★★ | 2 | C | published 13 Dec 2026 |
+| 29 | Hypocalcaemia, vitamin D deficiency and osteomalacia | ★★★★ | 2 | C | published 13 Dec 2026 |
+| 30 | Osteoporosis and fracture risk | ★★★★★ | 2 | C | published 13 Dec 2026 |
+| 31 | Paget's disease of bone | ★★ | 2 | C | published 13 Dec 2026 |
 | 32 | Interpreting biochemistry results safely | ★★★★★ | 3 | N | planned |
 | 33 | Hyponatraemia (including SIADH) | ★★★★★ | 3 | C | planned |
 | 34 | Hypernatraemia and dehydration | ★★ | 3 | C | planned |

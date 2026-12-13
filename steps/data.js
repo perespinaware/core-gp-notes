@@ -1153,7 +1153,7 @@ const STEPS=[
   "Step up: low then moderate-dose MART",
   "Check adherence and technique first",
   "Attacks: grade, pred 40–50 mg, review in 2 days"]},
- {id:"ltthyroid",kw:"thyroid TFT levothyroxine subclinical hypothyroidism Graves carbimazole agranulocytosis radioiodine pregnancy adrenal crisis steroid card sick day",cat:"longterm",topic:"Thyroid disease and adrenal insufficiency",src:"NICE NG145",url:"https://www.nice.org.uk/guidance/ng145",lesson:"../endocrine/thyroid-disease.html",steps:[
+ {id:"ltthyroid",kw:"thyroid TFT levothyroxine subclinical hypothyroidism Graves carbimazole agranulocytosis radioiodine pregnancy adrenal crisis steroid card sick day",cat:"longterm",topic:"Thyroid disease and adrenal insufficiency",src:"NICE NG145",url:"https://www.nice.org.uk/guidance/ng145",lesson:"../endocrine/hypothyroidism.html",steps:[
   "Read TFTs (not in acute illness)",
   "Hypothyroid: levothyroxine 1.6 mcg/kg (start low if old)",
   "Subclinical: repeat in 3 months; treat TSH 10+",
