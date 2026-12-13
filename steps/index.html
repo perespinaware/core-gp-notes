@@ -117,7 +117,7 @@ function home(){const D=load(),list=dueList(),today=D.days[dkey(new Date())]||0;
   <input id="lq" type="search" placeholder="e.g. apixaban, Wells, PEST, eczema" value="${esc(LQ)}" autocomplete="off" style="width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:6px 0 10px">
   <div class="row" role="group" aria-label="Area">${[["","All"],...cats.map(c=>[c,CATN[c]||c])].map(([c,l])=>`<button class="chip ${LC===c?"on":""}" data-c="${c}">${esc(l)} <small>${c?ITEMS.filter(s=>inSrc(s)&&s.cat===c).length:ITEMS.filter(inSrc).length}</small></button>`).join("")}</div>
   <div id="res" aria-live="polite"></div></div>
- <p class="note">Steps and explainers are summarised in our own words from the lessons, for revision only. CKS cards summarise the Diagnosis and Management sections of each NICE CKS topic in our own words, with the CKS revision date when read. Always check the current guidance.</p>`;
+ <p class="note">Steps and explainers are summarised in our own words from the lessons, for revision only; explainers read as a pathway (what first, what next, what if it fails) with example drug names. CKS cards summarise the Diagnosis and Management sections of each NICE CKS topic in our own words, with the CKS revision date when read. Always check the current guidance.</p>`;
  if($("go"))$("go").onclick=()=>run(list);if($("any"))$("any").onclick=()=>run(shuffle(STEPS).slice(0,3));
  $("lq").oninput=e=>{LQ=e.target.value;OPEN=null;results()};
  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{SRC=b.dataset.s;try{localStorage.setItem("cgn-steps-src",SRC)}catch(e){}OPEN=null;home()});
