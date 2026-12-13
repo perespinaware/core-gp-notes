@@ -67,10 +67,11 @@ mark{background:color-mix(in srgb,#f2c94c 45%,transparent);color:inherit;border-
 <header class="band cat" style="--c:#1b6b5a"><div class="in">
 <a class="back" href="../">← Home</a>
 <h1>NICE in 5 Steps</h1>
-<p class="lead">A searchable library of management steps, five per topic, with one patient case a day: choose what to do, then see the steps you just applied.</p>
+<p class="lead">A searchable library of management steps, five per topic, from NICE guidelines and NICE CKS, with one patient case a day: choose what to do, then see the steps you just applied.</p>
 </div></header>
 <main><div class="in" id="app"></div></main>
 <script src="data.js"></script>
+<script src="cks.js"></script>
 <script src="cases.js"></script>
 <script src="explain.js"></script>
 <script>
@@ -92,35 +93,42 @@ function dueList(){/* one topic a day: last missed first, then untried, then the
 function streak(D){let n=0,d=new Date();if(!D.days[dkey(d)])d=new Date(Date.now()-DAY);while(D.days[dkey(d)]){n++;d=new Date(d.getTime()-DAY)}return n}
 
 /* ---------- home: today's test + searchable library ---------- */
-let LQ="",LC="",OPEN=null;
+let LQ="",LC="",OPEN=null,SRC=(()=>{try{return localStorage.getItem("cgn-steps-src")||"all"}catch(e){return "all"}})();
+/* one library, two sources: NICE guideline steps (STEPS, with daily cases) and CKS steps (CKS, look-up only) */
+const CKSL=typeof CKS!=="undefined"?CKS:[];
+const ITEMS=[...STEPS.map(s=>({...s,k:"nice"})),...CKSL.map(c=>({...c,k:"cks",cat:"cks-"+c.sp.toLowerCase().replace(/[^a-z]+/g,"-"),src:"CKS · revised "+c.rev}))];
+CKSL.forEach(c=>{CATN["cks-"+c.sp.toLowerCase().replace(/[^a-z]+/g,"-")]=c.sp});
+const inSrc=s=>SRC==="all"||s.k===SRC;
 const norm=t=>String(t).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[₂]/g,"2");
 function home(){const D=load(),list=dueList(),today=D.days[dkey(new Date())]||0;
- const learnt=STEPS.filter(s=>(D.t[s.id]||{}).box>=3).length,cats=[...new Set(STEPS.map(s=>s.cat))];
+ const learnt=STEPS.filter(s=>(D.t[s.id]||{}).box>=3).length,cats=[...new Set(ITEMS.filter(inSrc).map(s=>s.cat))];if(LC&&!cats.includes(LC))LC="";
  $("app").innerHTML=`<div class="kpis"><div class="kpi"><b>${list.length?"1":"✓"}</b><span>${list.length?"topic due today":"today's topic done"}</span></div><div class="kpi"><b>${today}</b><span>tested today</span></div><div class="kpi"><b>${streak(D)}</b><span>day streak</span></div><div class="kpi"><b>${STEPS.filter(x=>D.t[x.id]).length} / ${STEPS.length}</b><span>topics tested so far</span></div></div>
  <div class="card"><h2>Today's test</h2><p style="margin-top:0">${list.length?`Today: <b>${esc(list[0].topic)}</b>. One patient case, about a minute.`:"Done for today. Come back tomorrow, or test yourself on any topic in the library."}</p>
   <div class="row">${list.length?`<button class="btn" id="go">Start today's test</button>`:`<button class="btn ghost" id="any">Practise 3 random cases</button>`}</div>
   <p class="src" style="margin-bottom:0">One topic a day, one case at a time. A topic you miss comes back first; then ones you haven't tried; then the one you tested longest ago. Each topic has five cases, one for each step.</p></div>
  <div class="card"><h2>Library</h2>
+  <div class="row" role="group" aria-label="Source" style="margin:0 0 10px">${[["all","All",ITEMS.length],["nice","NICE guidelines",STEPS.length],["cks","CKS",CKSL.length]].map(([k,l,n])=>`<button class="chip ${SRC===k?"on":""}" data-s="${k}">${l} <small>${n}</small></button>`).join("")}</div>
   <label class="src" for="lq">Search by topic, drug, test or keyword</label>
   <input id="lq" type="search" placeholder="e.g. apixaban, Wells, PEST, eczema" value="${esc(LQ)}" autocomplete="off" style="width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:6px 0 10px">
-  <div class="row" role="group" aria-label="Area">${[["","All"],...cats.map(c=>[c,CATN[c]||c])].map(([c,l])=>`<button class="chip ${LC===c?"on":""}" data-c="${c}">${esc(l)} <small>${c?STEPS.filter(s=>s.cat===c).length:STEPS.length}</small></button>`).join("")}</div>
+  <div class="row" role="group" aria-label="Area">${[["","All"],...cats.map(c=>[c,CATN[c]||c])].map(([c,l])=>`<button class="chip ${LC===c?"on":""}" data-c="${c}">${esc(l)} <small>${c?ITEMS.filter(s=>inSrc(s)&&s.cat===c).length:ITEMS.filter(inSrc).length}</small></button>`).join("")}</div>
   <div id="res" aria-live="polite"></div></div>
- <p class="note">Steps and explainers are summarised in our own words from the lessons, for revision only. Always check the current guidance.</p>`;
+ <p class="note">Steps and explainers are summarised in our own words from the lessons, for revision only. CKS cards summarise the Management section of each NICE CKS topic in our own words, with the CKS revision date when read. Always check the current guidance.</p>`;
  if($("go"))$("go").onclick=()=>run(list);if($("any"))$("any").onclick=()=>run(shuffle(STEPS).slice(0,3));
  $("lq").oninput=e=>{LQ=e.target.value;OPEN=null;results()};
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{SRC=b.dataset.s;try{localStorage.setItem("cgn-steps-src",SRC)}catch(e){}OPEN=null;home()});
  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{LC=b.dataset.c;OPEN=null;document.querySelectorAll("[data-c]").forEach(x=>x.classList.toggle("on",x.dataset.c===LC));results()});
  results()}
 function results(){const D=load(),q=norm(LQ).trim(),words=q.split(/\s+/).filter(Boolean),end=startOfDay(Date.now())+DAY;
- const hay=s=>norm([s.topic,s.src,s.kw||"",CATN[s.cat]||"",...s.steps,...(EXPLAIN[s.id]||[])].join(" "));
- let L=STEPS.filter(s=>(!LC||s.cat===LC)&&words.every(w=>hay(s).includes(w)));
- if(!q&&!LC){$("res").innerHTML=`<p class="src" style="margin:12px 0 0">Type to search, or choose an area to browse.</p>`;return}
+ const hay=s=>norm([s.topic,s.src,s.kw||"",CATN[s.cat]||"",s.k==="cks"?"cks clinical knowledge summary":"nice guideline",...s.steps,...(EXPLAIN[s.id]||[])].join(" "));
+ let L=ITEMS.filter(s=>inSrc(s)&&(!LC||s.cat===LC)&&words.every(w=>hay(s).includes(w)));
+ if(!q&&!LC){$("res").innerHTML=`<p class="src" style="margin:12px 0 0">Type to search, or choose an area to browse.${SRC==="cks"?" CKS specialties are added in batches: "+[...new Set(CKSL.map(c=>c.sp))].join(", ")+" so far.":""}</p>`;return}
  if(!L.length){$("res").innerHTML=`<p class="src" style="margin:12px 0 0">No topics match “${esc(LQ)}”.</p>`;return}
  const mark=t=>{let h=esc(t);words.forEach(w=>{if(w.length>1)h=h.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>")});return h};
  if(L.length===1)OPEN=L[0].id;
- $("res").innerHTML=`<p class="src" style="margin:12px 0 4px">${L.length} topic${L.length>1?"s":""}</p>`+L.map(s=>{const r=D.t[s.id],open=OPEN===s.id,due=!r?"New":r.due<end?"Due":"Done today";
-  return `<div class="hit ${open?"open":""}"><button class="hitb" data-o="${s.id}" aria-expanded="${open}"><span><b>${mark(s.topic)}</b><small>${esc(CATN[s.cat]||s.cat)} · ${esc(s.src)}</small></span><span class="row" style="flex-wrap:nowrap"><span class="lvl" aria-label="${r?r.box:0} passes in a row">${[1,2,3,4,5,6].map(k=>`<i class="${r&&k<=r.box?"on":""}"></i>`).join("")}</span><span class="due ${due==="Done today"?"ok":""}">${due}</span></span></button>
+ $("res").innerHTML=`<p class="src" style="margin:12px 0 4px">${L.length} topic${L.length>1?"s":""}</p>`+L.map(s=>{const r=D.t[s.id],open=OPEN===s.id,due=!r?"New":r.due<end?"Due":"Done today",cks=s.k==="cks";
+  return `<div class="hit ${open?"open":""}"><button class="hitb" data-o="${s.id}" aria-expanded="${open}"><span><b>${mark(s.topic)}</b><small>${esc(CATN[s.cat]||s.cat)} · ${esc(s.src)}</small></span>${cks?`<span class="due" style="background:#e8f1fb;color:#1f5f8b">CKS</span>`:`<span class="row" style="flex-wrap:nowrap"><span class="lvl" aria-label="${r?r.box:0} passes in a row">${[1,2,3,4,5,6].map(k=>`<i class="${r&&k<=r.box?"on":""}"></i>`).join("")}</span><span class="due ${due==="Done today"?"ok":""}">${due}</span></span>`}</button>
   ${open?`<ol class="box5" style="margin-top:6px">${s.steps.map((t,k)=>`<li><span>${mark(t)}${ex(s,k)?`<span class="exp">${mark(ex(s,k))}</span>`:""}</span></li>`).join("")}</ol>
-  <div class="row" style="margin:8px 0 6px"><button class="btn ghost" data-one="${s.id}">Test me on this</button><a class="btn ghost" href="${s.lesson}">Open the lesson</a>${s.url?`<a class="btn ghost" href="${s.url}" target="_blank" rel="noopener">${esc(s.src.split(" · ")[0])} ↗</a>`:""}</div>`:""}</div>`}).join("");
+  <div class="row" style="margin:8px 0 6px">${cks?"":`<button class="btn ghost" data-one="${s.id}">Test me on this</button>`}${s.lesson?`<a class="btn ghost" href="${s.lesson}">Open the lesson</a>`:""}${s.url?`<a class="btn ghost" href="${s.url}" target="_blank" rel="noopener">${cks?"Open in CKS":esc(s.src.split(" · ")[0])} ↗</a>`:""}</div>`:""}</div>`}).join("");
  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{OPEN=OPEN===b.dataset.o?null:b.dataset.o;results()});
  document.querySelectorAll("[data-one]").forEach(b=>b.onclick=()=>run([STEPS.find(s=>s.id===b.dataset.one)]))}
 

@@ -51,7 +51,7 @@ T = topic("interpreting-thyroid-function-tests", "Interpreting thyroid function 
         ["==**High TSH, low fT4**==", "Diagnose hypothyroidism; levothyroxine (topic 18)", ""],
         ["**High TSH, normal fT4**", "**Repeat in 3 months** (with TPO antibodies); manage per subclinical rules (topic 18)", "Often transient"],
         ["==**Low TSH, high fT4/fT3**==", "Hyperthyroidism: refer; beta-blocker for symptoms (topic 19)", ""],
-        ["**Low TSH, normal fT4/fT3**", "Repeat in **3 months** (6 weeks if suspected thyroiditis); refer if TSH under 0.1 on 2 tests", "AF, bone loss risk"],
+        ["**Low TSH, normal fT4/fT3**", "Repeat in **3 months** (6 weeks if suspected thyroiditis); refer if TSH under 0.1 on 2 tests 3 months apart with thyroid disease (e.g. goitre, TRAb) or symptoms", "AF, bone loss risk"],
         ["==**Low/normal TSH, low fT4**==", "Consider **pituitary** disease: check cortisol and other pituitary hormones; refer endocrinology", "Central hypothyroidism"],
         ["**Normal/high TSH, high fT4**", "Check adherence, **biotin**; repeat; refer if persists", "Interference or rare disorders"],
         ["**Acute illness**", "Don't test unless suspected; repeat after recovery", ""],
@@ -73,7 +73,7 @@ T = topic("interpreting-thyroid-function-tests", "Interpreting thyroid function 
    table(["Trigger", "Refer to", "Urgency"], [
         ["**Low/normal TSH with low fT4** (central)", "Endocrinology", "Urgent"],
         ["**Hyperthyroidism**", "Endocrinology", "Urgent / routine"],
-        ["**Persistent TSH under 0.1**", "Endocrinology", "Routine"],
+        ["**TSH under 0.1 twice** + thyroid disease or symptoms", "Endocrinology", "Routine"],
         ["**High fT4 with non-suppressed TSH** (persisting)", "Endocrinology", "Routine"],
         ["**Amiodarone-induced thyrotoxicosis**", "Endocrinology/cardiology", "Urgent"]], w=[40, 40, 20]),
    trap("Traps the AKT sets", [
@@ -118,7 +118,7 @@ T = topic("interpreting-thyroid-function-tests", "Interpreting thyroid function 
        card("Prescribe / Refer", [
         "Central: **cortisol first**, monitor **fT4**",
         "On levothyroxine, high TSH: **adherence**?",
-        "TSH <0.1 twice: refer",
+        "TSH <0.1 twice + thyroid disease or symptoms: refer",
         "High fT4 + normal TSH: refer if persists"], kind="soft")),
    pearl("If you remember one line: **TSH moves opposite to fT4 in primary thyroid disease, so a low TSH with low fT4 means pituitary disease, a high TSH with normal fT4 on levothyroxine usually means missed tablets, and don't test the acutely ill or anyone taking biotin without allowing for it**."))],
  [Q("A 46-year-old woman has a TSH of 7.2 mU/L and a normal fT4. She has mild tiredness. What is the most appropriate next step?",
