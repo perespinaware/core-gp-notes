@@ -2504,5 +2504,593 @@ algabs:[{"k": 1, "s": "Most specific for SLE?", "o": ["Anti-dsDNA", "ANA", "RF",
  {k:3,s:"Hypertension in a young child is usually:",o:["Secondary (renal, coarctation)","Primary","White coat","Obesity"],e:"Step 3."},
  {k:4,s:"Investigations include:",o:["Femoral pulses, urinalysis, U&E, renal US","Nothing","EEG","CT head"],e:"Step 4."},
  {k:5,s:"Child with high BP and headache with visual change. Action?",o:["Emergency","Recheck in a week","Amlodipine","ABPM"],e:"Step 5."}
+],
+"mh-dep":[
+ {k:1,s:"Depression requires symptoms for at least:",o:["2 weeks","2 days","6 months","1 year"],e:"Step 1."},
+ {k:2,s:"PHQ-9 of 18. Severity?",o:["More severe","Less severe","Normal","Minimal"],e:"Step 2."},
+ {k:3,s:"Less severe depression first line?",o:["Guided self-help or group CBT","Sertraline","Mirtazapine","Admission"],e:"Step 3."},
+ {k:4,s:"More severe depression. Offer?",o:["CBT/IPT plus antidepressant (e.g. sertraline)","Exercise alone","Benzodiazepine","Nothing"],e:"Step 4."},
+ {k:5,s:"Antidepressant continue after remission for:",o:["At least 6 months","2 weeks","Lifelong","1 month"],e:"Step 5."}
+],
+"mh-antidep":[
+ {k:1,s:"SSRI side effect in older people on diuretics?",o:["Hyponatraemia","Hyperkalaemia","Hypoglycaemia","Hypercalcaemia"],e:"Step 1/2."},
+ {k:2,s:"Sertraline with tramadol. Risk?",o:["Serotonin syndrome","Hypotension","Bradycardia","Liver failure"],e:"Step 2."},
+ {k:3,s:"No response to sertraline at 4 weeks. Next?",o:["Increase dose or switch","Stop","Add benzodiazepine","Wait 6 months"],e:"Step 3."},
+ {k:4,s:"Clonus, fever and diarrhoea on SSRI + triptan. Action?",o:["Stop, emergency","Continue","Add propranolol","Paracetamol"],e:"Step 4."},
+ {k:5,s:"Worst discontinuation symptoms?",o:["Paroxetine and venlafaxine","Fluoxetine","Sertraline","Mirtazapine"],e:"Step 5."}
+],
+"mh-selfharm":[
+ {k:1,s:"Strongest predictor of suicide?",o:["Previous self-harm","Male gender","Unemployment","Age"],e:"Step 1."},
+ {k:2,s:"Assessing suicide risk, ask about:",o:["Plans, means, hopelessness, protective factors","Only mood","Only past history","Nothing direct"],e:"Step 2."},
+ {k:3,s:"Use a risk scale to predict suicide?",o:["No","Yes, SAD PERSONS","Yes, PHQ-9","Yes, GAD-7"],e:"Step 3."},
+ {k:4,s:"Took 15 sertraline 3 hours ago, well. Action?",o:["ED","Home with review","Charcoal at home","Phone tomorrow"],e:"Step 4."},
+ {k:5,s:"Prescribing for someone at risk?",o:["Small quantities; avoid TCAs","Large supply","Amitriptyline","Codeine"],e:"Step 5."}
+],
+"mh-anxiety":[
+ {k:1,s:"Excessive worry for 8 months with tension and poor sleep. Diagnosis?",o:["GAD","Panic disorder","Depression","PTSD"],e:"Step 1."},
+ {k:2,s:"Exclude before diagnosing anxiety:",o:["Thyroid, arrhythmia, caffeine","Diabetes only","Asthma","Gout"],e:"Step 2."},
+ {k:3,s:"Mild GAD. First?",o:["Psychoeducation and guided self-help","Sertraline","Diazepam","Pregabalin"],e:"Step 3."},
+ {k:4,s:"GAD, failed self-help. Drug?",o:["Sertraline","Diazepam","Propranolol long-term","Quetiapine"],e:"Step 4."},
+ {k:5,s:"Benzodiazepines in panic disorder?",o:["Avoid","First line","Long term","As needed"],e:"Step 5."}
+],
+"mh-ocdptsd":[
+ {k:1,s:"Intrusive thoughts with hand-washing rituals and insight. Diagnosis?",o:["OCD","Psychosis","GAD","PTSD"],e:"Step 1."},
+ {k:2,s:"BDD carries high risk of:",o:["Suicide","Diabetes","Dementia","Epilepsy"],e:"Step 2."},
+ {k:3,s:"OCD therapy?",o:["CBT with ERP","Psychodynamic","Counselling","EMDR"],e:"Step 3."},
+ {k:4,s:"PTSD therapy?",o:["Trauma-focused CBT or EMDR","Debriefing","Benzodiazepine","Nothing"],e:"Step 4."},
+ {k:5,s:"OCD drug?",o:["Sertraline or fluoxetine","Diazepam","Lithium","Haloperidol"],e:"Step 5."}
+],
+"mh-bipolar":[
+ {k:1,s:"Mania requires:",o:["7+ days (or admission)","4 days","1 day","2 weeks"],e:"Step 1."},
+ {k:2,s:"Manic patient on sertraline. Action?",o:["Stop antidepressant; urgent specialist","Increase","Continue","Add another"],e:"Step 2."},
+ {k:3,s:"Lithium level timing?",o:["12 hours post-dose","Pre-dose morning only any time","2 hours post-dose","Random"],e:"Step 3."},
+ {k:4,s:"On lithium with coarse tremor and diarrhoea. Action?",o:["Stop and same-day level","Propranolol","Loperamide","Continue"],e:"Step 4."},
+ {k:5,s:"Raises lithium levels?",o:["NSAIDs","Paracetamol","Amoxicillin","Omeprazole"],e:"Step 5."}
+],
+"mh-psychosis":[
+ {k:1,s:"Peak onset of schizophrenia?",o:["Late teens to 20s","50s","Childhood","70s"],e:"Step 1."},
+ {k:2,s:"First psychosis. Exclude?",o:["Organic and drug causes","Nothing","Diabetes","Asthma"],e:"Step 2."},
+ {k:3,s:"First-episode psychosis. Refer?",o:["Urgent EIP","Routine","CMHT next year","None"],e:"Step 3."},
+ {k:4,s:"Before antipsychotic, baseline:",o:["Weight, BP, HbA1c, lipids, prolactin","Nothing","EEG","MRI"],e:"Step 4."},
+ {k:5,s:"Clozapine, sore throat and fever. Test?",o:["Urgent FBC (neutropenia)","Throat swab","Nothing","Level"],e:"Step 5."}
+],
+"mh-ed":[
+ {k:1,s:"Binge and purge with normal weight. Likely?",o:["Bulimia","Anorexia","BED","ARFID"],e:"Step 1."},
+ {k:2,s:"Screening tool?",o:["SCOFF","AUDIT","PHQ-9","4AT"],e:"Step 2."},
+ {k:3,s:"Risk assessment framework?",o:["MEED","CRB-65","Wells","NEWS2"],e:"Step 3."},
+ {k:4,s:"Anorexia with HR 38 and syncope. Action?",o:["Same-day admission","Routine ED service","Dietitian","Review"],e:"Step 4."},
+ {k:5,s:"Refeeding risk. Monitor?",o:["Phosphate","Calcium","Sodium only","Glucose only"],e:"Step 5."}
+],
+"mh-perinatal":[
+ {k:1,s:"Tearful on day 4 postpartum, improving. Likely?",o:["Baby blues","Postnatal depression","Psychosis","Thyroiditis"],e:"Step 1."},
+ {k:2,s:"Pregnant with bipolar. Referral?",o:["Perinatal mental health team","None","Routine","Psychiatry after birth"],e:"Step 2."},
+ {k:3,s:"Screening at booking?",o:["Whooley questions","PHQ-15","AUDIT","4AT"],e:"Step 3."},
+ {k:4,s:"Mild postnatal depression?",o:["Guided self-help or fast-track CBT","Admission","Lithium","Nothing"],e:"Step 4."},
+ {k:5,s:"Antidepressant while breastfeeding?",o:["Sertraline","Fluoxetine first","Lithium","Doxepin"],e:"Step 5."}
+],
+"mh-pd":[
+ {k:1,s:"Personality disorders start:",o:["In adolescence","After 50","After trauma at any age","In childhood only"],e:"Step 1."},
+ {k:2,s:"BPD feature?",o:["Fear of abandonment and emotional instability","Hallucinations","Grandiosity","Memory loss"],e:"Step 2."},
+ {k:3,s:"At each crisis:",o:["Assess risk","Increase drugs","Discharge","Ignore"],e:"Step 3."},
+ {k:4,s:"GP approach?",o:["Consistent clinician, scheduled reviews","Many clinicians","Avoid","Only crises"],e:"Step 4."},
+ {k:5,s:"BPD treatment?",o:["DBT or MBT","Antipsychotics long term","Benzodiazepines","Lithium"],e:"Step 5."}
+],
+"mh-insomnia":[
+ {k:1,s:"Insomnia for 5 months. Classification?",o:["Long-term","Short-term","Acute","Normal"],e:"Step 1."},
+ {k:2,s:"First assessment?",o:["Sleep diary 2 weeks","Zopiclone trial","Polysomnography","EEG"],e:"Step 2."},
+ {k:3,s:"First-line treatment for long-term insomnia?",o:["CBT-I","Zopiclone","Melatonin","Diazepam"],e:"Step 3."},
+ {k:4,s:"Hypnotic duration if used?",o:["3–7 days","4 weeks","3 months","Long term"],e:"Step 4."},
+ {k:5,s:"Stopping long-term hypnotic?",o:["Taper gradually","Stop abruptly","Switch to diazepam always","Never"],e:"Step 5."}
+],
+"mh-mha":[
+ {k:1,s:"Person lacks capacity for a physical illness decision. Framework?",o:["MCA","MHA","Children Act","Care Act"],e:"Step 1."},
+ {k:2,s:"Section for treatment up to 6 months?",o:["s3","s2","s4","s136"],e:"Step 2."},
+ {k:3,s:"Emergency section needing one doctor?",o:["s4","s2","s3","s5(4)"],e:"Step 3."},
+ {k:4,s:"GP's role in MHA assessment?",o:["Request, give information, may be second doctor","Approved Mental Health Professional","Sign alone","None"],e:"Step 4."},
+ {k:5,s:"Can a person with capacity be detained under MHA?",o:["Yes","No","Only children","Only with consent"],e:"Step 5."}
+],
+"mh-cyp":[
+ {k:1,s:"Depression in teens may present as:",o:["Irritability","Euphoria","Weight gain only","Fever"],e:"Step 1."},
+ {k:2,s:"Assessing a teenager:",o:["See alone, HEADSSS, ask about self-harm","With parents only","Questionnaire only","Avoid"],e:"Step 2."},
+ {k:3,s:"Mild depression in a teen. First?",o:["Watchful waiting 2 weeks then digital/group CBT","Fluoxetine","CAMHS urgent","Admission"],e:"Step 3."},
+ {k:4,s:"Teen self-harmed with suicidal intent. Action?",o:["Urgent CAMHS or ED","Routine","School","Nothing"],e:"Step 4."},
+ {k:5,s:"Antidepressant in teens?",o:["Fluoxetine via specialist with therapy","Sertraline in GP","Venlafaxine","None ever"],e:"Step 5."}
+],
+"mh-somatic":[
+ {k:1,s:"Persistent symptoms without structural disease. Are they real?",o:["Yes","No","Faked","Psychosis"],e:"Step 1."},
+ {k:2,s:"Feigning for external gain is:",o:["Malingering","Factitious","Somatic","Dissociative"],e:"Step 2."},
+ {k:3,s:"Investigation approach?",o:["Proportionate, once","Repeated","None","Every visit"],e:"Step 3."},
+ {k:4,s:"Management?",o:["Positive explanation, one GP, scheduled reviews","Multiple referrals","Opioids","Discharge"],e:"Step 4."},
+ {k:5,s:"Health anxiety therapy?",o:["CBT","Benzodiazepines","Antipsychotics","Reassurance repeatedly"],e:"Step 5."}
+],
+"mh-grief":[
+ {k:1,s:"Widow hears her husband's voice at night. Normal?",o:["Yes, common in grief","Psychosis","Dementia","Delirium"],e:"Step 1."},
+ {k:2,s:"Prolonged grief disorder is over:",o:["6 months and impairing","2 weeks","1 month","5 years"],e:"Step 2."},
+ {k:3,s:"Bereaved patient. Screen?",o:["Depression, suicide, PTSD","Diabetes","Thyroid","Nothing"],e:"Step 3."},
+ {k:4,s:"Support?",o:["Cruse; grief-focused therapy if prolonged","Debriefing","Benzodiazepines","Admission"],e:"Step 4."},
+ {k:5,s:"Antidepressants for normal grief?",o:["No","Yes","Short term","Always"],e:"Step 5."}
+],
+"mh-assess":[
+ {k:1,s:"MSE includes:",o:["Appearance, mood, thought, perception, cognition, insight","Bloods","BP","ECG"],e:"Step 1."},
+ {k:2,s:"Visual hallucinations suggest:",o:["Organic cause","Schizophrenia","Depression","OCD"],e:"Step 2."},
+ {k:3,s:"Drug causing mood change in a child with asthma?",o:["Montelukast","Salbutamol","Beclometasone","Prednisolone 1 day"],e:"Step 3."},
+ {k:4,s:"First psychosis tests include:",o:["Drug screen","CT always","EEG always","Nothing"],e:"Step 4."},
+ {k:5,s:"ECT is used for:",o:["Severe life-threatening depression","Anxiety","OCD","Mild depression"],e:"Step 5."}
+],
+"mh-da":[
+ {k:1,s:"Coercive control is:",o:["A form of domestic abuse","Normal relationship","Only physical","Not a crime"],e:"Step 1."},
+ {k:2,s:"Asking about abuse should be:",o:["Alone, with a professional interpreter","With partner","Via family","By letter"],e:"Step 2."},
+ {k:3,s:"DASH score 15. Action?",o:["MARAC referral","Leaflet","Nothing","Police only"],e:"Step 3."},
+ {k:4,s:"Immediate danger. Action?",o:["999","IDVA referral","Letter","Next appointment"],e:"Step 4."},
+ {k:5,s:"Documenting abuse:",o:["Carefully, protect records","Leave out","Share with partner","Summary only"],e:"Step 5."}
+],
+"sb-smoking":[
+ {k:1,s:"Very Brief Advice:",o:["Ask, Advise, Act","Ask, Assess, Arrange","Warn","Ignore"],e:"Step 1."},
+ {k:2,s:"Most effective approach?",o:["Stop-smoking service: support + medication","Willpower","Leaflet","Nicotine gum alone"],e:"Step 2."},
+ {k:3,s:"Varenicline start:",o:["1–2 weeks before quit date","On quit date","After quitting","1 month after"],e:"Step 3."},
+ {k:4,s:"Avoid bupropion in:",o:["Seizure risk","Asthma","Hypertension","Diabetes"],e:"Step 4."},
+ {k:5,s:"Patient on clozapine stops smoking. Effect?",o:["Clozapine levels rise","Fall","No change","Seizures from low levels"],e:"Step 5."}
+],
+"sb-alcohol":[
+ {k:1,s:"AUDIT score suggesting dependence?",o:["20+","8+","5+","40"],e:"Step 1."},
+ {k:2,s:"Bloods in heavy drinkers?",o:["LFT, GGT, MCV","PSA","TFT","Lipids only"],e:"Step 2."},
+ {k:3,s:"Harmful drinker not dependent. Action?",o:["Brief intervention","Detox","Acamprosate","Nothing"],e:"Step 3."},
+ {k:4,s:"Detox with history of DTs. Setting?",o:["Inpatient","Community","Home alone","None"],e:"Step 4."},
+ {k:5,s:"Relapse prevention drug?",o:["Acamprosate or naltrexone","Chlordiazepoxide","Thiamine","Diazepam"],e:"Step 5."}
+],
+"sb-drugs":[
+ {k:1,s:"Pinpoint pupils and slow breathing. Suspect?",o:["Opioid overdose","Cocaine","Alcohol","Cannabis"],e:"Step 1."},
+ {k:2,s:"For people who inject drugs, offer:",o:["BBV tests and hepatitis B vaccine","Nothing","PSA","CT"],e:"Step 2."},
+ {k:3,s:"Opioid substitution?",o:["Methadone or buprenorphine","Tramadol","Codeine","Diazepam"],e:"Step 3."},
+ {k:4,s:"Everyone at risk of opioid overdose should have:",o:["Take-home naloxone","Flumazenil","Diazepam","Nothing"],e:"Step 4."},
+ {k:5,s:"Methadone risk?",o:["QT prolongation","Hypertension","Hypoglycaemia","Bradycardia only"],e:"Step 5."}
+],
+"sb-depmeds":[
+ {k:1,s:"Dependence-forming drug?",o:["Pregabalin","Paracetamol","Amoxicillin","Metformin"],e:"Step 1."},
+ {k:2,s:"Review of long-term opioid includes:",o:["Morphine-equivalent dose","Nothing","Only pain","Only refill"],e:"Step 2."},
+ {k:3,s:"Opioids for chronic primary pain?",o:["No","Yes","Low dose","Only weak"],e:"Step 3."},
+ {k:4,s:"Reducing several dependence drugs?",o:["One at a time, gradually","All at once","Stop abruptly","Never"],e:"Step 4."},
+ {k:5,s:"Benzodiazepine maximum duration?",o:["2–4 weeks","3 months","1 year","Indefinite"],e:"Step 5."}
+],
+"sb-families":[
+ {k:1,s:"Dual diagnosis increases:",o:["Suicide risk","Life expectancy","Recovery","Nothing"],e:"Step 1."},
+ {k:2,s:"Assessment includes:",o:["AUDIT, drug history, BBVs, LFTs, mood","Only urine","Nothing","CT"],e:"Step 2."},
+ {k:3,s:"Parent with drug use and children at home at risk. Action?",o:["Safeguarding referral","Nothing","Letter","Wait"],e:"Step 3."},
+ {k:4,s:"Pregnant on methadone. Advice?",o:["Continue OST; specialist","Stop","Taper fast","Switch to heroin"],e:"Step 4."},
+ {k:5,s:"Chemsex drug?",o:["GHB","Paracetamol","Caffeine","Alcohol"],e:"Step 5."}
+],
+"sb-gambling":[
+ {k:1,s:"Sign of problem gambling?",o:["Chasing losses","Winning","Occasional lottery","Bingo"],e:"Step 1."},
+ {k:2,s:"Screening tool?",o:["PGSI","AUDIT","SCOFF","PHQ-9"],e:"Step 2."},
+ {k:3,s:"New gambling on ropinirole. Action?",o:["Review drug (impulse control)","Increase","Ignore","Add SSRI"],e:"Step 3."},
+ {k:4,s:"Treatment?",o:["CBT; NHS gambling clinic","Naltrexone licensed","Nothing","Antipsychotic"],e:"Step 4."},
+ {k:5,s:"Licensed medicine for gambling?",o:["None","Naltrexone","Acamprosate","Lithium"],e:"Step 5."}
+],
+"sb-club":[
+ {k:1,s:"Cocaine chest pain. Avoid?",o:["Beta-blockers","Aspirin","GTN","Benzodiazepines"],e:"Step 1."},
+ {k:2,s:"GHB risk?",o:["Coma and severe withdrawal","Hypertension","Bladder damage","Hyperthermia only"],e:"Step 2."},
+ {k:3,s:"Ketamine causes:",o:["Bladder damage","B12 myelopathy","Psychosis only","Liver failure"],e:"Step 3."},
+ {k:4,s:"Anabolic steroids affect:",o:["Fertility and haematocrit","Bladder","Bones","Eyes"],e:"Step 4."},
+ {k:5,s:"Opioid overdose at a party. Action?",o:["999 and naloxone","Coffee","Cold shower","Sleep it off"],e:"Step 5."}
+],
+"uc-sepsis":[
+ {k:1,s:"Infection with abnormal obs. Ask:",o:["Could this be sepsis?","Viral?","Allergy?","Anxiety?"],e:"Step 1."},
+ {k:2,s:"High-risk sepsis sign?",o:["RR 25+ or new confusion","Temperature 37.8","HR 95","Cough"],e:"Step 2."},
+ {k:3,s:"Score to use?",o:["NEWS2","CRB-65","Wells","FeverPAIN"],e:"Step 3."},
+ {k:4,s:"High risk, transfer over 1 h. Action?",o:["Antibiotics before transfer","Wait","Oral antibiotics","Paracetamol"],e:"Step 4."},
+ {k:5,s:"Low risk sepsis. Action?",o:["Safety-net","Admit","IV antibiotics","Nothing"],e:"Step 5."}
+],
+"uc-chestpain":[
+ {k:1,s:"Tearing chest pain to back with arm BP difference. Suspect?",o:["Aortic dissection","ACS","PE","Pneumothorax"],e:"Step 1."},
+ {k:2,s:"Normal ECG excludes ACS?",o:["No","Yes","Only if young","Only if pain gone"],e:"Step 2."},
+ {k:3,s:"Ongoing chest pain with ST elevation. Action?",o:["999 + aspirin 300 mg","Troponin","GTN and review","Clopidogrel"],e:"Step 3."},
+ {k:4,s:"Chest pain 2 days ago, now pain-free. Action?",o:["Same-day hospital","Primary care troponin","Routine","Reassure"],e:"Step 4."},
+ {k:5,s:"Troponin in primary care for recent pain?",o:["No","Yes","Only if pain-free","Only ECG normal"],e:"Step 5."}
+],
+"uc-stroke":[
+ {k:1,s:"TIA definition?",o:["Complete resolution","Symptoms over 24 h","Any headache","Partial resolution"],e:"Step 1."},
+ {k:2,s:"Always check in suspected stroke:",o:["Capillary glucose","Cholesterol","TFT","HbA1c"],e:"Step 2."},
+ {k:3,s:"Symptoms ongoing. Action?",o:["999","Aspirin","GP review","TIA clinic"],e:"Step 3."},
+ {k:4,s:"TIA 2 days ago. Action?",o:["Aspirin 300 mg; specialist within 24 h","Routine","ABCD2","Nothing"],e:"Step 4."},
+ {k:5,s:"TIA on warfarin. Action?",o:["Urgent admission","Aspirin","Routine","Stop warfarin"],e:"Step 5."}
+],
+"uc-headache":[
+ {k:1,s:"Sudden headache peaking in seconds. Suspect?",o:["SAH","Migraine","Cluster","Tension"],e:"Step 1."},
+ {k:2,s:"Several family members with headache in winter. Suspect?",o:["Carbon monoxide","Flu","Migraine","Stress"],e:"Step 2."},
+ {k:3,s:"Examine:",o:["Fundi, BP, temperature, neuro","Ears only","Abdomen","Nothing"],e:"Step 3."},
+ {k:4,s:"Fever and rash with headache. Action?",o:["Benzylpenicillin + 999","Oral antibiotics","Paracetamol","Review"],e:"Step 4."},
+ {k:5,s:"GCA treatment timing?",o:["Same day","After biopsy","Next week","After ESR"],e:"Step 5."}
+],
+"uc-collapse":[
+ {k:1,s:"Collapse with lateral tongue bite and confusion. Likely?",o:["Seizure","Vasovagal","Cardiac","Hypoglycaemia"],e:"Step 1."},
+ {k:2,s:"Cardiac red flag?",o:["Exertional collapse","Prodrome","Hot room","Standing"],e:"Step 2."},
+ {k:3,s:"Every blackout needs:",o:["12-lead ECG","EEG","CT","MRI"],e:"Step 3."},
+ {k:4,s:"Cardiac red flags. Specialist within:",o:["24 hours","2 weeks","3 months","Routine"],e:"Step 4."},
+ {k:5,s:"Seizure lasting 6 minutes. Action?",o:["Buccal midazolam + 999","Wait","Oral diazepam","Recovery only"],e:"Step 5."}
+],
+"uc-abdomen":[
+ {k:1,s:"Colicky pain, vomiting, distension, no flatus. Suspect?",o:["Bowel obstruction","Gastroenteritis","IBS","Gallstones"],e:"Step 1."},
+ {k:2,s:"Woman of childbearing age with abdominal pain. Test?",o:["Pregnancy test","CA125","FIT","LFT"],e:"Step 2."},
+ {k:3,s:"70-year-old with back pain, hypotension, pulsatile mass. Action?",o:["999 (AAA)","Analgesia","Ultrasound routine","Review"],e:"Step 3."},
+ {k:4,s:"Peritonitis signs. Action?",o:["Same-day surgical admission","Antibiotics","Review tomorrow","Laxatives"],e:"Step 4."},
+ {k:5,s:"Renal colic analgesia?",o:["NSAID (diclofenac)","Morphine first","Paracetamol only","Buscopan"],e:"Step 5."}
+],
+"uc-headinj":[
+ {k:1,s:"Lucid interval after head injury. Suspect?",o:["Extradural haematoma","Concussion","Chronic subdural","Migraine"],e:"Step 1."},
+ {k:2,s:"Refer to ED if:",o:["More than one vomit","Mild headache","Bruise","Cried"],e:"Step 2."},
+ {k:3,s:"Head injury on anticoagulant. Action?",o:["ED","Home","Review","Stop anticoagulant"],e:"Step 3."},
+ {k:4,s:"GCS 11 after head injury. Action?",o:["999","ED by car","Observe","Review tomorrow"],e:"Step 4."},
+ {k:5,s:"Discharge requires:",o:["Written advice, adult for 24 h","Nothing","CT","Sleep"],e:"Step 5."}
+],
+"uc-injury":[
+ {k:1,s:"Fall on outstretched hand, snuffbox tenderness, normal X-ray. Action?",o:["Immobilise; fracture clinic","Reassure","Sling","Physio"],e:"Steps 1, 4."},
+ {k:2,s:"When is an ankle X-ray needed?",o:["Ottawa rules positive","Swelling only","Bruising","Always"],e:"Step 2."},
+ {k:3,s:"Tight swollen calf after tibial fracture, pain on passive stretch. Suspect?",o:["Compartment syndrome","DVT","Cellulitis","Sprain"],e:"Step 3."},
+ {k:4,s:"Positive Simmonds' test. Diagnosis?",o:["Achilles rupture","Ankle sprain","Plantar fasciitis","Calf strain"],e:"Steps 1, 4."},
+ {k:5,s:"Child with knee pain. Always:",o:["Examine the hip","X-ray knee","MRI","Splint"],e:"Step 5."}
+],
+"uc-wounds":[
+ {k:1,s:"White painless burn. Depth?",o:["Full thickness","Superficial","Partial","Epidermal"],e:"Step 1."},
+ {k:2,s:"Refer burns in children if over:",o:["2% TBSA","10%","5%","20%"],e:"Step 2."},
+ {k:3,s:"Burn first aid?",o:["Cool running water 20 minutes","Ice","Butter","Cream"],e:"Step 3."},
+ {k:4,s:"Cat bite breaking skin. Antibiotic?",o:["Co-amoxiclav 3 days","None","Flucloxacillin","Penicillin V"],e:"Step 4."},
+ {k:5,s:"Tetanus-prone wound, unknown vaccination. Action?",o:["Vaccine ± immunoglobulin","Nothing","Antibiotics","Wait"],e:"Step 5."}
+],
+"uc-poison":[
+ {k:1,s:"Hot, dry, flushed, dilated pupils, confused. Toxidrome?",o:["Anticholinergic","Opioid","Cholinergic","Sedative"],e:"Step 1."},
+ {k:2,s:"Overdose history includes:",o:["What, how much, when, intent","Only what","Only when","Nothing"],e:"Step 2."},
+ {k:3,s:"Clinician poisons resource?",o:["TOXBASE","BNF","Google","NICE CKS"],e:"Step 3."},
+ {k:4,s:"CO poisoning first aid?",o:["Remove from source, 100% oxygen","Water","Charcoal","Rest at home"],e:"Step 4."},
+ {k:5,s:"Paracetamol antidote?",o:["Acetylcysteine","Naloxone","Flumazenil","Atropine"],e:"Step 5."}
+],
+"uc-metabolic":[
+ {k:1,s:"Confused patient. Check first?",o:["Glucose","Sodium","Calcium","TFT"],e:"Step 1."},
+ {k:2,s:"DKA criteria?",o:["Ketones 3+, acidosis","Glucose 30+","Osmolality 320","Lactate"],e:"Step 2."},
+ {k:3,s:"Addison's patient vomiting. Action?",o:["Hydrocortisone 100 mg IM","Oral steroid","Fluids","Wait"],e:"Step 3."},
+ {k:4,s:"On SGLT2i, unwell, glucose 9, ketones 4. Action?",o:["Admit (euglycaemic DKA)","Home","Insulin at home","Repeat tomorrow"],e:"Step 4."},
+ {k:5,s:"Frail person with sulfonylurea hypo. Consider?",o:["Admission (prolonged hypo)","Home","Glucagon and leave","Nothing"],e:"Step 5."}
+],
+"uc-dvt":[
+ {k:1,s:"Swollen calf after a ruptured Baker's cyst. Mimic of?",o:["DVT","Cellulitis","Gout","Fracture"],e:"Step 1."},
+ {k:2,s:"Wells 3. Next?",o:["Ultrasound within 4 h","D-dimer","Reassure","CT"],e:"Step 2."},
+ {k:3,s:"Likely DVT, negative scan, positive D-dimer. Next?",o:["Repeat scan at 6–8 days","Discharge","Treat","CT"],e:"Step 3."},
+ {k:4,s:"Provoked DVT treatment duration?",o:["3 months","6 weeks","Lifelong","1 year"],e:"Step 4."},
+ {k:5,s:"Cold, pale, pulseless leg in AF. Action?",o:["999 (acute limb ischaemia)","Ultrasound routine","Aspirin","Review"],e:"Step 5."}
+],
+"uc-resus":[
+ {k:1,s:"Adult CPR ratio?",o:["30:2","15:2","5:1","3:1"],e:"Step 1."},
+ {k:2,s:"Child arrest. First?",o:["5 rescue breaths","Compressions","AED","Call"],e:"Step 2."},
+ {k:3,s:"Adrenaline for anaphylaxis in an adult?",o:["500 micrograms IM","1 mg IV","300 micrograms SC","150 micrograms IM"],e:"Step 3."},
+ {k:4,s:"Choking adult, ineffective cough. Action?",o:["5 back blows then 5 abdominal thrusts","Water","Finger sweep","Wait"],e:"Step 4."},
+ {k:5,s:"Pale, bradycardic after injection, no rash. Likely?",o:["Vasovagal","Anaphylaxis","MI","Stroke"],e:"Step 5."}
+],
+"uc-palp":[
+ {k:1,s:"Sudden regular fast palpitations. Likely?",o:["SVT","AF","Ectopics","VT always"],e:"Step 1."},
+ {k:2,s:"Bradycardia on donepezil. Cause?",o:["Drug","Normal","Thyroid","Heart block always"],e:"Step 2."},
+ {k:3,s:"Palpitations workup?",o:["ECG, TFT, U&E, FBC, glucose","Echo only","Nothing","CT"],e:"Step 3."},
+ {k:4,s:"AF with chest pain and hypotension. Action?",o:["999","Rate control at home","Anticoagulate","Review"],e:"Step 4."},
+ {k:5,s:"Complete heart block. Action?",o:["Urgent pacing","Beta-blocker","Digoxin","Routine"],e:"Step 5."}
+],
+"uc-env":[
+ {k:1,s:"Temperature 41°C with confusion. Diagnosis?",o:["Heatstroke","Heat exhaustion","Sepsis only","Normal"],e:"Step 1."},
+ {k:2,s:"At risk of heat illness?",o:["Elderly on diuretics","Young athlete only","Nobody","Children over 10"],e:"Step 2."},
+ {k:3,s:"Heatstroke. Action?",o:["999 and rapid cooling","Paracetamol","Rest","Oral fluids only"],e:"Step 3."},
+ {k:4,s:"Drowning resuscitation. First?",o:["5 rescue breaths","Compressions","AED","Abdominal thrusts"],e:"Step 4."},
+ {k:5,s:"Headaches better away from home. Suspect?",o:["Carbon monoxide","Migraine","Sinusitis","Stress"],e:"Step 5."}
+],
+"uc-confusion":[
+ {k:1,s:"Acute fluctuating confusion. Ask carers:",o:["Is this different from usual?","Any allergies?","Diet?","Sleep?"],e:"Step 1."},
+ {k:2,s:"4AT score 5. Means?",o:["Possible delirium","Normal","Dementia","Depression"],e:"Step 2."},
+ {k:3,s:"Delirium cause to check?",o:["Urinary retention","Height","Eye colour","Allergy"],e:"Step 3."},
+ {k:4,s:"Delirium first management?",o:["Non-drug measures","Haloperidol","Benzodiazepine","Restraint"],e:"Step 4."},
+ {k:5,s:"Patient with capacity refuses admission. Action?",o:["Respect and plan","Section","Admit","Sedate"],e:"Step 5."}
+],
+"uc-remote":[
+ {k:1,s:"Remote red flag?",o:["Can't speak in full sentences","Mild cough","Sore throat","Runny nose"],e:"Step 1."},
+ {k:2,s:"Confused patient: point-of-care test?",o:["Glucose","Troponin","D-dimer","CRP"],e:"Step 2."},
+ {k:3,s:"D-dimer only after:",o:["Wells score","Symptoms","Patient request","Anything"],e:"Step 3."},
+ {k:4,s:"Anaphylaxis after injection. Treatment?",o:["IM adrenaline","Antihistamine","Steroid","Salbutamol"],e:"Step 4."},
+ {k:5,s:"Unexpected death. Action?",o:["Police and coroner","MCCD","Nothing","Funeral director"],e:"Step 5."}
+],
+"gi-dyspepsia":[
+ {k:1,s:"Drug causing dyspepsia?",o:["NSAIDs","Paracetamol","Metformin","Levothyroxine"],e:"Step 1."},
+ {k:2,s:"Dysphagia. Action?",o:["Urgent endoscopy","PPI trial","H. pylori test","Reassure"],e:"Step 2."},
+ {k:3,s:"Dyspepsia first?",o:["Lifestyle advice","Endoscopy","Surgery","Nothing"],e:"Step 3."},
+ {k:4,s:"Before H. pylori test, stop PPI for:",o:["2 weeks","2 days","2 months","Not needed"],e:"Step 4."},
+ {k:5,s:"H. pylori eradication?",o:["PPI + amoxicillin + clarithromycin/metronidazole 7 days","PPI alone","Amoxicillin alone","14 days metronidazole"],e:"Step 5."}
+],
+"gi-crc":[
+ {k:1,s:"Colorectal cancer symptom?",o:["Change in bowel habit","Heartburn","Dysphagia","Jaundice"],e:"Step 1."},
+ {k:2,s:"FIT result 15. Action?",o:["Suspected cancer pathway","Repeat","Reassure","Colonoscopy routine"],e:"Step 2."},
+ {k:3,s:"Rectal mass, FIT negative. Action?",o:["Refer regardless","Reassure","Repeat FIT","Wait"],e:"Step 3."},
+ {k:4,s:"Negative FIT, ongoing concern. Action?",o:["Safety-net and reassess","Discharge","Ignore","Repeat FIT monthly"],e:"Step 4."},
+ {k:5,s:"Bowel screening?",o:["FIT every 2 years 50–74","Colonoscopy at 60","Annual FOBT","None"],e:"Step 5."}
+],
+"gi-ibs":[
+ {k:1,s:"IBS requires symptoms for:",o:["6+ months","2 weeks","1 year","3 years"],e:"Step 1."},
+ {k:2,s:"Red flag?",o:["Age 60+ with change in habit","Bloating","Mucus","Urgency"],e:"Step 2."},
+ {k:3,s:"Test in IBS with diarrhoea?",o:["Calprotectin and coeliac serology","Colonoscopy","CT","Nothing"],e:"Step 3."},
+ {k:4,s:"Fibre advice?",o:["Oats, linseed (adjust)","Bran","Wholegrain","High fibre always"],e:"Step 4."},
+ {k:5,s:"Avoid laxative in IBS?",o:["Lactulose","Macrogol","Ispaghula","Senna"],e:"Step 5."}
+],
+"gi-ibd":[
+ {k:1,s:"Bloody diarrhoea with tenesmus. Likely?",o:["UC","Crohn's","IBS","Coeliac"],e:"Step 1."},
+ {k:2,s:"Extra-intestinal IBD feature?",o:["Uveitis","Alopecia","Gout","Hearing loss"],e:"Step 2."},
+ {k:3,s:"Raised calprotectin. Next?",o:["Refer gastroenterology","Reassure","Repeat in a year","Antibiotics"],e:"Step 3."},
+ {k:4,s:"6 bloody stools a day with fever and tachycardia. Action?",o:["Admit (severe flare)","Mesalazine increase","Steroids at home","Loperamide"],e:"Step 4."},
+ {k:5,s:"Before azathioprine, check:",o:["TPMT","G6PD","HLA","DPYD"],e:"Step 5."}
+],
+"gi-coeliac":[
+ {k:1,s:"Coeliac association?",o:["Type 1 diabetes","Asthma","Gout","COPD"],e:"Step 2."},
+ {k:2,s:"Itchy blistering rash on elbows. Suggests?",o:["Dermatitis herpetiformis","Eczema","Psoriasis","Scabies"],e:"Step 2."},
+ {k:3,s:"Before coeliac serology:",o:["Eat gluten 6 weeks","Stop gluten","Fast","Nothing"],e:"Step 3."},
+ {k:4,s:"Positive tTG in an adult. Next?",o:["Duodenal biopsy","Start GF diet","Repeat","Reassure"],e:"Step 4."},
+ {k:5,s:"Coeliac follow-up?",o:["Annual review, dietitian","None","5-yearly","Only if symptoms"],e:"Step 5."}
+],
+"gi-lft":[
+ {k:1,s:"Isolated raised bilirubin, normal enzymes. Likely?",o:["Gilbert's","Hepatitis","Cirrhosis","Gallstones"],e:"Step 1."},
+ {k:2,s:"Drug causing cholestasis?",o:["Co-amoxiclav","Amoxicillin","Paracetamol therapeutic","Metformin"],e:"Step 2."},
+ {k:3,s:"Persistently raised ALT. Next?",o:["Liver screen and ultrasound","Biopsy","Repeat in a year","Ignore"],e:"Step 3."},
+ {k:4,s:"MASLD with FIB-4 1.8. Next?",o:["ELF test","Reassure","Biopsy","Hepatology"],e:"Step 4."},
+ {k:5,s:"Refer if:",o:["Advanced fibrosis","Mild ALT once","Gilbert's","Fatty liver low risk"],e:"Step 5."}
+],
+"gi-cirrhosis":[
+ {k:1,s:"Sign of chronic liver disease?",o:["Spider naevi","Clubbing only","Koilonychia","Splinter haemorrhages"],e:"Step 1."},
+ {k:2,s:"Cirrhosis with new ascites. Action?",o:["Same-day hospital","Spironolactone at home","Review","Diet"],e:"Step 2."},
+ {k:3,s:"Cirrhosis test?",o:["Elastography or ELF","CT","Biopsy always","Nothing"],e:"Step 3."},
+ {k:4,s:"HCC surveillance?",o:["6-monthly ultrasound ± AFP","Annual CT","None","MRI 5-yearly"],e:"Step 4."},
+ {k:5,s:"Upper GI bleed risk score?",o:["Glasgow-Blatchford","Wells","CRB-65","FRAX"],e:"Step 5."}
+],
+"gi-gastroenteritis":[
+ {k:1,s:"Bloody diarrhoea after travel. Likely?",o:["Bacterial","Viral","IBS","Norovirus"],e:"Step 1."},
+ {k:2,s:"Stool sample if:",o:["Blood or travel","Any diarrhoea","1 day","Vomiting only"],e:"Step 2."},
+ {k:3,s:"On ramipril with diarrhoea. Advice?",o:["Sick-day rules: pause","Continue","Increase","Add loperamide"],e:"Step 3."},
+ {k:4,s:"Return to work after D&V:",o:["48 h after last episode","Immediately","1 week","24 h"],e:"Step 4."},
+ {k:5,s:"C. diff treatment?",o:["Oral vancomycin","Metronidazole IV","Loperamide","Ciprofloxacin"],e:"Step 5."}
+],
+"gi-constipation":[
+ {k:1,s:"Drug causing constipation?",o:["Opioids","Metformin","Ramipril","Sertraline"],e:"Step 1."},
+ {k:2,s:"Constipation red flag?",o:["Weight loss and anaemia","Hard stools","Straining","Bloating"],e:"Step 2."},
+ {k:3,s:"Laxative order?",o:["Bulk-forming, then osmotic, then stimulant","Stimulant first","Enema first","Lactulose only"],e:"Step 3."},
+ {k:4,s:"Anal fissure treatment?",o:["GTN or diltiazem ointment","Surgery","Steroid cream","Antibiotics"],e:"Step 4."},
+ {k:5,s:"Perianal abscess. Action?",o:["Same-day drainage","Antibiotics","Sitz baths","Review"],e:"Step 5."}
+],
+"gi-liverspec":[
+ {k:1,s:"Arthritis, diabetes, bronze skin. Test?",o:["Transferrin saturation + ferritin","ANA","AMA","IgG"],e:"Step 1."},
+ {k:2,s:"Middle-aged woman, itch, raised ALP. Test?",o:["AMA (PBC)","ANA","HBsAg","Ferritin"],e:"Step 2."},
+ {k:3,s:"Young person with liver disease and tremor. Suspect?",o:["Wilson's","Gilbert's","PBC","Haemochromatosis"],e:"Step 3."},
+ {k:4,s:"PBC treatment?",o:["Ursodeoxycholic acid","Steroids","Venesection","Penicillamine"],e:"Step 4."},
+ {k:5,s:"Gilbert's management?",o:["Reassure","Refer","Steroids","Liver biopsy"],e:"Step 5."}
+],
+"gi-biliary":[
+ {k:1,s:"RUQ pain with fever and Murphy's sign. Diagnosis?",o:["Cholecystitis","Biliary colic","Hepatitis","Pancreatitis"],e:"Step 1."},
+ {k:2,s:"Gallstone imaging?",o:["Ultrasound","CT","MRI","X-ray"],e:"Step 2."},
+ {k:3,s:"Jaundice, fever and rigors. Action?",o:["Admit (cholangitis)","Antibiotics at home","Ultrasound routine","Review"],e:"Step 3."},
+ {k:4,s:"Well patient with mild diverticulitis. Antibiotics?",o:["Not routinely","Co-amoxiclav always","IV","Metronidazole"],e:"Step 4."},
+ {k:5,s:"Femoral hernia. Referral?",o:["Urgent","Routine","None","Truss"],e:"Step 5."}
+],
+"gi-dysphagia":[
+ {k:1,s:"Dysphagia to solids then liquids with weight loss. Suspect?",o:["Cancer","Achalasia","Globus","Pouch"],e:"Step 1."},
+ {k:2,s:"Regurgitation and halitosis in an older man. Suspect?",o:["Pharyngeal pouch","Achalasia","Cancer","GORD"],e:"Step 2."},
+ {k:3,s:"Dysphagia. Endoscopy within:",o:["2 weeks","6 weeks","3 months","Routine"],e:"Step 3."},
+ {k:4,s:"Malnutrition screening tool?",o:["MUST","AUDIT","FRAX","Wells"],e:"Step 4."},
+ {k:5,s:"Refeeding risk. Check before:",o:["Phosphate, K, Mg","Calcium only","Sodium only","Nothing"],e:"Step 5."}
+],
+"gi-children":[
+ {k:1,s:"Reflux in infants resolves by:",o:["1 year","3 months","5 years","Never"],e:"Step 1."},
+ {k:2,s:"9-month-old with redcurrant stool and colic. Suspect?",o:["Intussusception","Pyloric stenosis","Colic","CMPA"],e:"Step 2."},
+ {k:3,s:"Red flag?",o:["Bilious vomit","Posseting","Hiccups","Burping"],e:"Step 3."},
+ {k:4,s:"Normal reflux. Action?",o:["Reassure","PPI","Thickener","Refer"],e:"Step 4."},
+ {k:5,s:"CMPA formula?",o:["Extensively hydrolysed","Soya","Goat","Lactose-free"],e:"Step 5."}
+],
+"gi-chronicdiarr":[
+ {k:1,s:"Chronic diarrhoea is over:",o:["4 weeks","1 week","6 months","3 days"],e:"Step 1."},
+ {k:2,s:"First-line bloods?",o:["FBC, ferritin, CRP, coeliac, TFT","CA125","PSA","Nothing"],e:"Step 2."},
+ {k:3,s:"Test for bile acid diarrhoea?",o:["SeHCAT","Elastase","Calprotectin","FIT"],e:"Step 3."},
+ {k:4,s:"60+ with weight loss and new diabetes. Action?",o:["CT pancreas","HbA1c repeat","Metformin","Diet"],e:"Step 4."},
+ {k:5,s:"Drug causing diarrhoea?",o:["Metformin","Codeine","Iron","Verapamil"],e:"Step 5."}
+],
+"gi-drugstoma":[
+ {k:1,s:"NSAID with SSRI. Risk?",o:["GI bleed (add PPI or avoid)","None","Hypertension","Hypoglycaemia"],e:"Step 1."},
+ {k:2,s:"High-output ileostomy with dizziness. Check?",o:["U&E and Mg","Glucose","TFT","Calcium"],e:"Step 2."},
+ {k:3,s:"Symptoms after sugary meals post-gastrectomy. Name?",o:["Dumping","Reflux","IBS","Hypo only"],e:"Step 3."},
+ {k:4,s:"Dislodged PEG tube. Action?",o:["Urgent replacement (tract closes)","Next week","Ignore","Dress the site"],e:"Step 4."},
+ {k:5,s:"Faecal incontinence first?",o:["Rectal exam; treat constipation overflow","Surgery","Loperamide","Pads only"],e:"Step 5."}
+],
+"in-fever5":[
+ {k:1,s:"2-month-old with temperature 38.1. Risk?",o:["Red (high risk)","Amber","Green","Normal"],e:"Step 1."},
+ {k:2,s:"Red feature?",o:["Weak high-pitched cry","Runny nose","Cough","Feeding normally"],e:"Step 2."},
+ {k:3,s:"Amber feature?",o:["Fever 5+ days","Normal activity","Pink","Moist mucosa"],e:"Step 3."},
+ {k:4,s:"Fever with no source. Test?",o:["Urine","CXR","Bloods","Nothing"],e:"Step 4."},
+ {k:5,s:"Red features. Action?",o:["Same-day paediatrics","Safety-net","Paracetamol","Antibiotics at home"],e:"Step 5."}
+],
+"in-rashes":[
+ {k:1,s:"Fever, cough, conjunctivitis, then rash from behind ears. Diagnosis?",o:["Measles","Rubella","Roseola","Scarlet fever"],e:"Step 1."},
+ {k:2,s:"Slapped cheek rash. Diagnosis?",o:["Parvovirus B19","Measles","Scarlet fever","Rubella"],e:"Step 2."},
+ {k:3,s:"Pregnant contact of measles. Action?",o:["Check immunity, manage per UKHSA","Nothing","Vaccine","Antibiotics"],e:"Step 3."},
+ {k:4,s:"Chickenpox exclusion?",o:["Until all crusted","48 h","1 week","None"],e:"Step 4."},
+ {k:5,s:"Avoid in chickenpox?",o:["NSAIDs","Paracetamol","Calamine","Fluids"],e:"Step 5."}
+],
+"in-skin":[
+ {k:1,s:"Bilateral red legs. Likely cellulitis?",o:["No (usually not)","Yes","Always","Only in diabetes"],e:"Step 1."},
+ {k:2,s:"Cellulitis severity classification?",o:["Eron","CRB-65","Wells","Centor"],e:"Step 2."},
+ {k:3,s:"Cellulitis first line?",o:["Flucloxacillin 5–7 days","Amoxicillin","Ciprofloxacin","Doxycycline first"],e:"Step 3."},
+ {k:4,s:"Localised impetigo?",o:["Hydrogen peroxide 1%","Flucloxacillin","Fusidic acid always","Nothing"],e:"Step 4."},
+ {k:5,s:"Shingles in a 55-year-old, day 2. Treatment?",o:["Aciclovir","No treatment","Steroids","Antibiotics"],e:"Step 5."}
+],
+"in-imms":[
+ {k:1,s:"Vaccine at 16 weeks?",o:["6-in-1, PCV","MMR","Rotavirus","MenB"],e:"Step 1."},
+ {k:2,s:"Vaccine at 14?",o:["Td/IPV, MenACWY","HPV","MMR","BCG"],e:"Step 2."},
+ {k:3,s:"Live vaccine?",o:["Rotavirus","6-in-1","PCV","MenB"],e:"Step 3."},
+ {k:4,s:"Egg allergy and MMR?",o:["Not a contraindication","Contraindication","Hospital only","Delay"],e:"Step 4."},
+ {k:5,s:"Rotavirus first dose by:",o:["15 weeks","24 weeks","1 year","8 weeks only"],e:"Step 5."}
+],
+"in-travel":[
+ {k:1,s:"Fever 3 months after visiting Nigeria. Think?",o:["Malaria","Flu","Dengue only","Typhoid only"],e:"Step 1."},
+ {k:2,s:"Malaria test?",o:["Same-day films + RDT","IgG","Stool","None"],e:"Step 2."},
+ {k:3,s:"Fever, retro-orbital pain, low platelets after Thailand. Suspect?",o:["Dengue","Malaria","Typhoid","Flu"],e:"Step 3."},
+ {k:4,s:"Malaria prevention ABCD includes:",o:["Chemoprophylaxis","Diet","Doctor visit","Dressing"],e:"Step 4."},
+ {k:5,s:"Free NHS travel vaccine?",o:["Hepatitis A","Rabies","Yellow fever","Japanese encephalitis"],e:"Step 5."}
+],
+"in-bbv":[
+ {k:1,s:"Blood-borne hepatitis?",o:["B and C","A and E","A only","E only"],e:"Step 1."},
+ {k:2,s:"Who to test for BBVs?",o:["People who inject drugs","Everyone yearly","Children only","Over 70s"],e:"Step 2."},
+ {k:3,s:"HBsAg positive for 8 months. Means?",o:["Chronic hepatitis B","Immune","Vaccinated","Acute"],e:"Step 3."},
+ {k:4,s:"Hep C antibody positive. Next?",o:["RNA test","Treat","Reassure","Liver biopsy"],e:"Step 4."},
+ {k:5,s:"Needlestick first step?",o:["Bleed and wash","Suck wound","Wait","Bleach"],e:"Step 5."}
+],
+"in-immunosupp":[
+ {k:1,s:"Asplenia risk from:",o:["Encapsulated bacteria","TB","PCP","Fungi"],e:"Step 1."},
+ {k:2,s:"Fever after chemo. Action?",o:["Hospital now","FBC first","Oral antibiotics","Paracetamol"],e:"Step 2."},
+ {k:3,s:"Sore throat on carbimazole. Action?",o:["Same-day FBC","Throat swab","Antibiotics","Continue"],e:"Step 3."},
+ {k:4,s:"Asplenia management?",o:["Vaccines, lifelong penicillin V, alert card","Nothing","Annual CT","Steroids"],e:"Step 4."},
+ {k:5,s:"On prednisolone 40 mg for 2 weeks. Live vaccine?",o:["Avoid","Fine","Half dose","Only MMR"],e:"Step 5."}
+],
+"in-notify":[
+ {k:1,s:"Notifiable disease?",o:["Scarlet fever","Chickenpox","HIV","Lyme"],e:"Step 1."},
+ {k:2,s:"Not notifiable?",o:["C. diff","Measles","Pertussis","Mumps"],e:"Step 2."},
+ {k:3,s:"When to notify?",o:["On clinical suspicion","After lab confirmation","After treatment","Never"],e:"Step 3."},
+ {k:4,s:"Care home with D&V outbreak. Likely?",o:["Norovirus","C. diff","Salmonella","Rotavirus"],e:"Step 4."},
+ {k:5,s:"Antimicrobial stewardship?",o:["No or back-up antibiotics for self-limiting infections","Long courses","Broad spectrum","Antibiotics for colds"],e:"Step 5."}
+],
+"in-worms":[
+ {k:1,s:"Night perianal itch in a child. Treatment?",o:["Mebendazole for household + hygiene","Child only","Antifungal","Steroid"],e:"Step 1."},
+ {k:2,s:"Eosinophilia before steroids. Exclude?",o:["Strongyloides","TB","Malaria","Hep B"],e:"Step 2."},
+ {k:3,s:"History in zoonoses should include:",o:["Animals, occupation, water, travel","Diet only","Allergies","Family history"],e:"Step 3."},
+ {k:4,s:"Calf pain, red eyes, jaundice after rat-infested water. Suspect?",o:["Leptospirosis","Hepatitis A","Malaria","Lyme"],e:"Step 4."},
+ {k:5,s:"Unpasteurised dairy with fever. Suspect?",o:["Brucellosis","Toxoplasmosis","Q fever","Leptospirosis"],e:"Step 5."}
+],
+"in-serious":[
+ {k:1,s:"Fever with behaviour change. Suspect?",o:["Encephalitis","Meningitis only","Delirium","Flu"],e:"Step 1."},
+ {k:2,s:"Hot swollen joint. Before antibiotics?",o:["Aspirate","CRP only","X-ray only","Nothing"],e:"Step 2."},
+ {k:3,s:"IVDU with fever and new murmur. Suspect?",o:["Endocarditis","Pneumonia","Flu","Cellulitis"],e:"Step 3."},
+ {k:4,s:"Pain out of proportion with spreading erythema. Suspect?",o:["Necrotising fasciitis","Cellulitis","DVT","Gout"],e:"Step 4."},
+ {k:5,s:"Most serious infections need:",o:["Same-day admission","Oral antibiotics","Review","Swab"],e:"Step 5."}
+],
+"in-bites":[
+ {k:1,s:"Highest infection risk bite?",o:["Cat","Dog","Human","Hamster"],e:"Step 1."},
+ {k:2,s:"High-risk site?",o:["Hand","Thigh","Back","Shoulder"],e:"Step 2."},
+ {k:3,s:"Dog bite, skin broken, bleeding. Antibiotics?",o:["Yes","No","Only if infected","Only if face"],e:"Step 3."},
+ {k:4,s:"Prophylaxis?",o:["Co-amoxiclav 3 days","Flucloxacillin 7 days","Amoxicillin","None"],e:"Step 4."},
+ {k:5,s:"Puncture wound closure?",o:["Don't close","Suture","Glue","Steri-strips"],e:"Step 5."}
+],
+"in-tb":[
+ {k:1,s:"TB risk?",o:["Biologic therapy","Asthma","Diabetes only","Gout"],e:"Step 1."},
+ {k:2,s:"TB symptom?",o:["Cough over 3 weeks with night sweats","Acute wheeze","Runny nose","Diarrhoea"],e:"Step 2."},
+ {k:3,s:"Sputum samples?",o:["3 (one early morning)","1","5","None"],e:"Step 3."},
+ {k:4,s:"Active TB treatment?",o:["2 months RIPE + 4 months RI","6 months isoniazid","3 months RI","1 month"],e:"Step 4."},
+ {k:5,s:"Latent TB with normal CXR. Treatment?",o:["3 months RI","RIPE","None","Steroids"],e:"Step 5."}
+],
+"in-hiv":[
+ {k:1,s:"Seroconversion timing?",o:["2–6 weeks","2 days","6 months","2 years"],e:"Step 1."},
+ {k:2,s:"Indicator condition?",o:["Oral candida","Asthma","Gout","Eczema"],e:"Step 2."},
+ {k:3,s:"CD4 under 200 prophylaxis?",o:["Co-trimoxazole","Aciclovir","Fluconazole","Amoxicillin"],e:"Step 3."},
+ {k:4,s:"Who starts ART?",o:["Everyone diagnosed","Only CD4 under 350","Only symptomatic","Nobody"],e:"Step 4."},
+ {k:5,s:"GP and ART?",o:["Never stop or change; check interactions","Adjust doses","Stop if side effects","Switch regimens"],e:"Step 5."}
+],
+"in-lyme":[
+ {k:1,s:"Lyme risk?",o:["Tick exposure in woodland","Beach","Swimming pool","Cats"],e:"Step 1."},
+ {k:2,s:"Erythema migrans appears after:",o:["3–30 days","1 hour","6 months","1 year"],e:"Step 2."},
+ {k:3,s:"Erythema migrans. Test?",o:["None needed: treat","ELISA","Immunoblot","PCR"],e:"Step 3."},
+ {k:4,s:"Treatment?",o:["Doxycycline 21 days","Amoxicillin 5 days","Penicillin V","Ceftriaxone"],e:"Step 4."},
+ {k:5,s:"Later complication?",o:["Facial palsy or heart block","Hepatitis","Pneumonia","Diabetes"],e:"Step 5."}
+],
+"in-tests":[
+ {k:1,s:"Test detecting the immune response?",o:["Serology (IgM/IgG)","Culture","PCR","Microscopy"],e:"Step 1."},
+ {k:2,s:"IgM positive means:",o:["Recent infection","Past infection","Immune","Vaccinated"],e:"Step 2."},
+ {k:3,s:"When to test?",o:["When it changes management","Always","Never","Patient request"],e:"Step 3."},
+ {k:4,s:"Urine dipstick for UTI in a catheterised patient?",o:["No","Yes","Only nitrites","Only leucocytes"],e:"Step 4."},
+ {k:5,s:"Viral swabs go in:",o:["Viral transport medium","Charcoal","Dry tube","Blood bottle"],e:"Step 5."}
+],
+"rs-acuteasthma":[
+ {k:1,s:"PEF 45%, can't finish sentences. Severity?",o:["Acute severe","Moderate","Life-threatening","Mild"],e:"Step 1."},
+ {k:2,s:"Life-threatening sign?",o:["Silent chest","RR 26","HR 115","PEF 60%"],e:"Step 2."},
+ {k:3,s:"First treatment?",o:["Salbutamol via spacer up to 10 puffs","Oral steroid only","Antibiotics","Montelukast"],e:"Step 3."},
+ {k:4,s:"Steroid for adult asthma attack?",o:["Prednisolone 40–50 mg 5 days","2 days","10 mg","Inhaled only"],e:"Step 4."},
+ {k:5,s:"After an attack, review within:",o:["2 working days","2 weeks","Annual review","1 month"],e:"Step 5."}
+],
+"rs-copdex":[
+ {k:1,s:"COPD exacerbation features?",o:["More breathless, more purulent sputum","Chest pain","Fever only","Wheeze only"],e:"Step 1."},
+ {k:2,s:"Sign of hypercapnia?",o:["Flap and bounding pulse","Cyanosis only","Wheeze","Cough"],e:"Step 2."},
+ {k:3,s:"Admit if:",o:["Confusion or sats under 90%","Mild breathlessness","Productive cough","Wheeze"],e:"Step 3."},
+ {k:4,s:"Home treatment?",o:["Prednisolone 30 mg 5 days ± antibiotic","IV antibiotics","Oxygen at home","Nothing"],e:"Step 4."},
+ {k:5,s:"Oxygen target with hypercapnia risk?",o:["88–92%","94–98%","100%","85%"],e:"Step 5."}
+],
+"rs-pneumonia":[
+ {k:1,s:"Acute bronchitis, well. Antibiotics?",o:["No","Yes","Back-up always","Amoxicillin 5 days"],e:"Step 1."},
+ {k:2,s:"Pneumonia sign?",o:["Focal crackles","Normal chest","Wheeze only","Runny nose"],e:"Step 2."},
+ {k:3,s:"CRB-65 of 3. Action?",o:["Urgent admission","Home","Consider hospital","Review"],e:"Step 3."},
+ {k:4,s:"Home pneumonia treatment?",o:["Amoxicillin 5 days","Clarithromycin 14 days","Co-amoxiclav IV","None"],e:"Step 4."},
+ {k:5,s:"Notifiable atypical pneumonia?",o:["Legionella","Mycoplasma","Pneumococcus","Staph"],e:"Step 5."}
+],
+"rs-lungca":[
+ {k:1,s:"Lung cancer symptom?",o:["Haemoptysis","Diarrhoea","Rash","Headache"],e:"Step 1."},
+ {k:2,s:"Pancoast tumour sign?",o:["Horner's syndrome","Clubbing","Wheeze","Stridor"],e:"Step 2."},
+ {k:3,s:"45-year-old with haemoptysis. Action?",o:["Suspected cancer referral","CXR routine","Antibiotics","Reassure"],e:"Step 3."},
+ {k:4,s:"Ex-smoker aged 50 with persistent cough. Action?",o:["CXR within 2 weeks","Wait","Antibiotics","Nothing"],e:"Step 4."},
+ {k:5,s:"Small cell lung cancer paraneoplastic?",o:["SIADH","Hypercalcaemia","Hypoglycaemia","Gout"],e:"Step 5."}
+],
+"rs-tb":[
+ {k:1,s:"TB risk group?",o:["Homeless","Office workers","Athletes","Children in UK-born families"],e:"Step 1."},
+ {k:2,s:"TB symptom?",o:["Night sweats","Itch","Diarrhoea","Back pain"],e:"Step 2."},
+ {k:3,s:"First test?",o:["CXR","IGRA","Bloods","CT"],e:"Step 3."},
+ {k:4,s:"Active TB. Action?",o:["TB service and notify","GP treatment","Antibiotics","Steroids"],e:"Step 4."},
+ {k:5,s:"Screen latent TB before:",o:["Biologics","Antibiotics","Statins","Vaccines"],e:"Step 5."}
+],
+"rs-pe":[
+ {k:1,s:"PE symptom?",o:["Pleuritic pain and breathlessness","Wheeze","Productive cough","Fever only"],e:"Step 1."},
+ {k:2,s:"PE risk factor?",o:["Oestrogen","Asthma","Gout","Anaemia"],e:"Step 2."},
+ {k:3,s:"Wells over 4. Action?",o:["Immediate CTPA (interim DOAC)","D-dimer","Reassure","CXR"],e:"Step 3."},
+ {k:4,s:"Imaging in pregnancy?",o:["V/Q scan","CTPA always","None","MRI"],e:"Step 4."},
+ {k:5,s:"PE treatment?",o:["Apixaban or rivaroxaban","Aspirin","Warfarin only","Heparin long term"],e:"Step 5."}
+],
+"rs-pleural":[
+ {k:1,s:"Tall young man, sudden pleuritic pain, hyper-resonant. Diagnosis?",o:["Pneumothorax","PE","Pneumonia","MI"],e:"Step 1."},
+ {k:2,s:"Tension pneumothorax. Action?",o:["Decompress, 999","CXR first","Oxygen only","Wait"],e:"Step 2."},
+ {k:3,s:"Unilateral effusion with weight loss. Suspect?",o:["Cancer","Heart failure","Cirrhosis","Nephrotic"],e:"Step 3."},
+ {k:4,s:"Transudate cause?",o:["Heart failure","Pneumonia","Cancer","TB"],e:"Step 4."},
+ {k:5,s:"After pneumothorax, never:",o:["Dive (unless surgically treated)","Fly ever","Exercise","Work"],e:"Step 5."}
+],
+"rs-ild":[
+ {k:1,s:"Fine bibasal crackles and clubbing. Suspect?",o:["Interstitial lung disease","Bronchiectasis","COPD","Asthma"],e:"Step 1."},
+ {k:2,s:"Drug causing lung fibrosis?",o:["Amiodarone","Amlodipine","Atorvastatin","Aspirin"],e:"Step 2."},
+ {k:3,s:"Bird keeper with breathlessness. Suspect?",o:["Hypersensitivity pneumonitis","Asthma","Psittacosis only","COPD"],e:"Step 3."},
+ {k:4,s:"Spirometry in ILD?",o:["Restrictive","Obstructive","Normal","Mixed"],e:"Step 4."},
+ {k:5,s:"Bilateral hilar nodes with erythema nodosum. Diagnosis?",o:["Sarcoidosis","TB","Lymphoma","Lung cancer"],e:"Step 5."}
+],
+"rs-bronchiectasis":[
+ {k:1,s:"Daily purulent sputum and recurrent infections. Suspect?",o:["Bronchiectasis","COPD","Asthma","Lung cancer"],e:"Step 1."},
+ {k:2,s:"Bronchiectasis cause?",o:["Previous severe pneumonia","Smoking only","Asthma only","Obesity"],e:"Step 2."},
+ {k:3,s:"Confirm with:",o:["HRCT","CXR","Spirometry","Sputum"],e:"Step 3."},
+ {k:4,s:"Exacerbation antibiotic duration?",o:["14 days","5 days","3 days","1 month"],e:"Step 4."},
+ {k:5,s:"CF sweat chloride diagnostic level?",o:["60+","20","40","100"],e:"Step 5."}
+],
+"rs-osacough":[
+ {k:1,s:"OSA feature?",o:["Witnessed apnoeas and daytime sleepiness","Weight loss","Cough","Wheeze"],e:"Step 1."},
+ {k:2,s:"AHI 22. Severity?",o:["Moderate","Mild","Severe","Normal"],e:"Step 2."},
+ {k:3,s:"Moderate OSA treatment?",o:["CPAP","Modafinil","Surgery","Nothing"],e:"Step 3."},
+ {k:4,s:"Chronic cough in adults: over",o:["8 weeks","3 weeks","1 week","6 months"],e:"Step 4."},
+ {k:5,s:"Drug causing chronic cough?",o:["ACE inhibitor","ARB","Beta-blocker","Statin"],e:"Step 5."}
+],
+"rs-children":[
+ {k:1,s:"Infant with coryza then cough, crackles, poor feeding. Diagnosis?",o:["Bronchiolitis","Croup","Asthma","Pneumonia"],e:"Step 1."},
+ {k:2,s:"Barking cough and stridor in a 2-year-old. Treatment?",o:["Dexamethasone 0.15 mg/kg","Salbutamol","Amoxicillin","Nothing"],e:"Step 2."},
+ {k:3,s:"Drooling toxic child with stridor. Action?",o:["999; don't examine throat","Examine throat","Dexamethasone","Antibiotics"],e:"Step 3."},
+ {k:4,s:"Pertussis treatment?",o:["Macrolide","Amoxicillin","Steroids","Salbutamol"],e:"Step 4."},
+ {k:5,s:"Bronchiolitis with apnoea. Action?",o:["999","Home","Salbutamol","Antibiotics"],e:"Step 5."}
+],
+"rs-breathless":[
+ {k:1,s:"Cause of chronic breathlessness?",o:["Anaemia","Eczema","Gout","Migraine"],e:"Step 1."},
+ {k:2,s:"Breathlessness tests?",o:["FBC, NT-proBNP, CXR, ECG, spirometry","CT only","Nothing","EEG"],e:"Step 2."},
+ {k:3,s:"Stable sats 91%. Action?",o:["Oxygen assessment","Home oxygen now","Nothing","Admit"],e:"Step 3."},
+ {k:4,s:"Pulmonary rehab for:",o:["MRC 3+","MRC 1","All smokers","Asthma only"],e:"Step 4."},
+ {k:5,s:"Sats 90% wants to fly. Action?",o:["In-flight oxygen","Fly normally","Never fly","Nebuliser"],e:"Step 5."}
+],
+"rs-tests":[
+ {k:1,s:"FEV1/FVC 0.62. Pattern?",o:["Obstructive","Restrictive","Normal","Mixed"],e:"Step 1."},
+ {k:2,s:"Adult FeNO suggesting asthma?",o:["50 ppb","10 ppb","20 ppb","5 ppb"],e:"Step 2."},
+ {k:3,s:"Oximetry overestimates in:",o:["Darker skin","Pale skin","Children","Athletes"],e:"Step 3."},
+ {k:4,s:"DPI technique?",o:["Quick deep forceful breath","Slow steady breath","With spacer","Hold breath first"],e:"Step 4."},
+ {k:5,s:"Before stepping up asthma treatment:",o:["Check technique and adherence","Add drug","Steroids","Refer"],e:"Step 5."}
 ]
 };
