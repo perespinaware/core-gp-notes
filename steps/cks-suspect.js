@@ -2173,3 +2173,294 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-achilles": {
+  "h": "When to suspect",
+  "p": [
+   "Gradual heel pain and stiffness, worse in the morning",
+   "Thickened tender tendon 2–6 cm above insertion",
+   "Runners, increased training",
+   "Sudden snap with weak push-off — rupture"
+  ]
+ },
+ "cks-analgesia": {
+  "h": "When to suspect",
+  "p": [
+   "Acute pain from injury or minor procedure",
+   "Musculoskeletal pain",
+   "Older person needing analgesia with renal or GI risk",
+   "Requests for increasing opioid doses"
+  ]
+ },
+ "cks-axspa": {
+  "h": "When to suspect",
+  "p": [
+   "Young adult with back pain over 3 months",
+   "Morning stiffness over 30 minutes, improves with exercise",
+   "Night pain and alternating buttock pain",
+   "Uveitis, psoriasis, IBD or family history"
+  ]
+ },
+ "cks-lbp": {
+  "h": "When to suspect",
+  "p": [
+   "Mechanical back pain, worse with movement",
+   "No leg pain below knee",
+   "Red flags: saddle numbness, urinary retention, weight loss, fever",
+   "Under 20 or new onset over 50"
+  ]
+ },
+ "cks-bakers": {
+  "h": "When to suspect",
+  "p": [
+   "Swelling behind knee, tight on bending",
+   "History of knee arthritis",
+   "Sudden calf pain and swelling (rupture)",
+   "Pulsatile mass — popliteal aneurysm"
+  ]
+ },
+ "cks-sarcoma": {
+  "h": "When to suspect",
+  "p": [
+   "Persistent bone pain in a teenager, worse at night",
+   "Unexplained bone swelling",
+   "Soft tissue lump that is growing or over 5 cm",
+   "Deep or painful lump"
+  ]
+ },
+ "cks-bunions": {
+  "h": "When to suspect",
+  "p": [
+   "Bony lump at base of big toe",
+   "Big toe drifting towards other toes",
+   "Pain with tight shoes",
+   "Red swollen bursa over bunion"
+  ]
+ },
+ "cks-dmards": {
+  "h": "When to suspect",
+  "p": [
+   "Patient on DMARD with sore throat or fever",
+   "Abnormal FBC or LFT on monitoring",
+   "New cough or breathlessness on methotrexate",
+   "Planning pregnancy on DMARD"
+  ]
+ },
+ "cks-falls": {
+  "h": "When to suspect",
+  "p": [
+   "Older person with a fall or 'found on floor'",
+   "Unsteady gait, fear of falling",
+   "On multiple medicines, especially sedatives",
+   "Dizziness on standing"
+  ]
+ },
+ "cks-gtps": {
+  "h": "When to suspect",
+  "p": [
+   "Pain over outer hip",
+   "Can't lie on the affected side",
+   "Middle-aged women, often with obesity",
+   "Tender greater trochanter"
+  ]
+ },
+ "cks-kneepain": {
+  "h": "When to suspect",
+  "p": [
+   "Hot swollen knee with fever — septic arthritis",
+   "Rapid swelling after twisting injury — ACL",
+   "Locking or giving way",
+   "Knee pain in a child — examine the hip"
+  ]
+ },
+ "cks-cramps": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden painful calf muscle spasms at night",
+   "Older adults, pregnancy",
+   "On diuretics or statins",
+   "Cramps with claudication — consider PAD"
+  ]
+ },
+ "cks-morton": {
+  "h": "When to suspect",
+  "p": [
+   "Burning pain in forefoot between 3rd and 4th toes",
+   "Feels like a pebble in the shoe",
+   "Numbness in toes",
+   "Worse in tight or high-heeled shoes"
+  ]
+ },
+ "cks-torticollis": {
+  "h": "When to suspect",
+  "p": [
+   "Woke with painful stiff neck, head tilted",
+   "No trauma",
+   "Child with torticollis and fever — infection",
+   "After starting antiemetic or antipsychotic — dystonia"
+  ]
+ },
+ "cks-radiculopathy": {
+  "h": "When to suspect",
+  "p": [
+   "Neck pain radiating into the arm in a dermatome",
+   "Pins and needles, numbness or weakness in arm",
+   "Clumsy hands, unsteady walking — myelopathy",
+   "Pain worse with neck extension"
+  ]
+ },
+ "cks-neckpain": {
+  "h": "When to suspect",
+  "p": [
+   "Neck pain and stiffness without arm symptoms",
+   "Related to posture or strain",
+   "No neurological signs",
+   "Red flags: fever, weight loss, trauma"
+  ]
+ },
+ "cks-whiplash": {
+  "h": "When to suspect",
+  "p": [
+   "Neck pain after rear-end car collision",
+   "Stiffness developing over hours",
+   "Headache, shoulder pain",
+   "Paraesthesia or midline tenderness — needs imaging"
+  ]
+ },
+ "cks-nsaids": {
+  "h": "When to suspect",
+  "p": [
+   "Older person on long-term NSAID",
+   "Dyspepsia, melaena or anaemia on NSAID",
+   "Rising creatinine or BP",
+   "NSAID with anticoagulant or 'triple whammy' combination"
+  ]
+ },
+ "cks-olecranon": {
+  "h": "When to suspect",
+  "p": [
+   "Swelling over the point of the elbow",
+   "Leaning on elbows, trauma",
+   "Hot red tender swelling with fever — septic",
+   "History of gout or RA"
+  ]
+ },
+ "cks-oa": {
+  "h": "When to suspect",
+  "p": [
+   "Joint pain on activity, over 45",
+   "Morning stiffness under 30 minutes",
+   "Knee crepitus, bony swelling, reduced movement",
+   "Heberden's and Bouchard's nodes in hands"
+  ]
+ },
+ "cks-osteoporosis": {
+  "h": "When to suspect",
+  "p": [
+   "Fragility fracture (wrist, hip, vertebra) from standing height",
+   "Height loss or kyphosis",
+   "Long-term oral steroids",
+   "Early menopause, low BMI, family history"
+  ]
+ },
+ "cks-plantar": {
+  "h": "When to suspect",
+  "p": [
+   "Heel pain on first steps in morning",
+   "Tender medial heel",
+   "Runners, prolonged standing, obesity",
+   "Bilateral heel pain with back pain — consider spondyloarthritis"
+  ]
+ },
+ "cks-pmr": {
+  "h": "When to suspect",
+  "p": [
+   "Over 50 with bilateral shoulder pain and stiffness",
+   "Morning stiffness over 45 minutes",
+   "Difficulty getting out of bed or raising arms",
+   "Raised ESR/CRP, fatigue, weight loss"
+  ]
+ },
+ "cks-prepatellar": {
+  "h": "When to suspect",
+  "p": [
+   "Swelling over the front of kneecap",
+   "Kneeling at work (carpet layers, cleaners)",
+   "Hot red swelling with fever — septic",
+   "Knee movement usually preserved"
+  ]
+ },
+ "cks-rehab": {
+  "h": "When to suspect",
+  "p": [
+   "After major trauma or road traffic collision",
+   "Ongoing pain, reduced function",
+   "Nightmares, flashbacks, low mood",
+   "Difficulty returning to work"
+  ]
+ },
+ "cks-ra": {
+  "h": "When to suspect",
+  "p": [
+   "Swollen, painful small joints of hands and feet",
+   "Morning stiffness over 30 minutes",
+   "Symmetrical polyarthritis",
+   "Positive MCP or MTP squeeze test"
+  ]
+ },
+ "cks-sciatica": {
+  "h": "When to suspect",
+  "p": [
+   "Leg pain worse than back pain, radiating below knee",
+   "Dermatomal numbness or pins and needles",
+   "Positive straight leg raise",
+   "Saddle numbness or urinary retention — cauda equina"
+  ]
+ },
+ "cks-shoulder": {
+  "h": "When to suspect",
+  "p": [
+   "Painful arc on abduction — rotator cuff",
+   "Global stiffness, especially external rotation — frozen shoulder",
+   "Weakness after trauma — cuff tear",
+   "Shoulder pain with breathlessness or weight loss — referred cause"
+  ]
+ },
+ "cks-psa": {
+  "h": "When to suspect",
+  "p": [
+   "Psoriasis with joint pain or swelling",
+   "Sausage-shaped finger or toe (dactylitis)",
+   "Nail changes with DIP arthritis",
+   "Heel pain (enthesitis), inflammatory back pain"
+  ]
+ },
+ "cks-sprains": {
+  "h": "When to suspect",
+  "p": [
+   "Twisting injury with swelling and bruising",
+   "Able to bear weight (fracture less likely)",
+   "Muscle pain after overstretching",
+   "Bony tenderness — X-ray (Ottawa)"
+  ]
+ },
+ "cks-tmd": {
+  "h": "When to suspect",
+  "p": [
+   "Jaw pain in front of ear",
+   "Clicking or locking jaw",
+   "Pain on chewing, headache",
+   "Teeth grinding, stress"
+  ]
+ },
+ "cks-tenniselbow": {
+  "h": "When to suspect",
+  "p": [
+   "Pain on outer elbow when gripping or lifting",
+   "Tender lateral epicondyle",
+   "Repetitive wrist and forearm use",
+   "Age 35–55"
+  ]
+ }
+});

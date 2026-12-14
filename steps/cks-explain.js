@@ -1755,3 +1755,230 @@ Object.assign(EXPLAIN,{
   "Herpetic whitlow is contagious: advise covering the lesion, healthcare workers wearing gloves or avoiding patient contact, and look for a source (oral or genital herpes)."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-achilles": [
+  "First exclude Achilles tendon rupture: sudden pain as if kicked, difficulty walking, a palpable gap and a positive Simmonds (calf squeeze) test. Refer the same day to orthopaedics or fracture clinic.",
+  "For tendinopathy, advise relative rest from aggravating activity (not complete rest), ice, a heel raise and paracetamol or a short course of an NSAID such as ibuprofen.",
+  "The main treatment is a structured eccentric or heavy-slow loading exercise programme for at least 3 months, ideally with physiotherapy input.",
+  "Stop fluoroquinolone antibiotics (ciprofloxacin, levofloxacin), which can cause tendinopathy and rupture, especially with corticosteroids. Don't inject corticosteroid into or around the Achilles tendon.",
+  "If symptoms persist after 3–6 months of rehabilitation, refer to sports medicine or orthopaedics for imaging and options such as shockwave therapy."
+ ],
+ "cks-analgesia": [
+  "Choose analgesia based on the cause and type of pain and the person's risks. Paracetamol is suitable for many people. For localised musculoskeletal pain (sprains, knee OA), a topical NSAID such as ibuprofen gel is a good option.",
+  "Use oral NSAIDs (ibuprofen, naproxen) at the lowest effective dose for the shortest time. Add a PPI (omeprazole) if over 65 or at GI risk. Avoid in CKD, heart failure, active peptic ulcer and with anticoagulants; check BP and renal function in long-term use.",
+  "Use a weak opioid such as codeine or dihydrocodeine only if other options don't work or aren't suitable, short term. Warn about constipation, drowsiness, the driving law and dependence.",
+  "Don't give codeine to under-12s, to under-18s after tonsillectomy or adenoidectomy, or during breastfeeding, because of the risk of morphine toxicity in ultra-rapid metabolisers.",
+  "Review effectiveness and side effects regularly and stop drugs that aren't helping. For chronic primary pain, don't start opioids, NSAIDs or paracetamol; consider exercise, psychological therapy and specific antidepressants."
+ ],
+ "cks-axspa": [
+  "Suspect axial spondyloarthritis in people with low back pain lasting over 3 months that started before age 45. Normal blood tests or X-rays don't exclude it.",
+  "Refer to rheumatology if 4 or more criteria are present: low back pain starting before 35, waking in the second half of the night, buttock pain, improvement with movement, improvement within 48 hours of NSAIDs, first-degree relative with spondyloarthritis, current or past arthritis, enthesitis, psoriasis, or IBD or uveitis. HLA-B27 positive with 3 criteria also qualifies.",
+  "First-line treatment is an NSAID such as naproxen or ibuprofen at an effective dose, with a PPI if needed. If one doesn't work after 2–4 weeks, try another.",
+  "Advise regular exercise and refer for physiotherapy (stretching, posture). Encourage stopping smoking.",
+  "Specialists use biologics when NSAIDs fail: anti-TNF agents (adalimumab, etanercept, certolizumab) or IL-17 inhibitors (secukinumab, ixekizumab). Be alert to uveitis (red painful eye → same-day ophthalmology), osteoporosis and cardiovascular risk."
+ ],
+ "cks-lbp": [
+  "First exclude red flags. Cauda equina syndrome (saddle anaesthesia, new bladder or bowel dysfunction, bilateral sciatica, sexual dysfunction) → immediate referral to emergency department. Also consider cancer (history of cancer, weight loss, night pain), infection (fever, IV drug use, immunosuppression), fracture (trauma, osteoporosis, steroids), AAA and inflammatory back pain.",
+  "Use a risk stratification tool such as STarT Back. Reassure that most back pain improves within weeks, and advise staying active and continuing normal activities, including work.",
+  "For analgesia, offer an oral NSAID (ibuprofen, naproxen) at the lowest effective dose with gastroprotection if needed. Consider a weak opioid (codeine) with or without paracetamol only short term if NSAIDs are unsuitable. Don't use paracetamol alone, gabapentinoids, antidepressants or opioids for chronic back pain.",
+  "For people at higher risk of poor outcome or not improving, refer for a group exercise programme, manual therapy alongside exercise, and psychological approaches (CBT) for those with significant psychosocial barriers.",
+  "Don't routinely image. If pain persists despite treatment, refer to MSK or spinal services; radiofrequency denervation may be considered for selected people with facet joint pain."
+ ],
+ "cks-bakers": [
+  "Diagnose clinically: a fluctuant swelling in the popliteal fossa, more obvious on standing. It's usually secondary to knee pathology such as osteoarthritis, rheumatoid arthritis or meniscal tear.",
+  "A ruptured Baker's cyst can cause sudden calf pain and swelling that mimics DVT. Exclude DVT (Wells score, D-dimer, ultrasound).",
+  "If asymptomatic, reassure; no treatment is needed and it may resolve.",
+  "If symptomatic, treat the underlying knee condition, and use analgesia, ice, rest and physiotherapy.",
+  "Refer for ultrasound and specialist advice if large, painful, pulsatile (popliteal aneurysm), hard or atypical (tumour). Specialists may aspirate or inject."
+ ],
+ "cks-sarcoma": [
+  "In children and young people with unexplained bone swelling or pain, arrange a very urgent X-ray (within 48 hours) to look for bone sarcoma (osteosarcoma, Ewing sarcoma).",
+  "If an X-ray suggests possible bone sarcoma, refer using a suspected cancer pathway (very urgent for children and young people).",
+  "For adults with an unexplained lump that is increasing in size, arrange an urgent direct-access ultrasound within 2 weeks (48 hours in children) to assess for soft tissue sarcoma.",
+  "If ultrasound suggests soft tissue sarcoma, or is uncertain but clinical concern persists, refer on a suspected cancer pathway.",
+  "Safety-net: lumps over 5 cm, deep to fascia, growing, or painful, and persistent unexplained bone pain especially at night, need re-assessment."
+ ],
+ "cks-bunions": [
+  "Diagnose clinically (hallux valgus with medial prominence of the first MTP joint). X-ray is only needed if surgery is being considered.",
+  "Advise wide, deep, soft footwear with low heels, bunion pads or toe spacers, and weight loss if relevant.",
+  "Use paracetamol or topical NSAIDs for pain; ice if the bursa is inflamed. Treat bursitis infection if present.",
+  "Refer to podiatry for orthoses and footwear advice, especially for people with diabetes or rheumatoid arthritis.",
+  "Refer to orthopaedics for surgery if pain or functional problems persist despite conservative treatment. Surgery for cosmetic reasons alone is not recommended."
+ ],
+ "cks-dmards": [
+  "DMARDs are started by a specialist. GPs continue prescribing and monitoring under shared-care agreements.",
+  "Methotrexate is given ONCE WEEKLY (one strength of tablet, 2.5 mg), with folic acid on a different day. Monitor FBC, U&E and LFT every 2 weeks until stable for 6 weeks, then monthly for 3 months, then at least every 3 months.",
+  "Sulfasalazine and leflunomide need similar blood monitoring; leflunomide also requires BP and weight checks. Hydroxychloroquine doesn't need blood monitoring but requires baseline and annual eye screening after 5 years (retinopathy).",
+  "Advise patients to report sore throat, fever, mouth ulcers, unexplained bruising or bleeding, and new cough or breathlessness (methotrexate pneumonitis). Check FBC urgently and withhold the drug while awaiting advice.",
+  "Give annual flu, pneumococcal and shingles (Shingrix) vaccines; avoid some live vaccines. Avoid trimethoprim and co-trimoxazole with methotrexate (bone marrow suppression) and limit NSAIDs. Methotrexate and leflunomide are teratogenic: effective contraception and specialist advice before conception."
+ ],
+ "cks-falls": [
+  "Ask older people about falls in the last year. If they have fallen, observe gait and balance (e.g. Timed Up and Go test).",
+  "Offer a multifactorial falls risk assessment to anyone who presents with a fall, has recurrent falls, or has gait or balance problems.",
+  "The assessment includes: falls history, medications (sedatives, antidepressants, antipsychotics, antihypertensives), postural hypotension, vision, cognition, continence, foot problems and footwear, home hazards, fear of falling, and osteoporosis and fracture risk.",
+  "Offer interventions: individualised strength and balance training, home hazard assessment and modification (occupational therapy), medication review and deprescribing, vision checks and cataract surgery.",
+  "Investigate unexplained falls or blackouts (ECG, consider cardiac causes) and treat osteoporosis. Refer to a community falls service where available."
+ ],
+ "cks-gtps": [
+  "Diagnose clinically: lateral hip pain, tender over the greater trochanter, worse lying on that side, climbing stairs or after prolonged sitting. Often due to gluteal tendinopathy.",
+  "Advise avoiding lying on the affected side, using a pillow between the knees, not crossing legs and avoiding prolonged standing on one leg. Weight loss helps if overweight.",
+  "Use paracetamol or an NSAID (topical or oral) for pain.",
+  "Refer to physiotherapy for gluteal strengthening and load management, which is the main treatment.",
+  "A corticosteroid injection can give short-term relief if pain is severe or not responding. Refer to orthopaedics or MSK service if symptoms persist."
+ ],
+ "cks-kneepain": [
+  "Look first for urgent causes: septic arthritis (hot, swollen, painful joint ± fever → same-day assessment), fracture (use the Ottawa knee rules to decide on X-ray), a locked knee (displaced meniscal tear → urgent orthopaedics), and neurovascular compromise.",
+  "For acute injuries, assess ligaments (ACL, MCL) and menisci. Advise rest, ice, compression, elevation and analgesia; refer to orthopaedics or physiotherapy if there is instability, locking, a rapid effusion (haemarthrosis suggests ACL tear) or no improvement.",
+  "In children and adolescents, remember referred pain from the hip (SUFE, Perthes), and causes such as Osgood–Schlatter disease and patellofemoral pain.",
+  "In people over 45 with activity-related pain and no or brief morning stiffness, diagnose osteoarthritis clinically without X-ray, and offer exercise, weight loss and analgesia.",
+  "Consider other causes: gout or pseudogout (aspirate if possible), inflammatory arthritis (morning stiffness, multiple joints), prepatellar bursitis, Baker's cyst and patellofemoral pain."
+ ],
+ "cks-cramps": [
+  "Exclude secondary causes: drugs (diuretics, statins, beta-agonists, nifedipine), electrolyte disturbance, pregnancy, peripheral arterial disease (claudication), DVT and neurological disease.",
+  "If there's suspicion of an underlying cause, check U&E, calcium, magnesium, TFTs and glucose.",
+  "Advise calf stretching exercises several times a day, and stretching or massaging the muscle during a cramp.",
+  "Consider quinine only if cramps are very frequent and disrupt quality of life despite non-drug measures. Try for 4 weeks; explain risks (toxicity in overdose, thrombocytopenia, QT prolongation, interactions).",
+  "Review after 4 weeks and at 3 months. Stop quinine if no benefit; for continuing treatment, try stopping every 3 months to see if it's still needed."
+ ],
+ "cks-morton": [
+  "Diagnose clinically: burning or shooting forefoot pain, often between the third and fourth toes, feeling like walking on a pebble, with numbness in the toes; Mulder's click on squeezing the forefoot.",
+  "Advise wide shoes with a low heel and a metatarsal pad to spread the metatarsal heads.",
+  "Use paracetamol or NSAIDs for pain and advise weight loss if overweight.",
+  "Refer to podiatry for orthoses. A corticosteroid injection may help if symptoms persist.",
+  "Refer to orthopaedics or podiatric surgery if conservative treatment fails; ultrasound confirms the diagnosis and surgery can be considered."
+ ],
+ "cks-torticollis": [
+  "Diagnose acute torticollis when someone wakes with sudden neck pain and stiffness, with the head tilted to one side.",
+  "Exclude red flags: trauma, fever, neurological symptoms or signs, history of cancer. In children consider infection (retropharyngeal abscess), trauma or a tumour; drug-induced dystonia (e.g. metoclopramide, antipsychotics) should also be considered.",
+  "Reassure that it usually resolves within 24–48 hours and nearly always within a week. Advise gentle movement, heat, and avoiding a collar.",
+  "Give paracetamol or an NSAID such as ibuprofen. If muscle spasm is severe, a short course (a few days) of diazepam can be considered.",
+  "Review if symptoms haven't settled after a week or new symptoms appear, and refer if persistent."
+ ],
+ "cks-radiculopathy": [
+  "First exclude cervical myelopathy (clumsy hands, gait disturbance, hyperreflexia, upgoing plantars, bladder or bowel dysfunction): refer urgently to spinal services.",
+  "Also refer urgently if there are red flags: history of cancer, fever or immunosuppression (infection), trauma, or progressive motor weakness.",
+  "Reassure that most cervical radiculopathy improves over weeks to months. Advise staying active, and give analgesia (NSAID). For neuropathic arm pain, consider amitriptyline, duloxetine, gabapentin or pregabalin.",
+  "Refer to physiotherapy.",
+  "Refer to a spinal specialist for MRI and consideration of surgery or injection if symptoms persist beyond 4–6 weeks despite treatment, pain is severe, or there is significant or progressive neurological deficit."
+ ],
+ "cks-neckpain": [
+  "Look for red flags: significant trauma, fever or immunosuppression, history of cancer, weight loss, myelopathic signs, inflammatory arthritis or symptoms of vertebral artery dissection (headache, dizziness, neurological symptoms).",
+  "Reassure that most non-specific neck pain improves within weeks. Encourage staying active, regular neck movement and exercise, and attention to posture (computer, sleep). Avoid a soft collar.",
+  "Offer paracetamol or an NSAID (ibuprofen). Consider codeine short term if needed, or a few days of diazepam if muscle spasm is severe.",
+  "If symptoms haven't improved after 4–6 weeks, refer to physiotherapy.",
+  "For persistent pain, address psychosocial factors (stress, depression, work) and refer to MSK services if not improving."
+ ],
+ "cks-whiplash": [
+  "Assess using the Canadian C-spine rule. High-risk factors (age 65 or over, dangerous mechanism, paraesthesia in limbs) or inability to actively rotate the neck 45° left and right → immobilise and refer for imaging.",
+  "If low risk and able to rotate the neck, imaging isn't needed.",
+  "Reassure and advise returning to normal activities as soon as possible, with neck exercises. Don't use a soft collar.",
+  "Give paracetamol or an NSAID; codeine can be added short term.",
+  "If symptoms persist after 6 weeks, refer to physiotherapy. Address anxiety, stress and compensation issues, which affect recovery. Most people recover within 3 months."
+ ],
+ "cks-nsaids": [
+  "Use NSAIDs at the lowest effective dose for the shortest possible time, and consider a topical NSAID first for localised musculoskeletal pain.",
+  "Choose naproxen (up to 1000 mg a day) or low-dose ibuprofen (up to 1200 mg a day), which have the lowest cardiovascular risk. Avoid diclofenac and COX-2 inhibitors (celecoxib, etoricoxib) in people with cardiovascular disease.",
+  "Add a PPI such as omeprazole or lansoprazole if the person is over 65, has a history of peptic ulcer or GI bleed, or takes anticoagulants (warfarin, DOACs), antiplatelets (aspirin, clopidogrel), SSRIs or corticosteroids.",
+  "Avoid NSAIDs in heart failure, severe CKD, active peptic ulcer, and in the third trimester of pregnancy. Beware the 'triple whammy' of NSAID with an ACE inhibitor or ARB and a diuretic (AKI risk). Use with caution in asthma (aspirin-sensitive).",
+  "Review regularly: BP, renal function and GI symptoms, and stop if not effective."
+ ],
+ "cks-olecranon": [
+  "Look for features of septic bursitis: warmth, redness, marked tenderness, fever, cellulitis or a skin wound. Aspirate the bursa if possible and send fluid for Gram stain, culture and crystals, or refer.",
+  "If septic bursitis is suspected, start oral flucloxacillin (clarithromycin if penicillin allergic) while awaiting culture. Admit if systemically unwell or immunocompromised.",
+  "For non-septic bursitis, advise rest, avoiding leaning on the elbow, ice, compression bandage and an NSAID.",
+  "Consider gout (crystals, history) or rheumatoid arthritis as underlying causes and treat accordingly.",
+  "Refer to orthopaedics for persistent or recurrent bursitis (aspiration, possible surgery). Avoid corticosteroid injection when infection hasn't been excluded."
+ ],
+ "cks-oa": [
+  "Diagnose osteoarthritis clinically, without X-ray or bloods, if the person is 45 or over, has activity-related joint pain, and has no morning stiffness or stiffness lasting no longer than 30 minutes.",
+  "The core treatment is therapeutic exercise tailored to the person (local muscle strengthening and general aerobic fitness) and weight loss if overweight, with information and support to self-manage.",
+  "Use medicines alongside exercise, not instead of it. Offer a topical NSAID for knee OA (and consider for other joints). If inadequate, consider an oral NSAID (ibuprofen, naproxen) at the lowest dose with a PPI. Don't routinely offer paracetamol or weak opioids, and don't offer strong opioids, glucosamine or viscosupplementation.",
+  "Consider an intra-articular corticosteroid injection when other treatments are ineffective, for short-term relief (2–10 weeks). Walking aids, supportive footwear and devices (hand splints) can help.",
+  "Refer for joint replacement surgery (hip, knee) when symptoms substantially affect quality of life and non-surgical treatment hasn't helped. Don't exclude people based on age, BMI or scores. Arthroscopic washout isn't recommended."
+ ],
+ "cks-osteoporosis": [
+  "Assess fracture risk with FRAX or QFracture in women aged 65 and over, men aged 75 and over, and younger people with risk factors (previous fragility fracture, oral glucocorticoids, low BMI, smoking, alcohol, parental hip fracture, rheumatoid arthritis).",
+  "Arrange DEXA scanning when the risk is near the treatment threshold (using NOGG guidance). Treatment can be started without DEXA in very high-risk older people, such as those with a vertebral fracture.",
+  "First-line treatment is an oral bisphosphonate: alendronic acid 70 mg once weekly or risedronate 35 mg weekly. Take on an empty stomach with a full glass of water, stay upright for 30 minutes. Ensure adequate calcium and vitamin D (supplements such as Adcal-D3 if intake is low); check renal function, calcium and vitamin D first.",
+  "If oral bisphosphonates aren't tolerated or contraindicated (e.g. swallowing problems, eGFR under 35), options include IV zoledronic acid once a year, or denosumab every 6 months (don't stop abruptly — rebound fractures). People at very high risk may be referred for anabolic treatment (teriparatide, romosozumab).",
+  "Review treatment after 5 years of oral (3 years of IV) bisphosphonate and consider a drug holiday if risk is lower. Advise a dental check before starting (osteonecrosis of the jaw) and to report thigh or groin pain (atypical femoral fracture). Advise on falls prevention, exercise and stopping smoking."
+ ],
+ "cks-plantar": [
+  "Diagnose clinically: heel pain worst with the first steps in the morning or after rest, with tenderness over the medial calcaneal tubercle.",
+  "Advise reducing activities that aggravate the pain, wearing supportive cushioned shoes, avoiding walking barefoot or in flat shoes, and losing weight if overweight. Reassure that most cases resolve within a year.",
+  "Recommend plantar fascia and calf stretching exercises, ice, heel pads or insoles, and paracetamol or NSAIDs for pain.",
+  "If symptoms persist after a few months, refer to physiotherapy or podiatry for orthoses, taping or night splints.",
+  "For persistent symptoms, consider a corticosteroid injection (risk of fascia rupture and fat pad atrophy) or refer for extracorporeal shockwave therapy and specialist review."
+ ],
+ "cks-pmr": [
+  "Suspect PMR in people over 50 with new bilateral shoulder and/or hip girdle pain and stiffness, morning stiffness over 45 minutes, and raised ESR or CRP. Exclude mimics with FBC, U&E, LFT, calcium, CK, TFTs, protein electrophoresis and urine Bence Jones protein, and RF/anti-CCP if relevant.",
+  "Always ask about symptoms of giant cell arteritis (new headache, scalp tenderness, jaw claudication, visual disturbance). If present, start high-dose steroids and refer urgently the same day.",
+  "Start prednisolone 15 mg once daily. Expect a dramatic improvement (around 70%) within a week. If there's little response, reconsider the diagnosis.",
+  "Taper slowly over 1–2 years: for example 12.5 mg for 3 weeks, 10 mg for 4–6 weeks, then reduce by 1 mg every 4–8 weeks. Monitor symptoms and ESR/CRP. If relapse, return to the previous effective dose.",
+  "Give bone protection (bisphosphonate such as alendronic acid, with calcium and vitamin D) and a steroid treatment card. Refer to rheumatology for atypical features, age under 60, frequent relapses, or need for steroid-sparing treatment (methotrexate, sarilumab)."
+ ],
+ "cks-prepatellar": [
+  "Look for signs of septic bursitis: heat, redness, tenderness, fever, cellulitis or a skin wound. Aspirate for culture if possible, or refer, and start flucloxacillin (clarithromycin if penicillin allergic). Admit if systemically unwell.",
+  "For non-septic bursitis, advise avoiding kneeling (use knee pads), rest, ice, a compression bandage, and an NSAID for pain.",
+  "Consider underlying gout or rheumatoid arthritis.",
+  "Explain that most cases settle within a few weeks.",
+  "Refer to orthopaedics if it persists or recurs (aspiration or bursectomy)."
+ ],
+ "cks-rehab": [
+  "Make sure the person has a documented rehabilitation plan and a named key worker after discharge, and that hospital and community services are coordinated.",
+  "Assess physical needs (mobility, function, pain), psychological and cognitive needs (including after head injury), and social needs (housing, finances, carers). Manage pain effectively.",
+  "Screen for post-traumatic stress disorder, depression and anxiety, and refer for psychological treatment (trauma-focused CBT, EMDR) if needed.",
+  "Support return to work or education: fit notes with phased return, workplace adjustments, and signposting to benefits and support services.",
+  "Refer to community rehabilitation, physiotherapy and occupational therapy as needed, and review progress regularly."
+ ],
+ "cks-ra": [
+  "Refer urgently to rheumatology anyone with suspected persistent synovitis of undetermined cause, especially if small joints of the hands or feet are involved, more than one joint is affected, or there has been a delay of 3 months or more since symptoms began. Refer even if ESR, CRP or RF are normal.",
+  "Send RF and/or anti-CCP antibodies, ESR/CRP, FBC, U&E and LFT; X-ray hands and feet.",
+  "While awaiting review, use an NSAID (with a PPI) for symptom relief. Avoid starting corticosteroids before specialist assessment unless advised, as this can mask the diagnosis.",
+  "Specialist first-line treatment is conventional DMARD monotherapy, usually methotrexate (or leflunomide or sulfasalazine), with short-term bridging steroids; hydroxychloroquine for mild or palindromic disease. Biologics (adalimumab, etanercept) or JAK inhibitors are used if response is inadequate.",
+  "In primary care, monitor DMARDs under shared care and do an annual review: disease activity, CVD risk (RA increases risk), osteoporosis risk, depression, and annual flu and pneumococcal vaccines. Agree a plan for flares."
+ ],
+ "cks-sciatica": [
+  "First exclude cauda equina syndrome (saddle anaesthesia, bladder or bowel dysfunction, bilateral leg symptoms, sexual dysfunction) → immediate referral to emergency department. Refer urgently for progressive or severe neurological deficit.",
+  "Reassure that most sciatica improves within 6–12 weeks. Advise staying active and give an NSAID (ibuprofen, naproxen) if suitable.",
+  "NICE advises against gabapentinoids (gabapentin, pregabalin), oral corticosteroids, benzodiazepines and opioids for chronic sciatica. If neuropathic analgesia is used, amitriptyline or duloxetine may be considered, but evidence for sciatica specifically is limited.",
+  "If not improving after a few weeks, refer to physiotherapy or MSK services for a group exercise programme and manual therapy with exercise.",
+  "Refer to spinal services for MRI and consideration of epidural steroid injection or spinal decompression (discectomy) if severe radicular pain persists despite non-surgical treatment."
+ ],
+ "cks-shoulder": [
+  "Look for red flags: trauma with pain and weakness (fracture, dislocation, acute rotator cuff tear), a hot swollen joint (septic arthritis), unexplained mass or history of cancer, and neurological signs. Consider referred pain from the neck, heart, diaphragm or lung (Pancoast tumour).",
+  "For rotator cuff disorders (painful arc, pain on abduction), give analgesia (paracetamol, NSAID), advise activity modification and refer for physiotherapy exercises. Consider a subacromial corticosteroid injection if pain persists.",
+  "Frozen shoulder causes global restriction, especially of external rotation, in people aged 40–60 (more common in diabetes). Use analgesia and gentle exercise; an early intra-articular steroid injection helps pain. It usually resolves over 1–3 years.",
+  "For glenohumeral or AC joint osteoarthritis, use analgesia, physiotherapy and injection; refer for surgery if severe.",
+  "Refer to orthopaedics within 2 weeks for an acute traumatic cuff tear in younger people, recurrent instability, or persistent symptoms after 6 months of treatment."
+ ],
+ "cks-psa": [
+  "Screen people with psoriasis annually for psoriatic arthritis using a validated tool such as PEST. Refer to rheumatology if score 3 or more or clinical suspicion.",
+  "Refer urgently if there's synovitis, dactylitis (sausage digit), enthesitis (Achilles, plantar fascia) or inflammatory back pain.",
+  "Use an NSAID with PPI for symptoms while waiting. Avoid systemic steroids before specialist assessment.",
+  "Specialists use conventional DMARDs (methotrexate, which also helps skin; leflunomide, sulfasalazine), and biologics such as adalimumab, secukinumab or ustekinumab if inadequate response.",
+  "Monitor DMARDs under shared care, assess cardiovascular risk and screen for depression."
+ ],
+ "cks-sprains": [
+  "Assess for fracture using the Ottawa ankle or knee rules, and X-ray if indicated. Refer immediately if there's neurovascular compromise, dislocation or a severe injury.",
+  "In the first 48–72 hours, advise protection, rest, ice (15–20 minutes every 2–3 hours), compression and elevation. Avoid HARM: heat, alcohol, running and massage.",
+  "Use paracetamol or a topical NSAID first. Oral NSAIDs can be used, ideally after 48 hours as they may delay healing.",
+  "Encourage early gentle movement and exercises as pain allows. A tubigrip or brace may help severe ankle sprains.",
+  "If not improving or there is instability, refer to physiotherapy or orthopaedics. Most sprains improve within 6 weeks."
+ ],
+ "cks-tmd": [
+  "Exclude serious causes: giant cell arteritis (jaw claudication in people over 50, start steroids and refer same day), cancer, infection (dental abscess), trauma or fracture.",
+  "Reassure that TMD is common and usually improves. Advise a soft diet, avoiding wide mouth opening, gum chewing and nail biting, and jaw relaxation.",
+  "Use heat or cold packs and paracetamol or ibuprofen for pain. Gentle jaw exercises can help.",
+  "Address stress and anxiety, and teeth clenching or grinding. A dentist can provide an occlusal splint for night-time bruxism.",
+  "If symptoms persist beyond 3 months, consider low-dose amitriptyline (off-label) and refer to oral and maxillofacial surgery or a specialist pain service."
+ ],
+ "cks-tenniselbow": [
+  "Diagnose clinically: pain over the lateral elbow, tenderness over the lateral epicondyle, and pain on resisted wrist extension or gripping.",
+  "Reassure that it usually resolves within 1–2 years. Advise modifying activities that provoke pain (lifting with the palm down, repetitive gripping) rather than complete rest.",
+  "Offer a topical NSAID first; a short course of oral NSAID or paracetamol if needed. Ice can help.",
+  "Refer to physiotherapy for a progressive exercise programme. A forearm clasp (epicondylitis brace) may help.",
+  "Corticosteroid injection isn't routinely recommended, as short-term benefit is outweighed by worse longer-term outcomes and recurrence. Refer to orthopaedics or MSK if symptoms persist after 6–12 months."
+ ]
+});
