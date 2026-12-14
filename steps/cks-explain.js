@@ -1982,3 +1982,209 @@ Object.assign(EXPLAIN,{
   "Corticosteroid injection isn't routinely recommended, as short-term benefit is outweighed by worse longer-term outcomes and recurrence. Refer to orthopaedics or MSK if symptoms persist after 6–12 months."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-fissure": [
+  "Most fissures are posterior midline. Atypical fissures (lateral, multiple, painless, large) suggest Crohn's disease, HIV, syphilis, TB or anal cancer: refer.",
+  "For acute fissures, soften stools: increase fibre and fluids, and give a bulk-forming laxative such as ispaghula husk (lactulose or macrogol in children).",
+  "Give simple analgesia (paracetamol, ibuprofen). A short course of lidocaine 5% ointment before defecation and warm baths can ease pain.",
+  "For chronic fissures (over 6 weeks) or acute fissures not healing after a week, prescribe GTN 0.4% rectal ointment (Rectogesic) twice daily for 6–8 weeks; warn about headache. If GTN isn't tolerated or fails, specialists may use diltiazem 2% cream (off-label).",
+  "Refer to a colorectal surgeon if not healed after 8 weeks of GTN; options include botulinum toxin injection or lateral internal sphincterotomy. Refer children if not healing or atypical."
+ ],
+ "cks-appendix": [
+  "Refer anyone with suspected appendicitis to the surgical team for same-day assessment. Giving analgesia doesn't mask the diagnosis and is appropriate.",
+  "Typical features are central abdominal pain that moves to the right iliac fossa, anorexia, nausea or vomiting, low-grade fever and localised tenderness with guarding (Rovsing's sign, rebound).",
+  "Be cautious with atypical groups: young children, older adults and pregnant women often present atypically and have higher perforation rates.",
+  "If there are signs of peritonitis or sepsis, arrange emergency admission.",
+  "In women of childbearing age, do a pregnancy test and consider ectopic pregnancy, ovarian torsion and PID. In children, consider mesenteric adenitis and UTI."
+ ],
+ "cks-bowelscreen": [
+  "In England, people aged 50–74 are invited every 2 years to do a home faecal immunochemical test (FIT). People over 74 can request a kit.",
+  "A positive FIT leads to a specialist screening practitioner assessment and usually colonoscopy.",
+  "Screening is for people without symptoms. People with symptoms (change in bowel habit, rectal bleeding, iron-deficiency anaemia, weight loss) should have a diagnostic FIT and suspected cancer pathway referral, regardless of a recent normal screening test.",
+  "People at higher risk (strong family history, Lynch syndrome, longstanding IBD, previous polyps) need surveillance through genetics or gastroenterology rather than routine screening.",
+  "Encourage uptake and address barriers (learning disabilities, language, deprivation)."
+ ],
+ "cks-cholecystitis": [
+  "Refer anyone with suspected acute cholecystitis for same-day surgical assessment.",
+  "Features include constant right upper quadrant or epigastric pain lasting more than a few hours, fever, positive Murphy's sign, vomiting and tachycardia.",
+  "Give analgesia before transfer: paracetamol, an NSAID (diclofenac) or an opioid if needed.",
+  "In hospital, management includes IV antibiotics, ultrasound and early laparoscopic cholecystectomy (within 1 week).",
+  "Fever, jaundice and RUQ pain (Charcot's triad) suggest ascending cholangitis: emergency admission. Consider other causes such as pancreatitis, hepatitis or MI."
+ ],
+ "cks-cirrhosis": [
+  "Assess people at risk (harmful alcohol use, MASLD, hepatitis B or C) for fibrosis using FIB-4 or ELF test, or transient elastography (FibroScan), and refer to hepatology if cirrhosis is suspected.",
+  "Treat the cause: alcohol abstinence (refer to alcohol services), weight loss for MASLD, and antiviral treatment for viral hepatitis.",
+  "Specialist surveillance includes 6-monthly ultrasound (± AFP) for hepatocellular carcinoma and endoscopy to look for varices; varices are treated with a non-selective beta-blocker (propranolol or carvedilol) or banding.",
+  "Manage complications: ascites (salt restriction, spironolactone ± furosemide), hepatic encephalopathy (lactulose, then rifaximin), and spontaneous bacterial peritonitis prophylaxis. Admit decompensation (jaundice, confusion, rapid ascites) or GI bleeding urgently.",
+  "Vaccinate against flu, pneumococcus and hepatitis A and B; give nutritional advice; avoid NSAIDs and sedatives; check drug doses. Discuss advance care planning when advanced."
+ ],
+ "cks-coeliac": [
+  "Test people with symptoms (diarrhoea, bloating, weight loss, iron deficiency anaemia, fatigue) or risk factors (type 1 diabetes, autoimmune thyroid disease, first-degree relative, Down syndrome). Check total IgA and IgA tissue transglutaminase (tTG); use IgG tests if IgA deficient. The person must eat gluten in more than one meal a day for at least 6 weeks before testing.",
+  "Refer people with positive serology to gastroenterology for intestinal biopsy. Some children with very high tTG can be diagnosed without biopsy by specialists.",
+  "Treatment is a lifelong strict gluten-free diet, with dietitian support and information from Coeliac UK.",
+  "Offer an annual review: weight, symptoms, diet adherence, and bloods as indicated (FBC, ferritin, folate, B12, LFTs, TFTs, calcium, vitamin D). Consider DEXA for osteoporosis risk.",
+  "Offer pneumococcal vaccine because of hyposplenism. If symptoms persist on a gluten-free diet, check adherence and refer to exclude complications (refractory coeliac disease, lymphoma)."
+ ],
+ "cks-constipation": [
+  "Look for red flags of colorectal cancer: change in bowel habit in someone aged 60 or over, rectal bleeding, weight loss, iron-deficiency anaemia or abdominal/rectal mass. Use FIT and refer on a suspected cancer pathway.",
+  "Look for secondary causes: medicines (opioids, iron, calcium channel blockers, anticholinergics), hypothyroidism, hypercalcaemia, immobility and pregnancy. Check TFTs and calcium if indicated.",
+  "Advise increasing dietary fibre, fluids and activity. First-line laxative is a bulk-forming one such as ispaghula husk (Fybogel), taken with plenty of water.",
+  "If stools remain hard, add or switch to an osmotic laxative such as macrogol (Laxido, Movicol) or lactulose. If stools are soft but hard to pass, add a stimulant such as senna or bisacodyl. Treat faecal impaction with macrogol at high doses or suppositories/enemas.",
+  "For chronic constipation where at least 2 laxatives at maximum dose have failed for 6 months, prucalopride may be considered (specialist). For opioid-induced constipation, use an osmotic plus a stimulant, avoiding bulk-forming; then naloxegol or methylnaltrexone if needed."
+ ],
+ "cks-crohns": [
+  "If IBD is suspected, check FBC, CRP, faecal calprotectin, and stool culture (including C. difficile), and refer to gastroenterology. Refer urgently if there is significant weight loss, systemic upset or anaemia.",
+  "Admit the same day if a flare is severe: frequent bloody diarrhoea, fever, tachycardia, abdominal tenderness, or signs of obstruction or perforation.",
+  "For mild to moderate flares, as per the specialist plan, use oral prednisolone tapering over about 8 weeks, or budesonide for mild ileocaecal disease.",
+  "Maintenance treatment is specialist-led: thiopurines (azathioprine or mercaptopurine — check TPMT first, FBC/LFT monitoring), methotrexate, and biologics such as infliximab, adalimumab, ustekinumab or vedolizumab.",
+  "The most important primary care intervention is helping the person stop smoking. Monitor for anaemia, osteoporosis (steroid use), and provide vaccines (flu, pneumococcal; avoid live vaccines if immunosuppressed). Colorectal cancer surveillance is arranged by specialists."
+ ],
+ "cks-diarrhoea": [
+  "For acute diarrhoea (under 14 days), the cause is usually infective and self-limiting. Assess hydration and look for sepsis. Send a stool sample if there's blood or pus, recent travel abroad, recent antibiotics or hospitalisation (C. difficile), immunosuppression, or an outbreak.",
+  "Admit if there is severe dehydration, sepsis, bloody diarrhoea with systemic upset, or a suspected severe IBD flare.",
+  "For chronic diarrhoea (over 4 weeks), check FBC, CRP, U&E, LFT, ferritin, B12, folate, TFTs and coeliac serology. Faecal calprotectin helps distinguish IBD from IBS in people under 40.",
+  "Refer on a suspected cancer pathway with red flags: age 60 or over with change in bowel habit, iron deficiency anaemia, weight loss, rectal mass, or positive FIT.",
+  "Review medicines (metformin, PPIs, SSRIs, laxative misuse, antibiotics, magnesium). Consider IBS, microscopic colitis, bile acid malabsorption, chronic pancreatitis and overflow from constipation."
+ ],
+ "cks-cdiff": [
+  "Antibiotic-associated diarrhoea is common and often mild. If possible, stop or change the antibiotic, and maintain hydration.",
+  "Suspect C. difficile infection if there are 3 or more unformed stools in 24 hours with recent antibiotics (especially clindamycin, cephalosporins, co-amoxiclav, quinolones), recent hospital stay, PPI use or older age. Send a stool sample for C. difficile toxin testing.",
+  "If confirmed, stop the causative antibiotic if possible and review PPIs. First-line treatment is oral vancomycin 125 mg four times a day for 10 days.",
+  "If vancomycin fails, use fidaxomicin. For recurrence, seek specialist advice (fidaxomicin, faecal microbiota transplant).",
+  "Admit if severe: fever, raised WCC, rising creatinine, severe colitis or ileus. Advise hand washing with soap and water (alcohol gel doesn't kill spores) and don't use antimotility drugs (loperamide)."
+ ],
+ "cks-travelsdiarr": [
+  "Advise careful food and water hygiene: hand washing, drinking bottled or treated water, avoiding ice, raw or undercooked food, salads washed in local water, and unpasteurised dairy.",
+  "If diarrhoea occurs, maintain fluids and use oral rehydration salts. Adults may take loperamide for symptom relief if there's no blood or fever.",
+  "Standby antibiotics are not routinely recommended; consider for high-risk travellers (immunocompromised, significant comorbidity, remote travel) after travel specialist advice, usually azithromycin.",
+  "Advise seeking medical help for bloody diarrhoea, high fever, signs of dehydration, or symptoms lasting more than 3 days, and after return if symptoms persist.",
+  "Consider relevant vaccines, for example hepatitis A and typhoid, and oral cholera vaccine for some high-risk travellers."
+ ],
+ "cks-diverticular": [
+  "For diverticulosis or diverticular disease, advise a high-fibre diet, plenty of fluids and a bulk-forming laxative if constipated. Use paracetamol for pain; avoid NSAIDs and opioids (perforation risk).",
+  "For uncomplicated acute diverticulitis in someone systemically well, consider no antibiotics initially, with paracetamol and fluids, and review within 48 hours or sooner if worse.",
+  "Give an antibiotic if the person is systemically unwell, immunosuppressed or has significant comorbidity: co-amoxiclav for 5 days. If allergic to penicillin: cefalexin plus metronidazole, or trimethoprim plus metronidazole, or ciprofloxacin plus metronidazole (if others unsuitable).",
+  "Admit if pain is uncontrolled, the person can't tolerate fluids or antibiotics, has sepsis, or there's suspected perforation, abscess, fistula, obstruction or significant rectal bleeding.",
+  "After recovery, arrange colonoscopy or CT colonography if the colon hasn't been recently assessed, to exclude cancer. Refer recurrent or complicated disease to colorectal surgery."
+ ],
+ "cks-functionaldysp": [
+  "If endoscopy is normal, test for H. pylori and treat if positive, if not already done.",
+  "If H. pylori is negative or symptoms persist after eradication, give a full-dose PPI (omeprazole 20 mg, lansoprazole 30 mg) or an H2 receptor antagonist (famotidine) for 4 weeks.",
+  "Advise on lifestyle: healthy weight, smaller meals, stopping smoking, reducing alcohol and caffeine, and avoiding trigger foods.",
+  "For persistent symptoms, use the lowest effective dose of PPI, as needed. Review the need for long-term treatment at least annually.",
+  "If refractory, consider a low-dose tricyclic antidepressant (amitriptyline, off-label) or psychological therapy. Reconsider the diagnosis, including gallstones and IBS."
+ ],
+ "cks-gord": [
+  "For endoscopically proven GORD without severe oesophagitis, give a full-dose PPI (omeprazole 20 mg or lansoprazole 30 mg) for 4 weeks, or 8 weeks for oesophagitis.",
+  "For severe oesophagitis, give a full-dose PPI for 8 weeks, then continue long-term at full dose. Repeat endoscopy if symptoms persist.",
+  "If symptoms recur, use the lowest effective PPI dose, possibly as needed. If there's an inadequate response, double the dose or add an H2 receptor antagonist (famotidine) at night.",
+  "Advise weight loss, raising the head of the bed, avoiding large meals late in the evening, stopping smoking and reducing alcohol, coffee and fatty foods.",
+  "People with Barrett's oesophagus need specialist surveillance endoscopy. Refer refractory GORD for consideration of fundoplication. Consider long-term PPI risks (C. difficile, hypomagnesaemia, fractures)."
+ ],
+ "cks-pud": [
+  "Stop NSAIDs if possible, and test for H. pylori if not already known.",
+  "If H. pylori positive, give eradication therapy for 7 days: a PPI with amoxicillin plus either clarithromycin or metronidazole. If allergic to penicillin: PPI plus clarithromycin plus metronidazole. Choose based on previous macrolide or metronidazole use.",
+  "After eradication, continue a full-dose PPI for 4–8 weeks (8 weeks for gastric ulcer, especially if NSAID-associated).",
+  "Retest for H. pylori with a urea breath test (at least 4 weeks after antibiotics and 2 weeks off PPI) for people with peptic ulcer. For gastric ulcers, repeat endoscopy at 6–8 weeks to confirm healing and exclude cancer.",
+  "If an NSAID must continue, give long-term PPI gastroprotection. Haematemesis, melaena or signs of perforation need emergency admission."
+ ],
+ "cks-dyspepsia": [
+  "Refer on a suspected cancer pathway for dysphagia, or age 55 and over with weight loss plus upper abdominal pain, reflux or dyspepsia. Refer as emergency for GI bleeding. Consider an urgent endoscopy for people 55 or over with treatment-resistant dyspepsia, raised platelets, or nausea and vomiting with dyspepsia.",
+  "Also review for an upper abdominal mass (refer urgently), and consider pancreatic cancer in people over 60 with weight loss and new-onset diabetes or other symptoms.",
+  "Review medicines that cause dyspepsia (NSAIDs, aspirin, bisphosphonates, steroids, nitrates, calcium channel blockers) and advise on lifestyle. Antacids or alginates can be used for symptom relief.",
+  "Then offer either a full-dose PPI for 4 weeks or 'test and treat' for H. pylori (urea breath test or stool antigen, after 2 weeks off PPI). If symptoms persist after one, try the other.",
+  "If symptoms persist or recur, use the lowest effective PPI dose on demand and review annually. Consider endoscopy if not responding."
+ ],
+ "cks-faecalinc": [
+  "Assess for causes: diarrhoea, faecal impaction with overflow (do a rectal examination), obstetric anal sphincter injury, neurological disease, rectal prolapse, and red flags for colorectal cancer.",
+  "Treat underlying causes such as constipation, loose stools or IBD, and review medicines that cause diarrhoea.",
+  "Initial management includes dietary advice, a regular bowel routine, pelvic floor muscle training, and continence products (pads, anal plugs).",
+  "For loose stools, use loperamide, titrated to effect (start low, can be taken before going out).",
+  "If not improved after 8–12 weeks, refer to a specialist continence or colorectal service for biofeedback, sacral nerve stimulation or surgery. Refer earlier for sphincter injury or prolapse."
+ ],
+ "cks-gallstones": [
+  "Arrange an abdominal ultrasound and liver function tests for people with suspected gallstones (biliary colic, RUQ pain).",
+  "Asymptomatic gallstones found incidentally (in a normal gallbladder and biliary tree) don't need treatment.",
+  "For biliary colic, give analgesia: an NSAID such as diclofenac, or an opioid if NSAIDs are unsuitable. Refer for laparoscopic cholecystectomy, ideally within 6 weeks of diagnosis.",
+  "Admit the same day if there are signs of acute cholecystitis (fever, Murphy's sign), cholangitis (fever, rigors, jaundice), acute pancreatitis or obstructive jaundice.",
+  "Suspected common bile duct stones (jaundice, dilated duct, abnormal LFTs) need specialist investigation with MRCP and ERCP or surgery."
+ ],
+ "cks-haemorrhoids": [
+  "First exclude red flags such as change in bowel habit, iron-deficiency anaemia, weight loss, rectal mass, or rectal bleeding at age 50 or over (consider FIT and suspected cancer referral). Examine (PR and proctoscopy where possible).",
+  "Advise increasing dietary fibre and fluids and avoiding straining. A bulk-forming laxative (ispaghula) helps.",
+  "Use paracetamol for pain; avoid codeine (constipating). Topical soothing products (Anusol) can relieve symptoms; steroid-containing preparations (Anusol HC) should be used for no more than 7 days.",
+  "For a painful thrombosed external haemorrhoid presenting within 72 hours, refer for possible excision. Otherwise use analgesia, ice packs and stool softeners; it resolves over days to weeks.",
+  "If symptoms persist or haemorrhoids are prolapsing (grade 2–3), refer for rubber band ligation. Refer for surgery for grade 4 haemorrhoids or failure of other treatment."
+ ],
+ "cks-halitosis": [
+  "Most halitosis comes from the mouth (bacteria on the tongue and gums). Advise twice-daily brushing, interdental cleaning, tongue cleaning, and regular dental and hygienist review.",
+  "Dental problems such as gum disease and caries need dental treatment. Advise stopping smoking, reducing alcohol and avoiding strong-smelling foods.",
+  "Antibacterial mouthwash (chlorhexidine, short term) can be an adjunct.",
+  "Consider non-oral causes: tonsillitis or tonsil stones, sinusitis, foreign body in the nose (children), GORD, and systemic causes such as diabetic ketoacidosis, liver failure (fetor hepaticus) or renal failure.",
+  "Refer to ENT or investigate if persistent despite good oral care and dental review. Some people perceive halitosis that others can't detect (halitophobia), which may need psychological support."
+ ],
+ "cks-hiccups": [
+  "Most hiccups stop on their own. Physical measures such as breath holding, sipping cold water or swallowing sugar may help.",
+  "For hiccups lasting over 48 hours, look for a cause: gastric distension or GORD, drugs (corticosteroids, benzodiazepines, opioids), metabolic causes (uraemia, hyponatraemia, hypocalcaemia), CNS lesions (stroke, MS, tumour) and irritation of the phrenic nerve or diaphragm (tumour, pneumonia). Check U&E, calcium and glucose; CXR if indicated.",
+  "Treat the underlying cause, for example a PPI for reflux or a prokinetic (metoclopramide, domperidone) for gastric distension.",
+  "For persistent hiccups without a treatable cause, drug options include chlorpromazine (the only licensed drug; sedating), haloperidol, baclofen or gabapentin. In palliative care, these are commonly used.",
+  "Refer or investigate further if hiccups are intractable, or there are neurological signs, weight loss or other red flags."
+ ],
+ "cks-ibs": [
+  "Consider IBS in people with abdominal pain or discomfort relieved by defecation or associated with altered stool frequency or form, plus at least 2 of: altered passage of stool, bloating, worse with eating, or mucus. Exclude red flags (rectal bleeding, weight loss, age 60+ change in bowel habit, family history of bowel or ovarian cancer). Check FBC, ESR/CRP, coeliac serology; faecal calprotectin in under-40s with diarrhoea; CA125 in women with persistent bloating.",
+  "Give diet and lifestyle advice: regular meals, adequate fluids, reduce insoluble fibre, caffeine, alcohol and fizzy drinks. Soluble fibre (ispaghula, oats) helps constipation. Probiotics can be tried for 4 weeks.",
+  "For pain and bloating, use an antispasmodic: mebeverine, alverine, hyoscine butylbromide (Buscopan) or peppermint oil.",
+  "For diarrhoea, use loperamide. For constipation, use laxatives (not lactulose, which increases bloating); if laxatives fail for 12 months, consider linaclotide.",
+  "If symptoms persist, use a low-dose tricyclic antidepressant (amitriptyline 5–10 mg at night, titrated), then an SSRI if ineffective. Refer to a dietitian for a low FODMAP diet, and consider psychological therapies (CBT, hypnotherapy) if symptoms persist beyond 12 months."
+ ],
+ "cks-masld": [
+  "Suspect MASLD in people with obesity, type 2 diabetes, hypertension or dyslipidaemia, or when fatty liver is found incidentally on ultrasound or LFTs are abnormal. Exclude excess alcohol, hepatitis B and C, and other liver diseases (liver screen).",
+  "Assess fibrosis risk using a non-invasive score such as FIB-4. If indeterminate or high, arrange an ELF blood test or transient elastography (FibroScan).",
+  "Refer people with suspected advanced fibrosis or cirrhosis to hepatology for further assessment and surveillance.",
+  "The main treatment is lifestyle change: weight loss of 7–10%, regular exercise, a healthy diet (e.g. Mediterranean) and limiting alcohol. Optimise cardiovascular risk factors: statins are safe; for diabetes, GLP-1 receptor agonists (semaglutide) and SGLT2 inhibitors may help liver fat.",
+  "For people with low risk of advanced fibrosis, reassess fibrosis every 3 years (more often if diabetes or risk factors change)."
+ ],
+ "cks-palconstip": [
+  "Prescribe a laxative whenever a regular opioid is started, rather than waiting for constipation.",
+  "Assess for causes and complications: exclude bowel obstruction (colicky pain, vomiting, distension), faecal impaction (rectal exam), hypercalcaemia and spinal cord compression. Review drugs (opioids, anticholinergics, iron).",
+  "First-line, use a combination of a stimulant and a softener: for example senna with docusate, or a macrogol (Laxido), and titrate. Avoid bulk-forming laxatives in people with poor fluid intake.",
+  "For impaction, use rectal treatments: glycerol or bisacodyl suppositories, or an enema.",
+  "For opioid-induced constipation not responding to laxatives, consider a peripherally acting opioid antagonist such as methylnaltrexone (subcutaneous) or naloxegol (oral)."
+ ],
+ "cks-palnv": [
+  "Identify the likely cause, as this guides choice of antiemetic. Treat reversible causes: constipation, hypercalcaemia, drugs (opioids), infection, raised intracranial pressure, anxiety.",
+  "For chemical or metabolic causes (opioids, hypercalcaemia, renal failure), use haloperidol first line.",
+  "For gastric stasis or squashed stomach (hepatomegaly, ascites), use a prokinetic: metoclopramide or domperidone. Avoid prokinetics in complete bowel obstruction with colic.",
+  "For raised intracranial pressure, vestibular causes or bowel obstruction, use cyclizine (add dexamethasone for raised ICP). Use ondansetron for chemotherapy- or radiotherapy-induced nausea. Avoid combining cyclizine with metoclopramide.",
+  "If the cause is unclear or first-line treatment fails, use levomepromazine (broad-spectrum). If vomiting prevents oral absorption, give subcutaneously, for example via a syringe driver."
+ ],
+ "cks-pilonidal": [
+  "If asymptomatic, advise keeping the natal cleft clean and dry, regular hair removal, and avoiding prolonged sitting. Surgery isn't needed.",
+  "An acute pilonidal abscess needs incision and drainage: refer to surgeons (same day if large or systemically unwell).",
+  "Use antibiotics only for spreading cellulitis or systemic features, per local guidelines (e.g. flucloxacillin; add metronidazole if anaerobic infection suspected).",
+  "Refer chronic or recurrent pilonidal sinus disease for elective surgical treatment.",
+  "Advise ongoing hygiene, hair removal (shaving, depilatory cream or laser), and weight loss if relevant to reduce recurrence."
+ ],
+ "cks-pruritusani": [
+  "Look for a cause: haemorrhoids, anal fissure, threadworm, candida, contact dermatitis, psoriasis, lichen sclerosus, faecal leakage, and diet (coffee, spicy foods). Examine; red flags such as bleeding, a lump or skin change need further assessment.",
+  "Advise gentle washing with water after defecation and at bedtime, patting dry, avoiding soaps, wet wipes and perfumed products, wearing cotton underwear, and not scratching.",
+  "Treat specific causes: mebendazole for threadworm (treat the household), clotrimazole for candida, and treatment for haemorrhoids or fissure.",
+  "For symptom relief, use hydrocortisone 1% ointment for up to 2 weeks, emollients as a soap substitute, and a sedating antihistamine at night if itch disturbs sleep.",
+  "Refer to dermatology or colorectal surgery if not responding, or if there are suspicious skin changes (to exclude anal intraepithelial neoplasia or cancer)."
+ ],
+ "cks-roundworm": [
+  "Suspect roundworm (Ascaris) in people from or returning from endemic areas who pass a worm, have abdominal symptoms or eosinophilia. Send stool for ova, cysts and parasites.",
+  "Treat with mebendazole 100 mg twice daily for 3 days (off-label in children under 2).",
+  "In pregnancy, especially the first trimester, seek specialist advice before treating.",
+  "Admit if there are signs of intestinal or biliary obstruction (colicky pain, vomiting, jaundice).",
+  "Give hygiene advice (hand washing, food and water safety)."
+ ],
+ "cks-uc": [
+  "If UC is suspected (bloody diarrhoea, urgency, tenesmus), check FBC, CRP, faecal calprotectin and stool culture (including C. difficile), and refer to gastroenterology.",
+  "Admit the same day if a flare is severe: 6 or more bloody stools a day plus systemic features (fever, tachycardia, anaemia, raised CRP).",
+  "For mild to moderate flares: proctitis → topical aminosalicylate (mesalazine suppository or enema), adding oral mesalazine if needed; left-sided or extensive → topical plus high-dose oral mesalazine. If no improvement after about 4 weeks, add oral prednisolone (or budesonide MMX).",
+  "For maintenance, use oral and/or topical aminosalicylates. Specialists use thiopurines (azathioprine) for frequent flares or steroid dependence, and biologics (infliximab, adalimumab, vedolizumab) or JAK inhibitors (tofacitinib) if needed.",
+  "Check renal function before starting mesalazine and then regularly (nephrotoxicity); advise reporting sore throat or fever (blood dyscrasia). Ensure colonoscopic surveillance for colorectal cancer, assess bone health, and give vaccines."
+ ]
+});

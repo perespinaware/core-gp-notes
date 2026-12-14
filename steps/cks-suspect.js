@@ -2464,3 +2464,267 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-fissure": {
+  "h": "When to suspect",
+  "p": [
+   "Sharp pain on passing stool, lasting hours",
+   "Bright red blood on toilet paper",
+   "Constipation, hard stools",
+   "Posterior midline tear, sentinel pile"
+  ]
+ },
+ "cks-appendix": {
+  "h": "When to suspect",
+  "p": [
+   "Central pain moving to right iliac fossa",
+   "Anorexia, nausea, low fever",
+   "Pain worse on coughing or walking",
+   "Child or older adult with unexplained abdominal pain"
+  ]
+ },
+ "cks-bowelscreen": {
+  "h": "When to suspect",
+  "p": [
+   "Age 50–74 not returned FIT kit",
+   "Family history of bowel cancer",
+   "Symptoms despite recent negative screening",
+   "Lynch syndrome or IBD needing surveillance"
+  ]
+ },
+ "cks-cholecystitis": {
+  "h": "When to suspect",
+  "p": [
+   "Constant RUQ pain with fever",
+   "Murphy's sign positive",
+   "History of gallstones or biliary colic",
+   "Jaundice with fever — cholangitis"
+  ]
+ },
+ "cks-cirrhosis": {
+  "h": "When to suspect",
+  "p": [
+   "Harmful alcohol use, obesity/diabetes, viral hepatitis",
+   "Spider naevi, palmar erythema, jaundice",
+   "Low platelets, low albumin, raised INR",
+   "Ascites, confusion, GI bleeding"
+  ]
+ },
+ "cks-coeliac": {
+  "h": "When to suspect",
+  "p": [
+   "Chronic diarrhoea, bloating, weight loss",
+   "Iron, B12 or folate deficiency",
+   "Type 1 diabetes or autoimmune thyroid disease",
+   "Dermatitis herpetiformis (itchy blistering rash on elbows)"
+  ]
+ },
+ "cks-constipation": {
+  "h": "When to suspect",
+  "p": [
+   "Fewer than 3 bowel movements a week, hard stools, straining",
+   "On opioids or iron",
+   "New change in bowel habit over 60 — red flag",
+   "Overflow diarrhoea in older people (impaction)"
+  ]
+ },
+ "cks-crohns": {
+  "h": "When to suspect",
+  "p": [
+   "Chronic diarrhoea, abdominal pain, weight loss",
+   "Perianal disease (fistula, abscess)",
+   "Mouth ulcers, raised inflammatory markers, raised calprotectin",
+   "Young adult smoker with right iliac fossa pain"
+  ]
+ },
+ "cks-diarrhoea": {
+  "h": "When to suspect",
+  "p": [
+   "Loose stools 3 or more times a day",
+   "Blood in stool, fever, recent travel or antibiotics",
+   "Diarrhoea over 4 weeks",
+   "Weight loss, anaemia, nocturnal diarrhoea — organic cause"
+  ]
+ },
+ "cks-cdiff": {
+  "h": "When to suspect",
+  "p": [
+   "Diarrhoea during or up to 12 weeks after antibiotics",
+   "Recent hospital admission",
+   "Older person on PPI",
+   "Fever, abdominal pain, distension — severe C. difficile"
+  ]
+ },
+ "cks-travelsdiarr": {
+  "h": "When to suspect",
+  "p": [
+   "Traveller to areas with poor sanitation",
+   "Diarrhoea starting during or after travel",
+   "Bloody diarrhoea or fever",
+   "Immunocompromised traveller"
+  ]
+ },
+ "cks-diverticular": {
+  "h": "When to suspect",
+  "p": [
+   "Left iliac fossa pain, fever, older adult",
+   "Change in bowel habit with LIF tenderness",
+   "Rectal bleeding (painless, sudden)",
+   "Pneumaturia or recurrent UTI (fistula)"
+  ]
+ },
+ "cks-functionaldysp": {
+  "h": "When to suspect",
+  "p": [
+   "Epigastric pain or fullness with normal endoscopy",
+   "Early satiety, bloating",
+   "Stress-related symptoms",
+   "No alarm features"
+  ]
+ },
+ "cks-gord": {
+  "h": "When to suspect",
+  "p": [
+   "Heartburn and acid regurgitation",
+   "Worse lying down or after large meals",
+   "Obesity, pregnancy, smoking",
+   "Dysphagia — needs urgent endoscopy"
+  ]
+ },
+ "cks-pud": {
+  "h": "When to suspect",
+  "p": [
+   "Epigastric pain related to meals",
+   "On NSAIDs or aspirin",
+   "H. pylori positive",
+   "Haematemesis, melaena or anaemia"
+  ]
+ },
+ "cks-dyspepsia": {
+  "h": "When to suspect",
+  "p": [
+   "Upper abdominal pain or discomfort",
+   "Heartburn, bloating, nausea",
+   "Over 55 with weight loss — red flag",
+   "Difficulty swallowing — red flag"
+  ]
+ },
+ "cks-faecalinc": {
+  "h": "When to suspect",
+  "p": [
+   "Accidental leakage of stool",
+   "After childbirth with tear",
+   "Older person with impaction and overflow",
+   "Neurological condition (MS, spinal injury)"
+  ]
+ },
+ "cks-gallstones": {
+  "h": "When to suspect",
+  "p": [
+   "Episodic RUQ or epigastric pain after fatty meals",
+   "Pain radiating to the right shoulder blade",
+   "Female, overweight, over 40",
+   "Jaundice or fever — complications"
+  ]
+ },
+ "cks-haemorrhoids": {
+  "h": "When to suspect",
+  "p": [
+   "Bright red bleeding on paper or in pan after defecation",
+   "Perianal itch, lump or prolapse",
+   "Constipation, straining, pregnancy",
+   "Severe pain with purple lump — thrombosed"
+  ]
+ },
+ "cks-halitosis": {
+  "h": "When to suspect",
+  "p": [
+   "Persistent bad breath",
+   "Poor oral hygiene, gum disease",
+   "Smoking, dry mouth",
+   "Child with unilateral foul nasal discharge — foreign body"
+  ]
+ },
+ "cks-hiccups": {
+  "h": "When to suspect",
+  "p": [
+   "Hiccups lasting more than 48 hours",
+   "On steroids or with advanced cancer",
+   "Neurological symptoms with hiccups",
+   "Renal failure, electrolyte disturbance"
+  ]
+ },
+ "cks-ibs": {
+  "h": "When to suspect",
+  "p": [
+   "Abdominal pain relieved by opening bowels",
+   "Bloating, alternating constipation and diarrhoea",
+   "Young adult with stress-related symptoms",
+   "Red flags exclude: bleeding, weight loss, onset over 60"
+  ]
+ },
+ "cks-masld": {
+  "h": "When to suspect",
+  "p": [
+   "Obesity, type 2 diabetes, metabolic syndrome",
+   "Mildly raised ALT/GGT",
+   "Bright liver on ultrasound",
+   "Usually asymptomatic"
+  ]
+ },
+ "cks-palconstip": {
+  "h": "When to suspect",
+  "p": [
+   "On opioids in palliative care",
+   "Reduced mobility and intake",
+   "Abdominal discomfort, overflow diarrhoea",
+   "Vomiting with distension — consider obstruction"
+  ]
+ },
+ "cks-palnv": {
+  "h": "When to suspect",
+  "p": [
+   "Advanced cancer with nausea",
+   "Started or increased opioids",
+   "Vomiting with headache — raised ICP",
+   "Large volume vomits with distension — obstruction"
+  ]
+ },
+ "cks-pilonidal": {
+  "h": "When to suspect",
+  "p": [
+   "Pain and swelling at top of natal cleft",
+   "Discharge from small pits in the midline",
+   "Young hairy men, sedentary jobs",
+   "Recurrent abscesses"
+  ]
+ },
+ "cks-pruritusani": {
+  "h": "When to suspect",
+  "p": [
+   "Itch around the anus, worse at night",
+   "Haemorrhoids or leakage",
+   "Threadworms in household",
+   "Skin thickening, ulcer or lump — refer"
+  ]
+ },
+ "cks-roundworm": {
+  "h": "When to suspect",
+  "p": [
+   "Worm passed in stool or vomit",
+   "Recent travel or migration from tropical areas",
+   "Eosinophilia",
+   "Abdominal pain, cough (larval migration)"
+  ]
+ },
+ "cks-uc": {
+  "h": "When to suspect",
+  "p": [
+   "Bloody diarrhoea with urgency and tenesmus",
+   "Symptoms over 6 weeks",
+   "Raised calprotectin and CRP",
+   "Young adult, ex-smoker or non-smoker"
+  ]
+ }
+});
