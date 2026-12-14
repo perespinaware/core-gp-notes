@@ -3175,3 +3175,105 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-breastca": {
+  "h": "When to suspect",
+  "p": [
+   "New breast lump in woman 30+",
+   "Nipple retraction or bloody discharge 50+",
+   "Skin tethering, peau d'orange",
+   "Axillary lump"
+  ]
+ },
+ "cks-childca": {
+  "h": "When to suspect",
+  "p": [
+   "Unexplained bruising, pallor, bone pain",
+   "Abdominal mass",
+   "White pupil (absent red reflex)",
+   "Headache with vomiting, ataxia or behaviour change"
+  ]
+ },
+ "cks-lowergica": {
+  "h": "When to suspect",
+  "p": [
+   "Change in bowel habit over weeks",
+   "Rectal bleeding with change in bowel habit",
+   "Iron deficiency anaemia",
+   "Abdominal or rectal mass, weight loss"
+  ]
+ },
+ "cks-uppergica": {
+  "h": "When to suspect",
+  "p": [
+   "Difficulty swallowing",
+   "Over 55 with weight loss and dyspepsia",
+   "Painless jaundice",
+   "Weight loss with new diabetes over 60"
+  ]
+ },
+ "cks-gynaeca": {
+  "h": "When to suspect",
+  "p": [
+   "Persistent bloating in woman over 50",
+   "Postmenopausal bleeding",
+   "Abnormal looking cervix, postcoital bleeding",
+   "Vulval lump or ulcer"
+  ]
+ },
+ "cks-haemca": {
+  "h": "When to suspect",
+  "p": [
+   "Persistent fatigue, pallor, infections",
+   "Unexplained lymph nodes, night sweats, weight loss",
+   "Bone pain and hypercalcaemia over 60",
+   "Unexplained bruising or petechiae"
+  ]
+ },
+ "cks-headneckca": {
+  "h": "When to suspect",
+  "p": [
+   "Hoarseness over 3 weeks",
+   "Mouth ulcer not healing in 3 weeks",
+   "Neck lump",
+   "Smoker and heavy drinker"
+  ]
+ },
+ "cks-lungca": {
+  "h": "When to suspect",
+  "p": [
+   "Smoker over 40 with persistent cough",
+   "Haemoptysis",
+   "Weight loss, clubbing",
+   "Asbestos exposure with breathlessness or chest pain"
+  ]
+ },
+ "cks-myeloma": {
+  "h": "When to suspect",
+  "p": [
+   "Back pain over 60 with anaemia",
+   "Hypercalcaemia, renal impairment",
+   "Unexplained fracture",
+   "Recurrent infections, raised ESR"
+  ]
+ },
+ "cks-skinca": {
+  "h": "When to suspect",
+  "p": [
+   "Changing mole",
+   "Non-healing crusted lesion on sun-exposed skin",
+   "Pearly nodule with telangiectasia",
+   "Organ transplant recipient with new skin lesion"
+  ]
+ },
+ "cks-uroca": {
+  "h": "When to suspect",
+  "p": [
+   "Painless visible haematuria",
+   "Older smoker with haematuria",
+   "Hard irregular prostate or raised PSA",
+   "Painless testicular lump in young man"
+  ]
+ }
+});

@@ -2539,3 +2539,83 @@ Object.assign(EXPLAIN,{
   "Offer contraception advice, preconception and genetic counselling, and ensure partners are offered screening. Pregnancy needs specialist care."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-breastca": [
+  "Refer people aged 30 and over with an unexplained breast lump (with or without pain) using a suspected cancer pathway.",
+  "Refer people aged 50 and over with any of the following in one nipple only: discharge, retraction or other changes of concern.",
+  "Also refer urgently for skin changes suggestive of breast cancer (peau d'orange, tethering, ulceration), and for people aged 30 and over with an unexplained lump in the axilla.",
+  "Consider non-urgent referral for people under 30 with an unexplained breast lump.",
+  "Men can get breast cancer: a unilateral, firm, subareolar mass in a man aged 50 or over needs urgent referral. Document examination findings and safety-net."
+ ],
+ "cks-childca": [
+  "Arrange a very urgent FBC (within 48 hours) for children and young people with unexplained pallor, persistent fatigue, fever, persistent infections, generalised lymphadenopathy, persistent or unexplained bone pain, or unexplained bruising or bleeding (possible leukaemia).",
+  "Refer immediately (same day) children with unexplained petechiae or hepatosplenomegaly.",
+  "Refer very urgently (within 48 hours) a child with a palpable abdominal mass or unexplained enlarged abdominal organ (neuroblastoma, Wilms tumour), or an absent red reflex (retinoblastoma). A new squint may also need referral.",
+  "Refer very urgently children with newly abnormal cerebellar or other central neurological function (brain tumour). Persistent headache with red flags (waking at night, vomiting, visual change) needs urgent assessment.",
+  "Arrange a very urgent X-ray (48 hours) for unexplained bone swelling or pain, and a very urgent ultrasound for an unexplained enlarging lump, to look for bone and soft tissue sarcoma."
+ ],
+ "cks-lowergica": [
+  "Offer a quantitative FIT to adults with symptoms of possible colorectal cancer. Refer on a suspected cancer pathway if FIT is 10 micrograms Hb/g faeces or more.",
+  "Symptoms that should prompt FIT include: abdominal mass, change in bowel habit, iron deficiency anaemia, unexplained weight loss, abdominal pain, and rectal bleeding (in appropriate age groups per NICE DG56/NG12).",
+  "Refer on a suspected cancer pathway anyone with a rectal mass, an unexplained anal mass or anal ulceration, regardless of FIT.",
+  "A negative FIT doesn't completely exclude cancer: if symptoms persist or clinical concern is high, consider referral or alternative tests, and safety-net.",
+  "Don't delay referral for FIT if there is a rectal or anal mass or other urgent reason."
+ ],
+ "cks-uppergica": [
+  "Refer for urgent direct-access endoscopy (suspected cancer pathway) anyone with dysphagia, at any age.",
+  "Refer for urgent endoscopy people aged 55 or over with weight loss and any of upper abdominal pain, reflux or dyspepsia.",
+  "Refer people with an upper abdominal mass consistent with stomach cancer. Refer people aged 40 and over with jaundice on a suspected cancer pathway for pancreatic cancer.",
+  "Consider an urgent CT (or ultrasound) in people aged 60 and over with weight loss and any of: diarrhoea, back pain, abdominal pain, nausea, vomiting, constipation, or new-onset diabetes (pancreatic cancer).",
+  "Consider non-urgent endoscopy for haematemesis (if not acutely bleeding — acute bleeding is an emergency), and in people 55 and over with treatment-resistant dyspepsia, raised platelets, or nausea and vomiting with weight loss, reflux or dyspepsia."
+ ],
+ "cks-gynaeca": [
+  "For possible ovarian cancer, test CA125 in women (especially 50 and over) with persistent or frequent bloating, early satiety, pelvic or abdominal pain, or urinary urgency or frequency. If CA125 is 35 IU/mL or more, arrange an urgent pelvic ultrasound. Refer on a suspected cancer pathway if there's ascites or a pelvic or abdominal mass (not obviously fibroids), or ultrasound suggests cancer.",
+  "Refer women aged 55 and over with postmenopausal bleeding (more than 12 months after the last period) on a suspected cancer pathway for endometrial cancer. Consider referral for women under 55 with postmenopausal bleeding.",
+  "Refer on a suspected cancer pathway if examination shows a cervix consistent with cervical cancer. Don't rely on screening results.",
+  "Refer for an unexplained vulval lump, ulceration or bleeding (vulval cancer).",
+  "Refer for an unexplained palpable mass in or at the entrance to the vagina (vaginal cancer)."
+ ],
+ "cks-haemca": [
+  "Arrange a very urgent FBC (within 48 hours) for adults with features of leukaemia: pallor, persistent fatigue, unexplained fever or recurrent infections, generalised lymphadenopathy, unexplained bruising or bleeding, petechiae, bone pain, or hepatosplenomegaly.",
+  "If the FBC or blood film suggests acute leukaemia, refer for immediate specialist assessment (same day).",
+  "For lymphoma, consider urgent referral for unexplained lymphadenopathy or splenomegaly, particularly with fever, night sweats, weight loss, pruritus, breathlessness or alcohol-induced lymph node pain.",
+  "For myeloma, in people aged 60 or over with persistent bone pain (especially back pain) or unexplained fracture, check FBC, calcium, plasma viscosity or ESR, protein electrophoresis and serum free light chains (or urine Bence Jones protein). Refer urgently if results suggest myeloma.",
+  "Repeat or refer if blood test results are abnormal and unexplained; follow local haematology advice."
+ ],
+ "cks-headneckca": [
+  "Refer people aged 45 and over with persistent unexplained hoarseness, or an unexplained lump in the neck, on a suspected cancer pathway for laryngeal cancer.",
+  "Refer people with an unexplained ulceration in the oral cavity lasting more than 3 weeks, or a persistent unexplained lump in the neck, for oral cancer assessment.",
+  "Arrange urgent dental assessment (or refer) for a lump on the lip or in the oral cavity, or a red or red-and-white patch (erythroplakia, erythroleukoplakia).",
+  "Refer an unexplained thyroid lump on a suspected cancer pathway.",
+  "Be alert to risk factors (smoking, alcohol, HPV infection, betel nut) and to nasopharyngeal cancer presenting with unilateral glue ear, nasal obstruction or bleeding."
+ ],
+ "cks-lungca": [
+  "Refer on a suspected cancer pathway if a chest X-ray suggests lung cancer or mesothelioma, or if a person aged 40 or over has unexplained haemoptysis.",
+  "Arrange an urgent chest X-ray (within 2 weeks) for people aged 40 and over with 2 or more unexplained symptoms — or 1 if they have ever smoked — from: cough, fatigue, shortness of breath, chest pain, weight loss, appetite loss.",
+  "Consider an urgent chest X-ray for people aged 40 and over with persistent or recurrent chest infection, finger clubbing, supraclavicular or persistent cervical lymphadenopathy, chest signs consistent with lung cancer, or thrombocytosis.",
+  "For possible mesothelioma, use the same criteria and include asbestos exposure as a risk factor.",
+  "A normal chest X-ray doesn't exclude lung cancer; if symptoms persist, consider CT or referral. Offer stop smoking support, and encourage uptake of lung cancer screening (targeted lung health checks)."
+ ],
+ "cks-myeloma": [
+  "Suspect myeloma in people aged 60 and over with persistent bone pain (especially back pain) or unexplained fracture, and in anyone with hypercalcaemia, anaemia, renal impairment or recurrent infections (CRAB features).",
+  "Check FBC, calcium, U&E, ESR or plasma viscosity, serum protein electrophoresis and serum free light chains (or urine for Bence Jones protein).",
+  "If results suggest myeloma, refer urgently to haematology. Admit or seek same-day advice for severe hypercalcaemia, AKI, or symptoms of spinal cord compression.",
+  "Specialist treatment includes combinations of drugs such as lenalidomide, bortezomib and daratumumab, often with stem cell transplant, and bisphosphonates for bone disease.",
+  "In primary care, manage pain, give vaccines (flu, pneumococcal), monitor renal function and bone health. People with MGUS need monitoring as directed by haematology for progression."
+ ],
+ "cks-skinca": [
+  "Refer people on a suspected cancer pathway if a pigmented skin lesion scores 3 or more on the weighted 7-point checklist, dermoscopy suggests melanoma, or there's a new or changing pigmented lesion of the nail.",
+  "Refer on a suspected cancer pathway for a skin lesion that raises suspicion of squamous cell carcinoma (a growing, keratinising or ulcerated nodule on sun-exposed skin), especially in organ transplant recipients.",
+  "Basal cell carcinoma (pearly nodule with rolled edges and telangiectasia, slow-growing) usually needs routine referral; refer urgently if the site or size is a concern (e.g. near the eye or nose).",
+  "Don't excise suspected melanoma or SCC in primary care; refer to the specialist team.",
+  "Advise sun protection and skin self-examination, especially for people with fair skin, many moles, previous skin cancer or immunosuppression."
+ ],
+ "cks-uroca": [
+  "Refer people aged 45 and over on a suspected cancer pathway for bladder or kidney cancer if they have unexplained visible haematuria without UTI, or visible haematuria that persists or recurs after successful UTI treatment.",
+  "Refer people aged 60 and over with unexplained non-visible haematuria plus dysuria or a raised white cell count.",
+  "Refer men on a suspected cancer pathway if the prostate feels malignant on rectal examination, or PSA is above the age-specific reference range.",
+  "Refer men with a non-painful enlargement or change in shape or texture of the testis on a suspected cancer pathway; consider urgent ultrasound for unexplained or persistent testicular symptoms.",
+  "Refer for a penile mass or ulcerated lesion where STI has been excluded, or persistent penile changes."
+ ]
+});
