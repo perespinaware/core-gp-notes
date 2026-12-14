@@ -2619,3 +2619,174 @@ Object.assign(EXPLAIN,{
   "Refer for a penile mass or ulcerated lesion where STI has been excluded, or persistent penile changes."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-foodallergy": [
+  "Take an allergy-focused history: which food, how soon symptoms start, what symptoms (urticaria, swelling, vomiting, wheeze, collapse), previous reactions, and personal or family atopy.",
+  "If IgE-mediated allergy is suspected, offer skin prick testing or specific IgE blood tests if you have the competence to interpret them, or refer. Don't use unvalidated tests such as hair analysis, vega testing or kinesiology.",
+  "Refer to a specialist allergy service if there's been anaphylaxis or a severe reaction, faltering growth, multiple food allergies, allergy with persistent asthma, or strong suspicion despite negative tests.",
+  "Advise strict avoidance with dietitian support, provide a written allergy action plan, and prescribe two adrenaline auto-injectors (EpiPen, Jext) with training for people at risk of anaphylaxis (previous severe reaction, asthma, peanut or tree nut allergy).",
+  "For suspected non-IgE allergy (delayed eczema, reflux, diarrhoea), eliminate the food for 2–6 weeks, then reintroduce to confirm the diagnosis."
+ ],
+ "cks-bites": [
+  "If there are signs of anaphylaxis, give IM adrenaline (500 micrograms in adults) and call 999.",
+  "For local reactions, remove any sting by scraping, wash the area, apply a cold compress and elevate. Use an oral antihistamine for itch and a short course of hydrocortisone 1% cream if needed.",
+  "Large local reactions (swelling over 10 cm, peaking at 48 hours) are allergic, not infective; give an oral antihistamine and consider a short course of oral prednisolone if severe. Antibiotics aren't needed unless there are signs of infection.",
+  "If there are signs of secondary infection (spreading redness, increasing pain, fever), give oral flucloxacillin (clarithromycin if allergic).",
+  "Refer people with a previous systemic reaction to bee or wasp stings to an allergy specialist for assessment of venom immunotherapy, and prescribe adrenaline auto-injectors."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-humanbites": [
+  "Irrigate the wound thoroughly with tap water or saline, and remove debris. Don't close puncture wounds. Refer for surgical assessment if the wound is deep, on the face or hands, involves joints or tendons, or there's significant tissue damage.",
+  "Give prophylactic co-amoxiclav for 3 days (or 5 days if infected) for human bites that break the skin, cat bites that break the skin, and dog or other animal bites with a deep wound, puncture or high-risk site, or in immunosuppressed people.",
+  "If allergic to penicillin, use doxycycline plus metronidazole (seek advice in pregnancy and children).",
+  "Check tetanus immunization status and give a booster and/or immunoglobulin if indicated.",
+  "For bites from bats in the UK, or animals abroad in rabies-endemic areas, seek urgent advice from UKHSA about rabies post-exposure treatment. For human bites, assess the risk of blood-borne viruses (hepatitis B, hepatitis C, HIV) and consider post-exposure prophylaxis."
+ ],
+ "cks-laceration": [
+  "Refer to emergency department or minor injuries if the laceration is heavily contaminated, deep (possible tendon, nerve or vessel damage), complex or on the face/lip margin, involves a joint, contains a foreign body, or is from a bite. Consider non-accidental injury in children.",
+  "Clean the wound with tap water or saline, explore for foreign bodies, and arrange an X-ray if glass may be present.",
+  "Close simple, clean, low-tension wounds with tissue adhesive (glue) or adhesive strips. Other wounds may need sutures, ideally within 12 hours.",
+  "Check tetanus immunization status. Tetanus-prone wounds in people not fully immunized need a booster and possibly human tetanus immunoglobulin.",
+  "Advise keeping the wound clean and dry, watching for infection (redness, swelling, pus, fever). Suture removal times: face 3–5 days, scalp 7 days, limbs 7–14 days."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-aphthous": [
+  "Refer urgently (suspected cancer pathway) any unexplained mouth ulcer lasting more than 3 weeks.",
+  "Look for underlying causes: trauma (sharp teeth, dentures), deficiencies (iron, B12, folate), coeliac disease, inflammatory bowel disease, Behçet's disease, HIV, and drugs such as nicorandil, NSAIDs and beta-blockers.",
+  "For symptom relief, use an antimicrobial mouthwash (chlorhexidine), an analgesic spray or mouthwash (benzydamine), or a topical anaesthetic (lidocaine gel).",
+  "A topical corticosteroid can shorten ulcers: hydrocortisone mucoadhesive buccal tablets, or beclometasone inhaler sprayed onto the ulcer (off-label).",
+  "For severe or recurrent ulcers, check FBC, ferritin, B12, folate and coeliac serology. Refer to oral medicine if ulcers are severe or not controlled."
+ ],
+ "cks-dentalabscess": [
+  "Advise the person to see a dentist urgently, as definitive treatment is dental: drainage, root canal treatment or extraction. GPs shouldn't routinely provide dental treatment.",
+  "Admit if there's swelling threatening the airway, spreading to the floor of the mouth (Ludwig's angina) or around the eye, difficulty swallowing or breathing, or signs of sepsis.",
+  "Give analgesia: ibuprofen and/or paracetamol.",
+  "Antibiotics are only needed if there's spreading infection or systemic features and dental treatment is delayed: amoxicillin or phenoxymethylpenicillin, or metronidazole if allergic to penicillin (usually prescribed by the dentist).",
+  "Signpost to an emergency dentist or NHS 111 if the person isn't registered with a dentist."
+ ],
+ "cks-gingivitis": [
+  "Advise seeing a dentist for diagnosis and professional cleaning. Give oral hygiene advice: brushing twice daily with fluoride toothpaste and interdental cleaning.",
+  "Encourage stopping smoking and improving diabetes control, which is linked to periodontitis in both directions.",
+  "Chlorhexidine mouthwash can be used short term as an adjunct (may stain teeth).",
+  "For acute necrotising ulcerative gingivitis (painful bleeding gums, ulcerated papillae, halitosis), give metronidazole for 3 days plus chlorhexidine or hydrogen peroxide mouthwash, and refer to a dentist.",
+  "If gum disease is severe or unexplained, consider systemic causes: diabetes, leukaemia (bleeding gums with bruising), HIV, pregnancy, and drugs causing gum overgrowth (phenytoin, ciclosporin, nifedipine)."
+ ],
+ "cks-paloral": [
+  "Provide regular mouth care: cleaning teeth and dentures, keeping the mouth moist and applying lip balm.",
+  "For dry mouth, encourage sips of water, ice chips and sugar-free gum, and use saliva substitutes (gels or sprays). Review drugs that cause dry mouth (opioids, anticholinergics, antidepressants).",
+  "Treat oral candida with miconazole oral gel or nystatin, or oral fluconazole if severe or oesophageal (check interactions).",
+  "For a painful mouth, use benzydamine mouthwash or spray, topical anaesthetic, and treat ulcers. Mucositis from chemotherapy or radiotherapy needs specialist advice.",
+  "In the last days of life, keep the mouth moist frequently and teach family carers how to give mouth care."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-palpain": [
+  "Assess the type and cause of pain (nociceptive, neuropathic, bone, visceral) and use the WHO analgesic ladder: non-opioid, weak opioid, strong opioid, with adjuvants.",
+  "When starting a strong opioid, offer regular oral morphine: either immediate-release (e.g. 2.5–5 mg every 4 hours as needed) or modified-release (e.g. 10–15 mg twice daily) with immediate-release morphine for breakthrough pain at 1/10 to 1/6 of the total daily dose. Titrate according to breakthrough use.",
+  "Always prescribe a regular laxative and an antiemetic as needed. Warn about drowsiness, and that driving may be illegal if impaired.",
+  "In renal impairment, use lower doses or a safer alternative (oxycodone at low dose, or fentanyl/alfentanil with specialist advice). If the person can't swallow, convert to subcutaneous morphine (oral dose divided by 2) via a syringe driver, or consider transdermal fentanyl for stable pain.",
+  "Use adjuvants: for neuropathic pain amitriptyline, gabapentin or pregabalin; for bone pain an NSAID and referral for radiotherapy. Refer to specialist palliative care if pain is not controlled."
+ ],
+ "cks-palgeneral": [
+  "Identify people likely to be in the last year of life (using the 'surprise question' or tools such as SPICT) and add them to the practice palliative care register.",
+  "Offer advance care planning: discuss preferences and wishes, preferred place of care and death, resuscitation decisions (ReSPECT, DNACPR), and lasting power of attorney. Share plans with out-of-hours and ambulance services.",
+  "Hold regular multidisciplinary meetings (Gold Standards Framework) and involve district nurses and specialist palliative care as needed.",
+  "Prescribe anticipatory medicines for the last days of life: an opioid for pain or breathlessness (morphine), an antiemetic (levomepromazine, haloperidol), a sedative for agitation (midazolam), and an antisecretory drug (hyoscine butylbromide or glycopyrronium).",
+  "Support carers (carer's assessment, respite), help with benefits (SR1 form for fast-track benefits), and provide bereavement support. Know the processes for verification and certification of death."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-scrotal": [
+  "Sudden onset severe testicular pain, especially in boys and young men, suggests testicular torsion: refer immediately for surgical exploration. Don't delay for an ultrasound. The testis is salvageable within about 6 hours.",
+  "Epididymo-orchitis presents with gradual pain and swelling. If sexually transmitted infection is likely (usually under 35), test for chlamydia and gonorrhoea and treat with ceftriaxone plus doxycycline (refer to sexual health). If enteric organisms are likely (older men, urinary symptoms), treat with ofloxacin or levofloxacin.",
+  "A painless lump within the body of the testis needs referral on a suspected cancer pathway (urgent ultrasound).",
+  "Hydroceles and epididymal cysts are usually benign; arrange ultrasound in adults to confirm and exclude an underlying tumour. Refer if large or symptomatic.",
+  "Varicocele: arrange an ultrasound if it is sudden in onset, right-sided, or doesn't empty on lying down (may indicate a renal tumour). Refer for pain or fertility concerns."
+ ],
+ "cks-varicocele": [
+  "Diagnose clinically: a soft 'bag of worms' swelling above the testis, usually on the left, more obvious when standing and decreasing on lying down.",
+  "Arrange urgent investigation if the varicocele is sudden in onset, right-sided, doesn't reduce on lying down, or in older men, as it may be due to a renal tumour or other obstruction.",
+  "Reassure that most varicoceles are harmless. Supportive underwear and simple analgesia help aching.",
+  "Refer to urology for persistent pain, testicular atrophy, concerns about fertility, or adolescents with significant testicular size difference.",
+  "Specialist treatment options include radiological embolisation or surgical ligation."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-pneumovax": [
+  "Infants receive pneumococcal conjugate vaccine (PCV) as part of the routine schedule. Adults aged 65 and over are offered a single dose of pneumococcal vaccine (check the current product in the national programme).",
+  "Offer vaccination to people aged 2 and over in clinical risk groups: asplenia or splenic dysfunction (including sickle cell and coeliac disease), chronic respiratory, heart, kidney or liver disease, diabetes, immunosuppression, cochlear implants and CSF leaks.",
+  "Revaccinate every 5 years only people with asplenia or splenic dysfunction and chronic kidney disease, when antibody levels decline faster.",
+  "Severely immunocompromised people (e.g. after stem cell transplant, HIV, leukaemia) may need a PCV followed by PPV23 per Green Book advice.",
+  "The only contraindication is previous anaphylaxis to the vaccine or its components. Postpone if acutely febrile."
+ ],
+ "cks-fluvax": [
+  "Offer the annual flu vaccine each autumn to: people aged 65 and over; people aged 6 months and over in clinical risk groups (chronic respiratory, heart, kidney, liver, neurological disease, diabetes, immunosuppression, asplenia, morbid obesity); pregnant women at any stage; residents of care homes; carers; household contacts of immunocompromised people; and frontline health and social care workers.",
+  "Children from age 2 through primary school years (and some secondary years) receive the live attenuated nasal vaccine (LAIV). Use an injected vaccine if LAIV is contraindicated or the child is under 2 and in a risk group.",
+  "Adults receive an inactivated injectable vaccine; the recommended type depends on age (e.g. adjuvanted or high-dose for 65 and over) as set out in the annual flu letter.",
+  "LAIV is contraindicated in severe immunodeficiency, severe asthma or active wheeze, children on salicylates, and pregnancy. Most children with egg allergy can have LAIV unless they've had anaphylaxis requiring intensive care.",
+  "When flu is circulating, antivirals (oseltamivir) may be given to at-risk people with flu-like illness or as prophylaxis after exposure, per UKHSA guidance."
+ ],
+ "cks-travelvax": [
+  "Assess travel risks ideally 6–8 weeks before departure: destination, length of stay, activities (rural, animal contact), and the traveller's health. Make sure routine vaccines (MMR, tetanus, diphtheria, polio) are up to date.",
+  "Some travel vaccines are free on the NHS (hepatitis A, typhoid, cholera, and polio as Td/IPV booster). Others are private: yellow fever (given only at designated centres), rabies, Japanese encephalitis, tick-borne encephalitis, hepatitis B (for travel), and MenACWY for Hajj and Umrah (certificate required).",
+  "Yellow fever vaccine is live; an International Certificate is valid for life. It is contraindicated in immunosuppression and needs caution over 60 (risk of serious adverse events) and in egg allergy.",
+  "Live vaccines (e.g. MMR, yellow fever) should be given on the same day or at least 4 weeks apart, and are generally avoided in pregnancy and immunosuppression.",
+  "Also give advice on malaria prevention, food and water hygiene, insect bite avoidance, travel insurance and DVT prevention on long flights."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-multimorbidity": [
+  "Identify people who may benefit from a tailored approach: those with multiple long-term conditions, difficulty managing treatments, frequent unplanned or emergency care, frailty, or polypharmacy (15 or more regular medicines, or 10–14 with higher risk).",
+  "Discuss what matters most to the person, their goals, values and priorities, and how their conditions and treatments affect their life.",
+  "Review medicines and other treatments, considering stopping those with limited benefit or high burden (using tools such as STOPP/START), and reduce treatment burden.",
+  "Agree an individualised management plan with a named coordinating clinician, combining appointments where possible and sharing information between services.",
+  "Review the plan regularly, and assess frailty, mental health (depression is common) and carer needs."
+ ],
+ "cks-safeguardadults": [
+  "Be alert to all types of abuse and neglect: physical, sexual, psychological, financial, neglect and acts of omission (pressure ulcers, poor nutrition, medication errors), discriminatory and organisational abuse.",
+  "If someone is in immediate danger, call the police. Arrange urgent medical care if needed.",
+  "Raise a safeguarding concern with the local authority adult social care team, which may lead to a section 42 enquiry under the Care Act 2014.",
+  "Involve the person and seek consent where possible. Information can be shared without consent if others are at risk, a serious crime is suspected, or the person lacks capacity and it's in their best interests.",
+  "Document concerns and actions carefully, inform the practice safeguarding lead, and inform CQC if there are concerns about the care home as an organisation."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-adr": [
+  "Consider an adverse drug reaction when new symptoms appear after starting or changing a medicine, especially in older people and polypharmacy. Consider timing and known side effects.",
+  "For severe reactions such as anaphylaxis, angio-oedema, Stevens–Johnson syndrome/toxic epidermal necrolysis or DRESS (fever, rash, eosinophilia, organ involvement), stop the drug and arrange emergency care.",
+  "For less severe reactions, stop the drug, reduce the dose or switch to an alternative, and treat symptoms. Record the drug, reaction type and severity in the notes.",
+  "Report suspected ADRs via the MHRA Yellow Card scheme: all serious reactions, all reactions to black triangle (▼) medicines, and all reactions in children.",
+  "Explain the reaction to the person and record clearly whether it is a true allergy or an intolerance, so future prescribing is safe. Review interactions."
+ ],
+ "cks-ics": [
+  "Use the lowest dose that controls symptoms. Before increasing, check inhaler technique, adherence and triggers.",
+  "Local side effects include oral candida and hoarseness. Advise rinsing the mouth after use and using a spacer with metered-dose inhalers.",
+  "High doses can cause adrenal suppression: issue a steroid emergency card, consider bone health, and monitor growth in children.",
+  "Prescribe by brand, because devices and formulations aren't interchangeable (e.g. extra-fine beclometasone Qvar is about twice as potent as Clenil).",
+  "When asthma is controlled for about 3 months, consider stepping down the dose (e.g. by 25–50%). Review at least annually."
+ ],
+ "cks-oralsteroids": [
+  "Use the lowest effective dose for the shortest time, given in the morning.",
+  "For people taking corticosteroids for over 3 weeks or at high doses, issue a steroid emergency card, explain sick day rules (increase dose during illness with fever, and seek help if vomiting), and never stop abruptly.",
+  "For treatment of 3 months or more, assess bone health and give bone protection (alendronic acid, calcium and vitamin D), particularly in people 65 and over or with prior fracture. Consider a PPI if also taking NSAIDs or at GI risk.",
+  "Monitor BP, blood glucose (steroid-induced diabetes), weight, mood (psychosis, depression), eyes (cataract, glaucoma) and infection risk. Non-immune people exposed to chickenpox or measles need urgent advice.",
+  "Withdraw gradually if the person has taken more than 40 mg prednisolone daily, for over 3 weeks, or had repeated courses, to avoid adrenal crisis."
+ ],
+ "cks-topicalsteroids": [
+  "Choose potency according to severity and site: mild (hydrocortisone 1%) for the face, flexures and young children; moderate (clobetasone butyrate 0.05%); potent (betamethasone valerate 0.1%, mometasone 0.1%) for thicker skin and severe eczema or psoriasis; very potent (clobetasol propionate 0.05%) for short courses, often specialist-advised.",
+  "Apply thinly once or twice daily. Use fingertip units to guide quantity (one fingertip unit covers two adult palms). Apply emollient first and wait about 30 minutes before applying the steroid.",
+  "Warn about side effects with prolonged or inappropriate use: skin thinning, striae, telangiectasia, perioral dermatitis, worsening rosacea and masking fungal infection (tinea incognito). Topical steroid withdrawal reactions have been reported after long-term use.",
+  "Intranasal corticosteroids (mometasone, fluticasone, beclometasone) are used for allergic rhinitis and nasal polyps; teach correct technique and warn about nosebleeds.",
+  "Prescribe corticosteroid eye drops only under ophthalmology supervision, because of the risks of raised intraocular pressure, cataract and worsening of herpes simplex keratitis."
+ ]
+});

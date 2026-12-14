@@ -3277,3 +3277,216 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-foodallergy": {
+  "h": "When to suspect",
+  "p": [
+   "Hives, lip swelling or vomiting within minutes of a food",
+   "Wheeze or collapse after eating",
+   "Eczema in infants with food triggers",
+   "Oral itch with raw fruit (oral allergy syndrome)"
+  ]
+ },
+ "cks-bites": {
+  "h": "When to suspect",
+  "p": [
+   "Painful itchy swelling after a bite or sting",
+   "Large swelling around bite",
+   "Wheeze, swelling, collapse — anaphylaxis",
+   "Spreading redness days later — infection"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-humanbites": {
+  "h": "When to suspect",
+  "p": [
+   "Dog or cat bite, especially hands",
+   "Human bite, including fist-to-tooth injury",
+   "Bat contact or animal bite abroad",
+   "Redness, swelling, pus after bite"
+  ]
+ },
+ "cks-laceration": {
+  "h": "When to suspect",
+  "p": [
+   "Cut through skin after injury",
+   "Gaping wound",
+   "Numbness or reduced movement distal to wound",
+   "Pattern or inconsistent history in a child"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-aphthous": {
+  "h": "When to suspect",
+  "p": [
+   "Recurrent painful round ulcers with red halo",
+   "Ulcers with anaemia or GI symptoms",
+   "Genital ulcers too — Behçet's",
+   "Single non-healing ulcer — refer"
+  ]
+ },
+ "cks-dentalabscess": {
+  "h": "When to suspect",
+  "p": [
+   "Severe throbbing toothache",
+   "Facial swelling",
+   "Fever with dental pain",
+   "Swelling under jaw with trismus — urgent"
+  ]
+ },
+ "cks-gingivitis": {
+  "h": "When to suspect",
+  "p": [
+   "Bleeding gums on brushing",
+   "Red swollen gums, bad breath",
+   "Loose teeth, gum recession",
+   "Diabetes or smoking"
+  ]
+ },
+ "cks-paloral": {
+  "h": "When to suspect",
+  "p": [
+   "Dry, sore mouth in advanced illness",
+   "White plaques — candida",
+   "On opioids or anticholinergics",
+   "Painful ulceration after chemotherapy"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-palpain": {
+  "h": "When to suspect",
+  "p": [
+   "Advanced cancer with escalating pain",
+   "Breakthrough pain episodes",
+   "Bone pain from metastases",
+   "Neuropathic burning or shooting pain"
+  ]
+ },
+ "cks-palgeneral": {
+  "h": "When to suspect",
+  "p": [
+   "Progressive illness with declining function",
+   "Frequent unplanned admissions",
+   "Weight loss, increasing dependency",
+   "Patient or family wishing to discuss future care"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-scrotal": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden severe testicular pain — torsion",
+   "Gradual pain with dysuria or discharge — epididymo-orchitis",
+   "Painless hard testicular lump",
+   "Scrotal swelling transilluminates — hydrocele"
+  ]
+ },
+ "cks-varicocele": {
+  "h": "When to suspect",
+  "p": [
+   "Dragging ache in scrotum",
+   "Soft swelling like 'bag of worms'",
+   "Left-sided, worse on standing",
+   "Right-sided or doesn't empty lying — investigate"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-pneumovax": {
+  "h": "When to suspect",
+  "p": [
+   "Adult turning 65",
+   "Asplenia or sickle cell disease",
+   "Chronic lung, heart, kidney or liver disease",
+   "Immunosuppression, cochlear implant"
+  ]
+ },
+ "cks-fluvax": {
+  "h": "When to suspect",
+  "p": [
+   "Over 65 or in a clinical risk group",
+   "Pregnant woman in flu season",
+   "Care home resident or carer",
+   "Child aged 2–16 for nasal vaccine"
+  ]
+ },
+ "cks-travelvax": {
+  "h": "When to suspect",
+  "p": [
+   "Planned trip to tropical or developing countries",
+   "Visiting friends and relatives abroad",
+   "Hajj pilgrims",
+   "Animal contact or rural long stays"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-multimorbidity": {
+  "h": "When to suspect",
+  "p": [
+   "Several long-term conditions",
+   "Many medicines, side effects",
+   "Frequent hospital attendances",
+   "Frailty, falls, struggling to cope"
+  ]
+ },
+ "cks-safeguardadults": {
+  "h": "When to suspect",
+  "p": [
+   "Unexplained bruises or injuries in care home resident",
+   "Pressure ulcers, weight loss, dehydration",
+   "Withdrawn or frightened behaviour",
+   "Missing money or possessions"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-adr": {
+  "h": "When to suspect",
+  "p": [
+   "New symptoms after a new medicine",
+   "Rash, fever after starting antibiotic or anticonvulsant",
+   "Older person with confusion or falls on multiple drugs",
+   "Black triangle drug side effect"
+  ]
+ },
+ "cks-ics": {
+  "h": "When to suspect",
+  "p": [
+   "On high-dose inhaled steroid",
+   "Hoarseness or oral thrush",
+   "Child on ICS with slowing growth",
+   "Poor control — check technique first"
+  ]
+ },
+ "cks-oralsteroids": {
+  "h": "When to suspect",
+  "p": [
+   "On long-term prednisolone",
+   "Unwell or vomiting on steroids — adrenal crisis risk",
+   "Fragility fracture on steroids",
+   "New hyperglycaemia or mood change on steroids"
+  ]
+ },
+ "cks-topicalsteroids": {
+  "h": "When to suspect",
+  "p": [
+   "Eczema or psoriasis needing steroid",
+   "Skin thinning after long-term use",
+   "Facial rash worsened by steroid",
+   "Red eye — never steroid drops without specialist"
+  ]
+ }
+});
