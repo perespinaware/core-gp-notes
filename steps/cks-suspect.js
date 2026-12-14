@@ -3016,3 +3016,162 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-oralthrush": {
+  "h": "When to suspect",
+  "p": [
+   "White plaques on tongue or buccal mucosa that wipe off",
+   "Sore mouth, altered taste",
+   "Inhaled steroid users, denture wearers",
+   "Infant feeding difficulty with white patches"
+  ]
+ },
+ "cks-covid": {
+  "h": "When to suspect",
+  "p": [
+   "Fever, cough, sore throat, loss of smell or taste",
+   "Breathlessness, low oxygen saturations",
+   "Fatigue, myalgia",
+   "Older or immunosuppressed person deteriorating"
+  ]
+ },
+ "cks-hcai": {
+  "h": "When to suspect",
+  "p": [
+   "Infection after healthcare contact",
+   "Catheter-associated UTI",
+   "Line or wound infection",
+   "Outbreaks in care homes"
+  ]
+ },
+ "cks-coldsores": {
+  "h": "When to suspect",
+  "p": [
+   "Tingling then blisters on the lip",
+   "Recurrent at same site",
+   "Child with fever and painful mouth ulcers (gingivostomatitis)",
+   "Eczema with punched-out erosions — eczema herpeticum"
+  ]
+ },
+ "cks-longcovid": {
+  "h": "When to suspect",
+  "p": [
+   "Fatigue, breathlessness after COVID-19",
+   "Brain fog, poor concentration",
+   "Palpitations, dizziness on standing",
+   "Symptoms lasting over 4 weeks"
+  ]
+ },
+ "cks-malaria": {
+  "h": "When to suspect",
+  "p": [
+   "Fever after travel to sub-Saharan Africa or Asia",
+   "Flu-like illness, headache, rigors",
+   "Visiting friends and relatives (VFR) traveller",
+   "Jaundice, confusion — severe"
+  ]
+ },
+ "cks-malariaprophy": {
+  "h": "When to suspect",
+  "p": [
+   "Traveller to malaria-endemic area",
+   "Visiting friends and relatives",
+   "Pregnant traveller — avoid travel if possible",
+   "Epilepsy or depression — choose drug carefully"
+  ]
+ },
+ "cks-mrsa": {
+  "h": "When to suspect",
+  "p": [
+   "Known MRSA carrier with skin infection",
+   "Recurrent infections after hospital stays",
+   "Care home residents with wounds or catheters",
+   "Pre-operative screening positive"
+  ]
+ },
+ "cks-neutropenic": {
+  "h": "When to suspect",
+  "p": [
+   "Fever 38°C+ within weeks of chemotherapy",
+   "Feeling unwell, rigors, flu-like symptoms after chemo",
+   "Low or normal temperature with signs of sepsis",
+   "Mouth ulcers, diarrhoea on chemotherapy"
+  ]
+ },
+ "cks-sepsis": {
+  "h": "When to suspect",
+  "p": [
+   "Infection with new confusion or drowsiness",
+   "Fast breathing, fast heart rate, low BP",
+   "Mottled or ashen skin, cold peripheries",
+   "Not passed urine for 18 hours"
+  ]
+ },
+ "cks-syphilis": {
+  "h": "When to suspect",
+  "p": [
+   "Painless genital ulcer",
+   "Rash on palms and soles",
+   "Men who have sex with men, multiple partners",
+   "Neurological or eye symptoms with sexual risk"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-b12": {
+  "h": "When to suspect",
+  "p": [
+   "Macrocytic anaemia (raised MCV)",
+   "Fatigue, glossitis, angular cheilitis",
+   "Pins and needles, ataxia, memory problems",
+   "Vegan diet, autoimmune disease, metformin"
+  ]
+ },
+ "cks-ida": {
+  "h": "When to suspect",
+  "p": [
+   "Fatigue, breathlessness, pallor",
+   "Heavy menstrual bleeding",
+   "Low MCV and ferritin",
+   "Older adult with IDA — exclude bowel cancer"
+  ]
+ },
+ "cks-co": {
+  "h": "When to suspect",
+  "p": [
+   "Headaches in winter, better away from home",
+   "Several household members unwell",
+   "Faulty boiler or gas appliance",
+   "Confusion, collapse, chest pain"
+  ]
+ },
+ "cks-platelets": {
+  "h": "When to suspect",
+  "p": [
+   "Raised platelets on routine bloods",
+   "Raised platelets with weight loss or cough",
+   "Petechiae, bruising with low platelets",
+   "Low platelets after starting a new drug"
+  ]
+ },
+ "cks-polycythaemia": {
+  "h": "When to suspect",
+  "p": [
+   "Raised Hb or haematocrit on routine bloods",
+   "Itch after hot bath, headaches, plethoric face",
+   "Smoker, on testosterone",
+   "Thrombosis with high haematocrit"
+  ]
+ },
+ "cks-sicklecell": {
+  "h": "When to suspect",
+  "p": [
+   "Severe bone or chest pain in person of African/Caribbean heritage",
+   "Fever in a person with sickle cell — emergency",
+   "Priapism, sudden weakness",
+   "Known carrier status in pregnancy"
+  ]
+ }
+});

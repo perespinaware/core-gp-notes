@@ -2414,3 +2414,128 @@ Object.assign(EXPLAIN,{
   "Educate people with recurrent uveitis to seek same-day help at the first symptoms of a recurrence."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-oralthrush": [
+  "Look for predisposing factors: inhaled corticosteroids (advise rinsing mouth and using a spacer), recent antibiotics, dentures (remove and clean at night), diabetes, and immunosuppression. Unexplained oral thrush in adults should prompt HIV testing.",
+  "First-line treatment is miconazole oral gel for 7 days (continue for 7 days after symptoms resolve). It is not licensed under 4 months and interacts with warfarin (raises INR) and some statins. Nystatin suspension is an alternative.",
+  "In breastfed babies, treat the baby and consider nipple thrush in the mother (miconazole cream after feeds).",
+  "For extensive or severe infection, or in immunocompromised people, use oral fluconazole for 7 days.",
+  "If not responding or recurrent, take a swab, check HbA1c, FBC and HIV, and refer for further investigation."
+ ],
+ "cks-covid": [
+  "Most people with COVID-19 have mild illness. Advise rest, fluids and paracetamol or ibuprofen, and staying at home and avoiding others while unwell or febrile.",
+  "Assess severity, including oxygen saturations and respiratory rate. Admit if SpO2 is below 92% (or below 88% in people with chronic hypoxia), there's severe breathlessness, signs of sepsis or the person is deteriorating.",
+  "People at highest risk (for example, immunosuppressed, certain cancers, organ transplant, Down syndrome, severe kidney or liver disease) may be eligible for antiviral or antibody treatment within 5 days of symptoms: nirmatrelvir with ritonavir (Paxlovid — check drug interactions carefully), sotrovimab, or molnupiravir.",
+  "Follow current UKHSA guidance on testing and avoiding contact with vulnerable people.",
+  "Encourage vaccination according to the current seasonal programme. If symptoms persist beyond 4 weeks, assess for ongoing symptomatic COVID-19 or post-COVID-19 syndrome."
+ ],
+ "cks-hcai": [
+  "Apply standard infection control precautions for everyone: hand hygiene before and after patient contact (alcohol rub, or soap and water if hands are soiled or for C. difficile and norovirus), and appropriate PPE (gloves, aprons, masks).",
+  "Dispose of sharps safely (don't resheath needles), and decontaminate equipment and the environment.",
+  "Use long-term urinary catheters only when needed, review the need regularly, maintain a closed drainage system, and don't treat asymptomatic bacteriuria in catheterised people.",
+  "Use aseptic technique for enteral feeding systems and vascular access devices (e.g. PICC lines), with careful site care.",
+  "Prescribe antibiotics prudently (stewardship), report outbreaks to the health protection team, and encourage staff immunization (annual flu)."
+ ],
+ "cks-coldsores": [
+  "Reassure that cold sores heal within 7–10 days. Advise avoiding kissing and oral sex while lesions are present, not sharing utensils, and using sunscreen lip balm if sunlight triggers attacks.",
+  "Topical aciclovir cream applied at the first tingle may shorten an attack slightly.",
+  "Primary herpetic gingivostomatitis in children: give fluids, paracetamol or ibuprofen and a soothing mouthwash or spray (benzydamine). Consider oral aciclovir if seen early or severe. Admit if dehydrated.",
+  "Give oral aciclovir and refer urgently if the person is immunocompromised, has severe or extensive infection, eczema herpeticum, or eye involvement.",
+  "For frequent severe recurrences (e.g. 6 or more a year), consider suppressive oral aciclovir."
+ ],
+ "cks-longcovid": [
+  "Long COVID covers ongoing symptoms 4–12 weeks after infection (ongoing symptomatic COVID-19) and beyond 12 weeks (post-COVID-19 syndrome), not explained by another diagnosis.",
+  "Assess and exclude other causes: FBC, U&E, LFT, TFTs, HbA1c, CRP, ferritin, B12 and folate as appropriate; chest X-ray by 12 weeks if respiratory symptoms persist; ECG and lying/standing BP for palpitations or dizziness.",
+  "Refer urgently if there are red flags: hypoxia, severe breathlessness, chest pain, signs of PE, myocarditis or acute mental health crisis.",
+  "Support self-management: pacing activities, gradual return to normal activities, sleep and diet. Be cautious with graded exercise if there's post-exertional symptom exacerbation.",
+  "Refer to a specialist post-COVID or rehabilitation service if symptoms persist and affect function. Support return to work with fit notes and adjustments, and address anxiety and depression."
+ ],
+ "cks-malaria": [
+  "Anyone with fever or a history of fever who has travelled to a malaria-endemic area within the past year (especially 3 months) needs same-day malaria testing: thick and thin blood films or rapid diagnostic tests, repeated over 48–72 hours if negative.",
+  "Admit as an emergency if there are signs of severe malaria: confusion or reduced consciousness, seizures, jaundice, breathlessness, low urine output, shock or severe anaemia.",
+  "A positive result needs same-day specialist infectious disease advice. Falciparum malaria is usually treated in hospital (artemisinin-based combinations or IV artesunate).",
+  "Malaria is notifiable to UKHSA.",
+  "For prevention, teach ABCD: Awareness of risk, Bite prevention (DEET repellent, nets, clothing), Chemoprophylaxis, and prompt Diagnosis if fever develops."
+ ],
+ "cks-malariaprophy": [
+  "Check the destination's malaria risk using current guidance (TravelHealthPro/NaTHNaC) and the traveller's factors: pregnancy, epilepsy, mental health history, renal or hepatic impairment, drug interactions and length of stay.",
+  "Atovaquone with proguanil (Malarone): daily, start 1–2 days before travel, continue for 7 days after leaving the area. Well tolerated.",
+  "Doxycycline: daily, start 1–2 days before travel, continue for 4 weeks after return. Warn about photosensitivity and oesophagitis; not for under-12s or pregnancy.",
+  "Mefloquine: weekly, start 2–3 weeks before travel, continue 4 weeks after. Avoid with a history of depression, psychiatric illness or epilepsy (neuropsychiatric effects). Chloroquine/proguanil is used only for limited areas.",
+  "Antimalarial prophylaxis is a private prescription. Emphasise bite prevention, and seek urgent medical help for any fever during or up to a year after travel."
+ ],
+ "cks-mrsa": [
+  "MRSA colonisation without infection doesn't usually need treatment, unless decolonisation is requested before surgery or by specialists.",
+  "For decolonisation, use nasal mupirocin 2% three times a day and chlorhexidine 4% body wash and shampoo daily, for 5 days. Rescreen afterwards if required.",
+  "Treat MRSA infection according to sensitivities and microbiology advice: options include doxycycline, clindamycin, trimethoprim or co-trimoxazole for skin and soft tissue infection; nitrofurantoin or trimethoprim for UTIs if sensitive.",
+  "Admit people with severe or invasive infection (sepsis, bone or joint infection), who need IV antibiotics such as vancomycin or teicoplanin.",
+  "Use standard infection control (hand hygiene, wound cover) and inform hospitals and care homes on transfer."
+ ],
+ "cks-neutropenic": [
+  "Suspect neutropenic sepsis in anyone having anticancer treatment (especially in the last 6 weeks) who has a temperature of 38°C or above, or symptoms and signs of sepsis even without fever.",
+  "Refer immediately to hospital via the acute oncology or emergency pathway. Don't delay for a full blood count in primary care.",
+  "Avoid advising antipyretics that may mask fever before assessment.",
+  "In hospital, empirical IV antibiotics (usually piperacillin with tazobactam) are given within 1 hour of arrival.",
+  "Make sure people on chemotherapy know to check their temperature and call the 24-hour oncology hotline immediately if they feel unwell or have a fever."
+ ],
+ "cks-sepsis": [
+  "Think sepsis in anyone with a possible infection who appears unwell or is deteriorating. In adults aged 16 and over (not pregnant), use NEWS2; in children and pregnant women, use age-appropriate risk criteria (NICE NG51).",
+  "If high risk (NEWS2 7 or more, or a single parameter of 3 with concern, or high-risk criteria such as new confusion, systolic BP 90 or less, HR over 130, RR 25 or more, non-blanching rash, mottled skin, no urine in 18 hours), arrange emergency transfer by 999 with pre-alert. Give antibiotics if transfer will be delayed (e.g. benzylpenicillin for suspected meningococcal disease).",
+  "For moderate risk (NEWS2 5–6), arrange urgent assessment within 1 hour, usually in the emergency department or by a senior clinician.",
+  "For low-risk people, treat the source of infection, give clear safety-net advice about warning signs, and arrange follow-up.",
+  "Be especially alert in people at higher risk: infants and older people, the immunosuppressed (including chemotherapy), recent surgery or trauma, pregnancy or within 6 weeks postpartum, IV drug users, and people with lines or catheters."
+ ],
+ "cks-syphilis": [
+  "Suspect syphilis with a painless genital, anal or oral ulcer (chancre), or a widespread rash including the palms and soles, mucous patches, condylomata lata, or flu-like illness and lymphadenopathy. Send syphilis serology.",
+  "Refer all people with suspected or confirmed syphilis to sexual health services for treatment, partner notification and a full STI screen, including HIV.",
+  "Specialist treatment for early syphilis is a single IM dose of benzathine benzylpenicillin; doxycycline is used if allergic. Late or neurosyphilis needs longer treatment.",
+  "Syphilis is screened for in pregnancy. Refer pregnant women urgently, as untreated syphilis can cause miscarriage, stillbirth or congenital syphilis.",
+  "Warn about the Jarisch–Herxheimer reaction (fever, headache within 24 hours of treatment). Serology is repeated to confirm treatment response."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-b12": [
+  "Check B12 and folate in people with macrocytic anaemia or neurological symptoms (paraesthesia, ataxia, cognitive change). Test for intrinsic factor antibodies (pernicious anaemia), consider coeliac disease, and review drugs (metformin, PPIs) and diet (vegans).",
+  "If there are neurological features, seek urgent haematology advice and give hydroxocobalamin 1 mg IM on alternate days until there's no further improvement, then every 2 months.",
+  "Without neurological features, give hydroxocobalamin 1 mg IM three times a week for 2 weeks, then every 2–3 months for life if pernicious anaemia. Diet-related deficiency can be treated with oral cyanocobalamin.",
+  "For folate deficiency, make sure B12 is normal or treated first (giving folic acid alone can precipitate subacute combined degeneration of the cord), then give folic acid 5 mg daily for 4 months.",
+  "Recheck FBC and reticulocytes about 10 days after starting and again at 8 weeks. Find and manage the cause. Refer if there's pancytopenia, failure to respond, or unexplained cause."
+ ],
+ "cks-ida": [
+  "Confirm iron deficiency anaemia with a low haemoglobin and low ferritin (under 30 micrograms/L; ferritin can be falsely normal in inflammation). Check coeliac serology and urine for blood.",
+  "Investigate the cause. Men of any age and postmenopausal women with unexplained iron deficiency anaemia need GI investigation; refer on a suspected cancer pathway if aged 60 or over, or with symptoms (use FIT where indicated).",
+  "In premenopausal women with heavy menstrual bleeding, the cause is usually menstrual; investigate further if GI symptoms, a family history of colorectal cancer, or no response to treatment.",
+  "Start oral iron: ferrous sulfate 200 mg once daily (alternate-day dosing may improve absorption and tolerability). Advise taking it with vitamin C (orange juice) and warn about constipation, nausea and black stools. Try ferrous fumarate or gluconate if not tolerated.",
+  "Recheck Hb after 2–4 weeks (expect a rise of about 20 g/L in 3–4 weeks). Continue for 3 months after Hb normalises to replenish stores. Refer for IV iron if oral iron isn't tolerated or absorbed, or rapid replacement is needed."
+ ],
+ "cks-co": [
+  "Suspect carbon monoxide poisoning in people with headache, nausea, dizziness, fatigue or confusion, especially if household members or pets are also affected, symptoms improve away from home, or there are faulty boilers, fires or heaters.",
+  "Remove the person from the source and give high-flow oxygen. Call 999 if there is reduced consciousness, confusion, chest pain or breathlessness.",
+  "Refer all suspected cases to the emergency department for carboxyhaemoglobin measurement. Standard pulse oximetry can give falsely normal readings.",
+  "Pregnant women, children and people with neurological symptoms or loss of consciousness may need specialist treatment, including hyperbaric oxygen in some cases.",
+  "Advise not returning home until appliances are checked by a Gas Safe engineer and a CO alarm is fitted. Follow up for delayed neurological and psychological effects."
+ ],
+ "cks-platelets": [
+  "If platelets are raised (thrombocytosis, over 400 × 10⁹/L), repeat the test. The commonest causes are reactive: infection, inflammation, iron deficiency, bleeding, surgery and malignancy.",
+  "Thrombocytosis is a recognised feature of some cancers. In people aged 40 and over, consider CXR (lung cancer), and investigations for colorectal, gastro-oesophageal, endometrial and uterine cancer depending on symptoms.",
+  "Refer to haematology if raised platelets persist without an explanation, as it may be a myeloproliferative disorder (essential thrombocythaemia, JAK2 mutation).",
+  "If platelets are low (thrombocytopenia), repeat with a blood film. Refer same day if platelets are very low (e.g. under 30) or the person is bleeding. Common causes include viral infection, drugs (heparin, quinine), ITP, alcohol and liver disease.",
+  "Unexplained thrombocytopenia with other cytopenias, bruising, petechiae or lymphadenopathy may indicate leukaemia: arrange very urgent FBC or referral."
+ ],
+ "cks-polycythaemia": [
+  "Repeat the full blood count to confirm raised haemoglobin or haematocrit, making sure the person is well hydrated.",
+  "Look for secondary causes: smoking, alcohol excess, dehydration or diuretics (relative polycythaemia), testosterone therapy, chronic hypoxia (COPD, obstructive sleep apnoea), renal disease or tumours that produce erythropoietin, and high altitude.",
+  "Refer to haematology if haematocrit is very high, there's splenomegaly, raised white cells or platelets, previous thrombosis, or no secondary cause is found. Polycythaemia vera is usually JAK2-positive.",
+  "Manage secondary causes: help the person stop smoking, review testosterone therapy, and treat sleep apnoea or lung disease.",
+  "Specialist treatment for polycythaemia vera includes venesection to keep the haematocrit below target, low-dose aspirin, and cytoreductive therapy (hydroxycarbamide) for high-risk patients. The main risk is thrombosis."
+ ],
+ "cks-sicklecell": [
+  "For an acute painful crisis, give analgesia promptly (within 30 minutes). Mild episodes can be managed at home with paracetamol, an NSAID such as ibuprofen, fluids, rest and warmth. If pain is severe or not controlled, arrange hospital admission for opioid analgesia.",
+  "Admit urgently for fever (risk of overwhelming infection due to hyposplenism), acute chest syndrome (chest pain, breathlessness, hypoxia), stroke symptoms, abdominal pain with enlarging spleen (sequestration), priapism lasting over 2 hours, or severe anaemia.",
+  "Ensure lifelong prophylaxis: phenoxymethylpenicillin (erythromycin if allergic), folic acid, and vaccines for hyposplenism (pneumococcal, MenACWY, MenB, Hib, annual flu). Advise malaria prophylaxis for travel.",
+  "Specialist care includes hydroxycarbamide to reduce crises and chest syndrome, transfusion programmes, and transcranial Doppler screening in children to assess stroke risk.",
+  "Offer contraception advice, preconception and genetic counselling, and ensure partners are offered screening. Pregnancy needs specialist care."
+ ]
+});
