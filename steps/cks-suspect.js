@@ -1336,3 +1336,204 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-alcohol": {
+  "h": "When to suspect",
+  "p": [
+   "AUDIT-C 5+; AUDIT 20+ suggests dependence",
+   "Morning drinking, tremor, sweating relieved by alcohol",
+   "Raised GGT and MCV, abnormal LFTs, AF, falls",
+   "Confusion, ataxia, nystagmus: Wernicke's (emergency thiamine)"
+  ]
+ },
+ "cks-adhd": {
+  "h": "When to suspect",
+  "p": [
+   "Inattention, hyperactivity, impulsivity in more than one setting",
+   "Symptoms since childhood (before 12)",
+   "Adults: disorganised, restless, impulsive, job or relationship problems",
+   "Exclude hearing, sleep problems, anxiety, learning difficulty"
+  ]
+ },
+ "cks-autismadult": {
+  "h": "When to suspect",
+  "p": [
+   "Lifelong social communication difficulties",
+   "Rigid routines, intense interests, sensory sensitivities",
+   "Anxiety, depression, burnout; masking (especially women)",
+   "AQ-10 score above 6"
+  ]
+ },
+ "cks-bzd": {
+  "h": "When to suspect",
+  "p": [
+   "Long-term benzodiazepine or z-drug use",
+   "Tolerance, needing higher doses, early requests",
+   "Withdrawal symptoms between doses",
+   "Falls, confusion or drowsiness in older people"
+  ]
+ },
+ "cks-bipolar": {
+  "h": "When to suspect",
+  "p": [
+   "Episodes of elevated or irritable mood, less need for sleep, pressured speech",
+   "Grandiosity, reckless spending or risk-taking",
+   "Past depression; antidepressant triggered mania",
+   "Psychosis during mood episodes"
+  ]
+ },
+ "cks-conduct": {
+  "h": "When to suspect",
+  "p": [
+   "Persistent aggression, defiance, rule-breaking",
+   "Fighting, cruelty, destruction, stealing",
+   "Coexisting ADHD, learning difficulty, low mood",
+   "Harsh or inconsistent parenting, domestic abuse, neglect"
+  ]
+ },
+ "cks-deliriumcks": {
+  "h": "When to suspect",
+  "p": [
+   "Acute onset, fluctuating confusion",
+   "Inattention, disorganised thinking, drowsiness or agitation",
+   "Older, dementia, frail, recent infection or new drug",
+   "Hypoactive delirium is often missed"
+  ]
+ },
+ "cks-depressioncks": {
+  "h": "When to suspect",
+  "p": [
+   "Low mood or loss of interest most days for 2+ weeks",
+   "Sleep and appetite change, fatigue, guilt, poor concentration",
+   "Thoughts of self-harm or suicide",
+   "Psychotic features, severe self-neglect: urgent"
+  ]
+ },
+ "cks-depressioncyp": {
+  "h": "When to suspect",
+  "p": [
+   "Low or irritable mood, loss of interest",
+   "Withdrawal from friends, falling school performance",
+   "Sleep and appetite change, self-harm",
+   "Bullying, abuse, family conflict as triggers"
+  ]
+ },
+ "cks-edcks": {
+  "h": "When to suspect",
+  "p": [
+   "Restriction, weight loss, fear of weight gain, distorted body image",
+   "Binge eating with vomiting, laxatives or excessive exercise",
+   "Amenorrhoea, faltering growth, dizziness, cold intolerance",
+   "SCOFF positive; bradycardia, low K or phosphate: high risk"
+  ]
+ },
+ "cks-gad": {
+  "h": "When to suspect",
+  "p": [
+   "Excessive worry most days for 6+ months",
+   "Restlessness, fatigue, poor concentration, irritability, tension, poor sleep",
+   "Physical symptoms: palpitations, GI upset",
+   "Exclude thyroid, caffeine, alcohol, drugs"
+  ]
+ },
+ "cks-insomnia": {
+  "h": "When to suspect",
+  "p": [
+   "Difficulty getting or staying asleep, early waking",
+   "Daytime tiredness, irritability, poor concentration",
+   "Long-term if 3+ nights a week for 3+ months",
+   "Snoring with apnoeas or leg urges: other sleep disorder"
+  ]
+ },
+ "cks-homeless": {
+  "h": "When to suspect",
+  "p": [
+   "No fixed abode, sofa surfing, rough sleeping",
+   "Multiple physical and mental health problems, substance use",
+   "Frequent ED attendances, missed appointments",
+   "Risk: exploitation, TB, BBVs, overdose, early death"
+  ]
+ },
+ "cks-ldcks": {
+  "h": "When to suspect",
+  "p": [
+   "Lifelong significant impairment of intellectual and adaptive function",
+   "Started before adulthood",
+   "Behaviour change: look for pain or illness first",
+   "Dysphagia, epilepsy, constipation, sensory loss common"
+  ]
+ },
+ "cks-students": {
+  "h": "When to suspect",
+  "p": [
+   "Low mood, anxiety, sleep problems, falling academic performance",
+   "Isolation, alcohol or drug use, financial stress",
+   "Self-harm or suicidal thoughts",
+   "Unusual beliefs or hallucinations: psychosis"
+  ]
+ },
+ "cks-ocd": {
+  "h": "When to suspect",
+  "p": [
+   "Intrusive unwanted thoughts, images or urges causing anxiety",
+   "Repetitive behaviours or mental acts (checking, washing, counting)",
+   "Recognised as excessive, time-consuming (over 1 hour a day)",
+   "Avoidance, distress, impaired function"
+  ]
+ },
+ "cks-opioid": {
+  "h": "When to suspect",
+  "p": [
+   "Regular heroin or illicit opioid use; withdrawal when stopping",
+   "Escalating prescribed opioid use, early requests",
+   "Injecting sites, abscesses, BBV infection",
+   "Pinpoint pupils and drowsiness: intoxication or overdose"
+  ]
+ },
+ "cks-poisoning": {
+  "h": "When to suspect",
+  "p": [
+   "Reduced consciousness, unusual behaviour, vomiting after ingestion",
+   "Pinpoint pupils (opioids); dilated pupils, dry skin (anticholinergics)",
+   "Self-harm or suicidal intent",
+   "Child with possible access to medicines or chemicals"
+  ]
+ },
+ "cks-ptsd": {
+  "h": "When to suspect",
+  "p": [
+   "Re-experiencing: flashbacks, nightmares",
+   "Avoidance of reminders; numbing",
+   "Hyperarousal: irritability, poor sleep, startle",
+   "After a traumatic event; symptoms over 1 month"
+  ]
+ },
+ "cks-psychosis": {
+  "h": "When to suspect",
+  "p": [
+   "Hallucinations, delusions, disorganised speech or behaviour",
+   "Withdrawal, decline in function (prodrome)",
+   "Cannabis or stimulant use; family history",
+   "Command hallucinations or suicidal thoughts: high risk"
+  ]
+ },
+ "cks-selfharmcks": {
+  "h": "When to suspect",
+  "p": [
+   "Cuts, burns, overdose (any intent)",
+   "Previous self-harm: strongest predictor of suicide",
+   "Hopelessness, rising distress, plans or means",
+   "Young person: bullying, abuse, substance use"
+  ]
+ },
+ "cks-shiftjet": {
+  "h": "When to suspect",
+  "p": [
+   "Shift worker with insomnia or excessive sleepiness",
+   "Long-haul travel across time zones",
+   "Daytime sleepiness affecting work or driving",
+   "Snoring with apnoeas: think sleep apnoea"
+  ]
+ }
+});

@@ -1102,3 +1102,160 @@ Object.assign(EXPLAIN,{
   "In pregnancy: a first episode in the third trimester means caesarean is advised; recurrent herpes: suppressive aciclovir from 36 weeks. Explain transmission (avoid sex during symptoms; condoms; asymptomatic shedding)."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-alcohol": [
+  "First, screen with AUDIT-C (full AUDIT if positive). For hazardous or harmful drinking, give a brief intervention (feedback, advice, goal setting). Check LFT, GGT, MCV, and look for related problems (liver, BP, mood, injuries).",
+  "Admit if in acute withdrawal or at high risk of withdrawal seizures or delirium tremens (previous fits or DTs, very high intake), and urgently if Wernicke's encephalopathy is suspected (confusion, ataxia, eye signs): parenteral thiamine. Lower threshold if frail, cognitively impaired or without support.",
+  "If dependent but not needing admission, advise against stopping suddenly and refer to specialist alcohol services for planned assisted withdrawal (community if low risk, inpatient if severe dependence, history of seizures or DTs, or significant comorbidity).",
+  "Assisted withdrawal uses a reducing course of chlordiazepoxide over about 7–10 days with daily review. Give oral thiamine to harmful or dependent drinkers who are malnourished or at risk of Wernicke's.",
+  "After withdrawal, offer relapse prevention: acamprosate or oral naltrexone (disulfiram second line), started by specialists, with psychological support. Dependent drinkers must tell the DVLA; consider safeguarding for children."
+ ],
+ "cks-adhd": [
+  "First, if ADHD is suspected in a child, assess the effect on school, home, friendships and self-care. If impairment is moderate, try a period of watchful waiting (up to 10 weeks) with self-help, simple behaviour strategies and referral of parents to ADHD-focused group support.",
+  "Refer to CAMHS, a community paediatrician or child psychiatrist if symptoms persist with at least moderate impairment after this, or if watchful waiting isn't acceptable. GPs shouldn't start ADHD medication.",
+  "In adults, assess psychological, social and occupational impact and refer to an adult ADHD specialist (or general adult psychiatry if diagnosed and treated in childhood).",
+  "Drug treatment is started and titrated by the specialist: methylphenidate (children first line), lisdexamfetamine (adults first line), dexamfetamine, atomoxetine or guanfacine. Primary care continues prescribing under a shared care agreement (Schedule 2 controlled drugs).",
+  "Monitor at least every 6 months: BP and pulse, weight and appetite (height in children), sleep, mood, tics, and risk of diversion or misuse; refer back if problems."
+ ],
+ "cks-autismadult": [
+  "First, for adults with possible autism and no moderate or severe learning disability, use the AQ-10 (read it out if needed). If the score is above 6, or autism is suspected clinically, refer to the local autism team for a full assessment.",
+  "For adults with moderate or severe learning disability, do a brief assessment (with family or carers) for difficulties in social interaction, limited empathy, rigid routines and repetitive behaviours, and refer to the learning disability or autism team.",
+  "Make reasonable adjustments: consider noise, lighting and waiting areas; adjust pacing and length of consultations; communicate clearly; involve family or carers with consent.",
+  "After diagnosis, offer a follow-up to discuss what it means, concerns and support (social care, employment, benefits). Decide on routine review case by case.",
+  "Treat coexisting conditions (anxiety, depression, ADHD, epilepsy, sleep problems). There are no drugs for core autism features; antipsychotics only by specialists for severe behaviour that challenges."
+ ],
+ "cks-bzd": [
+  "First, discuss the benefits and risks of continuing, reducing or stopping, and explore their willingness. Don't pressure someone who isn't ready: address concerns and revisit later (a small trial reduction can help).",
+  "Check suitability for withdrawal in primary care: stable health and circumstances, motivated, with support. Seek specialist help if there's alcohol or drug dependence, severe psychiatric illness, a history of withdrawal seizures or complicated withdrawal.",
+  "For short-acting benzodiazepines or high doses, consider switching to an equivalent dose of diazepam (long half-life) before tapering. Z-drugs can be tapered directly or switched to diazepam.",
+  "Reduce gradually, about 5–10% of the dose every 2–4 weeks, slowing down as the dose gets lower. Let the person set the pace; hold the dose rather than going back up if symptoms are difficult. Total withdrawal often takes months.",
+  "Review regularly, explain withdrawal symptoms (anxiety, insomnia, perceptual changes) are usually temporary, and offer psychological support (CBT for insomnia or anxiety). Don't add other sedatives."
+ ],
+ "cks-bipolar": [
+  "First, refer anyone with suspected bipolar disorder to specialist mental health services to confirm the diagnosis and plan care. Urgency depends on risk: suicide, neglect of dependants (safeguarding), risk to others, reckless behaviour, psychosis.",
+  "If mania or hypomania is suspected, stop any antidepressant and seek urgent specialist advice; crisis team or admission (possibly under the Mental Health Act) if severe. Only start an antipsychotic on specialist advice.",
+  "For relapse in someone with an established diagnosis, follow their care plan and advance statement, and contact the care coordinator or crisis team.",
+  "Review mental and physical health at least yearly (more often if concerns): weight, BP, lipids, HbA1c, smoking, alcohol. Lithium: levels every 3 months (12 hours post dose, 0.4–1.0), U&E and TFT every 6 months, calcium; watch interactions (NSAIDs, ACE inhibitors, diuretics) and toxicity (coarse tremor, vomiting, confusion).",
+  "Women who could become pregnant shouldn't take valproate (taper over at least 4 weeks with specialist input). Refer anyone pregnant or planning pregnancy to perinatal mental health; don't stop drugs without specialist advice."
+ ],
+ "cks-conduct": [
+  "First, recognise conduct disorder: repeated, persistent defiant, aggressive or antisocial behaviour (oppositional defiant disorder in younger children). Assess family circumstances, school, parental mental health, and safeguarding.",
+  "Refer to CAMHS if there's a complicating factor: a coexisting mental health problem (depression, PTSD), a neurodevelopmental condition (ADHD, autism), or a learning disability.",
+  "Without complicating factors, refer directly for an intervention: group parent training programmes for ages 3–11, child-focused social and cognitive skills programmes (9–14), or multimodal interventions for older young people.",
+  "Explain that medicines such as methylphenidate or atomoxetine aren't recommended for conduct disorder alone, only if ADHD coexists.",
+  "Assess and support parents' and carers' own needs (they may feel blamed), and with consent liaise with school and social care."
+ ],
+ "cks-deliriumcks": [
+  "First, suspect delirium with acute or fluctuating confusion, inattention, altered alertness, or change in behaviour (hyperactive or hypoactive). Use the 4AT and ask carers how this differs from usual.",
+  "Arrange urgent admission for assessment, unless the cause is known and treatable at home, it's safe, and close monitoring is possible. If they lack capacity and refuse, consider acting in best interests under the Mental Capacity Act.",
+  "Find and treat precipitating factors: infection, constipation, urinary retention, pain, dehydration, hypoxia, hypoglycaemia, electrolyte disturbance, alcohol withdrawal, and drugs (anticholinergics, opioids, benzodiazepines, steroids).",
+  "Use non-drug measures: reorientation, glasses and hearing aids, familiar people and objects, good lighting, sleep hygiene, hydration, nutrition and mobilisation. Avoid moving rooms and restraint.",
+  "Only if severely distressed or a risk to self or others, consider short-term low-dose haloperidol (avoid in Parkinson's and Lewy body dementia; seek advice). Review daily; delirium can last weeks."
+ ],
+ "cks-depressioncks": [
+  "First, assess severity (PHQ-9) and risk. Refer urgently to mental health services if there's high risk of suicide, psychotic symptoms, severe self-neglect or risk to others; follow safeguarding procedures for children or vulnerable adults.",
+  "For a new episode of less severe depression where the person doesn't want treatment or is improving, offer active monitoring with review in 2–4 weeks, plus advice on activity, sleep, diet and alcohol.",
+  "For less severe depression, offer guided self-help, group CBT or behavioural activation, or group exercise via NHS Talking Therapies (self-referral). Don't routinely offer an antidepressant first line unless the person prefers it.",
+  "For more severe depression, offer individual CBT or behavioural activation combined with an antidepressant (an SSRI such as sertraline or citalopram), or either alone according to preference.",
+  "Review within 2 weeks of starting an antidepressant (1 week if under 25 or raised suicide risk). Continue for at least 6 months after remission (longer if recurrent), then taper gradually. If no response after 4 weeks at a good dose, increase or switch (mirtazapine, another SSRI, venlafaxine); refer if not improving."
+ ],
+ "cks-depressioncyp": [
+  "First, assess severity, risk (self-harm, suicidal thoughts) and safeguarding. See the young person alone as well as with family, and involve school with consent.",
+  "For mild depression, consider watchful waiting with review in 2 weeks (follow up non-attenders). If it continues, offer digital CBT, group CBT, group interpersonal therapy or non-directive supportive therapy.",
+  "Refer moderate to severe depression to CAMHS. Psychological therapy is first: individual CBT, interpersonal therapy, family-based therapy or psychodynamic therapy.",
+  "An antidepressant is only started by specialists after a multidisciplinary review, alongside therapy: fluoxetine first line (sertraline or citalopram second line). GPs shouldn't start them in under 18s.",
+  "Refer urgently for self-harm with suicidal intent or high risk. Encourage exercise, sleep routine, healthy diet and activities; review regularly."
+ ],
+ "cks-edcks": [
+  "First, consider emergency medical or psychiatric admission for anyone at high physical risk (very low BMI or rapid weight loss, bradycardia, hypotension, hypothermia, electrolyte abnormalities, ECG changes) or at risk of suicide or serious self-harm. Use MEED to assess risk.",
+  "For everyone else with a suspected eating disorder, refer immediately to an age-appropriate eating disorder service (CAMHS or adult service). Don't use watchful waiting. Refer children to paediatrics as well.",
+  "While waiting, review regularly (weekly for children): weight or BMI centile, BP and pulse (lying and standing), temperature, sit-up-squat-stand test; bloods (U&E, phosphate, magnesium, glucose, FBC, LFT) and ECG. Increase urgency if risk rises.",
+  "Don't rely on BMI alone; people with eating disorders can appear deceptively well while medically unstable. Watch for refeeding syndrome if intake increases rapidly.",
+  "Agree with specialists who monitors physical health. People with chronic anorexia not in treatment should have at least annual review in primary care (weight, physical health, bone density, mental state)."
+ ],
+ "cks-gad": [
+  "First, communicate the diagnosis and explain GAD and its treatment. Monitor symptoms actively. If depression or another anxiety disorder coexists, treat the more severe one first.",
+  "Step 2, if symptoms persist: offer a low-intensity psychological intervention via NHS Talking Therapies (self-help, guided self-help, or psychoeducational groups).",
+  "Step 3, for marked functional impairment or no improvement: high-intensity CBT or applied relaxation, or drug treatment. First-line drug: sertraline.",
+  "If sertraline doesn't work, offer another SSRI or an SNRI (escitalopram, paroxetine, duloxetine, venlafaxine); if these aren't tolerated, pregabalin. Don't use benzodiazepines except short-term in a crisis, or antipsychotics in primary care. Review 2 weeks after starting (1 week if under 30) then every 2–4 weeks.",
+  "Step 4: refer to specialist mental health services if there's risk of harm, severe impairment, self-neglect, or no response to steps 2–3. Children: CBT-based interventions involving parents; refer if moderate to severe."
+ ],
+ "cks-insomnia": [
+  "First, assess duration and pattern, and look for causes: pain, anxiety, depression, drugs (SSRIs, steroids, beta-blockers), caffeine, alcohol, shift work, and other sleep disorders (sleep apnoea, restless legs, narcolepsy) which need referral. A sleep diary helps.",
+  "Address stressors and treat comorbidities (anxiety, depression, pain). Give sleep hygiene advice to everyone. Advise not to drive if sleepy.",
+  "If insomnia is short-term (likely to resolve, e.g. a stressor) and causing severe distress despite sleep hygiene, consider a short course of a z-drug (zopiclone, zolpidem) for 3–7 days.",
+  "For long-term insomnia (3 months or more) affecting daytime function, offer CBT for insomnia (stimulus control, sleep restriction, cognitive therapy), face-to-face or digital (Sleepio).",
+  "Avoid routine hypnotics; if used, lowest dose for under 2 weeks and explain repeat prescriptions won't usually be given. Prolonged-release melatonin is an option for people 55+. Avoid hypnotics in older people and in pregnancy or breastfeeding."
+ ],
+ "cks-homeless": [
+  "First, register people experiencing homelessness at first contact: no identity documents or proof of address are needed (the practice address can be used).",
+  "Make access easier: a homelessness lead, private space at reception, longer appointments, reminders, accepting support workers, and not discharging people for missed appointments.",
+  "Assess holistically: physical health (often multiple conditions at a young age), mental health, alcohol and drug use, TB and blood-borne virus testing, vaccines (hepatitis, flu, pneumococcal), foot and dental care, and safeguarding (exploitation, abuse).",
+  "Refer: to the local authority housing team (public bodies have a duty to refer), specialist homeless health services and outreach, drug and alcohol services, mental health services; signpost day centres and benefits advice.",
+  "Coordinate care across services and plan prescribing carefully: shorter supplies if storage or misuse is a risk, take-home naloxone for opioid users, and safe follow-up."
+ ],
+ "cks-ldcks": [
+  "First, if a learning disability is suspected, assess the person's needs and capacity for each decision, account for communication needs, and refer to the local learning disability team for confirmation and support.",
+  "Once confirmed, add to the practice LD register, make reasonable adjustments (longer appointments, easy-read information, quiet waiting), and involve family or carers in decisions where appropriate.",
+  "Offer an annual health check from age 14 with a health action plan: weight, BP, vision, hearing, dental, epilepsy review, swallowing (dysphagia and aspiration risk), constipation, cancer screening and vaccines.",
+  "For behaviour that challenges or a possible mental health crisis, first look for physical causes (pain, dental problems, constipation, infection, reflux), then involve the LD team for a behaviour support plan; assess risk and safeguarding.",
+  "Avoid over-use of antipsychotics and other psychotropics (STOMP): review regularly and reduce where possible. Apply the Mental Capacity Act, and beware of diagnostic overshadowing."
+ ],
+ "cks-students": [
+  "First, if there is risk of suicide or self-harm, contact the crisis resolution and home treatment team for urgent assessment, or consider admission; frequent primary care review is an option if well supported.",
+  "For moderate or severe depression, or anxiety with marked impairment, offer an SSRI and/or psychological therapy. For young people up to 18, fluoxetine is the only antidepressant where benefits outweigh risks; bear this in mind for young adults.",
+  "People under 30 starting an SSRI may have increased suicidal thinking early on: review within 1 week and frequently (e.g. weekly) until the risk passes.",
+  "If psychosis is suspected: same-day early intervention or crisis team if high risk, otherwise refer to the early intervention in psychosis service. Don't start antipsychotics while waiting unless a consultant psychiatrist advises. Suspected bipolar: specialist referral.",
+  "With consent, liaise with university wellbeing and disability services (adjustments, mitigating circumstances), and support registration with a local GP and handover between home and university services."
+ ],
+ "cks-ocd": [
+  "First, assess severity, functional impact, suicide risk, comorbidity and safeguarding. Refer for specialist assessment if severe, severe self-neglect, significant comorbidity, uncertain risk from intrusive sexual, violent or death-related thoughts (common in OCD and rarely acted on), under 18, or no response to treatment.",
+  "For adults with mild functional impairment, offer low-intensity CBT including exposure and response prevention (ERP) through NHS Talking Therapies.",
+  "For moderate impairment, offer intensive CBT with ERP, or an SSRI (escitalopram, fluoxetine, fluvoxamine, paroxetine or sertraline).",
+  "For severe impairment, refer to secondary care mental health; while waiting, offer an SSRI plus CBT with ERP. Clomipramine is an alternative if preferred, previously effective, or SSRIs unsuitable.",
+  "SSRIs may need higher doses and up to 12 weeks to work; review frequently early on (suicidal thinking, especially under 30). Continue for at least 12 months after remission, then taper gradually."
+ ],
+ "cks-opioid": [
+  "First, assess within your competence, be non-judgemental, and agree goals together. Offer referral to the local specialist drug and alcohol service (some practices have integrated services).",
+  "The specialist service does a full assessment and agrees a treatment plan: opioid substitution therapy with methadone or buprenorphine, plus psychosocial interventions; detoxification for some.",
+  "Never prescribe methadone or buprenorphine in an emergency or for someone not known to you: opioid toxicity can be fatal. Lost prescriptions are the patient's responsibility; manage withdrawal symptomatically (e.g. loperamide, antiemetics) and liaise with their drug service.",
+  "Offer take-home naloxone, BBV testing (HIV, hepatitis B and C), hepatitis B vaccination, and harm reduction advice (needle exchange). Warn of high overdose risk after a period of abstinence (prison release, detox).",
+  "Refer pregnant women urgently to obstetrics and drug services; don't stop OST. Temporary residents returning home soon should contact their usual prescriber; longer stays need assessment with the local drug service."
+ ],
+ "cks-poisoning": [
+  "First, if the person has collapsed and isn't breathing normally, start CPR and call 999. Otherwise assess ABCDE: airway, GCS, respiratory rate, sats, pulse, BP, temperature and blood glucose.",
+  "Arrange emergency transfer if consciousness is reduced, breathing is slow or sats low, pulse is too fast, slow or irregular, temperature is abnormal, there has been a seizure, or the person is deteriorating.",
+  "Take a history: what substance, how much (strips or packets), when (single or staggered), route, alcohol and other drugs, intent, and risk of repetition. Check TOXBASE or call the National Poisons Information Service for advice.",
+  "Most significant ingestions (e.g. paracetamol, tricyclics, iron, opioids) need ED assessment; paracetamol levels are taken from 4 hours after ingestion, with acetylcysteine as needed (immediately if staggered or late).",
+  "After deliberate self-poisoning, ensure a psychosocial assessment by mental health services and a safety plan; consider safeguarding for children. For accidental poisoning, give prevention advice (safe storage)."
+ ],
+ "cks-ptsd": [
+  "First, assess the impact on work, relationships and daily life, and grade distress as mild, moderate or severe. Assess suicide risk and harm to others (same-day referral if severe risk), safeguarding, and social needs (housing, employment).",
+  "For subclinical symptoms, use active monitoring with follow-up within a month. Don't offer single-session psychological debriefing.",
+  "For clinically important symptoms within a month of the trauma, refer adults for psychological therapy (individual trauma-focused CBT). For children, use judgement about monitoring or referral.",
+  "If symptoms continue beyond a month, refer to specialist mental health services for trauma-focused CBT or EMDR. Consider a drug (venlafaxine or an SSRI such as sertraline) if the person prefers it or psychological therapy hasn't helped; antipsychotics only by specialists for severe symptoms.",
+  "Armed forces veterans with service-related PTSD can access priority treatment (Op COURAGE). Treat coexisting depression, substance misuse and sleep problems."
+ ],
+ "cks-psychosis": [
+  "First, assess risk to the person and others: suicidal thoughts, hopelessness, substance use, command hallucinations, self-neglect, and support. Highest risk is around the time of an episode and after discharge. High risk: crisis team, urgent assessment, or admission (Mental Health Act if needed).",
+  "For a first episode of psychosis, refer urgently to the early intervention in psychosis service. Don't start antipsychotics in primary care unless a consultant psychiatrist advises. Exclude organic causes and drugs (cannabis, stimulants).",
+  "For suspected relapse, follow the care plan and advance statement, contact the care coordinator or crisis team, and check adherence and substance use.",
+  "Review at least yearly in primary care: physical health (weight, BP, HbA1c or glucose, lipids, smoking, alcohol, cardiovascular risk), cancer screening and antipsychotic side effects, with monitoring under shared care after the first year.",
+  "Women pregnant or planning pregnancy: perinatal mental health; don't stop drugs without advice. Clozapine: regular FBC (agranulocytosis), constipation (can be fatal); smoking cessation raises clozapine levels."
+ ],
+ "cks-selfharmcks": [
+  "First, treat the person with compassion and respect. Assess and treat physical injuries or poisoning (emergency transfer if needed), and discuss removing access to the means of self-harm.",
+  "Assess capacity and consent; with consent, involve family or carers to understand the context. Follow safeguarding procedures for children and vulnerable adults.",
+  "Make sure a psychosocial assessment happens (by mental health services, or in primary care by someone trained): social, psychological and physical needs, risks, and protective factors. Don't use risk tools or scales to predict suicide or decide on treatment.",
+  "Refer urgently to mental health services if distress, frequency or suicidal intent is rising, or you're concerned. Develop a safety plan together (warning signs, coping strategies, contacts, crisis numbers).",
+  "Arrange follow-up, treat underlying conditions (depression, substance misuse), prescribe safely (small quantities, avoid tricyclics and opioids), and support carers. Don't offer drugs specifically to reduce self-harm."
+ ],
+ "cks-shiftjet": [
+  "First, for shift workers with troublesome sleep, use a sleep diary and optimise the sleep environment: cool, dark and quiet (blackout blinds, eye masks, ear plugs, white noise).",
+  "Advise avoiding caffeine, nicotine and alcohol for 3 hours before sleep, a main meal before the night shift and light meals during, regular exercise (not just before sleep), and short scheduled naps (under 30 minutes) before and during shifts. Educate family about protected sleep time.",
+  "For jet lag on short trips (3 days or less), suggest staying on home time for sleeping and eating.",
+  "For longer trips, shift bedtimes before travel, adopt the destination schedule on boarding, sleep in local darkness, limit naps, stay hydrated and limit alcohol. Use light: for eastward travel, seek morning light and avoid evening light; for westward travel, the reverse.",
+  "Melatonin can help jet lag (off-label); hypnotics are generally avoided. Advise not to drive when sleepy, and refer if another sleep disorder (sleep apnoea, narcolepsy) is suspected."
+ ]
+});
