@@ -1259,3 +1259,237 @@ Object.assign(EXPLAIN,{
   "Melatonin can help jet lag (off-label); hypnotics are generally avoided. Advise not to drive when sleepy, and refer if another sleep disorder (sleep apnoea, narcolepsy) is suspected."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-limp": [
+  "First, look for red flags: fever, inability to weight-bear, a hot swollen or very painful joint, pain at night, systemic upset or age under 3 years. Any of these → same-day assessment in paediatrics or orthopaedics to exclude septic arthritis, osteomyelitis, fracture or malignancy.",
+  "Use age to guide the likely cause. Under 3: septic arthritis, toddler's fracture, DDH and non-accidental injury. Age 3–10: transient synovitis (most common) and Perthes disease. Age 9–16 (especially overweight boys): slipped upper femoral epiphysis, which needs urgent orthopaedic referral.",
+  "If the child is aged 3–9, afebrile, well, can bear weight and had a recent viral illness, transient synovitis is likely. Manage at home with rest and simple analgesia (ibuprofen or paracetamol at weight-based doses).",
+  "Review within 48 hours. Refer if symptoms worsen, new red flags appear, or the limp has not settled within 7 days (consider Perthes, JIA or other causes).",
+  "Throughout, consider maltreatment (delay in presentation, inconsistent story, other injuries) and malignancy such as leukaemia or bone tumour (night pain, pallor, bruising, weight loss): urgent FBC/blood film and referral."
+ ],
+ "cks-autismcyp": [
+  "When parents, school or you are concerned about social communication, restricted interests or repetitive behaviours, refer to the local autism assessment team. Don't delay referral to 'watch and wait'. Consider other causes such as hearing impairment.",
+  "Regression in language or social skills needs prompt specialist review. In a child under 3, any regression in language or social milestones → urgent referral to a paediatrician or paediatric neurologist to exclude a neurological cause.",
+  "Check for coexisting problems which are common: ADHD, learning disability, epilepsy, sleep disturbance, anxiety and mood disorders, constipation, feeding problems, and hearing or vision problems.",
+  "Support the family: information, local support groups, school support (SENCO, Education, Health and Care plan) and carer's assessment. For behaviour that challenges, look for triggers (pain, constipation, sensory overload) and use psychosocial approaches first.",
+  "Drug treatment is specialist-led: melatonin for persistent sleep problems after sleep hygiene, and an antipsychotic such as risperidone or aripiprazole for severe behaviour that challenges when other approaches fail. Do not use drugs for core autism features."
+ ],
+ "cks-bedwetting": [
+  "In children under 5, reassure that bedwetting is common and usually resolves. Treatment is generally not needed, but give advice on fluids and toileting.",
+  "Take a history and check for underlying causes: daytime wetting or urgency, UTI, constipation, polyuria (diabetes), sleep apnoea, and emotional causes. Secondary bedwetting (after 6 months dry) may be due to illness, stress or maltreatment. Dip the urine.",
+  "From age 5, advise adequate daytime drinks, toileting before bed and easy access to the toilet at night. Use a reward system for agreed behaviours (drinking well, using the toilet), not for dry nights.",
+  "First-line treatment is an enuresis alarm if the family is motivated (review at 4 weeks, continue until 2 weeks dry). Use desmopressin when rapid or short-term dryness is needed (sleepovers) or the alarm is not suitable; advise fluid restriction from 1 hour before to 8 hours after a dose (hyponatraemia risk).",
+  "If there is only partial response, combine the alarm with desmopressin, or refer to a specialist enuresis service. Specialists may add an anticholinergic such as oxybutynin to desmopressin. Refer earlier if there are daytime symptoms or suspected underlying disease."
+ ],
+ "cks-bruising": [
+  "Start with the pattern. Bruising in a baby who is not yet mobile, bruises on soft areas (ears, neck, cheeks, buttocks), patterned bruises or an inconsistent explanation all suggest maltreatment.",
+  "If you suspect maltreatment, follow local child protection procedures and refer to children's social care the same day. Don't delay referral to arrange tests first.",
+  "Unexplained bruising, petechiae or purpura, especially with pallor, fatigue, lymphadenopathy or hepatosplenomegaly, may be leukaemia. Arrange a very urgent FBC (within 48 hours), or same-day assessment if the child is unwell.",
+  "Bloods for a possible bleeding disorder: FBC and film, PT, APTT and fibrinogen. Refer to haematology if abnormal, or if there is a strong family history or abnormal bleeding (menorrhagia, prolonged bleeding after procedures) despite normal tests (e.g. von Willebrand disease).",
+  "In adults, review medicines (warfarin, DOACs such as apixaban, aspirin, clopidogrel, corticosteroids, SSRIs), alcohol use and liver disease. Unexplained bruising in adults also needs a very urgent FBC to exclude haematological cancer."
+ ],
+ "cks-maltreat": [
+  "Be alert to features of physical, sexual and emotional abuse, neglect and fabricated or induced illness. 'Consider' means maltreatment is one possible explanation; 'suspect' means serious concern.",
+  "If a child is in immediate danger, call the police. If they need urgent medical care, arrange it without delay.",
+  "When you suspect maltreatment, refer to children's social care the same day by phone and follow up in writing within 48 hours. Discuss with the practice safeguarding lead if you're unsure, but don't let that delay referral.",
+  "Document clearly: the history in the child's and carer's own words, examination with a body map, and your reasoning. You may share information without consent if needed to protect the child.",
+  "If you only 'consider' maltreatment, discuss with a senior or the safeguarding lead, gather more information (health visitor, school) and arrange review. Follow up missed appointments using a 'Was not brought' approach."
+ ],
+ "cks-colic": [
+  "First rule out other causes of crying: infection (fever), feeding problems, GORD, cow's milk allergy, constipation, hernia or injury. Refer urgently if the baby is unwell, has a fever under 3 months, bilious vomiting, or poor weight gain.",
+  "If the baby is well and growing, reassure parents that colic is common, not harmful, and usually stops by 3–4 months.",
+  "Support parents: comforting strategies (holding, gentle motion, white noise), sharing care and taking breaks. Ask about parental mood and coping; advise that it's safe to put the baby down and walk away for a few minutes, and never to shake the baby.",
+  "Don't routinely recommend simeticone, lactase drops, probiotics, or switching formula, as there is little evidence. Some parents may try them.",
+  "If there are features of cow's milk allergy (eczema, vomiting, blood or mucus in stool, faltering growth), consider a trial of extensively hydrolysed formula. Review if crying continues beyond 4 months."
+ ],
+ "cks-mskkids": [
+  "Most childhood leg and foot variations are normal stages of development: bow legs under 3, knock knees age 3–7, flexible flat feet, in-toeing from femoral anteversion or tibial torsion, and curly toes. Reassure and explain they usually correct themselves.",
+  "Refer if there is pain, asymmetry, progressive or severe deformity, stiffness, short stature, a limp, or systemic features.",
+  "Back pain in children is less often benign than in adults. Refer urgently for night pain, constant pain, age under 5, neurological symptoms, systemic upset, or pain lasting over 2 weeks and getting worse (consider infection, tumour, spondylolysis).",
+  "Persistent toe walking after age 3, or asymmetric toe walking, may indicate cerebral palsy, Duchenne muscular dystrophy (check CK in boys) or autism: refer. Joint hypermobility without symptoms needs no treatment; symptomatic hypermobility → physiotherapy.",
+  "In bowed legs with risk factors (dark skin, exclusive breastfeeding without supplements), consider rickets: check vitamin D, calcium, phosphate and ALP."
+ ],
+ "cks-constipkids": [
+  "First, look for red flags of an underlying cause: constipation from birth, delayed passage of meconium (Hirschsprung disease), ribbon stools, abnormal lower limb neurology or spinal signs, abdominal distension with vomiting, or faltering growth. Refer if present. Consider maltreatment if there are concerning features.",
+  "If there is faecal impaction, start disimpaction with macrogol (Movicol Paediatric Plain) using an escalating dose regimen. Warn that soiling and pain may initially worsen.",
+  "If the impaction hasn't cleared after 2 weeks, add a stimulant laxative such as senna or sodium picosulfate. Don't use rectal treatments unless oral fails (specialist).",
+  "Once disimpacted, start maintenance macrogol (adjusted to effect). Continue for several weeks after regular bowel habit returns, then reduce gradually over months. Add or switch to a stimulant if macrogol alone is not enough. Use lactulose if macrogol not tolerated.",
+  "Support with diet (fibre, fruit), plenty of fluids, regular toilet sitting after meals and reward systems. Refer to paediatrics if not responding after 3 months of optimal treatment."
+ ],
+ "cks-cmpa": [
+  "If an IgE-mediated allergy is suspected (symptoms within minutes to 2 hours: urticaria, angio-oedema, vomiting, wheeze), refer to a paediatric allergy service and advise strict avoidance in the meantime.",
+  "For systemic reactions or anaphylaxis, give emergency treatment (IM adrenaline) and admit. Specialists will advise on adrenaline auto-injectors and an allergy action plan.",
+  "For suspected non-IgE allergy (delayed vomiting, reflux, diarrhoea, blood in stool, colic, eczema), do a 2–4 week trial of cow's milk exclusion. Formula-fed babies: extensively hydrolysed formula (Nutramigen, Aptamil Pepti); amino acid formula (Neocate, Nutramigen Puramino) if severe or no response. Breastfed: mother excludes dairy and takes calcium and vitamin D.",
+  "Then reintroduce cow's milk to confirm the diagnosis. If symptoms return, continue exclusion; if not, it was not cow's milk allergy.",
+  "Refer to a dietitian. Review every 6–12 months and, for non-IgE allergy, reintroduce milk gradually using a milk ladder from about 9–12 months, as most children outgrow it."
+ ],
+ "cks-eolchild": [
+  "End of life care for children is led by a specialist paediatric palliative care team. The GP helps coordinate care at home, supports the family and is a link between services.",
+  "Make sure an advance care plan is in place covering preferred place of care and death, resuscitation and treatment decisions, and is shared with ambulance, hospital, school and out-of-hours services.",
+  "Arrange anticipatory medicines as recommended by specialists, with weight-based doses: for example morphine or diamorphine for pain or breathlessness, midazolam for seizures or agitation, an antiemetic, and glycopyrronium for secretions.",
+  "Treat symptoms according to the specialist plan, and seek advice early if symptoms are not controlled.",
+  "Offer bereavement support to parents, siblings and wider family, both before and after death. Know the local procedures for an expected child death (child death review)."
+ ],
+ "cks-falter": [
+  "Reassure parents if a newborn has lost less than 10% of birth weight: this is normal and most return to birth weight by 3 weeks.",
+  "If loss is over 10% or birth weight is not regained by 3 weeks, assess the infant for illness and observe a feed (breastfeeding technique). Offer feeding support. Use formula supplements only after discussion. Refer if unwell.",
+  "After the early days, faltering growth is a fall across centile spaces: 1 or more if birth weight was below the 9th centile, 2 or more if between the 9th and 91st, 3 or more if above the 91st, or current weight below the 2nd centile.",
+  "Assess the feeding and dietary history, observe a meal, look for signs of illness (diarrhoea, vomiting, breathlessness), developmental problems and safeguarding concerns. Measure length and parental heights. Consider a urine test for UTI; other bloods only if indicated (e.g. coeliac screen).",
+  "Plan with the family: feeding support, food diary, regular weighing with the health visitor. Refer to paediatrics if the child is unwell, has red flags, persistent faltering despite intervention, or suspected organic cause or neglect."
+ ],
+ "cks-fevermx": [
+  "If the child can be managed at home, look for and treat the cause of fever. Don't prescribe oral antibiotics to a child with fever and no apparent source.",
+  "Use paracetamol or ibuprofen only if the child is distressed. Don't give both at the same time; consider switching to the other if distress continues, and alternate only if distress persists before the next dose is due.",
+  "Don't give antipyretics just to lower the temperature, or to prevent febrile seizures (they don't). Don't use aspirin in under-16s (Reye's syndrome). Don't use tepid sponging.",
+  "Advise regular fluids, checking the child during the night and looking for a non-blanching rash. Keep the child away from nursery or school while febrile.",
+  "Safety-net clearly: seek help if the child has a fit, develops a non-blanching rash, gets worse, has fever lasting 5 days or more, shows signs of dehydration, or if parents are more worried than before."
+ ],
+ "cks-feverrisk": [
+  "In under-5s with fever, measure temperature, heart rate, respiratory rate, capillary refill time and assess hydration. Use the NICE traffic light system (colour, activity, respiratory, circulation/hydration, other).",
+  "Refer urgently if there are any red features: for example pale or mottled, unrousable, weak high-pitched cry, grunting, RR over 60, reduced skin turgor, non-blanching rash, bulging fontanelle, neck stiffness, focal seizures, or age under 3 months with temperature 38°C or more. Call 999 if life-threatening.",
+  "With amber features (e.g. age 3–6 months with 39°C+, reduced activity, nasal flaring, tachycardia, CRT 3 seconds or more, dry mouth, poor feeding, fever 5+ days, rigors), assess face to face and either refer or provide a safety-net with arranged follow-up.",
+  "If only green features, manage at home with clear safety-net advice.",
+  "Look for a source: meningococcal disease (non-blanching rash), UTI (send urine), pneumonia, septic arthritis. Consider Kawasaki disease if fever lasts 5 days or more (conjunctivitis, red lips, rash, swollen hands/feet, lymphadenopathy)."
+ ],
+ "cks-tineacap": [
+  "Confirm the diagnosis by sending scalp scrapings, plucked hairs or brushings for microscopy and culture before starting treatment.",
+  "Treat with an oral antifungal, as topical treatment alone doesn't cure scalp ringworm. Terbinafine for Trichophyton tonsurans (the commonest UK cause; off-label in children), or griseofulvin for Microsporum infection. Don't wait for culture if clinically certain.",
+  "Use an antifungal shampoo (ketoconazole 2% or selenium sulfide) twice a week for 2–4 weeks to reduce spore shedding, for the child and household contacts.",
+  "A kerion (painful boggy swelling) needs oral antifungal treatment and sometimes specialist referral. Check family members for infection and consider animal contact (Microsporum canis from cats and dogs).",
+  "The child does not need to be kept off school once treatment has started. Repeat mycology at the end of treatment; refer to dermatology if not responding."
+ ],
+ "cks-gastroent": [
+  "Admit if the child is shocked, has severe dehydration, bilious or intractable vomiting, acute painful bloody diarrhoea (risk of STEC and haemolytic uraemic syndrome), suspected sepsis or HUS, or cannot tolerate oral rehydration solution.",
+  "Assess hydration using the NICE table (alertness, urine output, skin colour, sunken eyes, tachycardia, CRT). Send a stool sample if there is blood or mucus, diarrhoea for over 7 days, recent travel, immunocompromise or suspected septicaemia.",
+  "If no dehydration, continue breastfeeding and usual feeds, encourage fluids and give oral rehydration solution (Dioralyte) if at higher risk. If clinically dehydrated, give ORS 50 mL/kg over 4 hours plus maintenance fluid, in frequent small amounts, and review.",
+  "Don't give antidiarrhoeals (loperamide) to children. Antibiotics are only needed for specific situations, for example severe Campylobacter or Shigella, or C. difficile (oral vancomycin). Adults may use loperamide if no blood or fever.",
+  "Advise exclusion from school, nursery or work until 48 hours after the last episode of diarrhoea or vomiting, good hand hygiene, and when to seek help (reduced urine, drowsiness, blood in stool)."
+ ],
+ "cks-gordkids": [
+  "Reflux and regurgitation are common in infants and usually resolve by 12 months. If the baby is well and thriving, reassure the parents.",
+  "Refer if there are red flags: bilious or projectile vomiting (pyloric stenosis, obstruction), haematemesis or melaena, faltering growth, onset after 6 months or persisting beyond 1 year, blood in the stool, fever, abdominal distension, or bulging fontanelle.",
+  "For formula-fed infants with frequent regurgitation and distress, first review feeding history and reduce feed volumes if excessive, then try smaller, more frequent feeds, then a thickened formula.",
+  "For breastfed infants, arrange a breastfeeding assessment. If symptoms continue, trial an alginate such as Gaviscon Infant for 1–2 weeks (also an option for formula-fed babies if thickener fails).",
+  "Consider a 4-week trial of a PPI (omeprazole) or H2 receptor antagonist only if there is unexplained feeding difficulty, distressed behaviour or faltering growth, or suspected oesophagitis. Refer if no response or symptoms recur after stopping."
+ ],
+ "cks-hfmd": [
+  "Reassure that hand, foot and mouth disease is usually mild and settles within 7–10 days.",
+  "Advise fluids, a soft diet (avoid hot, spicy or acidic foods), and paracetamol or ibuprofen for pain or fever. Oral gels or sprays can ease mouth ulcers.",
+  "Admit if there are signs of dehydration or neurological complications such as severe headache, confusion, drowsiness, myoclonus or seizures (encephalitis, rare).",
+  "Children don't need to be kept off school or nursery if they feel well. Advise hand washing and not sharing utensils; the virus can be shed in stool for weeks.",
+  "Pregnant women exposed near delivery should tell their midwife, as rarely infection can cause neonatal illness."
+ ],
+ "cks-headlice": [
+  "Only treat if a live louse is found by detection combing. Empty egg cases (nits) alone don't confirm active infection.",
+  "Treatment options are wet combing (Bug Busting) with conditioner and a fine-toothed comb every 4 days for at least 2 weeks, or a physical insecticide such as dimeticone 4% lotion (Hedrin), applied twice, 7 days apart.",
+  "If the first option fails, try another approach: a different physical agent (e.g. isopropyl myristate) or malathion 0.5% aqueous liquid.",
+  "Check all household members and close contacts, and treat on the same day only those with live lice. Prophylactic treatment isn't recommended.",
+  "Children should not be excluded from school. If treatment fails, check whether it was applied correctly, whether reinfection occurred, or resistance, and then use a different treatment."
+ ],
+ "cks-immkids": [
+  "At 8 weeks: 6-in-1 vaccine (DTaP/IPV/Hib/HepB), MenB vaccine (give prophylactic paracetamol) and oral rotavirus vaccine. Check the SCID newborn screening result before the first rotavirus dose and don't give it if the mother had biologics in pregnancy.",
+  "At 12 weeks: 6-in-1, MenB (if PCV given now, MenB moves to 16 weeks) and second rotavirus. At 16 weeks: 6-in-1 and PCV. Check the current schedule, as timings were updated from 2025–26.",
+  "Around 1 year: Hib/MenC, MMR (MMRV in the updated schedule), PCV booster and MenB booster.",
+  "Pre-school (about 3 years 4 months): 4-in-1 booster (dTaP/IPV) and the second MMR/MMRV. Children aged 2 to school age get annual nasal flu vaccine (Fluenz); injected vaccine if the nasal one is contraindicated.",
+  "At 12–13 years: HPV vaccine (single dose). At 14 years: Td/IPV booster and MenACWY. Catch up any missed doses; give extra vaccines (BCG, hepatitis B, flu) to risk groups."
+ ],
+ "cks-measles": [
+  "Notify the local UKHSA health protection team on clinical suspicion, without waiting for confirmation, and arrange testing (usually an oral fluid swab).",
+  "Avoid exposing others: see the patient away from the waiting room. Advise staying away from school, nursery or work for 4 days after the rash appears, and avoiding pregnant women, infants and immunocompromised people.",
+  "Admit if the person is seriously unwell: for example pneumonia, severe dehydration, seizures or encephalitis, or if they are immunocompromised, pregnant or a young infant.",
+  "Most people need only supportive care: fluids and paracetamol or ibuprofen. Safety-net for complications such as otitis media, pneumonia and encephalitis.",
+  "For contacts, check MMR status. Unvaccinated contacts can have MMR within 72 hours of exposure. Health protection teams may give human normal immunoglobulin to vulnerable contacts (pregnant, immunocompromised, infants) within 6 days."
+ ],
+ "cks-menin": [
+  "Arrange emergency transfer to hospital by calling 999 for anyone with suspected bacterial meningitis or meningococcal disease (fever with non-blanching rash, neck stiffness, altered consciousness).",
+  "Give parenteral benzylpenicillin as soon as possible for suspected meningococcal disease, and for suspected bacterial meningitis if there will be a significant delay in reaching hospital, but don't let this delay transfer.",
+  "Benzylpenicillin doses (IM or IV): under 1 year 300 mg, 1–9 years 600 mg, 10 years and over 1.2 g. Don't give if there is a history of anaphylaxis to penicillin.",
+  "Notify UKHSA on clinical suspicion. The health protection team identifies close contacts and arranges antibiotic prophylaxis (usually single-dose ciprofloxacin) and vaccination if needed.",
+  "After discharge, ensure a formal hearing assessment and follow-up for complications such as neurological deficit, amputation, scarring, and psychological effects."
+ ],
+ "cks-mumps": [
+  "Mumps is notifiable: inform the local health protection team on clinical suspicion and arrange an oral fluid swab for confirmation.",
+  "Treat symptoms with fluids, paracetamol or ibuprofen, and warm or cold packs on swollen glands. Avoid acidic foods if chewing is painful.",
+  "Advise staying off school or work for 5 days after the parotid swelling begins.",
+  "Watch for complications: orchitis (rest, analgesia, scrotal support; refer if torsion can't be excluded), viral meningitis or encephalitis, pancreatitis and hearing loss. Admit if severe.",
+  "Check MMR status. Offer MMR to the patient once recovered if not fully vaccinated, and to unvaccinated contacts (it won't prevent infection after exposure but protects in future)."
+ ],
+ "cks-nappy": [
+  "First give general advice: leave the nappy off as long as possible, change frequently, use super-absorbent disposable nappies, clean gently with water, and apply a barrier preparation (zinc oxide or white soft paraffin) at each change.",
+  "If the rash is inflamed and causing discomfort, add hydrocortisone 1% cream once or twice a day for up to 7 days.",
+  "If there are features of candida (bright red rash in skin folds with satellite spots), use a topical imidazole such as clotrimazole cream until 7–10 days after the rash has gone. Apply barrier cream separately, not at the same time. Consider oral thrush in the baby or nipple thrush in the mother.",
+  "If bacterial infection is suspected (blisters, pustules, crusting, fever), take a swab and give an oral antibiotic such as flucloxacillin (clarithromycin if allergic to penicillin).",
+  "If the rash persists, reconsider the diagnosis (seborrhoeic dermatitis, psoriasis, atopic eczema, rarely zinc deficiency or Langerhans cell histiocytosis) and consider neglect if care is poor."
+ ],
+ "cks-osgood": [
+  "Diagnose clinically: an active adolescent (often 10–15, during a growth spurt) with anterior knee pain and a tender bony lump over the tibial tuberosity, worse with running, jumping and kneeling.",
+  "Reassure that it is self-limiting and usually resolves within 12–24 months when growth finishes, though the bump may remain.",
+  "Advise reducing activities that provoke pain (rather than stopping all sport), ice after activity, and paracetamol or ibuprofen for pain.",
+  "Recommend quadriceps and hamstring stretching and strengthening; refer to physiotherapy if symptoms persist. A knee strap may help.",
+  "X-ray or refer if features are atypical: pain at rest or at night, swelling of the joint, systemic upset, or failure to improve, to exclude tumour, infection or fracture."
+ ],
+ "cks-aom": [
+  "Admit people with severe systemic infection or complications such as mastoiditis, meningitis, intracranial abscess or facial nerve palsy, and children under 3 months with a temperature of 38°C or more.",
+  "Most acute otitis media resolves without antibiotics within about 3 days (up to a week). Advise paracetamol or ibuprofen for pain and fever, and offer no antibiotic or a back-up prescription.",
+  "Consider phenazone with lidocaine ear drops (Otigo) for pain if there is no eardrum perforation or grommet.",
+  "Give an immediate antibiotic if the child is systemically unwell, at high risk of complications, under 2 years with bilateral infection, or has otorrhoea. First choice is amoxicillin for 5–7 days.",
+  "For penicillin allergy, use clarithromycin (erythromycin in pregnancy). If symptoms worsen or don't improve after 2–3 days on antibiotics, switch to co-amoxiclav. Refer recurrent AOM to ENT."
+ ],
+ "cks-csom": [
+  "Refer people with chronic ear discharge through a perforated eardrum to ENT for microsuction, assessment and to exclude cholesteatoma.",
+  "An ENT specialist may recommend topical quinolone drops such as ciprofloxacin (off-label in children) after aural toilet. Avoid aminoglycoside drops (gentamicin) when the eardrum is perforated, because of ototoxicity, unless specialist-advised.",
+  "Advise keeping the ear dry: avoid swimming, and protect the ear during showers (cotton wool with petroleum jelly).",
+  "Refer urgently if there are signs of complications: mastoiditis, facial nerve palsy, vertigo, severe headache, or neurological signs.",
+  "Arrange hearing assessment, especially in children where hearing loss can affect speech and education."
+ ],
+ "cks-ome": [
+  "Most glue ear resolves without treatment. Use active observation for 3 months.",
+  "Refer for audiology assessment if there are concerns about hearing. Advise the family and school on communication strategies (face the child, reduce background noise).",
+  "Consider autoinflation (blowing up a balloon through the nose) in children aged over 3 who can cooperate, during active observation. Don't use antibiotics, antihistamines, decongestants or steroids.",
+  "Refer to ENT if bilateral OME and hearing loss persist after 3 months. Options are grommets (ventilation tubes) or hearing aids.",
+  "Refer earlier for children with Down syndrome or cleft palate, or with significant speech, language, developmental or behavioural problems. In adults, unilateral OME needs ENT referral to exclude a postnasal space tumour."
+ ],
+ "cks-scarlet": [
+  "Scarlet fever is notifiable: tell the local UKHSA health protection team on clinical suspicion. Consider a throat swab to confirm.",
+  "Treat with phenoxymethylpenicillin for 10 days. If allergic to penicillin, use clarithromycin (azithromycin is an alternative).",
+  "Advise staying away from school, nursery or work until 24 hours after starting antibiotics.",
+  "Safety-net for complications: invasive group A strep (high fever, severe muscle pain, spreading painful skin, signs of sepsis) → urgent admission; later rheumatic fever or post-streptococcal glomerulonephritis.",
+  "Children with concurrent chickenpox and scarlet fever, or outbreaks in nurseries and care homes, need discussion with the health protection team because of the higher risk of invasive infection."
+ ],
+ "cks-sebderm": [
+  "In infants, reassure that cradle cap is harmless, not contagious and usually clears within a few months. Advise massaging an emollient into the scalp, loosening scales with a soft brush, and washing with baby shampoo.",
+  "If it doesn't settle or involves the nappy area or body, use clotrimazole 1% or miconazole 2% cream. Add hydrocortisone 1% cream for a short course if inflamed.",
+  "In adults with scalp or beard involvement, use ketoconazole 2% shampoo twice a week for 4 weeks, then once every 1–2 weeks to prevent recurrence. Other options include selenium sulfide or zinc pyrithione shampoos; add a topical steroid scalp application (betamethasone) for itch.",
+  "For the face and body, use ketoconazole 2% cream once or twice daily for 4 weeks. Add hydrocortisone 1% for up to 1–2 weeks if inflamed. Explain it is chronic and relapsing.",
+  "If severe, widespread or unresponsive, consider underlying conditions (HIV, Parkinson's disease) and refer to dermatology."
+ ],
+ "cks-squint": [
+  "Refer all children with a suspected squint to an orthoptist or paediatric ophthalmology. Intermittent squint can be normal under 3 months, but persistent or later squint needs referral.",
+  "Refer urgently (same day) if the squint is new and associated with headache, vomiting, papilloedema, other neurological signs, or an abnormal or absent red reflex (retinoblastoma, cataract).",
+  "Examine the red reflex, corneal light reflex and do a cover test. A normal exam doesn't exclude squint if parents are concerned.",
+  "Specialist treatment focuses on preventing amblyopia: glasses for refractive error, then patching the good eye or atropine drops to blur it.",
+  "Surgery may be needed to realign the eyes. Ongoing follow-up continues until visual maturity (about age 7–8)."
+ ],
+ "cks-teething": [
+  "Reassure parents that teething is normal. It can cause irritability, drooling, gnawing and red cheeks, but doesn't cause high fever or diarrhoea.",
+  "Suggest comfort measures: chilled (not frozen) teething rings, rubbing the gums with a clean finger, and sugar-free teething foods (from about 6 months).",
+  "Paracetamol or ibuprofen can be used if the baby is distressed, at doses for age and weight (ibuprofen from 3 months and over 5 kg).",
+  "Avoid teething gels containing choline salicylate (Reye's risk in under 16s) and lidocaine gels in young children, and advise against amber teething necklaces (choking and strangulation risk).",
+  "If the baby has a fever or seems unwell, look for another cause. Begin brushing with fluoride toothpaste (smear) as soon as teeth appear and register with a dentist."
+ ],
+ "cks-thread": [
+  "Treat all household members at the same time (even without symptoms) with mebendazole as a single dose; repeat after 2 weeks if infection persists.",
+  "For children under 6 months and pregnant women (especially in the first trimester), use hygiene measures alone for 6 weeks. Mebendazole is off-label in children aged 6 months to 2 years.",
+  "Hygiene measures for at least 2 weeks: wash hands and scrub nails before eating and after the toilet, keep nails short, bath in the morning, wear close-fitting underwear at night, wash sleepwear and bedding, damp dust and vacuum.",
+  "If symptoms persist, check adherence to hygiene measures and treat again. Consider other causes of anal itch.",
+  "Children don't need to be kept off school."
+ ],
+ "cks-utichild": [
+  "Refer infants under 3 months with suspected UTI urgently to a paediatric specialist for parenteral antibiotics.",
+  "Refer urgently if the child is at high risk of serious illness (traffic light red) or has acute pyelonephritis with systemic upset. Always send a urine sample for culture in children.",
+  "For lower UTI in children aged 3 months and over, give an oral antibiotic for 3 days: trimethoprim (if low risk of resistance) or nitrofurantoin; alternatives are amoxicillin (only if culture shows sensitivity) or cefalexin. Advise to return if not better in 24–48 hours.",
+  "For upper UTI in children 3 months and over, use cefalexin or co-amoxiclav for 7–10 days, and consider referral for assessment.",
+  "Arrange ultrasound and further imaging for atypical (seriously ill, poor flow, abdominal mass, raised creatinine, septicaemia, non-E. coli, no response in 48 hours) or recurrent UTI per NICE guidance. Don't routinely give antibiotic prophylaxis after a first UTI."
+ ]
+});

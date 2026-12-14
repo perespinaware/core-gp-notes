@@ -1537,3 +1537,303 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-limp": {
+  "h": "When to suspect",
+  "p": [
+   "Child suddenly reluctant to walk or bear weight",
+   "Recent viral illness then hip pain (transient synovitis)",
+   "Fever plus hot, immobile joint (septic arthritis)",
+   "Obese adolescent with hip or knee pain (SUFE); knee pain can be referred hip pain"
+  ]
+ },
+ "cks-autismcyp": {
+  "h": "When to suspect",
+  "p": [
+   "Delayed or absent speech, not responding to name",
+   "Limited eye contact, pointing or shared attention",
+   "Repetitive behaviours, rigid routines, intense narrow interests",
+   "Sensory sensitivity; loss of previously acquired skills"
+  ]
+ },
+ "cks-bedwetting": {
+  "h": "When to suspect",
+  "p": [
+   "Child aged 5+ wetting at night",
+   "Secondary onset after being dry for 6 months",
+   "Daytime urgency or wetting suggests bladder dysfunction",
+   "Polyuria, thirst, weight loss — check for diabetes"
+  ]
+ },
+ "cks-bruising": {
+  "h": "When to suspect",
+  "p": [
+   "Bruises in a non-mobile infant",
+   "Bruises on ears, neck, cheeks, buttocks or patterned",
+   "Petechiae with pallor, lethargy or lymphadenopathy",
+   "Excessive bleeding after dental work or heavy periods"
+  ]
+ },
+ "cks-maltreat": {
+  "h": "When to suspect",
+  "p": [
+   "Injury inconsistent with history or development",
+   "Delay in seeking help; repeated attendances",
+   "Neglect: poor hygiene, missed immunizations, untreated dental decay",
+   "Sexualised behaviour, STI or pregnancy in a young child"
+  ]
+ },
+ "cks-colic": {
+  "h": "When to suspect",
+  "p": [
+   "Well, thriving baby under 3 months",
+   "Crying over 3 hours a day, 3+ days a week, often evenings",
+   "Drawing up legs, red face, hard to console",
+   "Normal examination and weight gain"
+  ]
+ },
+ "cks-mskkids": {
+  "h": "When to suspect",
+  "p": [
+   "Bow legs under 3 or knock knees 3–7 that are symmetrical",
+   "Asymmetry or worsening deformity",
+   "Toe walking beyond age 3",
+   "Back pain with night pain or neurological signs"
+  ]
+ },
+ "cks-constipkids": {
+  "h": "When to suspect",
+  "p": [
+   "Fewer than 3 stools a week, hard large stools",
+   "Pain or straining, stool withholding, overflow soiling",
+   "Palpable faecal mass",
+   "Started from birth — think Hirschsprung disease"
+  ]
+ },
+ "cks-cmpa": {
+  "h": "When to suspect",
+  "p": [
+   "Symptoms after starting formula or dairy",
+   "Eczema, reflux, vomiting, diarrhoea or blood in stool",
+   "Urticaria or swelling within minutes of milk",
+   "Faltering growth with GI symptoms"
+  ]
+ },
+ "cks-eolchild": {
+  "h": "When to suspect",
+  "p": [
+   "Life-limiting condition with deterioration",
+   "Increasing symptoms or hospital admissions",
+   "Family wish to discuss future care",
+   "Last days: reduced intake, sleeping more"
+  ]
+ },
+ "cks-falter": {
+  "h": "When to suspect",
+  "p": [
+   "Weight crossing down centile lines",
+   "Feeding difficulties, vomiting, diarrhoea",
+   "Not regained birthweight by 3 weeks",
+   "Developmental delay or concerns about care"
+  ]
+ },
+ "cks-fevermx": {
+  "h": "When to suspect",
+  "p": [
+   "Temperature 38°C or more",
+   "Distressed child with fever",
+   "Fever without focus in under-5s needs traffic light assessment",
+   "Fever 5 days or more — consider Kawasaki disease"
+  ]
+ },
+ "cks-feverrisk": {
+  "h": "When to suspect",
+  "p": [
+   "Fever in a child under 5",
+   "Child pale, drowsy or not responding normally",
+   "Non-blanching rash with fever",
+   "Fever 5 days or more"
+  ]
+ },
+ "cks-tineacap": {
+  "h": "When to suspect",
+  "p": [
+   "Scaly patches with hair loss in a child",
+   "Broken hairs, black dots",
+   "Boggy, pus-filled swelling (kerion)",
+   "Enlarged occipital lymph nodes"
+  ]
+ },
+ "cks-gastroent": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden diarrhoea with or without vomiting",
+   "Contacts with similar symptoms",
+   "Reduced urine output, lethargy, sunken eyes",
+   "Bloody diarrhoea — consider STEC, HUS risk"
+  ]
+ },
+ "cks-gordkids": {
+  "h": "When to suspect",
+  "p": [
+   "Effortless posseting after feeds in a thriving baby",
+   "Crying, back arching, feed refusal",
+   "Projectile vomiting at 2–8 weeks — think pyloric stenosis",
+   "Bilious vomiting — surgical emergency"
+  ]
+ },
+ "cks-hfmd": {
+  "h": "When to suspect",
+  "p": [
+   "Young child with fever and sore mouth",
+   "Mouth ulcers plus vesicles on hands and feet",
+   "Rash on buttocks or genitals",
+   "Outbreaks in nurseries"
+  ]
+ },
+ "cks-headlice": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy scalp in school-age child",
+   "Live lice seen on detection combing",
+   "Nits close to scalp",
+   "Others in the household affected"
+  ]
+ },
+ "cks-immkids": {
+  "h": "When to suspect",
+  "p": [
+   "Child with missed or incomplete immunizations",
+   "New arrivals with unknown immunization history",
+   "Risk groups needing extra vaccines (asplenia, prematurity, TB risk)",
+   "Parental hesitancy — discuss concerns"
+  ]
+ },
+ "cks-measles": {
+  "h": "When to suspect",
+  "p": [
+   "Fever, cough, coryza, conjunctivitis",
+   "Maculopapular rash starting behind ears and spreading down",
+   "Koplik spots on buccal mucosa",
+   "Unvaccinated child or travel/outbreak link"
+  ]
+ },
+ "cks-menin": {
+  "h": "When to suspect",
+  "p": [
+   "Fever with a non-blanching petechial or purpuric rash",
+   "Neck stiffness, photophobia, headache, vomiting",
+   "Drowsy, irritable or floppy child; bulging fontanelle",
+   "Cold hands and feet, leg pain, mottled skin (early sepsis)"
+  ]
+ },
+ "cks-mumps": {
+  "h": "When to suspect",
+  "p": [
+   "Painful swelling of one or both parotid glands",
+   "Fever, headache, malaise before swelling",
+   "Testicular pain and swelling in adolescents/young men",
+   "Unvaccinated person or outbreak (students)"
+  ]
+ },
+ "cks-nappy": {
+  "h": "When to suspect",
+  "p": [
+   "Red rash in the nappy area sparing folds (irritant)",
+   "Rash in folds with satellite lesions (candida)",
+   "Pustules or crusting (bacterial)",
+   "Persistent rash despite treatment"
+  ]
+ },
+ "cks-osgood": {
+  "h": "When to suspect",
+  "p": [
+   "Adolescent with knee pain after sport",
+   "Tender lump over tibial tuberosity",
+   "Pain on kneeling and jumping",
+   "Often during growth spurt; can be bilateral"
+  ]
+ },
+ "cks-aom": {
+  "h": "When to suspect",
+  "p": [
+   "Young child with ear pain or tugging at ear",
+   "Fever, irritability, poor feeding after a cold",
+   "Red, bulging eardrum",
+   "Discharge after sudden pain relief (perforation)"
+  ]
+ },
+ "cks-csom": {
+  "h": "When to suspect",
+  "p": [
+   "Painless ear discharge lasting more than 2 weeks",
+   "Perforated eardrum",
+   "Hearing loss",
+   "Foul discharge — consider cholesteatoma"
+  ]
+ },
+ "cks-ome": {
+  "h": "When to suspect",
+  "p": [
+   "Child with hearing difficulty or inattention",
+   "Speech delay or behavioural problems",
+   "Dull, retracted eardrum with fluid level",
+   "Recurrent ear infections"
+  ]
+ },
+ "cks-scarlet": {
+  "h": "When to suspect",
+  "p": [
+   "Sore throat, fever, headache",
+   "Sandpaper-like rash on trunk, spreading",
+   "Strawberry tongue, flushed cheeks with perioral pallor",
+   "Peeling of fingertips later"
+  ]
+ },
+ "cks-sebderm": {
+  "h": "When to suspect",
+  "p": [
+   "Greasy yellow scales on infant scalp (cradle cap)",
+   "Red scaly rash on nasolabial folds, eyebrows, behind ears",
+   "Dandruff with itch",
+   "Severe sudden onset in adults — consider HIV"
+  ]
+ },
+ "cks-squint": {
+  "h": "When to suspect",
+  "p": [
+   "Eye turning in or out",
+   "Parents notice eyes not looking the same way",
+   "Head tilt or closing one eye",
+   "White or abnormal red reflex — urgent"
+  ]
+ },
+ "cks-teething": {
+  "h": "When to suspect",
+  "p": [
+   "Baby 6–24 months with gum rubbing and dribbling",
+   "Irritability with emerging tooth",
+   "Mild temperature only",
+   "Fever or diarrhoea — look for other cause"
+  ]
+ },
+ "cks-thread": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy bottom, especially at night",
+   "Disturbed sleep and irritability in a child",
+   "Worms seen around anus or in stool",
+   "Vulval itch in girls"
+  ]
+ },
+ "cks-utichild": {
+  "h": "When to suspect",
+  "p": [
+   "Fever without focus in young child",
+   "Vomiting, poor feeding, lethargy in infants",
+   "Dysuria, frequency, abdominal pain, new wetting",
+   "Recurrent unexplained fever"
+  ]
+ }
+});
