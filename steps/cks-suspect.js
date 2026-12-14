@@ -1837,3 +1837,339 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-acne": {
+  "h": "When to suspect",
+  "p": [
+   "Comedones (blackheads, whiteheads) on face, chest, back",
+   "Papules and pustules in adolescents",
+   "Nodules, cysts and scarring (severe)",
+   "Acne in adult women — think PCOS (hirsutism, irregular periods)"
+  ]
+ },
+ "cks-alopeciaareata": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden round patch of hair loss",
+   "Exclamation mark hairs at margins",
+   "Nail pitting",
+   "Personal or family history of autoimmune disease"
+  ]
+ },
+ "cks-anaphylaxis": {
+  "h": "When to suspect",
+  "p": [
+   "Rapid onset airway, breathing or circulation problems after a trigger",
+   "Swelling of lips, tongue, throat with urticaria",
+   "Swelling without itch or hives on an ACE inhibitor",
+   "Recurrent swelling, family history — hereditary angio-oedema"
+  ]
+ },
+ "cks-boils": {
+  "h": "When to suspect",
+  "p": [
+   "Painful red nodule around hair follicle",
+   "Pus-filled lump (fluctuant)",
+   "Multiple interconnected boils (carbuncle) on back of neck",
+   "Recurrent boils — diabetes, PVL, carriage"
+  ]
+ },
+ "cks-burns": {
+  "h": "When to suspect",
+  "p": [
+   "Erythema, blistering or white/charred skin after heat exposure",
+   "Burns pattern suggesting immersion or contact in a child",
+   "Smoke exposure, hoarse voice, soot — inhalation injury",
+   "Unwell child with small burn — toxic shock"
+  ]
+ },
+ "cks-candidaskin": {
+  "h": "When to suspect",
+  "p": [
+   "Red, moist rash in groin, under breasts or skin folds",
+   "Satellite papules or pustules",
+   "Obesity, diabetes, recent antibiotics",
+   "Angular cheilitis, nappy area"
+  ]
+ },
+ "cks-cellulitis": {
+  "h": "When to suspect",
+  "p": [
+   "Unilateral hot, red, tender, swollen skin, often lower leg",
+   "Fever, malaise",
+   "Break in skin or athlete's foot as entry point",
+   "Bilateral red legs — consider venous eczema"
+  ]
+ },
+ "cks-chickenpox": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy vesicular rash, crops in different stages",
+   "Spreads from trunk to face and limbs",
+   "Mild fever and malaise beforehand",
+   "Contact with chickenpox or shingles 10–21 days earlier"
+  ]
+ },
+ "cks-chilblains": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy, painful red-purple swellings on toes or fingers",
+   "Appear hours after cold exposure",
+   "Recurring each winter",
+   "Persistent or with joint pains — consider lupus"
+  ]
+ },
+ "cks-contactderm": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy, red, scaly rash where skin touched a substance",
+   "Hand dermatitis in wet work (healthcare, hairdressing)",
+   "Rash under jewellery or watch (nickel)",
+   "Eyelid or facial rash after cosmetics or hair dye"
+  ]
+ },
+ "cks-dupuytren": {
+  "h": "When to suspect",
+  "p": [
+   "Painless palmar nodule or cord",
+   "Fingers gradually bending into palm",
+   "Cannot lay hand flat on a table",
+   "Family history, men over 50, alcohol, diabetes"
+  ]
+ },
+ "cks-eczema": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy, dry skin with flexural rash",
+   "Personal or family history of atopy (asthma, hay fever)",
+   "Infant facial and extensor rash",
+   "Rapidly worsening painful eczema with punched-out erosions (herpeticum)"
+  ]
+ },
+ "cks-onycho": {
+  "h": "When to suspect",
+  "p": [
+   "Thickened, discoloured (yellow-white) nail",
+   "Crumbling nail, onycholysis",
+   "Toenails affected, athlete's foot",
+   "Diabetes or peripheral vascular disease"
+  ]
+ },
+ "cks-tineacorp": {
+  "h": "When to suspect",
+  "p": [
+   "Ring-shaped scaly rash with clear centre",
+   "Itchy rash in the groin sparing the scrotum",
+   "Contact with pets or contact sports",
+   "Spreading after steroid cream (tinea incognito)"
+  ]
+ },
+ "cks-tineapedis": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy, scaly, macerated skin between toes",
+   "Cracked skin on sole (moccasin pattern)",
+   "Sports, communal showers",
+   "Recurrent leg cellulitis"
+  ]
+ },
+ "cks-hyperhidrosis": {
+  "h": "When to suspect",
+  "p": [
+   "Excessive sweating of axillae, palms or soles",
+   "Starts in childhood or adolescence, family history",
+   "Generalised or night sweats — look for a cause",
+   "Weight loss, fever — exclude lymphoma, TB"
+  ]
+ },
+ "cks-impetigo": {
+  "h": "When to suspect",
+  "p": [
+   "Golden-crusted sores around nose and mouth",
+   "Young children, spreads quickly",
+   "Blisters that burst leaving raw areas (bullous)",
+   "Secondary to eczema, scabies or insect bites"
+  ]
+ },
+ "cks-itch": {
+  "h": "When to suspect",
+  "p": [
+   "Widespread itch without visible rash",
+   "Itch worse after a hot bath (polycythaemia)",
+   "Itch with jaundice, weight loss, night sweats",
+   "Older person with very dry skin"
+  ]
+ },
+ "cks-legulcer": {
+  "h": "When to suspect",
+  "p": [
+   "Shallow ulcer near the medial malleolus",
+   "Varicose veins, ankle oedema, venous eczema",
+   "Brown pigmentation (haemosiderin), lipodermatosclerosis",
+   "Ulcer not healing after 2 weeks"
+  ]
+ },
+ "cks-lyme": {
+  "h": "When to suspect",
+  "p": [
+   "Expanding red rash with central clearing after tick bite",
+   "Walking in woodland or moorland",
+   "Flu-like illness",
+   "Facial palsy or joint swelling after tick exposure"
+  ]
+ },
+ "cks-mphl": {
+  "h": "When to suspect",
+  "p": [
+   "Receding hairline at temples",
+   "Thinning at crown",
+   "Family history",
+   "Starts any time after puberty"
+  ]
+ },
+ "cks-melanoma": {
+  "h": "When to suspect",
+  "p": [
+   "New mole or change in size, shape or colour of existing mole",
+   "Irregular border and multiple colours",
+   "Bleeding, itching or crusting mole",
+   "Many moles, fair skin, sunburn history, family history"
+  ]
+ },
+ "cks-molluscum": {
+  "h": "When to suspect",
+  "p": [
+   "Small pearly papules with central dimple",
+   "Clusters on trunk, armpits, limbs in children",
+   "Spread to contacts, siblings",
+   "Extensive in adults — think HIV"
+  ]
+ },
+ "cks-oe": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy, painful ear canal with discharge",
+   "Pain on moving the tragus or pinna",
+   "Swimmers, eczema, hearing aids",
+   "Severe pain in elderly diabetic — malignant otitis externa"
+  ]
+ },
+ "cks-malulcer": {
+  "h": "When to suspect",
+  "p": [
+   "Cancer growing through the skin",
+   "Malodorous, exudating wound",
+   "Bleeding from tumour surface",
+   "Breast, head and neck cancers commonly"
+  ]
+ },
+ "cks-paronychia": {
+  "h": "When to suspect",
+  "p": [
+   "Painful red swollen nail fold",
+   "Pus under nail fold",
+   "Nail biting, manicure, wet work",
+   "Vesicles — herpetic whitlow instead"
+  ]
+ },
+ "cks-pityriasisrosea": {
+  "h": "When to suspect",
+  "p": [
+   "Single oval patch then widespread smaller patches",
+   "Trunk rash in Christmas tree pattern",
+   "Young adults, preceding viral illness",
+   "Palm and sole involvement — consider syphilis"
+  ]
+ },
+ "cks-pityriasisvers": {
+  "h": "When to suspect",
+  "p": [
+   "Scaly patches of altered pigment on trunk",
+   "Patches don't tan in summer",
+   "Young adults, warm humid climate",
+   "Mild itch"
+  ]
+ },
+ "cks-pressure": {
+  "h": "When to suspect",
+  "p": [
+   "Red, non-blanching skin over sacrum, heels, hips",
+   "Immobile, bedbound or wheelchair user",
+   "Malnourished, incontinent, frail",
+   "Deep ulcer with bone visible"
+  ]
+ },
+ "cks-psoriasis": {
+  "h": "When to suspect",
+  "p": [
+   "Well-defined red plaques with silvery scale on elbows, knees, scalp",
+   "Nail pitting, onycholysis",
+   "Guttate rash after strep throat",
+   "Joint pain or dactylitis — psoriatic arthritis"
+  ]
+ },
+ "cks-rosacea": {
+  "h": "When to suspect",
+  "p": [
+   "Facial flushing and persistent redness of cheeks and nose",
+   "Papules and pustules without comedones",
+   "Telangiectasia",
+   "Gritty eyes, blepharitis; thickened nose (rhinophyma)"
+  ]
+ },
+ "cks-scabies": {
+  "h": "When to suspect",
+  "p": [
+   "Intense itch, worse at night",
+   "Burrows in finger webs, wrists, genitals",
+   "Household members also itchy",
+   "Crusted lesions in elderly or immunocompromised"
+  ]
+ },
+ "cks-shingles": {
+  "h": "When to suspect",
+  "p": [
+   "Painful dermatomal vesicular rash, not crossing midline",
+   "Pain or tingling days before rash",
+   "Older or immunocompromised person",
+   "Rash on tip of nose — eye involvement"
+  ]
+ },
+ "cks-urticaria": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy wheals that come and go within 24 hours",
+   "Swelling of lips or eyelids",
+   "After food, drugs, infection",
+   "Daily hives for over 6 weeks (chronic)"
+  ]
+ },
+ "cks-vitiligo": {
+  "h": "When to suspect",
+  "p": [
+   "Well-defined white patches on hands, face, around body openings",
+   "Symmetrical, gradually spreading",
+   "Personal or family history of autoimmune disease",
+   "More noticeable on darker skin or after tanning"
+  ]
+ },
+ "cks-warts": {
+  "h": "When to suspect",
+  "p": [
+   "Rough raised papules on hands or knees",
+   "Painful flattened lesions on soles with black dots (verrucae)",
+   "Children and teenagers",
+   "Extensive warts in immunosuppression"
+  ]
+ },
+ "cks-whitlow": {
+  "h": "When to suspect",
+  "p": [
+   "Throbbing tense fingertip pad (felon)",
+   "Vesicles on finger with burning pain (herpetic)",
+   "Healthcare workers, children who suck fingers",
+   "Recent cold sore contact"
+  ]
+ }
+});

@@ -1493,3 +1493,265 @@ Object.assign(EXPLAIN,{
   "Arrange ultrasound and further imaging for atypical (seriously ill, poor flow, abdominal mass, raised creatinine, septicaemia, non-E. coli, no response in 48 hours) or recurrent UTI per NICE guidance. Don't routinely give antibiotic prophylaxis after a first UTI."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-acne": [
+  "For any severity of acne, offer a 12-week course of a topical fixed combination: adapalene with benzoyl peroxide (Epiduo), tretinoin with clindamycin (Treclin), or benzoyl peroxide with clindamycin (Duac). Benzoyl peroxide alone is an option if combinations aren't suitable. Topical retinoids are contraindicated in pregnancy.",
+  "For moderate to severe acne, first choice is a topical (adapalene + benzoyl peroxide, or azelaic acid 15–20%) combined with an oral antibiotic: lymecycline or doxycycline, for up to 6 months, reviewing at 12 weeks. Never use an oral antibiotic alone, or combine oral and topical antibiotics.",
+  "In women, a combined oral contraceptive can be used with topical treatment. Co-cyprindiol (Dianette) is an option if other treatments fail; it carries higher VTE risk and should be stopped 3 months after acne is controlled.",
+  "Refer to a consultant dermatologist for oral isotretinoin if acne is severe or nodulocystic, causing scarring or pigmentation, has failed two treatment courses (one including an oral antibiotic), or causes significant psychological distress. Refer urgently to mental health services if there is suicidal risk.",
+  "Once clear, maintain with a topical: adapalene with benzoyl peroxide, or adapalene or azelaic acid alone. Advise a non-alkaline cleanser and avoid picking."
+ ],
+ "cks-alopeciaareata": [
+  "Make a clinical diagnosis: smooth, well-defined patches of hair loss with 'exclamation mark' hairs at the edges, sometimes nail pitting. Check TFTs if there are symptoms, as it is associated with autoimmune thyroid disease.",
+  "Explain that hair often regrows within a year in patchy disease, and that leaving it untreated is a reasonable option.",
+  "For limited patchy hair loss in adults, a potent topical corticosteroid such as betamethasone valerate 0.1% scalp application (or mometasone) for up to 3 months may help.",
+  "Refer to dermatology for children, extensive or total hair loss (alopecia totalis/universalis), diagnostic uncertainty, or no response. Specialists may use intralesional triamcinolone, contact immunotherapy or JAK inhibitors (baricitinib, ritlecitinib).",
+  "Offer psychological support and information (Alopecia UK). Wigs are available on NHS prescription, and eyebrow camouflage may help."
+ ],
+ "cks-anaphylaxis": [
+  "For anaphylaxis, call 999, remove the trigger, lie the person flat with legs raised (sit up if breathing difficulty; pregnant women on left side), and give IM adrenaline 1:1000 into the anterolateral thigh: adults and over 12s 500 micrograms (0.5 mL), age 6–12 years 300 micrograms, under 6 years 150 micrograms.",
+  "Repeat IM adrenaline after 5 minutes if there is no improvement. Give high-flow oxygen and IV fluids if available. Antihistamines and steroids are not first-line treatments.",
+  "Everyone with anaphylaxis needs hospital observation. Afterwards, refer to a specialist allergy service, prescribe two adrenaline auto-injectors (e.g. EpiPen, Jext), train the person and carers, and give an allergy action plan.",
+  "For allergic angio-oedema without anaphylaxis, give a non-sedating antihistamine such as cetirizine or loratadine; add a short course of oral prednisolone if severe. Avoid the trigger.",
+  "If an ACE inhibitor (e.g. ramipril) is suspected, stop it; seek advice before switching to an ARB. Recurrent angio-oedema without urticaria suggests hereditary or acquired C1 esterase inhibitor deficiency: check C4 and refer."
+ ],
+ "cks-boils": [
+  "Small boils usually drain on their own. Advise warm compresses and not squeezing. Antibiotics aren't needed if the person is well.",
+  "Large or fluctuant boils and carbuncles need incision and drainage. Give an antibiotic if there is fever, surrounding cellulitis, a boil on the central face, or the person is at higher risk: flucloxacillin for 7 days (clarithromycin or doxycycline if allergic to penicillin).",
+  "Admit or refer if the person is systemically unwell, immunocompromised, or has a facial boil with spreading infection.",
+  "For recurrent boils, take swabs, check for diabetes (HbA1c), and request PVL testing if there are recurrences, close contacts affected or severe infection.",
+  "For recurrent infection or PVL-positive S. aureus, give a decolonisation regimen: chlorhexidine 4% body wash plus nasal mupirocin 2% (or Naseptin) for 5 days, with household decolonisation and hygiene advice."
+ ],
+ "cks-burns": [
+  "Cool the burn under running cool water for 20 minutes (still useful up to 3 hours after injury). Remove clothing and jewellery unless stuck, keep the person warm, and cover with cling film. Don't use ice or creams.",
+  "Refer to emergency department or burns service for full thickness burns, partial thickness burns over 3% TBSA in adults (2% in children), burns to the face, hands, feet, genitals, perineum or over joints, circumferential burns, chemical, electrical or inhalation injury, and anyone frail, pregnant or with significant comorbidity.",
+  "Consider non-accidental injury in children: burns in non-mobile infants, glove or stocking pattern scalds, cigarette burns, or an inconsistent history. Follow safeguarding procedures.",
+  "For minor superficial burns, clean with water or saline, leave small blisters intact, apply a non-adherent dressing, give analgesia (paracetamol, ibuprofen) and check tetanus immunization. Review at 24–48 hours.",
+  "Refer if the burn hasn't healed within 2 weeks, or if there are signs of infection. Children with burns who become unwell (fever, rash, diarrhoea, vomiting) may have toxic shock syndrome: admit."
+ ],
+ "cks-candidaskin": [
+  "Diagnose clinically (red, moist rash in skin folds with satellite lesions). Take skin scrapings if the diagnosis is uncertain or infection is recurrent.",
+  "Use a topical imidazole (clotrimazole, miconazole or econazole) until 1–2 weeks after the rash has cleared.",
+  "If inflammation and itch are marked, use a combined imidazole with hydrocortisone 1% (e.g. Daktacort, Canesten HC) for up to 7 days, then continue the imidazole alone.",
+  "Treat predisposing factors: keep skin folds clean and dry, weight loss, review steroids and antibiotics, and check for diabetes.",
+  "For extensive or resistant infection, use oral fluconazole. Refer if recurrent despite treatment or the person is immunocompromised."
+ ],
+ "cks-cellulitis": [
+  "Assess severity using the Eron classification. Admit for class III–IV, rapidly spreading infection, signs of sepsis, uncertain diagnosis in the immunocompromised, very young or frail, or periorbital/orbital cellulitis.",
+  "Mark the edge of the erythema. First choice is oral flucloxacillin for 5–7 days. If allergic to penicillin: clarithromycin, erythromycin (in pregnancy) or doxycycline.",
+  "For infection near the eyes or nose, use co-amoxiclav (clarithromycin plus metronidazole if allergic) and consider admission. Cellulitis after a bite → co-amoxiclav.",
+  "Advise rest and elevating the leg, analgesia and fluids. Treat underlying causes such as tinea pedis (toe web cracks), leg oedema or eczema. Exclude DVT and venous eczema as differentials (bilateral 'cellulitis' is rare).",
+  "Review at 2–3 days or sooner if worse. If spreading or not improving, consider admission or IV treatment. For 2 or more episodes a year despite treating risk factors, consider prophylactic phenoxymethylpenicillin (specialist advice)."
+ ],
+ "cks-chickenpox": [
+  "In healthy children, chickenpox is self-limiting. Advise fluids, paracetamol for fever and pain, emollients or calamine for itch, and chlorphenamine for itch in children over 1 year. Avoid NSAIDs (ibuprofen) because of the risk of severe skin infection.",
+  "Children should stay off school or nursery until all spots have crusted over, usually about 5 days after the rash appeared. Avoid contact with pregnant women, newborns and immunocompromised people.",
+  "Consider oral aciclovir for adults and adolescents if started within 24 hours of the rash, especially if severe, smokers or with lung disease. Seek specialist advice for immunocompromised people (IV aciclovir).",
+  "Pregnant women with chickenpox should get urgent specialist advice (oral aciclovir if over 20 weeks and within 24 hours). For non-immune pregnant contacts, check VZV IgG; if not immune, give oral aciclovir or valaciclovir from day 7 to 14 after exposure. Neonates and immunocompromised contacts may need VZIG.",
+  "Admit if there are complications: pneumonia (breathlessness), encephalitis or ataxia, dehydration, secondary bacterial infection or invasive group A strep (spreading redness, high fever), or haemorrhagic rash."
+ ],
+ "cks-chilblains": [
+  "Explain that chilblains usually settle within 1–3 weeks. Keep the whole body warm (layers, gloves, socks), avoid tight footwear and avoid rapid rewarming (heaters, hot water bottles).",
+  "Advise stopping smoking, reducing caffeine and, if possible, avoiding drugs that cause vasoconstriction such as beta-blockers.",
+  "Use simple soothing lotions (calamine, witch hazel) for itch. Ulcerated chilblains should be kept clean and covered, and secondary infection treated.",
+  "For severe or recurrent chilblains, consider nifedipine modified-release (off-label), taken through the cold season.",
+  "If chilblains persist beyond the cold season, ulcerate, or there are systemic symptoms, check for underlying causes such as lupus (chilblain lupus), cryoglobulinaemia, Raynaud's phenomenon or anorexia, and refer."
+ ],
+ "cks-contactderm": [
+  "Identify the likely cause from the history and distribution: irritants (water, soaps, detergents, solvents) or allergens (nickel, fragrances, hair dye, rubber, preservatives). Ask about work, as it may be occupational.",
+  "Advise avoiding the trigger, using emollients frequently and as a soap substitute, and using protective gloves (cotton under rubber).",
+  "Use a topical corticosteroid matched to severity and site: potent (betamethasone valerate 0.1%, mometasone) for hands and body for 1–2 weeks; mild (hydrocortisone 1%) for the face and flexures.",
+  "For severe widespread dermatitis, consider a short course of oral prednisolone. Treat secondary bacterial infection with flucloxacillin.",
+  "Refer to dermatology for patch testing if allergic contact dermatitis is suspected, the cause is unclear, or it doesn't settle with treatment."
+ ],
+ "cks-dupuytren": [
+  "Diagnose clinically: firm nodules or cords in the palm, most often affecting the ring and little fingers, which may draw fingers into flexion.",
+  "If there is no contracture or functional problem, no treatment is needed. Explain the condition and review periodically.",
+  "Refer to a hand surgeon when the person can't place the hand flat on a table (positive tabletop test), there is MCP contracture of about 30° or more, any PIP joint contracture, or it affects function.",
+  "Specialist treatments include percutaneous needle fasciotomy, limited fasciectomy and dermofasciectomy (for recurrent disease).",
+  "Advise on risk factors (alcohol, smoking, diabetes) and explain that recurrence after treatment is common."
+ ],
+ "cks-eczema": [
+  "Prescribe emollients for everyone, in large amounts (250–500 g a week), applied frequently and used as a soap substitute. Continue when the skin is clear.",
+  "Treat flares with a topical corticosteroid according to severity, once or twice daily for 7–14 days: hydrocortisone 1% for mild, clobetasone butyrate 0.05% (Eumovate) for moderate, betamethasone valerate 0.1% or mometasone for severe. Use mild potency on the face and flexures; avoid potent steroids on the face or in young children without specialist advice. Consider weekend 'flare control' for frequent flares.",
+  "For infected eczema, use oral flucloxacillin (clarithromycin if allergic to penicillin) if extensive; topical fusidic acid only for small areas. Painful clustered punched-out erosions suggest eczema herpeticum: start aciclovir and refer the same day.",
+  "For itch, a short course of a sedating antihistamine (chlorphenamine) can help sleep in flares (not under 6 months). In infants with moderate or severe eczema not controlled by treatment, consider cow's milk or other food allergy.",
+  "If not controlled, consider topical tacrolimus or pimecrolimus (especially on the face), or refer to dermatology for phototherapy, systemic treatment (ciclosporin, methotrexate) or biologics such as dupilumab."
+ ],
+ "cks-onycho": [
+  "Confirm the diagnosis by sending nail clippings and scrapings for microscopy and culture before starting treatment, because many nail conditions mimic fungal infection (psoriasis, trauma).",
+  "Treatment isn't always needed if the infection is mild and the person isn't bothered.",
+  "For superficial or distal infection (less than 50% of the nail, no matrix involvement), use amorolfine 5% nail lacquer once or twice weekly for 6 months (fingernails) or 9–12 months (toenails).",
+  "For more extensive dermatophyte infection, oral terbinafine is first choice: 6 weeks to 3 months for fingernails and 3–6 months for toenails. Check LFTs before starting (and FBC/LFT if prolonged); stop if liver symptoms.",
+  "For Candida or non-dermatophyte moulds, use oral itraconazole (pulsed). Treat any tinea pedis at the same time. Refer if treatment fails or the person is immunocompromised."
+ ],
+ "cks-tineacorp": [
+  "Diagnose clinically: a red, scaly ring-shaped patch with an active edge and central clearing. Send skin scrapings if the diagnosis is uncertain, infection is extensive, or there's no response to treatment.",
+  "Use topical terbinafine 1% once or twice daily for 1–2 weeks, or an imidazole such as clotrimazole or miconazole until 1–2 weeks after clearance.",
+  "If very inflamed, a combined imidazole and hydrocortisone 1% can be used for up to 7 days. Avoid steroid alone, which can mask and worsen fungal infection (tinea incognito).",
+  "For extensive infection or failure of topical treatment, use oral terbinafine for 2–4 weeks (itraconazole is an alternative).",
+  "Advise keeping skin clean and dry, not sharing towels, and treating any athlete's foot or infected pets at the same time."
+ ],
+ "cks-tineapedis": [
+  "Treat with topical terbinafine 1% once or twice daily for 1 week, or an imidazole such as clotrimazole for 4 weeks (or until 1–2 weeks after clearance).",
+  "Advise drying carefully between toes, wearing cotton socks and well-ventilated shoes, alternating footwear, and avoiding walking barefoot in communal changing areas.",
+  "If the skin is very inflamed or itchy, use a combined imidazole with mild steroid for up to 7 days.",
+  "If it doesn't respond or is extensive or recurrent, take skin scrapings and consider oral terbinafine. Treat any coexisting nail infection.",
+  "In people with diabetes or peripheral vascular disease, treat promptly as cracked skin is a route for cellulitis, and involve podiatry."
+ ],
+ "cks-hyperhidrosis": [
+  "Look for secondary causes, especially if sweating is generalised, at night, asymmetric or started in adulthood: hyperthyroidism, diabetes, infection (TB), lymphoma, menopause, anxiety, and drugs such as SSRIs. Check TFTs, glucose and FBC as appropriate.",
+  "For primary focal hyperhidrosis (axillae, palms, soles), advise avoiding triggers (heat, spicy food, alcohol), wearing loose breathable clothing and using antiperspirants.",
+  "First-line treatment is aluminium chloride hexahydrate 20% (Driclor), applied at night to dry skin, reducing frequency as symptoms improve. Skin irritation is common.",
+  "If not controlled, refer to dermatology for iontophoresis (palms and soles) or botulinum toxin injections (axillae).",
+  "Oral antimuscarinics such as oxybutynin or propantheline (off-label) may help, limited by side effects (dry mouth). Sympathectomy is a last resort because of compensatory sweating."
+ ],
+ "cks-impetigo": [
+  "For localised non-bullous impetigo in someone well, use hydrogen peroxide 1% cream (Crystacide) 2–3 times daily for 5 days.",
+  "If hydrogen peroxide isn't suitable, use topical fusidic acid 2% for 5 days. Mupirocin is reserved for fusidic acid-resistant infection or MRSA.",
+  "For widespread non-bullous impetigo, bullous impetigo, or if the person is systemically unwell or at high risk of complications, use oral flucloxacillin for 5 days (clarithromycin or erythromycin if penicillin allergic).",
+  "Advise staying off school, nursery or work until lesions have crusted and healed, or 48 hours after starting antibiotics.",
+  "Advise hygiene measures (hand washing, not sharing towels). If not improving, take a swab. For recurrent impetigo, consider nasal carriage and decolonisation."
+ ],
+ "cks-itch": [
+  "First look for a skin cause: dry skin (xerosis, common in older people), eczema, scabies, urticaria, lichen planus, or contact dermatitis.",
+  "If there is no primary skin disease, investigate for systemic causes: FBC (polycythaemia), ferritin (iron deficiency), U&E (renal failure), LFT (cholestasis, PBC), TFT, HbA1c, ESR or CRP. Consider HIV and hepatitis serology, and CXR if lymphoma is possible.",
+  "Treat any underlying cause, and review medicines that can cause itch, such as opioids, ACE inhibitors and statins. In pregnancy, consider obstetric cholestasis.",
+  "Offer emollients, cool baths or showers, menthol 1–2% in aqueous cream, and short nails. A sedating antihistamine (chlorphenamine, hydroxyzine) may help sleep; non-sedating antihistamines help only urticaria.",
+  "If itch persists without a cause, especially in older people with weight loss or night sweats, consider haematological malignancy (lymphoma, polycythaemia) and refer."
+ ],
+ "cks-legulcer": [
+  "Assess the ulcer and leg: history, look for venous signs (oedema, varicose veins, eczema, lipodermatosclerosis) and arterial disease. Measure ABPI before compression. Refer if ABPI under 0.8 (arterial disease) or over 1.3, or the ulcer is atypical (consider skin cancer, biopsy).",
+  "If ABPI is 0.8–1.3 and there's no arterial disease, apply strong compression (multilayer or two-layer bandaging or hosiery), applied by trained staff. Compression is the main treatment.",
+  "Clean the ulcer with tap water or saline and use simple, low-adherent dressings. Treat surrounding venous eczema with emollients and a topical steroid. Advise leg elevation and exercise.",
+  "Refer to a vascular service for assessment of superficial venous reflux; endovenous ablation improves healing and reduces recurrence (NICE recommends referral within 2 weeks).",
+  "Treat infection (spreading redness, pain, fever) with an oral antibiotic such as flucloxacillin, not swabs alone. Pentoxifylline (off-label) may help healing. After healing, continue lifelong compression hosiery."
+ ],
+ "cks-lyme": [
+  "Diagnose Lyme disease clinically if there's erythema migrans (spreading red rash, often bull's-eye, appearing 1–4 weeks after a tick bite) and treat without laboratory testing.",
+  "First choice is oral doxycycline for 21 days. Use amoxicillin if doxycycline is contraindicated (pregnancy, children under 9) or azithromycin as an alternative.",
+  "If symptoms suggest Lyme disease without erythema migrans, send an ELISA test. If negative but suspicion remains, repeat in 4–6 weeks.",
+  "Seek specialist advice or admit for complications: neurological (facial palsy, radiculopathy, meningitis), cardiac (heart block, myocarditis), or Lyme arthritis, which need different antibiotic regimens.",
+  "After a tick bite without symptoms, don't give prophylactic antibiotics. Remove ticks promptly with fine-tipped tweezers, pulling steadily, and advise watching for a rash or flu-like illness for 30 days."
+ ],
+ "cks-mphl": [
+  "Diagnose clinically from the pattern: receding frontotemporal hairline and thinning at the vertex. Investigations aren't needed unless the pattern is atypical or there are systemic symptoms.",
+  "Reassure that it is very common. Options include no treatment, wigs or hairpieces, and camouflage products. Treatments aren't available on the NHS.",
+  "Topical minoxidil 5% can be bought over the counter. It takes about 4 months to work, and any gain is lost when stopped.",
+  "Oral finasteride 1 mg (private prescription) can slow loss and promote regrowth. Warn about sexual side effects and depression; the MHRA advises stopping and seeking help if mood changes or suicidal thoughts occur.",
+  "Refer to dermatology if the diagnosis is uncertain or there is significant psychological distress, and offer psychological support."
+ ],
+ "cks-melanoma": [
+  "Assess pigmented lesions using the weighted 7-point checklist (major: change in size, irregular shape, irregular colour — 2 points each; minor: diameter 7 mm or more, inflammation, oozing, change in sensation — 1 point each). A score of 3 or more, or strong concern, needs referral. ABCDE is also used.",
+  "Refer anyone with suspected melanoma using a suspected cancer pathway (2-week wait). Don't excise suspicious lesions in primary care.",
+  "Also refer pigmented or non-pigmented lesions suggestive of nodular melanoma, and a new or changing pigmented nail streak.",
+  "If suspicion is low, photograph the lesion with a scale and review in 8 weeks.",
+  "After diagnosis, follow-up depends on stage. Teach skin self-examination, sun protection, vitamin D checks if avoiding sun, and note that first-degree relatives have an increased risk."
+ ],
+ "cks-molluscum": [
+  "Reassure that molluscum is harmless and self-limiting, usually resolving within 18 months. Children don't need to stay off school or swimming.",
+  "Advise not scratching or squeezing lesions and not sharing towels or baths.",
+  "Treatment is not usually recommended. If lesions are troublesome or for cosmetic reasons, options include potassium hydroxide 5% solution, or cryotherapy in adults (not in young children).",
+  "Eczema around lesions can be treated with emollients and hydrocortisone 1%. Treat secondary bacterial infection.",
+  "Refer if the person is immunocompromised (extensive lesions in adults — test for HIV), has eyelid lesions with conjunctivitis (ophthalmology), or has anogenital lesions as an adult (sexual health screen). In children with anogenital lesions, consider sexual abuse."
+ ],
+ "cks-oe": [
+  "For mild otitis externa, give analgesia and acetic acid 2% spray (EarCalm). Advise keeping the ear dry and avoiding cotton buds and earphones.",
+  "For moderate infection, use a topical antibiotic with steroid for 7 days (up to 14), such as Otomize spray (neomycin/dexamethasone/acetic acid), Sofradex or Betnesol-N drops.",
+  "If the eardrum is perforated or can't be seen, avoid aminoglycoside drops (ototoxic); use ciprofloxacin drops instead. If the canal is blocked with debris or swollen, refer for microsuction or a wick.",
+  "If infection spreads beyond the ear canal (cellulitis) or the person is systemically unwell, add oral flucloxacillin (clarithromycin if allergic to penicillin).",
+  "Suspect necrotising (malignant) otitis externa in older people, diabetes or immunocompromise with severe pain, granulation tissue or cranial nerve palsy: refer urgently to ENT. Fungal infection (white or black debris) → clotrimazole 1% solution."
+ ],
+ "cks-malulcer": [
+  "The goal is symptom control and dignity rather than healing. Involve tissue viability and specialist palliative care teams early.",
+  "For odour (often from anaerobic infection), use topical metronidazole gel, or oral metronidazole if extensive. Charcoal or antimicrobial dressings also help.",
+  "Give analgesia before dressing changes. Topical morphine mixed in gel (off-label) or lidocaine gel can relieve local pain; review regular analgesia.",
+  "For bleeding, use non-adherent dressings, alginate (haemostatic) dressings, topical tranexamic acid or adrenaline (specialist advice). Anticipate a catastrophic bleed: dark towels and midazolam available.",
+  "Discuss with oncology whether radiotherapy or other treatments could reduce size, bleeding or pain. Offer psychological support for body image and social isolation."
+ ],
+ "cks-paronychia": [
+  "If there's no abscess, advise soaking the finger in warm water 3–4 times a day and simple analgesia.",
+  "If an abscess has formed, drain it (incision through the nail fold) or refer for drainage.",
+  "Give an oral antibiotic if there's spreading cellulitis, systemic features, or the person has diabetes or is immunocompromised: flucloxacillin for 7 days (clarithromycin if allergic to penicillin).",
+  "Vesicles on the finger suggest herpetic whitlow, which must not be incised.",
+  "Refer if infection is spreading or not improving. Chronic paronychia (months, wet work) needs keeping hands dry, and a topical imidazole or steroid."
+ ],
+ "cks-pityriasisrosea": [
+  "Diagnose clinically: a single larger 'herald patch', followed days later by smaller oval scaly pink patches on the trunk in a 'Christmas tree' distribution.",
+  "Reassure that it is self-limiting, usually clearing within 6–12 weeks, and not contagious. No exclusion from work or school.",
+  "For itch, use emollients, a mild or moderate topical steroid, and an oral antihistamine if needed.",
+  "If atypical, consider secondary syphilis (check serology if at risk, especially if palms and soles involved), tinea corporis, guttate psoriasis and drug eruptions.",
+  "In pregnancy, discuss with the obstetric team, as pityriasis rosea in early pregnancy has been associated with miscarriage."
+ ],
+ "cks-pityriasisvers": [
+  "Diagnose clinically: well-defined scaly patches that are lighter or darker than surrounding skin, usually on the trunk, often noticed after sun exposure.",
+  "Treat with ketoconazole 2% shampoo applied to affected areas as a lotion, left for 5 minutes then rinsed, daily for 5 days (selenium sulfide is an alternative).",
+  "For small localised areas, a topical imidazole cream such as clotrimazole for 2–3 weeks can be used.",
+  "If extensive or not responding, consider oral itraconazole (or fluconazole). Oral terbinafine doesn't work.",
+  "Explain that skin colour may take months to return to normal. Recurrence is common; prophylactic ketoconazole shampoo once or twice monthly can help."
+ ],
+ "cks-pressure": [
+  "Assess pressure ulcer risk in people with reduced mobility, poor nutrition, incontinence or frailty using a validated tool (Waterlow or Braden), and check skin over bony prominences.",
+  "Prevent ulcers by regular repositioning, pressure-redistributing mattresses and cushions, good nutrition and hydration, and keeping skin clean and dry.",
+  "If an ulcer develops, grade it (category 1 non-blanching erythema up to category 4 full thickness with bone exposure, or unstageable/deep tissue injury) and involve district nurses or tissue viability.",
+  "Treat by offloading pressure, cleaning, using moist wound dressings, debridement where needed, and optimising nutrition and pain control.",
+  "Use systemic antibiotics only for spreading cellulitis, osteomyelitis or sepsis, not for colonisation. Consider safeguarding if neglect may have contributed, and report category 3–4 ulcers per local policy."
+ ],
+ "cks-psoriasis": [
+  "For trunk and limb plaques, first-line treatment is a potent corticosteroid (betamethasone valerate 0.1%) once daily plus a vitamin D analogue (calcipotriol) once daily, applied at different times, for up to 4 weeks. A combined product (Dovobet gel, Enstilar foam) is an option if adherence is a problem.",
+  "If there's no improvement after 8 weeks, switch to calcipotriol twice daily. If still poor after a further 8–12 weeks, use a potent steroid twice daily for up to 4 weeks, or a coal tar preparation. Very potent steroids (clobetasol) only short-term under review.",
+  "For the scalp, use a potent steroid scalp application for 4 weeks, then combined steroid/calcipotriol or a descaling agent (salicylic acid, coal tar) first if thick scale. For face, flexures and genitals, use a mild or moderate steroid for up to 2 weeks, or pimecrolimus/tacrolimus (off-label).",
+  "Refer to dermatology if psoriasis is extensive, severe, affecting function or quality of life, the diagnosis is unclear, topicals fail, or there is nail disease. Erythrodermic or generalised pustular psoriasis needs same-day referral. Specialists use phototherapy, methotrexate, ciclosporin, acitretin and biologics (adalimumab, ustekinumab).",
+  "Screen annually for psoriatic arthritis using the PEST questionnaire and refer to rheumatology if suspected. Assess cardiovascular risk, depression, alcohol use and smoking."
+ ],
+ "cks-rosacea": [
+  "Advise avoiding triggers (sun, alcohol, hot drinks, spicy food, extremes of temperature), using a broad-spectrum sunscreen SPF 30+ daily and gentle non-irritant skin care.",
+  "For persistent facial redness, topical brimonidine gel gives temporary reduction (rebound redness possible). Laser or intense pulsed light can help but usually isn't available on the NHS.",
+  "For mild to moderate papules and pustules, use topical ivermectin 1% cream once daily (first line), or azelaic acid 15% gel or metronidazole 0.75% gel. Review after 6–12 weeks.",
+  "For moderate to severe papulopustular rosacea, combine topical ivermectin with oral doxycycline 40 mg modified-release (or lymecycline) for up to 16 weeks. Use oral erythromycin or clarithromycin if tetracyclines are unsuitable.",
+  "For eye symptoms (blepharitis, dry eye), advise lid hygiene and lubricants; refer to ophthalmology if keratitis is suspected. Refer to dermatology for rhinophyma or severe resistant disease (specialist may use isotretinoin)."
+ ],
+ "cks-scabies": [
+  "Apply permethrin 5% cream to the whole body from the neck down (including the scalp, face and ears in children under 2, older people and the immunocompromised), leave for 8–12 hours then wash off. Repeat after 7 days.",
+  "Treat all household members and close (including sexual) contacts at the same time, whether or not they have symptoms.",
+  "If permethrin is unsuitable, use malathion 0.5% aqueous liquid. Seek specialist advice for infants under 2 months. Oral ivermectin (specialist) may be used for treatment failure or crusted scabies.",
+  "On the day of the first treatment, wash clothing, towels and bedding at 50°C or higher, or seal them in a bag for 72 hours. Explain that itch can continue for 4–6 weeks; use crotamiton cream or a sedating antihistamine.",
+  "Crusted (Norwegian) scabies is highly contagious: refer to dermatology and inform the health protection team, as are outbreaks in care homes. Children can return to school after the first treatment."
+ ],
+ "cks-shingles": [
+  "Offer an antiviral within 72 hours of rash onset if the person is over 50, immunocompromised, has non-truncal involvement (face, neck, limbs, genitals), or moderate to severe pain or rash: oral aciclovir 800 mg five times a day for 7 days (valaciclovir or famciclovir are alternatives).",
+  "For ophthalmic zoster (rash in the ophthalmic division, especially the tip of the nose — Hutchinson's sign), start an antiviral and refer same day to ophthalmology. Ramsay Hunt syndrome (facial palsy and ear vesicles) needs an antiviral and urgent ENT advice.",
+  "Seek specialist advice for immunocompromised people, pregnant women and those with disseminated shingles; admit if severely unwell or with complications.",
+  "Treat pain with paracetamol or an NSAID. For neuropathic pain, use amitriptyline, duloxetine, gabapentin or pregabalin. Corticosteroids aren't recommended routinely.",
+  "Advise covering lesions and avoiding non-immune pregnant women, neonates and immunocompromised people until lesions crust. Check eligibility for Shingrix (routine from age 65 and for severely immunosuppressed adults)."
+ ],
+ "cks-urticaria": [
+  "If there is anaphylaxis or airway swelling, treat as an emergency with IM adrenaline.",
+  "For acute urticaria, look for a trigger (food, drugs such as NSAIDs, infection) and give a non-sedating antihistamine (cetirizine, loratadine or fexofenadine) for up to 6 weeks.",
+  "If symptoms are severe, add a short course of oral prednisolone for 3–7 days.",
+  "For chronic urticaria (over 6 weeks), give a regular non-sedating antihistamine. If not controlled after 2–4 weeks, increase up to 4 times the standard dose (off-label), or switch to another. Investigations are usually not needed, but consider FBC, ESR/CRP and TFTs if indicated. Avoid NSAIDs and codeine, which can worsen it.",
+  "Refer if not controlled on up-dosed antihistamines (specialists use omalizumab or ciclosporin), if urticarial vasculitis is suspected (lesions lasting over 24 hours, painful, leaving bruising), or if angio-oedema occurs without wheals."
+ ],
+ "cks-vitiligo": [
+  "Diagnose clinically (white patches with sharp borders, often symmetrical). Check TFTs because of the association with autoimmune thyroid disease, and consider other autoimmune conditions if symptomatic.",
+  "Advise high-factor sunscreen (SPF 50+) on depigmented skin, and camouflage cosmetics (available on prescription, often via Changing Faces).",
+  "For limited non-facial vitiligo in adults, a potent topical corticosteroid (mometasone, betamethasone valerate) once daily for up to 2 months can be tried, with breaks.",
+  "For the face and flexures, use topical tacrolimus 0.1% (off-label) or a mild steroid. Specialists may prescribe ruxolitinib cream for facial vitiligo.",
+  "Refer to dermatology for extensive or rapidly spreading disease, children, pregnancy, or significant distress; phototherapy (narrowband UVB) is the main specialist treatment. Offer psychological support."
+ ],
+ "cks-warts": [
+  "Explain that warts are harmless and most resolve spontaneously (half within a year in children), so treatment isn't essential.",
+  "If treatment is wanted, use topical salicylic acid (e.g. Bazuka, Occlusal) daily for up to 12 weeks, soaking and paring the wart first and protecting surrounding skin.",
+  "Cryotherapy with liquid nitrogen every 2–3 weeks is an alternative (or can be combined with salicylic acid); it can be painful and blister, and is less suitable for young children.",
+  "Avoid salicylic acid on the face and in people with diabetes or peripheral vascular disease (ulceration risk).",
+  "Refer if the diagnosis is uncertain, the person is immunocompromised with extensive warts, facial warts are troublesome, or a lesion bleeds, grows rapidly or looks atypical (exclude squamous cell carcinoma)."
+ ],
+ "cks-whitlow": [
+  "Determine the type: a staphylococcal felon is a tense, painful abscess of the fingertip pulp; a herpetic whitlow has grouped vesicles on a red base, often with a burning prodrome.",
+  "A staphylococcal felon needs urgent referral for incision and drainage, plus oral flucloxacillin (clarithromycin if allergic). Untreated it can cause osteomyelitis or tenosynovitis.",
+  "Herpetic whitlow is self-limiting over 2–3 weeks. Do not incise (risk of spread and bacterial infection). Give analgesia and keep it covered.",
+  "Consider oral aciclovir if seen early (within 48 hours), if severe, or if the person is immunocompromised.",
+  "Herpetic whitlow is contagious: advise covering the lesion, healthcare workers wearing gloves or avoiding patient contact, and look for a source (oral or genital herpes)."
+ ]
+});
