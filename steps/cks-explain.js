@@ -2313,3 +2313,104 @@ Object.assign(EXPLAIN,{
   "Offer information and support. Treatments include sound therapy, hearing aids if there's hearing loss, and tinnitus-related CBT for distress. Manage associated anxiety, depression and insomnia."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-blepharitis": [
+  "Explain that blepharitis is chronic and can be controlled but not cured, and that regular lid hygiene is the key treatment.",
+  "Advise warm compresses for 5–10 minutes, then massaging the lids, and cleaning the lid margins with cooled boiled water, diluted baby shampoo, or commercial lid wipes, once or twice a day.",
+  "Use artificial tears (hypromellose, carbomer) for associated dry eye symptoms. Avoid eye make-up during flares.",
+  "If lid hygiene isn't enough, apply a topical antibiotic (chloramphenicol 1% ointment) to the lid margins for 6 weeks.",
+  "For meibomian gland dysfunction or rosacea-associated blepharitis, consider oral doxycycline for at least 3 months (erythromycin or azithromycin in pregnancy and children). Refer to ophthalmology if vision is reduced, there's corneal involvement or diagnostic doubt."
+ ],
+ "cks-cataracts": [
+  "Suspect cataract in people with gradual painless deterioration of vision, glare (headlights), difficulty with night vision or faded colours, and a reduced red reflex.",
+  "Measure visual acuity and refer to an optometrist for full assessment if needed.",
+  "Refer for cataract surgery when vision loss affects quality of life (driving, reading, falls risk). Don't use visual acuity thresholds alone to decide.",
+  "Refer urgently if vision deteriorates rapidly. An absent or white red reflex in a baby or child needs urgent ophthalmology referral (congenital cataract, retinoblastoma).",
+  "Advise on DVLA visual standards for driving. Tell the surgeon if the person takes alpha-blockers such as tamsulosin (intraoperative floppy iris syndrome)."
+ ],
+ "cks-allergicconj": [
+  "Advise avoiding the allergen where possible, using cold compresses and not rubbing the eyes.",
+  "Offer a topical antihistamine (olopatadine, antazoline with xylometazoline) for quick relief, or a mast cell stabiliser (sodium cromoglicate) used regularly throughout the allergy season for prevention.",
+  "Add an oral non-sedating antihistamine (cetirizine, loratadine) if there are other allergic symptoms such as hay fever.",
+  "Advise not wearing contact lenses until symptoms have resolved.",
+  "Refer to ophthalmology if there are red flags (pain, photophobia, reduced vision), severe or chronic disease such as vernal keratoconjunctivitis (children, especially boys) or atopic keratoconjunctivitis, or if treatment fails."
+ ],
+ "cks-infectconj": [
+  "Infective conjunctivitis is usually self-limiting within 1–2 weeks. Advise cleaning the eyes with cooled boiled water, hand hygiene and not sharing towels. Children don't need to stay off school.",
+  "If bacterial conjunctivitis is severe or not resolving, use chloramphenicol 0.5% drops (or 1% ointment); fusidic acid 1% drops are an alternative, including in pregnancy. A delayed prescription is an option.",
+  "Contact lens wearers should stop wearing lenses. Refer the same day if keratitis is possible (pain, photophobia, reduced vision, corneal opacity).",
+  "Neonatal conjunctivitis (under 28 days) needs urgent same-day referral, as it may be due to gonorrhoea or chlamydia.",
+  "Refer urgently if there are red flags (moderate to severe pain, photophobia, reduced visual acuity, marked redness). Consider chlamydia or gonorrhoea in adults with persistent conjunctivitis and STI risk."
+ ],
+ "cks-cornealabrasion": [
+  "Refer the same day for penetrating eye injury, high-velocity injury (hammering, drilling, grinding — intraocular foreign body), chemical injury (irrigate immediately with lots of water first), large or central abrasion, or reduced vision.",
+  "Examine with fluorescein dye and a blue light, and evert the upper eyelid to look for a foreign body.",
+  "Remove superficial foreign bodies by irrigation or with a cotton bud or needle if trained. Refer if there's a rust ring or you can't remove it.",
+  "For a simple corneal abrasion, prescribe chloramphenicol 1% ointment four times a day for 3–5 days, give oral analgesia, and advise no contact lenses until healed. Eye pads aren't needed.",
+  "Review if symptoms aren't improving in 24–48 hours, or there's worsening pain, reduced vision or signs of infection (corneal ulcer); refer to eye casualty."
+ ],
+ "cks-dryeye": [
+  "Look for contributing factors: prolonged screen use, dry or windy environments, contact lenses, drugs (antihistamines, tricyclics, diuretics, isotretinoin), blepharitis and lid problems.",
+  "Offer artificial tears such as hypromellose drops or carbomer gel. Use preservative-free products if needed more than 4–6 times a day.",
+  "Use a paraffin-based eye ointment at night for more severe symptoms.",
+  "Treat any blepharitis or meibomian gland dysfunction with lid hygiene and warm compresses.",
+  "Refer to ophthalmology if there are red flags (pain, photophobia, reduced vision), severe dry eye, corneal damage, or suspected underlying disease such as Sjögren's syndrome (dry mouth, joint pains) or rheumatoid arthritis."
+ ],
+ "cks-glaucoma": [
+  "Acute angle-closure glaucoma is an emergency: severely painful red eye, blurred vision with halos, headache, nausea and vomiting, and a fixed, mid-dilated pupil. Refer immediately to eye casualty; meanwhile lie the person flat and face up, and give analgesia and an antiemetic.",
+  "Chronic open-angle glaucoma is usually symptomless and found by optometrists (raised intraocular pressure, visual field loss, optic disc cupping). Refer to ophthalmology to confirm.",
+  "Specialist treatment starts with prostaglandin analogue drops (latanoprost, once at night: can darken iris and lengthen lashes). Alternatives or add-ons are beta-blocker drops (timolol — avoid in asthma and heart block), carbonic anhydrase inhibitors (dorzolamide) and alpha-agonists (brimonidine).",
+  "Selective laser trabeculoplasty is a first-line option for some; surgery (trabeculectomy) if needed. Monitoring is lifelong.",
+  "First-degree relatives aged 40 and over are entitled to free annual NHS eye tests. People with significant field loss must inform the DVLA."
+ ],
+ "cks-hsvkeratitis": [
+  "Refer the same day to ophthalmology if HSV keratitis is suspected: red, painful, watery eye with photophobia and blurred vision; fluorescein shows a branching dendritic ulcer.",
+  "Never prescribe topical steroids if HSV keratitis is possible, as they can cause severe worsening and corneal damage.",
+  "Specialist treatment is a topical antiviral such as ganciclovir gel or aciclovir ointment, sometimes with oral aciclovir.",
+  "For HSV of the eyelid skin without eye involvement, oral aciclovir may be used, but refer if there's any conjunctival or corneal involvement.",
+  "Recurrences are common and can scar the cornea. Specialists may give long-term oral aciclovir prophylaxis for frequent recurrences."
+ ],
+ "cks-amd": [
+  "Refer urgently to a macular service (within 1 week) anyone with sudden onset distortion (straight lines appear wavy) or central vision loss, which may be wet (neovascular) AMD.",
+  "For dry AMD, there's no specific treatment. Refer to low vision services for magnifiers and lighting advice, and certify sight impairment where appropriate.",
+  "Wet AMD is treated by specialists with intravitreal anti-VEGF injections (aflibercept, ranibizumab, faricimab), which can preserve vision if started early.",
+  "Advise stopping smoking (the main modifiable risk factor) and a healthy diet. AREDS2 supplements (antioxidants, zinc, lutein) may slow progression in intermediate AMD.",
+  "Teach self-monitoring with an Amsler grid. Advise on DVLA standards. Reassure people who see vivid hallucinations (Charles Bonnet syndrome) that it is common with visual loss."
+ ],
+ "cks-chalazion": [
+  "Reassure that most chalazia resolve without treatment within months.",
+  "Advise warm compresses for 5–10 minutes followed by gentle massage, several times a day.",
+  "Treat any associated blepharitis with lid hygiene.",
+  "If the cyst becomes infected (rare), use topical chloramphenicol; if there's spreading cellulitis, give an oral antibiotic and assess for periorbital cellulitis.",
+  "Refer to ophthalmology if it persists and causes problems, affects vision (pressure on the cornea), or recurs at the same site (to exclude sebaceous gland carcinoma). Surgical removal is usually only for significant symptoms."
+ ],
+ "cks-redeye": [
+  "Check for red flags: reduced visual acuity, moderate to severe pain, photophobia, a fixed or irregular pupil, corneal opacity or ulcer, a painful red eye in a contact lens wearer, trauma or chemical injury, and red eye in a neonate. Any of these → same-day ophthalmology.",
+  "Painful red eye with visual disturbance suggests a sight-threatening cause: acute angle-closure glaucoma, keratitis, anterior uveitis, scleritis or endophthalmitis.",
+  "Red eye with discharge and no red flags is usually infective or allergic conjunctivitis, managed in primary care.",
+  "A painless, well-defined bright red patch is a subconjunctival haemorrhage: reassure, check BP and INR if on warfarin. A localised mildly uncomfortable sectoral redness may be episcleritis (self-limiting; refer if not settling).",
+  "Itchy or gritty bilateral redness suggests blepharitis, dry eye or allergic conjunctivitis."
+ ],
+ "cks-retinaldetach": [
+  "Arrange same-day assessment (eye casualty or urgent optometrist with dilated fundoscopy per local pathway) for anyone with new onset flashes and/or floaters, which may indicate a retinal tear or detachment.",
+  "Refer as an emergency the same day if there's a 'curtain' or shadow across the vision, or reduced visual acuity, suggesting retinal detachment.",
+  "People at higher risk include those with high myopia, previous cataract surgery, eye trauma, or a family history of detachment.",
+  "Specialists treat retinal tears with laser or cryotherapy to prevent detachment; detachment needs surgery (vitrectomy, scleral buckle).",
+  "Advise anyone diagnosed with posterior vitreous detachment to return immediately if they notice more floaters, flashes or a shadow."
+ ],
+ "cks-stye": [
+  "Reassure that styes usually resolve within 1–2 weeks without treatment.",
+  "Advise warm compresses several times a day. Removing the eyelash may help an external stye drain. Don't squeeze.",
+  "Use simple analgesia and treat any associated blepharitis.",
+  "Topical or oral antibiotics are not usually needed. If there's spreading periorbital cellulitis, give oral antibiotics (co-amoxiclav) and assess for orbital cellulitis (refer urgently if vision or eye movement affected).",
+  "Refer if not resolving, recurrent, or affecting vision."
+ ],
+ "cks-uveitis": [
+  "Refer the same day to ophthalmology if anterior uveitis is suspected: a painful red eye with photophobia, blurred vision, redness concentrated around the cornea (ciliary flush), and a small or irregular pupil.",
+  "Specialists treat with topical corticosteroid drops (prednisolone acetate) and a cycloplegic (cyclopentolate) to relieve pain and prevent adhesions.",
+  "Look for associated systemic conditions: axial spondyloarthritis (HLA-B27), inflammatory bowel disease, psoriasis, sarcoidosis, and juvenile idiopathic arthritis in children (who need regular eye screening). Infections such as HSV, TB and syphilis can also cause uveitis.",
+  "Recurrent or chronic uveitis may need systemic immunosuppression (methotrexate, adalimumab) under specialists.",
+  "Educate people with recurrent uveitis to seek same-day help at the first symptoms of a recurrence."
+ ]
+});

@@ -2887,3 +2887,132 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-blepharitis": {
+  "h": "When to suspect",
+  "p": [
+   "Red, crusty, itchy eyelid margins",
+   "Gritty, burning eyes, worse in mornings",
+   "Rosacea or seborrhoeic dermatitis",
+   "Recurrent styes or chalazia"
+  ]
+ },
+ "cks-cataracts": {
+  "h": "When to suspect",
+  "p": [
+   "Gradual blurred vision in older adult",
+   "Glare from headlights, halos",
+   "Reduced red reflex",
+   "Diabetes, steroid use, smoking"
+  ]
+ },
+ "cks-allergicconj": {
+  "h": "When to suspect",
+  "p": [
+   "Itchy, watery, red eyes",
+   "Bilateral, seasonal or with pets",
+   "Sneezing, rhinitis",
+   "Eyelid swelling, cobblestone papillae (vernal)"
+  ]
+ },
+ "cks-infectconj": {
+  "h": "When to suspect",
+  "p": [
+   "Red, gritty eye with discharge",
+   "Sticky eyelids in the morning",
+   "Starts in one eye then spreads to both",
+   "Newborn with sticky red eye — urgent"
+  ]
+ },
+ "cks-cornealabrasion": {
+  "h": "When to suspect",
+  "p": [
+   "Eye pain after scratch or foreign body",
+   "Watering, photophobia, gritty sensation",
+   "Fluorescein uptake on cornea",
+   "Grinding/hammering — exclude intraocular foreign body"
+  ]
+ },
+ "cks-dryeye": {
+  "h": "When to suspect",
+  "p": [
+   "Gritty, burning, tired eyes",
+   "Worse with screens or in heating",
+   "Watery eyes (reflex tearing)",
+   "Dry mouth and joint pains — Sjögren's"
+  ]
+ },
+ "cks-glaucoma": {
+  "h": "When to suspect",
+  "p": [
+   "Older adult with raised IOP at optometrist",
+   "Family history, African-Caribbean ethnicity, myopia",
+   "Gradual peripheral field loss (open-angle)",
+   "Sudden painful red eye with halos and vomiting (angle closure)"
+  ]
+ },
+ "cks-hsvkeratitis": {
+  "h": "When to suspect",
+  "p": [
+   "Unilateral red, painful, watery eye",
+   "Photophobia, blurred vision",
+   "Dendritic ulcer on fluorescein",
+   "History of cold sores or previous episodes"
+  ]
+ },
+ "cks-amd": {
+  "h": "When to suspect",
+  "p": [
+   "Older person with gradual central vision loss",
+   "Sudden distortion of straight lines (wet AMD)",
+   "Difficulty reading, recognising faces",
+   "Smoker, family history"
+  ]
+ },
+ "cks-chalazion": {
+  "h": "When to suspect",
+  "p": [
+   "Painless lump in eyelid",
+   "Develops over weeks",
+   "Blepharitis or rosacea",
+   "Recurrent at same site — consider malignancy"
+  ]
+ },
+ "cks-redeye": {
+  "h": "When to suspect",
+  "p": [
+   "Painful red eye with reduced vision — urgent",
+   "Red eye with photophobia",
+   "Contact lens wearer with painful red eye",
+   "Sticky discharge without pain — conjunctivitis"
+  ]
+ },
+ "cks-retinaldetach": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden new floaters",
+   "Flashes of light",
+   "Curtain or shadow over field of vision",
+   "Short-sighted or after cataract surgery"
+  ]
+ },
+ "cks-stye": {
+  "h": "When to suspect",
+  "p": [
+   "Painful red lump on eyelid margin",
+   "Pus point at base of eyelash",
+   "Blepharitis",
+   "Spreading swelling — periorbital cellulitis"
+  ]
+ },
+ "cks-uveitis": {
+  "h": "When to suspect",
+  "p": [
+   "Painful red eye with photophobia",
+   "Blurred vision, small pupil",
+   "History of ankylosing spondylitis or IBD",
+   "Recurrent episodes"
+  ]
+ }
+});
