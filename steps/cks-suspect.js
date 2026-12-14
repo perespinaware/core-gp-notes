@@ -2728,3 +2728,162 @@ Object.assign(SUSPECT,{
   ]
  }
 });
+
+Object.assign(SUSPECT,{
+ "cks-aki": {
+  "h": "When to suspect",
+  "p": [
+   "Rising creatinine on routine bloods",
+   "Dehydration with diarrhoea/vomiting on ACEi/diuretic",
+   "Reduced urine output",
+   "Older person with sepsis or on multiple nephrotoxic drugs"
+  ]
+ },
+ "cks-luts": {
+  "h": "When to suspect",
+  "p": [
+   "Weak stream, hesitancy, dribbling",
+   "Frequency, urgency, nocturia",
+   "Older man with incomplete emptying",
+   "Haematuria, retention or abnormal DRE — refer"
+  ]
+ },
+ "cks-prostateca": {
+  "h": "When to suspect",
+  "p": [
+   "Older man with LUTS or erectile dysfunction",
+   "Raised PSA or hard irregular prostate",
+   "Unexplained bone or back pain",
+   "Black men and family history — higher risk"
+  ]
+ },
+ "cks-prostatitis": {
+  "h": "When to suspect",
+  "p": [
+   "Fever with perineal or rectal pain in a man",
+   "Dysuria, frequency, retention",
+   "Very tender prostate on DRE",
+   "Recent catheterisation or prostate biopsy"
+  ]
+ },
+ "cks-cpps": {
+  "h": "When to suspect",
+  "p": [
+   "Perineal, testicular or penile pain over 3 months",
+   "Pain on ejaculation",
+   "LUTS without infection",
+   "Recurrent UTIs in a man"
+  ]
+ },
+ "cks-pyelo": {
+  "h": "When to suspect",
+  "p": [
+   "Fever, loin pain and rigors",
+   "Dysuria and frequency with systemic upset",
+   "Renal angle tenderness",
+   "Nausea and vomiting"
+  ]
+ },
+ "cks-renalcolic": {
+  "h": "When to suspect",
+  "p": [
+   "Sudden severe loin-to-groin pain, can't lie still",
+   "Haematuria",
+   "Nausea, vomiting",
+   "Fever with loin pain — infected obstructed kidney"
+  ]
+ },
+ "cks-undescended": {
+  "h": "When to suspect",
+  "p": [
+   "Empty scrotum at newborn check",
+   "Testis palpable in groin only",
+   "Bilateral impalpable testes — urgent",
+   "Previously descended testis now high (ascending)"
+  ]
+ },
+ "cks-utimen": {
+  "h": "When to suspect",
+  "p": [
+   "Dysuria, frequency, urgency in a man",
+   "Suprapubic pain",
+   "Fever or perineal pain — prostatitis",
+   "Urethral discharge — STI"
+  ]
+ }
+});
+
+Object.assign(SUSPECT,{
+ "cks-cholesteatoma": {
+  "h": "When to suspect",
+  "p": [
+   "Persistent foul ear discharge",
+   "Unilateral conductive hearing loss",
+   "Attic crust or retraction pocket on otoscopy",
+   "Vertigo or facial weakness — complications"
+  ]
+ },
+ "cks-earwax": {
+  "h": "When to suspect",
+  "p": [
+   "Muffled hearing, blocked feeling",
+   "Hearing aid users",
+   "Earache, tinnitus with wax on otoscopy",
+   "Older people with sudden hearing decline"
+  ]
+ },
+ "cks-epistaxis": {
+  "h": "When to suspect",
+  "p": [
+   "Bleeding from one nostril",
+   "Children (Little's area), dry air, nose picking",
+   "On anticoagulants or antiplatelets",
+   "Recurrent unilateral bleeding with obstruction — tumour"
+  ]
+ },
+ "cks-hearingloss": {
+  "h": "When to suspect",
+  "p": [
+   "Difficulty following conversations, turning TV up",
+   "Sudden loss in one ear",
+   "Unilateral loss with tinnitus or imbalance",
+   "Older adult with gradual bilateral loss"
+  ]
+ },
+ "cks-glandular": {
+  "h": "When to suspect",
+  "p": [
+   "Teenager with sore throat, fever and fatigue",
+   "Cervical lymphadenopathy, especially posterior",
+   "Rash after amoxicillin",
+   "Splenomegaly, palatal petechiae"
+  ]
+ },
+ "cks-menieres": {
+  "h": "When to suspect",
+  "p": [
+   "Episodes of severe vertigo lasting hours",
+   "Fluctuating hearing loss in one ear",
+   "Tinnitus and ear fullness before attacks",
+   "Nausea and vomiting with attacks"
+  ]
+ },
+ "cks-sinusitis": {
+  "h": "When to suspect",
+  "p": [
+   "Facial pain and pressure after a cold",
+   "Nasal blockage, purulent discharge",
+   "Reduced sense of smell",
+   "Periorbital swelling — urgent"
+  ]
+ },
+ "cks-tinnitus": {
+  "h": "When to suspect",
+  "p": [
+   "Ringing or buzzing in ears",
+   "Unilateral tinnitus with hearing loss",
+   "Pulsatile tinnitus in time with heartbeat",
+   "Distress, insomnia, low mood"
+  ]
+ }
+});

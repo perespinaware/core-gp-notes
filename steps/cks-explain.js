@@ -2188,3 +2188,128 @@ Object.assign(EXPLAIN,{
   "Check renal function before starting mesalazine and then regularly (nephrotoxicity); advise reporting sore throat or fever (blood dyscrasia). Ensure colonoscopic surveillance for colorectal cancer, assess bone health, and give vaccines."
  ]
 });
+
+Object.assign(EXPLAIN,{
+ "cks-aki": [
+  "Detect AKI by a rise in creatinine of 26 micromol/L or more within 48 hours, a 50% rise within 7 days, or urine output under 0.5 mL/kg/hour for over 6 hours. People at higher risk include those with CKD, diabetes, heart failure, liver disease, sepsis, age 65 or over, and those on nephrotoxic drugs.",
+  "Admit if AKI is stage 3, there's hyperkalaemia (potassium 6.0 mmol/L or more), fluid overload, suspected urinary tract obstruction needing intervention, sepsis, or the person is unwell.",
+  "Stop or withhold nephrotoxic and AKI-worsening drugs: NSAIDs, ACE inhibitors (ramipril), ARBs (losartan), diuretics (furosemide), metformin, SGLT2 inhibitors (dapagliflozin). Review and adjust doses of renally excreted drugs.",
+  "Look for and treat the cause: hypovolaemia (rehydrate), sepsis, obstruction (catheterise retention; renal ultrasound within 24 hours if obstruction suspected). Dip urine: blood and protein without UTI may indicate glomerulonephritis → urgent nephrology referral.",
+  "Repeat U&E within 24–48 hours depending on severity. After recovery, check renal function to detect CKD, restart withheld drugs when recovered, and give 'sick day' advice to stop these drugs during dehydrating illness."
+ ],
+ "cks-luts": [
+  "Assess with a symptom score (IPSS), frequency-volume chart for 3 days, abdominal and digital rectal examination, urine dipstick, and U&E if retention or renal impairment is suspected. Offer PSA testing after counselling if there are LUTS or abnormal DRE.",
+  "Refer urgently on a suspected cancer pathway if DRE suggests cancer or PSA is raised for age. Refer for visible haematuria, retention, recurrent UTIs, or renal impairment due to bladder outflow obstruction.",
+  "For mild symptoms, give lifestyle advice: reduce caffeine, alcohol and evening fluids, urethral milking for post-micturition dribble, and bladder training for storage symptoms.",
+  "For moderate to severe voiding symptoms, offer an alpha-blocker (tamsulosin, alfuzosin or doxazosin); warn about postural hypotension and floppy iris syndrome in cataract surgery. If the prostate is estimated over 30 g or PSA over 1.4, or at high risk of progression, offer a 5-alpha reductase inhibitor (finasteride, dutasteride), which takes up to 6 months to work; can combine with an alpha-blocker.",
+  "For overactive bladder symptoms, offer an antimuscarinic (solifenacin, tolterodine; avoid oxybutynin in frail older people) or mirabegron, checking post-void residual. For nocturnal polyuria, desmopressin can be considered (check sodium). Refer if symptoms persist despite treatment."
+ ],
+ "cks-prostateca": [
+  "Offer PSA testing and DRE (after informed discussion of benefits and harms) to men with lower urinary tract symptoms, erectile dysfunction, visible haematuria, or unexplained back or bone pain, fatigue or weight loss.",
+  "Refer on a suspected cancer pathway if the prostate feels malignant on DRE or PSA is above the age-specific threshold (check current local thresholds).",
+  "Specialists arrange multiparametric MRI and biopsy. Treatment options include active surveillance for low-risk disease, radical prostatectomy, radiotherapy, and androgen deprivation therapy (LHRH agonists like goserelin with antiandrogen cover initially, or degarelix) for advanced disease.",
+  "In primary care, monitor PSA according to the specialist plan. Manage ADT side effects: hot flushes, erectile dysfunction, osteoporosis (DEXA, bone protection), weight gain, diabetes and cardiovascular risk.",
+  "Metastatic spinal cord compression (back pain, leg weakness, sensory change, sphincter disturbance) is an emergency: same-day referral. Hypercalcaemia and bone pain need urgent assessment."
+ ],
+ "cks-prostatitis": [
+  "Suspect acute prostatitis in men with fever, perineal, penile or rectal pain, LUTS and a tender, swollen prostate on gentle rectal examination.",
+  "Admit if the person is systemically unwell, septic, in urinary retention, or immunocompromised.",
+  "Send a midstream urine sample for culture before starting antibiotics. Test for sexually transmitted infections if appropriate.",
+  "Treat with an oral antibiotic for 14 days, guided by local guidance and culture: trimethoprim, or a fluoroquinolone such as ofloxacin, levofloxacin or ciprofloxacin (warn about tendon, aortic and neuropsychiatric adverse effects).",
+  "Give analgesia (paracetamol or an NSAID) and stool softeners. Review if not improving within 48 hours; refer if complications such as prostatic abscess or recurrent infection."
+ ],
+ "cks-cpps": [
+  "Chronic prostatitis is pelvic or perineal pain lasting at least 3 months, often with LUTS or sexual dysfunction. Exclude UTI (urine culture), STIs, prostate cancer (PSA after counselling) and bladder cancer (haematuria).",
+  "If there are recurrent UTIs with the same organism (chronic bacterial prostatitis), give a 4–6 week course of an antibiotic such as trimethoprim or a fluoroquinolone, guided by culture.",
+  "For chronic pelvic pain syndrome, offer analgesia (paracetamol, NSAID) and an alpha-blocker such as tamsulosin if there are urinary symptoms.",
+  "For neuropathic-type pain, consider amitriptyline, gabapentin or pregabalin. Pelvic floor physiotherapy and psychological support may help.",
+  "Refer to urology if the diagnosis is uncertain or symptoms don't respond to treatment."
+ ],
+ "cks-pyelo": [
+  "Admit if there are signs of sepsis or severe illness, the person can't take oral fluids or antibiotics, has persistent vomiting, suspected obstruction, is pregnant with systemic illness, or is immunocompromised.",
+  "Send a midstream urine sample for culture and sensitivity before starting antibiotics.",
+  "For non-pregnant adults, choose: cefalexin for 7–10 days, co-amoxiclav for 7–10 days (only if culture shows sensitivity), trimethoprim for 14 days (only if sensitive), or ciprofloxacin for 7 days (after considering safety warnings).",
+  "In pregnancy, cefalexin for 7–10 days is first choice; seek specialist advice, as pyelonephritis in pregnancy carries significant risk.",
+  "Give paracetamol for pain. Review if symptoms don't improve within 24–48 hours or worsen. For recurrent pyelonephritis or in men, consider imaging and urology referral."
+ ],
+ "cks-renalcolic": [
+  "Admit immediately if there are signs of infection with a suspected stone (fever, rigors — obstructed infected kidney is an emergency), shock, a solitary or transplanted kidney, bilateral obstruction, AKI, uncontrolled pain, or pregnancy.",
+  "Give an NSAID first-line: diclofenac (IM, rectal or oral). If NSAIDs are contraindicated, give paracetamol; opioids if pain is not controlled. Don't use antispasmodics.",
+  "Dip the urine (haematuria, infection) and check U&E. In older people with sudden loin pain, consider a leaking abdominal aortic aneurysm.",
+  "If managed in the community, arrange urgent imaging (CT KUB within 24 hours; ultrasound in pregnancy and children). Specialists may give an alpha-blocker (tamsulosin) to help pass distal ureteric stones under 10 mm.",
+  "Prevent recurrence: drink 2.5–3 litres a day, reduce salt and animal protein, maintain normal calcium intake, add lemon juice. Strain urine and send stones for analysis; refer recurrent stone formers for metabolic assessment."
+ ],
+ "cks-undescended": [
+  "Examine for testicular position at the newborn and 6–8 week checks. Distinguish a retractile testis (can be brought into the scrotum and stays) from a truly undescended one.",
+  "If both testes are undescended at birth, arrange urgent paediatric review within 24 hours to exclude a disorder of sex development (e.g. congenital adrenal hyperplasia).",
+  "For a unilateral undescended testis at birth, re-examine at 6–8 weeks; if still undescended, re-examine at 3 months.",
+  "If still undescended at 3 months, refer to a paediatric surgeon or urologist to be seen by 6 months, for orchidopexy ideally between 6 and 12 months.",
+  "Refer older boys with an acquired or ascending testis. Explain that undescended testes increase the risk of infertility and testicular cancer, and teach self-examination in adolescence."
+ ],
+ "cks-utimen": [
+  "Send a midstream urine sample for culture before starting antibiotics in all men with suspected UTI.",
+  "Prescribe an antibiotic for 7 days straight away: trimethoprim or nitrofurantoin (if eGFR 45 or more). Change according to culture results if needed. Second-line options depend on culture (pivmecillinam, fosfomycin per specialist).",
+  "Consider other diagnoses: acute prostatitis (fever, perineal pain, tender prostate), urethritis from STIs, or pyelonephritis. Admit if systemically unwell or septic.",
+  "Advise returning if symptoms worsen, fever or loin pain develop, or there's no improvement within 48 hours.",
+  "Refer to urology men with recurrent UTI, upper UTI, persistent haematuria after treatment, or symptoms of bladder outflow obstruction."
+ ]
+});
+
+Object.assign(EXPLAIN,{
+ "cks-cholesteatoma": [
+  "Suspect cholesteatoma if there's persistent or recurrent foul-smelling ear discharge despite treatment, progressive hearing loss, or otoscopy shows an attic retraction pocket, crust or white keratin debris.",
+  "Refer all suspected cholesteatoma to ENT, as it is progressive and destructive.",
+  "Refer urgently or admit if there are complications: facial nerve palsy, vertigo, severe headache, meningism, neurological signs or mastoiditis.",
+  "Advise keeping the ear dry. Topical antibiotic drops may reduce discharge temporarily.",
+  "Definitive treatment is surgical removal, with long-term follow-up for recurrence."
+ ],
+ "cks-earwax": [
+  "Only remove earwax if it causes symptoms (hearing loss, discomfort, tinnitus) or prevents examination of the eardrum.",
+  "First use ear drops for 3–5 days: olive oil, almond oil (not if nut allergy) or sodium bicarbonate 5%.",
+  "If wax persists, arrange ear irrigation or microsuction, depending on local services.",
+  "Don't irrigate if there's a known or suspected perforation, grommets, previous ear surgery (other than grommets that have extruded more than 18 months ago), recent otitis externa, or cleft palate.",
+  "Refer to a specialist microsuction service if irrigation is contraindicated or unsuccessful. Advise against cotton buds."
+ ],
+ "cks-epistaxis": [
+  "Teach first aid: sit leaning forward, pinch the soft part of the nose firmly for 10–15 minutes without releasing, breathe through the mouth and spit out blood. Ice on the nose or sucking ice helps.",
+  "Refer to the emergency department if the person is haemodynamically unstable, bleeding continues after first aid, there's suspected posterior bleeding, or bleeding is heavy on anticoagulants or with a bleeding disorder.",
+  "If bleeding stops and a bleeding point is visible, consider silver nitrate cautery (one side of the septum at a time) if trained. Afterwards, prescribe Naseptin cream (chlorhexidine and neomycin) for 10 days.",
+  "If bleeding can't be controlled, apply anterior nasal packing if trained and refer to ENT.",
+  "For recurrent nosebleeds in children, use Naseptin for 4 weeks (check peanut or soya allergy; mupirocin is an alternative). Check FBC and clotting if heavy or recurrent and BP. Unilateral bleeding with nasal obstruction or discharge in adults may suggest a tumour: refer."
+ ],
+ "cks-hearingloss": [
+  "Sudden onset sensorineural hearing loss (developing over 3 days or less) needs urgent referral to ENT or emergency department to be seen within 24 hours. Specialists may give oral or intratympanic steroids.",
+  "Refer immediately if hearing loss is associated with neurological signs (stroke, meningitis), follows head injury, or occurs with severe ear infection (mastoiditis, necrotising otitis externa).",
+  "Check for and treat earwax and otitis externa or media, and then reassess hearing.",
+  "Refer urgently (within 2 weeks) if hearing loss is rapidly progressive, there's unilateral middle ear effusion in an adult (to exclude a nasopharyngeal tumour), or unilateral loss with neurological symptoms.",
+  "For gradual bilateral (age-related) hearing loss, refer directly to audiology for hearing aid assessment. Refer unilateral or asymmetric sensorineural hearing loss to ENT, as MRI may be needed to exclude vestibular schwannoma."
+ ],
+ "cks-glandular": [
+  "Confirm with FBC and blood film (lymphocytosis with atypical lymphocytes) and a monospot (heterophile antibody) test, which may be negative in the first week, or EBV serology. Check LFTs.",
+  "Admit if there's airway obstruction (stridor), inability to swallow fluids, severe abdominal pain (possible splenic rupture), dehydration, or other complications.",
+  "Treatment is supportive: fluids, paracetamol or ibuprofen, and rest as needed. Avoid amoxicillin and ampicillin, which cause a widespread rash. Steroids are only used for airway compromise (specialist).",
+  "Advise avoiding contact sports and heavy lifting for 8 weeks because of the risk of splenic rupture, and avoiding alcohol while LFTs are abnormal.",
+  "Explain that fatigue may last for several months. There's no need to stay off school or work once well, but avoid kissing and sharing drinks."
+ ],
+ "cks-menieres": [
+  "Suspect Ménière's disease in people with recurrent episodes of spontaneous vertigo lasting 20 minutes to 12 hours, with fluctuating low-frequency hearing loss, tinnitus and a feeling of fullness in the ear.",
+  "Refer to ENT or an audiovestibular physician to confirm the diagnosis (audiometry) and exclude other causes such as vestibular schwannoma.",
+  "For an acute attack, use a vestibular sedative or antiemetic: prochlorperazine (buccal or oral) or an antihistamine (cinnarizine, cyclizine, promethazine). Admit if unable to tolerate fluids.",
+  "To reduce attacks, betahistine may be tried (evidence is limited). Advise a low-salt diet and reducing caffeine and alcohol.",
+  "Advise the person to stop driving if they have sudden unexpected vertigo, and inform the DVLA. Vestibular rehabilitation and psychological support can help."
+ ],
+ "cks-sinusitis": [
+  "Admit if there are signs of serious complications: periorbital or orbital cellulitis (eye swelling, displaced eye, reduced vision), intracranial complications (severe headache, neurological signs, meningism) or sepsis.",
+  "If symptoms have lasted 10 days or less, don't give antibiotics. Advise that it usually lasts 2–3 weeks; use paracetamol or ibuprofen, fluids and nasal saline. Some find decongestants helpful.",
+  "If symptoms last more than 10 days without improvement, consider no antibiotic or a back-up prescription. A high-dose nasal corticosteroid (mometasone 200 micrograms twice daily) for 14 days can be considered in people aged 12 and over.",
+  "Give an immediate antibiotic if the person is systemically very unwell or at high risk of complications: phenoxymethylpenicillin for 5 days (doxycycline or clarithromycin if penicillin allergic, erythromycin in pregnancy). If worsening on first choice, use co-amoxiclav.",
+  "For chronic (over 12 weeks) or recurrent sinusitis, consider nasal polyps and refer to ENT. Unilateral symptoms (bleeding, obstruction) in adults need referral to exclude a tumour."
+ ],
+ "cks-tinnitus": [
+  "Refer immediately if tinnitus is associated with suicidal thoughts or severe distress (crisis team), neurological signs, or followed head injury. Pulsatile tinnitus needs referral to look for a vascular cause.",
+  "Refer urgently if tinnitus is accompanied by sudden hearing loss (within 24 hours) or neurological symptoms such as facial weakness.",
+  "Examine the ears and treat wax or infection. Review medicines that can cause tinnitus (aminoglycosides, loop diuretics, high-dose aspirin, quinine).",
+  "Refer to audiology or ENT for persistent unilateral tinnitus or tinnitus with hearing loss; MRI may be needed to exclude vestibular schwannoma.",
+  "Offer information and support. Treatments include sound therapy, hearing aids if there's hearing loss, and tinnitus-related CBT for distress. Manage associated anxiety, depression and insomnia."
+ ]
+});
