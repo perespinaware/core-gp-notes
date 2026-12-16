@@ -120,31 +120,82 @@ textarea.sugg,input.sugg{border-color:color-mix(in srgb,var(--c) 55%,var(--line)
 .rd-dx{border-left:4px solid var(--k);padding:4px 0 4px 10px;margin:6px 0;font-size:14px}.rd-dx i{font-style:normal;font-weight:700}
 .rd-ls{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rd-ls a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit;font-size:14px}.rd-ls a:hover{border-color:var(--c)}.rd-ls a i{width:8px;height:8px;border-radius:50%}
 .rd-f{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+/* case cards */
+.lcard{border-top:4px solid var(--c)}
+.lbl{display:grid;gap:4px;font-weight:700;font-size:14px;margin-bottom:10px}
+.lbl textarea,.lbl input{font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.lrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.kseg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.kseg button{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--k);color:var(--k);background:transparent;border-radius:999px;padding:4px 11px;cursor:pointer}
+.kseg button[aria-pressed=true]{background:var(--k);color:#fff}
+.kseg select{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.lnk{background:none;border:0;padding:0;font:inherit;font-size:13.5px;color:var(--c);font-weight:700;cursor:pointer;text-decoration:underline}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--c);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-1px;margin-right:4px}@keyframes sp{to{transform:rotate(360deg)}}
+.kfil{margin:0 0 8px}.kfil button{font-size:14px;padding:6px 14px}
+.klist .seen{font-weight:800;color:var(--c);font-size:14px}.klist .cf{font-size:12px;font-weight:800;color:var(--k);border:1px solid var(--k);border-radius:999px;padding:1px 8px}
+.klist .kp{cursor:default;background:color-mix(in srgb,#c27a00 6%,transparent);padding-left:8px;border-radius:8px}
+#kdlg{width:min(820px,97vw)}
+.kview{gap:12px;font-size:15.5px}.kview p{margin:0}
+.kban{background:#b3263a;color:#fff;border-radius:12px;padding:12px 14px;line-height:1.45}.kban b{display:block;margin-bottom:2px}
+.khead h3{font:800 24px/1.2 "Bricolage Grotesque",sans-serif;margin:0}.kwho{color:var(--mut);font-size:14px;margin-top:3px}.kwho b{color:var(--c)}
+.kstat{font-size:14px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:color-mix(in srgb,#c27a00 6%,transparent)}
+.kstat.ok{background:color-mix(in srgb,#0b8577 7%,transparent)}.ksrc{flex-basis:100%;color:var(--mut);font-size:13px}.ksrc a{font-weight:700}
+.kchg{flex-basis:100%;font-size:13.5px}.kchg summary{cursor:pointer;font-weight:700}.kchg ul{margin:4px 0 0;padding-left:18px}
+.kmine{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.kcase{border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:6px}.kmine>b+.kcase{border-top:0;padding-top:0}.kold summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--c)}.kold .kcase{margin-top:8px}
+.kcl{font-size:14.5px}.kcl .meta{color:var(--mut);font-size:13px;font-weight:700}
+.kdl{display:grid;gap:3px;font-size:13px;font-weight:700;color:var(--mut)}.kdl textarea{font:inherit;font-size:14px;font-weight:400;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.kkey{padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 9%,transparent)}
+.kblk>b{display:block;margin-bottom:4px}
+.kdx{list-style:none;margin:0;padding:0;display:grid;gap:6px}.kdx li{border-left:4px solid var(--k);padding:2px 0 2px 10px;font-size:14.5px}.kdx li span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--k)}
+.kpath{margin:0;padding-left:22px;display:grid;gap:4px}
+.knext{padding:9px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line))}
+.kask{font-size:14.5px;color:var(--mut)}.kdiff{font-size:14.5px}
+.kx{border:1px solid var(--line);border-left:5px solid #c27a00;border-radius:12px;padding:10px 12px;display:grid;gap:8px}.kx h4{margin:0;font:800 17px "Bricolage Grotesque",sans-serif;color:#c27a00}
+.ksca .bd{font-size:14.5px}.ksca ul{margin:2px 0 0;padding-left:18px}
+.rd .kmini{margin:6px 0 0;font-size:14.5px}
 </style>
 </head>
 <body>
 <header class="band" style="background:#0b6e5f"><div class="in">
 <a class="back" href="../">← Home</a>
 <h1>My cases</h1>
-<p class="lead">Your clinical experience, mapped to the RCGP clinical experience groups. Each case is logged in your SCA consultation format, and builds your own symptom library.</p>
+<p class="lead">Type one line about a patient you saw. A study card builds itself from current UK guidance, so next time you see the same problem you can manage it confidently. Repeat cases join the same card.</p>
 </div></header>
 <main><div class="in">
 <div class="tabs" role="group" aria-label="View"><button data-t="cases" aria-pressed="true">Cases</button><button data-t="lib" aria-pressed="false">Symptom library</button></div>
 <section id="v-cases">
+ <div class="card lcard">
+  <div class="top"><h2>Log a case</h2><span class="note" id="cusage" style="margin:0"></span></div>
+  <label class="lbl">The case <span class="hint">One line: age and sex, what they came with, anything relevant (history, medicines, findings, negatives). No names or dates of birth.</span>
+   <textarea id="lline" rows="3" maxlength="1200" placeholder="e.g. 70M, T2DM and HTN, switched Sukkarto to dapagliflozin recently, now penile swelling, can't retract foreskin, itchy groin creases, voiding OK, no fever"></textarea></label>
+  <label class="lbl">What I did <span class="hint">Optional</span><input id="ldid" maxlength="400" placeholder="e.g. clotrimazole + fluconazole, kept dapagliflozin, review 1 week"></label>
+  <div class="lrow"><div class="kseg" id="lconf"><span class="hint">How did it feel?</span><button type="button" data-c="C" style="--k:#0b8577" aria-pressed="false">Confident</button><button type="button" data-c="U" style="--k:#c27a00" aria-pressed="false">Unsure</button><button type="button" data-c="H" style="--k:#1f6fb2" aria-pressed="false">Got help</button></div>
+   <label class="hint" style="display:flex;gap:6px;align-items:center">Seen <input id="ldate" type="date" style="font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
+   <button class="btn" id="lgo" type="button">Build card</button></div>
+  <p class="note" id="lmsg" style="margin:10px 0 0"></p>
+  <p class="hint" style="margin:8px 0 0">Claude writes the card from current UK guidance (your own 5 Steps pages first). If you already have a card for the condition, the case joins it instead. A new card costs about 2–3p; repeats are almost free. Tip: your phone keyboard's microphone works for dictating the line.</p>
+ </div>
+ <div class="card">
+  <div class="top"><h2 id="lh">Your case cards</h2><span class="note" id="kcount" style="margin:0"></span></div>
+  <div class="filters"><input id="q" type="search" placeholder="Search conditions, symptoms, your notes"><select id="fg"></select></div>
+  <div class="tabs kfil" id="kfil"><button data-f="all" aria-pressed="true">All</button><button data-f="u" aria-pressed="false">Unsure</button><button data-f="nc" aria-pressed="false">Not yet checked</button></div>
+  <ul class="list klist" id="klist"></ul>
+ </div>
  <div class="card rcard">
   <div class="top"><h2>Today's reading from your cases</h2><span class="note" id="rsum" style="margin:0"></span></div>
   <ul class="list rlist" id="rlist"></ul>
   <p class="note">Each case comes back to read the day after you log it, then after 3, 7, 21 and 60 days. Up to 3 a day.</p>
  </div>
  <div class="card">
-  <div class="top"><h2>Clinical experience groups</h2><button class="btn" id="add">+ Log a case</button></div>
+  <div class="top"><h2>Clinical experience groups</h2></div>
   <div class="stats" id="stats"></div>
   <div class="cov" id="cov"></div>
-  <p class="note">The 12 clinical experience groups the SCA cases are drawn from. Link up to three per case. Tap a group to filter your cases. When you write a case up on FourteenFish, its learning log asks for the shorter list of nine WPBA groups.</p>
+  <p class="note">The 12 clinical experience groups the SCA cases are drawn from. Cards choose up to three. Tap a group to filter your cards. When you write a case up on FourteenFish, its learning log asks for the shorter list of nine WPBA groups.</p>
  </div>
- <div class="card">
-  <div class="top"><h2 id="lh">Your cases</h2></div>
-  <div class="filters"><input id="q" type="search" placeholder="Search symptoms, diagnoses, learning points"><select id="fg"></select><select id="ffq"><option value="">All cases</option><option value="1">FourteenFish log still to write</option><option value="2">Written up on FourteenFish</option></select></div>
+ <div class="card" id="oldcard">
+  <div class="top"><h2>Older write-ups</h2><button class="btn ghost sm" id="add">+ Full write-up</button></div>
+  <p class="note" style="margin-top:0">Cases written in the full SCA form. Tap one to read or edit it, or “Make a card” to turn it into a case card (about 2–3p).</p>
   <ul class="list" id="list"></ul>
  </div>
 </section>
@@ -232,6 +283,9 @@ textarea.sugg,input.sugg{border-color:color-mix(in srgb,var(--c) 55%,var(--line)
  <div class="acts"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="f-save" value="save">Save</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div><button class="btn bad" id="f-del" type="button">Delete</button></div>
 </form></dialog>
 
+<!-- case card view -->
+<dialog id="kdlg"><div class="view kview" id="kview"></div></dialog>
+
 <!-- symptom view -->
 <dialog id="sdlg"><div class="view" id="sview"></div></dialog>
 
@@ -261,6 +315,8 @@ textarea.sugg,input.sugg{border-color:color-mix(in srgb,var(--c) 55%,var(--line)
 <script src="symptoms.js"></script>
 <script src="/steps/data.js"></script>
 <script src="sca-guide.js"></script>
+<script src="/steps/cks.js"></script>
+<script src="cards-prompts.js"></script>
 <script>
 {
 const K="cgn-cases",DAY=864e5,$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -294,7 +350,7 @@ const KW={2:/contracep|pill|coil|iud|implant|pregnan|miscarr|menopaus|hrt|period
  12:/complain|confidential|colleague|sick note|fit note|request|dilemma|third party|relative wants|capacity|consent|boundary|gift|angry|refus|second opinion|private|dvla|insurance/i};
 const ROLE_COL=["#1f6fb2","#c27a00","#b3263a"];
 const AB={child:"Child",young:"Young person",adult:"Adult"};
-const get=()=>{try{const d=JSON.parse(localStorage.getItem(K));return d&&typeof d==="object"?{c:d.c||{},del:d.del||{},sym:d.sym||{}}:{c:{},del:{},sym:{}}}catch(e){return {c:{},del:{},sym:{}}}};
+const get=()=>{try{const d=JSON.parse(localStorage.getItem(K));return d&&typeof d==="object"?{c:d.c||{},del:d.del||{},sym:d.sym||{},card:d.card||{},kdel:d.kdel||{}}:{c:{},del:{},sym:{},card:{},kdel:{}}}catch(e){return {c:{},del:{},sym:{},card:{},kdel:{}}}};
 const put=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
 const iso=x=>{const d=new Date(x);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
@@ -326,12 +382,14 @@ function draw(){const L=all(),since=Date.now()-30*DAY,max=Math.max(1,...CEG.map(
  $("stats").innerHTML=`<span><b>${L.length}</b> cases</span><span><b>${L.filter(c=>new Date(c.d+"T00:00:00")>=since).length}</b> in the last 30 days</span><span><b>${covered}</b> of 12 groups seen</span><span><b>${syms}</b> presenting symptoms</span><span><b style="color:${toWrite?"#c27a00":"inherit"}">${toWrite}</b> FourteenFish logs to write</span>`;
  $("cov").innerHTML=CEG.map(g=>{const C=L.filter(c=>(c.g||[]).includes(g.n)),last=C[0];
   return `<button class="g${filterG===g.n?" on":""}" style="--k:${g.k}" data-n="${g.n}"><span class="no">${g.n}</span><b>${esc(g.s)}</b><span class="ct">${C.length}</span><span class="bar"><i style="width:${C.length/max*100}%"></i></span><small>${last?"Last: "+fmt(last.d):"None yet"}</small></button>`}).join("");
- const q=norm($("q").value),ff=$("ffq").value;$("fg").value=String(filterG);
- const F=L.filter(c=>(!filterG||(c.g||[]).includes(filterG))&&(!ff||String(c.ff||0)===ff)&&(!q||norm([c.p,c.st,c.s,c.dg,(c.dx||[]).join(" "),c.mg,c.lp].join(" ")).includes(q)));
- $("lh").textContent=filterG?`Group ${filterG}: ${CEG[filterG-1].s}`:"Your cases";
+ const q=norm($("q").value);$("fg").value=String(filterG);
+ const O=L.filter(c=>!c.line),F=O.filter(c=>(!filterG||(c.g||[]).includes(filterG))&&(!q||norm([c.p,c.st,c.s,c.dg,(c.dx||[]).join(" "),c.mg,c.lp].join(" ")).includes(q)));
+ $("oldcard").hidden=!O.length;
+ $("lh").textContent=filterG?`Cards in group ${filterG}: ${CEG[filterG-1].s}`:"Your case cards";
  $("list").innerHTML=F.length?F.map(c=>`<li data-id="${c.id}"><div class="h"><b>${esc(c.p)}</b>${c.dg?`<span>→ ${esc(c.dg)}</span>`:""}<span class="meta">${esc(who(c))} · ${esc(c.how)} · ${fmt(c.d)}</span></div>
   <div style="margin-top:4px">${(c.g||[]).map(n=>`<span class="pill" style="--k:${CEG[n-1].k}">${n}. ${esc(CEG[n-1].s)}</span>`).join("")}${+c.ff===1?`<span class="pill ff">FourteenFish to write</span>`:+c.ff===2?`<span class="pill ffd">On FourteenFish ✓</span>`:""}</div>
-  ${c.lp?`<p class="sum"><b>Learning:</b> ${esc(c.lp)}</p>`:(c.st||c.s)?`<p class="sum">${esc(c.st||c.s)}</p>`:""}</li>`).join(""):`<li class="note" style="cursor:default">${L.length?"No cases match.":"No cases yet. Tap “+ Log a case” after a surgery: the essentials take about a minute."}</li>`}
+  ${c.lp?`<p class="sum"><b>Learning:</b> ${esc(c.lp)}</p>`:(c.st||c.s)?`<p class="sum">${esc(c.st||c.s)}</p>`:""}<button class="btn sm ghost" data-mk="${c.id}" style="margin-top:6px">Make a card</button></li>`).join(""):`<li class="note" style="cursor:default">No older write-ups match.</li>`;
+ drawCards()}
 
 /* ---------- case form ---------- */
 const rv=n=>{const x=document.querySelector(`input[name=${n}]:checked`);return x?x.value:""};
@@ -406,7 +464,7 @@ $("f-del").onclick=()=>{if(editing&&confirm("Delete this case?")){const d=get();
 $("add").onclick=()=>open(null);
 $("list").onclick=e=>{const li=e.target.closest("li[data-id]");if(li)open(get().c[li.dataset.id])};
 $("cov").onclick=e=>{const b=e.target.closest(".g");if(!b)return;filterG=filterG===+b.dataset.n?0:+b.dataset.n;draw()};
-$("fg").onchange=()=>{filterG=+$("fg").value;draw()};$("q").oninput=draw;$("ffq").onchange=draw;
+$("fg").onchange=()=>{filterG=+$("fg").value;draw()};$("q").oninput=draw;
 
 /* ---------- symptom library view ---------- */
 function drawLib(){const M=lib(),q=norm($("sq").value),C=all();
@@ -450,10 +508,9 @@ $("sq").oninput=drawLib;$("sso").onchange=drawLib;$("addsym").onclick=()=>editSy
 function tab(t){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("v-cases").hidden=t!=="cases";$("v-lib").hidden=t!=="lib";try{history.replaceState(null,"",t==="lib"?"#library":location.pathname)}catch(e){}}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 if(location.hash==="#library")tab("lib");
-if(location.hash==="#new")setTimeout(()=>open(null),50);
+if(location.hash==="#new")setTimeout(()=>{$("lline").scrollIntoView({block:"center"});$("lline").focus()},50);
 addEventListener("storage",e=>{if(e.key===K){fillList();draw();drawLib()}});addEventListener("rtg-sync",()=>{fillList();draw();drawLib()});
 {const sl=()=>{const st=window.RTGSync&&RTGSync.status(),on=window.RTGSync&&RTGSync.enabled();$("syncline").textContent=!on?"Sync is off: cases are only in this browser.":st&&st.ok?"Cases synced privately.":st&&st.ok===false?"Sync problem: "+st.msg+".":"Syncing…"};sl();addEventListener("rtg-sync",sl)}
-fillList();draw();drawLib();
 
 /* ---------- today's reading from your cases (agreed 7 Dec 2026) ----------
    Up to 3 of your cases a day, about 4 minutes each. A case is due the day after you log it, then again after 3, 7, 21 and 60 days
@@ -473,7 +530,7 @@ function rLessons(c){const W=rWords([c.dg,c.dg,(c.dx||[]).join(" "),c.p].join(" 
  const seen=new Set();R.sort((a,b)=>b.s-a.s);return R.filter(x=>x.s>=R[0].s*.7&&!seen.has(x.href)&&seen.add(x.href)).slice(0,2)}
 function rSteps(c){if(typeof STEPS==="undefined"||!c.dg)return null;const W=rWords(c.dg);if(!W.size)return null;let best=null,bs=0;
  STEPS.forEach(s=>{const v=rScore(W,s.topic)*2+rScore(W,s.kw||"");if(v>bs){bs=v;best=s}});return bs>=2?best:null}
-function rPack(c){const s=lib()[symOf(c)]||null,st=rSteps(c),ls=rLessons(c);
+function rPack(c){const kc=c.card&&get().card[c.card];if(kc)return rPackCard(c,kc);const s=lib()[symOf(c)]||null,st=rSteps(c),ls=rLessons(c);
  const dxL=(c.dx||[]).filter(Boolean),sdx=s&&s.dx?s.dx:[];
  return `<li class="rd" data-id="${c.id}"><div class="h"><b>${esc(c.p)}</b>${c.dg?`<span>→ ${esc(c.dg)}</span>`:""}<span class="meta">${esc(who(c))} · ${fmt(c.d)}</span></div>
  ${c.lp?`<p class="rd-lp"><b>Your learning:</b> ${esc(c.lp)}</p>`:""}
@@ -482,6 +539,15 @@ function rPack(c){const s=lib()[symOf(c)]||null,st=rSteps(c),ls=rLessons(c);
  ${st?`<details${c.lp?"":" open"}><summary>NICE in 5 Steps: ${esc(st.topic)}</summary><ol>${st.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="note" style="margin:4px 0 0">${esc(st.src||"")}${st.url?` · <a href="${esc(st.url)}" target="_blank" rel="noopener">guidance</a>`:""}</p></details>`:""}
  ${ls.length?`<p class="rd-ls"><b>Read:</b> ${ls.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"><i style="background:${l.col}"></i>${esc(l.name)}</a>`).join("")}</p>`:!st?`<p class="note">No lesson matched “${esc(c.dg||c.p)}”. Add a diagnosis to the case to get reading.</p>`:""}
  <div class="rd-f"><span class="note">${(rget().c[c.id]||{r:0}).r?`Read ${(rget().c[c.id]).r}× before`:"First read"}</span><button class="btn" data-read="${c.id}">Done ✓</button></div></li>`}
+function rPackCard(c,k){const ls=rLessons({...c,dg:k.t,dx:(k.dx||[]).map(d=>d.n)});
+ return `<li class="rd" data-id="${c.id}"><div class="h"><b>${esc(k.t)}</b><span class="meta">${esc(c.line||k.who)} · ${fmt(c.d)}</span></div>
+ ${c.diff?`<p class="rd-lp"><b>I'd do differently:</b> ${esc(c.diff)}</p>`:""}
+ <p class="kmini"><b>Key point:</b> ${esc(k.key)}</p>
+ <details><summary>Differentials and red flags</summary>${(k.dx||[]).map((d,i)=>`<div class="rd-dx" style="--k:${ROLE_COL[i]}"><b>${SYM_ROLES[i]}: ${esc(d.n)}</b><div>${esc(d.tell)}</div></div>`).join("")}${(k.red||[]).length?`<ul>${k.red.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}</details>
+ <details${c.diff?"":" open"}><summary>Pathway</summary><ol>${(k.path||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${(k.extra||[]).map(x=>`<p style="margin:6px 0 0"><b>${esc(x.label)}:</b> ${esc(x.key)}</p><ol>${(x.path||[]).map(y=>`<li>${esc(y)}</li>`).join("")}</ol>`).join("")}</details>
+ <p class="kmini">🔁 <b>Next time:</b> ${esc(k.next)}</p>
+ <p class="rd-ls"><button class="lnk" data-kopen="${k.id}">Open the full card</button>${ls.length?` · <b>Read:</b> ${ls.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"><i style="background:${l.col}"></i>${esc(l.name)}</a>`).join("")}`:""}</p>
+ <div class="rd-f"><span class="note">${(rget().c[c.id]||{r:0}).r?`Read ${(rget().c[c.id]).r}× before`:"First read"}</span><button class="btn" data-read="${c.id}">Done ✓</button></div></li>`}
 function drawReading(){const R=rget(),today=dayN(iso(Date.now())),L=all();
  const due=L.map(c=>({c,due:rDue(c,R)})).filter(x=>x.due!==null&&x.due<=today).sort((a,b)=>a.due-b.due||(b.c.d).localeCompare(a.c.d));
  const done=Object.entries(R.c).filter(([,v])=>v.last===iso(Date.now())).length,left=Math.max(0,RMAX-done),pick=due.slice(0,left);
@@ -489,9 +555,166 @@ function drawReading(){const R=rget(),today=dayN(iso(Date.now())),L=all();
  $("rlist").innerHTML=!L.length?`<li class="note" style="cursor:default">Log your cases and they'll come back here to read: the day after, then 3, 7, 21 and 60 days later.</li>`:
   pick.length?pick.map(x=>rPack(x.c)).join(""):`<li class="note" style="cursor:default">${done?`Done for today: ${done} case${done===1?"":"s"} read ✓`:"Nothing due today."}${due.length>pick.length?` ${due.length-pick.length} more due, they'll come tomorrow.`:""}${week?` ${week} due in the next 7 days.`:""}</li>`;
  $("rsum").textContent=L.length?(pick.length?`${pick.length} case${pick.length===1?"":"s"} · about ${pick.length*4} minutes${done?` · ${done} done`:""}`:""):"";
- $("rlist").querySelectorAll("[data-read]").forEach(b=>b.onclick=()=>{const d=rget(),id=b.dataset.read,r=d.c[id]||{r:0};d.c[id]={r:r.r+1,last:iso(Date.now()),m:Date.now()};rput(d);drawReading()})}
+ $("rlist").querySelectorAll("[data-kopen]").forEach(b=>b.onclick=()=>showCard(b.dataset.kopen));$("rlist").querySelectorAll("[data-read]").forEach(b=>b.onclick=()=>{const d=rget(),id=b.dataset.read,r=d.c[id]||{r:0};d.c[id]={r:r.r+1,last:iso(Date.now()),m:Date.now()};rput(d);drawReading()})}
 addEventListener("storage",e=>{if(e.key===RK||e.key===K)drawReading()});addEventListener("rtg-sync",drawReading);
-drawReading();
+
+/* ================= Case cards (agreed 16 Dec 2026) =================
+   Type one anonymised line after surgery → Claude (through your connector, rtg-cases.php) builds a short card:
+   emergency banner if time-critical, my case, key point, 3 differentials, red flags, pathway with named drugs,
+   safety-net, next time, ask next time, then the full SCA breakdown collapsed.
+   Repeat cases join the existing card (Seen ×N): Claude Haiku decides the match (a tiny fraction of a penny), and only if the case
+   raises something new (e.g. not responding to treatment) does Sonnet add a section. "Check current guidance" re-checks a card
+   against UK guidance sites (NICE, CKS, BNF, MHRA, UKHSA…) on tap. Cards live in cgn-cases.card and sync with everything else. */
+const CEP=()=>{try{return localStorage.getItem("rtg-cases-ep")||"https://api.pinaware.com/rtg-cases.php"}catch(e){return "https://api.pinaware.com/rtg-cases.php"}};
+const CPASS=()=>{try{return localStorage.getItem("sca-pass")||""}catch(e){return ""}};
+const GBP=usd=>"£"+(usd*0.8).toFixed(2);
+const CONF={C:["Confident","#0b8577"],U:["Unsure","#c27a00"],H:["Got help","#1f6fb2"]};
+const cards=()=>get().card;
+function usageLine(u){try{if(u)localStorage.setItem("rtg-cases-usage",JSON.stringify(u));else u=JSON.parse(localStorage.getItem("rtg-cases-usage")||"null")}catch(e){}
+ const el=$("cusage");if(!el)return;el.textContent=u&&u.month===new Date().toISOString().slice(0,7)?`This month: about ${GBP(u.usd)} of your ${GBP(u.cap_usd)} limit · ${u.calls} call${u.calls===1?"":"s"}`:""}
+async function capi(mode,prompt){if(!CPASS())throw {code:"pass0"};
+ let r;try{r=await fetch(CEP(),{method:"POST",headers:{"Content-Type":"application/json","X-SCA-Pass":CPASS()},body:JSON.stringify({mode,prompt})})}catch(e){throw {code:"net"}}
+ const j=await r.json().catch(()=>({}));if(j.usage)usageLine(j.usage);
+ if(!r.ok)throw {code:r.status===401?"pass":r.status===429?"limit":r.status===404?"missing":"err",msg:j.error||("HTTP "+r.status)};return j}
+const cerr=e=>e&&e.code==="pass0"?"Your connector passcode isn't set on this device. Set it once in SCA Live (Connection and voices), then try again.":
+ e&&e.code==="pass"?"The connector passcode on this device is wrong. Update it in SCA Live settings.":
+ e&&e.code==="limit"?"This month's My Cases limit has been reached. Cards will build again next month, or raise cases_cap_usd in sca-config.php.":
+ e&&e.code==="missing"?"The My Cases connector (rtg-cases.php) isn't on api.pinaware.com yet.":
+ e&&e.code==="json"?"Claude's reply couldn't be read. Try again.":
+ e&&e.code==="net"?"Couldn't reach your connector. Check your connection and try again.":"Something went wrong"+(e&&e.msg?": "+e.msg:"")+". Try again.";
+function pj(t){t=String(t||"").replace(/```(?:json)?/g,"");const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw {code:"json"};try{return JSON.parse(t.slice(a,b+1))}catch(e){throw {code:"json"}}}
+const sa=(x,n)=>(Array.isArray(x)?x:[]).map(v=>typeof v==="string"?v.trim():v).filter(Boolean).slice(0,n||12);
+const ss=(x,n)=>String(x==null?"":x).trim().slice(0,n||600);
+
+/* your own verified pages (NICE in 5 Steps and CKS in 5 Steps) that match the case, sent so the card follows them */
+function ownFor(text){const W=rWords(text),R=[];if(!W.size)return {txt:"",ids:[]};
+ const add=(s,kind)=>{const v=rScore(W,s.topic)*2+rScore(W,s.kw||"");if(v>=2)R.push({v,s,kind})};
+ if(typeof STEPS!=="undefined")STEPS.forEach(s=>add(s,"NICE in 5 Steps"));if(typeof CKS!=="undefined")CKS.forEach(s=>add(s,"CKS in 5 Steps"));
+ R.sort((a,b)=>b.v-a.v);const top=R.filter(x=>x.v>=R[0]?.v*.75).slice(0,2);
+ return {txt:top.map(x=>`[${x.kind}] ${x.s.topic} (${x.s.src||"NICE CKS"+(x.s.rev?", revised "+x.s.rev:"")})\n${x.s.steps.map((t,i)=>`${i+1}. ${t}`).join("\n")}`).join("\n\n"),ids:top.map(x=>({id:x.s.id,topic:x.s.topic,kind:x.kind}))}}
+
+function cleanCard(j,old){const ceg=sa(j.ceg,3).map(Number).filter(n=>n>=1&&n<=12);
+ const dx=(Array.isArray(j.dx)?j.dx:[]).slice(0,3).map(d=>({n:ss(d&&d.n,140),tell:ss(d&&d.tell,300)})).filter(d=>d.n);
+ const sca=j.sca&&typeof j.sca==="object"?{open:ss(j.sca.open,300),gather:sa(j.sca.gather,8),explain:ss(j.sca.explain,500),plan:sa(j.sca.plan,6),close:ss(j.sca.close,400),ro:sa(j.sca.ro,4)}:(old&&old.sca)||null;
+ return {...(old||{}),t:ss(j.title,90)||(old&&old.t)||"Case",aka:sa(j.aka,6),who:ss(j.who,140)||(old&&old.who)||"",sex:/^[MF]$/.test(j.sex)?j.sex:(old&&old.sex)||"",ab:["child","young","adult"].includes(j.ab)?j.ab:(old&&old.ab)||"adult",
+  pres:ss(j.presenting,60)||(old&&old.pres)||"",ceg:ceg.length?ceg:(old&&old.ceg)||[],banner:ss(j.banner,500),key:ss(j.key,500),dx,red:sa(j.red,8),path:sa(j.path,9),sn:ss(j.sn,400),next:ss(j.next,300),
+  ask:sa(j.ask,6),src:(Array.isArray(j.src)?j.src:[]).slice(0,6).map(s=>({name:ss(s&&s.name,120),url:/^https:\/\//.test(s&&s.url)?ss(s.url,300):""})).filter(s=>s.name),
+  own:!!j.own,verify:sa(j.verify,6),sca,m:Date.now()}}
+function cleanExtra(j,label){return {id:"x"+Date.now().toString(36),label:ss(j.label||label,80)||"More",key:ss(j.key,400),path:sa(j.path,8),red:sa(j.red,6),next:ss(j.next,300),ask:sa(j.ask,5),verify:sa(j.verify,5),at:Date.now()}}
+
+/* ---------- log a case: one line ---------- */
+let lconf="";
+document.querySelectorAll("#lconf button").forEach(b=>b.onclick=()=>{lconf=lconf===b.dataset.c?"":b.dataset.c;document.querySelectorAll("#lconf button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===lconf))});
+$("lgo").onclick=()=>{const line=$("lline").value.trim(),did=$("ldid").value.trim();
+ if(line.length<8){$("lmsg").innerHTML=`<span style="color:var(--bad,#b3263a)">Add a few words about the case: age, sex and what they came with.</span>`;$("lline").focus();return}
+ const r=risky(line+" "+did);if(r.length&&!confirm("This looks like it may contain "+r.join(", ")+".\n\nKeep entries anonymous: age and sex, then a summary. Save anyway?"))return;
+ const d=get(),c={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:$("ldate").value||iso(Date.now()),line,did,conf:lconf,diff:"",card:"",pending:1,ff:0,m:Date.now()};
+ c.p=line.slice(0,60);d.c[c.id]=c;put(d);
+ $("lline").value="";$("ldid").value="";lconf="";document.querySelectorAll("#lconf button").forEach(x=>x.setAttribute("aria-pressed","false"));$("ldate").value=iso(Date.now());
+ draw();build(c.id)};
+$("ldate").value=iso(Date.now());
+
+const busy=new Set();
+async function build(cid){if(busy.has(cid))return;busy.add(cid);const say=t=>{$("lmsg").innerHTML=t;drawCards()};
+ try{let d=get(),c=d.c[cid];if(!c){busy.delete(cid);return}
+  const C=Object.values(d.card||{});let match=null,upd=false,label="";
+  if(C.length){say(`<span class="spin"></span> Checking whether you already have a card for this…`);
+   const j=pj((await capi("match",matchPrompt(c.line,C.map(x=>({id:x.id,t:x.t,aka:x.aka,extra:x.extra}))))).text);
+   if(j.match&&d.card[j.match]){match=j.match;upd=!!j.update;label=ss(j.label,80)||"Another angle"}}
+  const own=ownFor(c.line+" "+(match?d.card[match].t:""));
+  if(match&&upd){say(`<span class="spin"></span> Adding “${esc(label)}” to your card <b>${esc(d.card[match].t)}</b> (about 15 seconds)…`);
+   const j=pj((await capi("update",updatePrompt(d.card[match],c.line,c.did,label,own.txt))).text);
+   d=get();const k=d.card[match];k.extra=(k.extra||[]).concat([{...cleanExtra(j,label),cs:cid}]);k.m=Date.now()}
+  else if(!match){say(`<span class="spin"></span> Writing your card (about 20–30 seconds)…`);
+   const j=pj((await capi("card",cardPrompt(c.line,c.did,own.txt))).text);
+   d=get();const id="k"+Date.now().toString(36)+Math.random().toString(36).slice(2,4);d.card=d.card||{};
+   d.card[id]={...cleanCard(j),id,at:Date.now(),chk:null,extra:[],ownp:own.ids};match=id}
+  else d=get();
+  c=d.c[cid];if(!c){put(d);busy.delete(cid);return}
+  const k=d.card[match];c.card=match;delete c.pending;delete c.err;c.dg=k.t;c.g=(k.ceg||[]).slice(0,MAXG);c.sex=c.sex||k.sex;c.ab=c.ab||k.ab;c.p=k.pres||c.p;c.m=Date.now();
+  /* the symptom library grows from the presenting symptom, as before */
+  let s=findSym(c.p);if(!s&&k.pres){const sid="u-"+slug(k.pres);s=lib()[sid]||null;if(!s){s={id:sid,name:k.pres.charAt(0).toUpperCase()+k.pres.slice(1),aka:[],ceg:k.ceg||[],red:(k.red||[]).slice(0,5),dx:k.dx.map(x=>[x.n,[x.tell],[]])};while(s.dx.length<3)s.dx.push(["",[],[]]);
+   d.sym[sid]={...s,m:Date.now()}}}
+  if(s)c.sym=s.id;d.c[cid]=c;put(d);
+  const n=Object.values(d.c).filter(x=>x.card===match).length;
+  say(`<span style="color:#0b8577;font-weight:700">✓ ${n>1?`Added to your card <b>${esc(k.t)}</b> · seen ×${n}${upd?` · new section: ${esc(label)}`:""}`:`New card: <b>${esc(k.t)}</b>`}</span> <button class="lnk" data-open="${match}">Open</button>`);
+  fillList();draw();drawLib();drawReading();showCard(match)}
+ catch(e){const d=get();if(d.c[cid]){d.c[cid].err=cerr(e);d.c[cid].m=Date.now();put(d)}say(`<span style="color:#b3263a">${esc(cerr(e))}</span> Your case is saved; tap “Build card” on it when ready.`);draw()}
+ busy.delete(cid);drawCards()}
+$("lmsg").onclick=e=>{const b=e.target.closest("[data-open]");if(b)showCard(b.dataset.open)};
+
+/* ---------- the card ---------- */
+const casesOf=id=>all().filter(c=>c.card===id).sort((a,b)=>(a.d+a.id).localeCompare(b.d+b.id));
+const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+function cardHTML(k,full){const C=casesOf(k.id),last=C[C.length-1],trend=C.map(c=>c.conf).filter(Boolean);
+ return `${k.banner?`<div class="kban"><b>🚨 If happening now</b> ${esc(k.banner)}</div>`:""}
+ <div class="khead"><div><h3>${esc(k.t)}</h3><div class="kwho">${esc(k.who)} · <b>Seen ×${C.length||1}</b>${trend.length?` · ${trend.map(t=>`<span style="color:${CONF[t][1]}">${CONF[t][0]}</span>`).join(" → ")}`:""}</div>
+  <div style="margin-top:4px">${(k.ceg||[]).map(n=>`<span class="pill" style="--k:${CEG[n-1].k}">${n}. ${esc(CEG[n-1].s)}</span>`).join("")}</div></div></div>
+ <div class="kstat ${k.chk?"ok":""}">${k.chk?`✅ Checked against current guidance (${new Date(k.chk.at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})})`:`⚠️ Not yet checked against current guidance${k.own?" · follows your own 5 Steps page":""}`}
+  ${full?`<button class="btn sm ${k.chk?"ghost":""}" data-chk="${k.id}">${k.chk?"Check again":"Check current guidance"}</button><span class="hint">about 6p</span>`:""}
+  ${(k.src||[]).length?`<div class="ksrc">Based on: ${k.src.map(s=>s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)).join(" · ")}</div>`:""}
+  ${k.chk&&(k.chk.changes||[]).length?`<details class="kchg"><summary>What the check changed</summary><ul>${li(k.chk.changes)}</ul></details>`:""}
+  ${!k.chk&&(k.verify||[]).length?`<div class="ksrc"><b>Worth checking:</b> ${k.verify.map(esc).join(" · ")}</div>`:""}</div>
+ ${full&&last?`<div class="kmine"><b>My case${C.length>1?` (latest of ${C.length})`:""}</b>${caseRow(last)}${C.length>1?`<details class="kold"><summary>Earlier cases (${C.length-1})</summary>${C.slice(0,-1).reverse().map(c=>caseRow(c)).join("")}</details>`:""}</div>`:last&&last.diff?`<p class="kdiff"><b>I'd do differently:</b> ${esc(last.diff)}</p>`:""}
+ <p class="kkey"><b>Key point:</b> ${esc(k.key)}</p>
+ <div class="kblk"><b>Differentials</b><ul class="kdx">${(k.dx||[]).map((d,i)=>`<li style="--k:${ROLE_COL[i]}"><span>${SYM_ROLES[i]}</span><b>${esc(d.n)}</b> ${esc(d.tell)}</li>`).join("")}</ul></div>
+ ${(k.red||[]).length?`<div class="rf"><b>Red flags</b><ul>${li(k.red)}</ul></div>`:""}
+ <div class="kblk"><b>Pathway</b><ol class="kpath">${li(k.path)}</ol></div>
+ <p><b>Safety-net:</b> “${esc(k.sn)}”</p>
+ <p class="knext">🔁 <b>Next time:</b> ${esc(k.next)}</p>
+ ${(k.ask||[]).length?`<p class="kask">❓ <b>Ask next time:</b> ${k.ask.map(esc).join(" · ")}</p>`:""}
+ ${(k.extra||[]).map(x=>`<div class="kx"><h4>${esc(x.label)}</h4><p class="kkey"><b>Key point:</b> ${esc(x.key)}</p><ol class="kpath">${li(x.path)}</ol>${(x.red||[]).length?`<div class="rf"><b>Also red flags</b><ul>${li(x.red)}</ul></div>`:""}<p class="knext">🔁 <b>Next time:</b> ${esc(x.next)}</p>${(x.ask||[]).length?`<p class="kask">❓ ${x.ask.map(esc).join(" · ")}</p>`:""}</div>`).join("")}
+ ${k.sca?`<details class="ph ksca" style="--k:var(--dg)"><summary><span class="n">▸</span>Full SCA breakdown<span class="tg">SCA</span></summary><div class="bd">
+  <p><b>1. Open:</b> ${esc(k.sca.open)}</p><div><b>2. Gather</b><ul>${li(k.sca.gather)}</ul></div><p><b>3. Explain:</b> ${esc(k.sca.explain)}</p>
+  <div><b>4. Plan together</b><ul>${li(k.sca.plan)}</ul></div><p><b>5. Safety-net and close:</b> ${esc(k.sca.close)}</p><div><b>RO throughout</b><ul>${li(k.sca.ro)}</ul></div></div></details>`:""}
+ ${full?`<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:6px"><span class="hint">Written by Claude for your study${k.chk?", checked on tap":""}. For revision, not a substitute for the guidance itself.</span><button class="btn ghost sm" data-delk="${k.id}">Delete card</button></div>`:""}`}
+function caseRow(c){return `<div class="kcase" data-cid="${c.id}"><div class="kcl"><span class="meta">${fmt(c.d)}</span> ${esc(c.line||c.p)}</div>
+ ${c.did?`<div class="kcl"><b>What I did:</b> ${esc(c.did)}</div>`:""}
+ <div class="kseg">${Object.entries(CONF).map(([k,v])=>`<button data-cf="${k}" aria-pressed="${c.conf===k}" style="--k:${v[1]}">${v[0]}</button>`).join("")}
+  <select data-ff><option value="0"${+c.ff===0?" selected":""}>FourteenFish: not needed</option><option value="1"${+c.ff===1?" selected":""}>FourteenFish: to write</option><option value="2"${+c.ff===2?" selected":""}>FourteenFish: written ✓</option></select>
+  <button class="lnk" data-delc>Remove this case</button></div>
+ <label class="kdl">What I'd do differently<textarea data-diff rows="2" maxlength="600" placeholder="Optional: one line, added any time">${esc(c.diff||"")}</textarea></label></div>`}
+function showCard(id){const k=cards()[id];if(!k)return;$("kview").innerHTML=`<div class="top" style="margin:0 0 4px;justify-content:flex-end"><button class="btn ghost sm" id="kx">Close</button></div>${cardHTML(k,true)}`;
+ $("kx").onclick=()=>$("kdlg").close();if(!$("kdlg").open)$("kdlg").showModal()}
+$("kview").addEventListener("click",async e=>{const t=e.target,row=t.closest(".kcase"),d=get();
+ if(t.dataset.cf&&row){const c=d.c[row.dataset.cid];c.conf=c.conf===t.dataset.cf?"":t.dataset.cf;c.m=Date.now();put(d);showCard(c.card);drawCards();return}
+ if(t.hasAttribute("data-delc")&&row){const c=d.c[row.dataset.cid];if(!confirm("Remove this case from the card?"))return;delete d.c[c.id];d.del[c.id]=Date.now();
+  const left=Object.values(d.c).some(x=>x.card===c.card);if(!left&&d.card[c.card]&&confirm("That was the only case on this card. Delete the card too?")){delete d.card[c.card];d.kdel=d.kdel||{};d.kdel[c.card]=Date.now();put(d);$("kdlg").close()}else{put(d);showCard(c.card)}draw();drawLib();drawReading();return}
+ if(t.dataset.delk){if(!confirm("Delete this card and all the cases on it?"))return;const id=t.dataset.delk;Object.values(d.c).filter(x=>x.card===id).forEach(x=>{delete d.c[x.id];d.del[x.id]=Date.now()});delete d.card[id];d.kdel=d.kdel||{};d.kdel[id]=Date.now();put(d);$("kdlg").close();draw();drawLib();drawReading();return}
+ if(t.dataset.chk){checkCard(t.dataset.chk,t)}});
+$("kview").addEventListener("change",e=>{const row=e.target.closest(".kcase");if(!row)return;const d=get(),c=d.c[row.dataset.cid];if(!c)return;
+ if(e.target.hasAttribute("data-diff")){c.diff=e.target.value.trim();c.lp=c.diff}if(e.target.hasAttribute("data-ff"))c.ff=+e.target.value;c.m=Date.now();put(d);draw()});
+async function checkCard(id,btn){const k=cards()[id];if(!k)return;btn.disabled=true;btn.textContent="Checking current guidance (up to a minute)…";
+ try{const r=await capi("check",checkPrompt(k)),j=pj(r.text),d=get(),o=d.card[id];if(!o)return;
+  const n={...cleanCard(j,o),extra:(Array.isArray(j.extra)&&j.extra.length===(o.extra||[]).length?j.extra.map((x,i)=>({...o.extra[i],...cleanExtra(x,o.extra[i].label),id:o.extra[i].id,cs:o.extra[i].cs,at:o.extra[i].at})):o.extra||[])};
+  const src=(r.sources||[]).slice(0,6).map(s=>({name:ss(s.title,120),url:ss(s.url,300)}));if(src.length)n.src=src;
+  n.chk={at:Date.now(),changes:sa(j.changes,8),searches:r.searches||0};n.verify=[];d.card[id]=n;put(d);showCard(id);drawCards()}
+ catch(e){btn.disabled=false;btn.textContent="Check current guidance";alert(cerr(e))}}
+
+/* ---------- your case cards ---------- */
+let kf="all";
+document.querySelectorAll("#kfil button").forEach(b=>b.onclick=()=>{kf=b.dataset.f;document.querySelectorAll("#kfil button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawCards()});
+function drawCards(){const K=Object.values(cards()),A=all(),q=norm($("q").value);
+ const rows=K.map(k=>{const C=A.filter(c=>c.card===k.id).sort((a,b)=>(b.d+b.id).localeCompare(a.d+a.id)),conf=(C.find(c=>c.conf)||{}).conf||"";return {k,C,conf,last:C[0]?C[0].d:iso(k.at||Date.now())}})
+  .filter(r=>(!filterG||(r.k.ceg||[]).includes(filterG))&&(kf==="all"||(kf==="u"&&r.conf==="U")||(kf==="nc"&&!r.k.chk))&&(!q||norm([r.k.t,(r.k.aka||[]).join(" "),r.k.who,r.k.key,r.C.map(c=>c.line+" "+c.did+" "+c.diff).join(" ")].join(" ")).includes(q)))
+  .sort((a,b)=>b.last.localeCompare(a.last));
+ const pend=A.filter(c=>c.line&&!c.card);
+ $("klist").innerHTML=pend.map(c=>`<li class="kp"><div class="h"><b>${esc(c.line)}</b><span class="meta">${fmt(c.d)}</span></div><div class="note" style="margin:4px 0 0">${busy.has(c.id)?`<span class="spin"></span> Building card…`:`${esc(c.err||"Card not built yet.")} <button class="btn sm" data-bld="${c.id}">Build card</button> <button class="lnk" data-dpc="${c.id}">Remove</button>`}</div></li>`).join("")+
+  (rows.length?rows.map(r=>`<li data-k="${r.k.id}"><div class="h"><b>${esc(r.k.t)}</b><span class="seen">Seen ×${r.C.length}</span>${r.conf?`<span class="cf" style="--k:${CONF[r.conf][1]}">${CONF[r.conf][0]}</span>`:""}<span class="meta">${r.k.chk?"✅":"⚠️"} · last ${fmt(r.last)}</span></div>
+   <div style="margin-top:3px">${(r.k.ceg||[]).map(n=>`<span class="pill" style="--k:${CEG[n-1].k}">${n}. ${esc(CEG[n-1].s)}</span>`).join("")}${r.C.some(c=>+c.ff===1)?`<span class="pill ff">FourteenFish to write</span>`:""}</div>
+   <p class="sum">🔁 ${esc(r.k.next)}</p></li>`).join(""):(pend.length?"":`<li class="note" style="cursor:default">${K.length?"No cards match.":"No cards yet. After a surgery, type one line per patient above and the card builds itself."}</li>`));
+ $("kcount").textContent=K.length?`${K.length} card${K.length===1?"":"s"} · ${A.filter(c=>c.card).length} cases`:""}
+$("klist").onclick=e=>{const b=e.target.closest("[data-bld]");if(b){build(b.dataset.bld);return}
+ const x=e.target.closest("[data-dpc]");if(x){const d=get();delete d.c[x.dataset.dpc];d.del[x.dataset.dpc]=Date.now();put(d);draw();return}
+ const li=e.target.closest("li[data-k]");if(li)showCard(li.dataset.k)};
+
+/* older write-ups (the full SCA form) can become cards too */
+function oldLine(c){return [who(c)+(c.age?`, ${c.age}`:""),c.p,c.st||c.s,c.bg&&"Background: "+c.bg,c.ex&&"Exam: "+c.ex,c.dg&&"Working diagnosis: "+c.dg].filter(Boolean).join(". ").replace(/\s+/g," ").slice(0,900)}
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(!b)return;e.stopPropagation();const d=get(),c=d.c[b.dataset.mk];if(!c)return;
+ c.line=oldLine(c);c.did=c.did||(c.mg||"").slice(0,400);c.diff=c.diff||c.lp||"";c.m=Date.now();put(d);draw();build(c.id)},true);
+usageLine();
+
+fillList();draw();drawLib();drawReading();
 }
 </script>
 <script src="/time.js" defer></script>

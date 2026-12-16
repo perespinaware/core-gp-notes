@@ -58,7 +58,10 @@ const MERGE={
  "cgn-steps":(a,b)=>{const t={...(a.t||{})};for(const k in (b.t||{}))t[k]=pickN(t[k],b.t[k]);const days={...(a.days||{})};for(const k in (b.days||{}))days[k]=Math.max(days[k]||0,b.days[k]);return {...a,...b,t,days}},
  "cgn-cases":(a,b)=>{const del={...(a.del||{})};for(const k in (b.del||{}))del[k]=Math.max(del[k]||0,b.del[k]);const c={},sym={};
   const nw=(T,E)=>{for(const k in E){const x=E[k];if(!T[k]||(x.m||0)>(T[k].m||0))T[k]=x}};
-  [a.c||{},b.c||{}].forEach(E=>nw(c,E));[a.sym||{},b.sym||{}].forEach(E=>nw(sym,E));for(const k in del)if(c[k]&&(c[k].m||0)<=del[k])delete c[k];return {c,del,sym}},
+  [a.c||{},b.c||{}].forEach(E=>nw(c,E));[a.sym||{},b.sym||{}].forEach(E=>nw(sym,E));for(const k in del)if(c[k]&&(c[k].m||0)<=del[k])delete c[k];
+  /* case cards (16 Dec 2026): newest version of each card wins; deleted cards stay deleted */
+  const kdel={...(a.kdel||{})};for(const k in (b.kdel||{}))kdel[k]=Math.max(kdel[k]||0,b.kdel[k]);const card={};[a.card||{},b.card||{}].forEach(E=>nw(card,E));for(const k in kdel)if(card[k]&&(card[k].m||0)<=kdel[k])delete card[k];
+  return {c,del,sym,card,kdel}},
  /* SCA phrasebank: stars, your own phrases and practice notes; newest change wins per item, removals kept as markers */
  "rtg-phrasebank":(a,b)=>{const nw=(x,y)=>!x?y:!y?x:((y.m||0)>(x.m||0)?y:x),m3=k=>{const o={...(a[k]||{})};for(const i in (b[k]||{}))o[i]=nw(o[i],b[k][i]);return o};
   return {v:1,fav:m3("fav"),mine:m3("mine"),prac:m3("prac")}},
