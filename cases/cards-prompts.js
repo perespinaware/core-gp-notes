@@ -44,7 +44,7 @@ const CARD_SCHEMA=`Reply with one JSON object and nothing else (no markdown, no 
  "who": "compact patient summary from the line, e.g. \\"70M · T2DM, HTN · recently started dapagliflozin\\"",
  "sex": "M or F or empty",
  "ab": "child (under 13), young (13 to 18) or adult",
- "presenting": "the presenting symptom in 1 to 4 plain words, e.g. \\"itchy rash\\", \\"vaginal bleeding\\"",
+ "presenting": "the presenting problem: a name copied exactly from his symptom library list if one fits, else 1 to 4 plain words",
  "ceg": [numbers],
  "banner": "what to do right now if time-critical, else empty",
  "key": "the key point in 1 to 3 short sentences: what this case is about and the decision that matters",
@@ -61,12 +61,15 @@ const CARD_SCHEMA=`Reply with one JSON object and nothing else (no markdown, no 
 }`;
 
 /* new card from one line */
-function cardPrompt(line,did,own){return `${CARD_RULES}
+function cardPrompt(line,did,own,names){return `${CARD_RULES}
 
 ${own?`<own_pages>\n${own}\n</own_pages>\n\n`:""}His line about the patient:
 """${line}"""
 ${did?`What he did: """${did}"""\n`:""}
-Write the card. ${did?"If what he did differs from guidance, the pathway should still follow guidance, and \"next\" can point out the difference.":""}
+${names&&names.length?`His symptom library (for "presenting", copy the one name that best fits the presenting problem exactly as written; only if none fits, write a new 1 to 4 word name):
+${names.join("; ")}
+
+`:""}Write the card. ${did?"If what he did differs from guidance, the pathway should still follow guidance, and \"next\" can point out the difference.":""}
 
 ${CARD_SCHEMA}`}
 

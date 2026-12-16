@@ -202,8 +202,8 @@ textarea.sugg,input.sugg{border-color:color-mix(in srgb,var(--c) 55%,var(--line)
 <section id="v-lib" hidden>
  <div class="card">
   <div class="top"><h2>Symptom library</h2><button class="btn ghost" id="addsym">+ New symptom</button></div>
-  <p class="note" style="margin-top:0">Patients come with symptoms. Each presentation has its red flags and three differentials: the <b>most likely</b>, an <b>important alternative</b>, and the one you <b>must not miss</b>, each with questions that rule it in or out. Your own cases sit underneath, with what the diagnosis turned out to be. New symptoms you log are added here; edit any entry to make it yours.</p>
-  <div class="filters"><input id="sq" type="search" placeholder="Search symptoms or differentials"><select id="sso"><option value="seen">Most seen first</option><option value="az">A to Z</option></select></div>
+  <p class="note" style="margin-top:0">About 150 presentations, drawn from the RCGP curriculum topic guides (2025) and NICE NG12 suspected-cancer symptoms; browse by area. Patients come with symptoms. Each presentation has its red flags and three differentials: the <b>most likely</b>, an <b>important alternative</b>, and the one you <b>must not miss</b>, each with questions that rule it in or out. Your own cases sit underneath, with what the diagnosis turned out to be. New symptoms you log are added here; edit any entry to make it yours.</p>
+  <div class="filters"><input id="sq" type="search" placeholder="Search symptoms or differentials"><select id="sarea"></select><select id="sso"><option value="seen">Most seen first</option><option value="az">A to Z</option></select></div>
   <div class="syms" id="syms"></div>
  </div>
 </section>
@@ -313,6 +313,7 @@ textarea.sugg,input.sugg{border-color:color-mix(in srgb,var(--c) 55%,var(--line)
 <script src="/sync.js"></script>
 <script src="/lessons.js"></script>
 <script src="symptoms.js"></script>
+<script src="symptoms2.js"></script>
 <script src="/steps/data.js"></script>
 <script src="sca-guide.js"></script>
 <script src="/steps/cks.js"></script>
@@ -467,10 +468,11 @@ $("cov").onclick=e=>{const b=e.target.closest(".g");if(!b)return;filterG=filterG
 $("fg").onchange=()=>{filterG=+$("fg").value;draw()};$("q").oninput=draw;
 
 /* ---------- symptom library view ---------- */
-function drawLib(){const M=lib(),q=norm($("sq").value),C=all();
- let L=Object.values(M).map(s=>({s,n:C.filter(c=>symOf(c)===s.id).length})).filter(({s})=>!q||norm([s.name,(s.aka||[]).join(" "),(s.dx||[]).map(d=>d[0]).join(" ")].join(" ")).includes(q));
+$("sarea").innerHTML=`<option value="">All areas (${SYMPTOMS.length}+)</option>`+SYM_AREAS.slice().sort().map(a=>`<option>${esc(a)}</option>`).join("")+`<option value="__mine">Added from your cases</option>`;
+function drawLib(){const M=lib(),q=norm($("sq").value),C=all(),ar=$("sarea").value;
+ let L=Object.values(M).map(s=>({s,n:C.filter(c=>symOf(c)===s.id).length})).filter(({s})=>(!ar||(ar==="__mine"?!s.seed:s.area===ar))&&(!q||norm([s.name,(s.aka||[]).join(" "),(s.dx||[]).map(d=>d[0]).join(" "),s.area||""].join(" ")).includes(q)));
  L.sort($("sso").value==="az"?(a,b)=>a.s.name.localeCompare(b.s.name):(a,b)=>b.n-a.n||a.s.name.localeCompare(b.s.name));
- $("syms").innerHTML=L.map(({s,n})=>`<button class="sy${n?" mine":""}" data-s="${esc(s.id)}"><b>${esc(s.name)}</b><small>${(s.dx||[]).filter(d=>d[0]).map(d=>esc(d[0].split(/,| or /)[0])).join(" · ")}</small><small>${n?`<span class="seen">Seen ${n}×</span>`:"Not seen yet"}${s.edited?" · edited":!s.seed?" · yours":""}</small></button>`).join("")||`<p class="note">No symptoms match.</p>`}
+ $("syms").innerHTML=L.map(({s,n})=>`<button class="sy${n?" mine":""}" data-s="${esc(s.id)}"><b>${esc(s.name)}</b><small>${(s.dx||[]).filter(d=>d[0]).map(d=>esc(d[0].split(/,| or /)[0])).join(" · ")}</small><small>${n?`<span class="seen">Seen ${n}×</span>`:"Not seen yet"}${s.edited?" · edited":!s.seed?" · yours":""}${s.area&&!ar?` · ${esc(s.area)}`:""}</small></button>`).join("")||`<p class="note">No symptoms match.</p>`}
 function showSym(id){const s=lib()[id];if(!s)return;const C=casesFor(id),T={};C.forEach(c=>{const k=(c.dg||"No diagnosis recorded").trim();T[k]=(T[k]||0)+1});
  $("sview").innerHTML=`<div class="top" style="margin:0"><h3>${esc(s.name)}</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="sv-log">+ Log a case</button><button class="btn ghost sm" id="sv-edit">Edit</button><button class="btn ghost sm" id="sv-x">Close</button></div></div>
   ${(s.aka||[]).length?`<div class="hint">Also: ${esc(s.aka.join(", "))}</div>`:""}
@@ -502,7 +504,7 @@ $("eform").addEventListener("submit",ev=>{if(ev.submitter&&ev.submitter.value===
  saveSym(e);fillList();drawLib();setTimeout(()=>showSym(e.id),50)});
 $("e-reset").onclick=()=>{if(!editingSym||!confirm("Go back to the starter version of this symptom? Your edits to it will be lost."))return;const d=get();delete d.sym[editingSym.id];put(d);$("edlg").close();fillList();drawLib();showSym(editingSym.id)};
 $("syms").onclick=e=>{const b=e.target.closest(".sy");if(b)showSym(b.dataset.s)};
-$("sq").oninput=drawLib;$("sso").onchange=drawLib;$("addsym").onclick=()=>editSym(null);
+$("sq").oninput=drawLib;$("sso").onchange=drawLib;$("sarea").onchange=drawLib;$("addsym").onclick=()=>editSym(null);
 
 /* tabs */
 function tab(t){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("v-cases").hidden=t!=="cases";$("v-lib").hidden=t!=="lib";try{history.replaceState(null,"",t==="lib"?"#library":location.pathname)}catch(e){}}
@@ -626,7 +628,7 @@ async function build(cid){if(busy.has(cid))return;busy.add(cid);const say=t=>{$(
    const j=pj((await capi("update",updatePrompt(d.card[match],c.line,c.did,label,own.txt))).text);
    d=get();const k=d.card[match];k.extra=(k.extra||[]).concat([{...cleanExtra(j,label),cs:cid}]);k.m=Date.now()}
   else if(!match){say(`<span class="spin"></span> Writing your card (about 20–30 seconds)…`);
-   const j=pj((await capi("card",cardPrompt(c.line,c.did,own.txt))).text);
+   const j=pj((await capi("card",cardPrompt(c.line,c.did,own.txt,Object.values(lib()).map(x=>x.name)))).text);
    d=get();const id="k"+Date.now().toString(36)+Math.random().toString(36).slice(2,4);d.card=d.card||{};
    d.card[id]={...cleanCard(j),id,at:Date.now(),chk:null,extra:[],ownp:own.ids};match=id}
   else d=get();
