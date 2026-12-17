@@ -6,7 +6,7 @@
 "use strict";
 if(window.RTG_SEARCH)return;window.RTG_SEARCH=1;
 const D=document,KINDS={lesson:"Lesson",walk:"Walkthrough",pdf:"PDF guide",sca:"SCA case",case:"AKT case",symptom:"Symptom",pres:"Presentation",abx:"Antibiotics",page:"Page",mine:"Yours"};
-const FILTERS=[["all","All"],["lesson","Lessons"],["pdf","PDF guides"],["sca","SCA"],["case","AKT cases"],["pres","Presentations"],["mine","Yours"],["page","Other"]];
+const FILTERS=[["all","All"],["lesson","Lessons"],["pdf","PDF guides"],["sca","SCA"],["case","AKT cases"],["mine","Yours"],["page","Other"]];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>String(s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-8320)).toLowerCase().replace(/[^a-z0-9%.+]+/g," ").replace(/(^|\s)[.+]+|[.+]+(\s|$)/g," ").trim();
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
