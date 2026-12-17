@@ -565,7 +565,7 @@ function v2HTML(v){const L=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join(""),k=v.
  ${v.mnm&&v.mnm.length?`<div class="v2h" data-sec="Must not miss" style="color:#b3263a">Must not miss</div>
  ${v.mnm.map(m=>`<details class="v2dx v2m"><summary><b>⚠ ${esc(m.n)}</b><span>${esc(m.story)}</span></summary><div class="v2b">
   ${m.atyp?`<p><b>Can present atypically:</b> ${esc(m.atyp)}</p>`:""}<ul class="v2q">${(m.ask||[]).map(q=>`<li class="qy">“${esc(q)}”</li>`).join("")}</ul><p><b>Act:</b> ${esc(m.act)}</p></div></details>`).join("")}`:""}
- ${v.screen?`<div class="v2box" data-sec="In one sentence" style="border-color:#b3263a;background:rgba(179,38,58,.06)"><b style="color:#b3263a">In one sentence</b><p style="margin:4px 0 0">“${esc(v.screen)}”</p></div>`:""}
+ ${v.screen?`<div class="v2box" data-sec="In one sentence" style="border-color:#b3263a;background:rgba(179,38,58,.06)"><b style="color:#b3263a">In one sentence</b><p style="margin:4px 0 0">“${esc(v.screen).replace(/ \(\(([^)]*)\)\)/g,(m,x)=>` <i style="color:#6b7280;font-size:.85em">(${x})</i>`)}”</p></div>`:""}
  ${B("Red flags",v.red,"rf")}
  ${v.shared?`<p class="v2ov"><b>Shared care:</b> ${esc(v.shared)}</p>`:""}
  ${v.tell?`<p class="v2ov"><b>What to tell the patient:</b> “${esc(v.tell)}”</p>`:""}
