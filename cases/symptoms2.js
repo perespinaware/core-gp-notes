@@ -192,6 +192,11 @@ S2("imb-pcb","Bleeding between periods or after sex",["intermenstrual bleeding",
  [["Hormonal contraception or ectropion",["New pill, implant, injection or coil in the last 3 months? Missed pills?","Red ring around the os on speculum?"],["Bleeding persists after 3 months on the same method?"]],
   ["Chlamydia, polyp or cervicitis",["New partner, discharge, pelvic pain? NAAT positive?","Polyp on speculum?"],["Negative swabs, normal cervix?"]],
   ["Cervical or endometrial cancer, or pregnancy",["Screening overdue or abnormal? Cervix looks abnormal?","Over 45, obese, persistent IMB?","Positive pregnancy test?"],["Up-to-date normal screening, normal cervix, resolves?"]]]);
+S2("hrt-bleed","Bleeding on HRT",["unscheduled bleeding on HRT","breakthrough bleeding on HRT","bleeding after starting HRT"],[2,4],
+ ["Still bleeding over 6 months after starting, or over 3 months after a change in dose or type","New bleeding on continuous combined HRT after bleeds had stopped","Heavy, prolonged (over 7 days) or most-days bleeding on sequential HRT","One major (BMI 40 or more, Lynch or Cowden, tamoxifen) or three minor (BMI 30 to 39, diabetes, PCOS) risk factors: urgent suspected cancer referral"],
+ [["Expected settling-in bleeding",["Within 6 months of starting, or 3 months of a change?","Light and getting less?"],["Still bleeding after 6 months, or new after it had stopped?"]],
+  ["Adherence, dose or regimen problem",["Missed tablets, patches coming off?","Oestrogen dose increased recently?"],["Taking it exactly as prescribed, with a matching progestogen dose?"]],
+  ["Endometrial hyperplasia or cancer",["Outside the expected window?","BMI 40 or more, Lynch, tamoxifen; or BMI 30 to 39, diabetes, PCOS?"],["(Investigate if outside the window or with risk factors)"]]]);
 S2("breast-pain","Breast pain",["mastalgia","breast tenderness"],[2,9],
  ["Breast lump, skin tethering, nipple inversion or change","Red, hot, swollen breast in a non-lactating woman not responding to antibiotics (inflammatory cancer)","Unilateral persistent pain over 30 with no other cause"],
  [["Cyclical mastalgia",["Both breasts, worse in the week before a period?"],["One spot, constant, non-cyclical?"]],

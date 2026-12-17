@@ -360,6 +360,7 @@ textarea.sugg,input.sugg{border-color:color-mix(in srgb,var(--c) 55%,var(--line)
 <script src="symptoms2.js"></script>
 <script src="symptoms-v2.js"></script>
 <script src="symptoms-v2b.js"></script>
+<script src="symptoms-v2c.js"></script>
 <script src="symptoms-screen.js"></script>
 <script src="library-results.js"></script>
 <script src="library-monitoring.js"></script>
@@ -544,6 +545,7 @@ function v2HTML(v){const L=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join(""),k=v.
  const B=(h,a,cls)=>a&&a.length?`<div class="${cls||"v2box"}" data-sec="${h}"><b>${h}</b><ul>${L(a)}</ul></div>`:"";
  const dxh={sym:"Differentials",res:"Likely causes"}[k]||"Possibilities";
  return `<p class="v2think"><b>${k==="sym"?"When you hear it, think":"Think"}:</b> ${esc(v.think)}</p>
+ ${(v.also||[]).length?`<p class="hint" style="margin:2px 0">See also: ${v.also.map(x=>{const t=lib()[x];return t?`<a href="#" onclick="showSym('${x}');return false">${esc(t.name)}</a>`:""}).filter(Boolean).join(" · ")}</p>`:""}
  ${v.ask&&v.ask.length?`<div class="${k==="sym"?"rf":"v2box"}" data-sec="${k==="sym"?"Red flags":"Ask"}"><b>${k==="sym"?"Ask first (red flags)":k==="req"?"Key questions":"Ask the patient"}</b><ul>${L(v.ask)}</ul></div>`:""}
  ${v.ice?`<details class="v2ice" data-sec="ICE"><summary>ICE: how to ask</summary><div class="v2b">
   ${(v.cues||[]).length?`<p class="hint" style="margin:0"><b>Cues to listen for:</b> ${v.cues.map(esc).join(" · ")}</p>`:""}
@@ -556,6 +558,7 @@ function v2HTML(v){const L=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join(""),k=v.
  ${v.dx.map((d,i)=>`<details class="v2dx"><summary><b>${i+1}. ${esc(d.n)}</b><span>${esc(d.story)}</span></summary><div class="v2b">
   <ul class="v2q">${(d.yes||[]).map(q=>`<li class="qy">“${esc(q)}”</li>`).join("")}${d.no?`<li class="qn">“${esc(d.no)}”</li>`:""}</ul>
   ${d.check?`<p><b>Check:</b> ${esc(d.check)}</p>`:""}</div></details>`).join("")}`:""}
+ ${v.dxs?`<div class="v2box" data-sec="Tell them apart" style="border-color:#1f5f8b;background:rgba(31,95,139,.06)"><b style="color:#1f5f8b">Tell them apart, in one sentence</b><p style="margin:4px 0 0">“${esc(v.dxs).replace(/ \(\(([^)]*)\)\)/g,(m,x)=>` <i style="color:#6b7280;font-size:.85em">(${x})</i>`)}”</p></div>`:""}
  ${T(k==="mon"?"Act on results":"What to do, by result",v.act,"If","Do")}
  ${B(k==="rev"?"Optimise, step by step":"Pathway",v.opt)}
  ${B("Criteria and rules",v.criteria)}
@@ -565,7 +568,7 @@ function v2HTML(v){const L=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join(""),k=v.
  ${v.mnm&&v.mnm.length?`<div class="v2h" data-sec="Must not miss" style="color:#b3263a">Must not miss</div>
  ${v.mnm.map(m=>`<details class="v2dx v2m"><summary><b>⚠ ${esc(m.n)}</b><span>${esc(m.story)}</span></summary><div class="v2b">
   ${m.atyp?`<p><b>Can present atypically:</b> ${esc(m.atyp)}</p>`:""}<ul class="v2q">${(m.ask||[]).map(q=>`<li class="qy">“${esc(q)}”</li>`).join("")}</ul><p><b>Act:</b> ${esc(m.act)}</p></div></details>`).join("")}`:""}
- ${v.screen?`<div class="v2box" data-sec="In one sentence" style="border-color:#b3263a;background:rgba(179,38,58,.06)"><b style="color:#b3263a">In one sentence</b><p style="margin:4px 0 0">“${esc(v.screen).replace(/ \(\(([^)]*)\)\)/g,(m,x)=>` <i style="color:#6b7280;font-size:.85em">(${x})</i>`)}”</p></div>`:""}
+ ${v.screen?`<div class="v2box" data-sec="Red flags in one" style="border-color:#b3263a;background:rgba(179,38,58,.06)"><b style="color:#b3263a">Red flags and must not miss, in one sentence</b><p style="margin:4px 0 0">“${esc(v.screen).replace(/ \(\(([^)]*)\)\)/g,(m,x)=>` <i style="color:#6b7280;font-size:.85em">(${x})</i>`)}”</p></div>`:""}
  ${B("Red flags",v.red,"rf")}
  ${v.shared?`<p class="v2ov"><b>Shared care:</b> ${esc(v.shared)}</p>`:""}
  ${v.tell?`<p class="v2ov"><b>What to tell the patient:</b> “${esc(v.tell)}”</p>`:""}
